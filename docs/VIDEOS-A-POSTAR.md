@@ -51,3 +51,5 @@ _(nenhum: todos os áudios combinados chegaram)_
 
 
 - ✅ 25/11/2026 (22h50): **6º M4** (https://youtu.be/hXc5rYZ3ZVA) e **9º M3** (https://youtu.be/ktBI5GZfEvo) de 2026 subidos **com a vinheta**, não listados, nas playlists do 4º bimestre 2026; trocados no portal (js/historia.js), com o vídeo antigo como "versão anterior". Regra nova do professor (25/11): passou no verificador → sobe direto como não listado e já troca no portal, avisando o que foi feito.
+
+- [30/11/2026] Aula especial "Quem inventou a IA?" · 7º ano · `DUOZJmZGvpg` (Não listado, conteúdo para crianças, playlist "7º ano · Aulas especiais", 5:39)
