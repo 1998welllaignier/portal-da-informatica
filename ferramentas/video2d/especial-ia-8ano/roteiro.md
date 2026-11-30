@@ -36,7 +36,7 @@
 | 20 | **Cartão final.** "Prof. Welington Laignier · Aula especial · Quem inventou a IA?" · "E você: fato ou fake?" · "MISSÃO CUMPRIDA!" | E você? Antes de compartilhar, vai checar? Missão cumprida! |
 
 ## 🧩 Vídeo independente (regra do professor, 29/11/2026)
-Nenhuma série herda continuação de outra: cada vídeo apresenta tudo do zero (quem é o Cronobô, o que é o museu, cada termo), como se o aluno nunca tivesse visto outro vídeo da aula. Não é um capítulo que segue.
+Versões do mesmo assunto para séries diferentes não são continuação uma da outra: este vídeo apresenta tudo do zero (quem é o Cronobô, o que é o museu, cada termo), como se o aluno nunca tivesse visto a versão de outra série. (Na mesma série, uma sequência de verdade, como missões seguidas, pode continuar a história.)
 
 ## O que muda em relação ao 9º (de propósito)
 - **História nova:** investigação de fato ou fake (no 9º, a busca pelo inventor e a virada "existe uma turma").
