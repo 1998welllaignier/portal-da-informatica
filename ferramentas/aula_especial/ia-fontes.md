@@ -13,11 +13,13 @@ Cada fato só entra no material depois de conferido aqui, com a fonte. Itens sem
 | 7 | Hinton, LeCun e Bengio receberam o Prêmio Turing de 2018 (anunciado em 27/03/2019) pelas redes neurais profundas (deep learning); o prêmio é chamado de "Nobel da computação" | ✅ | ACM |
 | 8 | Fei-Fei Li liderou o ImageNet (concluído em 2009), base de imagens com rótulos; em 2012 a rede AlexNet (laboratório de Hinton) venceu o desafio do ImageNet com grande salto | ✅ | Stanford; Princeton |
 | 9 | Karen Spärck Jones criou em 1972 a ideia de IDF (frequência inversa de documento), usada até hoje nos buscadores | ✅ | Wikipedia + City Univ. London (S. Robertson) + Univ. de Cambridge |
-| 10 | McCulloch e Pitts, neurônio artificial, 1943 | ⏳ conferir | |
-| 11 | Turing, 1950, jogo da imitação (Teste de Turing) — conferir o texto original | ⏳ conferir | |
-| 12 | "Invernos da IA" (anos 1970 e fim dos anos 1980) — conferir datas e causas | ⏳ conferir | |
-| 13 | Transformer, artigo "Attention Is All You Need" (2017) | ⏳ conferir | |
-| 14 | Assistentes de IA usados pelo público a partir do fim de 2022 | ⏳ conferir | |
+| 10 | McCulloch e Pitts (1943, *Bulletin of Mathematical Biophysics*): primeiro modelo matemático de rede neural; o neurônio artificial soma as entradas e "dispara" se passar de um limite; atividade "tudo ou nada"; Pitts era lógico | ✅ | Springer (artigo original); PubMed; Wikipedia |
+| 11 | Turing, 1950: jogo da imitação (juiz, pessoa e máquina separados, perguntas por escrito); previsão: em uns 50 anos, juiz médio com no máximo 70% de acerto após 5 minutos; Turing ajudou a quebrar códigos na Segunda Guerra | ✅ | Stanford Encyclopedia of Philosophy; CBC |
+| 12 | "Invernos da IA": falta de dinheiro e de interesse; os dois grandes, mais ou menos de 1974 a 1980 e de 1987 em diante (fim dos anos 1980) | ✅ | Wikipedia (AI winter), com o relatório Lighthill (1973) e o colapso das máquinas Lisp (1987) |
+| 13 | Transformer: artigo "Attention Is All You Need" (Google, junho de 2017), baseado só em mecanismos de atenção; exemplo da palavra com dois sentidos ("bank") no blog do Google | ✅ | arXiv 1706.03762; Google Research (artigo e blog) |
+| 14 | ChatGPT aberto ao público em 30/11/2022; 1 milhão de usuários em 5 dias (segundo o diretor da empresa) | ✅ | History.com; OpenAI |
+| 16 | Deep Blue analisava cerca de 200 milhões de posições por segundo; foi para o Smithsonian depois da vitória | ✅ | History of Information; IBM History |
+| 17 | Hinton, LeCun e Bengio continuaram nas redes neurais quando a ideia era malvista | ✅ | CACM (entrevista de Hinton); CBC |
 | 15 | Outras mulheres (Joy Buolamwini, Cynthia Breazeal, Margaret Masterman) | ⏳ conferir | |
 
 ## BNCC Computação (conferido em 2 fontes; confirmar no PDF oficial do Parecer CNE/CEB nº 2/2022)
