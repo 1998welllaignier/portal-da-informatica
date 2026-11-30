@@ -1,0 +1,47 @@
+Quem inventou a inteligência artificial? Parece uma pergunta simples. Mas a resposta vai te surpreender. E hoje à noite, um robô vai atrás dela.
+
+Meia-noite no Museu da Inteligência Artificial. Na última vitrine, um robô acorda. O nome dele é Cronobô, o robô do tempo. Crono vem do grego e quer dizer tempo, como em cronômetro. E alguém deixou um bilhete no vidro: quem inventou você?
+
+Ele não sabe. E isso é um problema, porque às oito da manhã o museu abre, e ele volta a ser só uma peça da exposição. Cada sala tem uma porta do tempo, que leva a uma época. O plano: entrar em todas, achar o inventor e perguntar, olho no olho: foi você?
+
+Primeira parada: Londres, 1843. Charles Babbage tinha projetado a Máquina Analítica, uma calculadora gigante de engrenagens, movida a vapor, que nunca chegou a ser construída. Ada Lovelace estudou essa máquina e escreveu notas que são consideradas o primeiro programa de computador publicado. Programa é uma lista de ordens que a máquina segue, passo a passo.
+
+Mas Ada fez um alerta: essa máquina não cria nada sozinha. Ela só faz o que a gente sabe mandar. Inventora do Cronobô? Não. Mas ela deu a primeira peça: o programa. E deixou uma dúvida no ar, que só seria enfrentada um século depois.
+
+1943. Warren McCulloch, que estudava o cérebro, e Walter Pitts, um gênio da lógica, fizeram uma pergunta ousada: e se a gente descrevesse um neurônio com matemática? Assim nasceu o neurônio artificial. Ele recebe sinais e, se a soma passar de um limite, acende. Se não passar, fica apagado. Tudo ou nada: um ou zero.
+
+1950. Alan Turing, o matemático inglês que ajudou a quebrar códigos secretos na Segunda Guerra, publica um artigo com a pergunta: as máquinas podem pensar? Só que ele achou essa pergunta escorregadia demais. Então trocou a pergunta por um jogo.
+
+O jogo da imitação, que hoje chamamos de Teste de Turing. Um juiz conversa por escrito com dois participantes escondidos: uma pessoa e uma máquina. Se o juiz não descobrir qual é a máquina, ela passou no teste. Turing até arriscou um palpite: em uns cinquenta anos, depois de cinco minutos de conversa, o juiz acertaria no máximo setenta por cento das vezes.
+
+E Turing respondeu ao alerta da Ada. Ele chamou aquela ideia de objeção de Lady Lovelace e propôs outro caminho: e se a máquina pudesse aprender?
+
+Estados Unidos, 1956. Um grupo de cientistas passa o verão na Faculdade de Dartmouth para estudar como fazer máquinas usarem a linguagem, resolverem problemas e melhorarem sozinhas. O convite, escrito no ano anterior por John McCarthy e mais três colegas, trazia um nome novo: Artificial Intelligence. Inteligência artificial. Foi o batismo.
+
+Ele deu o nome. Mas inventar sozinho? Não. E o Cronobô começa a desconfiar de uma coisa…
+
+1958. Frank Rosenblatt apresenta o Perceptron, uma das primeiras redes neurais, ou seja, neurônios artificiais ligados entre si. A grande novidade: ele não recebia todas as regras prontas. Aprendia com exemplos. Errou? Ajusta os pesos, que funcionam como botões de volume de cada sinal. Acertou? Mantém. Depois de muitos exemplos, começa a acertar sozinho. Isso tem nome: aprendizado de máquina.
+
+Mas, de repente… esfria. As promessas tinham sido grandes demais, e os computadores da época eram fracos demais. O dinheiro para as pesquisas sumiu. Isso aconteceu duas vezes: mais ou menos de 1974 a 1980, e de novo no fim dos anos 1980. Os cientistas chamaram esses períodos de invernos da IA.
+
+Mas nem tudo parou. Nos anos 1970, a britânica Karen Spärck Jones criou uma ideia que os buscadores usam até hoje: na hora de achar um texto, palavra rara vale mais. E, no meio do frio, algumas pessoas continuaram acreditando nas redes neurais, mesmo quando quase ninguém acreditava. Guarde três nomes: Geoffrey Hinton, Yann LeCun e Yoshua Bengio. Eles vão voltar.
+
+Nova York, 1997. O campeão mundial de xadrez Garry Kasparov enfrenta o Deep Blue, um supercomputador da IBM, ou seja, um computador gigante e muito mais rápido que os comuns, capaz de analisar cerca de 200 milhões de posições por segundo. Detalhe: um ano antes, Kasparov tinha vencido. Mas na revanche… a máquina ganhou. Foi a primeira vez que um campeão mundial perdeu uma disputa inteira para um computador. Só que o Deep Blue só sabia jogar xadrez. Pergunte o nome dele, e ele não responde.
+
+Século vinte e um. A professora Fei-Fei Li tem uma ideia que muita gente achou exagerada: para a máquina aprender a enxergar, ela precisa de exemplos. Muitos. A equipe dela juntou milhões de imagens, cada uma com o nome do que aparece nela. Era o ImageNet, pronto em 2009. Em 2012, uma rede neural do laboratório de Hinton treinou com essas imagens e deu um salto enorme no desafio de reconhecer o que aparece em cada uma.
+
+Por que deu certo? Redes com muitas camadas, uma depois da outra. A primeira percebe linhas; a seguinte, formas; outra, olhos e orelhas; e a última diz: é um gato! Isso é o aprendizado profundo, em inglês, deep learning. Hinton, LeCun e Bengio receberam o Prêmio Turing de 2018, chamado de Nobel da computação. O inverno tinha acabado.
+
+2017. Pesquisadores do Google publicam um artigo com um título curioso: Atenção é tudo de que você precisa. Ele apresenta o Transformer. A ideia: cada palavra presta atenção em todas as outras para entender o sentido. Veja: sentei no banco da praça. Fui ao banco sacar dinheiro. A palavra é a mesma, mas, olhando para praça ou para dinheiro, a máquina entende de qual banco a frase fala.
+
+No fim de 2022, assistentes de IA que conversam com a gente chegaram ao público. Um deles juntou um milhão de usuários em apenas cinco dias. E, com todas as peças no lugar, o Cronobô finalmente consegue falar.
+
+E então o Cronobô entende. O programa da Ada. O neurônio de McCulloch e Pitts. A pergunta de Turing. O nome de Dartmouth. Os exemplos de Rosenblatt. A teimosia de quem enfrentou o inverno. Os dados de Fei-Fei Li. A atenção do Transformer. Não existe um inventor da inteligência artificial. Existe uma turma. Gente de vários países e de várias épocas, cada uma colocando uma peça.
+
+Mas calma. Empolgado, o Cronobô solta: Ada Lovelace inventou o celular em 1843! Opa. Isso é falso. A IA aprende padrões e, às vezes, completa a resposta com algo que parece certo, mas foi inventado. Isso tem nome: alucinação. Ela também pode repetir preconceitos que estavam nos dados. Por isso, a regra é: a IA ajuda, mas quem confere é você, comparando com fontes confiáveis, como faria com uma notícia suspeita.
+
+Onde eu uso isso? Muito além do chat. Quando o próximo vídeo aparece recomendado para você. Quando o celular desbloqueia com o seu rosto. No tradutor, no corretor do teclado, no filtro que manda o golpe para a caixa de spam e no mapa que desvia do trânsito. A inteligência artificial já está no seu bolso.
+
+O sol nasce, o museu abre, e o Cronobô volta para a vitrine. Mas agora ele sabe responder o bilhete: quem me inventou? Muita gente. E a próxima peça dessa história ainda não foi colocada. Pode ser a sua.
+
+E você, o que faria com uma inteligência artificial? Missão cumprida!
