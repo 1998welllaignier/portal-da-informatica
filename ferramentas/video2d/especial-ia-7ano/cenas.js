@@ -318,7 +318,7 @@ function placa(x, y, s, i, rot, br) { g.save(); g.translate(x, y); g.rotate(rot 
   g.fillStyle = "#fef3c7"; g.strokeStyle = CONT; g.lineWidth = 5; rr(-100, 0, 200, 104, 12); g.fill();
   g.save(); rr(-100, 0, 200, 104, 12); g.clip(); g.fillStyle = cor; g.fillRect(-100, 0, 200, 44); g.restore(); rr(-100, 0, 200, 104, 12); g.stroke();
   g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = `900 30px ${F}`; g.fillText(VARAL[i][0], 0, 24);
-  g.fillStyle = CONT; const l = quebra(VARAL[i][1], 18, 178); l.forEach((s2, k) => g.fillText(s2, 0, 75 + (k - (l.length - 1) / 2) * 21));
+  g.fillStyle = CONT; const l = quebra(VARAL[i][1], 18, 178); l.forEach((s2, k) => g.fillText(s2, 0, 77 + (k - (l.length - 1) / 2) * 23));
   g.restore(); g.textBaseline = "alphabetic"; }
 
 /* ---------- ❌ placa falsa (mito): torta, rachada, letras tremidas; am = amassar (0..1) ---------- */
@@ -328,7 +328,7 @@ function placaFalsa(x, y, s, m, t, am) { am = am || 0; g.save(); g.translate(x, 
   g.fillStyle = "#e7e5e4"; g.strokeStyle = "#7f1d1d"; g.lineWidth = 7; g.beginPath(); g.moveTo(-165, -74); g.lineTo(162, -64); g.lineTo(154, 74); g.lineTo(-158, 68); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = "#78716c"; g.lineWidth = 3; g.beginPath(); g.moveTo(104, -66); g.lineTo(84, -24); g.lineTo(110, 8); g.lineTo(96, 40); g.stroke();
   g.fillStyle = "#991b1b"; g.textAlign = "center"; g.textBaseline = "middle"; const l = quebra(MITOS[m], 30, 280, 900);
-  l.forEach((s2, k) => { let x0 = -g.measureText(s2).width / 2; for (const ch of s2) { const w = g.measureText(ch).width; g.save(); g.translate(x0 + w / 2 + Math.sin(t * 9 + x0) * 1.6, (k - (l.length - 1) / 2) * 36 + Math.cos(t * 7 + x0 * .3) * 2.4); g.rotate(Math.sin(x0 * .7) * .08); g.fillText(ch, 0, 0); g.restore(); x0 += w; } });
+  l.forEach((s2, k) => { let x0 = -g.measureText(s2).width / 2; for (const ch of s2) { const w = g.measureText(ch).width; g.save(); g.translate(x0 + w / 2 + Math.sin(t * 9 + x0) * 1.6, (k - (l.length - 1) / 2) * 36 + Math.cos(t * 7 + x0 * .3) * 2.4); g.rotate(Math.sin(x0 * .7) * .05); g.fillText(ch, 0, 0); g.restore(); x0 += w; } });
   if (am > 0) { g.strokeStyle = `rgba(0,0,0,${.4 * am})`; g.lineWidth = 4; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo((rnd(k + 20) - .5) * 300, (rnd(k + 21) - .5) * 130); g.lineTo((rnd(k + 22) - .5) * 300, (rnd(k + 23) - .5) * 130); g.stroke(); } }
   g.restore(); g.textBaseline = "alphabetic"; }
 
@@ -375,7 +375,7 @@ function varalMuseu(t, q, br, n9) { const qq = cl(q);
   if (qq <= 0) { g.beginPath(); g.moveTo(VX0, VY); g.quadraticCurveTo((VX0 + VX1) / 2, VY + 50, VX1, VY); g.stroke(); }
   else { const caiu = io2(cl(qq * 1.6)); g.beginPath(); g.moveTo(VX0, VY); g.quadraticCurveTo(VX0 + 380, VY + 330 * caiu, VX0 + 1150 - 900 * caiu, VY + 50 + 250 * caiu); g.stroke();
     g.beginPath(); g.moveTo(VX1, VY); g.quadraticCurveTo(VX1 - 380, VY + 330 * caiu, VX1 - 1150 + 900 * caiu, VY + 50 + 250 * caiu); g.stroke(); }
-  for (let i = 0; i < 8; i++) { const xh = vxP(i), yh = cordaY(xh) + 6, xf = xh + (rnd(i * 3 + 1) - .5) * 170, yf = 560 + rnd(i * 5 + 2) * 80, rf = (rnd(i + 11) - .5) * 2.4;
+  for (let i = 0; i < 8; i++) { const xh = vxP(i), yh = cordaY(xh) + 6, xf = xh + (rnd(i * 3 + 1) - .5) * 170, yf = 470 + rnd(i * 5 + 2) * 60, rf = (rnd(i + 11) - .5) * 2.4;
     const k = cl((qq - i * .045) / .62), kk = k * k; const x = lerp(xh, xf, k), y = lerp(yh, yf, kk) - Math.sin(k * Math.PI) * 40, r = lerp(Math.sin(t * 1.4 + i) * .04, rf, k);
     placa(x, y, .82, i, r, br ? br * (1 - k) : 0); }
   if (n9) { const x = vxP(8) - 40, y = cordaY(VX1 - 120) + 6, pk = .55 + .45 * Math.abs(Math.sin(t * 3)); g.save(); g.translate(x, y); g.scale(.82, .82); g.globalAlpha = pk * n9;
@@ -468,7 +468,7 @@ const CENAS = [
      if (t < vi) { g.save(); camera(t, [[0, 4700, 330, .8], [ra, 5000, 340, .75], [de + 1.5, 5050, 400, .72]]); museu(t, 1, { placas: false, jx: 3780 }); varalMuseu(t, seg(t, de - .4, de + 1.4), 0); cordoes(t, 700); g.restore(); poeira(t, 30); vinheta(.65); raio(t, ra);
        if (t > de && t < vi) palavra("A LINHA DO TEMPO DESABOU!", 640, 150, seg(t, de + .3, de + .7), 56); }
      else { g.save(); camera(t, [[vi, 3700, 300, 1], [ac, 3720, 320, 1.05], [gr, 3740, 310, 1]]); museu(t, 1, { placas: false, jx: 3780 }); vitrine(3560, 470, 1); fichaVitrine(3300, 300, seg(t, cr, cr + .6), t, false);
-       cronobo(3560, 466, .9, t, { olhos: t < ac ? "desligado" : "susto", pisca: pisca(t), parado: t < ac, pecas: 0 }); varalMuseu(t, 1, 0); cordoes(t, 690); g.restore(); poeira(t, 30); vinheta(.55);
+       cronobo(3560, 466, .9, t, { olhos: t < ac ? "desligado" : "susto", pisca: pisca(t), parado: t < ac, pecas: 0 }); cordoes(t, 690); g.restore(); poeira(t, 30); vinheta(.55);
        if (t > cr) { palavra("CRONOBÔ", 960, 170, seg(t, cr, cr + .4), 66); if (t > gr) nomePlaca("CRONO = TEMPO", "vem do grego, como em cronômetro", 960, 290, seg(t, gr, gr + .4)); if (t > cm) emo("⏱️", 960, 410, 70 * back(seg(t, cm, cm + .4))); } }
      relogioCena(1, t); } },
  { chip: "AS PLACAS FALSAS", fala: F2, sfx: [[.1, "misterio"], [em(F2, "falsas"), "alerta"], [em(F2, "mitos"), "ding"]],
@@ -479,7 +479,7 @@ const CENAS = [
      if (t > co) etiqueta("MUITA GENTE FALA, MAS NÃO É VERDADE", 640, 600, 640, 560, seg(t, co, co + .4)); relogioCena(2, t); } },
  { chip: "A MISSÃO", fala: F3, sfx: [[.1, "pop"], [em(F3, "portas"), "zum"], [em(F3, "placa"), "tec"], [em(F3, "separar"), "pop"], [em(F3, "antes"), "sino"]],
    draw(t, D) { const po = em(F3, "portas"), co = em(F3, "colocar"), se = em(F3, "separar"), an = em(F3, "antes");
-     g.save(); camera(t, [[0, 3560, 320, 1], [po, 3300, 300, .8]]); museu(t, 10, { placas: false, jx: 3780 }); cronobo(3560, 470, .8, t, { olhos: "normal", pisca: pisca(t), bracoD: -2.2 }); varalMuseu(t, 1, 0); cordoes(t, 690); g.restore(); poeira(t, 30); vinheta(.5);
+     g.save(); camera(t, [[0, 3560, 320, 1], [po, 3300, 300, .8]]); museu(t, 10, { placas: false, jx: 3780 }); cronobo(3560, 470, .8, t, { olhos: "normal", pisca: pisca(t), bracoD: -2.2 }); cordoes(t, 690); g.restore(); poeira(t, 30); vinheta(.5);
      caderno(470, 340, .95, "🎯 MISSÃO DO CRONOBÔ", ["🚪 As portas do tempo", "🪧 Cada placa no seu ano", "🚦 Mito ou verdade?"], t < po ? 0 : t < co ? .34 : t < se ? .67 : 1);
      if (t > an) { const z = back(seg(t, an, an + .4)); g.save(); g.translate(1020, 330); g.scale(z, z); g.fillStyle = "rgba(10,16,36,.88)"; rr(-150, -130, 300, 260, 24); g.fill(); relogio(0, -30, 1.2, 8, 0); g.fillStyle = AMAR; g.font = `900 30px ${F}`; g.textAlign = "center"; g.fillText("ABRE ÀS 8H", 0, 100); g.restore(); }
      varalHUD(0, 0, t, seg(t, co, co + .5)); relogioCena(3, t); } },
@@ -493,7 +493,7 @@ const CENAS = [
      if (t > pr && t < pg) palavra("1º PROGRAMA DE COMPUTADOR", 640, 520, seg(t, pr, pr + .4), 46);
      if (t > pg) { palavra("PROGRAMA = LISTA DE ORDENS", 640, 150, seg(t, pg, pg + .4), 50); if (t > rc) receita(640, 380, .78, seg(t, rc, rc + 1.4)); }
      placaClica(t, 0, fv, peito); relogioCena(4, t); } },
- { chip: "PLACA 2 · 1943, O NEURÔNIO", fala: F5, sfx: [[.1, "zum"], [em(F5, "Warren"), "pop"], [em(F5, "interruptor"), "tec"], [em(F5, "acende"), "ding"], [em(F5, "se", 1), "desliga"], [estC(F5) - 3 + .6, "tec"], [estC(F5) - 3 + .8, "voa"]],
+ { chip: "PLACA 2 · 1943, O NEURÔNIO", fala: F5, legenda: F5.replace("Dois cientistas", "2 cientistas"), sfx: [[.1, "zum"], [em(F5, "Warren"), "pop"], [em(F5, "interruptor"), "tec"], [em(F5, "acende"), "ding"], [em(F5, "se", 1), "desliga"], [estC(F5) - 3 + .6, "tec"], [estC(F5) - 3 + .8, "voa"]],
    draw(t, D) { if (entradaPorta(t, "1943", "#22c55e", "#052e16")) return; const wa = em(F5, "Warren"), ne = em(F5, "neurônio"), it = em(F5, "interruptor"), si = em(F5, "sinais"), ac = em(F5, "acende"), sn = em(F5, "se", 1), fv = em(F5, "acende") + .3;
      g.save(); camera(t, [[.9, 640, 340, 1], [it, 640, 360, 1]]); labEscuro(t);
      if (t < it) { pioneiro({ x: 760, y: 470, s: .95, pele: "#f1c7a0", cab: "#e5e7eb", estilo: "ondulado", barba: "#e5e7eb", roupa: "terno", cor: "#44403c", gravata: "#991b1b", braco: -1.2, pisca: pisca(t) }); pioneiro({ x: 940, y: 470, s: .85, pele: "#f1c7a0", cab: "#57534e", estilo: "curto", roupa: "camisa", cor: "#e2e8f0", calca: "#475569", braco: -.6, pisca: pisca(t + .5) }); if (t > ne) neuronioBio(330, 260, .9, t, 1); }
@@ -511,11 +511,11 @@ const CENAS = [
      g.save(); if (t < jo) { camera(t, [[.9, 640, 360, 1], [tu, 640, 330, 1.12]]); escritorioIngles(t); maquinaEscrever(540, 370, 1); pioneiro(Object.assign({ x: 700, y: 470, s: 1.05, pisca: pisca(t), braco: t > pe ? -2.4 : -.8, boca: t > pe ? "riso" : "", olhar: -1 }, TURING)); cronobo(1020, 472, .6, t, { pecas: 2, pisca: pisca(t) }); peito = peitoTela(1020, 472, .6); }
      else { camera(t, [[jo, 520, 340, 1.05], [ec, 760, 340, 1.05], [pa, 640, 360, 1]]); g.fillStyle = "#1e293b"; g.fillRect(-600, -400, 2500, 1500); g.fillStyle = "#334155"; g.fillRect(-600, 470, 2500, 600); g.fillStyle = "#475569"; g.fillRect(640, 60, 30, 410); g.fillStyle = "#713f12"; rr(170, 360, 360, 20, 6); g.fill();
        boneco({ x: 280, y: 470, s: .95, camisa: "#a855f7", braco: -1.2, pisca: pisca(t), boca: t > pa ? "o" : "" }); maquinaEscrever(430, 350, .8); portaFechada(900, 470, "?", seg(t, de, de + .8), "maquina", t);
-       ["Oi! Tudo bem?", "Qual sua cor favorita?", "Gosta de pizza?"].forEach((q, i) => { const t0 = es + i * 1.1; bilheteVoa(430, 330, 900, 420, seg(t, t0, t0 + 1), q); });
+       ["Oi! Tudo bem?", "Cor favorita?", "Gosta de pizza?"].forEach((q, i) => { const t0 = es + i * 1.1; bilheteVoa(430, 330, 900, 420, seg(t, t0, t0 + 1), q); });
        cronobo(1160, 472, .5, t, { pecas: temPeca(t, fv) ? 3 : 2, brilho: [2, seg(t, fv + 1.9, fv + 2.5)], pisca: pisca(t) }); peito = peitoTela(1160, 472, .5);
        if (t > es && t < pa) etiqueta("CONVERSA SÓ POR ESCRITO", 400, 140, 330, 300, seg(t, es, es + .4)); if (t > ec && t < de) etiqueta("ALGUÉM ESCONDIDO", 900, 120, 900, 160, seg(t, ec, ec + .4)); if (t > de && t < pa) etiqueta("ERA UMA MÁQUINA!", 900, 120, 900, 220, seg(t, de + .6, de + 1)); }
      g.restore(); if (t > tu && t < pe) nomePlaca("Alan Turing", "matemático inglês", 760, 150, seg(t, tu, tu + .4)); if (t > pe - .6 && t < jo) palavra("AS MÁQUINAS PODEM PENSAR?", 640, 150, seg(t, pe - .6, pe - .2), 52);
-     if (t > pa) carimbo("PASSOU NO TESTE!", 640, 170, seg(t, pa, pa + .4), "#16a34a", 52); placaClica(t, 2, fv, peito); relogioCena(6, t); } },
+     if (t > pa) carimbo("PASSOU NO TESTE!", 600, 240, seg(t, pa, pa + .4), "#16a34a", 52); placaClica(t, 2, fv, peito); relogioCena(6, t); } },
  { chip: "PLACA 4 · 1956, O NOME", fala: F7, sfx: [[.1, "zum"], [em(F7, "encontro"), "pop"], [em(F7, "Artificial"), "festa"], [em(F7, "português"), "ding"], [em(F7, "entender"), "pop"], [em(F7, "aprender"), "pop"], [em(F7, "decidir"), "pop"], [estC(F7) - 3 + .6, "tec"], [estC(F7) - 3 + .8, "voa"]],
    draw(t, D) { if (entradaPorta(t, "1956", "#a855f7", "#3b0764")) return; const en = em(F7, "encontro"), no = em(F7, "nome"), ar = em(F7, "Artificial"), pt = em(F7, "português"), co = em(F7, "computadores"), ks = ["entender", "aprender", "decidir"].map(w => em(F7, w)), fv = em(F7, "português") + .3; let peito;
      g.save(); if (t < no) { camera(t, [[.9, 640, 300, .9], [en, 640, 280, 1.05]]); campusVerao(t); [380, 520, 760, 900].forEach((x, i) => boneco({ x, y: 470, s: .7, camisa: ["#1e293b", "#334155", "#475569", "#0f172a"][i], pisca: pisca(t + i) })); cronobo(1120, 470, .5, t, { pecas: 3, pisca: pisca(t) }); peito = peitoTela(1120, 470, .5); }
@@ -544,7 +544,7 @@ const CENAS = [
      if (t > fr && t < er) { nomePlaca("Frank Rosenblatt", "a máquina: Perceptron", 300, 150, seg(t, fr, fr + .4)); if (t > ex) palavra("APRENDE COM EXEMPLOS", 760, 540, seg(t, ex, ex + .4), 44); }
      if (t > bo && t < ac) etiqueta("ERROU? AJUSTA OS BOTÕES", 770, 560, 770, 470, seg(t, bo, bo + .4));
      if (t > ma) { g.fillStyle = "rgba(10,16,36,.88)"; g.globalAlpha = seg(t, ma - .3, ma + .1); rr(220, 100, 840, t > pt ? 160 : 100, 22); g.fill(); g.globalAlpha = 1; g.textAlign = "center"; g.fillStyle = "#bae6fd"; g.font = `900 40px ${F}`; const tx = "🇺🇸 MACHINE LEARNING"; g.fillText(tx.slice(0, Math.ceil(tx.length * seg(t, ma - .2, ma + .8))), 640, 165);
-       if (t > pt) { g.fillStyle = AMAR; g.font = `900 34px ${F}`; g.fillText("🇧🇷 = APRENDIZADO DE MÁQUINA", 640, 225); } if (t > tr) treinoJogo(640, 420, seg(t, tr, tr + 2.2), t); }
+       if (t > pt) { g.fillStyle = AMAR; g.font = `900 34px ${F}`; g.fillText("🇧🇷 = APRENDIZADO DE MÁQUINA", 640, 225); } if (t > tr) treinoJogo(640, 350, seg(t, tr, tr + 2.2), t); }
      placaClica(t, 4, fv, peito); relogioCena(9, t); } },
  { chip: "🚦 MITO OU VERDADE?", fala: F10, sfx: [[.1, "misterio"], [em(F10, "verdade"), "tec"], [em(F10, "Mito", 1), "alerta"], [em(F10, "Mito", 1) + .9, "voa"], [em(F10, "escolhem"), "pop"], [em(F10, "montam"), "pop"], [em(F10, "conferem"), "ding"]],
    draw(t, D) { const mi = em(F10, "Mito", 1), pe = em(F10, "pessoas"), ks = ["escolhem", "montam", "conferem"].map(w => em(F10, w));
@@ -588,7 +588,7 @@ const CENAS = [
  { chip: "PLACA 8 · DE 2017 ATÉ HOJE", fala: F14, legenda: F14.replace("oito peças", "8 peças"), sfx: [[.1, "zum"], [em(F14, "assistentes"), "pop"], [em(F14, "conversam"), "ding"], [em(F14, "Com") - .7 + .6, "tec"], [em(F14, "Com") - .7 + .8, "voa"], [em(F14, "falar"), "festa"]],
    draw(t, D) { const as = em(F14, "assistentes"), co = em(F14, "Com"), fa = em(F14, "falar"), fv = co - .7;
      g.save(); camera(t, [[0, 640, 360, 1], [co, 600, 340, 1.05]]); salaModerna(t); cronobo(400, 472, .75, t, { pecas: temPeca(t, fv) ? 8 : 7, brilho: [7, seg(t, fv + 1.9, fv + 2.5)], olhos: "feliz", fala: t > fa, pisca: pisca(t) }); const peito = peitoTela(400, 472, .75); g.restore();
-     telaChat(930, 380, .92, t, seg(t, as, as + 2.4)); if (t > as && t < co) palavra("ASSISTENTES QUE CONVERSAM", 640, 150, seg(t, as, as + .4), 50);
+     telaChat(1060, 462, .82, t, seg(t, as, as + 2.4)); if (t > as && t < co) palavra("ASSISTENTES QUE CONVERSAM", 640, 150, seg(t, as, as + .4), 50);
      if (t > fa) balao("Bip… Oi! Agora eu falo!", 420, 150, seg(t, fa, fa + .4)); placaClica(t, 7, fv, peito); relogioCena(14, t); } },
  { chip: "🚦 MITO OU VERDADE?", fala: F15, legenda: F15.replace("cento e oitenta anos", "180 anos"), sfx: [[.1, "misterio"], [em(F15, "robô"), "tec"], [em(F15, "Mito"), "alerta"], [em(F15, "Mito") + .9, "voa"], [em(F15, "construída"), "whoosh"], [em(F15, "oitenta"), "ding"], [em(F15, "turma"), "foto"]],
    draw(t, D) { const mi = em(F15, "Mito"), co = em(F15, "construída"), oi = em(F15, "oitenta"), na = em(F15, "Não"), tu = em(F15, "turma");
