@@ -187,7 +187,7 @@ function fichaVitrine(x, y, k, t, inventor) { if (k <= 0) return; const z = back
   g.restore(); g.textBaseline = "alphabetic"; }
 /* ---------- poderes das peças (cada peça = uma habilidade da IA de hoje) ---------- */
 function telaLista(x, y, s, itens, k) { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha = cl(k); g.fillStyle = "#0b1226"; rr(-62, -356, 124, 92, 24); g.fill();
-  g.fillStyle = "#67e8f9"; g.font = `700 15px ${F}`; g.textAlign = "left"; itens.forEach((it, i) => { if (k * itens.length > i) g.fillText(`${i + 1}. ${it}`, -52, -326 + i * 22); }); g.restore(); }
+  g.fillStyle = "#67e8f9"; g.textAlign = "left"; itens.forEach((it, i) => { if (k * itens.length > i) { g.font = `700 15px ${F}`; const w = g.measureText(`${i + 1}. ${it}`).width; if (w > 92) g.font = `700 ${Math.floor(15 * 92 / w)}px ${F}`; g.fillText(`${i + 1}. ${it}`, -46, -326 + i * 22); } }); g.restore(); }   // cabe na tela do rosto (29/11/2026)
 function faisca(x, y, t, k) { if (k <= 0) return; g.save(); g.globalCompositeOperation = "lighter"; const p = .5 + .5 * Math.sin(t * 9); const rg = g.createRadialGradient(x, y, 0, x, y, 34 * k); rg.addColorStop(0, `rgba(134,239,172,${.9 * p})`); rg.addColorStop(1, "rgba(134,239,172,0)"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 34 * k, 0, 7); g.fill(); g.restore(); }
 function mira(x, y, w, txt, k) { if (k <= 0) return; g.save(); g.globalAlpha = cl(k); g.strokeStyle = "#22d3ee"; g.lineWidth = 4; const h = w * .8, c = 18;
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { g.beginPath(); g.moveTo(x + sx * w / 2, y + sy * h / 2 - sy * c); g.lineTo(x + sx * w / 2, y + sy * h / 2); g.lineTo(x + sx * w / 2 - sx * c, y + sy * h / 2); g.stroke(); });
@@ -264,6 +264,7 @@ const FOTOS = [["🐱", "gato"], ["🐶", "cachorro"], ["🚗", "carro"], ["🍌
 function muralFotos(x0, y0, cols, rows, cel, t) { for (let r = 0; r < rows; r++) for (let c2 = 0; c2 < cols; c2++) { const i = r * cols + c2, f = FOTOS[(i * 7 + r) % FOTOS.length], x = x0 + c2 * cel, y = y0 + r * cel;
   g.fillStyle = "#fff"; rr(x + 4, y + 4, cel - 8, cel - 8, 6); g.fill(); const mT = g.getTransform(), sy0 = mT.d * y + mT.f, sy1 = mT.d * (y + cel) + mT.f, sx1 = mT.a * (x + cel) + mT.e, rotOk = MURAL_ROT && sy0 > 96 && sy1 < 600 && !(sx1 > 880 && sy0 < 100);
   if (cel > 40) { if (f[1] === "gato") gatoDesenho(x + cel / 2, y + cel * .45, cel * .24); else emo(f[0], x + cel / 2, y + cel * .42, cel * .42); g.fillStyle = "#facc15"; rr(x + 8, y + cel - 30, cel - 16, 20, 5); g.fill(); if (rotOk) { g.fillStyle = CONT; g.font = `800 ${Math.min(14, cel / 7)}px ${F}`; g.textAlign = "center"; g.fillText(f[1], x + cel / 2, y + cel - 15); } } else { g.fillStyle = ["#93c5fd", "#fca5a5", "#86efac", "#fde68a"][i % 4]; g.fillRect(x + 6, y + 6, cel - 12, cel - 12); } } }
+window.FUNDOS = ["muralFotos"];   // 🧱 mural de fotos = papel de parede repetido: o verificar_legenda deixa a legenda passar por cima (29/11/2026)
 const FEIFEI = { pele: "#f3d6b8", cab: "#1c1917", estilo: "longo", roupa: "camisa", cor: "#0e7490", calca: "#1f2937" };
 function redeCamadas(x0, y0, t, k) { const col = [3, 5, 5, 4, 1]; x0 += 70, nomes = ["IMAGEM", "LINHAS", "FORMAS", "OLHOS E ORELHAS", "GATO!"], icon = ["", "╱", "○", "👁️", "✔"];
   const pos = col.map((n, c2) => Array.from({ length: n }, (_, i) => [x0 + c2 * 230, y0 + (i - (n - 1) / 2) * 70]));

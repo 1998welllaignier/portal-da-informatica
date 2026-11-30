@@ -16,6 +16,8 @@ NUMEROS = {"zero", "um", "uma", "dois", "duas", "tres", "quatro", "cinco", "seis
            "cem", "cento", "duzentos", "trezentos", "mil", "primeiro", "segundo", "terceiro"}
 NEGACAO = {"nao", "nunca", "nem", "nada", "ninguem", "jamais", "sem", "so", "apenas"}   # mudam o sentido: nunca são verdes
 MAX_PALAVRAS = 2
+# "num encontro" × "no encontro": contração com artigo indefinido × definido, sentido igual (29/11/2026, 8º ano IA)
+CONTRACOES = {("num", "no"), ("no", "num"), ("numa", "na"), ("na", "numa"), ("dum", "do"), ("do", "dum"), ("duma", "da"), ("da", "duma")}
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 def sem_acento(s): return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -58,7 +60,7 @@ def classificar(fala, ouvido, gatilhos=(), prot=None):
             if not set(x) <= FILLER_MENOS: motivo = "palavra importante faltando"
             elif inicio_de_frase(fala, A[i1][1]): motivo = "começo de frase"
         else:  # replace
-            if not (len(x) == len(y) and len(x) <= MAX_PALAVRAS and all(difflib.SequenceMatcher(None, p, q).ratio() >= .6 for p, q in zip(x, y))): motivo = "troca de palavra"
+            if not (len(x) == len(y) and len(x) <= MAX_PALAVRAS and all(difflib.SequenceMatcher(None, p, q).ratio() >= .6 or (p, q) in CONTRACOES for p, q in zip(x, y))): motivo = "troca de palavra"
         if motivo is None:
             n = max(len(x), len(y)); total += n
             if total > MAX_PALAVRAS: motivo = "mais de 2 palavras diferentes na cena"

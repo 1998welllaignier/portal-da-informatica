@@ -1,0 +1,201 @@
+{
+ "video": "Quem inventou a IA? · Aula especial · 9º ano",
+ "youtube_id": null,
+ "duracao_total_s": 627.5,
+ "vinheta_s": 10.0,
+ "obs": "Tempos no vídeo FINAL (com a vinheta de 10 s no começo). A cena 0 começa logo depois da vinheta. Gerado das durações reais da voz (voz/durs.json).",
+ "cenas": [
+  {
+   "cena": 0,
+   "titulo": "ABERTURA",
+   "inicio_s": 10.0,
+   "inicio": "0:10.00",
+   "duracao_s": 12.49,
+   "comeca_com": "Quem inventou a inteligência artificial? Parece uma pergunta"
+  },
+  {
+   "cena": 1,
+   "titulo": "A MEIA-NOITE",
+   "inicio_s": 22.49,
+   "inicio": "0:22.49",
+   "duracao_s": 23.05,
+   "comeca_com": "Meia-noite no Museu da Inteligência Artificial. Na última vi"
+  },
+  {
+   "cena": 2,
+   "titulo": "A MISSÃO",
+   "inicio_s": 45.54,
+   "inicio": "0:45.54",
+   "duracao_s": 20.77,
+   "comeca_com": "Ele não sabe. E isso é um problema, porque às oito da manhã "
+  },
+  {
+   "cena": 3,
+   "titulo": "SALA 1 · LONDRES, 1843",
+   "inicio_s": 66.31,
+   "inicio": "1:06.31",
+   "duracao_s": 29.09,
+   "comeca_com": "Primeira parada: Londres, 1843. Charles Babbage tinha projet"
+  },
+  {
+   "cena": 4,
+   "titulo": "O ALERTA DE ADA",
+   "inicio_s": 95.4,
+   "inicio": "1:35.40",
+   "duracao_s": 20.53,
+   "comeca_com": "Mas Ada fez um alerta: essa máquina não cria nada sozinha. E"
+  },
+  {
+   "cena": 5,
+   "titulo": "SALA 2 · 1943",
+   "inicio_s": 115.94,
+   "inicio": "1:55.94",
+   "duracao_s": 27.45,
+   "comeca_com": "1943. Warren McCulloch, que estudava o cérebro, e Walter Pit"
+  },
+  {
+   "cena": 6,
+   "titulo": "SALA 3 · 1950",
+   "inicio_s": 143.39,
+   "inicio": "2:23.39",
+   "duracao_s": 20.41,
+   "comeca_com": "1950. Alan Turing, o matemático inglês que ajudou a quebrar "
+  },
+  {
+   "cena": 7,
+   "titulo": "O JOGO DA IMITAÇÃO",
+   "inicio_s": 163.8,
+   "inicio": "2:43.80",
+   "duracao_s": 30.01,
+   "comeca_com": "O jogo da imitação, que hoje chamamos de Teste de Turing. Um"
+  },
+  {
+   "cena": 8,
+   "titulo": "ADA × TURING",
+   "inicio_s": 193.81,
+   "inicio": "3:13.81",
+   "duracao_s": 13.97,
+   "comeca_com": "E Turing respondeu ao alerta da Ada. Ele chamou aquela ideia"
+  },
+  {
+   "cena": 9,
+   "titulo": "SALA 4 · DARTMOUTH, 1956",
+   "inicio_s": 207.78,
+   "inicio": "3:27.78",
+   "duracao_s": 28.49,
+   "comeca_com": "Estados Unidos, 1956. Um grupo de cientistas passa o verão n"
+  },
+  {
+   "cena": 10,
+   "titulo": "UMA DESCONFIANÇA",
+   "inicio_s": 236.27,
+   "inicio": "3:56.27",
+   "duracao_s": 8.85,
+   "comeca_com": "Ele deu o nome. Mas inventar sozinho? Não. E o Cronobô começ"
+  },
+  {
+   "cena": 11,
+   "titulo": "SALA 5 · O PERCEPTRON, 1958",
+   "inicio_s": 245.12,
+   "inicio": "4:05.12",
+   "duracao_s": 36.97,
+   "comeca_com": "1958. Frank Rosenblatt apresenta o Perceptron, uma das prime"
+  },
+  {
+   "cena": 12,
+   "titulo": "SALA 6 · O INVERNO",
+   "inicio_s": 282.09,
+   "inicio": "4:42.09",
+   "duracao_s": 27.45,
+   "comeca_com": "Mas, de repente… esfria. As promessas tinham sido grandes de"
+  },
+  {
+   "cena": 13,
+   "titulo": "QUEM NÃO DESISTIU",
+   "inicio_s": 309.54,
+   "inicio": "5:09.54",
+   "duracao_s": 33.81,
+   "comeca_com": "Mas nem tudo parou. Nos anos 1970, a britânica Karen Spärck "
+  },
+  {
+   "cena": 14,
+   "titulo": "SALA 7 · NOVA YORK, 1997",
+   "inicio_s": 343.35,
+   "inicio": "5:43.35",
+   "duracao_s": 42.13,
+   "comeca_com": "Nova York, 1997. O campeão mundial de xadrez Garry Kasparov "
+  },
+  {
+   "cena": 15,
+   "titulo": "SALA 8 · OS DADOS",
+   "inicio_s": 385.48,
+   "inicio": "6:25.48",
+   "duracao_s": 37.57,
+   "comeca_com": "Século vinte e um. A professora Fei-Fei Li tem uma ideia que"
+  },
+  {
+   "cena": 16,
+   "titulo": "APRENDIZADO PROFUNDO",
+   "inicio_s": 423.06,
+   "inicio": "7:03.06",
+   "duracao_s": 30.77,
+   "comeca_com": "Por que deu certo? Redes com muitas camadas, uma depois da o"
+  },
+  {
+   "cena": 17,
+   "titulo": "SALA 9 · 2017, A ATENÇÃO",
+   "inicio_s": 453.83,
+   "inicio": "7:33.83",
+   "duracao_s": 32.65,
+   "comeca_com": "2017. Pesquisadores do Google publicam um artigo com um títu"
+  },
+  {
+   "cena": 18,
+   "titulo": "SALA 10 · DE 2022 PARA CÁ",
+   "inicio_s": 486.48,
+   "inicio": "8:06.48",
+   "duracao_s": 17.85,
+   "comeca_com": "No fim de 2022, assistentes de IA que conversam com a gente "
+  },
+  {
+   "cena": 19,
+   "titulo": "A VIRADA",
+   "inicio_s": 504.33,
+   "inicio": "8:24.33",
+   "duracao_s": 34.37,
+   "comeca_com": "E então o Cronobô entende. O programa da Ada. O neurônio de "
+  },
+  {
+   "cena": 20,
+   "titulo": "CUIDADO: A IA ERRA",
+   "inicio_s": 538.7,
+   "inicio": "8:58.70",
+   "duracao_s": 37.01,
+   "comeca_com": "Mas calma. Empolgado, o Cronobô solta: Ada Lovelace inventou"
+  },
+  {
+   "cena": 21,
+   "titulo": "ONDE EU USO ISSO?",
+   "inicio_s": 575.71,
+   "inicio": "9:35.71",
+   "duracao_s": 23.05,
+   "comeca_com": "Onde eu uso isso? Muito além do chat. Quando o próximo vídeo"
+  },
+  {
+   "cena": 22,
+   "titulo": "O MUSEU ABRE",
+   "inicio_s": 598.76,
+   "inicio": "9:58.76",
+   "duracao_s": 20.49,
+   "comeca_com": "O sol nasce, o museu abre, e o Cronobô volta para a vitrine."
+  },
+  {
+   "cena": 23,
+   "titulo": "ENCERRAMENTO",
+   "inicio_s": 619.25,
+   "inicio": "10:19.25",
+   "duracao_s": 8.25,
+   "comeca_com": "E você, o que faria com uma inteligência artificial? Missão "
+  }
+ ]
+}
