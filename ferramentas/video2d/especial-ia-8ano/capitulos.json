@@ -1,0 +1,169 @@
+{
+ "video": "Quem inventou a IA? · Aula especial · 8º ano",
+ "youtube_id": null,
+ "duracao_total_s": 450.26,
+ "vinheta_s": 10.0,
+ "obs": "Tempos no vídeo FINAL (com a vinheta de 10 s no começo). A cena 0 começa logo depois da vinheta. Gerado das durações reais da voz (voz/durs.json).",
+ "cenas": [
+  {
+   "cena": 0,
+   "titulo": "ABERTURA",
+   "inicio_s": 10.0,
+   "inicio": "0:10.00",
+   "duracao_s": 7.45,
+   "comeca_com": "Quem inventou a inteligência artificial? Hoje à noite, essa "
+  },
+  {
+   "cena": 1,
+   "titulo": "O CELULAR ESQUECIDO",
+   "inicio_s": 17.45,
+   "inicio": "0:17.45",
+   "duracao_s": 29.29,
+   "comeca_com": "Meia-noite no Museu da Inteligência Artificial. O Cronobô, o"
+  },
+  {
+   "cena": 2,
+   "titulo": "A INVESTIGAÇÃO",
+   "inicio_s": 46.74,
+   "inicio": "0:46.74",
+   "duracao_s": 18.45,
+   "comeca_com": "Parece notícia. Mas será verdade? O Cronobô decide investiga"
+  },
+  {
+   "cena": 3,
+   "titulo": "PROVA 1 · LONDRES, 1843",
+   "inicio_s": 65.19,
+   "inicio": "1:05.19",
+   "duracao_s": 30.01,
+   "comeca_com": "Primeira pista: Londres, 1843. Ada Lovelace escreve notas so"
+  },
+  {
+   "cena": 4,
+   "titulo": "PROVA 2 · 1943, O PORTEIRO",
+   "inicio_s": 95.2,
+   "inicio": "1:35.20",
+   "duracao_s": 21.61,
+   "comeca_com": "1943. Warren McCulloch e Walter Pitts descrevem o neurônio a"
+  },
+  {
+   "cena": 5,
+   "titulo": "PROVA 3 · 1950, O JOGO",
+   "inicio_s": 116.82,
+   "inicio": "1:56.82",
+   "duracao_s": 23.29,
+   "comeca_com": "1950. Alan Turing pergunta se as máquinas podem pensar e pro"
+  },
+  {
+   "cena": 6,
+   "titulo": "PROVA 4 · 1956, O NOME",
+   "inicio_s": 140.11,
+   "inicio": "2:20.11",
+   "duracao_s": 21.21,
+   "comeca_com": "1956. No encontro de verão na Faculdade de Dartmouth, nos Es"
+  },
+  {
+   "cena": 7,
+   "titulo": "PROVA 5 · 1958, O PERCEPTRON",
+   "inicio_s": 161.32,
+   "inicio": "2:41.32",
+   "duracao_s": 27.33,
+   "comeca_com": "1958. Frank Rosenblatt apresenta o Perceptron, uma rede de n"
+  },
+  {
+   "cena": 8,
+   "titulo": "O INVERNO DA IA",
+   "inicio_s": 188.65,
+   "inicio": "3:08.65",
+   "duracao_s": 27.57,
+   "comeca_com": "Mas a empolgação foi grande demais. Prometeram máquinas inte"
+  },
+  {
+   "cena": 9,
+   "titulo": "QUEM NÃO DESISTIU",
+   "inicio_s": 216.22,
+   "inicio": "3:36.22",
+   "duracao_s": 26.01,
+   "comeca_com": "Mas nem tudo parou. Nos anos 1970, Karen Spärck Jones criou "
+  },
+  {
+   "cena": 10,
+   "titulo": "PROVA 6 · NOVA YORK, 1997",
+   "inicio_s": 242.23,
+   "inicio": "4:02.23",
+   "duracao_s": 34.89,
+   "comeca_com": "1997, Nova York. O Deep Blue, um supercomputador da IBM, ou "
+  },
+  {
+   "cena": 11,
+   "titulo": "OS DADOS",
+   "inicio_s": 277.12,
+   "inicio": "4:37.12",
+   "duracao_s": 24.37,
+   "comeca_com": "Século vinte e um. A professora Fei-Fei Li aposta que, para "
+  },
+  {
+   "cena": 12,
+   "titulo": "PROVA 7 · AS CAMADAS",
+   "inicio_s": 301.49,
+   "inicio": "5:01.49",
+   "duracao_s": 27.01,
+   "comeca_com": "O segredo: redes com muitas camadas. Uma percebe linhas, out"
+  },
+  {
+   "cena": 13,
+   "titulo": "PROVA 8 · DE 2017 ATÉ HOJE",
+   "inicio_s": 328.5,
+   "inicio": "5:28.50",
+   "duracao_s": 20.29,
+   "comeca_com": "Em 2017, pesquisadores do Google apresentam o Transformer, e"
+  },
+  {
+   "cena": 14,
+   "titulo": "O VEREDITO",
+   "inicio_s": 348.79,
+   "inicio": "5:48.79",
+   "duracao_s": 28.09,
+   "comeca_com": "Hora do veredito. Um único gênio, numa única noite? Fake! As"
+  },
+  {
+   "cena": 15,
+   "titulo": "A IA TAMBÉM INVENTA",
+   "inicio_s": 376.88,
+   "inicio": "6:16.88",
+   "duracao_s": 22.37,
+   "comeca_com": "Mas tem mais um perigo. A própria IA pode inventar informaçã"
+  },
+  {
+   "cena": 16,
+   "titulo": "A REGRA DO DETETIVE",
+   "inicio_s": 399.25,
+   "inicio": "6:39.25",
+   "duracao_s": 14.81,
+   "comeca_com": "Por isso, o Cronobô criou a regra do detetive. Quem disse? Q"
+  },
+  {
+   "cena": 17,
+   "titulo": "ONDE EU USO ISSO?",
+   "inicio_s": 414.07,
+   "inicio": "6:54.07",
+   "duracao_s": 17.49,
+   "comeca_com": "Onde eu uso isso? Muito além do chat. No vídeo que aparece r"
+  },
+  {
+   "cena": 18,
+   "titulo": "O MUSEU ABRE",
+   "inicio_s": 431.56,
+   "inicio": "7:11.56",
+   "duracao_s": 10.81,
+   "comeca_com": "O sol nasce, o museu abre, e o Cronobô deixa no celular uma "
+  },
+  {
+   "cena": 19,
+   "titulo": "ENCERRAMENTO",
+   "inicio_s": 442.37,
+   "inicio": "7:22.37",
+   "duracao_s": 7.89,
+   "comeca_com": "E você? Antes de compartilhar, vai checar? Missão cumprida!"
+  }
+ ]
+}

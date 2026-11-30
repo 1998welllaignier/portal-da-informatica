@@ -1,0 +1,182 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-b97e73c4e1.mp3",
+  "segundos": 6.91,
+  "pal_por_s": 2.31,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Quem inventou a inteligência artificial? Hoje à noite, essa pergunta vai virar um caso de investigação."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-cf99333459.mp3",
+  "segundos": 28.15,
+  "pal_por_s": 1.95,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Meia-noite no Museu da Inteligência Artificial. O Cronobô, o robô do tempo (crono vem do grego e quer dizer tempo, como em cronômetro), acorda e encontra um celular esquecido. Na tela, uma postagem que está se espalhando: a inteligência artificial foi inventada por um único gênio, numa única noite. [animado] Já tem milhares de compartilhamentos."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-5dcf05089d.mp3",
+  "segundos": 17.3,
+  "pal_por_s": 2.37,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Parece notícia. [suspense] Mas será verdade? [explicando] O Cronobô decide investigar antes de compartilhar. Cada sala do museu tem uma porta do tempo. [suspense] A missão: visitar as épocas, juntar as provas e dar o veredito antes de o museu abrir: fato ou fake?"
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-2c4b6ad231.mp3",
+  "segundos": 28.87,
+  "pal_por_s": 2.04,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Primeira pista: Londres, 1843. Ada Lovelace escreve notas sobre a Máquina Analítica, uma calculadora gigante de engrenagens que Charles Babbage projetou, mas que nunca foi construída. As notas dela são consideradas o primeiro programa de computador publicado. Programa é uma lista de ordens que a máquina segue, passo a passo. E ela avisa: essa máquina não cria nada sozinha."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-253c559366.mp3",
+  "segundos": 20.47,
+  "pal_por_s": 1.86,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1943. Warren McCulloch e Walter Pitts descrevem o neurônio artificial com matemática. Pense num porteiro de festa: ele recebe vários sinais e só abre a porta se a soma passar de um limite. Abriu, um. Não abriu, zero."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-20273dc413.mp3",
+  "segundos": 22.15,
+  "pal_por_s": 2.21,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1950. Alan Turing pergunta se as máquinas podem pensar e propõe um jogo: um juiz conversa por escrito com uma pessoa e com uma máquina, sem ver nenhuma das duas. Se não descobrir quem é a máquina, ela passou. Até hoje, esse jogo é chamado de Teste de Turing."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-09fedf540d.mp3",
+  "segundos": 20.06,
+  "pal_por_s": 1.99,
+  "crivo": "ok (🟢 aceito)",
+  "dif": [],
+  "texto": "[explicando] 1956. No encontro de verão na Faculdade de Dartmouth, nos Estados Unidos, os cientistas usam um nome que John McCarthy tinha escrito no convite do ano anterior: inteligência artificial. Repare: o nome veio mais de cem anos depois da Ada."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-5600d6ef49.mp3",
+  "segundos": 26.18,
+  "pal_por_s": 1.76,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1958. Frank Rosenblatt apresenta o Perceptron, uma rede de neurônios artificiais que aprende com exemplos. [suspense] Errou? [explicando] Ajusta os pesos, que funcionam como botões de volume de cada sinal. [suspense] Acertou? [explicando] Mantém. Isso é aprendizado de máquina: a máquina melhora com exemplos, sem receber todas as regras prontas."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-5a3069d921.mp3",
+  "segundos": 26.42,
+  "pal_por_s": 2.01,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Mas a empolgação foi grande demais. Prometeram máquinas inteligentes em poucos anos, e os computadores eram fracos demais para isso. Veio a decepção, e o dinheiro das pesquisas sumiu. Isso aconteceu duas vezes: mais ou menos de 1974 a 1980, e de novo no fim dos anos 1980. São os invernos da IA."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-d2b21126e5.mp3",
+  "segundos": 24.86,
+  "pal_por_s": 1.97,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Mas nem tudo parou. Nos anos 1970, Karen Spärck Jones criou uma ideia que os sites de busca usam até hoje: na hora de achar um texto, palavra rara vale mais. E Geoffrey Hinton, Yann LeCun e Yoshua Bengio continuaram apostando nas redes neurais, mesmo quando quase ninguém acreditava."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-b67ce0a610.mp3",
+  "segundos": 33.74,
+  "pal_por_s": 1.9,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1997, Nova York. O Deep Blue, um supercomputador da IBM, ou seja, um computador gigante e muito mais rápido que os comuns, enfrenta o campeão mundial de xadrez Garry Kasparov. Um ano antes, Kasparov tinha vencido. Na revanche, a máquina ganhou. A força dela era calcular muito rápido: cerca de 200 milhões de posições por segundo. Mas o Deep Blue só sabia jogar xadrez."
+ },
+ {
+  "cena": 11,
+  "arquivo": "11-64ab74935d.mp3",
+  "segundos": 23.23,
+  "pal_por_s": 2.24,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Século vinte e um. A professora Fei-Fei Li aposta que, para a máquina aprender a enxergar, ela precisa de muitos exemplos. A equipe dela junta milhões de imagens com nome: o ImageNet, pronto em 2009. Em 2012, uma rede neural do laboratório de Hinton treina com essas imagens e dá um salto enorme."
+ },
+ {
+  "cena": 12,
+  "arquivo": "12-96438ca245.mp3",
+  "segundos": 25.87,
+  "pal_por_s": 1.74,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O segredo: redes com muitas camadas. Uma percebe linhas, outra formas, outra olhos e orelhas, até a última dizer: é um gato! É o aprendizado profundo, em inglês, deep learning. Hinton, LeCun e Bengio receberam o Prêmio Turing de 2018, chamado de Nobel da computação."
+ },
+ {
+  "cena": 13,
+  "arquivo": "13-a1793e001a.mp3",
+  "segundos": 19.15,
+  "pal_por_s": 2.25,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Em 2017, pesquisadores do Google apresentam o Transformer, em que cada palavra presta atenção nas outras para entender o sentido. E, no fim de 2022, assistentes de IA que conversam chegam ao público. Um deles junta um milhão de usuários em cinco dias."
+ },
+ {
+  "cena": 14,
+  "arquivo": "14-4c560e0589.mp3",
+  "segundos": 26.95,
+  "pal_por_s": 1.82,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Hora do veredito. [suspense] Um único gênio, numa única noite? [explicando] Fake! As provas mostram mais de cento e oitenta anos de história, com gente de vários países: Ada, McCulloch, Pitts, Turing, McCarthy, Rosenblatt, Karen, Fei-Fei, Hinton, LeCun, Bengio e muitos outros. Não existe um inventor da inteligência artificial. Existe uma turma."
+ },
+ {
+  "cena": 15,
+  "arquivo": "15-44c838e159.mp3",
+  "segundos": 21.24,
+  "pal_por_s": 2.12,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Mas tem mais um perigo. A própria IA pode inventar informação. Ela aprende padrões e, às vezes, completa a resposta com algo que parece certo, mas é falso. Isso se chama alucinação. Uma resposta inventada pela IA, compartilhada sem conferir, vira fake news em segundos."
+ },
+ {
+  "cena": 16,
+  "arquivo": "16-9fa5808197.mp3",
+  "segundos": 13.68,
+  "pal_por_s": 2.12,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Por isso, o Cronobô criou a regra do detetive. [suspense] Quem disse? Quando? Qual é a fonte? Outros sites confiáveis dizem o mesmo? [explicando] Se não passar nessas perguntas, não compartilhe."
+ },
+ {
+  "cena": 17,
+  "arquivo": "17-0d738ff7ee.mp3",
+  "segundos": 16.34,
+  "pal_por_s": 2.88,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? Muito além do chat. No vídeo que aparece recomendado para você, no celular que desbloqueia com o seu rosto, no tradutor, no corretor do teclado, no filtro que manda o golpe para a caixa de spam e no mapa que desvia do trânsito."
+ },
+ {
+  "cena": 18,
+  "arquivo": "18-4a40ff4514.mp3",
+  "segundos": 9.67,
+  "pal_por_s": 2.79,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O sol nasce, o museu abre, e o Cronobô deixa no celular uma resposta checada, com fonte. E a próxima peça dessa história pode ser a sua."
+ },
+ {
+  "cena": 19,
+  "arquivo": "19-3d30c06707.mp3",
+  "segundos": 5.16,
+  "pal_por_s": 1.74,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] E você? Antes de compartilhar, vai checar? Missão cumprida!"
+ }
+]

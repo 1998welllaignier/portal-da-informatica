@@ -10,7 +10,7 @@ Primeira pista: Londres, 1843. Ada Lovelace escreve notas sobre a Máquina Anal�
 
 1950. Alan Turing pergunta se as máquinas podem pensar e propõe um jogo: um juiz conversa por escrito com uma pessoa e com uma máquina, sem ver nenhuma das duas. Se não descobrir quem é a máquina, ela passou. Até hoje, esse jogo é chamado de Teste de Turing.
 
-1956. Num encontro de verão na Faculdade de Dartmouth, nos Estados Unidos, os cientistas usam um nome que John McCarthy tinha escrito no convite do ano anterior: inteligência artificial. Repare: o nome veio mais de cem anos depois da Ada.
+1956. No encontro de verão na Faculdade de Dartmouth, nos Estados Unidos, os cientistas usam um nome que John McCarthy tinha escrito no convite do ano anterior: inteligência artificial. Repare: o nome veio mais de cem anos depois da Ada.
 
 1958. Frank Rosenblatt apresenta o Perceptron, uma rede de neurônios artificiais que aprende com exemplos. Errou? Ajusta os pesos, que funcionam como botões de volume de cada sinal. Acertou? Mantém. Isso é aprendizado de máquina: a máquina melhora com exemplos, sem receber todas as regras prontas.
 

@@ -1,0 +1,22 @@
+[
+ {
+  "cena": 6,
+  "fala_antiga": "1956. Num encontro de verão na Faculdade de Dartmouth, nos Estados Unidos, os cientistas usam um nome que John McCarthy tinha escrito no convite do ano anterior: inteligência artificial. Repare: o nome veio mais de cem anos depois da Ada.",
+  "fala_nova": "1956. No encontro de verão na Faculdade de Dartmouth, nos Estados Unidos, os cientistas usam um nome que John McCarthy tinha escrito no convite do ano anterior: inteligência artificial. Repare: o nome veio mais de cem anos depois da Ada.",
+  "verdes": [
+   {
+    "ini": 6,
+    "fim": 9,
+    "novo": "No",
+    "de": "Num",
+    "para": "No"
+   }
+  ],
+  "trocas": [
+   {
+    "de": "Num",
+    "para": "No"
+   }
+  ]
+ }
+]
