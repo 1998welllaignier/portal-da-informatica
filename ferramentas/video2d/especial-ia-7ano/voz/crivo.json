@@ -1,0 +1,173 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-3cb3ceef37.mp3",
+  "segundos": 6.62,
+  "pal_por_s": 2.26,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Quem inventou a inteligência artificial? Hoje, a resposta está espalhada pelo chão de um museu."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-a5d67a2578.mp3",
+  "segundos": 21.91,
+  "pal_por_s": 1.87,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Meia-noite no Museu da Inteligência Artificial. Um raio cai, e a grande linha do tempo do museu desaba! Na vitrine, o Cronobô acorda. [animado] Ele é o robô do tempo: crono vem do grego e quer dizer tempo, como em cronômetro."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-37de574691.mp3",
+  "segundos": 9.48,
+  "pal_por_s": 2.43,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] E tem mais: no meio das placas verdadeiras, apareceram placas falsas. São mitos, coisas que muita gente fala, mas que não são verdade."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-b3b5970552.mp3",
+  "segundos": 10.51,
+  "pal_por_s": 2.85,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] A missão do Cronobô: passar pelas portas do tempo, colocar cada placa no ano certo e separar o que é mito do que é verdade, antes de o museu abrir."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-275f4a6e25.mp3",
+  "segundos": 23.9,
+  "pal_por_s": 2.09,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Primeira porta: Londres, 1843. Ada Lovelace escreve notas sobre uma máquina de engrenagens, que Charles Babbage projetou, mas que nunca foi construída. As notas dela são consideradas o primeiro programa de computador. Programa é uma lista de ordens que a máquina segue, passo a passo, como uma receita de bolo."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-e5bde10dc9.mp3",
+  "segundos": 20.42,
+  "pal_por_s": 1.66,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1943. Dois cientistas, Warren McCulloch e Walter Pitts, desenham um neurônio artificial com matemática. Ele funciona como um interruptor: recebe sinais e, se a soma for grande o bastante, acende. Se não, fica apagado."
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-7d28c7c0e2.mp3",
+  "segundos": 18.84,
+  "pal_por_s": 2.07,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1950. [suspense] Alan Turing faz uma pergunta famosa: as máquinas podem pensar? [explicando] E inventa um jogo: uma pessoa conversa por escrito com alguém escondido. Se não conseguir descobrir que do outro lado é uma máquina, a máquina passou no teste."
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-b2c5b10465.mp3",
+  "segundos": 21.5,
+  "pal_por_s": 1.58,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1956, nos Estados Unidos. No encontro de cientistas, a área ganha um nome em inglês: Artificial Intelligence. Em português, inteligência artificial: computadores fazendo tarefas que pareciam só de gente, como entender, aprender e decidir."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-aedd6c6f3f.mp3",
+  "segundos": 17.3,
+  "pal_por_s": 1.56,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Mito ou verdade: a inteligência artificial nasceu em 2022? [explicando] Mito! Olha a linha do tempo: o nome é de 1956, e a história começa lá em 1843."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-0624a6f45c.mp3",
+  "segundos": 22.63,
+  "pal_por_s": 1.68,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1958. Frank Rosenblatt apresenta uma máquina que aprende com exemplos. [suspense] Errou? [explicando] Ela ajusta seus botões. [suspense] Acertou? [explicando] Mantém. Em inglês, isso se chama machine learning. Em português, aprendizado de máquina: a máquina melhora praticando, como você treinando um jogo."
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-268f7a00d2.mp3",
+  "segundos": 13.56,
+  "pal_por_s": 1.92,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Mito ou verdade: a máquina aprende sozinha, sem ninguém? [explicando] Mito! São pessoas que escolhem os exemplos, montam a máquina e conferem se ela está aprendendo certo."
+ },
+ {
+  "cena": 11,
+  "arquivo": "11-d485b5a56a.mp3",
+  "segundos": 19.03,
+  "pal_por_s": 2.0,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Depois veio um tempo difícil. Prometeram demais, os computadores eram fracos, e o dinheiro para as pesquisas sumiu. Esse tempo ficou conhecido como o inverno da inteligência artificial. Mas alguns cientistas não desistiram, e a ideia continuou viva."
+ },
+ {
+  "cena": 12,
+  "arquivo": "12-c53285839e.mp3",
+  "segundos": 19.27,
+  "pal_por_s": 1.87,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] 1997. O Deep Blue, um supercomputador da IBM, ou seja, um computador gigante e muito rápido, vence o campeão mundial de xadrez Garry Kasparov. Ele calculava milhões de jogadas por segundo. Mas só sabia jogar xadrez."
+ },
+ {
+  "cena": 13,
+  "arquivo": "13-a6df1fee4d.mp3",
+  "segundos": 22.7,
+  "pal_por_s": 2.11,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Século vinte e um. A professora Fei-Fei Li e sua equipe juntam milhões de fotos com nome, para os computadores aprenderem a enxergar. E as redes ganham muitas camadas: uma vê linhas, outra formas, até a última dizer: é um gato! Em inglês, deep learning. Em português, aprendizado profundo."
+ },
+ {
+  "cena": 14,
+  "arquivo": "14-3bb2b952dd.mp3",
+  "segundos": 9.86,
+  "pal_por_s": 2.43,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] E, nos últimos anos, chegam os assistentes de inteligência artificial que conversam com a gente. Com as oito peças, o Cronobô também consegue falar."
+ },
+ {
+  "cena": 15,
+  "arquivo": "15-9fcca380d5.mp3",
+  "segundos": 16.82,
+  "pal_por_s": 1.78,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Última placa: um robô inventou a inteligência artificial? [explicando] Mito! Ela foi construída por muita gente, de vários países, em mais de cento e oitenta anos. Não existe um inventor. Existe uma turma."
+ },
+ {
+  "cena": 16,
+  "arquivo": "16-b7effe9f6a.mp3",
+  "segundos": 19.68,
+  "pal_por_s": 2.34,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Onde eu uso isso? No vídeo que aparece recomendado para você, no celular que abre com o seu rosto, no tradutor, no corretor do teclado e no mapa que desvia do trânsito. Ah, e atenção: a inteligência artificial também erra. Por isso, antes de acreditar, confira."
+ },
+ {
+  "cena": 17,
+  "arquivo": "17-56756bee91.mp3",
+  "segundos": 7.22,
+  "pal_por_s": 3.05,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O museu abre, e a linha do tempo está de pé. E a próxima placa dessa história pode ter o seu nome."
+ },
+ {
+  "cena": 18,
+  "arquivo": "18-3b511f044c.mp3",
+  "segundos": 4.2,
+  "pal_por_s": 1.67,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] E você: mito ou verdade? Missão cumprida!"
+ }
+]

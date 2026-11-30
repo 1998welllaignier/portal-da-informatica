@@ -1,0 +1,22 @@
+[
+ {
+  "cena": 7,
+  "fala_antiga": "1956, nos Estados Unidos. Num encontro de cientistas, a área ganha um nome em inglês: Artificial Intelligence. Em português, inteligência artificial: computadores fazendo tarefas que pareciam só de gente, como entender, aprender e decidir.",
+  "fala_nova": "1956, nos Estados Unidos. No encontro de cientistas, a área ganha um nome em inglês: Artificial Intelligence. Em português, inteligência artificial: computadores fazendo tarefas que pareciam só de gente, como entender, aprender e decidir.",
+  "verdes": [
+   {
+    "ini": 26,
+    "fim": 29,
+    "novo": "No",
+    "de": "Num",
+    "para": "No"
+   }
+  ],
+  "trocas": [
+   {
+    "de": "Num",
+    "para": "No"
+   }
+  ]
+ }
+]

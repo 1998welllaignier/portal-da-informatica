@@ -1,0 +1,37 @@
+Quem inventou a inteligência artificial? Hoje, a resposta está espalhada pelo chão de um museu.
+
+Meia-noite no Museu da Inteligência Artificial. Um raio cai, e a grande linha do tempo do museu desaba! Na vitrine, o Cronobô acorda. Ele é o robô do tempo: crono vem do grego e quer dizer tempo, como em cronômetro.
+
+E tem mais: no meio das placas verdadeiras, apareceram placas falsas. São mitos, coisas que muita gente fala, mas que não são verdade.
+
+A missão do Cronobô: passar pelas portas do tempo, colocar cada placa no ano certo e separar o que é mito do que é verdade, antes de o museu abrir.
+
+Primeira porta: Londres, 1843. Ada Lovelace escreve notas sobre uma máquina de engrenagens, que Charles Babbage projetou, mas que nunca foi construída. As notas dela são consideradas o primeiro programa de computador. Programa é uma lista de ordens que a máquina segue, passo a passo, como uma receita de bolo.
+
+1943. Dois cientistas, Warren McCulloch e Walter Pitts, desenham um neurônio artificial com matemática. Ele funciona como um interruptor: recebe sinais e, se a soma for grande o bastante, acende. Se não, fica apagado.
+
+1950. Alan Turing faz uma pergunta famosa: as máquinas podem pensar? E inventa um jogo: uma pessoa conversa por escrito com alguém escondido. Se não conseguir descobrir que do outro lado é uma máquina, a máquina passou no teste.
+
+1956, nos Estados Unidos. No encontro de cientistas, a área ganha um nome em inglês: Artificial Intelligence. Em português, inteligência artificial: computadores fazendo tarefas que pareciam só de gente, como entender, aprender e decidir.
+
+Mito ou verdade: a inteligência artificial nasceu em 2022? Mito! Olha a linha do tempo: o nome é de 1956, e a história começa lá em 1843.
+
+1958. Frank Rosenblatt apresenta uma máquina que aprende com exemplos. Errou? Ela ajusta seus botões. Acertou? Mantém. Em inglês, isso se chama machine learning. Em português, aprendizado de máquina: a máquina melhora praticando, como você treinando um jogo.
+
+Mito ou verdade: a máquina aprende sozinha, sem ninguém? Mito! São pessoas que escolhem os exemplos, montam a máquina e conferem se ela está aprendendo certo.
+
+Depois veio um tempo difícil. Prometeram demais, os computadores eram fracos, e o dinheiro para as pesquisas sumiu. Esse tempo ficou conhecido como o inverno da inteligência artificial. Mas alguns cientistas não desistiram, e a ideia continuou viva.
+
+1997. O Deep Blue, um supercomputador da IBM, ou seja, um computador gigante e muito rápido, vence o campeão mundial de xadrez Garry Kasparov. Ele calculava milhões de jogadas por segundo. Mas só sabia jogar xadrez.
+
+Século vinte e um. A professora Fei-Fei Li e sua equipe juntam milhões de fotos com nome, para os computadores aprenderem a enxergar. E as redes ganham muitas camadas: uma vê linhas, outra formas, até a última dizer: é um gato! Em inglês, deep learning. Em português, aprendizado profundo.
+
+E, nos últimos anos, chegam os assistentes de inteligência artificial que conversam com a gente. Com as oito peças, o Cronobô também consegue falar.
+
+Última placa: um robô inventou a inteligência artificial? Mito! Ela foi construída por muita gente, de vários países, em mais de cento e oitenta anos. Não existe um inventor. Existe uma turma.
+
+Onde eu uso isso? No vídeo que aparece recomendado para você, no celular que abre com o seu rosto, no tradutor, no corretor do teclado e no mapa que desvia do trânsito. Ah, e atenção: a inteligência artificial também erra. Por isso, antes de acreditar, confira.
+
+O museu abre, e a linha do tempo está de pé. E a próxima placa dessa história pode ter o seu nome.
+
+E você: mito ou verdade? Missão cumprida!
