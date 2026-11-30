@@ -1,0 +1,25 @@
+# ⭐ Aula especial "Quem inventou a IA?" — fatos conferidos (Regra de ouro 1)
+
+Cada fato só entra no material depois de conferido aqui, com a fonte. Itens sem ✅ ainda não podem ser usados.
+
+| # | Fato | Status | Fonte |
+|---|---|---|---|
+| 1 | Ada Lovelace traduziu em 1843 o artigo de Menabrea sobre a Máquina Analítica de Babbage e acrescentou notas próprias (A a G); nelas escreveu que a máquina "não tem pretensão de criar nada", só faz o que sabemos mandar | ✅ | St Andrews (MacTutor); Bodleian (Oxford); Plus Maths (Cambridge) |
+| 2 | A Máquina Analítica nunca foi construída; há um modelo de teste no Science Museum (Londres) | ✅ | Bodleian (Oxford); Plus Maths |
+| 3 | Turing, em 1950 ("Computing Machinery and Intelligence"), chamou essa ideia de "objeção de Lady Lovelace" e respondeu com as "máquinas que aprendem" | ✅ | Plus Maths; Univ. de Birmingham |
+| 4 | Proposta de Dartmouth em 31/08/1955 (McCarthy, Minsky, Rochester, Shannon), com o termo "artificial intelligence"; o encontro foi no verão de 1956 e é considerado o nascimento da área | ✅ | AI Magazine/AAAI; Dartmouth College |
+| 5 | Perceptron de Frank Rosenblatt (Cornell Aeronautical Laboratory): demonstração pública em julho de 1958, num IBM 704; a máquina Mark I Perceptron foi construída depois (por volta de 1959–1960) | ✅ | Cornell Chronicle; Guinness World Records |
+| 6 | Deep Blue (IBM): perdeu de Kasparov em 1996 (4 a 2) e ganhou a revanche em maio de 1997, em Nova York (3½ a 2½); a última partida foi em 11/05/1997 | ✅ | IBM History; Computer History Museum |
+| 7 | Hinton, LeCun e Bengio receberam o Prêmio Turing de 2018 (anunciado em 27/03/2019) pelas redes neurais profundas (deep learning); o prêmio é chamado de "Nobel da computação" | ✅ | ACM |
+| 8 | Fei-Fei Li liderou o ImageNet (concluído em 2009), base de imagens com rótulos; em 2012 a rede AlexNet (laboratório de Hinton) venceu o desafio do ImageNet com grande salto | ✅ | Stanford; Princeton |
+| 9 | Karen Spärck Jones criou em 1972 a ideia de IDF (frequência inversa de documento), usada até hoje nos buscadores | ✅ | Wikipedia + City Univ. London (S. Robertson) + Univ. de Cambridge |
+| 10 | McCulloch e Pitts, neurônio artificial, 1943 | ⏳ conferir | |
+| 11 | Turing, 1950, jogo da imitação (Teste de Turing) — conferir o texto original | ⏳ conferir | |
+| 12 | "Invernos da IA" (anos 1970 e fim dos anos 1980) — conferir datas e causas | ⏳ conferir | |
+| 13 | Transformer, artigo "Attention Is All You Need" (2017) | ⏳ conferir | |
+| 14 | Assistentes de IA usados pelo público a partir do fim de 2022 | ⏳ conferir | |
+| 15 | Outras mulheres (Joy Buolamwini, Cynthia Breazeal, Margaret Masterman) | ⏳ conferir | |
+
+## BNCC Computação (conferido em 2 fontes; confirmar no PDF oficial do Parecer CNE/CEB nº 2/2022)
+- 6º: EF06CO01, EF06CO09 · 7º: EF07CO03 · 8º: EF08CO11, EF08CO07 · 9º: EF09CO07, EF09CO10, EF09CO08 · todas: Competência geral 5 da BNCC.
+- A BNCC Computação não tem habilidade específica de IA nos anos finais: a aula entra como **atualidade** (decisão do professor, 29/11/2026).
