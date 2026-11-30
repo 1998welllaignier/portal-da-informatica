@@ -57,8 +57,8 @@ EMBRULHA = r"""
   emb("legenda", "legenda"); emb("selo", "selo"); emb("chip", "chip"); emb("abertura", "abertura"); emb("aberturaTrem", "abertura");
   // 🚂 partes da Revisão (28/11/2026): a abertura do trem conta como abertura() e a partida do trem como o cartão final do professor
   [["aberturaTrem", "abertura"], ["fimTrem", "fimCartao"]].forEach(([n, k]) => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__ch[k] = 1; return f.apply(this, arguments); }; });
-  ["camera", "palavra", "etiqueta", "seta", "setaCurva", "balao", "cumprida", "fimCartao", "abertura"].forEach(n => { const f = window[n]; if (typeof f === "function") { const f2 = window[n]; window[n] = function () { window.__ch[n] = 1; return f2.apply(this, arguments); }; } });
-  ["boneco", "robozinho", "pessoa", "cronobo", "pioneiro"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__np++; return f.apply(this, arguments); }; });
+  ["camera", "palavra", "etiqueta", "seta", "setaCurva", "balao", "cumprida", "fimCartao", "abertura", "profW", "placaShow", "confete"].forEach(n => { const f = window[n]; if (typeof f === "function") { const f2 = window[n]; window[n] = function () { window.__ch[n] = 1; return f2.apply(this, arguments); }; } });
+  ["boneco", "robozinho", "pessoa", "cronobo", "pioneiro", "profW"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { window.__np++; return f.apply(this, arguments); }; });
   const r = window.render; window.render = function (t) { window.__ops = []; window.__tag = []; window.__np = 0; window.__ch = {}; return r(t); }; return true; })()
 """
 
@@ -133,12 +133,14 @@ async def verificar(pg, pasta, dic, extra_ok):
     if os.path.exists(f"{pasta}/voz/durs.json") and await pg.evaluate("!!(window.SYNC && window.SYNC.length)"): await pg.evaluate(f"definirDuracoes({open(f'{pasta}/voz/durs.json').read()})")
     info = await pg.evaluate("""(()=>{const a=[0];DUR.forEach(d=>a.push(a[a.length-1]+d));return {ini:a, cenas:CENAS.map(c=>({chip:c.chip||'', fala:c.fala||'', leg:c.legenda||'', sfx:(c.sfx||[]).length, src:c.draw.toString()}))}})()""")
     ini, cenas = info["ini"], info["cenas"]; n = len(cenas); extra = "extra" in nome
+    aviso = nome.startswith("aviso")   # 📢 avisos (30/11/2026, pedido do professor): regras próprias, ver avisos_regras() e docs/PADRAO-VIDEOS-2D.md
     rev = nome.startswith("rev-")   # 🚂 regra própria das partes da Revisão (aprovada pelo professor em 28/11/2026): parte curta, sem "Missão cumprida"; o resto do padrão vale igual
     # ---------- cenas e roteiro ----------
     c0 = cenas[0]["src"]
     meio = cenas[1:-1]
     def frac(rx): return sum(1 for c in meio if re.search(rx, c["src"])) / max(1, len(meio))
-    if not any(re.search(r"onde eu uso", c["fala"], re.I) for c in cenas): rel.append(("ERRO", "falta a cena “Onde eu uso isso?”"))
+    if aviso: pass
+    elif not any(re.search(r"onde eu uso", c["fala"], re.I) for c in cenas): rel.append(("ERRO", "falta a cena “Onde eu uso isso?”"))
     else:
         for c in cenas:
             if re.search(r"onde eu uso", c["fala"], re.I) and not re.match(r"\s*onde eu uso", c["fala"], re.I): rel.append(("ERRO", "“Onde eu uso isso?” não começa cena própria (falta a pausa de troca de assunto)"))
@@ -148,7 +150,7 @@ async def verificar(pg, pasta, dic, extra_ok):
         if re.search(NUMS, c["fala"], re.I) and not c["leg"] and 0 < i < n - 1:
             rel.append(("AVISO", f"cena {i+1}: número por extenso na fala sem legenda com algarismos"))
     palavras = len(" ".join(c["fala"] for c in cenas).split())
-    if palavras < (550 if extra else 150): rel.append(("ERRO", f"roteiro curto demais ({palavras} palavras): conteúdo raso"))
+    if not aviso and palavras < (550 if extra else 150): rel.append(("ERRO", f"roteiro curto demais ({palavras} palavras): conteúdo raso"))
     # ortografia
     ruins = set()
     for c in cenas:
@@ -157,7 +159,7 @@ async def verificar(pg, pasta, dic, extra_ok):
                 if len(p) > 2 and not dic.lookup(p) and not dic.lookup(p.lower()) and p.lower() not in extra_ok: ruins.add(p)
     if ruins: rel.append(("AVISO", "ortografia — conferir: " + ", ".join(sorted(ruins))))
     # conteúdo da apostila
-    ap = apostila(pasta)
+    ap = None if aviso else apostila(pasta)
     if ap and ap.get("resumo"):
         txt = " ".join(c["fala"] + " " + c["leg"] for c in cenas).lower()   # a legenda mostra a forma escrita (ex.: fala "Control mais S", legenda "Ctrl + S")
         chaves = ap["resumo"].get("chaves", [])
@@ -167,7 +169,7 @@ async def verificar(pg, pasta, dic, extra_ok):
     # 🎮 vinheta de entrada (10 s): a ferramenta existe e o título da aba tem "Missão N" e um título para ela digitar
     if not os.path.exists(f"{AQUI}/vinheta/gerar_vinheta.py"): rel.append(("ERRO", "ferramenta da vinheta de entrada não encontrada"))
     tit_ = await pg.title()
-    if not re.search(r"Missão \d|Aula especial", tit_) or len([x for x in tit_.split("·") if x.strip()]) < 2: rel.append(("ERRO", f"título da aba sem “Missão N · título” (a vinheta precisa dele): “{tit_}”"))
+    if not aviso and not re.search(r"Missão \d|Aula especial", tit_) or len([x for x in tit_.split("·") if x.strip()]) < 2: rel.append(("ERRO", f"título da aba sem “Missão N · título” (a vinheta precisa dele): “{tit_}”"))
     # ---------- visual, quadro a quadro ----------
     vistos = set(); parado = []; borda = {}; com_pers = set(); usa = {}
     for i in range(n):
@@ -186,6 +188,8 @@ async def verificar(pg, pasta, dic, extra_ok):
         if quadros[0] == quadros[1] and 0 < i < n - 1: parado.append(i + 1)
     if parado: rel.append(("ERRO", f"cenas sem movimento nenhum: {parado}"))
     meio_ = max(1, n - 2); fr = lambda k: len([i for i in usa.get(k, set()) if 0 < i < n - 1]) / meio_
+    if aviso:
+        rel += avisos_regras(cenas, ini, usa, n, tit_); return nome, n, round(ini[-1]), rel + [("AVISO", f"cena {i+1}: texto cortado na borda da tela (pode ser o enquadramento da câmera): {', '.join(sorted(ts))[:120]}") for i, ts in borda.items()]
     if 0 not in usa.get("abertura", set()): rel.append(("ERRO", "cena 1: sem abertura()"))
     if n - 1 not in usa.get("fimCartao", set()): rel.append(("ERRO", "última cena sem cartão final do professor"))
     if fr("camera") < .4: rel.append(("ERRO", f"câmera parada: só {round(fr('camera')*100)}% das cenas movem a câmera (mínimo 40%)"))
@@ -198,6 +202,25 @@ async def verificar(pg, pasta, dic, extra_ok):
     if fp < .3: rel.append(("ERRO", f"poucos personagens (bonequinhos/robô) em cena: {round(fp*100)}% das cenas (mínimo 30%)"))
     for i, ts in borda.items(): rel.append(("AVISO", f"cena {i+1}: texto cortado na borda da tela (pode ser o enquadramento da câmera): {', '.join(sorted(ts))[:120]}"))
     return nome, n, round(ini[-1]), rel
+
+
+# 📢 REGRAS DOS VÍDEOS DE AVISO (30/11/2026, pedido do professor: "um verificador só de avisos, com regras próprias")
+# Aviso = vídeo curto em que o Prof. Welington (em desenho) dá um recado à turma, no começo da aula. Não é missão: não tem
+# "Onde eu uso isso?", vinheta, abertura de Oscar, cartão final nem "Missão cumprida". As regras visuais (legenda que não cobre
+# nada, texto que cabe no fundo, nada cortado, cena com movimento) e a ortografia valem igual.
+def avisos_regras(cenas, ini, usa, n, tit_):
+    r = []; dur = ini[-1]; fala = " ".join(c["fala"] for c in cenas)
+    if not re.match(r"\s*Aviso\b", tit_): r.append(("ERRO", f"título da aba deve começar com “Aviso · …”: “{tit_}”"))
+    if dur < 15 or dur > 75: r.append(("ERRO", f"duração fora da faixa do aviso (15 a 75 s): {round(dur)} s"))
+    if not re.match(r"\s*Aten[çc][ãa]o", cenas[0]["fala"]): r.append(("ERRO", "a 1ª fala deve chamar a atenção da turma (começar com “Atenção…”)"))
+    prof = len(usa.get("profW", set())) / max(1, n)
+    if prof < .5: r.append(("ERRO", f"o professor (em desenho) aparece em só {round(prof*100)}% das cenas (mínimo 50%): é ele quem dá o aviso"))
+    escrito = len(usa.get("palavra", set()) | usa.get("placaShow", set())) / max(1, n)
+    if escrito < .6: r.append(("ERRO", f"a mensagem principal aparece escrita na tela em só {round(escrito*100)}% das cenas (mínimo 60%): os computadores dos alunos não têm som"))
+    if not (usa.get("palavra", set()) | usa.get("confete", set())) & {n - 1}: r.append(("ERRO", "última cena sem fecho (frase final na tela ou comemoração)"))
+    if re.search(r"(outras? (turmas?|séries?)|no \d+º ano (você|vocês)|aviso de vocês é diferente)", fala, re.I): r.append(("ERRO", "🏝️ cada série é uma ilha: o aviso não compara com outras turmas/séries"))
+    if len(fala.split()) > 160: r.append(("AVISO", f"aviso longo ({len(fala.split())} palavras): recado bom é curto e direto"))
+    return r
 
 async def main(pastas):
     dic = dicionario()
