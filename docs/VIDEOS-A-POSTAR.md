@@ -7,9 +7,9 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 
 ## 🎬 Prontos, esperando postar
 - **⭐ Aula especial · Quem inventou a IA? (30/11/2026, avaliação de todas as séries a partir de 07/12):** prontos, verificador 0/0, com vinheta "AULA ESPECIAL".
-  - **9º ano** (10:27): ramo `aula-especial-ia`, pasta `ferramentas/video2d/especial-ia-9ano` (capítulos em `CAPITULOS.md`/`capitulos.json`). Voz Gemini Charon: US$ 0,42. **YouTube: falta subir** (id: _pendente_), Não listado, conteúdo para crianças, playlist "9º ano · Aulas especiais" (já criada).
-  - **8º ano** (7:30): ramo `aula-especial-ia-8ano`, pasta `ferramentas/video2d/especial-ia-8ano` (capítulos idem). Voz: US$ 0,36. **YouTube: falta subir** (id: _pendente_), playlist "8º ano · Aulas especiais" (já criada).
-  - Arquivos no computador de casa: `Downloads\Aulas-especiais-IA-SUBIR\` (os 2 MP4 + as vozes em zip, para não pagar de novo). O envio precisa do professor escolher os arquivos na tela do YouTube.
+  - **9º ano** (10:27): ramo `aula-especial-ia`, pasta `ferramentas/video2d/especial-ia-9ano` (capítulos em `CAPITULOS.md`/`capitulos.json`). Voz Gemini Charon: US$ 0,42. ✅ **No YouTube (30/11):** id **`XHfPyHCTfO4`** (https://youtu.be/XHfPyHCTfO4), Não listado, conteúdo para crianças, playlist "9º ano · Aulas especiais".
+  - **8º ano** (7:30): ramo `aula-especial-ia-8ano`, pasta `ferramentas/video2d/especial-ia-8ano` (capítulos idem). Voz: US$ 0,36. ✅ **No YouTube (30/11):** id **`AYEDPLsJXC0`** (https://youtu.be/AYEDPLsJXC0), Não listado, conteúdo para crianças, playlist "8º ano · Aulas especiais".
+  - Arquivos no computador de casa: `Downloads\Aulas-especiais-IA-SUBIR\` (os 2 MP4 + as vozes em zip, para não pagar de novo). Os dois subiram em 30/11.
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
 _(nenhum: em 18/11/2026 o professor revisou e aprovou todos; os privados viraram "Não listado")_
 
