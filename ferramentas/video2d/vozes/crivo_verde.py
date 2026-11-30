@@ -29,6 +29,18 @@ def protegidas():
     f = os.path.join(AQUI, "protegidas.txt")
     return {norm(l.strip()) for l in open(f, encoding="utf-8") if l.strip() and not l.startswith("#")} if os.path.exists(f) else set()
 
+_UN = {"zero": 0, "um": 1, "uma": 1, "dois": 2, "duas": 2, "tres": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10, "onze": 11, "doze": 12,
+       "treze": 13, "catorze": 14, "quatorze": 14, "quinze": 15, "dezesseis": 16, "dezessete": 17, "dezoito": 18, "dezenove": 19, "vinte": 20, "trinta": 30, "quarenta": 40,
+       "cinquenta": 50, "sessenta": 60, "setenta": 70, "oitenta": 80, "noventa": 90, "cem": 100, "cento": 100, "duzentos": 200, "trezentos": 300, "mil": 1000,
+       "xix": 19, "xx": 20, "xxi": 21}
+def numero(ws):
+    """valor de uma sequência que é SÓ número (por extenso, em algarismos ou romano do século); senão None"""
+    ws = [w for w in ws if w != "e"]
+    if not ws: return None
+    if len(ws) == 1 and ws[0].isdigit(): return int(ws[0])
+    if all(w in _UN for w in ws): return sum(_UN[w] for w in ws)
+    return None
+
 def inicio_de_frase(texto, pos):
     antes = re.sub(r"\[[^\]]*\]", "", texto[:pos]).rstrip()
     return not antes or antes[-1] in ".!?:…"
@@ -45,6 +57,7 @@ def classificar(fala, ouvido, gatilhos=(), prot=None):
         x, y = a[i1:i2], b[j1:j2]
         if set(x) | set(y) <= IGNORAR: continue                                         # artigos/preposições que a escuta come ou acrescenta: fica o texto do roteiro
         if "".join(x) == "".join(y): continue                                           # sigla soletrada × junta
+        if numero(x) is not None and numero(x) == numero(y): continue                    # "cem" × "100", "vinte e um" × "21" (29/11/2026)
         if op == "replace" and len(x) == len(y) and all(difflib.SequenceMatcher(None, p, q).ratio() > .7 for p, q in zip(x, y)) and not (set(x) | set(y)) & (NEGACAO | NUMEROS): continue   # grafia parecida: fica o texto do roteiro
         de, para = " ".join(w for w, _, _ in A[i1:i2]), " ".join(w for w, _, _ in B[j1:j2])
         motivo = None
