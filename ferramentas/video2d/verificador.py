@@ -85,6 +85,7 @@ def checar_quadro(ops, cena, t):
             if p["k"] != "s" or p["t"] != "cena" or p["a"] < .3: continue
             sb = p["b"]; sh = sb[3] - sb[1]
             if not (sb[0] <= cx <= sb[2] and sb[1] <= cy <= sb[3]): continue
+            if sb[0] <= b[0] and sb[2] >= b[2] and sb[1] <= b[1] and sb[3] >= b[3]: break  # fundo que cobre o texto inteiro (mesmo alto, como uma tela): o que está atrás dele não conta (29/11/2026)
             if area(sb) > .35 * W * H or sh > 3.6 * th or sh < .6 * th: continue
             if (sb[2] - sb[0]) < 1.2 * th: continue  # bolinha/ícone, não é fundo de texto
             sobra = max(sb[0] - b[0], b[2] - sb[2])
@@ -128,6 +129,8 @@ async def verificar(pg, pasta, dic, extra_ok):
     rel = []; nome = os.path.basename(pasta.rstrip("/"))
     await pg.goto("file://" + os.path.abspath(f"{pasta}/video.html")); await pg.wait_for_function("window.pronto===true")
     await pg.evaluate(EMBRULHA)
+    # 🎯 vídeo já narrado com sincronia fina (window.SYNC): confere com as durações reais da voz (29/11/2026)
+    if os.path.exists(f"{pasta}/voz/durs.json") and await pg.evaluate("!!(window.SYNC && window.SYNC.length)"): await pg.evaluate(f"definirDuracoes({open(f'{pasta}/voz/durs.json').read()})")
     info = await pg.evaluate("""(()=>{const a=[0];DUR.forEach(d=>a.push(a[a.length-1]+d));return {ini:a, cenas:CENAS.map(c=>({chip:c.chip||'', fala:c.fala||'', leg:c.legenda||'', sfx:(c.sfx||[]).length, src:c.draw.toString()}))}})()""")
     ini, cenas = info["ini"], info["cenas"]; n = len(cenas); extra = "extra" in nome
     rev = nome.startswith("rev-")   # 🚂 regra própria das partes da Revisão (aprovada pelo professor em 28/11/2026): parte curta, sem "Missão cumprida"; o resto do padrão vale igual
