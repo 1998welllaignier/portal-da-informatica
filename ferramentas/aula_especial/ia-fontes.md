@@ -25,3 +25,11 @@ Cada fato só entra no material depois de conferido aqui, com a fonte. Itens sem
 ## BNCC Computação (conferido em 2 fontes; confirmar no PDF oficial do Parecer CNE/CEB nº 2/2022)
 - 6º: EF06CO01, EF06CO09 · 7º: EF07CO03 · 8º: EF08CO11, EF08CO07 · 9º: EF09CO07, EF09CO10, EF09CO08 · todas: Competência geral 5 da BNCC.
 - A BNCC Computação não tem habilidade específica de IA nos anos finais: a aula entra como **atualidade** (decisão do professor, 29/11/2026).
+
+## ➕ Fatos novos da 🧭 Visita ao museu (30/11/2026, conversa 🏛️ Visita ao museu, ramo aula-especial-ia-leitura)
+| # | Fato | Status | Fonte |
+|---|---|---|---|
+| 18 | A Máquina Analítica receberia as ordens por cartões perfurados; o Science Museum guarda cartões feitos para ela | ✅ | Science Museum Group Collection ("Punched cards for Babbage's Analytical Engine", c. 1870) |
+| 19 | No exemplo do artigo de 1950, o juiz pede "Add 34957 to 70764" e a resposta vem depois de uns 30 s: "105621" (errada; o certo é 105 721). Turing parece sugerir que errar é um truque para enganar o juiz | ✅ | Artigo original (Mind, 1950; cópias de Princeton e da Univ. de Miami); IEEE Spectrum ("Why Alan Turing wanted AI to make mistakes") |
+| 20 | CAPTCHA = *Completely Automated Public Turing test to tell Computers and Humans Apart*; é um teste de Turing em que quem julga é o computador | ✅ | Communications of the ACM (von Ahn, Blum e Langford, 2004); NSF |
+| 21 | Licenças das fotos das vitrines: Máquina Analítica (Mrjohncummings, CC BY-SA 2.0) ✅ · Deep Blue (James the photographer, CC BY 2.0) ✅ · Mark I Perceptron (Marinha dos EUA, domínio público) ✅ · data center (PiDatacenters, CC BY-SA 4.0, já no portal) ✅ · Pilot ACE, Dartmouth, máquina Lisp CADR, celular ⏳ (falta abrir a página do arquivo no Wikimedia) | ✅/⏳ | Wikimedia Commons (páginas dos arquivos) |
