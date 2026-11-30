@@ -1,0 +1,7 @@
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/cenas/00.wav'
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/sil.wav'
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/cenas/01.wav'
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/sil.wav'
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/cenas/02.wav'
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/sil.wav'
+file '/home/claude/wt-8ano/ferramentas/video2d/aviso-ultima-semana/voz/cenas/03.wav'

@@ -1,0 +1,17 @@
+const CENAS = [
+ { chip: "📢 AVISO", fala: F0, sfx: [[.1, "sino"], [em(F0, "aviso"), "alerta"]],
+   draw(t, D) { const av = em(F0, "aviso"); g.save(); camera(t, [[0, 640, 330, .9], [av, 640, 360, 1.05]]); salaInfo(t); profW(lerp(-150, 640, out(cl(t / 1.4))), 600, 1.35, t, { braco: t > .9 ? -2.6 + Math.sin(t * 9) * .25 : -.3, fala: t > .3 && t < D - .8 }); calendario(1010, 400, .9, t, 1, 0); g.restore();
+     if (t > av) placaShow("📢 AVISO IMPORTANTE!", 640, 150, seg(t, av, av + .4), "#facc15"); } },
+ { chip: "📢 ÚLTIMA SEMANA", fala: F1, sfx: [[.1, "pop"], [em(F1, "última"), "ding"], [em(F1, "Depois"), "tec"], [em(F1, "ano"), "sino"]],
+   draw(t, D) { const ul = em(F1, "última"), de = em(F1, "Depois"), an = em(F1, "ano"); g.save(); camera(t, [[0, 880, 380, 1.05], [ul, 860, 390, 1.2], [de, 820, 380, 1.1]]); salaInfo(t); profW(640, 600, 1.35, t, { braco: -1.2, olhar: 1, fala: t < D - .8 }); calendario(1010, 400, .9, t, 1 + Math.floor(cl((t - ul) / 1.4) * 3), 0); g.restore();
+     if (t > ul && t < de) palavra("ÚLTIMA SEMANA DE INFORMÁTICA", 640, 150, seg(t, ul, ul + .4), 50);
+     if (t > de) { g.fillStyle = "rgba(10,16,36,.86)"; g.globalAlpha = seg(t, de, de + .4); rr(250, 100, 780, 120, 24); g.fill(); g.globalAlpha = 1; g.textAlign = "center"; g.fillStyle = "#fff"; g.font = `800 28px ${F}`; g.fillText("Depois desta semana, a Informática volta", 640, 150); if (t > an - .3) { g.fillStyle = AMAR; g.font = `900 36px ${F}`; g.fillText("SÓ NO ANO QUE VEM! 📅", 640, 196); } } } },
+ { chip: "📢 HOJE", fala: F2, sfx: [[.1, "whoosh"], [em(F2, "aula"), "pop"], [em(F2, "atividade"), "pop"], [em(F2, "calma"), "ding"], [em(F2, "atenção"), "ding"], [em(F2, "mostre"), "festa"]],
+   draw(t, D) { const au = em(F2, "aula"), at = em(F2, "atividade"), ca = em(F2, "calma"), ae = em(F2, "atenção"), mo = em(F2, "mostre"); g.save(); camera(t, [[0, 640, 360, 1]]); salaInfo(t); g.restore(); g.fillStyle = "rgba(10,16,36,.35)"; g.fillRect(0, 0, W, H);
+     palavra("HOJE É UM DIA ESPECIAL!", 640, 120, seg(t, 0, .4), 54); cartao(380, 320, seg(t, au, au + .4), "📘", "AULA NOVA", "#2563eb"); cartao(900, 320, seg(t, at, at + .4), "📝", "ATIVIDADE AVALIATIVA", "#dc2626");
+     profW(140, 690, .95, t, { braco: t > mo ? -2.7 : -1.4, fala: t < D - .8 });
+     [["🧘 Com calma", ca], ["👀 Com atenção", ae], ["💪 Mostre tudo o que você aprendeu", mo]].forEach(([txt, t0], i) => { const k = seg(t, t0, t0 + .4); if (k <= 0) return; g.save(); g.globalAlpha = k; g.font = `800 26px ${F}`; const w = g.measureText(txt).width + 40, y = 470 + i * 56; g.fillStyle = "rgba(10,16,36,.88)"; rr(640 - w / 2, y, w, 48, 14); g.fill(); g.fillStyle = AMAR; g.textAlign = "center"; g.fillText(txt, 640, y + 33); g.restore(); }); } },
+ { chip: "📢 ATÉ O ANO QUE VEM", fala: F3, sfx: [[.1, "pop"], [em(F3, "férias"), "festa"], [em(F3, "missões"), "sino"]],
+   draw(t, D) { const fe = em(F3, "férias"), mi = em(F3, "missões"); g.save(); camera(t, [[0, 640, 360, 1], [fe, 760, 380, 1.08], [D, 640, 360, .95]]); salaInfo(t); profW(560, 600, 1.35, t, { braco: -2.6 + Math.sin(t * 9) * .3, bracoE: t > mi ? 2.6 : .3, fala: t < D - 1.2 }); calendario(1010, 400, .9, t, 5, seg(t, fe - .6, fe + .2)); g.restore();
+     if (t > fe && t < mi) { emo("🏖️", 230, 300, 90 * back(seg(t, fe, fe + .4))); palavra("BOAS FÉRIAS!", 640, 150, seg(t, fe, fe + .4), 60); } if (t > mi) { palavra("ATÉ O ANO QUE VEM!", 640, 150, seg(t, mi, mi + .4), 56); confete(t, mi); } } }
+];

@@ -1,0 +1,38 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-2c4d4874b7.mp3",
+  "segundos": 3.36,
+  "pal_por_s": 1.79,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Atenção, turma! Tenho um aviso importante."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-71d9c0d812.mp3",
+  "segundos": 9.55,
+  "pal_por_s": 2.51,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Esta é a última semana de aulas de Informática deste ano. [animado] Depois desta semana, as aulas de Informática voltam só no ano que vem."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-d5df967a1f.mp3",
+  "segundos": 9.84,
+  "pal_por_s": 2.64,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] E hoje é um dia especial: tem aula nova e tem atividade avaliativa. Então, faça com calma, com atenção, e mostre tudo o que você aprendeu."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-6c72b2095a.mp3",
+  "segundos": 11.04,
+  "pal_por_s": 2.17,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Foi muito bom aprender junto com vocês este ano. Boas férias, descansem bastante, e no ano que vem tem missões novas esperando por vocês!"
+ }
+]

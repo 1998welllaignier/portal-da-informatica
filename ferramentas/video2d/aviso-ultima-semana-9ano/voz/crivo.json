@@ -1,0 +1,47 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-1875c5bb11.mp3",
+  "segundos": 5.47,
+  "pal_por_s": 2.38,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Atenção, nono ano! Esta é a nossa última semana de aulas de Informática."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-901a8bff7b.mp3",
+  "segundos": 6.31,
+  "pal_por_s": 2.22,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] E, para vocês, ela é ainda mais especial: é a última do Ensino Fundamental."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-b83fbc1bf3.mp3",
+  "segundos": 7.32,
+  "pal_por_s": 2.05,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Hoje tem aula especial e tem atividade avaliativa, então mostrem tudo o que vocês aprenderam."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-a52be666c4.mp3",
+  "segundos": 10.7,
+  "pal_por_s": 2.15,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Foi muito bom estar com vocês, ver cada um crescer, aprender e ajudar os colegas. Vocês vão levar a tecnologia para onde forem."
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-156ef1a77a.mp3",
+  "segundos": 6.79,
+  "pal_por_s": 1.18,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Obrigado por tudo. E agora, rumo à formatura!"
+ }
+]
