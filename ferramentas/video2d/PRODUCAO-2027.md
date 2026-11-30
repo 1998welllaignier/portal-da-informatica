@@ -17,6 +17,8 @@
 **Gasto Gemini até agora:** US$ 1,12 (vozes/custos.csv).
 
 Ordem: por bimestre; 5º ano fica de fora (acompanha a turma da sala).
+🎙️ **Ordem (regra de 29/11/2026): primeiro a voz, depois a montagem** — o crivo verde pode ajustar palavrinhas no texto e na legenda, então montagem, verificador final e conferência de quadros só depois da voz aprovada (ver docs/PADRAO-VIDEOS-2D.md).
+
 Fluxo: `cenas.js` → `novo_video.py` → `prever.py` → narração no ChatGPT (HeyGen, voz Murilo) → `voz_link.txt` → baixar MP3 → `finalizar.py` → `verificar_legenda.py` → revisão do professor → YouTube (privado → não listado).
 
 ⛔ 25/11/2026 (18h): a franquia mensal gratuita de voz do HeyGen acabou (7º M7 em diante). Esperando a decisão do professor (plano pago, outra voz ou esperar o mês virar).
