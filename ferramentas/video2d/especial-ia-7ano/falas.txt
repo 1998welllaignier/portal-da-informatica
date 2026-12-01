@@ -30,6 +30,8 @@ E, nos últimos anos, chegam os assistentes de inteligência artificial que conv
 
 Última placa: um robô inventou a inteligência artificial? Mito! Ela foi construída por muita gente, de vários países, em mais de cento e oitenta anos. Não existe um inventor. Existe uma turma.
 
+Agora, olha o peito do Cronobô. Cada peça é uma parte da inteligência artificial que a gente usa hoje. O programa de Ada Lovelace: até hoje, toda inteligência artificial é um programa, uma lista de ordens. O neurônio artificial: as inteligências artificiais de agora juntam milhões deles, ligados como uma rede. A pergunta de Turing: até hoje a gente testa se a máquina conversa como gente. O nome, de 1956, que deu nome a essa área. Os exemplos: é assim que ela aprende até hoje, errando, ajustando e tentando de novo. O xadrez: mostrou que o computador consegue calcular muito rápido. As fotos: sem muitos exemplos, a máquina não aprende a enxergar. E a conversa, que junta tudo isso nos assistentes de hoje. Oito peças, oito ideias, de pessoas diferentes. Juntas, elas montaram a inteligência artificial que existe hoje.
+
 Onde eu uso isso? No vídeo que aparece recomendado para você, no celular que abre com o seu rosto, no tradutor, no corretor do teclado e no mapa que desvia do trânsito. Ah, e atenção: a inteligência artificial também erra. Por isso, antes de acreditar, confira.
 
 O museu abre, e a linha do tempo está de pé. E a próxima placa dessa história pode ter o seu nome.

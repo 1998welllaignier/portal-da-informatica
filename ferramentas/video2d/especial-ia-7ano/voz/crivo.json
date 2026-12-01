@@ -145,27 +145,36 @@
  },
  {
   "cena": 16,
-  "arquivo": "16-b7effe9f6a.mp3",
-  "segundos": 19.68,
-  "pal_por_s": 2.34,
+  "arquivo": "16-dc005162d9.mp3",
+  "segundos": 57.24,
+  "pal_por_s": 2.43,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Agora, olha o peito do Cronobô. Cada peça é uma parte da inteligência artificial que a gente usa hoje. O programa de Ada Lovelace: até hoje, toda inteligência artificial é um programa, uma lista de ordens. O neurônio artificial: as inteligências artificiais de agora juntam milhões deles, ligados como uma rede. A pergunta de Turing: até hoje a gente testa se a máquina conversa como gente. O nome, de 1956, que deu nome a essa área. Os exemplos: é assim que ela aprende até hoje, errando, ajustando e tentando de novo. O xadrez: mostrou que o computador consegue calcular muito rápido. As fotos: sem muitos exemplos, a máquina não aprende a enxergar. E a conversa, que junta tudo isso nos assistentes de hoje. Oito peças, oito ideias, de pessoas diferentes. Juntas, elas montaram a inteligência artificial que existe hoje."
+ },
+ {
+  "cena": 17,
+  "arquivo": "17-b7effe9f6a.mp3",
+  "segundos": 19.99,
+  "pal_por_s": 2.3,
   "crivo": "ok",
   "dif": [],
   "texto": "[animado] Onde eu uso isso? No vídeo que aparece recomendado para você, no celular que abre com o seu rosto, no tradutor, no corretor do teclado e no mapa que desvia do trânsito. Ah, e atenção: a inteligência artificial também erra. Por isso, antes de acreditar, confira."
  },
  {
-  "cena": 17,
-  "arquivo": "17-56756bee91.mp3",
-  "segundos": 7.22,
-  "pal_por_s": 3.05,
+  "cena": 18,
+  "arquivo": "18-56756bee91.mp3",
+  "segundos": 8.23,
+  "pal_por_s": 2.67,
   "crivo": "ok",
   "dif": [],
   "texto": "[explicando] O museu abre, e a linha do tempo está de pé. E a próxima placa dessa história pode ter o seu nome."
  },
  {
-  "cena": 18,
-  "arquivo": "18-3b511f044c.mp3",
-  "segundos": 4.2,
-  "pal_por_s": 1.67,
+  "cena": 19,
+  "arquivo": "19-3b511f044c.mp3",
+  "segundos": 4.44,
+  "pal_por_s": 1.58,
   "crivo": "ok",
   "dif": [],
   "texto": "[animado] E você: mito ou verdade? Missão cumprida!"
