@@ -1,0 +1,155 @@
+[
+ {
+  "cena": 0,
+  "arquivo": "00-691dde46e7.mp3",
+  "segundos": 7.51,
+  "pal_por_s": 1.73,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Quem inventou a inteligência artificial? Prepare-se: essa resposta vai virar uma aventura."
+ },
+ {
+  "cena": 1,
+  "arquivo": "01-0cb9562ae5.mp3",
+  "segundos": 9.6,
+  "pal_por_s": 1.98,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[suspense] Meia-noite no Museu da Inteligência Artificial. Na vitrine, um robô acorda. [animado] É o Cronobô, o robô do tempo."
+ },
+ {
+  "cena": 2,
+  "arquivo": "02-04ca0c968d.mp3",
+  "segundos": 10.75,
+  "pal_por_s": 2.33,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Mas, ao sair da vitrine… ops! Ele tropeça, e as oito peças do peito dele voam longe! Sem elas, o Cronobô não consegue nem falar."
+ },
+ {
+  "cena": 3,
+  "arquivo": "03-6f20ed7442.mp3",
+  "segundos": 9.02,
+  "pal_por_s": 2.55,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Cada peça caiu numa época diferente, atrás de uma porta do tempo. [suspense] Será que ele consegue achar todas antes de o museu abrir?"
+ },
+ {
+  "cena": 4,
+  "arquivo": "04-117857cddc.mp3",
+  "segundos": 20.76,
+  "pal_por_s": 1.83,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Primeira porta: Londres, 1843. Ada Lovelace escreve as ordens para uma máquina de engrenagens. É o primeiro programa de computador! Programa é uma lista de ordens em sequência, igualzinha a uma receita de bolo: primeiro isso, depois aquilo."
+ },
+ {
+  "cena": 5,
+  "arquivo": "05-ff7aaf9f98.mp3",
+  "segundos": 13.7,
+  "pal_por_s": 1.61,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Segunda porta: 1943. [suspense] Dois cientistas desenham um neurônio artificial, uma peça que funciona como um interruptor: chegou sinal suficiente? [explicando] A luz acende!"
+ },
+ {
+  "cena": 6,
+  "arquivo": "06-9beff76999.mp3",
+  "segundos": 10.51,
+  "pal_por_s": 1.62,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Terceira porta: 1950. [suspense] Alan Turing faz uma pergunta que ninguém esquece: será que as máquinas podem pensar?"
+ },
+ {
+  "cena": 7,
+  "arquivo": "07-496c703ede.mp3",
+  "segundos": 18.67,
+  "pal_por_s": 1.61,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Quarta porta: 1956. Cientistas dão um nome para essa ideia, em inglês: Artificial Intelligence. Em português, inteligência artificial: computadores fazendo coisas que pareciam só de gente, como aprender e decidir."
+ },
+ {
+  "cena": 8,
+  "arquivo": "08-0a2f33957d.mp3",
+  "segundos": 14.52,
+  "pal_por_s": 1.79,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Quinta porta: 1958. Uma máquina que aprende com exemplos! [suspense] Errou? [explicando] Tenta de novo, um pouco diferente. [suspense] Acertou? [explicando] Guarda. Igual a você aprendendo a andar de bicicleta."
+ },
+ {
+  "cena": 9,
+  "arquivo": "09-817a1d319f.mp3",
+  "segundos": 14.88,
+  "pal_por_s": 2.02,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] De repente, cai neve no museu! É o inverno da inteligência artificial: um tempo em que quase ninguém acreditou nessa ideia. Mas alguns cientistas não desistiram… e a luz voltou!"
+ },
+ {
+  "cena": 10,
+  "arquivo": "10-8bbb28f74d.mp3",
+  "segundos": 12.38,
+  "pal_por_s": 1.78,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Sexta porta: 1997. Um computador gigante, o Deep Blue, vence o campeão mundial de xadrez! Ele calculava milhões de jogadas por segundo."
+ },
+ {
+  "cena": 11,
+  "arquivo": "11-0a8957ffee.mp3",
+  "segundos": 14.06,
+  "pal_por_s": 2.28,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Sétima porta: a professora Fei-Fei Li junta milhões de fotos com nome, para os computadores aprenderem a enxergar. [surpresa] Depois de ver muitos exemplos, a máquina olha e diz: é um gato!"
+ },
+ {
+  "cena": 12,
+  "arquivo": "12-f04261cbde.mp3",
+  "segundos": 9.86,
+  "pal_por_s": 2.13,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Oitava porta: os dias de hoje, com assistentes que conversam com a gente. A última peça encaixa e… o Cronobô fala!"
+ },
+ {
+  "cena": 13,
+  "arquivo": "13-85c4f67f6e.mp3",
+  "segundos": 14.78,
+  "pal_por_s": 2.16,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] Agora ele entende: cada peça veio de uma pessoa diferente, em uma época diferente. A inteligência artificial não foi inventada por uma pessoa só. Foi uma turma, em mais de cento e oitenta anos!"
+ },
+ {
+  "cena": 14,
+  "arquivo": "14-7da3b39525.mp3",
+  "segundos": 16.34,
+  "pal_por_s": 2.39,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] E onde você usa isso? No vídeo que aparece recomendado, no celular que abre com o seu rosto, no tradutor e no corretor do teclado. Mas cuidado: a inteligência artificial também erra! Ela ajuda, mas quem confere é você."
+ },
+ {
+  "cena": 15,
+  "arquivo": "15-06eafee24f.mp3",
+  "segundos": 12.72,
+  "pal_por_s": 2.04,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[explicando] O museu abre, e o Cronobô está inteiro de novo. Mas olha: ainda tem um espaço vazio no peito dele. A próxima peça pode ser sua!"
+ },
+ {
+  "cena": 16,
+  "arquivo": "16-b9f66cf965.mp3",
+  "segundos": 1.75,
+  "pal_por_s": 1.14,
+  "crivo": "ok",
+  "dif": [],
+  "texto": "[animado] Missão cumprida!"
+ }
+]
