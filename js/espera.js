@@ -551,13 +551,18 @@
       ["dupla", "🔁 Mesma dupla", [["metade", "Cheio nas 3 primeiras, depois metade"], ["livre", "Sem limite"]]],
       ["ppt", "✊ Pedra, papel e tesoura", [[3, "Melhor de 3"], [5, "Melhor de 5"]]],
       ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
-      ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]]];
+      ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]],
+      // 🖥️ Monte o PC (05/12/2026): dificuldade e onde vale (o liga/desliga fica na linha própria, logo abaixo das mesas abertas)
+      ["mpcDif", "🖥️ Monte o PC: dificuldade", [["facil", "Fácil (7 ou 8 peças, sem pegadinhas, o lugar certo brilha, 5 min)"], ["normal", "Normal (+2 pegadinhas, 4 min)"], ["dificil", "Difícil (+ pasta térmica, 3 pegadinhas, 3 min)"]]],
+      ["mpcOnde", "🧪 Monte o PC: em quais turmas", [["todas", "Todas as turmas"], ["teste", "Só na 🧪 turma de teste"]]]];
     const gavetasPraca = () => { if (!carteiro || !P.juntos || !P.praca) return ""; const c = pracaCfg(), pd = P.juntos.CFG_PADRAO, M = P.praca.MESAS;
       const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
       const nAt = carteiro.mesas().filter(m => !m.fim).length;
       return gav("praca", "🎲 Praça das Mesas", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
           `<p class="ajuda">Jogos com os colegas (mesas de dupla). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas.</p>${linha(OPC[0])}${linha(OPC[1])}
-          <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
+          <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2, 8).map(linha).join("")}
+          <div class="es-pc-lin"><span>🖥️ Monte o PC (em dupla, cooperativo)</span><button type="button" class="es-pc-op${c.jogos.montepc ? " on" : ""}" data-pjv="1">Ligado ⭐</button><button type="button" class="es-pc-op${c.jogos.montepc ? "" : " on"}" data-pjv="0">Desligado</button></div>${OPC.slice(8).map(linha).join("")}
+          ${c.jogos.montepc && c.mpcOnde === "teste" ? `<p class="ajuda">🧪 O Monte o PC só aparece na turma de teste (${esc(((P.catalogo && P.catalogo.series) || []).flatMap(x => x.turmas || []).filter(x => x.teste).map(x => x.nome).join(", ") || "nenhuma")}). Nas turmas de verdade, a mesa fica escondida.</p>` : ""}`)
         + gav("mesas", "📡 Mesas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
     const pintarMesas = () => { const b = box.querySelector(".es-mesas-in"); if (!b || !carteiro) return; const ms = carteiro.mesas(), at = ms.filter(m => !m.fim), M = (P.praca && P.praca.MESAS) || [];
       const n = box.querySelector(".es-mesas-n"); if (n) n.textContent = at.length;
@@ -594,6 +599,8 @@
         if ((m.vid && !/^[\w-]{11}$/.test(m.vid)) || (m.vid9 && !/^[\w-]{11}$/.test(m.vid9))) return P.toast && P.toast("O código do vídeo do YouTube tem 11 letras (ex.: GWDywagN63s).");
         avS.disabled = true; salvarAviso(m).then(() => P.toast && P.toast("📢 Aviso da semana: textos salvos")); };
       const avV = box.querySelector(".es-av-volta"); if (avV) avV.onclick = () => { avV.disabled = true; hRef.set({ avisoEm: 0 }, { merge: true }).catch(() => {}); };
+      box.querySelectorAll("[data-pjv]").forEach(b => b.onclick = () => { const c = pracaCfg(), j = Object.assign({}, c.jogos, { montepc: b.dataset.pjv === "1" }); b.disabled = true;
+        salvarPraca({ jogos: j }).then(() => P.toast && P.toast("🖥️ Monte o PC: " + (j.montepc ? "ligado" : "desligado"))); });
       box.querySelectorAll("[data-pj]").forEach(b => b.onclick = () => { const c = pracaCfg(), j = Object.assign({}, c.jogos, { [b.dataset.pj]: !c.jogos[b.dataset.pj] }); b.disabled = true; salvarPraca({ jogos: j }); });
       // os botões de sempre (agora dentro das gavetas)
       const bl0 = box.querySelector(".es-sala-liga"); if (bl0 && !bl0.onclick) bl0.onclick = async () => { bl0.disabled = true; try { await carteiro.ligar(!salaLiga); salaLiga = !salaLiga; P.toast && P.toast(salaLiga ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } catch (e) { P.toast && P.toast("Não deu: " + (e.message || e)); } desenhar(); };
