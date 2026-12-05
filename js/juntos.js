@@ -26,7 +26,8 @@
   const JOGOS = {
     velha: { nome: "Jogo da velha", ic: "⭕❌", cel: 9 },
     lig4: { nome: "Lig 4", ic: "🔴🟡", cel: 42 },
-    ppt: { nome: "Pedra, papel e tesoura", ic: "✊✋✌️" }
+    ppt: { nome: "Pedra, papel e tesoura", ic: "✊✋✌️" },
+    montepc: { nome: "Monte o PC", ic: "🖥️", coop: true }   // 🖥️ cooperativo (05/12/2026): regras e tela em js/montepc.js
   };
   const LINHAS3 = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
   function venceuVelha(t) { for (const l of LINHAS3) if (t[l[0]] && t[l[0]] === t[l[1]] && t[l[1]] === t[l[2]]) return { v: t[l[0]], l }; return null; }
@@ -37,7 +38,9 @@
   const PPT_GANHA = { pedra: "tesoura", tesoura: "papel", papel: "pedra" };
   // pontos de cada fim (venceu · empate · jogou até o fim), escolhidos no painel
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
-  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto" };
+  // 🖥️ Monte o PC (05/12/2026): ligado ⭐ · dificuldade normal ⭐ · onde: 🧪 "teste" = só na turma de teste (padrão de fábrica DURANTE o teste ao vivo,
+  //    combinado com o professor; quando ele aprovar o jogo, o padrão passa a ser "todas")
+  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true, montepc: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", mpcDif: "normal", mpcOnde: "teste" };
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
   const ESPERA_CONVITE = 30000, MAX_CONVITES_MIN = 3, RECUSAS_BLOQUEIO = 2, AUSENCIAS_FIM = 3, PARES_CHEIOS = 3;
 
@@ -99,6 +102,7 @@
       m.na = nomeDe(m.a); m.nb = nomeDe(m.b);
       if (jogo === "velha") m.tab = Array(9).fill(0);
       else if (jogo === "lig4") m.tab = Array(42).fill(0);
+      else if (jogo === "montepc") P.montepc.nova(m, r.cfg.mpcDif);
       else { m.vez = null; m.rod = 1; m.placar = { [m.a]: 0, [m.b]: 0 }; m.alvo = Math.ceil((r.cfg.ppt === 5 ? 5 : 3) / 2); m.feito = {}; r.esc[pid] = {}; }
       m.perde[m.a] = 0; m.perde[m.b] = 0;
       estado.partidas[pid] = m; [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; });
@@ -110,19 +114,34 @@
     function fecharMesa(m, venc, mot) {
       if (m.fim) return; const r = estado.pr, [pv, pe, pf] = PONTOS[r.cfg.pts] || PONTOS["532"], k = par(m.a, m.b), ja = r.pares[k] || 0;
       const meia = r.cfg.dupla === "metade" && ja >= PARES_CHEIOS, aj = v => meia ? Math.round(v / 2) : v, pts = {};
-      if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
+      let fica = null;
+      if (m.jogo === "montepc") {   // 🖥️ cooperativo: os dois ganham juntos (PC ligado 5 · tempo acabou com metade ou mais 3 · senão 2; quem desistiu ou saiu 0)
+        const mon = P.montepc.montadas(m);
+        if (mot === "ligou") { pts[m.a] = pts[m.b] = aj(pv); r.vit[m.a] = (r.vit[m.a] || 0) + 1; r.vit[m.b] = (r.vit[m.b] || 0) + 1; }
+        else if (mot === "tempo") pts[m.a] = pts[m.b] = aj(mon * 2 >= m.nec ? pe : pf);
+        else if (!venc) pts[m.a] = pts[m.b] = aj(pf);
+        else { fica = venc; pts[venc] = aj(pf); pts[venc === m.a ? m.b : m.a] = 0; }
+        venc = null;
+      }
+      else if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
       else if (!venc) { pts[m.a] = aj(pe); pts[m.b] = aj(pe); }
       else { const perd = venc === m.a ? m.b : m.a; pts[venc] = aj(pv); pts[perd] = mot === "desistiu" || mot === "ausente" || mot === "saiu" ? 0 : aj(pf); }
       if (venc && !["encerrada", "largada"].includes(mot)) r.vit[venc] = (r.vit[venc] || 0) + 1;
       [m.a, m.b].forEach(id => { r.jog[id] = (r.jog[id] || 0) + 1; }); r.pares[k] = ja + 1;
-      m.fim = { venc: venc || null, mot, pts, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === PARES_CHEIOS, em: Date.now() }; m.vez = null; m.rev = {};
+      m.fim = { venc: venc || null, fica, mot, pts, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === PARES_CHEIOS, em: Date.now() }; m.vez = null; m.rev = {};
       delete r.esc[m.id];
-      evento({ ac: "pfim", de: venc || m.a, para: venc ? (venc === m.a ? m.b : m.a) : m.b, jogo: m.jogo, nome: venc ? nomeDe(venc) : m.na, dados: { pid: m.id, venc: venc || null, mot, pts, nb: m.nb } });
+      evento({ ac: "pfim", de: venc || m.a, para: venc ? (venc === m.a ? m.b : m.a) : m.b, jogo: m.jogo, nome: venc ? nomeDe(venc) : m.na, dados: Object.assign({ pid: m.id, venc: venc || null, mot, pts, nb: m.nb }, m.jogo === "montepc" ? { mon: P.montepc.montadas(m), nec: m.nec, enc: m.enc } : {}) });
     }
     function jogar(m, de, mv) {
       const r = estado.pr, outro = de === m.a ? m.b : m.a, k = de === m.a ? 1 : 2;
       if (m.jogo === "ppt") { if (!PPT_GANHA[mv] || m.feito[de]) return false; r.esc[m.id] = r.esc[m.id] || {}; r.esc[m.id][de] = mv; m.feito[de] = 1; m.perde[de] = 0; resolverPpt(m); return true; }
       if (m.vez !== de) return false;
+      if (m.jogo === "montepc") {   // 🖥️ a jogada é conferida pelas regras de js/montepc.js; certa ou errada, a vez passa
+        const res = P.montepc.conferir(m, de, mv && typeof mv === "object" ? mv : {}); if (!res) return false;
+        m.perde[de] = 0; m.pulou = null;
+        if (P.montepc.aplicar(m, de, mv, res)) { fecharMesa(m, null, "ligou"); return true; }
+        m.vez = P.montepc.proxVez(m, de); m.prazo = Date.now() + r.cfg.tempo * 1000; return true;
+      }
       if (m.jogo === "velha") { const i = +mv; if (!(i >= 0 && i < 9) || m.tab[i]) return false; m.tab[i] = k; m.ult = i; }
       else { const c = +mv; if (!(c >= 0 && c < 7)) return false; let rr = -1; for (let y = 5; y >= 0; y--) if (!m.tab[y * 7 + c]) { rr = y; break; } if (rr < 0) return false; m.tab[rr * 7 + c] = k; m.ult = rr * 7 + c; }
       m.perde[de] = 0;
@@ -150,22 +169,25 @@
     // ⏱️ o relógio do servidor: quem não joga a tempo perde a vez; 3 vezes seguidas = sai da mesa (o colega vence)
     function tick() {
       if (!estado) return; const agora = Date.now(), r = estado.pr; let mudou = false;
-      Object.values(estado.partidas).forEach(m => { if (m.fim || !m.prazo || agora < m.prazo) return; mudou = true;
+      Object.values(estado.partidas).forEach(m => { if (!m.fim && m.jogo === "montepc" && m.fimEm && agora >= m.fimEm) { mudou = true; return fecharMesa(m, null, "tempo"); }   // ⏰ tempo da bancada
+        if (m.fim || !m.prazo || agora < m.prazo) return; mudou = true;
         if (m.jogo === "ppt") return resolverPpt(m, true);
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
         if (m.perde[m.vez] >= AUSENCIAS_FIM) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
-        m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agora + r.cfg.tempo * 1000; });
+        m.pulou = m.vez; m.vez = m.jogo === "montepc" ? P.montepc.proxVez(m, m.vez) : m.vez === m.a ? m.b : m.a; m.prazo = agora + r.cfg.tempo * 1000; });
       Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > ESPERA_CONVITE) { delete r.conv[de]; mudou = true; } });
       Object.values(estado.partidas).forEach(m => { if (m.fim && m.rev && Object.keys(m.rev).length && agora - m.fim.em > 60000) { m.rev = {}; mudou = true; } });
       if (mudou || (r.cfg.liga && agora - vivoPub > 60000)) publicar();
     }
     const ligarRelogio = () => { if (!relogio) relogio = setInterval(() => { try { tick(); } catch (e) { console.warn("praça relógio", e); } }, 1000); };
+    // a mesa está aberta? (o 🖥️ Monte o PC ainda confere se vale para esta turma: todas ou só a 🧪 turma de teste)
+    const jogoAberto = jogo => !!(estado.pr.cfg.jogos[jogo] && (jogo !== "montepc" || (P.montepc && P.montepc.liberado(estado.pr.cfg, turmaId))));
     const podeJogar = id => { const q = estado.pr.quem[id], c = estado.pr.cfg; return !!(q && q.st && c.liga && estado.liga && (c.onde === "ambos" || c.onde === q.onde)); };
     // a praça de cada pedido: devolve true quando o pedido era da praça (e já foi tratado aqui)
     function pedidoPraca(de, it) {
       const r = estado.pr, jogo = it.jogo, dd = it.dados || {};
       if (it.ac === "convite" && JOGOS[jogo]) {
-        if (!podeJogar(de) || !podeJogar(it.para) || !r.cfg.jogos[jogo] || ativa(de) || ativa(it.para)) return true;
+        if (!podeJogar(de) || !podeJogar(it.para) || !jogoAberto(jogo) || ativa(de) || ativa(it.para)) return true;
         if ((r.quem[it.para] || {}).st === "dnd") return true;                          // 🔕 "não quero convites agora"
         if (r.conv[de] && Date.now() - r.conv[de].em < ESPERA_CONVITE) return true;     // 1 convite esperando por vez
         const ult = (r.convEm[de] || []).filter(t => Date.now() - t < 60000); if (ult.length >= MAX_CONVITES_MIN) return true;   // 3 por minuto
@@ -176,7 +198,7 @@
       }
       if (it.ac === "aceita" && JOGOS[jogo]) {
         const c = r.conv[it.para]; if (!c || c.para !== de || c.jogo !== jogo || Date.now() - c.em > ESPERA_CONVITE + 3000) return true;
-        if (!podeJogar(de) || !podeJogar(it.para) || ativa(de) || ativa(it.para) || !r.cfg.jogos[jogo]) { delete r.conv[it.para]; return true; }
+        if (!podeJogar(de) || !podeJogar(it.para) || ativa(de) || ativa(it.para) || !jogoAberto(jogo)) { delete r.conv[it.para]; return true; }
         abrirMesa(jogo, it.para, de); return true;
       }
       if (it.ac === "recusa" && JOGOS[jogo]) {
@@ -184,7 +206,7 @@
         evento({ ac: "recusa", de, para: it.para, jogo, nome: nomeDe(de) }); return true;
       }
       if (it.ac === "fila" && JOGOS[jogo]) {
-        if (!podeJogar(de) || ativa(de) || !r.cfg.jogos[jogo]) return true;
+        if (!podeJogar(de) || ativa(de) || !jogoAberto(jogo)) return true;
         const outro = r.espera[jogo];
         if (outro && outro !== de && podeJogar(outro) && !ativa(outro) && (r.quem[outro] || {}).st) { delete r.espera[jogo]; abrirMesa(jogo, outro, de); }
         else { Object.keys(r.espera).forEach(j => { if (r.espera[j] === de) delete r.espera[j]; }); r.espera[jogo] = de; }
@@ -194,8 +216,9 @@
       if (it.ac === "revanche" && JOGOS[jogo]) {
         const m = estado.partidas[dd.pid]; if (!m || !m.fim || (m.a !== de && m.b !== de) || Date.now() - m.fim.em > 60000) return true;
         m.rev = m.rev || {}; m.rev[de] = 1; const outro = de === m.a ? m.b : m.a;
-        if (m.rev[outro] && podeJogar(de) && podeJogar(outro) && !ativa(de) && !ativa(outro) && r.cfg.jogos[m.jogo]) { m.rev = {}; const n = abrirMesa(m.jogo, de, outro);
-          if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.jogo === "ppt" ? null : n.a; }   // na revanche, começa quem não começou
+        if (m.rev[outro] && podeJogar(de) && podeJogar(outro) && !ativa(de) && !ativa(outro) && jogoAberto(m.jogo)) { m.rev = {}; const n = abrirMesa(m.jogo, de, outro);
+          if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.jogo === "ppt" ? null : n.a;
+            if (n.jogo === "montepc") { const ga = n.mao[n.b].find(p => n.it[p] === "gabinete"); if (ga) { n.mao[n.b] = n.mao[n.b].filter(p => p !== ga); n.mao[n.a].unshift(ga); } } }   // na revanche, começa quem não começou
         }
         return true;
       }
