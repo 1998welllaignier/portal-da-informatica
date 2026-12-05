@@ -39,7 +39,16 @@ deixou a ordem a critério do Claude ("sigo o que você achar melhor").
 
 ## Etapa 3: o resto dos jogos de dupla
 - Memória, damas e batalha naval.
-- Os cooperativos: mensagem secreta, quiz da dupla, revezamento, monte o PC e pixel art.
+- Os cooperativos: mensagem secreta, quiz da dupla, revezamento, ~~monte o PC~~ (✅ feito, abaixo) e pixel art.
+
+### 🖥️ Monte o PC (05/12/2026, branch `jogo-monte-o-pc-claude`, em teste) — o 1º cooperativo
+- **Como encaixa na praça:** é uma mesa a mais das 🪑 Mesinhas (`MESAS` em `js/praca.js`, `JOGOS.montepc` com `coop: true` em `js/juntos.js`); aparece no filtro 🤝 Juntos. Convite, fila, tempo de cada vez, 3 vezes sem jogar = sai, 🏳️ Desistir, figurinhas, 🔁 Revanche e projetor são os de sempre.
+- **Regras e tela:** `js/montepc.js` (`P.montepc`): `nova` (sorteia a encomenda e divide as mãos; quem começa recebe o gabinete), `conferir` (a jogada `{t:"por",p,l}` · `{t:"devolver",p}` · `{t:"passar"}`), `aplicar`, `proxVez` (se a mão do colega está vazia, continua com quem tem peças), `pintar` (bancada, mãos, ficha, arrastar), `fim` e `mini` (projetor).
+- **Estado da mesa** (em `config/juntos_<turma>.partidas`, público, sem segredo): `enc`, `dif`, `it` (peça → tipo), `mao` (aluno → peças), `pc` (tipo → peça montada), `cx` (caixa de devolução), `nec`, `erros`, `ok`, `msg` (a última jogada explicada), `fimEm` (⏰ tempo da bancada).
+- **Servidor:** a jogada certa ou errada passa a vez; ⏰ o relógio do painel fecha a mesa com `mot: "tempo"`; PC completo fecha com `mot: "ligou"`. Pontos no `fecharMesa` (ramo cooperativo): ligou 5·5, tempo 3·3 (metade ou mais) ou 2·2, encerrada 2·2, desistiu/saiu/ausente 0 para quem saiu e 2 para quem ficou (`fim.fica`); o "vencedor" fica `null`. Ligou conta 1 vitória para os dois no projetor.
+- **Controles** (`config/geral.praca`): `jogos.montepc` (⭐ ligado), `mpcDif` (`facil` · `normal` ⭐ · `dificil`), `mpcOnde` (`todas` · `teste` = só turmas com `teste: true` no catálogo; ⭐ "teste" de fábrica durante o teste ao vivo).
+- **Dificuldade:** fácil = só as peças da encomenda (7 ou 8), sem pegadinhas, o lugar certo brilha, 5 min · normal = + 2 pegadinhas, 4 min · difícil = + pasta térmica + 3 pegadinhas, 3 min.
+- **Teste:** `roteiro-montepc.js` (`SIM_TURMA=9T`; `turma.js` agora aceita a turma simulada pela variável, padrão 9A).
 
 ## Etapa 4: grupo e turma toda
 - Dominó e ludo.

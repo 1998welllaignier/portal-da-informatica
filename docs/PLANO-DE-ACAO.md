@@ -34,6 +34,8 @@
 **Junto:** 📅 Minha semana mostra a aula remarcada (📆 "remarcada (era seg 30/11)" e horário novo no dia novo; "📆 foi para sex 04/12" apagadinho no dia antigo).
 
 ## 🚧 TRABALHOS EM ANDAMENTO EM PARALELO (para as conversas não se atrapalharem) — 29/11/2026, 22h
+- **🖥️ Monte o PC** (05/12/2026, desafio do professor, branch `jogo-monte-o-pc-claude`, **fora da main**): jogo cooperativo da 🎲 Praça das Mesas pronto e testado na branch. Só vai ao ar no **teste ao vivo** que o professor pedir, ligado só na 🧪 9º Teste. Depois da aprovação: trocar o padrão `mpcOnde` de "teste" para "todas" (em `CFG_PADRAO`, `js/juntos.js`) e juntar na main.
+
 | Conversa | O quê | Mexe em | Regra |
 |---|---|---|---|
 | **02 Roleta dupla** | ✅ 🎙️ Duelo do Microfone **publicado em 29/11 à noite** (junto com a Etapa 2, praça desligada) | `js/palco.js`, `js/painel.js`, `js/portal.js`, `js/leitura.js`, `js/duelo.js` (novo), `css/portal.css` | **Terminou: os arquivos estão livres** (faça `git pull` antes de mexer) |
