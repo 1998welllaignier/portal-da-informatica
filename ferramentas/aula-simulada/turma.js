@@ -3,14 +3,16 @@
 const fs = require("fs"), path = require("path");
 const BASE = process.env.SIM_URL || "http://localhost:8790";
 const FB = fs.readFileSync(path.join(__dirname, "fb-compartilhado.js"), "utf8"), YT = fs.readFileSync(path.join(__dirname, "yt-simulado.js"), "utf8");
+// 🧪 05/12/2026: SIM_TURMA=9T roda a turma simulada como a 🧪 turma de teste (padrão: 9A, como sempre)
+const TURMA = process.env.SIM_TURMA || "9A";
 const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 // turma fictícia (nomes inventados; nenhum dado real de aluno)
-const ALUNOS = ["Ana Teste Souza", "Bruno Teste Lima", "Carla Teste Rocha", "Davi Teste Alves", "Eva Teste Melo"].map((nome, i) => ({ id: "sim" + (i + 1), nome, turma: "9A", codigo: String(1001 + i), ativo: true }));
+const ALUNOS = ["Ana Teste Souza", "Bruno Teste Lima", "Carla Teste Rocha", "Davi Teste Alves", "Eva Teste Melo"].map((nome, i) => ({ id: "sim" + (i + 1), nome, turma: TURMA, codigo: String(1001 + i), ativo: true }));
 function semente(extra) {
   const s = {}, d = hoje();
-  ALUNOS.forEach(a => { s["alunos/" + a.id] = a; s["acessos/9A_" + a.codigo] = { alunoId: a.id, turma: "9A", ativo: true }; });
+  ALUNOS.forEach(a => { s["alunos/" + a.id] = a; s["acessos/" + TURMA + "_" + a.codigo] = { alunoId: a.id, turma: TURMA, ativo: true }; });
   s["config/geral"] = { modoAula: true, salaEspera: true };
-  s["config/hoje_9A"] = { dia: d, iniciadaDia: d, espera: true, largadaEm: 0, aid: "informatica-9ano-4bim", mid: "m3", titulo: "Missão 3", travar: true, fixo: true };
+  s["config/hoje_" + TURMA] = { dia: d, iniciadaDia: d, espera: true, largadaEm: 0, aid: "informatica-9ano-4bim", mid: "m3", titulo: "Missão 3", travar: true, fixo: true };
   Object.assign(s, extra || {});
   // 29/11/2026: no portal, 🎙️ duelo e 🎮 lobby vivo nascem LIGADOS; nos roteiros antigos ficam desligados (cada roteiro novo liga o que testa)
   // 30/11/2026: o 📢 aviso da semana nasce ligado (até 04/12); nos roteiros antigos fica desligado (o roteiro-aviso.js liga)
@@ -18,7 +20,7 @@ function semente(extra) {
   // 👦👧 27/11/2026: todo aluno simulado já respondeu menino/menina (senão a pergunta obrigatória aparece e trava os roteiros antigos).
   // Quem quiser testar a pergunta apaga com { "progresso/<id>_avatar": null } ou põe o próprio doc.
   Object.keys(s).filter(k => /^alunos\//.test(k) && s[k]).forEach((k, i) => { const id = k.slice(7), kav = "progresso/" + id + "_avatar";
-    if (!(kav in s)) s[kav] = { alunoId: id, turma: s[k].turma || "9A", tipo: "avatar", sexo: /^(Ana|Carla|Eva|Maria|Helena|Beatriz|Fernanda|Julia|Júlia|Luana|Larissa)/.test(s[k].nome || "") ? "f" : "m", sexoPor: "aluno", sexoEm: Date.now() }; });
+    if (!(kav in s)) s[kav] = { alunoId: id, turma: s[k].turma || TURMA, tipo: "avatar", sexo: /^(Ana|Carla|Eva|Maria|Helena|Beatriz|Fernanda|Julia|Júlia|Luana|Larissa)/.test(s[k].nome || "") ? "f" : "m", sexoPor: "aluno", sexoEm: Date.now() }; });
   Object.keys(s).forEach(k => { if (s[k] === null) delete s[k]; });
   return s;
 }
@@ -46,11 +48,11 @@ async function fecharJanelas(pg) { for (let i = 0; i < 4; i++) { const n = await
 async function aluno(browser, i, vp) {
   const a = ALUNOS[i], pg = await pagina(browser, "aluno", vp);
   await pg.goto(BASE + "/");
-  await pg.evaluate(a => sessionStorage.setItem("portalJK:sessao", JSON.stringify({ serie: "9", turma: "9A", modo: "sozinho", nuvem: true, alunoIds: [a.id], nomes: [a.nome], apelidos: [""], avatares: [{ tipo: "m" }], entrou: Date.now() })), a);
+  await pg.evaluate(a => sessionStorage.setItem("portalJK:sessao", JSON.stringify({ serie: "9", turma: a.turma, modo: "sozinho", nuvem: true, alunoIds: [a.id], nomes: [a.nome], apelidos: [""], avatares: [{ tipo: "m" }], entrou: Date.now() })), a);
   await pg.evaluate(async a => { const N = window.PORTAL.nuvem; const app = N.app(0); await app.pronto; if (!app.auth.currentUser) await app.auth.signInAnonymously();
-    await app.db.collection("progresso").doc(a.id + "_sessao").set({ alunoId: a.id, turma: "9A", tipo: "sessao", ping: Date.now(), uid: app.auth.currentUser.uid }, { merge: true });
-    await app.db.collection("progresso").doc(a.id + "_entrada").set({ alunoId: a.id, turma: "9A", tipo: "entrada", dias: { [N.hoje()]: Date.now() } }, { merge: true }); }, a);
+    await app.db.collection("progresso").doc(a.id + "_sessao").set({ alunoId: a.id, turma: a.turma, tipo: "sessao", ping: Date.now(), uid: app.auth.currentUser.uid }, { merge: true });
+    await app.db.collection("progresso").doc(a.id + "_entrada").set({ alunoId: a.id, turma: a.turma, tipo: "entrada", dias: { [N.hoje()]: Date.now() } }, { merge: true }); }, a);
   await pg.goto(BASE + "/#/espera"); await pg.reload();
   pg.aluno = a; return pg;
 }
-module.exports = { fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };
+module.exports = { TURMA, fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };
