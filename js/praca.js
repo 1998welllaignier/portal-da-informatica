@@ -12,7 +12,9 @@
   const MESAS = [
     { id: "velha", nome: "Jogo da velha", da: "do Jogo da velha", no: "no Jogo da velha", ic: "⭕❌", dur: "⚡ 1 min", tipo: ["rapido", "contra"], como: [["👆", "Na sua vez, clique num quadradinho vazio para pôr a sua marca."], ["⭕⭕⭕", "Faça <b>3 em linha</b>: deitado, em pé ou na diagonal."], ["🛡️", "<b>Bloqueie</b> o colega antes que ele faça 3!"]] },
     { id: "lig4", nome: "Lig 4", da: "do Lig 4", no: "no Lig 4", ic: "🔴🟡", dur: "⏳ 4 min", tipo: ["longo", "contra"], como: [["👆⬇️", "Na sua vez, clique numa <b>coluna</b>: a sua ficha cai até o fundo."], ["🔴🔴🔴🔴", "Faça <b>4 em linha</b>: deitado, em pé ou na diagonal."], ["🛡️🟡", "<b>Bloqueie</b> o colega antes que ele faça 4!"]] },
-    { id: "ppt", nome: "Pedra, papel e tesoura", da: "de Pedra, papel e tesoura", no: "em Pedra, papel e tesoura", ic: "✊✋✌️", dur: "⚡ 1 min", tipo: ["rapido", "contra"], como: [["🤫", "Os dois escolhem <b>ao mesmo tempo</b>, em segredo: ninguém vê a escolha do outro antes."], ["✊✌️", "✊ Pedra quebra ✌️ tesoura · ✌️ tesoura corta ✋ papel · ✋ papel embrulha ✊ pedra."], ["🏆", "Ganha quem vencer mais rodadas: a melhor de 3 (ou de 5)."]] }
+    { id: "ppt", nome: "Pedra, papel e tesoura", da: "de Pedra, papel e tesoura", no: "em Pedra, papel e tesoura", ic: "✊✋✌️", dur: "⚡ 1 min", tipo: ["rapido", "contra"], como: [["🤫", "Os dois escolhem <b>ao mesmo tempo</b>, em segredo: ninguém vê a escolha do outro antes."], ["✊✌️", "✊ Pedra quebra ✌️ tesoura · ✌️ tesoura corta ✋ papel · ✋ papel embrulha ✊ pedra."], ["🏆", "Ganha quem vencer mais rodadas: a melhor de 3 (ou de 5)."]] },
+    // 🖥️ cooperativo (05/12/2026): os dois jogam do mesmo lado (regras e tela em js/montepc.js)
+    { id: "montepc", nome: "Monte o PC", da: "do Monte o PC", no: "no Monte o PC", ic: "🖥️", dur: "⏳ 4 min", tipo: ["longo", "juntos"], coop: true, como: [["📋🤝", "Leiam a <b>encomenda</b> do cliente. Vocês dois jogam <b>do mesmo lado</b>: cada um tem metade das peças na mão."], ["👆🧩", "Na sua vez, <b>arraste uma peça</b> até o lugar dela (ou toque na peça e depois no lugar). Siga a <b>ordem</b>: o gabinete primeiro, depois a placa-mãe…"], ["📦🖥️", "Peça que não serve para a encomenda vai na <b>📦 caixa de devolução</b>. Montaram tudo antes do ⏰ tempo acabar? <b>O PC liga!</b>"]] }
   ];
   const ABAS = [["banco", "🌳 Banquinho", "sozinho"], ["mesinhas", "🪑 Mesinhas", "em dupla"], ["grande", "🪑🪑 Mesa grande", "grupo de 2 a 4"], ["coreto", "🎪 Coreto", "a turma toda"]];
   const FILTROS = [["todos", "Todos"], ["rapido", "⚡ Rápidos"], ["longo", "⏳ Longos"], ["contra", "⚔️ Contra"], ["juntos", "🤝 Juntos"]];
@@ -54,12 +56,16 @@
     const avSvg = (av, s, corpo) => P.avatar ? P.avatar.svg(av || P.avatar.PADRAO, s, !corpo) : "🙂";
     const mesaDef = id => MESAS.find(x => x.id === id);
     const pontosTx = () => { const [v, e, f] = J.PONTOS[cfg().pts] || J.PONTOS["532"]; return v ? `🏆 venceu <b>+${v}</b> · 🤝 empate <b>+${e}</b> para os dois · 💪 perdeu, mas jogou até o fim <b>+${f}</b>` : "🎈 Hoje as mesas são <b>só por diversão</b> (não valem pontos)."; };
+    // 🖥️ pontos do jogo cooperativo: os dois ganham juntos
+    const pontosCoop = () => { const [v, e, f] = J.PONTOS[cfg().pts] || J.PONTOS["532"]; return v ? `🖥️ PC ligado <b>+${v}</b> para cada · ⏰ tempo acabou com metade ou mais montada <b>+${e}</b> · 💪 montaram menos que isso <b>+${f}</b> (quem desiste ou sai: 0)` : "🎈 Hoje as mesas são <b>só por diversão</b> (não valem pontos)."; };
+    const mpcEstado = { sel: null, ver: null };   // a peça escolhida na bancada (fica guardada entre um desenho e outro)
     const tutVisto = j => { try { return localStorage.getItem("praca:tut:" + eu + ":" + j) === "1"; } catch (e) { return false; } };
     const marcarTut = j => { try { localStorage.setItem("praca:tut:" + eu + ":" + j, "1"); } catch (e) {} };
 
     /* ---------------- desenho ---------------- */
     function pintar() {
       if (!vivo || !box.isConnected) return fechar();
+      if (P.montepc && P.montepc.arrastando()) { clearTimeout(pintar._t); pintar._t = setTimeout(pintar, 300); return; }   // 🖥️ não redesenha no meio de um arrasto
       const m = minhaMesa();
       if (m && (!m.fim || mesaVista === m.id)) { if (aba === "banco") trocarAba("mesinhas", true); return pintarMesa(m); }
       if (aba === "banco") return;   // a biblioteca de jogos sozinho já está montada
@@ -86,7 +92,7 @@
     }
     function pintarMesinhas() {
       const c = cfg(), ok = aberta(), q = quem(), esp = (st.praca && st.praca.espera) || {}, mesas = Object.values(st.partidas || {}).filter(m => !m.fim);
-      const lista = MESAS.filter(x => c.jogos[x.id] && (filtro === "todos" || x.tipo.includes(filtro)));
+      const lista = MESAS.filter(x => c.jogos[x.id] && (x.id !== "montepc" || (P.montepc && P.montepc.liberado(c, ctx.turma))) && (filtro === "todos" || x.tipo.includes(filtro)));
       if (escolhida && !lista.find(x => x.id === escolhida)) escolhida = lista[0] ? lista[0].id : null;
       const md = escolhida && mesaDef(escolhida), eS = escolhida ? esp[escolhida] : null, nomeQ = id => ((q.find(x => x.id === id) || {}).n || "colega");
       const colegas = q.filter(x => x.id !== eu && !ctx.ids.includes(x.id)).map(x => { const at = ativaDe(x.id), ee = esperaDe(x.id), s = at ? "jog" : x.st === "dnd" ? "dnd" : ee ? "esp" : "livre";
@@ -99,11 +105,11 @@
           ${fechada}
           <div class="pr-grade">${lista.map(x => { const jog = mesas.filter(m => m.jogo === x.id).length, quemE = esp[x.id];
             return `<button type="button" class="pr-mesa${escolhida === x.id ? " on" : ""}" data-m="${x.id}"><span class="pr-tampo"><span class="pr-mic">${x.ic}</span><b>${esc(x.nome)}</b>
-              <span class="pr-tags"><i class="pr-selo ${x.tipo.includes("rapido") ? "azul" : "lar"}">${x.dur}</i><i class="pr-selo roxo">⚔️ ${x.id === "ppt" ? "melhor de " + (c.ppt === 5 ? 5 : 3) : "contra"}</i></span></span>
+              <span class="pr-tags"><i class="pr-selo ${x.tipo.includes("rapido") ? "azul" : "lar"}">${x.dur}</i><i class="pr-selo roxo">${x.coop ? "🤝 juntos" : "⚔️ " + (x.id === "ppt" ? "melhor de " + (c.ppt === 5 ? 5 : 3) : "contra")}</i></span></span>
               <span class="pr-lug">${jog ? `<i class="ocup">🪑 ${jog} jogando</i>` : ""}${quemE && quemE !== eu ? `<i class="vago">⏳ ${esc(nomeQ(quemE))} esperando</i>` : quemE === eu ? `<i class="vago">⏳ você está esperando</i>` : `<i class="vago">🟢 lugar vago</i>`}</span></button>`; }).join("") || `<p class="pr-vazio">${filtro === "juntos" ? "🤝 Os jogos de fazer <b>juntos</b> (cooperativos) chegam na próxima atualização da praça." : "Nenhuma mesa desse tipo aberta hoje."}</p>`}</div>
           ${md ? `<div class="pr-escolha"><div><h3>${md.ic} Mesa ${esc(md.da)}</h3>
             <p>${eS && eS !== eu ? `🪑 <b>Sente com ${esc(nomeQ(eS))}</b>, que já está esperando, ou chame um colega livre da lista.` : eS === eu ? `⏳ <b>Você está esperando um parceiro.</b> Quem tocar em "Sentar" nesta mesa joga com você.` : `Chame um colega <b>livre</b> da lista ou espere sentado: o primeiro que chegar joga com você.`}</p>
-            <p class="pr-regras"><b>Como ganhar pontos:</b> ${pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem cheio nas ${J.PARES_CHEIOS} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</p>
+            <p class="pr-regras"><b>Como ganhar pontos:</b> ${md.coop ? pontosCoop() : pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem cheio nas ${J.PARES_CHEIOS} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</p>
             <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
             <div class="pr-bts">${aguardo ? `<p class="pr-aguardo">📨 Esperando ${esc(aguardo.n)} responder…</p>` : ""}
               ${eS && eS !== eu ? `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar com ${esc(nomeQ(eS))}</button>` : eS === eu ? `<button type="button" class="btn btn-sec pr-levantar">✕ Parar de esperar</button>` : `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar e esperar um parceiro</button>`}
@@ -134,7 +140,28 @@
     }
 
     /* ---------------- 🪑 a mesa (partida) ---------------- */
+    function pintarMesaPC(m) {   // 🖥️ a bancada do Monte o PC (desenho e arrastar em js/montepc.js)
+      const md = mesaDef(m.jogo), eA = m.a === eu, outro = eA ? m.b : m.a, nOutro = eA ? m.nb : m.na, c = cfg();
+      const falta = m.prazo ? Math.max(0, Math.ceil((m.prazo - Date.now()) / 1000)) : 0;
+      const faixa = m.vez === eu ? `👉 <b>SUA VEZ!</b> Ponha uma peça, devolva uma pegadinha ou passe a vez <span class="pr-tempo">⏱️ ${falta} s</span>` : `⏳ Vez de <b>${esc(nOutro)}</b>: está pensando na jogada… <span class="pr-tempo">⏱️ ${falta} s</span>`;
+      const pulou = m.pulou && !m.fim ? `<p class="pr-pulou">⏭ ${m.pulou === eu ? "Você perdeu a vez" : esc(nOutro) + " perdeu a vez"} (o tempo acabou).</p>` : "";
+      const av = id => ((quem().find(x => x.id === id) || {}).av) || null;
+      corpo.innerHTML = `<div class="pr-partida j-montepc">
+        <div class="pr-mtopo"><b>${md.ic} Mesa ${esc(md.da)}</b><span class="pr-mtopo-n mpc-equipe"><i>${avSvg(av(eu), 30)}</i>${esc(eA ? m.na : m.nb)} (você) 🤝 <i>${avSvg(av(outro), 30)}</i>${esc(nOutro)}</span><button type="button" class="btn btn-sec btn-peq pr-como2">❓ Como joga</button>${m.fim ? "" : `<button type="button" class="btn btn-sec btn-peq pr-desistir">🏳️ Desistir</button>`}</div>
+        ${m.fim ? "" : `<p class="pr-faixa${m.vez === eu ? " minha" : ""}">${faixa}</p>`}${pulou}
+        <div class="mpc-box"></div>
+        <div class="pr-figs"><span>Figurinhas:</span>${J.FIGS.map(f => `<button type="button" class="pr-fig" data-fig="${f}">${f}</button>`).join("")}</div><div class="mpc-balao-box"></div></div>`;
+      if (mpcEstado.mid !== m.id) { mpcEstado.mid = m.id; mpcEstado.sel = null; mpcEstado.ver = null; }   // bancada nova: nenhuma peça escolhida
+      const bx = corpo.querySelector(".mpc-box");
+      P.montepc.pintar(bx, m, { eu, nOutro, sobre, estado: mpcEstado, repintar: () => pintar(), jogar: mv => T.enviar("jogada", { jogo: "montepc", dados: { pid: m.id, m: mv } }) });
+      let ultFig = 0; corpo.querySelectorAll(".pr-fig").forEach(b => b.onclick = () => { if (Date.now() - ultFig < J.ESPERA_FIG) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ultFig = Date.now(); T.enviar("fig", { fig: b.dataset.fig, para: outro }); balao("esq", b.dataset.fig); });
+      corpo.querySelector(".pr-como2").onclick = () => tutorial(m.jogo);
+      const ds = corpo.querySelector(".pr-desistir"); if (ds) ds.onclick = () => dobro(ds, "🏳️ Tem certeza? A montagem acaba para os dois. Toque de novo", () => T.enviar("sai", { dados: { o: "mesa" } }));
+      if (!m.fim && mesaVista !== m.id) { mesaVista = m.id; if (c.tutorial === "auto" && !tutVisto(m.jogo)) tutorial(m.jogo); }
+      if (m.fim && !fimVisto[m.id]) mostrarFim(m);
+    }
     function pintarMesa(m) {
+      if (m.jogo === "montepc" && P.montepc) return pintarMesaPC(m);
       const md = mesaDef(m.jogo), eA = m.a === eu, outro = eA ? m.b : m.a, nOutro = eA ? m.nb : m.na, c = cfg();
       const av = id => ((quem().find(x => x.id === id) || {}).av) || null, cor = id => id === m.a ? "a" : "b";
       const falta = m.prazo ? Math.max(0, Math.ceil((m.prazo - Date.now()) / 1000)) : 0;
@@ -166,8 +193,23 @@
       if (!m.fim && mesaVista !== m.id) { mesaVista = m.id; if (c.tutorial === "auto" && !tutVisto(m.jogo)) tutorial(m.jogo); }
       if (m.fim && !fimVisto[m.id]) mostrarFim(m);
     }
-    function balao(lado, txt) { const l = corpo.querySelector(".pr-lado." + lado + " .pr-ped"); if (!l) return; const b = document.createElement("span"); b.className = "pr-balao"; b.textContent = txt; l.appendChild(b); setTimeout(() => b.remove(), 2200); }
+    function balao(lado, txt) { const l = corpo.querySelector(".pr-lado." + lado + " .pr-ped") || corpo.querySelector(".mpc-equipe i:" + (lado === "esq" ? "first-of-type" : "last-of-type")); if (!l) return; const b = document.createElement("span"); b.className = "pr-balao"; b.textContent = txt; l.appendChild(b); setTimeout(() => b.remove(), 2200); }
+    function mostrarFimPC(m) {   // 🖥️ fim do Monte o PC: o PC liga (festa) + o resumo do que cada peça faz
+      const f = m.fim, nOutro = m.a === eu ? m.nb : m.na, meus = (f.pts || {})[eu] || 0, F = P.montepc.fim(m, eu, nOutro);
+      sobre.innerHTML = `<div class="pr-veu"></div><div class="pr-fim mpc-fim${f.mot === "ligou" ? " ligou" : ""}" role="dialog" aria-label="Fim da montagem"><p class="pr-fim-ic">${F.tit[0]}</p><h2>${F.tit[1]}</h2><p class="pr-fim-sub">${F.sub}</p>
+        ${meus ? `<p class="pr-pts">⭐ +${meus}${f.mot === "ligou" ? " <small>para cada um</small>" : ""}</p>` : (J.PONTOS[cfg().pts] || [0])[0] ? `<p class="pr-fim-sub">Sem pontos desta vez.</p>` : ""}
+        ${f.meia ? `<p class="pr-aviso">🔁 Esta partida valeu <b>metade dos pontos</b>, porque vocês já jogaram ${J.PARES_CHEIOS} juntos. Chame outro colega para valer pontos cheios!</p>` : f.avisoMeia ? `<p class="pr-aviso">🔁 Vocês já jogaram <b>${J.PARES_CHEIOS} partidas juntos</b> hoje. A partir da próxima, os pontos valem <b>a metade</b>. Chame outro colega para valer pontos cheios!</p>` : ""}
+        ${F.html}
+        <div class="pr-sabia"><span>💡</span><p><b>Você sabia?</b> ${F.sabia}</p></div>
+        <div class="pr-fim-bts">${["encerrada", "largada"].includes(f.mot) ? "" : `<button type="button" class="btn pr-rev">🔁 Revanche <small>(${esc(nOutro)} também precisa tocar)</small></button>`}<button type="button" class="btn btn-sec pr-outra">🎮 Outra mesa</button><button type="button" class="btn btn-sec pr-outro">👥 Outro colega</button></div></div>`;
+      P.montepc.ligarTermos(sobre, sobre);
+      const voltar = () => { sobre.innerHTML = ""; mesaVista = null; aba = "mesinhas"; pintar(); };
+      const rv = sobre.querySelector(".pr-rev"); if (rv) rv.onclick = () => { T.enviar("revanche", { jogo: m.jogo, dados: { pid: m.id } }); rv.disabled = true; rv.innerHTML = `⏳ Esperando ${esc(nOutro)} topar montar outro PC…`; };
+      sobre.querySelector(".pr-outra").onclick = voltar;
+      sobre.querySelector(".pr-outro").onclick = () => { escolhida = m.jogo; voltar(); };
+    }
     function mostrarFim(m) {
+      if (m.jogo === "montepc" && P.montepc) { fimVisto[m.id] = 1; return mostrarFimPC(m); }
       fimVisto[m.id] = 1; const f = m.fim, eA = m.a === eu, nOutro = eA ? m.nb : m.na, meus = (f.pts || {})[eu] || 0, ganhei = f.venc === eu, md = mesaDef(m.jogo);
       const tit = f.mot === "encerrada" ? ["⏹", "O professor encerrou esta mesa."] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : !f.venc ? ["🤝", "EMPATE!"] : ganhei ? ["🏆", "VOCÊ VENCEU!"] : ["💪", `Desta vez, ${esc(nOutro)} venceu!`];
       const sub = f.mot === "linha" ? (ganhei ? (m.jogo === "lig4" ? "4 em linha!" : "3 em linha!") : "Na próxima, fique de olho nas linhas dele 😉") : f.mot === "placar" ? `Placar: ${(m.placar || {})[eu] || 0} × ${(m.placar || {})[eA ? m.b : m.a] || 0}`
@@ -213,8 +255,9 @@
         if (ativaDe(eu)) return T.enviar("recusa", { para: e.de, jogo: e.jogo });
         mostrarConvite(e); return; }
       if (e.ac === "recusa" && e.para === eu && jogo) { if (aguardo && aguardo.id === e.de) aguardo = null; feed(`🙂 <b>${esc(e.nome || "O colega")}</b> não pode agora. Tente outro colega!`); pintar(); return; }
-      if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); sobre.innerHTML = ""; fimVisto = {}; mesaVista = null; } else feedSentou(e.nome || "", dd.nb || ""); return; }
+      if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); sobre.innerHTML = ""; fimVisto = {}; if (mesaVista !== dd.pid) mesaVista = null; /* 05/12/2026: não esquece a mesa recém-desenhada (senão o fim de uma mesa sem jogadas não aparecia) */ } else feedSentou(e.nome || "", dd.nb || ""); return; }
       if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
+      if (e.ac === "pfim" && jogo && jogo.coop) { if (dd.mot === "ligou") feed(`🖥️ <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> ligaram um ${esc(((P.montepc && P.montepc.ENCOMENDAS[dd.enc]) || {}).nome || "PC")}!`); else if (dd.mot === "tempo") feed(`🖥️ <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> montaram ${dd.mon} de ${dd.nec} peças de um PC`); return; }
       if (e.ac === "pfim" && jogo && dd.mot !== "encerrada" && dd.mot !== "largada") { feed(dd.venc ? `🏆 <b>${esc(e.nome || "")}</b> venceu ${esc(jogo.no)}!` : `🤝 <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> empataram ${esc(jogo.no)}`); return; }
       if (e.ac === "fig" && e.para === eu) balao("dir", e.fig);
     }
@@ -231,7 +274,7 @@
     }
 
     // ⏱️ o relógio na tela anda sozinho (o tempo de verdade é o do servidor)
-    const iv = setInterval(() => { if (!box.isConnected) return fechar(); const t = corpo.querySelector(".pr-tempo"), m = minhaMesa(); if (t && m && m.prazo && !m.fim) { const r = Math.max(0, Math.ceil((m.prazo - Date.now()) / 1000)); t.textContent = "⏱️ " + r + " s"; t.classList.toggle("pouco", r <= 5); } }, 500);
+    const iv = setInterval(() => { if (!box.isConnected) return fechar(); const t = corpo.querySelector(".pr-tempo"), m = minhaMesa(); if (t && m && m.prazo && !m.fim) { const r = Math.max(0, Math.ceil((m.prazo - Date.now()) / 1000)); t.textContent = "⏱️ " + r + " s"; t.classList.toggle("pouco", r <= 5); } if (m && m.jogo === "montepc" && P.montepc) P.montepc.tique(corpo, m); }, 500);
     // confirmação sem janela por cima (uma janela tiraria a praça da tela cheia): o 1º toque pergunta, o 2º confirma
     function dobro(b, pergunta, acao) { if (b.dataset.certeza) { delete b.dataset.certeza; return acao(); } const antes = b.innerHTML; b.dataset.certeza = "1"; b.innerHTML = pergunta; b.classList.add("certeza");
       setTimeout(() => { if (b.isConnected && b.dataset.certeza) { delete b.dataset.certeza; b.innerHTML = antes; b.classList.remove("certeza"); } }, 4000); }
@@ -253,6 +296,7 @@
       <div class="pr-proj-corpo"><div class="pr-proj-mesas"></div><aside class="pr-proj-vit"></aside></div><div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed"></div></div></div>`;
     const tab = m => m.jogo === "velha" ? `<div class="pr-mini-v">${m.tab.map(v => `<i class="${v ? "v" + v : ""}">${v === 1 ? "X" : v === 2 ? "O" : ""}</i>`).join("")}</div>`
       : m.jogo === "lig4" ? `<div class="pr-mini-l">${m.tab.map(v => `<i class="${v ? "f" + v : ""}"></i>`).join("")}</div>`
+      : m.jogo === "montepc" && P.montepc ? P.montepc.mini(m)
       : `<div class="pr-mini-p">❔ × ❔<small>${(m.placar || {})[m.a] || 0} × ${(m.placar || {})[m.b] || 0}</small></div>`;
     let feito = new Set();
     const un = db.collection("config").doc("juntos_" + turma).onSnapshot(sn => { if (!box.isConnected) return un();
@@ -261,7 +305,7 @@
       box.querySelector(".pr-proj-n").textContent = ativas.length ? `${ativas.length} ${ativas.length === 1 ? "mesa jogando" : "mesas jogando"}` : "nenhuma mesa jogando agora";
       const mb = box.querySelector(".pr-proj-mesas");
       if (c.proj === "esconder") mb.innerHTML = `<p class="pr-vazio pr-grande">🙈 O professor escondeu as mesas do projetor.</p>`;
-      else mb.innerHTML = ativas.length ? ativas.map(m => { const md = MESAS.find(z => z.id === m.jogo) || {}; return `<div class="pr-mesa pr-mini"><span class="pr-tampo"><i class="pr-selo roxo">${md.ic || ""} ${esc(md.nome || "")}</i><b>${esc(m.na)} × ${esc(m.nb)}</b>${tab(m)}<small>${m.jogo === "ppt" ? `rodada ${m.rod}` : `vez de ${esc(m.vez === m.a ? m.na : m.nb)}`}</small></span></div>`; }).join("")
+      else mb.innerHTML = ativas.length ? ativas.map(m => { const md = MESAS.find(z => z.id === m.jogo) || {}; return `<div class="pr-mesa pr-mini"><span class="pr-tampo"><i class="pr-selo roxo">${md.ic || ""} ${esc(md.nome || "")}</i><b>${esc(m.na)} × ${esc(m.nb)}</b>${tab(m)}<small>${m.jogo === "ppt" ? `rodada ${m.rod}` : `${m.jogo === "montepc" ? "🤝 juntos · " : ""}vez de ${esc(m.vez === m.a ? m.na : m.nb)}`}</small></span></div>`; }).join("")
         : `<p class="pr-vazio pr-grande">🪑 As mesas estão vazias. Quem vai ser o primeiro a sentar?</p>`;
       // 🏆 vitórias de hoje: do 1º ao último (padrão do professor, 29/11/2026), ou só os 3 primeiros, ou escondido
       const vit = pr.vit || {}, jog = pr.jog || {}, nomes = {}; (pr.quem || []).forEach(q => { nomes[q.id] = q.n; }); mesas.forEach(m => { nomes[m.a] = nomes[m.a] || m.na; nomes[m.b] = nomes[m.b] || m.nb; });
@@ -271,7 +315,8 @@
       vb.hidden = c.proj === "esconder";
       vb.innerHTML = `<span class="pr-selo ama">🏆 Vitórias de hoje${c.proj === "top3" ? " · 3 primeiros" : ""}</span>${rk.length ? `<ol>${rk.map(([id, n], i) => `<li><span>${["🥇", "🥈", "🥉"][i] || (i + 1) + "º"}</span><b>${esc(nomes[id])}</b><i>${n}</i></li>`).join("")}</ol>` : `<p class="pr-vazio">Ainda ninguém jogou hoje.</p>`}`;
       // mural: as vitórias e os empates (nunca o nome de quem perdeu)
-      const ls = (x.eventos || []).filter(e => e.ac === "pfim" && (e.dados || {}).mot !== "encerrada" && (e.dados || {}).mot !== "largada").slice(-4).reverse().map(e => { const md = MESAS.find(z => z.id === e.jogo) || {};
+      const ls = (x.eventos || []).filter(e => e.ac === "pfim" && (e.dados || {}).mot !== "encerrada" && (e.dados || {}).mot !== "largada" && (e.jogo !== "montepc" || ["ligou", "tempo"].includes((e.dados || {}).mot))).slice(-4).reverse().map(e => { const md = MESAS.find(z => z.id === e.jogo) || {};
+        if (md.coop) { const dd = e.dados || {}; return dd.mot === "ligou" ? `🖥️ <b>${esc(e.nome)}</b> e <b>${esc(dd.nb || "")}</b> ligaram um ${esc(((P.montepc && P.montepc.ENCOMENDAS[dd.enc]) || {}).nome || "PC")}!` : `🖥️ <b>${esc(e.nome)}</b> e <b>${esc(dd.nb || "")}</b> montaram ${dd.mon} de ${dd.nec} peças`; }
         return (e.dados || {}).venc ? `🏆 <b>${esc(e.nome)}</b> venceu ${esc(md.no || "")}!` : `🤝 <b>${esc(e.nome)}</b> e <b>${esc((e.dados || {}).nb || "")}</b> empataram ${esc(md.no || "")}`; });
       box.querySelector(".pr-feed").innerHTML = ls.length ? ls.map(l => `<p>${l}</p>`).join("") : `<p class="pr-vazio">As vitórias aparecem aqui.</p>`;
       void feito;

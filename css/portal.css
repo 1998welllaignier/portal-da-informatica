@@ -3774,3 +3774,82 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .pp-paramim .pp-recados, .pp-paramim .pp-avisos { margin: 8px 0 0; box-shadow: none; }
 .pp-pm-bts { margin: 8px 0 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .pp-av-semana { background: var(--info-bg); border-radius: 8px; padding: 6px 10px; }
+/* 🖥️ MONTE O PC (05/12/2026): a bancada cooperativa da Praça das Mesas (js/montepc.js) */
+.mpc{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mpc-enc{display:flex;align-items:center;gap:12px;background:#fff;border:4px solid #1d1d3a;border-radius:16px;box-shadow:4px 4px 0 #1d1d3a;padding:8px 14px}
+.mpc-enc-ic{font-size:2.4rem}.mpc-enc b{font-size:1.15rem}.mpc-enc small{display:block;font-weight:600;color:#334155}
+.mpc-cont{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:1.1rem;white-space:nowrap}
+.mpc-relogio.pouco{color:#dc2626;animation:pr-nao .6s infinite}
+.mpc-msg{margin:0;background:#fff;border:3px solid #1d1d3a;border-radius:14px;padding:8px 12px;font-weight:600}
+.mpc-msg.boa{background:#dcfce7}.mpc-msg.erro{background:#fee2e2;animation:pr-nao .35s}.mpc-msg.neutra{background:#ede9fe}
+.mpc-meio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:12px;align-items:start}
+.mpc-banc-wrap{display:flex;flex-direction:column;gap:8px}
+.mpc-banc{position:relative;aspect-ratio:16/11;background:repeating-linear-gradient(45deg,#e2e8f0 0 14px,#cbd5e1 14px 28px);border:5px solid #1d1d3a;border-radius:18px;box-shadow:0 10px 0 #8b5a2b,0 10px 0 5px #1d1d3a;overflow:hidden;touch-action:none}
+.mpc-banc::before{content:"🛠️ tapete de montagem";position:absolute;right:10px;bottom:6px;font-weight:800;font-size:.8rem;color:#64748b}
+.mpc-gab{position:absolute;inset:3%;background:linear-gradient(#475569,#334155);border:4px solid #1c1f22;border-radius:14px;box-shadow:inset 0 0 0 10px #64748b}
+.mpc-gab-luz{position:absolute;right:3%;top:4%;width:14px;height:14px;border-radius:50%;background:#64748b;border:3px solid #1c1f22}
+.ligado .mpc-gab-luz{background:#22c55e;box-shadow:0 0 14px #22c55e}
+.mpc-posta{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:mpc-entra .45s ease-out}
+.mpc-posta svg{width:100%;height:100%}
+.mpc-pasta-gota i{width:40%;height:40%;border-radius:50%;background:#9ca3af;border:3px solid #1c1f22}
+@keyframes mpc-entra{from{transform:scale(1.25);opacity:0}}
+.mpc-alvo{position:absolute;border:3px dashed rgba(29,29,58,.55);border-radius:10px;background:rgba(255,255,255,.28);cursor:pointer;padding:0;display:flex;align-items:flex-start;justify-content:center;font:inherit}
+.mpc-alvo span{background:rgba(255,255,255,.88);border-radius:8px;padding:0 6px;font-size:.72rem;font-weight:800;margin-top:2px;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.com-gab .mpc-alvo{background:transparent}
+.mpc-alvo.cheio{border-color:transparent;background:transparent}.mpc-alvo.cheio span{display:none}
+.mpc-alvo.cheio[data-l="base"]{display:none}
+/* janelas do Monte o PC presas na tela visível (a bancada é mais alta que a tela) */
+.pr-tela .mpc-fim,.pr-tela .mpc-termo-dlg,.pr-tela:has(.j-montepc) .pr-tut{position:fixed;max-height:90vh}
+.pr-tela:has(.j-montepc) .pr-veu{position:fixed}
+.mpc-alvo.sobre,.mpc-caixa.sobre{border-color:#2563eb;background:rgba(37,99,235,.25);border-style:solid}
+.mpc-alvo.brilha{border:4px solid #facc15;background:rgba(250,204,21,.35);animation:mpc-brilha 1s infinite alternate}
+.mpc-alvo.ult{border:4px solid #22c55e;border-style:solid}
+@keyframes mpc-brilha{to{box-shadow:0 0 18px #facc15}}
+.mpc-caixa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;text-align:left;border:4px dashed #1d1d3a;border-radius:14px;background:#fef3c7;padding:6px 12px;font:inherit;cursor:pointer;font-size:1.6rem}
+.mpc-caixa b{font-size:1rem}.mpc-caixa small{font-size:.85rem;font-weight:600;flex-basis:100%}
+.mpc-lado{background:#fff;border:4px solid #1d1d3a;border-radius:16px;box-shadow:4px 4px 0 #1d1d3a;padding:10px 12px;max-height:520px;overflow:auto}
+.mpc-ficha h4{display:flex;gap:8px;align-items:center;margin:0 0 4px;font-size:1.1rem}
+.mpc-ficha p{margin:4px 0}.mpc-ficha.vazia p{font-size:1.05rem}
+.mpc-ficha-svg{width:100%;height:auto;background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px}
+.mpc-sig{margin-top:8px}
+.mpc-maos{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.mpc-mao{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;min-height:96px}
+.mpc-carta{width:112px;min-height:96px;border:3px solid #1d1d3a;border-radius:12px;background:#fff;box-shadow:3px 3px 0 #1d1d3a;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;font:inherit;touch-action:none;user-select:none}
+.mpc-carta svg{width:92px;height:52px}.mpc-carta b{font-size:.74rem;line-height:1.15;text-align:center}
+.mpc-carta.sel{background:#fef08a;transform:translateY(-6px);box-shadow:3px 9px 0 #1d1d3a}
+.mpc-carta.dele{cursor:help;opacity:.85;width:92px;min-height:80px}.mpc-carta.dele svg{width:72px;height:40px}
+.minha-vez .mpc-mao.minha .mpc-carta{animation:mpc-pula 1.6s ease-in-out infinite}
+@keyframes mpc-pula{50%{transform:translateY(-3px)}}
+.mpc-fant{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg);opacity:.92}
+.mpc-vazia{font-weight:700;margin:8px 0}
+.mpc-bts{margin:0;text-align:center}
+.mpc-equipe{display:flex;align-items:center;gap:6px}.mpc-equipe i{display:inline-flex;position:relative;font-style:normal}
+.mpc-equipe i svg{width:30px;height:30px}
+.mpc-termo{font-weight:700}
+/* 🎉 o fim: o PC liga */
+.mpc-fim{width:min(900px,96%)}
+.mpc-fim.ligou h2{font-size:2.2rem;color:#16a34a}
+.mpc-festa{position:relative;max-width:420px;margin:6px auto}
+.mpc-banc-fim .mpc-banc{box-shadow:0 0 0 5px #1d1d3a,0 0 40px #22c55e}
+.mpc-banc-fim .mpc-alvo{display:none}
+.ligado .mpc-giro{animation:mpc-gira .5s linear infinite}
+@keyframes mpc-gira{to{transform:rotate(360deg)}}
+.mpc-tela-liga{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0ea5e9;color:#fff;border:4px solid #1c1f22;border-radius:12px;padding:6px 18px;font-size:1.5rem;font-weight:900;display:flex;gap:8px;align-items:center;animation:mpc-liga 1.2s ease-out both .3s}
+@keyframes mpc-liga{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{transform:translate(-50%,-50%) scale(1)}}
+.mpc-confete{position:absolute;inset:-20px;pointer-events:none;background:radial-gradient(circle,#f43f5e 3px,transparent 4px) 0 0/38px 38px,radial-gradient(circle,#facc15 3px,transparent 4px) 12px 18px/44px 44px,radial-gradient(circle,#22c55e 3px,transparent 4px) 24px 6px/52px 52px;animation:mpc-cai 2.4s linear infinite}
+@keyframes mpc-cai{to{background-position:0 200px,12px 240px,24px 210px}}
+.mpc-resumo{text-align:left;margin-top:10px}.mpc-resumo h3{margin:4px 0}
+.mpc-res-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mpc-res{border:3px solid #1d1d3a;border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#f0fdf4}
+.mpc-res svg{width:90px;height:52px}.mpc-res b{font-size:.85rem}.mpc-res small{font-size:.8rem}
+.mpc-res.falta{background:#fff7ed;border-style:dashed}
+.mpc-res-tr{background:#fef3c7;border:3px solid #1d1d3a;border-radius:12px;padding:6px 10px}
+/* 📽️ miniatura no projetor */
+.mpc-mini{display:flex;flex-direction:column;gap:4px;align-items:center;font-weight:800}
+.mpc-mini div{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.mpc-mini i{width:44px;height:30px;border:2px dashed #94a3b8;border-radius:6px;background:#f1f5f9;opacity:.45;display:flex}
+.mpc-mini i.ok{opacity:1;border:2px solid #16a34a;background:#dcfce7}.mpc-mini i svg{width:100%;height:100%}
+/* 📱 celular e tela pequena */
+@media (max-width:900px){.mpc-meio{grid-template-columns:1fr}.mpc-maos{grid-template-columns:1fr}.mpc-lado{max-height:none}.mpc-enc{flex-wrap:wrap}.mpc-cont{margin-left:0}}
+@media (max-width:560px){.mpc-carta{width:94px;min-height:86px}.mpc-carta svg{width:76px;height:44px}.mpc-alvo span{font-size:.6rem}.mpc-enc-ic{font-size:1.8rem}.pr-mtopo{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.mpc-posta,.mpc-alvo.brilha,.mpc-msg.erro,.minha-vez .mpc-mao.minha .mpc-carta,.mpc-confete,.ligado .mpc-giro,.mpc-tela-liga,.mpc-relogio.pouco{animation:none}}
