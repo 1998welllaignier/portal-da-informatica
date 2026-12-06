@@ -10,7 +10,8 @@ cp -r $R/modelo $V
 cp ferramentas/video2d/<pasta-do-video>/falas.txt $V/         # o texto da voz (um parágrafo por cena)
 mkdir -p $V/voz && cp <voz.mp3> $V/voz/voz.mp3 && cp <cortes.json> $V/voz/cortes.json   # a voz que passou no crivo (fora do git)
 python3 $R/tempos.py $V                                        # → palavras.js (tempo de cada palavra)
-# escrever o mapa (docs/CARDAPIO-ANIMACAO.md, seção 6) → professor aprova → escrever as cenas em $V/cenas.js
+python3 $R/mapa_sugerido.py $V                                 # → MAPA-rascunho.md: tipo, estilo, EFEITOS e transição de cada cena (régua 3 + 5.7)
+# conferir o rascunho pelo sentido → mapa (seção 6) → escrever as cenas em $V/cenas.js
 bash $R/montar.sh $V --de 0 --ate 25 --saida /tmp/amostra.mp4  # amostra (estilo novo ou mundo novo)
 bash $R/montar.sh $V --vinheta "MISSÃO 3" "TÍTULO" "7º ANO"    # vídeo completo, com vinheta e conferências
 ```
@@ -39,6 +40,8 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 | Arquivo | O que tem |
 |---|---|
 | `nucleo.js` | tempo, legenda, selo, etapa, `palavra`, `balao`, `etiqueta`, `marca`, `confete`, câmera, transições, adesivos, `termoIngles`, verificador interno, `iniciarVideo` |
+| `efeitos.js` | ✨ os 12 efeitos de acabamento, escolhidos pela seção 5.7 da régua: `EASE`/`mover` (easing), `comRastro`/`riscosVelocidade` (motion blur), `pullback`, `camCamada` (parallax), `matchCut`, `letraJanela` (track matte), `wipe`, `glitch` (≤ 0,35 s), `palavraMascara` (mask reveal), `textoNaFala` (split text), `grao` (grain: `VIDEO.grao = .04`), `brilho`/`holofote` (glow) |
+| `mapa_sugerido.py` | rascunho do mapa a partir do `falas.txt` (o professor não escolhe efeito: o diretor confere o rascunho e segue) |
 | `personagem.js` | 13 emoções atuadas, `pose`, `personagem` (cabelo longo ou curto, com ou sem pernas, braços por cima da mesa) |
 | `isometrico.js` | projeção 2:1, caixas, ilha, trilhas, pulsos, capacitores, engrenagens, LEDs, céu |
 | `tempos.py` | `palavras.js` a partir da voz |

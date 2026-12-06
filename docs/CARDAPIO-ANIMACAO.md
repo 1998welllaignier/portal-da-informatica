@@ -153,7 +153,7 @@ Tiradas do `DIRECTOR.md` do lemo-opuscar, do `ANIMATION_GUIDE.md` do ClaudeAnima
 - Música baixinha em volume fixo (regra do professor); a voz sempre por cima.
 
 ### 5.6b Os 12 termos de motion (reel "Como tirar a cara de IA das suas animações", @victorbianchini.ia, guardado a pedido do professor em 06/12/2026)
-Vocabulário de acabamento para o vídeo não parecer "feito por IA". **Já temos** = o nosso padrão já faz isso (às vezes com outro nome). **Novo** = ainda não está na régua: na primeira vez que entrar num vídeo, mandar a **amostra de 20–30 s** (seção 1) antes de usar no vídeo inteiro.
+Vocabulário de acabamento para o vídeo não parecer "feito por IA". **Os 12 viraram peças prontas** em `ferramentas/animacao/efeitos.js` e **quem decide quando usar é o diretor de arte, pela seção 5.7** (o professor não escolhe efeito: decisão dele em 06/12/2026). Eles **complementam** os estilos da seção 3; nenhum substitui nada do que já foi aprovado.
 
 | # | Termo (em inglês) | O que é | No nosso padrão | Onde usar (tipo de cena) |
 |---|---|---|---|---|
@@ -172,6 +172,32 @@ Vocabulário de acabamento para o vídeo não parecer "feito por IA". **Já temo
 
 Fechamento do reel, que já é regra nossa: **o som assina cada movimento** (seção 5.5) e "estilo próprio é detalhe somado a detalhe".
 
+### 5.7 ✨ Camada de acabamento: os efeitos que o diretor escolhe sozinho (06/12/2026, pedido do professor)
+> "Não tenho tempo nem disponibilidade para escolher qual efeito vai acontecer em cada momento." Os efeitos são escolhidos **pela fala e pelo tipo de cena**, por estas regras, e vão para o mapa numa coluna própria. O professor vê o resultado; não aprova efeito por efeito. **Primeiro o estilo da cena (seção 3), depois o acabamento (esta seção)**: o efeito serve ao estilo, nunca o contrário.
+> Ferramenta: `python3 ferramentas/animacao/mapa_sugerido.py <pasta>` lê o `falas.txt` e escreve o `MAPA-rascunho.md` com tipo, estilo, efeitos e transição de cada cena, aplicando estas regras. O diretor confere pelo sentido e acerta o que for preciso.
+
+**Sempre, em todo vídeo novo (sem decidir nada):**
+- **Easing** (`EASE`, `mover`): nada se move em velocidade constante. Objeto que chega → `chega`; adesivo ou palavra → `pulinho`; peça que encaixa → `mola`; personagem ou objeto que vai sair → `antecipa` (recua antes de ir).
+- **Split text**: a legenda (núcleo) já acende palavra por palavra.
+- **Grain**: `VIDEO.grao = .04` no `index.html` (granulado fixo, bem sutil; nunca acima de .08).
+- **Glow** no que está sendo falado, no segundo em que é nomeado (`brilho`, atrás do objeto). Uma coisa brilhando por vez.
+
+**Quando a fala pede (o diretor aplica):**
+| Efeito | Entra quando | Não entra | Limite | Peça |
+|---|---|---|---|---|
+| **Parallax** | cena com cenário e câmera deslizando: abertura (T1), problema (T2), lugar (T4), vitória (T14) | tela grande dos adesivos (é plana de propósito), tela viva (T7) | — | `camCamada` (fundo .3 · ação 1 · frente 1.4) |
+| **Motion blur** | algo viaja rápido: "viaja", "corre", "voa", trem, pacote, "num piscar de olhos"; mergulho (T3); rede (T10) | texto, personagem falando, objeto parado | só enquanto está rápido | `comRastro`, `riscosVelocidade` |
+| **Pullback** | revelar o todo depois do detalhe: "parece uma cidade", "cada parte", "o caminho", recapitular (T13) | logo na abertura (lá a câmera entra, não sai) | 2 por vídeo | `pullback(...)` → `camAt` |
+| **Match cut** | a fala liga duas cenas pelo mesmo objeto ("vamos entrar" → "lá dentro"; "vira", "virou", "transforma") | quando as formas não têm nada em comum | 2 por vídeo | `matchCut` (chamar nas duas cenas) |
+| **Track matte** | a palavra-chave do título na abertura (T1), com o mundo do vídeo dentro das letras | qualquer texto de leitura; palavras longas | 1 por vídeo, letra ≥ 140 px | `letraJanela` |
+| **Wipe** | troca de assunto sem objeto em comum; rodízio com cortina diagonal e íris (nunca a mesma duas vezes seguidas) | dentro da mesma ideia | — | `wipe`, `cortinaDiagonal`, `iris` |
+| **Glitch** | susto ligado a falha digital: vírus, golpe, hacker, erro, deepfake, *fake*, travou, apagou, "perdeu" (dados) — em alerta (T12) | qualquer outra coisa; nunca dois seguidos | 2 por vídeo, ≤ 0,3 s, sem clarão (sensibilidade à luz), com o som `glitch` | `glitch` |
+| **Mask reveal** | a palavra-conceito da cena (o nome que o aluno precisa guardar: "isso se chama", "quer dizer", o nome das etapas), em T5, T6 e T9 | palavra que não é conceito | uma vez por conceito | `palavraMascara` (no lugar de `palavra` nesses casos) |
+| **Split text na cena** | lista de 3 ou mais itens que vira título na tela ("entrada, processamento e saída") em T5 e T13 | frases longas (essas já estão na legenda) | — | `textoNaFala` |
+| **Holofote** | um detalhe entre muitos: peça por dentro (T9), número (T11), alerta (T12) | cenas com personagem atuando no centro | escurece no máximo 55% | `holofote` |
+
+Tudo continua valendo: uma leitura de cada vez (5.1), nada congela, nada embaixo da legenda, um som para cada ação. Se um efeito disputar a atenção com o assunto, ele sai.
+
 ### 5.6 Regras do professor que continuam (de `PADRAO-VIDEOS-2D.md`)
 Legenda de uma linha, sincronizada e que nunca cobre nada · nada congela (freezedetect = 0) · termo em inglês falado em inglês, depois em português, depois explicado · regra do jogo logo no começo · nome do professor em destaque (selo + abertura + final) · cada série é uma ilha · vídeo reaproveitável (sem ano, bimestre, turma ou data dentro do vídeo) · só fatos verificados · ortografia revisada · vinheta pixel antes.
 
@@ -181,14 +207,14 @@ Legenda de uma linha, sincronizada e que nunca cobre nada · nada congela (freez
 
 Uma linha por cena, curta, em português simples. Modelo (6º ano · M2):
 
-| Cena | O que a voz diz | Tipo | Estilo | O que acontece |
-|---|---|---|---|---|
-| 0 | Título | T1 Abertura | Isométrico | A cidade acende em onda, o "2 + 3" passa de trem, título e faixa com o nome do professor |
-| 1 | A Lara digitou 2 + 3… | T2 Problema → T3 Mergulho | Personagem atuando | Lara digita, pisca, leva um susto, fica curiosa, comemora e a câmera mergulha na tela |
-| 2 | Lá dentro parece uma cidade… três etapas | T4 Lugar → T5 Conceito | Isométrico → Adesivo | A cidade nasce, os nomes colam; a tela grande mostra as 3 vagas e os 3 cartões |
-| … | … | … | … | … |
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Isométrico | A cidade acende em onda, o "2 + 3" passa de trem, título e faixa com o nome do professor | parallax · track matte no título |
+| 1 | A Lara digitou 2 + 3… | T2 Problema → T3 Mergulho | Personagem atuando | Lara digita, pisca, leva um susto, fica curiosa, comemora e a câmera mergulha na tela | motion blur no mergulho · match cut para a cena 2 |
+| 2 | Lá dentro parece uma cidade… três etapas | T4 Lugar → T5 Conceito | Isométrico → Adesivo | A cidade nasce, os nomes colam; a tela grande mostra as 3 vagas e os 3 cartões | pullback · mask reveal nas etapas |
+| … | … | … | … | … | … |
 
-Junto do mapa vai **uma frase com o mundo** do vídeo e, quando houver, o que o Claude não tem certeza.
+O rascunho sai pronto do `mapa_sugerido.py` (seção 5.7). Junto do mapa vai **uma frase com o mundo** do vídeo e, quando houver, o que o Claude não tem certeza.
 
 ---
 
@@ -196,6 +222,8 @@ Junto do mapa vai **uma frase com o mundo** do vídeo e, quando houver, o que o 
 | Arquivo | O que tem |
 |---|---|
 | `nucleo.js` | tempo das cenas e palavras (`wt`), legenda de uma linha na palavra exata, selo, etiqueta da etapa, `palavra`, `balao`, `etiqueta`, `marca`, `confete`, câmera (`camAt`, `aplicaCam`, `naTela`), transições (`clarao`, `cortinaDiagonal`, `iris`), adesivos (`adesivo`, `cartaoAdesivo`, `telaGrandeFundo`, `setaTracejada`, `bilhete`), `termoIngles`, registro de textos para o verificador e `iniciarVideo(CENAS)` |
+| `efeitos.js` | ✨ os 12 efeitos de acabamento (seção 5.7): `EASE`/`mover`, `comRastro`/`riscosVelocidade`, `pullback`, `camCamada`, `matchCut`, `letraJanela`, `wipe`, `glitch`, `palavraMascara`, `textoNaFala`, `grao`, `brilho`/`holofote` |
+| `mapa_sugerido.py` | rascunho do mapa (tipo, estilo, efeitos e transição de cada cena) a partir do `falas.txt` |
 | `personagem.js` | `POSES` (13 emoções), `pose(t, partitura)`, `personagem(cfg, …)` (cabelo longo ou curto, corpo inteiro ou da cintura para cima, braços separados para ficar por cima da mesa) |
 | `isometrico.js` | `IP`, `caixaI`, `noChao`, `naParedeE`, `ilhaI`, `trilhaI`, `rotaI`, `noCaminho`, `pulsos`, `capacitor`, `engrI`, `ledsI`, `ceuDentro`, `cresce` |
 | `tempos.py` | tempo de cada palavra da voz → `palavras.js` (mesmo método do `fala_sync.py`) |
@@ -227,5 +255,6 @@ Um agente separado, que **não fez** o vídeo, olha a folha de contato e os quad
 ---
 
 ## 9. Histórico
+- **06/12/2026:** os 12 termos de motion viram a **camada de acabamento** (seção 5.7): peças em `efeitos.js`, escolha automática pelas regras e pelo `mapa_sugerido.py`, som `glitch` no `audio.py`, granulado pelo `VIDEO.grao`. Complementam os estilos; nada do que estava aprovado mudou. O vídeo do 6º M2 não usa os efeitos novos (fica igual).
 - **03/12/2026 (noite):** vídeo completo do 6º M2 pela régua (15 cenas): 0 congelamentos (o atual tinha 49), verificador sem ❌. Aprendido: (1) rótulos e nomes de peça somem com suavidade perto do selo, da etapa e da legenda (`zonaLivre`), em vez de ficar embaixo; (2) na tela grande, as peças precisam de escala ~1,3–1,5 (antes ficaram pequenas demais); (3) o que fica atrás de um túnel/portal vai sumindo junto (não só coberto), senão o verificador acusa. Júri independente (notas 6–7, "melhor que o antigo, e com folga") → consertos aplicados: tarja da legenda **opaca** (`#141a2e`) e palavras ainda não ditas em `#c9d1e0`; nada de texto menor que ~20 px na tela (o painel de progresso virou 3 pílulas legíveis); placa de sigla fica na tela até a explicação acabar (≥ 4 s); objeto que está sendo falado fica acima da legenda; título que sai some esmaecendo (não encolhe até virar um ponto); confete atrás do texto; limitador do som em −1,4 dB. Ponto que não dava para consertar sem refazer a voz: o termo em inglês dito na fala (regra 4.5.1, já valendo para os próximos).
 - **03/12/2026:** criado. Primeiro vídeo: 6º ano 2027 · M2 (amostra das cenas 1 e 2 aprovada no antes × depois).

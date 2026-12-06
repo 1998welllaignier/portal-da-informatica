@@ -241,7 +241,7 @@ function bilhete(x, y, t, s, texto) { g.save(); g.translate(x, y + Math.sin(t * 
   txt(texto || "2 + 3", -36, 4, 64, 900, NAVY); txt("➜", 110, 2, 48, 900, NAVY); g.restore(); }
 
 /* ---------------- sons (lidos pelo montador do áudio: sons.js) ---------------- */
-/* tipos (audio.py): whoosh, voa, desce, pop, click, toque, tec, ding, sino, sumiu, desliga, zum, som, impressora, alerta, foto, misterio, festa */
+/* tipos (audio.py): whoosh, voa, desce, pop, click, toque, tec, ding, sino, sumiu, desliga, zum, som, impressora, alerta, foto, misterio, festa, glitch */
 
 /* ---------------- o quadro ---------------- */
 function iniciarVideo(CENAS) {
@@ -250,7 +250,9 @@ function iniciarVideo(CENAS) {
     let k = 0; for (let i = 0; i < NC; i++) if (t >= INI[i]) k = i;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]);
     (CENAS[k] || CENAS[0]).draw(t);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); window.__modo = "fixo";
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); g.globalCompositeOperation = "source-over"; g.filter = "none";
+    if (VID.grao && typeof grao === "function") grao(VID.grao);   // ✨ granulado do vídeo todo (efeitos.js; só se o vídeo pedir)
+    window.__modo = "fixo";
     etapa(t, (CENAS[k] || {}).chip, INI[k] + .15); selo(t); legenda(t); window.__modo = "cena";
   };
   window.listaSons = () => { const s = []; CENAS.forEach(C => C && C.sons && C.sons().forEach(x => s.push(x))); return s.sort((a, b) => a[0] - b[0]); };

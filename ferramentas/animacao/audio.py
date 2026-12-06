@@ -83,6 +83,12 @@ def fx(tipo):
         t = tt(1.6); trem = .75 + .25 * np.sin(2 * np.pi * 7 * t)
         x = sum(np.sin(2 * np.pi * nota(m) * t) for m in (57, 60, 63, 66)) * trem * env(len(t), .08, .8) * .14
         return x + np.sin(2 * np.pi * nota(45) * t) * np.exp(-t * 2) * .25
+    if tipo == "glitch":  # estalo digital curto (acompanha o glitch() do efeitos.js)
+        out = np.zeros(int(SR * .3))
+        for k in range(6):
+            d = .02 + .03 * rng.random(); c = bp(ruido(d), 800, 7000) * (np.sign(np.sin(2 * np.pi * 90 * tt(d))) * .5 + .5) * .35
+            s = int(k * .045 * SR); out[s:s + len(c)] += c[:len(out) - s]
+        return out
     if tipo == "festa":
         out = np.zeros(int(SR * 1.2))
         for k, m in enumerate((72, 76, 79, 84)):

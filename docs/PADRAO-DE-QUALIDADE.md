@@ -158,6 +158,7 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 - Plano de 2027: documento "Informática 2027: proposta de assuntos por série (BNCC Computação)".
 
 ## 4. Vídeos das missões (detalhes em `docs/PADRAO-VIDEOS-2D.md`)
+- ✨ **Efeitos de acabamento escolhidos pelo Claude (06/12/2026, pedido do professor: "não tenho tempo nem disponibilidade para escolher qual efeito vai acontecer em cada momento"):** os 12 termos de motion (easing, motion blur, pullback, parallax, match cut, track matte, wipe, glitch, mask reveal, split text, grain, glow) viraram peças em `ferramentas/animacao/efeitos.js`; o diretor de arte escolhe pela seção 5.7 do `docs/CARDAPIO-ANIMACAO.md` e pelo `mapa_sugerido.py`. **Complementam** os estilos aprovados; nada foi substituído.
 - 🎨 **Animação em código e cardápio de estilos (03/12/2026, aprovado pelo professor):** o Claude escolhe o estilo de cada cena (personagem atuando, isométrico 2.5D, adesivo explicativo…) pela régua de `docs/CARDAPIO-ANIMACAO.md`; o professor aprova o **mapa do vídeo** (uma linha por cena). Peças prontas em `ferramentas/animacao/`; skill "diretor-de-animacao".
 - 2D com bonequinhos, problema → solução, câmera que se mexe, conceito em letras amarelas, etiquetas com seta, selo do professor sempre visível.
 - Abertura "digna de um Oscar", com ideia própria para cada missão. Pausa perceptível entre assuntos.
