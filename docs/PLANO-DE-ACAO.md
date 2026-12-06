@@ -189,7 +189,7 @@ Tudo o que ficou combinado para depois da renovação. Fazer nesta ordem, um ass
    segurança do login (limite de tentativas no código de 4 números).
 9. 👣 Trocar o aluno para o Passo a Passo na hora, pelo painel (inclusive agregados de qualquer série) — pedido de 26/11, na fila de hoje; se não der hoje, fica aqui.
 
-## 📌 SITUAÇÃO REAL — varredura completa de 20/11/2026 (vale esta seção; o resto do arquivo é histórico)
+## 📌 SITUAÇÃO REAL — varredura de 20/11/2026 (⚠️ DESATUALIZADA desde 28/11: o estado atual está na "📋 LISTA ÚNICA DE PENDÊNCIAS" no topo deste arquivo e em `docs/QUADRO.md`; aviso posto em 06/12/2026 depois de uma conversa dar como pendente o modelo em espiral, que já estava em todas as apostilas)
 Varredura pedida pelo professor em 20/11/2026: cada item abaixo foi conferido no código do portal, nos commits e na lista de vídeos.
 
 ### ✅ Pronto e no ar (conferido)

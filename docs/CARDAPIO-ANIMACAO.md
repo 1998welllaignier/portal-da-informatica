@@ -152,6 +152,26 @@ Tiradas do `DIRECTOR.md` do lemo-opuscar, do `ANIMATION_GUIDE.md` do ClaudeAnima
 - **Toda ação visível tem um som** (`sons()` de cada cena): colar = pop, tecla = click, revelar = ding, viagem = whoosh, descoberta = festa, perigo = alerta, suspense = misterio.
 - Música baixinha em volume fixo (regra do professor); a voz sempre por cima.
 
+### 5.6b Os 12 termos de motion (reel "Como tirar a cara de IA das suas animações", @victorbianchini.ia, guardado a pedido do professor em 06/12/2026)
+Vocabulário de acabamento para o vídeo não parecer "feito por IA". **Já temos** = o nosso padrão já faz isso (às vezes com outro nome). **Novo** = ainda não está na régua: na primeira vez que entrar num vídeo, mandar a **amostra de 20–30 s** (seção 1) antes de usar no vídeo inteiro.
+
+| # | Termo (em inglês) | O que é | No nosso padrão | Onde usar (tipo de cena) |
+|---|---|---|---|---|
+| 1 | **Easing** (suavização) | o movimento acelera e freia, como coisa de verdade; nada anda em velocidade constante | Já temos, em parte (antecipação e "passa e volta" do personagem, seção 5.4) → **toda** peça que se move entra e para com suavização, inclusive cartões, setas e câmera | todas |
+| 2 | **Motion blur** (borrão de movimento) | um rastro/borrão que mostra a velocidade | Novo (o `nucleo.js` já tem desfoque) → só em movimento rápido, poucos quadros | T3 mergulho, T4/T10 a informação viajando |
+| 3 | **Pullback** (a câmera recua) | a câmera sai do detalhe e mostra o todo | Já temos como movimento de câmera (`camAt`, "afastar", seção 5.3) → dar o nome e usar para revelar o "mapa" depois do detalhe | T4 lugar/sistema, T13 recapitular |
+| 4 | **Parallax** (camadas em ritmos diferentes) | cada camada anda num ritmo; nasce a profundidade | Novo com nome (as cenas já são em planos, Regra de ouro 4) → fundo devagar, meio normal, frente mais rápida quando a câmera desliza | T2 cenário real, T4 isométrico, T1 abertura |
+| 5 | **Match cut** (corte por forma) | a mesma forma atravessa o corte e liga duas cenas (ex.: a bolinha vira o botão Ligar) | Novo → ótimo para "transição do próprio meio" (seção 5.3) | troca de cena entre T2 → T5, T3 |
+| 6 | **Track matte** (letra-janela) | a letra vira uma janela e mostra uma imagem por dentro | Novo → só em títulos curtos, com letra bem grossa e legível | T1 abertura, T6 placa do termo |
+| 7 | **Wipe** (cortina) | uma cena "varre" a outra | Já temos (cortina diagonal, seção 3) | transições |
+| 8 | **Glitch** (falha na imagem) | a imagem "quebra" e vira a próxima | Novo → **pouco e curto** (no máximo ~0,3 s), sem piscar forte em sequência (cuidado com quem é sensível a luz piscando); combina com vírus, golpe, erro, deepfake | T12 alerta/segurança, erro no sistema |
+| 9 | **Mask reveal** (revelar por máscara) | a palavra sobe de trás de uma linha | Novo → para a palavra-conceito amarela entrar com mais classe (mantendo ≥ 1,2 s na tela) | T5 conceito, T6 termo |
+| 10 | **Split text** (texto palavra por palavra) | o texto sai palavra por palavra, no tempo da fala | Já temos (legenda sincronizada, `wt(cena, "palavra")`) | todas |
+| 11 | **Grain** (granulado) | um granulado bem leve tira o "plástico" do digital | Novo → bem sutil, fixo no vídeo todo; conferir se não pesa o arquivo nem atrapalha a leitura no projetor | todo o vídeo (acabamento) |
+| 12 | **Glow** (brilho) | o brilho mostra onde olhar | Já temos (o que acende primeiro, seção 5.1) | T5, T9, T10 |
+
+Fechamento do reel, que já é regra nossa: **o som assina cada movimento** (seção 5.5) e "estilo próprio é detalhe somado a detalhe".
+
 ### 5.6 Regras do professor que continuam (de `PADRAO-VIDEOS-2D.md`)
 Legenda de uma linha, sincronizada e que nunca cobre nada · nada congela (freezedetect = 0) · termo em inglês falado em inglês, depois em português, depois explicado · regra do jogo logo no começo · nome do professor em destaque (selo + abertura + final) · cada série é uma ilha · vídeo reaproveitável (sem ano, bimestre, turma ou data dentro do vídeo) · só fatos verificados · ortografia revisada · vinheta pixel antes.
 
