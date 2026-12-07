@@ -7,14 +7,14 @@
    - 📖 Leitura (12 s): o livro abre "LEITURA GUIADA" → os 3 combinados (todos leem o mesmo trecho · a roleta sorteia
      quem lê · preste atenção: depois tem pergunta) → "QUEM SERÁ O PRIMEIRO?" com a roleta girando.
    SOM: só na janela que já toca o som da aula (projetor, nas 2 telas; o painel, na 1 tela). Os PCs dos alunos não têm som.
-   Voz: Gemini (Charon), gerada uma vez e guardada em midia/vinhetas/. Os bips são feitos aqui mesmo (Web Audio).
+   Voz: Chilito (06/12/2026; antes Gemini/Charon), guardada em midia/vinhetas/. Efeitos da régua 5.7 (docs/CARDAPIO-ANIMACAO.md). Os bips são feitos aqui mesmo (Web Audio).
    Uso: P.vinheta.mostrar(host, { tipo: "video"|"leitura", em: <ms no relógio da aula>, dur: <ms> }, agora, { som: bool })
    ============================================================ */
 (function () {
   "use strict";
   const P = window.PORTAL = window.PORTAL || {};
   const DUR = { video: 8000, leitura: 12000 };
-  const VOZ = { video: "midia/vinhetas/voz-video.mp3?v=20261127a", leitura: "midia/vinhetas/voz-leitura.mp3?v=20261127a" };
+  const VOZ = { video: "midia/vinhetas/voz-video.mp3?v=20261206a", leitura: "midia/vinhetas/voz-leitura.mp3?v=20261206a" };   // voz do Chilito (06/12/2026)
   const AM = "#ffc43c", AZ = "#5abeff", BR = "#f0f0f0", VM = "#e63c46";
   const ease = u => u * u * (3 - 2 * u), cl = u => Math.max(0, Math.min(1, u));
   let fonteOk = null;
@@ -22,10 +22,20 @@
   const ligada = () => { try { return localStorage.getItem("portal:vinhetas") !== "0"; } catch (e) { return true; } };
 
   /* ---------- desenho (tela lógica 640 × 360; o canvas tem 1280 × 720) ---------- */
-  const ESTRELAS = Array.from({ length: 90 }, (_, i) => [(i * 137) % 640, (i * 89 + (i * i) % 37) % 260]);
-  function fundo(c) {
+  /* ✨ efeitos da régua 5.7 (06/12/2026): parallax nas estrelas, easing com mola, mask reveal nos títulos, split text na fala,
+     glow no que está sendo dito, motion blur nos números e na roleta, match cut (telão → relógio; roleta pequena → grande), grão fixo */
+  const mola = u => u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Math.cos(u * 14), eout = u => 1 - Math.pow(1 - u, 3), seg = (t, a, b) => cl((t - a) / (b - a));
+  const ESTRELAS = Array.from({ length: 140 }, (_, i) => [(i * 137) % 640, (i * 89 + (i * i) % 37) % 300, i % 3]);
+  const CAMADAS = [[.2, "#38427a", 1], [.55, "#788cdc", 1], [1.3, "#d2dcff", 2]];   // fundo devagar · meio · frente rápido
+  let GRAO = null;
+  function fundo(c, t) {
     const g = c.createLinearGradient(0, 0, 0, 360); g.addColorStop(0, "#080a1e"); g.addColorStop(1, "#141638"); c.fillStyle = g; c.fillRect(0, 0, 640, 360);
-    c.fillStyle = "#788cdc"; ESTRELAS.forEach(([x, y]) => c.fillRect(x, y, 1, 1));
+    ESTRELAS.forEach(([x, y, k]) => { const [v, cor, tam] = CAMADAS[k]; c.fillStyle = cor; c.fillRect(Math.round((((x - t * 14 * v) % 640) + 640) % 640), y, tam, tam); });
+  }
+  function grao(c) {   // granulado fixo, bem leve (tira o "plástico"; fixo para não parecer chuvisco)
+    if (!GRAO) { GRAO = document.createElement("canvas"); GRAO.width = 160; GRAO.height = 90; const g = GRAO.getContext("2d"), im = g.createImageData(160, 90);
+      for (let i = 0; i < 160 * 90; i++) { const v = Math.floor((Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * 255); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); }
+    c.save(); c.globalAlpha = .05; c.globalCompositeOperation = "overlay"; c.drawImage(GRAO, 0, 0, 640, 360); c.restore();
   }
   function brilho(c, x, y, r, cor, f) {
     if (f <= 0 || r <= 0) return; c.save(); c.globalCompositeOperation = "lighter";
@@ -36,6 +46,16 @@
     c.font = `${tam}px VT323, monospace`; c.textBaseline = "top"; const w = partes.reduce((s, [t]) => s + c.measureText(t).width, 0); let x = cx - w / 2;
     c.fillStyle = "#060814"; c.fillRect(Math.round(x - 8), Math.round(y - 3), Math.round(w + 16), Math.round(tam * .86));
     partes.forEach(([t, cor]) => { c.fillStyle = cor; c.fillText(t, x, y - tam * .1); x += c.measureText(t).width; });
+  }
+  function tarjaSobe(c, cx, y, partes, tam, k) {   // mask reveal: a tarja sobe de trás de uma linha amarela (com mola)
+    if (k <= 0) return; c.font = `${tam}px VT323, monospace`; const w = partes.reduce((s2, [t2]) => s2 + c.measureText(t2).width, 0), lin = eout(cl(k * 3)), base = y + tam * .86;
+    c.fillStyle = AM; c.fillRect(Math.round(cx - (w / 2 + 12) * lin), Math.round(base + 1), Math.round((w + 24) * lin), 2);
+    c.save(); c.beginPath(); c.rect(cx - w / 2 - 14, y - 8, w + 28, tam * .86 + 9); c.clip(); tarja(c, cx, y + Math.round((1 - mola(cl(k))) * tam), partes, tam); c.restore();
+  }
+  function tarjaFala(c, cx, y, partes, tam, t) {   // split text: cada pedaço aparece no segundo em que a voz o diz
+    c.font = `${tam}px VT323, monospace`; c.textBaseline = "top"; const ws = partes.map(([t2]) => c.measureText(t2).width), w = ws.reduce((a, b) => a + b, 0); if (t < partes[0][2] - .05) return;
+    c.fillStyle = "#060814"; c.fillRect(Math.round(cx - w / 2 - 8), Math.round(y - 3), Math.round(w + 16), Math.round(tam * .86));
+    let x = cx - w / 2; partes.forEach(([t2, cor, t0], i) => { const k = seg(t, t0 - .05, t0 + .15); if (k > 0) { c.save(); c.globalAlpha = k; c.fillStyle = cor; c.fillText(t2, x, y - tam * .1 + Math.round((1 - eout(k)) * 6)); c.restore(); } x += ws[i]; });
   }
   function nome(c) {
     const s = "PROF. WELINGTON LAIGNIER"; c.font = "20px VT323, monospace"; c.textBaseline = "top"; const w = c.measureText(s).width, x = 320 - w / 2, y = 330;
@@ -70,33 +90,57 @@
   function interrog(c, x, y) { c.fillStyle = "#8c50dc"; c.strokeStyle = "#000"; c.fillRect(x - 22, y - 22, 44, 44); c.strokeRect(x - 22, y - 22, 44, 44); c.fillStyle = BR; c.font = "40px VT323, monospace"; c.textBaseline = "middle"; c.textAlign = "center"; c.fillText("?", x, y); c.textAlign = "left"; }
   const sobe = (t, t0) => Math.round(9 * (1 - ease(cl((t - t0) / .3))));
 
-  /* 🎬 VÍDEO — tempos da voz: 0,24 "Hora do vídeo…" · 1,95 "Atenção e silêncio…" · contagem 4,6 / 5,6 / 6,6 · VAI! 7,6 */
+  /* 🎬 VÍDEO — voz do Chilito (voz-vinheta-video-v1, 06/12/2026): 0,00 "Hora do vídeo da missão!" · 1,62 "Atenção e silêncio…" · 3,31 "que já vai começar!" (fim 4,36)
+     · match cut 4,45–4,75 (o telão vira o relógio) · contagem 4,6 / 5,6 / 6,6 · VAI! 7,6 */
   function quadroVideo(c, t) {
-    fundo(c);
-    if (t < 4.6) { const abre = ease(cl((t - 1.9) / .7)); cinema(c, abre);
-      if (abre > .6) { olho(c, 250, 150); mudo(c, 390, 150); c.font = "17px VT323, monospace"; c.fillStyle = "#141e3c"; c.textBaseline = "top"; c.fillText("OLHOS NA TELA", 215, 170); c.fillText("SEM CONVERSA", 350, 170); }
-      brilho(c, 320, 150, 130 * abre, "rgba(200,220,255,A)", abre);
-      tarja(c, 320, 20 + sobe(t, .2), t < 1.9 ? [["HORA DO ", BR], ["VÍDEO", AM], [" DA MISSÃO", BR]] : [["ATENÇÃO E ", BR], ["SILÊNCIO", AM]], 36);
-      if (t > 3) tarja(c, 320, 260 + sobe(t, 3), [["JÁ VAI COMEÇAR!", AZ]], 32);
+    fundo(c, t);
+    if (t < 4.6) { const abre = mola(seg(t, 1.55, 2.35)); cinema(c, cl(abre));
+      if (abre > .6) { const kO = seg(t, 1.62, 2.0), kM = seg(t, 2.3, 2.7);   // glow no que está sendo dito: primeiro os olhos, depois o silêncio
+        brilho(c, 250, 150, 34, "rgba(255,230,150,A)", kO * (t < 2.3 ? 1 : .45)); brilho(c, 390, 150, 34, "rgba(255,230,150,A)", kM);
+        olho(c, 250, 150); mudo(c, 390, 150); c.font = "17px VT323, monospace"; c.fillStyle = "#141e3c"; c.textBaseline = "top"; c.fillText("OLHOS NA TELA", 215, 170); c.fillText("SEM CONVERSA", 350, 170); }
+      brilho(c, 320, 150, 130 * cl(abre), "rgba(200,220,255,A)", cl(abre));
+      if (t < 1.55) { brilho(c, 380, 38, 40, "rgba(255,196,60,A)", seg(t, .55, .9)); tarjaSobe(c, 320, 20, [["HORA DO ", BR], ["VÍDEO", AM], [" DA MISSÃO", BR]], 36, seg(t, .0, .55)); }
+      else tarjaFala(c, 320, 20, [["ATENÇÃO E ", BR, 1.62], ["SILÊNCIO", AM, 2.3]], 36, t);
+      tarjaSobe(c, 320, 260, [["JÁ VAI COMEÇAR!", AZ]], 32, seg(t, 3.25, 3.75));
+      const m = seg(t, 4.45, 4.75); if (m > 0) {   // match cut: o telão encolhe e vira o círculo do relógio
+        const e = eout(m), x = 150 + (220 - 150) * e, y = 60 + (70 - 60) * e, w = 340 + (200 - 340) * e, h = 190 + (200 - 190) * e;
+        c.save(); c.fillStyle = "#0c1230"; c.strokeStyle = "#c8c8dc"; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y, w, h, 100 * e); c.fill(); c.stroke(); c.restore(); }
     } else { const PASSOS = [[4.6, "3"], [5.6, "2"], [6.6, "1"], [7.6, "VAI!"]]; const [a0, n] = PASSOS.filter(p => t >= p[0] - .1).pop() || PASSOS[0];
-      contagem(c, cl((t - a0 + .1) / 1)); brilho(c, 320, 170, 80, "rgba(255,230,150,A)", .9);
-      const s = 1 + .5 * (1 - ease(cl((t - a0 + .1) / .25))), tam = (n === "VAI!" ? 100 : 130) * s;
-      c.font = `${tam}px VT323, monospace`; c.textBaseline = "middle"; c.textAlign = "center"; c.fillStyle = n === "VAI!" ? AM : BR; c.fillText(n, 320, 172); c.textAlign = "left";
+      contagem(c, cl((t - a0 + .1) / 1)); brilho(c, 320, 170, 80, "rgba(255,230,150,A)", n === "VAI!" ? 1.3 : .9);
+      const esc = q => 1 + .6 * (1 - eout(cl((q - a0 + .1) / .28))), tam = n === "VAI!" ? 100 : 130;
+      c.textBaseline = "middle"; c.textAlign = "center";
+      for (let r = 3; r >= 1; r--) { const q = t - r * .03, s2 = esc(q); if (s2 < 1.05) continue; c.globalAlpha = .18 * (4 - r) / 3; c.font = `${tam * s2 * 1.04}px VT323, monospace`; c.fillStyle = n === "VAI!" ? AM : BR; c.fillText(n, 320, 172); }   // motion blur: rastro do número chegando
+      c.globalAlpha = 1; c.font = `${tam * esc(t)}px VT323, monospace`; c.fillStyle = n === "VAI!" ? AM : BR; c.fillText(n, 320, 172); c.textAlign = "left";
       tarja(c, 320, 20, [["JÁ VAI COMEÇAR!", AZ]], 32); }
-    nome(c);
+    grao(c); nome(c);
   }
-  /* 📖 LEITURA — 0,23 título · 2,52 "Todos leem…" · 4,48 "a roleta…" · 6,57 "…tem pergunta" · 8,50 "Prestem atenção!" · 10,12 "Quem será o primeiro?" */
+  /* 📖 LEITURA — voz do Chilito (voz-vinheta-leitura-v1, 06/12/2026): 0,00 título · 1,71 "Todos leem…" · 3,66 "A roleta…" · 5,52 "…tem pergunta" · 6,90 "prestem atenção!"
+     · 8,21 "Quem será o primeiro?" (fim 9,36) · match cut 8,2–8,8 (a roleta pequena vem para o centro) · a roleta freia até ~11,6 */
+  const ITENS = [1.71, 3.66, 5.52];
   function quadroLeitura(c, t) {
-    fundo(c);
-    if (t < 2.45) { const ab = ease(cl((t - .2) / .8)); brilho(c, 320, 165, 120 * ab, "rgba(255,230,150,A)", ab); livro(c, 320, 110, Math.max(.05, ab)); tarja(c, 320, 20 + sobe(t, .2), [["LEITURA ", BR], ["GUIADA", AM]], 40); }
-    else if (t < 10) {
-      const v = [2.5, 4.45, 6.55].map(a => cl((t - a) / .35)), pisca = t > 8.5 && t < 9.6 && Math.floor(t * 6) % 2 === 0;
-      tarja(c, 320, 20, [["COMO ", BR], ["FUNCIONA", AM]], 32);
-      if (v[0]) { brilho(c, 110, 165, 45, "rgba(255,230,150,A)", .7 * v[0]); livro(c, 110, 120 + sobe(t, 2.5) / 2, .45); tarja(c, 110, 235, [["1. TODOS LEEM", BR]], 20); tarja(c, 110, 258, [["O MESMO TRECHO", BR]], 20); }
-      if (v[1]) { brilho(c, 320, 165, 45, "rgba(255,230,150,A)", .7 * v[1]); roleta(c, 320, 165 + sobe(t, 4.45) / 2, 46, 20 + (t - 4.45) * 120); tarja(c, 320, 235, [["2. A ", BR], ["ROLETA", AM]], 20); tarja(c, 320, 258, [["SORTEIA QUEM LÊ", BR]], 20); }
-      if (v[2]) { brilho(c, 530, 165, pisca ? 60 : 45, "rgba(190,140,255,A)", (pisca ? 1.4 : .7) * v[2]); interrog(c, 530, 165 + sobe(t, 6.55) / 2); tarja(c, 530, 235, [["3. PRESTE ", BR], ["ATENÇÃO", pisca ? VM : AM]], 20); tarja(c, 530, 258, [["DEPOIS TEM PERGUNTA", BR]], 20); }
-    } else { brilho(c, 320, 170, 110, "rgba(255,255,255,A)", .7); roleta(c, 320, 170, 80, 140 + (t - 10) * 900 * Math.max(.05, 1 - (t - 10) / 2.2)); tarja(c, 320, 20 + sobe(t, 10), [["QUEM SERÁ O ", BR], ["PRIMEIRO", AM], ["?", BR]], 32); }
-    nome(c);
+    fundo(c, t);
+    if (t < 1.66) { const ab = mola(seg(t, .1, .9)); brilho(c, 320, 165, 120 * cl(ab), "rgba(255,230,150,A)", cl(ab)); livro(c, 320, 110, Math.max(.05, ab)); tarjaSobe(c, 320, 20, [["LEITURA ", BR], ["GUIADA", AM]], 40, seg(t, .05, .6)); }
+    else {
+      const v = ITENS.map(a => seg(t, a - .05, a + .3)), atual = t < ITENS[1] ? 0 : t < ITENS[2] ? 1 : 2, pisca = t > 6.9 && t < 7.9 && Math.floor(t * 6) % 2 === 0;
+      const sai = seg(t, 8.15, 8.6), mc = seg(t, 8.2, 8.8);   // no "Quem será o primeiro?", os combinados saem e a roleta 2 vem para o centro
+      const luz = i => (i === atual ? 1 : .35) * (1 - sai);   // glow só no combinado que está sendo dito
+      if (sai < 1) { c.save(); c.globalAlpha = 1 - sai;
+        tarjaSobe(c, 320, 20, [["COMO ", BR], ["FUNCIONA", AM]], 32, seg(t, 1.66, 2.1));
+        if (v[0]) { brilho(c, 110, 165, 50, "rgba(255,230,150,A)", luz(0) * v[0]); livro(c, 110, 120, .45 * mola(v[0])); tarjaFala(c, 110, 235, [["1. TODOS LEEM", BR, 1.71]], 20, t); tarjaFala(c, 110, 258, [["O MESMO TRECHO", BR, 2.3]], 20, t); }
+        if (v[2]) { brilho(c, 530, 165, pisca ? 66 : 50, "rgba(190,140,255,A)", (pisca ? 1.4 : 1) * luz(2) * v[2]); c.save(); c.translate(530, 165); const z = mola(v[2]); c.scale(z, z); interrog(c, 0, 0); c.restore();
+          tarjaFala(c, 530, 235, [["3. PRESTE ", BR, 6.9], ["ATENÇÃO", pisca ? VM : AM, 7.25]], 20, t); tarjaFala(c, 530, 258, [["DEPOIS TEM PERGUNTA", BR, 5.52]], 20, t); }
+        if (v[1]) { tarjaFala(c, 320, 235, [["2. A ", BR, 3.66], ["ROLETA", AM, 3.85]], 20, t); tarjaFala(c, 320, 258, [["SORTEIA QUEM LÊ", BR, 4.4]], 20, t); }
+        c.restore(); }
+      if (v[1]) {   // a roleta: pequena no combinado 2 → match cut para o centro → gira e FREIA (easing) com rastro (motion blur)
+        const e = eout(mc), x = 320, y = 165 + (175 - 165) * e, r = (46 + (80 - 46) * e) * (t < 8.2 ? mola(v[1]) : 1);
+        brilho(c, x, y, r + 10, t < 8.2 ? "rgba(255,230,150,A)" : "rgba(255,255,255,A)", t < 8.2 ? luz(1) : .7 + .3 * mc);
+        const ang = q => q < 8.2 ? 20 + (q - 3.66) * 120 : 20 + (8.2 - 3.66) * 120 + 1700 * eout(seg(q, 8.2, 11.6));
+        const vel = Math.abs(ang(t) - ang(t - .03)) / .03;
+        if (vel > 250) for (let k = 3; k >= 1; k--) { c.save(); c.globalAlpha = .16 * (4 - k) / 3; roleta(c, x, y, r, ang(t - k * .025)); c.restore(); }
+        roleta(c, x, y, r, ang(t)); }
+      if (t >= 8.15) tarjaSobe(c, 320, 20, [["QUEM SERÁ O ", BR], ["PRIMEIRO", AM], ["?", BR]], 32, seg(t, 8.15, 8.7));
+    }
+    grao(c); nome(c);
   }
 
   /* ---------- som (bips da contagem + voz) ---------- */
