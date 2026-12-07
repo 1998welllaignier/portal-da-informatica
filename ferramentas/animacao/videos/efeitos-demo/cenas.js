@@ -132,18 +132,18 @@ cena(2, "EFEITO 1", () => [[wt(2, "easing"), "pop"], [wt(2, "acelera"), "whoosh"
   const livre = placaEfeito(t, 2, "easing", "suavização", "acelera e freia, como na vida real");
   const a = Math.PI / 4, t0 = wt(2, "devagar") - .25, t1 = wt(2, "sorteado") + .1, alvo = -Math.PI / 2 - a / 2 + Math.PI * 2 * 7;
   const kR = seg(t, t0, t1), ang = lerp(.3, alvo, eio(kR)) + (t < t0 ? Math.sin(t * .8) * .05 : 0);
-  const entra = Math.max(.35, EASE.chega(seg(t, livre - .6, livre)));
-  if (entra > 0) {
-    g.save(); g.globalAlpha = entra; roleta(620, 600, 270, ang, t); g.restore();
+  const entra = EASE.chega(seg(t, livre - .6, livre)), fundo = Math.max(.18, entra);   // antes da placa sair: só a roleta, bem clarinha, girando atrás
+  {
+    g.save(); g.globalAlpha = fundo; roleta(620, 600, 270, ang, t); g.restore();
     const fim = seg(t, t1, t1 + .4); if (fim > 0) { brilho(620, 290, 160, fim, t); balao("LARA!", 620, 230, fim, 1); }
     // as duas bolinhas: sem easing (robô) × com easing (vida real)
-    g.save(); g.globalAlpha = entra; const T0 = livre, p = ((t - T0) % 2.4 + 2.4) % 2.4 / 2.4, ida = p < .5 ? p * 2 : 2 - p * 2;
+    if (entra > 0) { g.save(); g.globalAlpha = entra; const T0 = livre, p = ((t - T0) % 2.4 + 2.4) % 2.4 / 2.4, ida = p < .5 ? p * 2 : 2 - p * 2;
     [["sem easing", "#ef4444", ida, "✗ robótico"], ["com easing", "#22c55e", eio(ida), "✓ de verdade"]].forEach(([n, cor, k, ok], i) => {
       const y = 470 + i * 220; g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(1060, y - 70, 760, 160, 30); g.fill(); g.stroke();
       txt(n, 1100, y - 34, 34, 900, NAVY, "left"); txt(ok, 1780, y - 34, 30, 800, cor, "right");
       g.strokeStyle = "#cbd5e1"; g.lineWidth = 8; g.beginPath(); g.moveTo(1120, y + 40); g.lineTo(1760, y + 40); g.stroke();
       g.fillStyle = cor; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.arc(1120 + 640 * k, y + 40, 26, 0, 7); g.fill(); g.stroke(); });
-    g.restore();
+    g.restore(); }
   }
 });
 
