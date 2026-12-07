@@ -1061,7 +1061,7 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 
 
 ## 📸 Painel que lê menos: a foto dos dados (07/12/2026, pedido do professor em 30/11: "sem gambiarra")
-- 🗺️ Panorama e 📅 Minha semana usam a **foto do dia** do progresso dos alunos, guardada no computador (`js/foto-dados.js`): mostram "📸 Dados dos alunos das HH:MM" e o botão 🔄 Atualizar agora.
+- 🗺️ Panorama, 📅 Minha semana e a pergunta das ❔ aulas sem registro (ao abrir o painel) usam a **foto do dia** do progresso dos alunos, guardada no computador (`js/foto-dados.js`): mostram "📸 Dados dos alunos das HH:MM" e o botão 🔄 Atualizar agora.
 - **Só entra na foto o que o ALUNO grava.** O que o professor grava (chamada, registro, ocorrência, remarcação, lista de alunos) é lido sempre na hora. Assim, botão novo não precisa avisar a foto, e a mudança feita em outro computador aparece certa.
 - A foto da turma é refeita sozinha: dia novo, aula depois da foto (horário do dia, com 📆 remarcar, ou ▶️/🏁 fora do horário), lista de alunos diferente, navegador limpo.
 - **Nunca usam a foto:** aula ao vivo, placar, pódio, prova, Revanche, Diário, Boletim e tudo o que o aluno vê.

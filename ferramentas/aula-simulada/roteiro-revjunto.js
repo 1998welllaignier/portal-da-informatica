@@ -8,7 +8,8 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   const R = {};
   const anon = await T.pagina(b, "anon"); await anon.goto(T.BASE + "/#/painel"); await anon.waitForTimeout(2500);
   R.loginTemManter = await anon.locator("#pp-manter").count(); R.manterDesmarcado = !(await anon.locator("#pp-manter").isChecked().catch(() => true));
-  const pr = await T.professor(b, "#/painel"); await pr.waitForTimeout(2000);
+  const pr = await T.pagina(b, "prof"); await pr.clock.install({ time: new Date("2026-11-28T10:00:00") }); await pr.clock.setFixedTime(new Date("2026-11-28T10:00:00"));   // 07/12/2026: relógio fixo na véspera (o teste dependia do dia em que rodava)
+  await pr.goto(T.BASE + "/#/painel"); await pr.waitForTimeout(5000); await T.fecharJanelas(pr);
   for (const t of ["9B", "6C", "9C"]) {
     await pr.goto(T.BASE + "/#/painel/prova/" + t); await pr.waitForTimeout(3500);
     R["box_" + t] = await pr.locator(".pp-revjunto").count();

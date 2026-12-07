@@ -4,6 +4,7 @@
    ------------------------------------------------------------
    O 🗺️ Panorama e a 📅 Minha semana liam TODO o progresso de TODAS as turmas a cada abertura (a parte pesada: um documento
    por aluno e por missão). Agora essa parte fica guardada neste computador (a "foto") e só é lida de novo quando pode ter mudado.
+   (07/12/2026, mais tarde: a pergunta das ❔ aulas sem registro, que aparece ao abrir o painel, usa a mesma foto.)
    O que o PROFESSOR muda (chamada, registro, ocorrência, cronograma, 📆 remarcar, lista de alunos) NÃO entra na foto: é pouco
    documento e continua lido na hora. Por isso nenhum botão precisa "lembrar" de atualizar nada, nem quando a mudança vem de
    outro computador. A foto de uma turma é refeita sozinha quando:

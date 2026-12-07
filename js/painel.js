@@ -692,7 +692,7 @@
       "<b>🗓️ Frequência</b> e <b>🧮 Boletim</b> são calculados sozinhos. A nota da prova e a da 📝 atividade de recuperação do portal entram sozinhas (⚡); se digitar outra nota, vale a sua (prova em papel de 0 a 5, recuperação de 0 a 10).",
       "<b>📝 Registro</b>: o que aconteceu em cada aula. <b>🟧 Recados</b>: aparecem no topo da chamada e na aba 🎤 Aula."]],
     panorama: ["Ver de uma vez como foram as aulas de todas as turmas.", [
-      "<b>📸 Dados dos alunos das HH:MM</b>: para gastar menos leituras da nuvem, o que os alunos fizeram é lido uma vez por dia e fica guardado neste computador (vale também para a 📅 Minha semana). O que <b>você</b> muda (chamada, registro, 📆 remarcar) aparece sempre na hora, e a turma que teve aula depois é lida de novo sozinha. Só o que um aluno fez em casa no mesmo dia pode faltar: toque em <b>🔄 Atualizar agora</b>. Liga e desliga em ⚙️ Configurar › Ano letivo.",
+      "<b>📸 Dados dos alunos das HH:MM</b>: para gastar menos leituras da nuvem, o que os alunos fizeram é lido uma vez por dia e fica guardado neste computador (vale também para a 📅 Minha semana e para a pergunta das ❔ aulas sem registro). O que <b>você</b> muda (chamada, registro, 📆 remarcar) aparece sempre na hora, e a turma que teve aula depois é lida de novo sozinha. Só o que um aluno fez em casa no mesmo dia pode faltar: toque em <b>🔄 Atualizar agora</b>. Liga e desliga em ⚙️ Configurar › Ano letivo.",
       "<b>📆 Remarcada</b>: o dia antigo diz para onde a aula foi, e o dia novo mostra de onde ela veio.",
       "<b>Datas pelo calendário da rede</b>: a prova cai no dia da turma na semana de Avaliação Bimestral. A <b>última aula antes da prova é sempre a 🔁 Revisão</b> (aula inteira de atividades, só com as missões que a turma estudou: escolha 🔁 Revisão na Missão de hoje ao ▶️ Iniciar). As aulas antes dela recebem as missões que faltam; se ainda sobrar aula, entra a <b>M4</b>. Missão que não couber fica para depois da prova, e a prova só cobra o que foi dado. Depois da prova: 2ª chamada/recuperação.",
       "<b>🧩 Alunos atípicos que frequentam</b>: abra o quadro no topo para ver quantas vezes cada aluno com PEI entrou no portal.",
@@ -2963,18 +2963,24 @@
   // nem chamada à mão, nem registro escrito, nem ocorrência. O painel pergunta logo que abre.
   async function aulasPendentes() {
     const ag = new Date(), hoje = N.hoje(), min = ag.getHours() * 60 + ag.getMinutes(), out = [];
+    // 📸 07/12/2026: o progresso dos alunos vem da foto do dia (a mesma regra do 🗺️ Panorama); chamada, registro e ocorrência são lidos na hora
+    const [foto] = await Promise.all([fotoLigada(), P.remarcar ? P.remarcar.carregar() : null]);
     await Promise.all(todasTurmas().filter(t => t.aula && t.aula.ini && Object.keys(t.missoes4 || {}).length).map(async t => {
-      const ini = Object.keys(t.missoes4).sort()[0], [hh, mm] = t.aula.ini.split(":").map(Number), dias = [];
+      const ini = Object.keys(t.missoes4).sort()[0], dias = [];
       for (let d = new Date(ini + "T12:00:00"); ; d.setDate(d.getDate() + 1)) {
         const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         if (ds > hoje) break;
         if (!P.noPeriodo(ds)) continue;   // 📒 só o bimestre em uso
-        if (d.getDay() !== t.aula.dia && !(t.missoes4 || {})[ds]) continue;
+        // 📆 aula remarcada: pergunta do dia novo (no horário novo), nunca do dia de onde ela saiu
+        const tR = P.remarcar ? P.remarcar.naData(t, ds) : t, [hh, mm] = tR.aula.ini.split(":").map(Number);
+        if (d.getDay() !== tR.aula.dia && (tR.remarcadaSaiu || !(t.missoes4 || {})[ds])) continue;
         if (ds === hoje && min < hh * 60 + mm + 90) continue; // a aula de hoje ainda não terminou
         dias.push(ds);
       }
       if (!dias.length) return;
-      const [aSnap, prog, alunos] = await Promise.all([db().collection(DIARIO + "/" + t.id + "/aulas").get(), progressoDaTurma(t.id), alunosDaTurma(t.id)]);
+      const comFoto = foto && P.fotoDados;
+      const [aSnap, alunos, hSnap] = await Promise.all([db().collection(DIARIO + "/" + t.id + "/aulas").get(), alunosDaTurma(t.id), comFoto ? db().collection("config").doc("hoje_" + t.id).get() : null]);
+      const prog = comFoto ? (await P.fotoDados.progresso(t, alunos.map(a => a.id), hSnap.exists ? hSnap.data() : {}, () => progressoDaTurma(t.id))).prog : await progressoDaTurma(t.id);
       const validos = new Set(alunos.filter(a => a.ativo !== false && !a.teste).map(a => a.id));
       if (!validos.size) return;
       const aulas = {}; aSnap.docs.forEach(x => { aulas[x.id] = x.data(); });
@@ -3191,7 +3197,7 @@
     const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-pend"><form method="dialog"><h2>❔ Aulas sem nenhum registro</h2>
       <p class="ajuda">Nestas aulas ninguém entrou no portal e não há chamada. Responda agora, para não esquecer o que aconteceu. Se algum aluno veio e só não entrou no portal, use <b>📒 Abrir a chamada</b>.</p>
       ${Object.entries(porDia).map(([d, xs]) => `<section class="pp-pend-dia" data-dia="${d}"><h3>${dataBR(d)} (${semana(d)})${xs.length > 1 ? ` <button type="button" class="btn btn-sec btn-peq" data-todas="${d}">🙋 Eu não fui neste dia (todas as ${xs.length} turmas)</button>` : ""}</h3>
-        ${xs.map(({ t }) => `<div class="pp-pend-item" data-t="${t.id}" data-d="${d}"><strong>${esc(nomeTurma(t.id))} · ${t.aula.ini}</strong>
+        ${xs.map(({ t }) => `<div class="pp-pend-item" data-t="${t.id}" data-d="${d}"><strong>${esc(nomeTurma(t.id))} · ${(P.remarcar ? P.remarcar.naData(t, d) : t).aula.ini}</strong>
           <span class="pp-pend-bts">${Object.keys(OCORR).map(k => `<button type="button" class="btn btn-sec btn-peq" data-oc="${k}">${OCORR_CURTO[k]}</button>`).join("")}<a class="btn btn-sec btn-peq" data-cham href="#/painel/diario/${t.id}/chamada">📒 Abrir a chamada</a></span>
           <input type="text" class="pp-pend-nota" placeholder="Anotação (opcional): o que aconteceu?"></div>`).join("")}</section>`).join("")}
       <div class="row-btns"><button class="btn" value="x">Responder depois</button></div></form></dialog>`);
@@ -4120,7 +4126,7 @@
         <div class="row-btns"><button class="btn" id="modo" type="button">${cfg.modoAula !== false ? "⚪ Desligar" : "▶️ Ligar"}</button></div></div>
       <div class="painel"><h2>📸 Foto dos dados (painel que lê menos)</h2>
         <p>Situação: <span class="pp-prova-st ${cfg.fotoDados !== false ? "on" : "off"}">${cfg.fotoDados !== false ? "📸 LIGADA ⭐" : "⚪ Desligada"}</span></p>
-        <p>Ligada, o 🗺️ Panorama e a 📅 Minha semana leem o que os alunos fizeram <strong>uma vez por dia</strong> e de novo só nas turmas que tiveram aula depois; o resto vem deste computador. Desligada, leem tudo a cada abertura. A aula ao vivo, o placar, a prova, o Diário e o Boletim são sempre lidos na hora.</p>
+        <p>Ligada, o 🗺️ Panorama, a 📅 Minha semana e a pergunta das ❔ aulas sem registro (ao abrir o painel) leem o que os alunos fizeram <strong>uma vez por dia</strong> e de novo só nas turmas que tiveram aula depois; o resto vem deste computador. Desligada, leem tudo a cada abertura. A aula ao vivo, o placar, a prova, o Diário e o Boletim são sempre lidos na hora.</p>
         <div class="row-btns"><button class="btn" id="foto-dados" type="button">${cfg.fotoDados !== false ? "⚪ Desligar" : "📸 Ligar"}</button></div></div>
 `);
     ligarSair(el);

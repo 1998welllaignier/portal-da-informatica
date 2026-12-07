@@ -18,6 +18,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   const zera = () => pr.evaluate(() => { window.__leituras = {}; }), le = () => pr.evaluate(() => Object.assign({}, window.__leituras));
   const abrir = async () => { await pr.evaluate(() => { location.hash = "#/painel/diario"; }); await pr.waitForTimeout(2500); await T.fecharJanelas(pr); await zera(); await pr.evaluate(() => { location.hash = "#/painel/panorama"; }); await pr.waitForSelector(".pan-turma", { timeout: 20000 }); await pr.waitForTimeout(800); return le(); };
   const tot = l => Object.values(l).reduce((a, x) => a + x, 0);
+  await pr.evaluate(() => window.PORTAL.fotoDados.limpar());   // a pergunta das ❔ aulas sem registro, ao abrir o painel, já tira a foto: aqui começa do zero
   const l1 = await abrir(), l2 = await abrir(); R.primeira = l1; R.segunda = l2; R.totais = [tot(l1), tot(l2)];
   C.primeiraLeuProgresso = l1.progresso >= 1000; C.segundaNaoLeuProgresso = !l2.progresso; C.mostraHora = /Dados dos alunos das\s+06:00/.test(await pr.locator("#pan-foto").innerText());
   await pr.screenshot({ path: "/tmp/foto-panorama.png" });

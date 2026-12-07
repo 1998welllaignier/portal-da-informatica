@@ -16,6 +16,8 @@
 > - Formato do recado: `- [data] DE (nome da conversa) → PARA (nome da conversa ou TODAS): o que fazer, onde estão os arquivos, prazo`.
 > - Nunca peça ao professor para copiar e colar recado de uma conversa para outra.
 
+> 🔁 **ROTINA SEM PARAR (regra do professor, 07/12/2026):** mesmo nas férias, o portal anda toda semana, "sem muita pressa, porém sem parar", para aproveitar o limite do Claude. Terminou uma tarefa, a **regressão completa passou** e ela foi publicada → conte a ele em poucas linhas e **siga para a próxima da fila**, sem esperar o teste dele. O teste ao vivo na sala de informática fica para quando ele tiver tempo: anote o que conferir em `docs/TESTES-AO-VIVO.md`. Continua valendo: o que depende de **decisão dele** (desenho de tela, tema, tirar botão) espera o sim; enquanto isso, pegue outra tarefa da fila. Nada de gambiarra.
+
 > 🚒 **Conversa "Socorro na aula" (regra do professor, 28/11/2026):** é a conversa para problema durante a aula (botão que não funciona, aluno que não entra, erro na tela). Ela tem **prioridade** sobre as outras: primeiro dá ao professor um **contorno imediato** pelo painel (liberar o aluno, trocar de computador, recarregar), depois faz a **correção mínima** da causa, roda os roteiros ligados ao problema, publica com `git pull --rebase` e roda a **regressão completa logo depois da aula**. Ela anota o que aconteceu em ✅ Feito do plano. As outras conversas sempre fazem `git pull --rebase` antes de publicar, para não desfazer uma correção de emergência.
 
 > ✅ **No fim de TODA mudança, siga `docs/CHECKLIST-DE-MUDANCAS.md`** (ajuda das abas, padrão de qualidade, plano, versão, celular, aluno de casa…). Pedido do professor em 14/11/2026: nada pode ficar para trás.
@@ -99,7 +101,7 @@ Em tudo o que for criado (portal, ícones, nomes de app, vídeos, capas, materia
 | 🤖 Jogo Byte: a Aventura (Sala de espera, fases salvas no código do aluno) e tema manual 🎮 Byte 8 bits | `js/jogo-byte.js` · `js/pixel-byte.js` (desenhos) · `js/temas.js` (tema `byte`) · teste `ferramentas/aula-simulada/roteiro-byte.js` |
 | 🎲 Praça das Mesas (jogos com os colegas: velha, Lig 4, pedra-papel-tesoura; servidor = painel) | `js/praca.js` (aluno e projetor `#/painel/pracatela/<turma>`) · regras e servidor em `js/juntos.js` · gavetas em `js/espera.js` · plano em `docs/LOBBY-MULTIJOGADOR.md` · teste `roteiro-praca.js` |
 | 📆 Remarcar aula (qualquer aula, qualquer dia e horário; desfazer) | `js/remarcar.js` (consulta `P.remarcar.naData(turma, dia)`, que trava, sala de espera e painel usam) + janela `abrirRemarcar` em `js/painel.js` · dados `config/remarcadas` · teste `ferramentas/aula-simulada/roteiro-remarcar.js` |
-| 📸 Foto dos dados (Panorama e Minha semana leem menos; `config/geral.fotoDados`) | `js/foto-dados.js` + `historicoTurma(t, { foto })` em `js/painel.js` · teste `ferramentas/aula-simulada/roteiro-foto-dados.js` |
+| 📸 Foto dos dados (Panorama, Minha semana e a pergunta das aulas sem registro leem menos; `config/geral.fotoDados`) | `js/foto-dados.js` + `historicoTurma(t, { foto })` em `js/painel.js` · teste `roteiro-foto-dados.js` e `roteiro-foto-pendentes.js` |
 | Vídeos das missões (YouTube não listado, player só no painel, aba Aula) | `js/historia.js`: `P.videosMissao` (apostila → missão → id do YouTube) |
 | Versão (para os navegadores pegarem a versão nova) | `index.html`: `PORTAL_VERSAO` e todos os `?v=` |
 

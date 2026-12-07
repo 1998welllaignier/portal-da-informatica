@@ -1,0 +1,9 @@
+# 🧪 Testes ao vivo: para conferir na sala de informática
+
+Regra do professor (07/12/2026): o que passou na regressão segue para o ar e o Claude vai para a próxima tarefa. Aqui fica o que falta **ele conferir de verdade**, com os computadores, quando tiver tempo. Conferiu e deu certo: marque ✅ com a data.
+
+| Publicado em | O quê | Como conferir | Situação |
+|---|---|---|---|
+| 07/12/2026 (20261207d) | 📸 Panorama e 📅 Minha semana lendo menos | Abrir o 🗺️ Panorama duas vezes: aparece "📸 Dados dos alunos das HH:MM"; 🔄 Atualizar agora muda a hora | ⏳ |
+| 07/12/2026 (20261207d) | 📆 Aula remarcada na 📅 Minha semana | Remarcar a aula da 🧪 turma de teste e abrir a Minha semana: dia antigo apagadinho, dia novo com o horário novo; depois ↩️ Desfazer | ⏳ |
+| 07/12/2026 (20261207e) | ❔ Pergunta das aulas sem registro | Abrir o painel depois de uma aula em que alunos entraram: essa aula não pode ser perguntada | ⏳ |

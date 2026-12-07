@@ -91,3 +91,17 @@
 5. **P12 + P13:** uma porta só para vídeo e leitura, e uma roleta só.
 6. **P4:** o passo a passo do jogo online entre os alunos, claro na tela do aluno.
 7. **P11, P15, P17, P16, P20:** o restante, nessa ordem.
+
+## 5. P39: levantamento dos botões repetidos (07/12/2026, lido no código; nada foi mudado)
+Regra do professor: mexer em um por vez; o que sair fica opcional no ⚙️ do 📊 Status, desligado por padrão.
+
+| Nº | O que se repete | Onde aparece hoje | Sugestão do Claude |
+|---|---|---|---|
+| R1 | 🎬 Começar pelo vídeo e 📖 Começar pela leitura | Quadro 🚦 Sala de espera (aba Aula) e janela 🎤 Aula ao vivo | Ficam só na janela; no quadro entra um botão só, 🎤 Abrir a Aula ao vivo |
+| R2 | 🏆 Placar | Barra do alto e janela 🔴 Ao vivo | Fica só na barra |
+| R3 | 🏁 Finalizar | Barra do alto, janela 🔴 Ao vivo e tela do placar (1 tela) | Sai da janela 🔴 Ao vivo; fica na barra e no placar com 1 tela |
+| R4 | 🎡 Roleta | 🧰 Ferramentas, tela do placar (1 tela) e leitura (🎡 Sortear quem lê) | Sai do placar; fica nas Ferramentas (sorteio avulso) e na leitura |
+| R5 | 🔗 Vídeo do YouTube por link | 🧰 Ferramentas e janela 🎤 Aula ao vivo (🔗 Outro vídeo) | Fica só na Aula ao vivo; antes, conferir que o uso sem aula iniciada não se perde |
+| R6 | ⬜ Quadro | 🧰 Ferramentas (aparece nos PCs dos alunos) e botão redondo no canto | Não são iguais: só mudar o nome do das Ferramentas para ⬜ Quadro para a turma |
+
+**Ficam como estão:** 🏁 Dar a largada (no quadro, para a aula sem telão, e nos momentos da Aula ao vivo, pedido do P37) · ▶️ Iniciar aula (a barra já esconde o dela na aba Aula).
