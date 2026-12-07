@@ -1067,3 +1067,8 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Nunca usam a foto:** aula ao vivo, placar, pódio, prova, Revanche, Diário, Boletim e tudo o que o aluno vê.
 - Sem nomes e sem notas no computador; o botão Sair apaga. Controle: ⚙️ Configurar › Ano letivo (⭐ ligada).
 - 📆 Aula remarcada na Minha semana e no Panorama: dia antigo apagadinho ("foi para…"), dia novo com o horário novo ("era…"); a missão escolhida ao remarcar não é trocada pela fila das que faltam.
+
+## 🎡 Duas roletas (07/12/2026, pedido do professor)
+- **A de dentro da leitura serve para a leitura** (🎡 Sortear quem lê: duelo, maestra/maestro, pontos de leitor).
+- **A das 🧰 Ferramentas é simplesmente a roleta**, para qualquer coisa: "O escolhido foi… / A escolhida foi…" no painel, no projetor e na tela de todos. Sem frase para escolher: o professor diz na hora o que quer. Sem duelo e sem pontos.
+- Cada uma tem a sua lista do dia (`ja` e `jaGeral` em `config/roleta_<turma>`): ninguém repete até todos saírem, e uma não mexe na vez da outra. Funciona com a Aula ao vivo aberta (⬇ Ir ao painel).

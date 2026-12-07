@@ -33,7 +33,7 @@
 3. **🟧 Meus recados** e **🗣️ Para falar à turma**
 4. **📖 Roteiro da aula** (falas e respostas), com a barra "Ir para"
 5. **🧰 Ferramentas da aula**:
-   - 🎤 Aula ao vivo · 🎬 Vídeo · 📖 Leitura guiada · 🎡 Roleta · 🖥️ Mostrar minha tela · ⬜ Quadro
+   - 🎤 Aula ao vivo · 🎬 Vídeo · 📖 Leitura guiada · 🎡 Roleta (para qualquer coisa; a da leitura fica na leitura) · 🖥️ Mostrar minha tela · ⬜ Quadro para a turma
    - 🔗 Vídeo do YouTube ▾ · 📺 Outros vídeos ▾ · 🧩 Apoios e casa ▾
    - 👀 Apostila do aluno · 📋 Cartaz de entrada · 🖥️ Tela cheia dos alunos…
    - **Telas:** 🖥️ 1 tela / 🖥️📽️ 2 telas

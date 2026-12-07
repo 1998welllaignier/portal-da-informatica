@@ -15,7 +15,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   await prof.locator(".es-prof").screenshot({ path: "/tmp/aviso-painel.png" });
   await al.screenshot({ path: "/tmp/aviso-lobby.png" });
   // 🎬 Começar pelo vídeo: primeiro o aviso
-  await prof.locator('.es-aovivo[data-m="video"]').click(); await espera(9000);
+  await prof.locator('.es-aovivo[data-m="palco"]').click(); await espera(3000); await prof.locator('.pc-b', { hasText: 'Começar pelo vídeo' }).first().click(); await espera(9000);
   const vids = await prof.evaluate(() => (window.__ytPlayers || []).map(p => p.videoId));
   conf(vids.includes("O5RX99b9-G4"), "o 1º vídeo é o do aviso do 9º (O5RX99b9-G4) → " + vids.join(","));
   const lj = await T.loja(); conf(!!(lj["config/hoje_9A"] || {}).avisoEm, "config/hoje_9A.avisoEm gravado (o aviso já passou)");

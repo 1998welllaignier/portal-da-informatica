@@ -7,3 +7,5 @@ Regra do professor (07/12/2026): o que passou na regressão segue para o ar e o 
 | 07/12/2026 (20261207d) | 📸 Panorama e 📅 Minha semana lendo menos | Abrir o 🗺️ Panorama duas vezes: aparece "📸 Dados dos alunos das HH:MM"; 🔄 Atualizar agora muda a hora | ⏳ |
 | 07/12/2026 (20261207d) | 📆 Aula remarcada na 📅 Minha semana | Remarcar a aula da 🧪 turma de teste e abrir a Minha semana: dia antigo apagadinho, dia novo com o horário novo; depois ↩️ Desfazer | ⏳ |
 | 07/12/2026 (20261207e) | ❔ Pergunta das aulas sem registro | Abrir o painel depois de uma aula em que alunos entraram: essa aula não pode ser perguntada | ⏳ |
+| 07/12/2026 (20261207f) | 🎡 Roleta para qualquer coisa | Com alunos no portal: 🧰 Ferramentas › 🎡 Roleta › Girar. Aparece "O escolhido foi…" em todas as telas. Depois, na leitura, quem saiu nela ainda pode ser sorteado para ler | ⏳ |
+| 07/12/2026 (20261207f) | 🎤 Um botão só na Sala de espera | 🎤 Abrir a Aula ao vivo › começar pelo vídeo ou pela leitura, com 1 e com 2 telas | ⏳ |

@@ -2,7 +2,7 @@
    (A gaveta tinha ficado sem botão na arrumação de 23/11.) */
 const { chromium } = require("playwright"); const T = require("./turma.js");
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
-  await T.semear();
+  await T.semear({ "config/geral": { modoAula: true, salaEspera: true, statusAula: { repetidos: true } } });   // 07/12/2026 (P39): o botão só aparece com "🔁 botões repetidos" ligado
   const al = await T.aluno(b, 0); await al.waitForTimeout(2000); await T.fecharJanelas(al);
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500);
   const bt = prof.locator(".pp-cx-b", { hasText: "Vídeo do YouTube" });

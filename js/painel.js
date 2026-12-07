@@ -308,7 +308,7 @@
   const SA_SINAIS = [["aula", "▶️ Aula iniciada"], ["momento", "🚦 Momento da aula (sala de espera, vídeo, leitura)"], ["largada", "🏁 Largada"],
     ["nota", "📝 Valendo nota (aula avaliativa ou dia de prova)"], ["tela", "🖥️ Tela cheia"], ["dentro", "👥 Quem está dentro"],
     ["praca", "🎲 Praça das Mesas"], ["helena", "🌟 Modo Helena"], ["avaliacao", "🧭 Avaliação do bimestre"]];
-  const SA_PADRAO = { mostrar: true, mini: false, ocultos: [], foraHora: true, atalhos: false, retomar: true, largadaFim: true, liberarPc: true };
+  const SA_PADRAO = { mostrar: true, mini: false, ocultos: [], foraHora: true, atalhos: false, retomar: true, largadaFim: true, liberarPc: true, repetidos: false };
   const SA = { tid: null, unsubs: [], d: {}, cfg: Object.assign({}, SA_PADRAO), parts: null, prog: {}, T: null, box: null, iv: null, ajuda: false };
   const saMs = v => !v ? 0 : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : +v || 0;
   const saHm = ms => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
@@ -460,6 +460,7 @@
     // 🚪 item 6 da fila (P12, 04/12/2026): uma porta só — 🎬 Vídeo e 📖 Leitura das Ferramentas eram atalhos para dentro da 🎤 Aula ao vivo;
     //    ficam escondidos (⭐ padrão) e voltam no ⚙️ do 📊 quadro de status (config/geral.statusAula.atalhos)
     document.querySelectorAll('.pp-cx-bts [data-fh="video"], .pp-cx-bts [data-fh="leitura"]').forEach(b => { b.hidden = SA.cfg.atalhos !== true; });
+    document.querySelectorAll('.pp-cx-bts [data-gav="transm"]').forEach(b => { b.hidden = SA.cfg.repetidos !== true; });   // 🔁 P39: o link do YouTube fica na 🎤 Aula ao vivo (🔗 Outro vídeo)
     document.querySelectorAll("[data-fh]").forEach(b => { const m = M[b.dataset.fh] || "";
       if ((b.dataset.fhPorque || "") === m) return;
       if (b.dataset.fhTit == null) b.dataset.fhTit = b.title || "";
@@ -510,13 +511,14 @@
       <fieldset><legend>Painel da aula</legend>
       <p><label><input type="checkbox" id="st-fh" ${c.foraHora !== false ? "checked" : ""}> 🚦 Deixar opacos os botões fora da hora, com o porquê (⭐ padrão: ligado)</label></p>
       <p><label><input type="checkbox" id="st-at" ${c.atalhos === true ? "checked" : ""}> 🎬 📖 Mostrar os atalhos Vídeo e Leitura nas 🧰 Ferramentas (⭐ padrão: desligado; os dois ficam dentro da 🎤 Aula ao vivo)</label></p>
+      <p><label><input type="checkbox" id="st-rep" ${c.repetidos === true ? "checked" : ""}> 🔁 Mostrar também os botões repetidos: 🎬 📖 na 🚦 Sala de espera, 🏆 e 🏁 no 🔴 Ao vivo, 🎡 no placar e 🔗 Vídeo do YouTube nas 🧰 Ferramentas (⭐ padrão: desligado)</label></p>
       <p><label><input type="checkbox" id="st-ret" ${c.retomar !== false ? "checked" : ""}> ↩️ Se a página recarregar (F5) no meio da leitura ou do vídeo, oferecer “Continuar de onde parou” na 🎤 Aula ao vivo (⭐ padrão: ligado)</label></p>
       <p><label><input type="checkbox" id="st-lp" ${c.liberarPc !== false ? "checked" : ""}> 🔐 Avisar aqui quando um aluno tentar entrar em outro computador, com o 🔓 Liberar entrada (⭐ padrão: ligado)</label></p>
       <p><label><input type="checkbox" id="st-lf" ${c.largadaFim !== false ? "checked" : ""}> 🏁 Botão “Dar a largada” no fim da leitura (último slide) e quando o vídeo acaba (⭐ padrão: ligado)</label></p></fieldset>
             <fieldset><legend>Sinais que aparecem <small>(⭐ padrão: todos)</small></legend>${SA_SINAIS.map(([k, r]) => `<label class="pp-st-op"><input type="checkbox" data-sk="${k}" ${(c.ocultos || []).includes(k) ? "" : "checked"}> ${esc(r)}</label>`).join("")}</fieldset>
       <p class="row-btns"><button class="btn btn-ok" value="ok">💾 Salvar</button><button class="btn btn-sec" type="button" id="st-padrao">⭐ Voltar ao padrão</button><button class="btn btn-sec" value="x">Fechar</button></p></form></dialog>`);
     document.body.appendChild(dlg); dlg.addEventListener("close", () => {
-      if (dlg.returnValue === "ok") saGuardar({ liberarPc: dlg.querySelector("#st-lp").checked, retomar: dlg.querySelector("#st-ret").checked, largadaFim: dlg.querySelector("#st-lf").checked, foraHora: dlg.querySelector("#st-fh").checked, atalhos: dlg.querySelector("#st-at").checked, mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
+      if (dlg.returnValue === "ok") saGuardar({ repetidos: dlg.querySelector("#st-rep").checked, liberarPc: dlg.querySelector("#st-lp").checked, retomar: dlg.querySelector("#st-ret").checked, largadaFim: dlg.querySelector("#st-lf").checked, foraHora: dlg.querySelector("#st-fh").checked, atalhos: dlg.querySelector("#st-at").checked, mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
         ocultos: [...dlg.querySelectorAll("[data-sk]")].filter(x => !x.checked).map(x => x.dataset.sk) });
       dlg.remove(); });
     dlg.querySelector("#st-padrao").onclick = () => { dlg.close(); saGuardar(Object.assign({}, SA_PADRAO)); };
@@ -650,7 +652,7 @@
   /* ❓ quadro "Para que serve e como usar" de cada aba (fica fechado; o professor abre quando quiser) */
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
-      "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. A 🎡 Roleta das Ferramentas e a de dentro da Aula ao vivo são <b>a mesma roleta</b> (mesmos alunos, mesmo sorteio). <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
+      "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. <b>🎡 Duas roletas</b>: a de dentro da leitura sorteia quem lê; a das 🧰 Ferramentas serve para qualquer coisa (“O escolhido foi…”, em todas as telas), com a sua própria lista de quem já saiu. Com a Aula ao vivo aberta, toque em ⬇ Ir ao painel e use a 🎡 das Ferramentas. Os botões repetidos (🎬 📖 na Sala de espera, 🏆 🏁 no 🔴 Ao vivo, 🎡 no placar, 🔗 Vídeo do YouTube nas Ferramentas) também voltam no ⚙️. <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
       "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. Mesma série: as tarefas contam na turma dele; outra série: valem como participação. A presença no diário da turma dele não muda. Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento = o aluno foi retirado da sala: a tela dele também para, e fica anotado no diário (na chamada) e na ficha dele (“⚠️ Retirado da sala por comportamento”, com data e hora); 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão, perguntar ou não o motivo e o que o ⚠️ comportamento faz (padrão: tela parada + anotação; desligado, só travam as tarefas).",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
@@ -659,7 +661,7 @@
       "<b>✏️ Pincel e ⬜ Quadro branco</b>: os botões redondos no canto direito (nesta aba, na 👀 apostila do aluno e no 🎬 modo apresentação). ✏️ = riscar, sublinhar, passar marca-texto, formas, texto, laser e carimbos <b>por cima da página</b> (os riscos acompanham a rolagem; 🖱️ Mouse deixa a página clicável de novo; ⇄ muda a barra de lugar; Ctrl+Z desfaz). ⬜ = quadro branco em tela cheia, com fundos (branco, quadriculado, pautado, lousa verde), páginas, colar imagem (Ctrl+V) e 💾 salvar em imagem. Espelhando a tela, os alunos veem tudo.",
       "<b>🎤 Aula ao vivo</b> (o caminho do começo da aula): ▶️ Iniciar a aula → 🚦 os alunos esperam na <b>sala de espera</b> → <b>🎬 Vídeo</b> ou <b>📖 Leitura guiada</b> em todas as telas ao mesmo tempo (troque quando quiser) → ✕ fechar = todos voltam para a sala de espera → <b>🏁 Dar a largada</b> (cada um vai para a missão, no próprio ritmo; a largada não abre vídeo). Use os botões do quadro 🚦 Sala de espera ou da barra 🧰. <b>Telas</b>: 🖥️ <b>1 tela</b> (o projetor repete o seu monitor; comandos numa barra embaixo e 👥 A turma num botão) ou 🖥️📽️ <b>2 telas</b> (abre a janela do projetor, só com o conteúdo e o vídeo com som: clique uma vez nela; no seu monitor ficam o slide, os comandos e a turma). Na leitura: 🎡 sortear quem lê (com o <b>🎙️ Duelo do Microfone</b> ligado no botão 🎡 Roleta da sala de espera ou no ⚙️ da roleta: 2 ou 3 roletas sorteiam nomes diferentes e eles disputam no pedra, papel e tesoura, no par ou ímpar ou no zerinho ou um; quem vence lê), ✔ Leu, ◀ ▶ slides, ✏️ Riscar, 🔴 Laser, 🧽 Apagar, 🖱️ Mouse (para clicar na palavra pontilhada e abrir para todos). As 🤔 perguntas relâmpago são slides: quando todos responderem, a certa aparece sozinha com quem acertou e quem errou. No vídeo: ▶️/⏸, 🔇/🔊, ⏮ voltar ao início (pausado). Os alunos não precisam clicar em nada. 🖥️ Mostrar minha tela e ⬜ Quadro continuam na barra 🧰. <b>👥 Aluno que chega depois</b>: quem você cadastra (ou que entra) com a Aula ao vivo já aberta aparece sozinho na lista da turma e na roleta, sem F5. <b>↩️ Continuar de onde parou</b>: se a página recarregar (F5) no meio da leitura ou do vídeo, os alunos voltam para a sala de espera; ao abrir de novo a Aula ao vivo (até 20 min, na mesma aba), aparece “↩️ Continuar de onde parou”, com os pontos e as respostas de antes (ou “✕ Não, começar do zero”). Ligar/desligar: ⚙️ do 📊 quadro de status. <b>🏁 Largada no fim</b>: no último slide da leitura e quando o vídeo acaba aparece “🏁 Dar a largada”, que fecha a leitura (ou o vídeo) e dá a largada de uma vez, igual a fazer pela sala de espera (ligar/desligar no mesmo ⚙️).",
       "<b>▶️ Iniciar a aula</b>: as tarefas da turma só abrem quando você inicia a aula. No horário, o painel pergunta sozinho (turma, 📌 missão, 🔒 travar). Fora do horário (reposição), use o botão verde <b>▶️ Iniciar aula</b> na barra de cima (é o único; nesta aba ele já vem com a turma que está aberta). O <b>🏁 Finalizar aula</b> fecha na hora e mostra o pódio; se você não finalizar, <b>as tarefas fecham sozinhas no fim do horário da aula</b> (+15 min). Aula iniciada fora do horário (reposição) dura 1h15 (+15 min) a partir do início. Antes de iniciar, os alunos entram e leem, mas veem “Aguardando o professor”.",
-      "<b>🧭 Como a aba está arrumada</b>: no alto, a turma e a 📌 Missão de hoje; logo depois, o 📖 roteiro da aula (falas e respostas). 🎤 Aula ao vivo, 🎬 Vídeo, 📖 Leitura guiada, 🎡 Roleta, 🖥️ Mostrar minha tela, ⬜ Quadro, 🔗 Vídeo do YouTube (cole qualquer link e passe em todos os computadores), 📺 Outros vídeos e 🧩 Apoios ficam em <b>🧰 Ferramentas da aula</b>, depois do roteiro. Para chegar a qualquer parte com um toque, use o <b>Ir para</b> (abaixo da Missão de hoje) ou os atalhos da barra fixa do roteiro.",
+      "<b>🧭 Como a aba está arrumada</b>: no alto, a turma e a 📌 Missão de hoje; logo depois, o 📖 roteiro da aula (falas e respostas). 🎤 Aula ao vivo, 🎬 Vídeo, 📖 Leitura guiada, 🎡 Roleta, 🖥️ Mostrar minha tela, ⬜ Quadro para a turma, 📺 Outros vídeos e 🧩 Apoios ficam em <b>🧰 Ferramentas da aula</b>, depois do roteiro. Para passar qualquer vídeo do YouTube: 🎤 Aula ao vivo › <b>🔗 Outro vídeo (colar link)</b>. Para chegar a qualquer parte com um toque, use o <b>Ir para</b> (abaixo da Missão de hoje) ou os atalhos da barra fixa do roteiro.",
       "<b>🟧 Meus recados</b> (🔒 só você vê; os alunos não veem): o lugar dos recados é o <b>📒 Diário › 🟧 Meus recados</b> (escrever, marcar como lido e ver o histórico). Aqui na aula aparecem só os <b>pendentes</b> da turma, num quadro laranja no alto; toque em “✔ Já li” e ele vai para o histórico. Sem recado pendente, o quadro não aparece. Para falar com os alunos, use 🏫 Turmas › 📣 Avisos para os alunos.",
       "<b>🗣️ Para falar à turma</b>: aparecem no topo com a fala pronta. Depois de falar, toque em “✔ Já avisei esta turma” (o aviso some só daquela turma, neste computador).",
       "<b>🕘 A turma já vem certa</b>: ao abrir o painel, ele escolhe sozinho a turma que está em aula agora (ou a próxima aula de hoje) e a missão do dia pela mesma regra do 🗺️ Panorama (a próxima missão que a turma ainda não fez). Para ver outra turma, é só trocar na lista; a sua escolha vale até a próxima aula começar.",
@@ -951,9 +953,12 @@
   const setModoTelas = m => { try { localStorage.setItem("portal:telas", m); } catch (e) {} };
   P.modoTelas = modoTelas;
   // abre a 📖 leitura guiada ou a 🎡 roleta a partir do painel (modo 3 telas): carrega a turma e o progresso só enquanto estiverem abertas
+  let rolPalco = null;   // { tid, rol }: a roleta da Aula ao vivo que está aberta
   async function ferramentaLeitura(t, qual, op) {
     // 🎤 23/11/2026: "leitura"/"video"/"palco" abrem a Aula ao vivo (js/palco.js); "roleta" continua só a roleta
     if (P.palco && P.palco.aberto() && qual !== "roleta") { const ab = P.palco.aberto(); if (qual === "video" || qual === "leitura") ab.ir(qual, op); else ab.restaurar(); return; }
+    // 🎡 Aula ao vivo aberta e recolhida (⬇ Ir ao painel): a roleta das Ferramentas usa a mesma lista da aula (antes, o botão não fazia nada)
+    if (qual === "roleta" && P.palco && P.palco.aberto() && rolPalco) { if (rolPalco.tid === t.id) return rolPalco.rol(); return toast("A 🎤 Aula ao vivo aberta é do " + nomeTurma(rolPalco.tid) + ". Escolha essa turma ou feche a Aula ao vivo."); }
     if (document.querySelector(".pc-prof, .lgc, .lgc-escolha, .rl-cobre")) return;
     const modo = modoTelas(); let jan0 = null;
     if (qual !== "roleta" && modo === "3") jan0 = window.open("#/telao/" + t.id, "telao-" + t.id, "popup,width=1280,height=720");   // 2 telas: abre a janela do projetor já no clique (o navegador bloqueia se abrir depois)
@@ -985,6 +990,7 @@
           if (Pv) { const stats = {}; porAid[aidC].forEach(x => (x.qs || Object.keys(x.respostas || {})).forEach(id => { const q = Pv.questoes.find(y => y.id === id); if (!q) return;
               const st = stats[id] = stats[id] || { ac: 0, n: 0 }; st.n++; const r = (x.respostas || {})[id]; if (r != null && P.provaHash(aidC, id, r) === q.h) st.ac++; }));
             correcao = { aid: aidC, stats, provas: porAid[aidC].length }; } } } catch (e) { console.warn("correção", e); }
+      rolPalco = { tid: t.id, rol };
       P.palco.abrir({ t, alunos, correcao, getProg: () => prog, turmas: PART.turmasProg, turmasJuntas: juntas, aid: aidL, mid: midL, revisa: revisaL, nomeTurma: nomeTurma(t.id), roleta: rol, modo, jan: jan0, retomar: !(SA.cfg && SA.cfg.retomar === false), largadaFim: !(SA.cfg && SA.cfg.largadaFim === false) }, Object.assign({ momento: qual === "palco" ? "espera" : qual }, op || {})); }
     let vazio = 0; const iv = setInterval(() => { if (aberto()) { vazio = 0; return; } if (++vazio >= 3) { clearInterval(iv); try { u1(); } catch (e) {} } }, 5000);
   }
@@ -1002,16 +1008,22 @@
      Sorteia só quem está ONLINE agora (código de 4 dígitos, sessão viva há menos de 3 min), inclusive quem veio de outra turma.
      Ninguém repete até TODOS os online terem sido sorteados; aí recomeça (config/roleta_<turma>.ja). O nome que aparece é o
      OFICIAL do cadastro, nunca o apelido; ele aparece grande no projetor e no meio da tela de todos os alunos. Som: clec-clec. */
+  /* 🎡 DUAS ROLETAS (07/12/2026, pedido do professor): a de dentro da leitura serve para a leitura (op.leitura); a das 🧰 Ferramentas
+     é simplesmente a roleta, para qualquer coisa ("O escolhido foi…": ele diz na hora o que o aluno vai fazer), sem duelo e sem frase.
+     Cada uma tem a sua lista de quem já saiu hoje (leitura: ja + jaDia; geral: jaGeral + jaGeralDia): uma não mexe na vez da outra. */
   async function roleta(t, alunos, getProg, turmas, So, op) {
     op = op || {};   // 📖 leitura guiada: { leitura: true, pular: id que acabou de ser pulado, aoEscolher(aluno) }
+    const L = !!op.leitura, kJa = L ? "ja" : "jaGeral", kDia = kJa + "Dia";
     if (document.querySelector(".rl-cobre")) return;
     const msT = v => v == null ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : (v.seconds || 0) * 1000;
     const ref = db().collection("config").doc("roleta_" + t.id);
-    let ja = [], rodizio = 0; try { const sn = await ref.get(); const d = sn.exists ? sn.data() : {}; if (d.dia === N.hoje()) ja = d.ja || []; rodizio = +d.rodizio || 0; } catch (e) {}
+    let ja = [], rodizio = 0; try { const sn = await ref.get(); const d = sn.exists ? sn.data() : {}; if ((d[kDia] || (L ? d.dia : "")) === N.hoje()) ja = d[kJa] || []; rodizio = +d.rodizio || 0;
+      if (!L && d.ja && !d.jaDia) await ref.set({ jaDia: d.dia || "-" }, { merge: true }); } catch (e) {}   // registro antigo: o dia da lista da leitura fica guardado à parte
+    const guardarJa = () => ref.set({ dia: N.hoje(), [kJa]: ja, [kDia]: N.hoje() }, { merge: true }).catch(() => {});
     // 🎙️ 29/11/2026: Duelo do Microfone (config/geral.duelo; desligado = a roleta de sempre)
-    let dcfg = P.duelo ? await P.duelo.lerCfg() : null; if (P.duelo && dcfg) P.duelo._setSom(dcfg);
-    const cx = h(`<div class="rl-cobre" role="dialog" aria-label="Roleta da leitura"><div class="rl-caixa"><button type="button" class="rl-x" aria-label="Fechar a roleta">${op.leitura ? "✕ Fechar" : "✕ Voltar ao placar"}</button>
-      <h2>🎡 Roleta da leitura</h2><p class="rl-sub">Quem vai ler o texto? A roleta decide!</p><div class="rl-area"></div><div class="rl-bts"></div><p class="rl-info"></p></div></div>`);
+    let dcfg = L && P.duelo ? await P.duelo.lerCfg() : null; if (P.duelo && dcfg) P.duelo._setSom(dcfg);
+    const cx = h(`<div class="rl-cobre" role="dialog" aria-label="${L ? "Roleta da leitura" : "Roleta"}"><div class="rl-caixa"><button type="button" class="rl-x" aria-label="Fechar a roleta">✕ Fechar</button>
+      <h2>${L ? "🎡 Roleta da leitura" : "🎡 Roleta"}</h2>${L ? `<p class="rl-sub">Quem vai ler o texto? A roleta decide!</p>` : ""}<div class="rl-area"></div><div class="rl-bts"></div><p class="rl-info"></p></div></div>`);
     document.body.appendChild(cx);
     const fechar = () => { const du = cx.classList.contains("rl-duelo"); cx.remove(); if (du) publicar({ girando: false, id: null, nome: null }); }; cx.querySelector(".rl-x").onclick = fechar;   // 🎙️ fechou no meio do duelo: some das telas
     const area = cx.querySelector(".rl-area"), bts = cx.querySelector(".rl-bts"), info = cx.querySelector(".rl-info");
@@ -1037,14 +1049,14 @@
       if (!on.length) { area.innerHTML = `<p class="rl-vazio">😴 Ninguém online agora.<br><small>Só entra na roleta quem está com o portal aberto (entrou com o código).</small></p>`; bts.innerHTML = ""; info.textContent = ""; return; }
       desenha(pool, 0);
       const du = P.duelo && dcfg && dcfg.liga && pool.length >= 2 && on.length >= (dcfg.quando || 0) ? P.duelo.jogoDaVez(dcfg, pool.length, rodizio) : null, J = du && P.duelo.JOGOS[du];
-      bts.innerHTML = `<button type="button" class="btn btn-grande btn-ok rl-girar">${du ? `⚔️ Girar ${du === "zou" && dcfg.quem !== "turma" ? "as 3 roletas" : du === "zou" ? "(a turma toda joga!)" : "as 2 roletas"}!` : "🎡 Girar a roleta!"}</button>${P.duelo ? `<button type="button" class="btn btn-sec rl-du-aj" title="Liga e desliga o duelo do microfone e ajusta o jogo, o tempo, os pontos e os sons">⚙️ ${dcfg && dcfg.liga ? "Duelo: ligado" : "Duelo: desligado"}</button>` : ""}`;
+      bts.innerHTML = `<button type="button" class="btn btn-grande btn-ok rl-girar">${du ? `⚔️ Girar ${du === "zou" && dcfg.quem !== "turma" ? "as 3 roletas" : du === "zou" ? "(a turma toda joga!)" : "as 2 roletas"}!` : "🎡 Girar a roleta!"}</button>${L && P.duelo ? `<button type="button" class="btn btn-sec rl-du-aj" title="Liga e desliga o duelo do microfone e ajusta o jogo, o tempo, os pontos e os sons">⚙️ ${dcfg && dcfg.liga ? "Duelo: ligado" : "Duelo: desligado"}</button>` : ""}`;
       if (du) info.dataset.duelo = `⚔️ Duelo do microfone: ${J.ic} ${J.nome}${du === "zou" ? (dcfg.quem === "turma" ? " (a turma toda)" : " (3 roletas)") : ""}. `; else delete info.dataset.duelo;
       const baj = bts.querySelector(".rl-du-aj"); if (baj) baj.onclick = () => P.duelo.abrirAjustes(c => { dcfg = c; P.duelo._setSom(c); inicio(); });
       const lidos = on.filter(a => ja.includes(a.id));
-      info.innerHTML = `${esc(info.dataset.duelo || "")}${recomecou ? "🔁 Todos os online já leram: a roleta recomeçou com todo mundo. " : ""}Na roleta: <b>${pool.length}</b> de ${on.length} online${lidos.length ? ` · já leram hoje: ${lidos.map(a => esc(curto(a.nome))).join(", ")}` : ""}`;
+      info.innerHTML = `${esc(info.dataset.duelo || "")}${recomecou ? `🔁 Todos os online já ${L ? "leram" : "saíram"}: a roleta recomeçou com todo mundo. ` : ""}Na roleta: <b>${pool.length}</b> de ${on.length} online${lidos.length ? ` · já ${L ? "leram" : "saíram"} hoje: ${lidos.map(a => esc(curto(a.nome))).join(", ")}` : ""}`;
       bts.querySelector(".rl-girar").onclick = () => du ? duelo(pool) : girar(pool);
     }
-    const publicar = dados => Promise.all([...new Set([t.id, ...(turmas || [])])].map(id => db().collection("config").doc("roleta_" + id).set(Object.assign({ dia: N.hoje(), em: Date.now(), rodas: null, duelo: null, porDuelo: null }, dados), { merge: true }))).catch(e => console.warn("roleta", e));
+    const publicar = dados => Promise.all([...new Set([t.id, ...(turmas || [])])].map(id => db().collection("config").doc("roleta_" + id).set(Object.assign({ dia: N.hoje(), em: Date.now(), rodas: null, duelo: null, porDuelo: null, geral: L ? null : true, fem: null }, dados), { merge: true }))).catch(e => console.warn("roleta", e));
     function girar(pool) {
       bts.innerHTML = ""; const n = pool.length, fat = 360 / n, k = Math.floor(Math.random() * n);
       // o ponteiro fica em cima (0°): a fatia k para embaixo dele
@@ -1072,17 +1084,18 @@
     function anunciar(a, ex) {
       if (!ja.includes(a.id)) ja.push(a.id);
       if (ex && ex.duelo && ex.duelo.volta === false) ex.duelo.perderam.forEach(id => { if (!ja.includes(id)) ja.push(id); });   // ⚙️ "quem perde conta como já participou"
-      ref.set({ dia: N.hoje(), ja }, { merge: true }).catch(() => {});
-      publicar({ girando: false, id: a.id, nome: a.nome, roda: null, maestra: null, porMaestra: null, porFem: null, porDuelo: ex && ex.duelo ? true : null });
+      guardarJa();
+      const av = getProg().find(p => p.tipo === "avatar" && p.alunoId === a.id) || {}, fem = av.sexo ? av.sexo === "f" : !!(av.avatar && av.avatar.tipo === "f");   // "O escolhido" ou "A escolhida"
+      publicar(Object.assign({ girando: false, id: a.id, nome: a.nome, roda: null, maestra: null, porMaestra: null, porFem: null, porDuelo: ex && ex.duelo ? true : null }, L ? {} : { fem }));
       if (!(ex && ex.duelo)) So && So.sorteado();   // 🎙️ no duelo, a festa já tocou
       if (ex && ex.duelo) { area.innerHTML = ""; bts.innerHTML = ""; info.textContent = ""; }   // 🎙️ o palco do duelo sai e entra o nome de quem lê
       const big = h(op.leitura ? `<div class="rl-nome"><p class="rl-sup">${ex && ex.duelo ? "🎙️ Venceu o duelo e vai ler este trecho:" : "📖 Quem vai ler este trecho é…"}</p><h1>${esc(a.nome)}</h1><div class="rl-bts2"><button type="button" class="btn btn-grande btn-ok rl-vai">✔ Pode ler!</button><button type="button" class="btn btn-grande btn-sec rl-pula">⏭ Pular (sortear outro)</button></div></div>`
-        : `<div class="rl-nome"><p class="rl-sup">📖 Quem vai ler é…</p><h1>${esc(a.nome)}</h1><div class="rl-bts2"><button type="button" class="btn btn-grande btn-ok rl-de-novo">🎡 Sortear outro</button><button type="button" class="btn btn-grande btn-sec rl-volta">✕ Voltar ao placar</button></div></div>`);
+        : `<div class="rl-nome"><p class="rl-sup">🎡 ${fem ? "A escolhida foi…" : "O escolhido foi…"}</p><h1>${esc(a.nome)}</h1><div class="rl-bts2"><button type="button" class="btn btn-grande btn-ok rl-de-novo">🎡 Sortear outro</button><button type="button" class="btn btn-grande btn-sec rl-volta">✕ Fechar</button></div></div>`);
       area.appendChild(big); P.podio.confete && P.podio.confete(big);
       if (op.leitura) {
         big.querySelector(".rl-vai").onclick = () => { fechar(); op.aoEscolher && op.aoEscolher(a, ex); };
         // ⏭ pulou (vergonha, dificuldade…): volta para a roleta, sem contar como "já leu"
-        big.querySelector(".rl-pula").onclick = () => { ja = ja.filter(id => id !== a.id); ref.set({ dia: N.hoje(), ja }, { merge: true }).catch(() => {}); op.pular = a.id; inicio(); };
+        big.querySelector(".rl-pula").onclick = () => { ja = ja.filter(id => id !== a.id); guardarJa(); op.pular = a.id; inicio(); };
       } else { big.querySelector(".rl-volta").onclick = fechar; big.querySelector(".rl-de-novo").onclick = inicio; }
     }
     /* 🌟 MAESTRA DA LEITURA (27/11/2026, pedido do professor): quando a roleta cai num aluno do Modo Helena, ele não lê:
@@ -1091,7 +1104,7 @@
        os dois ganham os pontos de leitor. O professor pode escolher por ele, se ele não quiser ou demorar. */
     function maestra(a) {
       if (!ja.includes(a.id)) ja.push(a.id);
-      ref.set({ dia: N.hoje(), ja }, { merge: true }).catch(() => {});
+      guardarJa();
       const avs = {}, sxs = {}; getProg().forEach(p => { if (p.tipo === "avatar" && p.avatar) avs[p.alunoId] = p.avatar; if (p.tipo === "avatar" && p.sexo) sxs[p.alunoId] = p.sexo; });   // 🙂 avatar que o aluno escolheu, para aparecer no botão da maestra
       const opcoes = online().filter(x => x.id !== a.id).map(x => Object.assign({ id: x.id, nome: x.nome }, avs[x.id] ? { av: avs[x.id] } : {})), em0 = Date.now();
       const fem = sxs[a.id] ? sxs[a.id] === "f" : !!(avs[a.id] && avs[a.id].tipo === "f"), titulo = fem ? "maestra" : "maestro";   // ♀♂ maestra ou maestro pelo avatar que o próprio aluno escolheu (mesma regra do Rei/Rainha)
@@ -1105,18 +1118,18 @@
       area.appendChild(big); P.podio.confete && P.podio.confete(big);
       let feito = false;
       const escolhido = x => { if (feito || !cx.isConnected) return; feito = true; clearInterval(iv); big.remove();
-        if (!ja.includes(x.id)) ja.push(x.id); ref.set({ dia: N.hoje(), ja }, { merge: true }).catch(() => {});
+        if (!ja.includes(x.id)) ja.push(x.id); guardarJa();
         publicar({ girando: false, id: x.id, nome: x.nome, roda: null, maestra: null, porMaestra: a.nome, porFem: fem });
         So && So.sorteado();
         const b2 = h(`<div class="rl-nome"><p class="rl-sup">🌟 ${nc} escolheu quem vai ler:</p><h1>${esc(x.nome)}</h1><div class="rl-bts2"><button type="button" class="btn btn-grande btn-ok rl-vai">✔ Pode ler!</button><button type="button" class="btn btn-grande btn-sec rl-pula">⏭ Pular (sortear outro)</button></div></div>`);
         area.appendChild(b2); P.podio.confete && P.podio.confete(b2);
         b2.querySelector(".rl-vai").onclick = () => { fechar(); op.aoEscolher && op.aoEscolher(x, { maestra: { id: a.id, nome: a.nome } }); };
-        b2.querySelector(".rl-pula").onclick = () => { ja = ja.filter(id => id !== x.id); ref.set({ dia: N.hoje(), ja }, { merge: true }).catch(() => {}); op.pular = x.id; inicio(); }; };
+        b2.querySelector(".rl-pula").onclick = () => { ja = ja.filter(id => id !== x.id); guardarJa(); op.pular = x.id; inicio(); }; };
       const iv = setInterval(() => { if (!cx.isConnected || feito) return clearInterval(iv);
         const doc = getProg().find(p => p.tipo === "maestra" && p.alunoId === a.id && p.em === em0), e = doc && doc.escolha;
         const x = e && opcoes.find(o => o.id === e.id); if (x) escolhido(x); }, 800);
       big.querySelectorAll("[data-mid]").forEach(b => b.onclick = () => escolhido(opcoes.find(o => o.id === b.dataset.mid)));
-      big.querySelector(".rl-pula").onclick = () => { feito = true; clearInterval(iv); publicar({ girando: false, id: null, nome: null, maestra: null, porMaestra: null, porFem: null }); ja = ja.filter(id => id !== a.id); ref.set({ dia: N.hoje(), ja }, { merge: true }).catch(() => {}); op.pular = a.id; inicio(); };
+      big.querySelector(".rl-pula").onclick = () => { feito = true; clearInterval(iv); publicar({ girando: false, id: null, nome: null, maestra: null, porMaestra: null, porFem: null }); ja = ja.filter(id => id !== a.id); guardarJa(); op.pular = a.id; inicio(); };
     }
     inicio();
   }
@@ -1244,7 +1257,7 @@
       <div class="pl-marca-data"><span class="pl-data">📅 ${dataHoje()}</span><span class="pl-hora" id="pl-hora">🕒 ${horaAgora()}</span></div></div>`;
     const el = tela(`<div class="pl-tela">${marca}<header class="pl-cab"><div><p class="pl-sup">🏆 Placar ao vivo · ${esc(nomeTurma(t.id))}</p><h1 id="pl-h1">${esc(missao.icone || "")} ${esc(missao.titulo || SIG(mid))}</h1>
         <p class="pl-aviso">Pontos do pódio (não são nota) · ${esc(cat().professor)}</p></div>
-        <div class="pl-dir"><div class="pl-relogio" id="pl-rel"></div><div class="pl-bts"><button type="button" class="btn btn-peq btn-sec pl-som" id="pl-som"></button><button type="button" class="btn btn-peq pl-lg-bt" id="pl-leitura" title="Leitura guiada do “Para começar”: todos veem o mesmo trecho; a roleta escolhe quem lê">📖 Leitura guiada</button><button type="button" class="btn btn-peq pl-rol-bt" id="pl-roleta" title="Sorteia quem vai ler, entre os alunos online agora">🎡 Roleta da leitura</button><button type="button" class="btn btn-peq btn-sec" id="pl-tela">⛶ Tela cheia</button><button type="button" class="btn btn-peq" id="pl-fim">🏁 Finalizar aula</button><button type="button" class="btn btn-peq btn-sec" id="pl-volta" hidden>↩ Voltar ao placar</button></div></div></header>
+        <div class="pl-dir"><div class="pl-relogio" id="pl-rel"></div><div class="pl-bts"><button type="button" class="btn btn-peq btn-sec pl-som" id="pl-som"></button><button type="button" class="btn btn-peq pl-lg-bt" id="pl-leitura" title="Leitura guiada do “Para começar”: todos veem o mesmo trecho; a roleta escolhe quem lê">📖 Leitura guiada</button><button type="button" class="btn btn-peq pl-rol-bt" id="pl-roleta" title="Sorteia um aluno, entre os que estão online agora">🎡 Roleta</button><button type="button" class="btn btn-peq btn-sec" id="pl-tela">⛶ Tela cheia</button><button type="button" class="btn btn-peq" id="pl-fim">🏁 Finalizar aula</button><button type="button" class="btn btn-peq btn-sec" id="pl-volta" hidden>↩ Voltar ao placar</button></div></div></header>
       <div class="pl-corpo" id="pl-corpo"></div></div>`);
     let prog = [], pod = null, vendoPodio = false, finalizando = false, reiAntes = null, jaCongelou = false;
     const corpo = el.querySelector("#pl-corpo");
@@ -1287,7 +1300,8 @@
     { const bl = el.querySelector("#pl-leitura"); if (bl) bl.remove(); }
     // ⭐ XP da leitura guiada de hoje entra no placar (mesmo se o placar for reaberto)
     const u3 = P.podio.ouvirBonus(t.id, () => pintarPlacar());   // ⭐ XP da leitura guiada de hoje (o mesmo para placar, painel ao vivo e pódio)
-    const pintaTelas = () => { const tres = modoTelas() === "3"; ["#pl-leitura", "#pl-roleta", "#pl-fim"].forEach(s => { const b = el.querySelector(s); if (b) b.hidden = tres; }); };
+    const pintaTelas = () => { const tres = modoTelas() === "3"; ["#pl-leitura", "#pl-roleta", "#pl-fim"].forEach(s => { const b = el.querySelector(s); if (b) b.hidden = tres || (s === "#pl-roleta" && !repet); }); };
+    let repet = false; config().then(g => { repet = (g.statusAula || {}).repetidos === true; pintaTelas(); }).catch(() => {});   // 🔁 P39: a roleta do placar só volta pelo ⚙️ do 📊 Status
     pintaTelas(); addEventListener("storage", e => { if (e.key === "portal:telas" && document.body.contains(el)) pintaTelas(); });
     // modo 3 telas: a roleta é girada no painel do professor; aqui no projetor aparece a MESMA roda girando e depois o nome
     let plRolVisto = "", plRolCx = null;
@@ -1328,7 +1342,7 @@
     if (document.querySelector(".pp-vivo-dlg")) return;
     const turmas = turmasDeAula(); let tid = escolherTurma(null, turmas), unsub = null, iv = null;
     const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-vivo-dlg"><form method="dialog"><div class="pp-hor-top"><h2>🔴 Ao vivo</h2><button class="btn btn-sec btn-peq" value="x">Fechar</button></div>
-      <div class="row-btns"><label>Turma <select id="pv-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label><span class="grow" id="pv-rel"></span><button type="button" class="btn btn-peq pp-placar-btn" id="pv-placar">🏆 Placar no projetor</button><button type="button" class="btn btn-peq" id="pv-fim">🏁 Finalizar aula</button></div>
+      <div class="row-btns"><label>Turma <select id="pv-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label><span class="grow" id="pv-rel"></span><button type="button" class="btn btn-peq pp-placar-btn" id="pv-placar" ${SA.cfg && SA.cfg.repetidos === true ? "" : "hidden"}>🏆 Placar no projetor</button><button type="button" class="btn btn-peq" id="pv-fim" ${SA.cfg && SA.cfg.repetidos === true ? "" : "hidden"}>🏁 Finalizar aula</button></div>
       <div id="pv-c"><p class="ajuda">Carregando…</p></div>
       <p class="ajuda">Atualiza sozinho quando um aluno avança. “Parado” = sem nenhuma atividade há mais de 10 minutos.</p></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal();
@@ -3961,9 +3975,9 @@
       ["acao", () => ferramentaLeitura(t, "palco"), "🎤 Aula ao vivo", "Sala de espera, vídeo e leitura guiada em todas as telas, e a 🏁 largada"],
       ["acao", () => ferramentaLeitura(t, "video"), "🎬 Vídeo", "O vídeo da missão no projetor e em todos os computadores, juntos"],
       ["acao", () => ferramentaLeitura(t, "leitura"), "📖 Leitura guiada", "O texto em slides, igual em todas as telas, com roleta e perguntas"],
-      ["acao", () => ferramentaLeitura(t, "roleta"), "🎡 Roleta", "Sorteia quem lê, em todas as telas"],
+      ["acao", () => ferramentaLeitura(t, "roleta"), "🎡 Roleta", "Sorteia um aluno para o que você quiser, em todas as telas (para a leitura, use a de dentro da leitura)"],
       ["acao", () => sala("espelhar", t.id, nomeTurma(t.id)), "🖥️ Mostrar minha tela", "A sua tela (ou uma janela) nos computadores dos alunos"],
-      ["acao", () => sala("quadroTurma", t.id, nomeTurma(t.id)), "⬜ Quadro", "Você escreve e risca e aparece nos computadores dos alunos"],
+      ["acao", () => sala("quadroTurma", t.id, nomeTurma(t.id)), "⬜ Quadro para a turma", "Você escreve e risca e aparece nos computadores dos alunos"],
       // 🔗 26/11/2026: a gaveta 📡 tinha ficado sem botão na arrumação de 23/11; volta como "Vídeo do YouTube" (colar qualquer link)
       cheia("transm") && ["gav", "transm", "🔗 Vídeo do YouTube", "Passa qualquer vídeo do YouTube (é só colar o link) em todos os computadores, em sincronia"],
       cheia("video") && ["gav", "video", "📺 Outros vídeos", "Todos os vídeos da apostila, para consultar"],
@@ -3977,7 +3991,7 @@
     };
     const FH_K = { "🎤 Aula ao vivo": "aovivo", "🎬 Vídeo": "video", "📖 Leitura guiada": "leitura", "🎡 Roleta": "roleta" };   // 🚦 botões fora da hora (04/12/2026)
     bts.innerHTML = ""; T.forEach(([tipo, x, rot, dica]) => { const b = document.createElement("button"); b.type = "button"; b.className = "pp-cx-b" + (tipo === "gav" ? " gav" : ""); b.title = dica; if (FH_K[rot]) { b.dataset.fh = FH_K[rot]; b.dataset.fhTit = dica; if ((rot === "🎬 Vídeo" || rot === "📖 Leitura guiada") && SA.cfg.atalhos !== true) b.hidden = true; }
-      b.textContent = rot + (tipo === "gav" ? " ▾" : ""); if (tipo === "gav") { b.dataset.gav = x; b.setAttribute("aria-expanded", "false"); b.onclick = () => abrir(x); } else b.onclick = x; bts.appendChild(b); });
+      b.textContent = rot + (tipo === "gav" ? " ▾" : ""); if (tipo === "gav") { b.dataset.gav = x; if (x === "transm" && SA.cfg.repetidos !== true) b.hidden = true; b.setAttribute("aria-expanded", "false"); b.onclick = () => abrir(x); } else b.onclick = x; bts.appendChild(b); });
     cxPain.querySelector(".pp-cx-x").onclick = () => abrir(aberta);
     el.querySelectorAll(".pp-cx-mover").forEach(b => bts.appendChild(b));   // 👀 apostila do aluno, 📋 cartaz e 🖥️ tela cheia também moram na barra (23/11/2026)
     const pintaT = () => { const m = modoTelas();
