@@ -1,5 +1,7 @@
 # 🎙️ Roteiro de voz — vídeo "Os 12 efeitos" (para gerar a voz fora daqui)
 
+Nome do arquivo: audio061220262032.mp3 (gravado antes da regra de nomes de 06/12/2026; os próximos roteiros trazem `voz-<pasta do vídeo>-v<versão>.mp3`)
+
 ## 1. Instrução para colar antes do texto (na ferramenta de voz)
 
 ```
