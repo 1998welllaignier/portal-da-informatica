@@ -14,24 +14,8 @@
 - **Ideia para 2027 (04/12/2026):** uma **"cidade digital" em mundo aberto**, em pixel art e visão isométrica: os lugares da cidade guardam as missões. A inspiração foi o jogo dos alunos da Faculdade Serra Dourada sobre Canaã dos Carajás. Detalhes e o teste em `ferramentas/estudo-animacao/LEIA-ME.md`. Junto entra a ideia de um **simulador de montar a rede** (roteador, switch, cabos e Wi-Fi) para o 8º e o 9º.
 - **Guardado para um dia:** a história “aventura” do 6º da aula de IA (vídeo: `ferramentas/video2d/especial-ia-6ano-guardado-aventura`, roteiro e voz prontos; apostila: `ferramentas/aula_especial/ia-6ano-guardado-aventura`).
 
-### 🥇 1º DA FILA — 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada (pedido do professor, 30/11/2026, 21h32: "no começo da fila")
-**Por quê:** o 🗺️ Panorama e a 📅 Minha semana leem tudo de todas as turmas a cada abertura (uns 3 a 4 mil leituras cada vez, estimativa); limite grátis do Firebase = 50 mil/dia (pior dia medido: 30 mil). **Até ficar pronto, tudo funciona normalmente, só gasta mais leitura: o professor evita abrir essas duas telas sem precisar.**
-**Quando:** dia sem aula, com regressão completa (sugestão: sex 04/12). Nada de publicação que mexa na aula durante as avaliações (07 a 11/12).
-**Regra do professor:** sem gambiarra. Só diminui onde a solução é limpa; onde não der, a leitura fica como está.
-
-**Onde diminui: 🗺️ Panorama e 📅 Minha semana** (uma "foto" dos dados no 1º acesso do dia; no topo, "📸 Dados das HH:MM" e o botão **🔄 Atualizar agora**)
-| Situação | Risco | Solução |
-|---|---|---|
-| O professor muda algo neste computador (chamada, visto, registro, 📆 remarcar, 🏁) | Foto mostrar o antes | Refaz a foto **só daquela turma**, na hora |
-| Aula terminou depois da foto (com ou sem 🏁) | Presença e vistos da aula de fora | Ao abrir, refaz **só as turmas que tiveram aula depois da foto** |
-| Virou o dia | Foto velha | Foto nova sozinha no 1º acesso do dia |
-| Navegador limpo ou memória cheia | Foto sumir | Lê de novo, sem perder nada |
-| Aluno fez tarefa em casa, à noite | Aparece só na foto do dia seguinte | 🔄 Atualizar, se quiser na hora |
-| Mudou algo em **outro computador** | A foto deste computador não saber | 🔄 Atualizar (a hora da foto mostra se ela é antiga) |
-
-**Descartado por ser gambiarra:** "carimbo" de mudança para avisar os outros computadores (cada botão que grava teria de lembrar de marcar; um esquecido = tela errada sem ninguém perceber).
-**Não diminui (fica ao vivo):** 🎤 Aula, 🔴 Ao vivo, placar e pódio · 📝 Prova e Revanche · 📒 Diário de uma turma (já lê pouco) · 🧮 Boletim e notas (decide aprovação) · tudo o que o aluno vê.
-**Junto:** 📅 Minha semana mostra a aula remarcada (📆 "remarcada (era seg 30/11)" e horário novo no dia novo; "📆 foi para sex 04/12" apagadinho no dia antigo).
+### ✅ 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada: FEITO em 07/12/2026 (detalhes em ✅ Feito)
+**Próximos da fila:** (1) P39, levantamento dos botões repetidos do painel (mostrar ao professor antes de mexer); (2) os 13 controles de `docs/VARREDURA-CONTROLES.md`. **Sugestão para decidir com ele:** a pergunta "❔ aulas sem registro", que o painel faz ao abrir (`aulasPendentes`), também lê o progresso das turmas; dá para usar a mesma 📸 foto.
 
 ## 🚧 TRABALHOS EM ANDAMENTO EM PARALELO (para as conversas não se atrapalharem) — 29/11/2026, 22h
 | Conversa | O quê | Mexe em | Regra |
@@ -131,6 +115,7 @@
 - **📋 Aba "Plano" no painel do professor:** mostrar esta lista (pendências, feito e ideias) para ele acompanhar pelo celular sem precisar perguntar.
 
 ## ✅ FEITO (o que sai das pendências vem para cá, com data; resumir por mês quando crescer)
+- **07/12/2026 (noite) — 📸 Painel que lê menos + 📅 Minha semana com a aula remarcada** (era o 1º da fila, pedido de 30/11; versão 20261207d): o 🗺️ Panorama e a 📅 Minha semana guardam neste computador o progresso dos alunos (a parte pesada), com "📸 Dados dos alunos das HH:MM" e 🔄 Atualizar agora; relê sozinho no dia novo, na turma que teve aula depois da foto e quando muda a lista de alunos. **Mudança em relação ao plano:** o que o professor grava (chamada, registro, remarcação) não entra na foto e é lido sempre na hora, então aparece certo mesmo quando a mudança veio de outro computador, e nenhum botão precisa avisar a foto. Na turma simulada (15 turmas de 10 alunos), a 2ª abertura caiu de 1.426 para 206 leituras. 📆 Aula remarcada: o dia antigo fica apagadinho ("foi para…") e o novo mostra o horário novo ("era…"), inclusive sexta e sábado; vale também no Panorama. Controle em ⚙️ Configurar › Ano letivo. `js/foto-dados.js`, teste `roteiro-foto-dados.js`.
 - **04/12/2026 (madrugada) — lote 4 da 🗺️ Organização do Painel** (itens 5 a 8 da fila): 🚦 botões fora da hora opacos com o porquê; uma porta só para o telão; passo a passo e aviso do convite na Praça; Modo Helena ao vivo no quadro; ficha do aluno em grupos; música compacta no painel; virada de ano numa gaveta vermelha; sinal "estou aqui" mais rápido depois de recarregar. Versão 20261204b. Faltam P16 (proposta) e P20.
 - **04/12/2026 (madrugada) — 🎟️ Aluno visitante + 🔀 mudar de turma na hora + aviso dos agregados fora da aula** (🗺️ Organização do Painel, itens 3 e 4 da fila; feito à noite com autorização do professor, ele confere de manhã). Versão 20261204a.
 - **03/12/2026 — 🚪 Tirar o aluno da aula** (🗺️ Organização do Painel, item 2 da fila, P27 pedido pelo professor): botão 🚪 na Aula ao vivo e na Sala de espera; o painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta; foi embora = tela parada, comportamento/outro = tarefas travadas; chamada escolhida na hora, com anotação; ↩️ Trazer de volta. Versão 20261203b. Próximo da fila: 🎟️ Aluno visitante + 🔀 Mudar de turma na hora (P1, P18, P22).

@@ -3775,3 +3775,8 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .pp-paramim .pp-recados, .pp-paramim .pp-avisos { margin: 8px 0 0; box-shadow: none; }
 .pp-pm-bts { margin: 8px 0 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .pp-av-semana { background: var(--info-bg); border-radius: 8px; padding: 6px 10px; }
+/* 📸 foto dos dados + 📆 aula remarcada no Panorama e na Minha semana (07/12/2026) */
+.pp-foto { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 400; font-size: .9rem; }
+.pan-rm { font-size: .74rem; font-weight: 700; line-height: 1.2; }
+.pan-c.pan-remarcada { border-style: dashed; opacity: .6; }
+.sw-foi .sw-t { opacity: .6; } .sw-foi .sw-t b { text-decoration: line-through; }

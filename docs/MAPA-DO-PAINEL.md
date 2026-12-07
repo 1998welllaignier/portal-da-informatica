@@ -61,12 +61,12 @@
 ### 1.6 Outras abas
 - **🏫 Turmas:** lista com códigos e progresso · 📣 Avisos para os alunos · 🎒 Agregados · ➕ Adicionar aluno
 - **📒 Diário:** ✅ Chamada (P/F/J, ⚡) · 🚦 aula que não aconteceu · ❔ aulas sem registro · vistos · 🗓️ Frequência · 🧮 Boletim · 📝 Registro · 🟧 Meus recados · 🙂 Como a turma se sentiu
-- **🗺️ Panorama:** cartões das aulas de todas as turmas · 🧩 atípicos que frequentam
+- **🗺️ Panorama:** cartões das aulas de todas as turmas · 🧩 atípicos que frequentam · 📸 hora dos dados e 🔄 Atualizar agora
 - **📝 Prova:**
   - 🧭 Como avaliar (Prova / Aula avaliativa / Só tarefas / Decidir depois) · 📝 Regras da aula avaliativa (gaveta)
   - 📽️ Modo prova (tela do projetor, música, +5 min, mostrar nota) · 📝 Ligar o Dia de prova · 📆 Mudar o dia da prova · ⚔️ Revanche · 🚂 Revisão rápida
   - Recuperação por aluno · 📝 Atividade de recuperação · 3 alternativas (🧩)
-- **⚙️ Configurar:** 📥 Importar alunos · 📅 Ano letivo e aulas (bimestre, "tarefas só depois de Iniciar", ano novo) · 🎨 Tema (📚 Leitura obrigatória). As ⚙️ Regras do 📆 Remarcar ficam dentro da janela 📆 Remarcar (conferido em 02/12)
+- **⚙️ Configurar:** 📥 Importar alunos · 📅 Ano letivo e aulas (bimestre, "tarefas só depois de Iniciar", 📸 foto dos dados, ano novo) · 🎨 Tema (📚 Leitura obrigatória). As ⚙️ Regras do 📆 Remarcar ficam dentro da janela 📆 Remarcar (conferido em 02/12)
 
 ---
 

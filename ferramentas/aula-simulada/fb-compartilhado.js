@@ -8,6 +8,7 @@
   const clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
   let store = {};
   try { const x = new XMLHttpRequest(); x.open("GET", "/fb/tudo", false); x.send(); store = JSON.parse(x.responseText || "{}"); } catch (e) { console.warn("fb simulado: sem servidor", e); }
+  const contar = (c, n) => { const L = window.__leituras = window.__leituras || {}; c = c.replace(/^prof\/diario\/turmas.*/, "diario"); L[c] = (L[c] || 0) + Math.max(1, n); };   // 📸 07/12/2026: conta as leituras como o Firebase (1 por documento)
   const ouvintes = new Set();   // { tipo:"doc"|"col", path, filtros, cb }
   function notificar(path) { ouvintes.forEach(o => { try { if (o.tipo === "doc" ? o.path === path : path.startsWith(o.path + "/") && path.slice(o.path.length + 1).indexOf("/") < 0) o.dispara(); } catch (e) { console.warn(e); } }); }
   let fila = [], tm = null;
@@ -34,7 +35,7 @@
   function gravar(path, novo) { if (novo == null) delete store[path]; else store[path] = clone(novo); enviar(path, store[path]); notificar(path); }
   function docRef(path) { return {
     id: path.split("/").pop(), path,
-    get: async () => snapDoc(path),
+    get: async () => { contar(path.split("/").slice(0, -1).join("/"), 1); return snapDoc(path); },
     set: async (o, opt) => gravar(path, opt && opt.merge ? merge(store[path], o) : resolve(undefined, clone2(o))),
     update: async o => gravar(path, merge(store[path] || {}, expande(o))),
     delete: async () => gravar(path, null),
@@ -49,7 +50,7 @@
     add: async o => { const r = q.doc(); await r.set(o); return r; },
     where: (f, op, v) => colRef(cpath, filtros.concat([[f, op, v]]), lim), orderBy: () => q, limit: n => colRef(cpath, filtros, n),
     get: async () => { let docs = Object.keys(store).filter(p => p.startsWith(cpath + "/") && p.slice(cpath.length + 1).indexOf("/") < 0).map(snapDoc).filter(s => filtros.every(f => testa(s.data(), f)));
-      if (lim) docs = docs.slice(0, lim); return { docs, empty: !docs.length, size: docs.length, forEach: fn => docs.forEach(fn), docChanges: () => docs.map(d => ({ type: "added", doc: d })) }; },
+      if (lim) docs = docs.slice(0, lim); contar(cpath, docs.length); return { docs, empty: !docs.length, size: docs.length, forEach: fn => docs.forEach(fn), docChanges: () => docs.map(d => ({ type: "added", doc: d })) }; },
     onSnapshot: (cb, err) => { let tm2 = null; const o = { tipo: "col", path: cpath, dispara: () => { clearTimeout(tm2); tm2 = setTimeout(async () => cb(await q.get()), 30); } }; ouvintes.add(o); o.dispara(); return () => ouvintes.delete(o); } }; return q; }
   const fs = { collection: c => colRef(c), doc: p => docRef(p),
     batch: () => { const ops = []; return { set: (r, o, opt) => ops.push(() => r.set(o, opt)), update: (r, o) => ops.push(() => r.update(o)), delete: r => ops.push(() => r.delete()), commit: async () => { for (const f of ops) await f(); } }; },
