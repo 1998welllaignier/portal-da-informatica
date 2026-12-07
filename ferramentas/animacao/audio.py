@@ -83,6 +83,9 @@ def fx(tipo):
         t = tt(1.6); trem = .75 + .25 * np.sin(2 * np.pi * 7 * t)
         x = sum(np.sin(2 * np.pi * nota(m) * t) for m in (57, 60, 63, 66)) * trem * env(len(t), .08, .8) * .14
         return x + np.sin(2 * np.pi * nota(45) * t) * np.exp(-t * 2) * .25
+    if tipo in ("bip", "bipvai"):  # bips da contagem 3, 2, 1 e do VAI! (iguais aos da vinheta do portal: 880 Hz e 1320 Hz)
+        f, d, vol = (880, .18, .5) if tipo == "bip" else (1320, .6, .64)
+        t = tt(d + .05); return (np.sin(2 * np.pi * f * t) + np.sin(2 * np.pi * 2 * f * t)) * np.minimum(t / .005, 1) * np.exp(-t * np.log(1000) / d) * vol * .5
     if tipo == "glitch":  # estalo digital curto (acompanha o glitch() do efeitos.js)
         out = np.zeros(int(SR * .3))
         for k in range(6):

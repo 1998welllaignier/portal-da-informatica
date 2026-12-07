@@ -16,6 +16,18 @@
   const DUR = { video: 8000, leitura: 12000 };
   const VOZ = { video: "midia/vinhetas/voz-video.mp3?v=20261206a", leitura: "midia/vinhetas/voz-leitura.mp3?v=20261206a" };   // voz do Chilito (06/12/2026)
   const AM = "#ffc43c", AZ = "#5abeff", BR = "#f0f0f0", VM = "#e63c46";
+  /* 🎬 desde 06/12/2026 a vinheta é um VÍDEO curtinho (estilo do vídeo dos efeitos, feito em ferramentas/animacao/videos/vinheta-*),
+     tocado em sincronia em todas as telas; o desenho Pixel Neon abaixo continua como reserva, se o vídeo não carregar a tempo. */
+  const WEBM = (() => { try { return !!document.createElement("video").canPlayType('video/webm; codecs="vp9, opus"'); } catch (e) { return false; } })();
+  const EXT = WEBM ? "webm" : "mp4";   // Chrome/Edge/Firefox: WebM (VP9); quem não toca WebM recebe o MP4
+  const MP4 = { video: `midia/vinhetas/vinheta-video.${EXT}?v=20261206a`, leitura: `midia/vinhetas/vinheta-leitura.${EXT}?v=20261206a` };
+  const usaVideo = () => { try { return localStorage.getItem("portal:vinhetas-video") !== "0"; } catch (e) { return true; } };
+  let aquecido = false;
+  function aquecer() {   // baixa os dois vídeos com antecedência (ficam no cache do navegador), para a vinheta começar na hora
+    if (aquecido || !usaVideo()) return; aquecido = true;
+    Object.values(MP4).forEach(u => { try { fetch(u, { cache: "force-cache" }).catch(() => {}); } catch (e) {} });
+  }
+  setTimeout(aquecer, 4000);
   const ease = u => u * u * (3 - 2 * u), cl = u => Math.max(0, Math.min(1, u));
   let fonteOk = null;
   const fonte = () => fonteOk = fonteOk || (window.FontFace ? new FontFace("VT323", "url(css/fontes/VT323.ttf)").load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve());
@@ -167,6 +179,29 @@
     ov.innerHTML = `<canvas width="1280" height="720"></canvas>`; host.appendChild(ov);
     const cv = ov.querySelector("canvas"), c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
     const V = host._vin = { chave, fim, ov, raf: 0, audio: null };
+    if (usaVideo() && MP4[vin.tipo]) {   // 🎬 caminho principal: o vídeo da vinheta, sincronizado pelo relógio da aula
+      const vd = document.createElement("video"); vd.src = MP4[vin.tipo]; vd.playsInline = true; vd.preload = "auto"; vd.muted = !op.som;
+      if (!op.som) vd.setAttribute("muted", ""); else vd.removeAttribute("muted");
+      ov.appendChild(vd); V.video = vd;
+      const tAula = () => Math.max(0, (agora() - vin.em) / 1000);
+      let comecou = false;
+      const tocar = () => { if (host._vin !== V) return; try { vd.currentTime = tAula(); } catch (e) {}
+        vd.play().then(() => { comecou = true; }).catch(() => { vd.muted = true; vd.play().then(() => { comecou = true; }).catch(() => {}); }); };
+      const espera = vin.em - agora(); espera > 0 ? setTimeout(tocar, espera) : tocar();
+      const segue = () => { if (host._vin !== V) return; if (agora() >= V.fim) return parar(host);
+        if (comecou && !vd.paused && Math.abs(vd.currentTime - tAula()) > .3) { try { vd.currentTime = tAula(); } catch (e) {} }   // corrige atraso
+        V.raf = requestAnimationFrame(segue); };
+      V.raf = requestAnimationFrame(segue);
+      // reserva: se em 1,2 s o vídeo não começou (internet lenta, arquivo faltando), volta para o desenho Pixel Neon
+      V.reserva = setTimeout(() => { if (host._vin !== V || comecou) return; try { vd.pause(); vd.remove(); } catch (e) {} V.video = null; cancelAnimationFrame(V.raf); desenhar(host, vin, agora, op, V, c); }, Math.max(0, espera) + 1200);
+      vd.addEventListener("error", () => { if (host._vin !== V || comecou) return; clearTimeout(V.reserva); try { vd.remove(); } catch (e) {} V.video = null; cancelAnimationFrame(V.raf); desenhar(host, vin, agora, op, V, c); });
+      return;
+    }
+    desenhar(host, vin, agora, op, V, c);
+  }
+  /* reserva (e o modo antigo): a vinheta desenhada pelo navegador, com a voz e os bips separados */
+  function desenhar(host, vin, agora, op, V, c) {
+    const ov = V.ov;
     if (op.som) {   // 🔊 só na janela que toca o som da aula
       const t0 = Math.max(0, (agora() - vin.em) / 1000);
       try { if (t0 < 1.5) { const a = new Audio(VOZ[vin.tipo]); a.volume = 1; V.audio = a; const vai = () => { a.currentTime = Math.max(0, (agora() - vin.em) / 1000); a.play().catch(() => {}); };
@@ -182,8 +217,9 @@
       pinta(); });
   }
   function parar(host) {
-    const V = host && host._vin; if (!V) return; host._vin = null; cancelAnimationFrame(V.raf);
+    const V = host && host._vin; if (!V) return; host._vin = null; cancelAnimationFrame(V.raf); clearTimeout(V.reserva);
+    try { if (V.video) { V.video.pause(); V.video.removeAttribute("src"); V.video.load(); } } catch (e) {}
     try { if (V.audio) { V.audio.pause(); V.audio.src = ""; } } catch (e) {} try { if (V.ac) V.ac.disconnect(); } catch (e) {} if (V.ov && V.ov.isConnected) V.ov.remove();
   }
-  P.vinheta = { mostrar, parar, ligada, DUR, ativa: host => !!(host && host._vin) };
+  P.vinheta = { mostrar, parar, ligada, DUR, aquecer, ativa: host => !!(host && host._vin) };
 })();
