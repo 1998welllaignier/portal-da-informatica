@@ -128,11 +128,11 @@ cena(1, "COMO FUNCIONA", () => [[wt(1, "ingles"), "pop"], [wt(1, "portugues"), "
 
 /* ============ 2 · EASING ============ */
 cena(2, "EFEITO 1", () => [[wt(2, "easing"), "pop"], [wt(2, "acelera"), "whoosh"], [wt(2, "freia"), "desce"], [wt(2, "sorteado"), "festa"]], t => {
-  ceu("#a5d8ff", "#eef7ff"); cam0(t); g.setTransform(1, 0, 0, 1, 0, 0);
+  ceu("#a5d8ff", "#eef7ff"); camCamada(960, 540, 1, t, .3); nuvens(t, 8, 60, 320, 40); cam0(t); g.setTransform(1, 0, 0, 1, 0, 0);
   const livre = placaEfeito(t, 2, "easing", "suavização", "acelera e freia, como na vida real");
   const a = Math.PI / 4, t0 = wt(2, "devagar") - .25, t1 = wt(2, "sorteado") + .1, alvo = -Math.PI / 2 - a / 2 + Math.PI * 2 * 7;
   const kR = seg(t, t0, t1), ang = lerp(.3, alvo, eio(kR)) + (t < t0 ? Math.sin(t * .8) * .05 : 0);
-  const entra = EASE.chega(seg(t, livre - .6, livre));
+  const entra = Math.max(.35, EASE.chega(seg(t, livre - .6, livre)));
   if (entra > 0) {
     g.save(); g.globalAlpha = entra; roleta(620, 600, 270, ang, t); g.restore();
     const fim = seg(t, t1, t1 + .4); if (fim > 0) { brilho(620, 290, 160, fim, t); balao("LARA!", 620, 230, fim, 1); }
@@ -212,7 +212,7 @@ cena(6, "EFEITO 5", () => [[wt(6, "match"), "pop"], [wt(6, "vira") + .25, "whoos
 /* ============ 7 · TRACK MATTE ============ */
 cena(7, "EFEITO 6", () => [[wt(7, "track"), "pop"], [wt(7, "MISSAO") - .1, "whoosh"], [wt(7, "abertura"), "pop"]], t => {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#0f172a"; g.fillRect(0, 0, W, H); cam0(t);
-  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(255,255,255,${.3 + .5 * hash(i)})`; g.beginPath(); g.arc(hash(i + 1) * W, hash(i + 2) * H, 2 + hash(i + 3) * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(255,255,255,${.25 + .6 * Math.abs(Math.sin(t * (1 + hash(i) * 2) + i))})`; g.beginPath(); g.arc(((hash(i + 1) * W + t * (8 + hash(i + 5) * 30)) % W), hash(i + 2) * H, 2 + hash(i + 3) * 4, 0, 7); g.fill(); }
   g.setTransform(1, 0, 0, 1, 0, 0);
   const k = seg(t, wt(7, "MISSAO") - .2, wt(7, "MISSAO") + .3);
   letraJanela("MISSÃO", 960, 560, 300, k, (c, w, h, tt) => {
@@ -275,7 +275,9 @@ cena(10, "EFEITO 9", () => [[wt(10, "mask"), "pop"], [wt(10, "linha"), "click"],
 
 /* ============ 11 · SPLIT TEXT ============ */
 cena(11, "EFEITO 10", () => [[wt(11, "split"), "pop"], [wt(11, "legenda"), "click"], [wt(11, "podio"), "pop"], [wt(11, "placar"), "pop"], [wt(11, "rei"), "festa"]], t => {
-  ceu("#c7d2fe", "#eef2ff"); cam0(t); g.setTransform(1, 0, 0, 1, 0, 0);
+  ceu("#c7d2fe", "#eef2ff"); camCamada(960, 540, 1, t, .3); nuvens(t, 8, 60, 260, 40); cam0(t);
+  for (let i = 0; i < 8; i++) avatar(330 + i * 180, 770, 38, CORES[i], null, t, i);
+  g.setTransform(1, 0, 0, 1, 0, 0);
   etiqueta("a legenda acende aqui", 960, 820, 960, 932, seg(t, wt(11, "legenda") - .1, wt(11, "legenda") + .4) * (1 - seg(t, wt(11, "podio") - .6, wt(11, "podio") - .2)));
   const ps = [["🏆", wt(11, "podio")], ["📊", wt(11, "placar")], ["👑", wt(11, "rei")]];
   ps.forEach(([e, t0], i) => { const k = seg(t, t0 - .06, t0 + .25); if (k > 0) { g.save(); g.translate(560 + i * 400, 380); const z = back(k); g.scale(z, z); txt(e, 0, 0, 120, 400, NAVY); g.restore(); } });
