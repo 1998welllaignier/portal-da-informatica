@@ -35,13 +35,13 @@ function avatar(x, y, r, cor, nome, t, i, parado) {
 }
 function avataresNaArena(t, sem) { const P = [[620, 650], [760, 700], [900, 640], [1040, 700], [1180, 650], [1320, 690], [700, 600], [1250, 600]];
   P.forEach(([x, y], i) => { if (sem === i) return; avatar(x, y, 42, CORES[i], NOMES[i], t, i); }); }
-/** roleta de quem lê: ang = giro; o ponteiro fica em cima */
-function roleta(x, y, r, ang, t, hub) {
+/** roleta de quem lê: ang = giro; o ponteiro fica em cima. semNomes = true → cada fatia mostra só um "?" (vinheta da leitura, pedido do professor 07/12/2026) */
+function roleta(x, y, r, ang, t, hub, semNomes) {
   const a = Math.PI * 2 / 8; g.save(); g.translate(x, y);
   g.fillStyle = "rgba(0,0,0,.2)"; g.beginPath(); g.arc(8, 14, r + 14, 0, 7); g.fill();
   g.save(); g.rotate(ang);
   for (let i = 0; i < 8; i++) { g.fillStyle = CORES[i]; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, r, i * a, (i + 1) * a); g.closePath(); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 5; g.stroke();
-    g.save(); g.rotate((i + .5) * a); txt(NOMES[i], r * .62, 2, Math.round(r * .13), 900, "#fff"); g.restore(); }
+    g.save(); g.rotate((i + .5) * a); if (semNomes) { g.translate(r * .66, 0); g.rotate(Math.PI / 2); txt("?", 0, 2, Math.round(r * .2), 900, "#fff"); } else txt(NOMES[i], r * .62, 2, Math.round(r * .13), 900, "#fff"); g.restore(); }
   g.restore();
   g.strokeStyle = NAVY; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke();
   for (let i = 0; i < 16; i++) { const b = i * Math.PI / 8; g.fillStyle = (Math.floor(t * 6) + i) % 2 ? YEL : "#fff"; g.beginPath(); g.arc(Math.cos(b) * (r + 2), Math.sin(b) * (r + 2), 9, 0, 7); g.fill(); }

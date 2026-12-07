@@ -7,10 +7,11 @@
    2 · "A roleta sorteia quem lê… e depois tem pergunta: prestem atenção!"  T5 lista · 3 cartões-adesivo na fala,
        glow no cartão falado, holofote no "prestem atenção", o Cronobô aponta
    3 · "Quem será o primeiro?"  T17 pergunta · match cut (a roleta do cartão vai para o centro), roleta gira e freia
-       com motion blur, sem parar num nome (o sorteio de verdade é o do portal, logo depois)
+       com motion blur, sem nomes (só "?", pedido do professor 07/12) e sem parar (o sorteio de verdade é o do portal, logo depois)
    ============================================================================ */
 const CENAS = [];
 const LIVRO = { x: 960, y: 330 };
+const turmaSemNomes = t => [[620, 650], [760, 700], [900, 640], [1040, 700], [1180, 650], [1320, 690], [700, 600], [1250, 600]].forEach(([x, y], i) => avatar(x, y, 42, CORES[i], null, t, i));   // a turma, sem nomes (07/12/2026)
 function livro(x, y, s, ab, t, destaque) {   // livro aberto (ab 0..1), com as linhas do texto; destaque = linha que brilha (0..1)
   g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = "round";
   g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(0, 250, 420 * ab + 60, 40, 0, 0, 7); g.fill();
@@ -46,7 +47,7 @@ CENAS[1] = { chip: "",
     mundo(t, cam); arena(t, false);
     const dst = seg(t, wt(1, "mesmo") - .2, wt(1, "trecho") + .1);
     brilho(LIVRO.x, LIVRO.y, 420, .8, t); livro(LIVRO.x, 300, .75, 1, t, Math.max(.35, dst));
-    avataresNaArena(t);
+    turmaSemNomes(t);
     g.setTransform(1, 0, 0, 1, 0, 0);
     cartao(960, 860 - 40, 760, 120, "#1d4ed8", "1 · Todos leem o mesmo trecho", "", seg(t, wt(1, "mesmo") - .15, wt(1, "mesmo") + .25), t, -.01);
   } };
@@ -65,11 +66,11 @@ function cartaoCombinado(i, t, k, luz) {
 CENAS[2] = { chip: "",
   sons() { return [[wt(2, "roleta"), "pop"], [wt(2, "sorteia"), "whoosh"], [wt(2, "pergunta"), "pop"], [wt(2, "prestem"), "alerta"]]; },
   draw(t) {
-    const cam = [960, 540, 1]; mundo(t, cam); arena(t, false); avataresNaArena(t);
+    const cam = [960, 540, 1]; mundo(t, cam); arena(t, false); turmaSemNomes(t);
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "rgba(15,23,42,.35)"; g.fillRect(0, 0, W, H);
     const atual = t < wt(2, "e") ? 1 : 2, luz = i => i === atual ? 1 : .25;
     cartaoCombinado(0, t, 1, luz(0)); cartaoCombinado(1, t, seg(t, wt(2, "roleta") - .1, wt(2, "roleta") + .3), luz(1)); cartaoCombinado(2, t, seg(t, wt(2, "pergunta") - .15, wt(2, "pergunta") + .25), luz(2));
-    if (t > wt(2, "roleta") - .1) { const k = EASE.pulinho(seg(t, wt(2, "roleta") - .1, wt(2, "roleta") + .3)); g.save(); g.translate(1040, 430); g.scale(k, k); roleta(0, 0, 120, angRoleta(t), t); g.restore(); }
+    if (t > wt(2, "roleta") - .1) { const k = EASE.pulinho(seg(t, wt(2, "roleta") - .1, wt(2, "roleta") + .3)); g.save(); g.translate(1040, 430); g.scale(k, k); roleta(0, 0, 120, angRoleta(t), t, true, true); g.restore(); }
     holofote(1520, 470, 300, seg(t, wt(2, "prestem") - .2, wt(2, "prestem") + .3) * .9);
     const xc = mover(t, wt(2, "pergunta"), .6, -300, 150, "chega");
     cronobo(xc, 900, .8, t, { olhos: "normal", pecas: 8, bracoD: t > wt(2, "prestem") ? -1.9 + Math.sin(t * 6) * .1 : -.3 });
@@ -79,14 +80,14 @@ CENAS[2] = { chip: "",
 CENAS[3] = { chip: "",
   sons() { return [[INI[3] + .05, "whoosh"], [wt(3, "primeiro"), "misterio"]]; },
   draw(t) {
-    const cam = [960, 540, 1]; mundo(t, cam); arena(t, false); avataresNaArena(t);
+    const cam = [960, 540, 1]; mundo(t, cam); arena(t, false); turmaSemNomes(t);
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "rgba(15,23,42,.35)"; g.fillRect(0, 0, W, H);
     const mc = EASE.suave(seg(t, INI[3], INI[3] + .6)), x = lerp(1040, 960, mc), y = lerp(430, 560, mc), r = lerp(120, 300, mc);
     if (mc < 1) { g.save(); g.globalAlpha = 1 - mc; cartaoCombinado(0, t, 1, .25); cartaoCombinado(2, t, 1, .25); g.restore(); }
     brilho(x, y, r + 140, .5 + .5 * mc, t);
     const vel = Math.abs(angRoleta(t) - angRoleta(t - .03)) / .03;
-    if (vel > 5) for (let k = 3; k >= 1; k--) { g.save(); g.globalAlpha = .15 * (4 - k) / 3; roleta(x, y, r, angRoleta(t - k * .03), t); g.restore(); }   // motion blur
-    roleta(x, y, r, angRoleta(t), t);
+    if (vel > 5) for (let k = 3; k >= 1; k--) { g.save(); g.globalAlpha = .15 * (4 - k) / 3; roleta(x, y, r, angRoleta(t - k * .03), t, true, true); g.restore(); }   // motion blur
+    roleta(x, y, r, angRoleta(t), t, true, true);
     cronobo(1690, 930, .9, t, { olhos: "normal", pecas: 8, bracoD: -2.9 + Math.sin(t * 4) * .1, bracoE: .3 });
     balao("Hmm…", 1660, 470, seg(t, wt(3, "primeiro"), wt(3, "primeiro") + .35), -1);
     palavraMascara("QUEM SERÁ O PRIMEIRO?", 860, 150, seg(t, wt(3, "Quem") - .1, wt(3, "Quem") + .6), 76);

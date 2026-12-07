@@ -50,12 +50,12 @@ CENAS[0] = { chip: "",
   draw(t) {
     const cam = camAt(t, [[0, 960, 520, 1.12], [FIMC[0], 960, 540, 1, "out"]]);
     cena0Fundo(t, cam); g.setTransform(1, 0, 0, 1, 0, 0); holofotes(t, seg(t, 0, .4));
-    palavraMascara("HORA DO", 960, 225, seg(t, 0, .5), 86);
-    letraJanela("VÍDEO", 960, 410, 230, seg(t, wt(0, "video") - .15, wt(0, "video") + .3), (c, w, h, tt) => {
+    palavraMascara("HORA DO", 960, 185, seg(t, 0, .5), 86);
+    letraJanela("VÍDEO", 960, 435, 220, seg(t, wt(0, "video") - .15, wt(0, "video") + .3), (c, w, h, tt) => {
       const gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#f43f5e"); gr.addColorStop(.5, YEL); gr.addColorStop(1, "#3b82f6"); c.fillStyle = gr; c.fillRect(0, 0, w, h);
       c.fillStyle = "#0f172a"; for (let x = -60 + (tt * 160) % 60; x < w; x += 60) { c.fillRect(x, 8, 34, 26); c.fillRect(x, h - 34, 34, 26); }   // furinhos de filme passando
     }, t);
-    palavraMascara("DA MISSÃO", 960, 600, seg(t, wt(0, "missao") - .2, wt(0, "missao") + .4), 86);
+    palavraMascara("DA MISSÃO", 960, 625, seg(t, wt(0, "missao") - .2, wt(0, "missao") + .4), 86);
   } };
 
 /* ============ 1 · ATENÇÃO E SILÊNCIO → CONTAGEM → VAI! ============ */
