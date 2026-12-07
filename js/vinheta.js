@@ -20,7 +20,7 @@
      tocado em sincronia em todas as telas; o desenho Pixel Neon abaixo continua como reserva, se o vídeo não carregar a tempo. */
   const WEBM = (() => { try { return !!document.createElement("video").canPlayType('video/webm; codecs="vp9, opus"'); } catch (e) { return false; } })();
   const EXT = WEBM ? "webm" : "mp4";   // Chrome/Edge/Firefox: WebM (VP9); quem não toca WebM recebe o MP4
-  const MP4 = { video: `midia/vinhetas/vinheta-video.${EXT}?v=20261207a`, leitura: `midia/vinhetas/vinheta-leitura.${EXT}?v=20261207a` };
+  const MP4 = { video: `midia/vinhetas/vinheta-video.${EXT}?v=20261207b`, leitura: `midia/vinhetas/vinheta-leitura.${EXT}?v=20261207b` };
   const usaVideo = () => { try { return localStorage.getItem("portal:vinhetas-video") !== "0"; } catch (e) { return true; } };
   let aquecido = false;
   function aquecer() {   // baixa os dois vídeos com antecedência (ficam no cache do navegador), para a vinheta começar na hora

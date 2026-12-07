@@ -55,6 +55,10 @@ CENAS[1] = { chip: "",
 /* ============ 2 · OS COMBINADOS (roleta · pergunta · atenção) ============ */
 const CART = [[560, 520, "#1d4ed8", "1 · Todos leem", "o mesmo trecho"], [1040, 520, "#16a34a", "2 · A roleta", "sorteia quem lê"], [1520, 520, "#7c3aed", "3 · Tem pergunta", "prestem atenção!"]];
 const angRoleta = q => q < 8.0 ? (q - 3.66) * 2.2 : (8.0 - 3.66) * 2.2 + 26 * EASE.chega(seg(q, 8.0, 11.9));   // freia, mas não para
+/** clack-clack da roleta: um clique cada vez que uma fatia passa pelo ponteiro (vai ficando mais espaçado quando ela freia) */
+function cliques(t0, t1) { const out = []; let ult = Math.floor(angRoleta(t0) / (Math.PI / 4)), tl = -1;
+  for (let q = t0; q < t1; q += .004) { const f = Math.floor(angRoleta(q) / (Math.PI / 4)); if (f !== ult) { ult = f; if (q - tl >= .055) { out.push([q, "click"]); tl = q; } } }
+  return out; }
 function cartaoCombinado(i, t, k, luz) {
   const [x, y, cor, tit, sub] = CART[i]; if (k <= 0) return;
   brilho(x, y - 20, 300, luz * k, t);
@@ -64,7 +68,7 @@ function cartaoCombinado(i, t, k, luz) {
     if (i === 2) { txt("❓", 0, -60, 150, 400, "#fff"); } }, x, y, .92, (i - 1) * .03, k);
 }
 CENAS[2] = { chip: "",
-  sons() { return [[wt(2, "roleta"), "pop"], [wt(2, "sorteia"), "whoosh"], [wt(2, "pergunta"), "pop"], [wt(2, "prestem"), "alerta"]]; },
+  sons() { return [[wt(2, "roleta"), "pop"], [wt(2, "sorteia"), "whoosh"], [wt(2, "pergunta"), "pop"], [wt(2, "prestem"), "alerta"]].concat(cliques(wt(2, "roleta") + .2, FIMC[2])); },
   draw(t) {
     const cam = [960, 540, 1]; mundo(t, cam); arena(t, false); turmaSemNomes(t);
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "rgba(15,23,42,.35)"; g.fillRect(0, 0, W, H);
@@ -78,7 +82,7 @@ CENAS[2] = { chip: "",
 
 /* ============ 3 · QUEM SERÁ O PRIMEIRO? (match cut + roleta freando) ============ */
 CENAS[3] = { chip: "",
-  sons() { return [[INI[3] + .05, "whoosh"], [wt(3, "primeiro"), "misterio"]]; },
+  sons() { return [[INI[3] + .05, "whoosh"], [wt(3, "primeiro"), "misterio"]].concat(cliques(INI[3], FIMC[3] - .05)); },
   draw(t) {
     const cam = [960, 540, 1]; mundo(t, cam); arena(t, false); turmaSemNomes(t);
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "rgba(15,23,42,.35)"; g.fillRect(0, 0, W, H);
