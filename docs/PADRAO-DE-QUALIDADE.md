@@ -1021,7 +1021,8 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Avisos para o aluno com equilíbrio** (pedido do professor, 29/11): sem termos técnicos ("painel", "servidor"), porque são crianças, e sem ser informal demais. Ex.: "🪑 As mesas estão fechadas agora. Elas abrem na hora da aula, quando o professor libera."
 - **Tutorial pulável** com o Byte (abre sozinho na 1ª vez de cada jogo; depois, "❓ Como joga"); **tela cheia** com "✕ Sair".
 - **Jogo "parecido, mas nosso":** quando o professor pedir para imitar um jogo famoso, o portal faz com nome, desenho e regras próprios e com um papel pedagógico (ex.: o 🛡️ Labirinto Antivírus no lugar do Pac-Man: o antivírus é o que deixa o Byte apagar os vírus).
-- Detalhes técnicos: `docs/LOBBY-MULTIJOGADOR.md` (Etapa 2). Teste: `ferramentas/aula-simulada/roteiro-praca.js`.
+- **Jogos da Etapa 3 (08/12/2026):** 🃏 memória (a peça e o que ela faz), 👑 damas (regras brasileiras) e 🚢 batalha naval (coordenadas como na planilha). Cada jogo novo tem papel pedagógico ou um "Você sabia?" de informática e fica em `js/mesas-jogos.js`.
+- Detalhes técnicos: `docs/LOBBY-MULTIJOGADOR.md` (Etapas 2 e 3). Testes: `roteiro-praca.js` e `roteiro-mesas-etapa3.js` (`ferramentas/aula-simulada/`) e `ferramentas/testar_mesas_jogos.js`.
 
 ## 🎙️ Duelo do Microfone: roleta dupla ou tripla com desempate (29/11/2026, caixa de ideias nº 1, 2 e 3; desenho aprovado pelo professor: "ficou ótimo")
 - **O mundo:** um palco com holofotes e o 🎙️ microfone de ouro. As roletas sorteiam quem disputa o microfone; quem vence fica com ele e lê.

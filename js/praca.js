@@ -13,7 +13,8 @@
     { id: "velha", nome: "Jogo da velha", da: "do Jogo da velha", no: "no Jogo da velha", ic: "⭕❌", dur: "⚡ 1 min", tipo: ["rapido", "contra"], como: [["👆", "Na sua vez, clique num quadradinho vazio para pôr a sua marca."], ["⭕⭕⭕", "Faça <b>3 em linha</b>: deitado, em pé ou na diagonal."], ["🛡️", "<b>Bloqueie</b> o colega antes que ele faça 3!"]] },
     { id: "lig4", nome: "Lig 4", da: "do Lig 4", no: "no Lig 4", ic: "🔴🟡", dur: "⏳ 4 min", tipo: ["longo", "contra"], como: [["👆⬇️", "Na sua vez, clique numa <b>coluna</b>: a sua ficha cai até o fundo."], ["🔴🔴🔴🔴", "Faça <b>4 em linha</b>: deitado, em pé ou na diagonal."], ["🛡️🟡", "<b>Bloqueie</b> o colega antes que ele faça 4!"]] },
     { id: "ppt", nome: "Pedra, papel e tesoura", da: "de Pedra, papel e tesoura", no: "em Pedra, papel e tesoura", ic: "✊✋✌️", dur: "⚡ 1 min", tipo: ["rapido", "contra"], como: [["🤫", "Os dois escolhem <b>ao mesmo tempo</b>, em segredo: ninguém vê a escolha do outro antes."], ["✊✌️", "✊ Pedra quebra ✌️ tesoura · ✌️ tesoura corta ✋ papel · ✋ papel embrulha ✊ pedra."], ["🏆", "Ganha quem vencer mais rodadas: a melhor de 3 (ou de 5)."]] }
-  ];
+  ].concat(Object.values(P.mesasJogos || {}).map(j => j.mesa));   // 🃏 memória, ⚫ damas e 🚢 batalha naval (js/mesas-jogos.js, 08/12/2026)
+  const MJ = P.mesasJogos || {};
   const ABAS = [["banco", "🌳 Banquinho", "sozinho"], ["mesinhas", "🪑 Mesinhas", "em dupla"], ["grande", "🪑🪑 Mesa grande", "grupo de 2 a 4"], ["coreto", "🎪 Coreto", "a turma toda"]];
   const FILTROS = [["todos", "Todos"], ["rapido", "⚡ Rápidos"], ["longo", "⏳ Longos"], ["contra", "⚔️ Contra"], ["juntos", "🤝 Juntos"]];
   const PPT = { pedra: "✊", papel: "✋", tesoura: "✌️" }, PPT_N = { pedra: "Pedra", papel: "Papel", tesoura: "Tesoura" };
@@ -29,7 +30,7 @@
     // ctx: { turma, ids, nomes, onde: "espera"|"jogos", ganhar(n, el), jogosOpts, sair() }
     const J = P.juntos, eu = ctx.ids[0], meuNome = (ctx.nomes || []).map(n => String(n || "").split(" ")[0]).join(" & ");
     let st = { praca: null, partidas: {}, liga: true }, aba = "mesinhas", filtro = "todos", escolhida = "lig4", alvo = null, dnd = false, pararBanco = null, vivo = true;
-    let convite = null, aguardo = null, mesaVista = null, fimVisto = {}, tutAberto = null, feedGrupo = null;
+    let convite = null, aguardo = null, mesaVista = null, fimVisto = {}, tutAberto = null, feedGrupo = null; const memo = {};   // memo: o que só esta tela lembra de cada mesa (pedra escolhida, frota)
     box.innerHTML = `<div class="pr-tela" tabindex="-1">
       <div class="pr-topo"><span class="pr-ic">🎲</span><h2>PRAÇA DAS MESAS</h2><span class="pr-sub">jogos com os colegas</span><span class="pr-eu">🙂 ${esc(meuNome)}</span><button type="button" class="pr-sair">✕ Sair</button></div>
       <div class="pr-corpo"></div><div class="pr-sobre"></div></div>`;
@@ -138,42 +139,48 @@
       const md = mesaDef(m.jogo), eA = m.a === eu, outro = eA ? m.b : m.a, nOutro = eA ? m.nb : m.na, c = cfg();
       const av = id => ((quem().find(x => x.id === id) || {}).av) || null, cor = id => id === m.a ? "a" : "b";
       const falta = m.prazo ? Math.max(0, Math.ceil((m.prazo - P.relogio.agora()) / 1000)) : 0;
-      let faixa = "";
+      const G = MJ[m.jogo], uu = G && { eu, outro, nOutro, esc, mem: memo[m.id] = memo[m.id] || {}, enviar: mv => T.enviar("jogada", { jogo: m.jogo, dados: { pid: m.id, m: mv } }), repintar: () => { if (vivo && corpo.querySelector(".pr-partida")) pintar(); } };
+      const minhaVez = m.vez === eu || (m.jogo === "ppt" && !(m.feito || {})[eu]) || !!(G && G.minha && G.minha(m, eu));
+      let faixa = "", tab = G ? G.tela(m, uu) : "";
       if (!m.fim) {
-        if (m.jogo === "ppt") faixa = m.feito && m.feito[eu] ? `⏳ Você já escolheu. Esperando <b>${esc(nOutro)}</b> escolher… <span class="pr-tempo">⏱️ ${falta} s</span>` : `👉 <b>ESCOLHA!</b> Rodada ${m.rod} <span class="pr-tempo">⏱️ ${falta} s</span>`;
-        else faixa = m.vez === eu ? `👉 <b>SUA VEZ!</b> ${m.jogo === "lig4" ? "Clique numa coluna" : "Clique num quadradinho"} <span class="pr-tempo">⏱️ ${falta} s</span>` : `⏳ Vez de <b>${esc(nOutro)}</b>: está pensando na jogada… <span class="pr-tempo">⏱️ ${falta} s</span>`;
+        const toda = G && G.faixaToda && G.faixaToda(m, eu, esc(nOutro));
+        if (toda) faixa = `${toda} <span class="pr-tempo">⏱️ ${falta} s</span>`;
+        else if (m.jogo === "ppt") faixa = m.feito && m.feito[eu] ? `⏳ Você já escolheu. Esperando <b>${esc(nOutro)}</b> escolher… <span class="pr-tempo">⏱️ ${falta} s</span>` : `👉 <b>ESCOLHA!</b> Rodada ${m.rod} <span class="pr-tempo">⏱️ ${falta} s</span>`;
+        else faixa = m.vez === eu ? `👉 <b>SUA VEZ!</b> ${G ? G.faixa(m, eu) : m.jogo === "lig4" ? "Clique numa coluna" : "Clique num quadradinho"} <span class="pr-tempo">⏱️ ${falta} s</span>` : `⏳ Vez de <b>${esc(nOutro)}</b>: está pensando na jogada… <span class="pr-tempo">⏱️ ${falta} s</span>`;
       }
       const pulou = m.pulou && !m.fim ? `<p class="pr-pulou">⏭ ${m.pulou === eu ? "Você perdeu a vez" : esc(nOutro) + " perdeu a vez"} (o tempo acabou).</p>` : "";
-      const lado = (id, n, k) => `<div class="pr-lado ${k}"><div class="pr-ped"><span class="pr-av-g">${avSvg(av(id), 150, true)}</span><i class="pr-base"></i></div><div class="pr-nm ${cor(id)}">${m.jogo === "lig4" ? (cor(id) === "a" ? "🔴 " : "🟡 ") : m.jogo === "velha" ? (cor(id) === "a" ? "❌ " : "⭕ ") : ""}${esc(n)}${id === eu ? " (você)" : ""}</div>
-        <div class="pr-vit">${m.jogo === "ppt" ? `Rodadas: <b>${(m.placar || {})[id] || 0}</b> de ${m.alvo}` : `Vitórias hoje: <b>${((st.praca || {}).vit || {})[id] || 0}</b>`}</div></div>`;
-      let tab = "";
-      if (m.jogo === "velha") tab = `<div class="pr-velha">${m.tab.map((v, i) => `<button type="button" class="pr-cel${v ? " v" + v : ""}${(m.linha || []).includes(i) ? " linha" : ""}${m.ult === i ? " ult" : ""}" data-i="${i}" ${!m.fim && m.vez === eu && !v ? "" : "disabled"} aria-label="casa ${i + 1}">${v === 1 ? "X" : v === 2 ? "O" : ""}</button>`).join("")}</div>`;
+      const lado = (id, n, k) => `<div class="pr-lado ${k}"><div class="pr-ped"><span class="pr-av-g">${avSvg(av(id), 150, true)}</span><i class="pr-base"></i></div><div class="pr-nm ${cor(id)}">${G ? (G.marca ? G.marca(cor(id)) : "") : m.jogo === "lig4" ? (cor(id) === "a" ? "🔴 " : "🟡 ") : m.jogo === "velha" ? (cor(id) === "a" ? "❌ " : "⭕ ") : ""}${esc(n)}${id === eu ? " (você)" : ""}</div>
+        <div class="pr-vit">${G ? G.info(m, id) : m.jogo === "ppt" ? `Rodadas: <b>${(m.placar || {})[id] || 0}</b> de ${m.alvo}` : `Vitórias hoje: <b>${((st.praca || {}).vit || {})[id] || 0}</b>`}</div></div>`;
+      if (G) { /* já desenhado pelo próprio jogo */ }
+      else if (m.jogo === "velha") tab = `<div class="pr-velha">${m.tab.map((v, i) => `<button type="button" class="pr-cel${v ? " v" + v : ""}${(m.linha || []).includes(i) ? " linha" : ""}${m.ult === i ? " ult" : ""}" data-i="${i}" ${!m.fim && m.vez === eu && !v ? "" : "disabled"} aria-label="casa ${i + 1}">${v === 1 ? "X" : v === 2 ? "O" : ""}</button>`).join("")}</div>`;
       else if (m.jogo === "lig4") tab = `<div class="pr-lig4${!m.fim && m.vez === eu ? " minha" : ""}">${[0, 1, 2, 3, 4, 5, 6].map(cn => `<button type="button" class="pr-col4" data-c="${cn}" ${!m.fim && m.vez === eu && !m.tab[cn] ? "" : "disabled"} aria-label="coluna ${cn + 1}">${[0, 1, 2, 3, 4, 5].map(r => { const i = r * 7 + cn, v = m.tab[i]; return `<i class="${v ? "f" + v : ""}${(m.linha || []).includes(i) ? " linha" : ""}${m.ult === i ? " ult" : ""}"></i>`; }).join("")}</button>`).join("")}</div>`;
       else { const u = m.ultRod; tab = `<div class="pr-ppt">${u ? `<p class="pr-ppt-ult">Rodada ${u.rod}: você ${u[eu] ? PPT[u[eu]] : "⏱️ (não escolheu)"} × ${u[outro] ? PPT[u[outro]] : "⏱️ (não escolheu)"} ${esc(nOutro)} → ${u.ganha === eu ? "<b>ponto seu!</b> 🎉" : u.ganha ? `ponto de ${esc(nOutro)}` : "empate na rodada"}</p>` : ""}
         <div class="pr-ppt-bts">${Object.keys(PPT).map(k => `<button type="button" class="pr-ppt-b" data-e="${k}" ${!m.fim && !(m.feito || {})[eu] ? "" : "disabled"}><span>${PPT[k]}</span>${PPT_N[k]}</button>`).join("")}</div>
         <p class="pr-ppt-seg">🤫 ${(m.feito || {})[outro] ? esc(nOutro) + " já escolheu (em segredo)." : esc(nOutro) + " ainda não escolheu."}</p></div>`; }
       corpo.innerHTML = `<div class="pr-partida j-${m.jogo}">
         <div class="pr-mtopo"><b>${md.ic} Mesa ${esc(md.da)}</b><span class="pr-mtopo-n">${esc(m.na)} × ${esc(m.nb)}</span><button type="button" class="btn btn-sec btn-peq pr-como2">❓ Como joga</button>${m.fim ? "" : `<button type="button" class="btn btn-sec btn-peq pr-desistir">🏳️ Desistir</button>`}</div>
-        ${m.fim ? "" : `<p class="pr-faixa${m.vez === eu || (m.jogo === "ppt" && !(m.feito || {})[eu]) ? " minha" : ""}">${faixa}</p>`}${pulou}
-        <div class="pr-arena">${lado(eu, eA ? m.na : m.nb, "esq")}<div class="pr-tab-mesa">${tab}</div>${lado(outro, nOutro, "dir")}</div>
+        ${m.fim ? "" : `<p class="pr-faixa${minhaVez ? " minha" : ""}">${faixa}</p>`}${pulou}
+        ${G ? `<p class="pr-cel-info">${esc(eA ? m.na : m.nb)} (você): ${G.info(m, eu)} · ${esc(nOutro)}: ${G.info(m, outro)}</p>` : ""}<div class="pr-arena">${lado(eu, eA ? m.na : m.nb, "esq")}<div class="pr-tab-mesa">${tab}</div>${lado(outro, nOutro, "dir")}</div>
         <div class="pr-figs"><span>Figurinhas:</span>${J.FIGS.map(f => `<button type="button" class="pr-fig" data-fig="${f}">${f}</button>`).join("")}</div></div>`;
       corpo.querySelectorAll(".pr-cel[data-i]").forEach(b => b.onclick = () => { b.disabled = true; T.enviar("jogada", { jogo: m.jogo, dados: { pid: m.id, m: +b.dataset.i } }); b.classList.add("enviando"); });
       corpo.querySelectorAll(".pr-col4").forEach(b => b.onclick = () => { corpo.querySelectorAll(".pr-col4").forEach(x => x.disabled = true); T.enviar("jogada", { jogo: m.jogo, dados: { pid: m.id, m: +b.dataset.c } }); b.classList.add("enviando"); });
       corpo.querySelectorAll(".pr-ppt-b").forEach(b => b.onclick = () => { corpo.querySelectorAll(".pr-ppt-b").forEach(x => x.disabled = true); b.classList.add("escolhida"); T.enviar("jogada", { jogo: "ppt", dados: { pid: m.id, m: b.dataset.e } }); });
+      if (G) { corpo.querySelectorAll(".pr-tab-mesa [data-mv]").forEach(b => b.onclick = () => { corpo.querySelectorAll(".pr-tab-mesa [data-mv]").forEach(x => { x.disabled = true; }); b.classList.add("enviando"); uu.enviar(+b.dataset.mv); }); if (G.ligar && !m.fim) G.ligar(corpo, m, uu); }
       let ultFig = 0; corpo.querySelectorAll(".pr-fig").forEach(b => b.onclick = () => { if (Date.now() - ultFig < J.limLobby(st.lobby).fig) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ultFig = Date.now(); T.enviar("fig", { fig: b.dataset.fig, para: outro }); balao("esq", b.dataset.fig); });
       corpo.querySelector(".pr-como2").onclick = () => tutorial(m.jogo);
       const ds = corpo.querySelector(".pr-desistir"); if (ds) ds.onclick = () => dobro(ds, "🏳️ Tem certeza? O colega vence. Toque de novo", () => T.enviar("sai", { dados: { o: "mesa" } }));
-      if (!m.fim && mesaVista !== m.id) { mesaVista = m.id; if (c.tutorial === "auto" && !tutVisto(m.jogo)) tutorial(m.jogo); }
+      // mesa nova: limpa o resultado da anterior ANTES do tutorial (08/12/2026: limpar depois apagava o tutorial de quem foi chamado e travava o ❓ Como joga)
+      if (!m.fim && mesaVista !== m.id) { mesaVista = m.id; sobre.innerHTML = ""; tutAberto = null; if (c.tutorial === "auto" && !tutVisto(m.jogo)) tutorial(m.jogo); }
       if (m.fim && !fimVisto[m.id]) mostrarFim(m);
     }
     function balao(lado, txt) { const l = corpo.querySelector(".pr-lado." + lado + " .pr-ped"); if (!l) return; const b = document.createElement("span"); b.className = "pr-balao"; b.textContent = txt; l.appendChild(b); setTimeout(() => b.remove(), 2200); }
     function mostrarFim(m) {
       fimVisto[m.id] = 1; const f = m.fim, eA = m.a === eu, nOutro = eA ? m.nb : m.na, meus = (f.pts || {})[eu] || 0, ganhei = f.venc === eu, md = mesaDef(m.jogo);
-      const tit = f.mot === "encerrada" ? ["⏹", "O professor encerrou esta mesa."] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : !f.venc ? ["🤝", "EMPATE!"] : ganhei ? ["🏆", "VOCÊ VENCEU!"] : ["💪", `Desta vez, ${esc(nOutro)} venceu!`];
-      const sub = f.mot === "linha" ? (ganhei ? (m.jogo === "lig4" ? "4 em linha!" : "3 em linha!") : "Na próxima, fique de olho nas linhas dele 😉") : f.mot === "placar" ? `Placar: ${(m.placar || {})[eu] || 0} × ${(m.placar || {})[eA ? m.b : m.a] || 0}`
+      const tit = f.mot === "encerrada" ? ["⏹", "O professor encerrou esta mesa."] : f.mot === "atraso" && !f.venc ? ["⏱️", "O tempo acabou!"] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : !f.venc ? ["🤝", "EMPATE!"] : ganhei ? ["🏆", "VOCÊ VENCEU!"] : ["💪", `Desta vez, ${esc(nOutro)} venceu!`];
+      const sub = MJ[m.jogo] && !["encerrada", "largada", "ausente", "desistiu", "saiu"].includes(f.mot) ? MJ[m.jogo].sub(m, eu, ganhei) : f.mot === "linha" ? (ganhei ? (m.jogo === "lig4" ? "4 em linha!" : "3 em linha!") : "Na próxima, fique de olho nas linhas dele 😉") : f.mot === "placar" ? `Placar: ${(m.placar || {})[eu] || 0} × ${(m.placar || {})[eA ? m.b : m.a] || 0}`
         : f.mot === "ausente" ? (ganhei ? `${esc(nOutro)} perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da mesa.` : `Você perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da mesa.`) : f.mot === "desistiu" ? (ganhei ? `${esc(nOutro)} desistiu da partida.` : "Você desistiu da partida.")
         : f.mot === "saiu" ? (ganhei ? `${esc(nOutro)} saiu da praça.` : "Você saiu da praça no meio da partida.") : f.mot === "empate" ? "O tabuleiro encheu e ninguém fez linha." : "";
-      const k = Object.keys(SABIA), sab = SABIA[m.jogo] && Math.random() < .5 ? SABIA[m.jogo] : SABIA.rede;
+      const k = Object.keys(SABIA), sj = SABIA[m.jogo] || (MJ[m.jogo] || {}).sabia, sab = sj && Math.random() < .5 ? sj : SABIA.rede;
       sobre.innerHTML = `<div class="pr-veu"></div><div class="pr-fim" role="dialog" aria-label="Fim da partida"><p class="pr-fim-ic">${tit[0]}</p><h2>${tit[1]}</h2>${sub ? `<p class="pr-fim-sub">${sub}</p>` : ""}
         ${meus ? `<p class="pr-pts">⭐ +${meus}</p>` : (J.PONTOS[cfg().pts] || [0])[0] ? `<p class="pr-fim-sub">Sem pontos desta vez.</p>` : ""}
         ${f.meia ? `<p class="pr-aviso">🔁 Esta partida valeu <b>metade dos pontos</b>, porque vocês já jogaram ${J.limPraca(cfg()).pares} juntos. Chame outro colega para valer pontos cheios!</p>` : f.avisoMeia ? `<p class="pr-aviso">🔁 Vocês já jogaram <b>${J.limPraca(cfg()).pares} partidas juntos</b> hoje. A partir da próxima, os pontos valem <b>a metade</b>. Chame outro colega para valer pontos cheios!</p>` : ""}
@@ -213,7 +220,7 @@
         if (ativaDe(eu)) return T.enviar("recusa", { para: e.de, jogo: e.jogo });
         mostrarConvite(e); return; }
       if (e.ac === "recusa" && e.para === eu && jogo) { if (aguardo && aguardo.id === e.de) aguardo = null; feed(`🙂 <b>${esc(e.nome || "O colega")}</b> não pode agora. Tente outro colega!`); pintar(); return; }
-      if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); sobre.innerHTML = ""; fimVisto = {}; mesaVista = null; } else feedSentou(e.nome || "", dd.nb || ""); return; }
+      if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); } else feedSentou(e.nome || "", dd.nb || ""); return; }
       if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
       if (e.ac === "pfim" && jogo && dd.mot !== "encerrada" && dd.mot !== "largada") { feed(dd.venc ? `🏆 <b>${esc(e.nome || "")}</b> venceu ${esc(jogo.no)}!` : `🤝 <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> empataram ${esc(jogo.no)}`); return; }
       if (e.ac === "fig" && e.para === eu) balao("dir", e.fig);
@@ -251,7 +258,7 @@
     const db = P.nuvem.app(0).db, hoje = P.nuvem.hoje();
     box.innerHTML = `<div class="pr-proj"><div class="pr-topo"><span class="pr-ic">🎲</span><h2>PRAÇA DAS MESAS · ${esc(rotulo || turma)} · AO VIVO</h2><span class="pr-sub pr-proj-n"></span><span class="pr-eu">Prof. Welington Laignier</span></div>
       <div class="pr-proj-corpo"><div class="pr-proj-mesas"></div><aside class="pr-proj-vit"></aside></div><div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed"></div></div></div>`;
-    const tab = m => m.jogo === "velha" ? `<div class="pr-mini-v">${m.tab.map(v => `<i class="${v ? "v" + v : ""}">${v === 1 ? "X" : v === 2 ? "O" : ""}</i>`).join("")}</div>`
+    const tab = m => MJ[m.jogo] ? MJ[m.jogo].mini(m) : m.jogo === "velha" ? `<div class="pr-mini-v">${m.tab.map(v => `<i class="${v ? "v" + v : ""}">${v === 1 ? "X" : v === 2 ? "O" : ""}</i>`).join("")}</div>`
       : m.jogo === "lig4" ? `<div class="pr-mini-l">${m.tab.map(v => `<i class="${v ? "f" + v : ""}"></i>`).join("")}</div>`
       : `<div class="pr-mini-p">❔ × ❔<small>${(m.placar || {})[m.a] || 0} × ${(m.placar || {})[m.b] || 0}</small></div>`;
     let feito = new Set();
@@ -261,7 +268,7 @@
       box.querySelector(".pr-proj-n").textContent = ativas.length ? `${ativas.length} ${ativas.length === 1 ? "mesa jogando" : "mesas jogando"}` : "nenhuma mesa jogando agora";
       const mb = box.querySelector(".pr-proj-mesas");
       if (c.proj === "esconder") mb.innerHTML = `<p class="pr-vazio pr-grande">🙈 O professor escondeu as mesas do projetor.</p>`;
-      else mb.innerHTML = ativas.length ? ativas.map(m => { const md = MESAS.find(z => z.id === m.jogo) || {}; return `<div class="pr-mesa pr-mini"><span class="pr-tampo"><i class="pr-selo roxo">${md.ic || ""} ${esc(md.nome || "")}</i><b>${esc(m.na)} × ${esc(m.nb)}</b>${tab(m)}<small>${m.jogo === "ppt" ? `rodada ${m.rod}` : `vez de ${esc(m.vez === m.a ? m.na : m.nb)}`}</small></span></div>`; }).join("")
+      else mb.innerHTML = ativas.length ? ativas.map(m => { const md = MESAS.find(z => z.id === m.jogo) || {}; return `<div class="pr-mesa pr-mini"><span class="pr-tampo"><i class="pr-selo roxo">${md.ic || ""} ${esc(md.nome || "")}</i><b>${esc(m.na)} × ${esc(m.nb)}</b>${tab(m)}<small>${MJ[m.jogo] ? MJ[m.jogo].estado(m) + (m.vez ? " · " : "") : ""}${m.jogo === "ppt" ? `rodada ${m.rod}` : !m.vez ? "" : `vez de ${esc(m.vez === m.a ? m.na : m.nb)}`}</small></span></div>`; }).join("")
         : `<p class="pr-vazio pr-grande">🪑 As mesas estão vazias. Quem vai ser o primeiro a sentar?</p>`;
       // 🏆 vitórias de hoje: do 1º ao último (padrão do professor, 29/11/2026), ou só os 3 primeiros, ou escondido
       const vit = pr.vit || {}, jog = pr.jog || {}, nomes = {}; (pr.quem || []).forEach(q => { nomes[q.id] = q.n; }); mesas.forEach(m => { nomes[m.a] = nomes[m.a] || m.na; nomes[m.b] = nomes[m.b] || m.nb; });

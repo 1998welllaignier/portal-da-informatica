@@ -35,6 +35,8 @@
     lig4: { nome: "Lig 4", ic: "🔴🟡", cel: 42 },
     ppt: { nome: "Pedra, papel e tesoura", ic: "✊✋✌️" }
   };
+  // 🎲 Etapa 3 (08/12/2026): memória, damas e batalha naval trazem as próprias regras (js/mesas-jogos.js)
+  const MJ = P.mesasJogos || {}; Object.keys(MJ).forEach(k => { JOGOS[k] = { nome: MJ[k].mesa.nome, ic: MJ[k].mesa.ic }; });
   const LINHAS3 = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
   function venceuVelha(t) { for (const l of LINHAS3) if (t[l[0]] && t[l[0]] === t[l[1]] && t[l[1]] === t[l[2]]) return { v: t[l[0]], l }; return null; }
   function venceuLig4(t) { const at = (c, r) => (c >= 0 && c < 7 && r >= 0 && r < 6) ? t[r * 7 + c] : 0;
@@ -44,7 +46,7 @@
   const PPT_GANHA = { pedra: "tesoura", tesoura: "papel", papel: "pedra" };
   // pontos de cada fim (venceu · empate · jogou até o fim), escolhidos no painel
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
-  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal" };
+  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: Object.keys(JOGOS).reduce((o, k) => { o[k] = true; return o; }, {}), tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal" };
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
 
   /* ---------------- lado do ALUNO ---------------- */
@@ -80,7 +82,7 @@
   /* ---------------- lado do PAINEL (o "carteiro") ---------------- */
   // processa os pedidos novos de todos os alunos e publica os eventos; chamado a cada mudança no progresso da turma
   function carteiro(turmaId) {
-    const db = N().app(0).db, ref = db.collection("config").doc("juntos_" + turmaId);
+    const db = N().app(0).db, ref = db.collection("config").doc("juntos_" + turmaId), refSeg = db.collection("prof").doc("praca_" + turmaId);
     let estado = null, carregando = null, gravando = Promise.resolve(), relogio = null, vivoPub = 0;
     const PR0 = () => ({ cfg: cfgPraca(null), quem: {}, conv: {}, convEm: {}, espera: {}, rec: {}, pares: {}, vit: {}, jog: {}, esc: {} });
     const novo = (d, x) => ({ dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: P.ajustes.lobby(), meta: null, partidas: {}, pr: PR0() });
@@ -89,11 +91,16 @@
       if (x.dia === d) { estado = { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: x.lobby || P.ajustes.lobby(), meta: x.meta || null, partidas: x.partidas || {}, pr: PR0() };
         const pp = (x.praca && x.praca._p) || {}; Object.assign(estado.pr, { espera: (x.praca && x.praca.espera) || {}, rec: pp.rec || {}, pares: pp.pares || {}, vit: (x.praca && x.praca.vit) || {}, jog: (x.praca && x.praca.jog) || {}, cfg: cfgPraca(x.praca && x.praca.cfg) }); }
       else estado = novo(d, x);
+      // 🤫 a parte secreta (cartas viradas, frotas) fica num documento só do professor: recarregar o painel não estraga a partida
+      const abertasMJ = Object.values(estado.partidas).filter(m => !m.fim && MJ[m.jogo]); if (!abertasMJ.length) return;
+      return refSeg.get().then(s2 => { const y = s2.exists ? s2.data() : {}; abertasMJ.forEach(m => { if (y.dia === d && (y.esc || {})[m.id]) estado.pr.esc[m.id] = y.esc[m.id]; }); }).catch(() => {});
     }).catch(() => { estado = novo(hoje(), {}); }));
     // o que vai para a tela dos alunos: as escolhas secretas do pedra, papel e tesoura NUNCA saem daqui antes de os dois escolherem
     const pracaPub = () => { const r = estado.pr; return { cfg: r.cfg, quem: Object.entries(r.quem).map(([id, q]) => ({ id, n: q.n, av: q.av || null, st: q.st, onde: q.onde })),
       espera: r.espera, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
     const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
+    const guardarSegredo = () => { const e = {}; Object.values(estado.partidas).forEach(m => { if (!m.fim && MJ[m.jogo] && estado.pr.esc[m.id]) e[m.id] = estado.pr.esc[m.id]; });
+      const dados = JSON.parse(JSON.stringify({ dia: estado.dia, esc: e })); gravando = gravando.then(() => refSeg.set(dados).catch(err => console.warn("praça segredo", err))); };
     const evento = ev => { estado.eventos.push(Object.assign({ id: novoId(), em: Date.now() }, ev)); };
 
     /* ---------- 🎲 Praça das Mesas: as mesas (partidas) ---------- */
@@ -104,11 +111,13 @@
       const r = estado.pr, pid = jogo + "-" + novoId(), comeca = Math.random() < .5 ? a : b;
       const m = { id: pid, jogo, a: comeca, b: comeca === a ? b : a, em: Date.now(), vez: comeca, prazo: P.relogio.agora() + r.cfg.tempo * 1000, perde: {}, fim: null };
       m.na = nomeDe(m.a); m.nb = nomeDe(m.b);
-      if (jogo === "velha") m.tab = Array(9).fill(0);
+      if (MJ[jogo]) { MJ[jogo].novo(m, r.esc[pid] = {}, P.relogio.agora()); }
+      else if (jogo === "velha") m.tab = Array(9).fill(0);
       else if (jogo === "lig4") m.tab = Array(42).fill(0);
       else { m.vez = null; m.rod = 1; m.placar = { [m.a]: 0, [m.b]: 0 }; m.alvo = Math.ceil((r.cfg.ppt === 5 ? 5 : 3) / 2); m.feito = {}; r.esc[pid] = {}; }
       m.perde[m.a] = 0; m.perde[m.b] = 0;
-      estado.partidas[pid] = m; [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; });
+      estado.partidas[pid] = m; if (jogo === "memoria") guardarSegredo();
+      [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; });
       evento({ ac: "pinicio", de: m.a, para: m.b, jogo, nome: m.na, dados: { pid, nb: m.nb } });
       // só as 12 mesas mais novas ficam guardadas (as que já acabaram saem primeiro)
       const ks = Object.keys(estado.partidas).sort((x, y) => estado.partidas[x].em - estado.partidas[y].em); while (ks.length > 12) { const k = ks.find(z => estado.partidas[z].fim) || ks[0]; delete estado.partidas[k]; ks.splice(ks.indexOf(k), 1); }
@@ -117,17 +126,23 @@
     function fecharMesa(m, venc, mot) {
       if (m.fim) return; const r = estado.pr, [pv, pe, pf] = PONTOS[r.cfg.pts] || PONTOS["532"], k = par(m.a, m.b), ja = r.pares[k] || 0;
       const meia = r.cfg.dupla === "metade" && ja >= limPraca(r.cfg).pares, aj = v => meia ? Math.round(v / 2) : v, pts = {};
-      if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
+      if (mot === "atraso" && !venc) { pts[m.a] = 0; pts[m.b] = 0; }
+      else if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
       else if (!venc) { pts[m.a] = aj(pe); pts[m.b] = aj(pe); }
-      else { const perd = venc === m.a ? m.b : m.a; pts[venc] = aj(pv); pts[perd] = mot === "desistiu" || mot === "ausente" || mot === "saiu" ? 0 : aj(pf); }
+      else { const perd = venc === m.a ? m.b : m.a; pts[venc] = aj(pv); pts[perd] = mot === "desistiu" || mot === "ausente" || mot === "saiu" || mot === "atraso" ? 0 : aj(pf); }
       if (venc && !["encerrada", "largada"].includes(mot)) r.vit[venc] = (r.vit[venc] || 0) + 1;
       [m.a, m.b].forEach(id => { r.jog[id] = (r.jog[id] || 0) + 1; }); r.pares[k] = ja + 1;
       m.fim = { venc: venc || null, mot, pts, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === limPraca(r.cfg).pares, em: Date.now() }; m.vez = null; m.rev = {};
+      if (MJ[m.jogo] && MJ[m.jogo].acabou) MJ[m.jogo].acabou(m, r.esc[m.id]);
       delete r.esc[m.id];
       evento({ ac: "pfim", de: venc || m.a, para: venc ? (venc === m.a ? m.b : m.a) : m.b, jogo: m.jogo, nome: venc ? nomeDe(venc) : m.na, dados: { pid: m.id, venc: venc || null, mot, pts, nb: m.nb } });
     }
+    // jogos da Etapa 3: aplica o que a regra do jogo respondeu
+    function seguir(m, x) { if ("fim" in x) { fecharMesa(m, x.fim, x.mot); return true; } m.vez = x.vez; if (!x.mantem) m.prazo = P.relogio.agora() + estado.pr.cfg.tempo * 1000 + (x.extra || 0); return true; }
     function jogar(m, de, mv) {
       const r = estado.pr, outro = de === m.a ? m.b : m.a, k = de === m.a ? 1 : 2;
+      if (MJ[m.jogo]) { const s = r.esc[m.id]; if (!s) { fecharMesa(m, null, "encerrada"); return true; }   // a parte secreta se perdeu: os dois ganham os pontos de participação
+        const x = MJ[m.jogo].jogar(m, de, mv, s); if (!x) return false; m.perde[de] = 0; m.pulou = null; if (m.jogo === "naval" && x.mantem || m.jogo === "naval" && m.fase === "jogo" && !m.ultT) guardarSegredo(); return seguir(m, x); }
       if (m.jogo === "ppt") { if (!PPT_GANHA[mv] || m.feito[de]) return false; r.esc[m.id] = r.esc[m.id] || {}; r.esc[m.id][de] = mv; m.feito[de] = 1; m.perde[de] = 0; resolverPpt(m); return true; }
       if (m.vez !== de) return false;
       if (m.jogo === "velha") { const i = +mv; if (!(i >= 0 && i < 9) || m.tab[i]) return false; m.tab[i] = k; m.ult = i; }
@@ -159,6 +174,7 @@
       if (!estado) return; const agora = Date.now(), agoraS = P.relogio.agora(), r = estado.pr; let mudou = false;
       Object.values(estado.partidas).forEach(m => { if (m.fim || !m.prazo || agoraS < m.prazo) return; mudou = true;
         if (m.jogo === "ppt") return resolverPpt(m, true);
+        if (MJ[m.jogo]) { const x = MJ[m.jogo].tempo && MJ[m.jogo].tempo(m, r.esc[m.id]); if (x) return seguir(m, x); }
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
         if (m.perde[m.vez] >= limPraca(r.cfg).aus) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
         m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agoraS + r.cfg.tempo * 1000; });
@@ -202,7 +218,7 @@
         const m = estado.partidas[dd.pid]; if (!m || !m.fim || (m.a !== de && m.b !== de) || Date.now() - m.fim.em > 60000) return true;
         m.rev = m.rev || {}; m.rev[de] = 1; const outro = de === m.a ? m.b : m.a;
         if (m.rev[outro] && podeJogar(de) && podeJogar(outro) && !ativa(de) && !ativa(outro) && r.cfg.jogos[m.jogo]) { m.rev = {}; const n = abrirMesa(m.jogo, de, outro);
-          if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.jogo === "ppt" ? null : n.a; }   // na revanche, começa quem não começou
+          if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.vez === null ? null : n.a; }   // na revanche, começa quem não começou
         }
         return true;
       }

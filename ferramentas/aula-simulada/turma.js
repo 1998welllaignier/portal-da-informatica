@@ -55,6 +55,8 @@ async function aluno(browser, i, vp) {
   await pg.evaluate(async a => { const N = window.PORTAL.nuvem; const app = N.app(0); await app.pronto; if (!app.auth.currentUser) await app.auth.signInAnonymously();
     await app.db.collection("progresso").doc(a.id + "_sessao").set({ alunoId: a.id, turma: "9A", tipo: "sessao", ping: (window.__horaReal || Date.now)(), uid: app.auth.currentUser.uid }, { merge: true });
     await app.db.collection("progresso").doc(a.id + "_entrada").set({ alunoId: a.id, turma: "9A", tipo: "entrada", dias: { [N.hoje()]: Date.now() } }, { merge: true }); }, a);
+  // 08/12/2026: só recarrega depois que o servidor guardou os dois registros; antes, às vezes a recarga cancelava a gravação e o aluno ficava "offline" (falha intermitente no duelo)
+  for (let k = 0; k < 50; k++) { const l = await loja(); if ((l["progresso/" + a.id + "_sessao"] || {}).alunoId && (l["progresso/" + a.id + "_entrada"] || {}).alunoId) break; await new Promise(r => setTimeout(r, 50)); }
   await pg.goto(BASE + "/#/espera"); await pg.reload();
   pg.aluno = a; return pg;
 }

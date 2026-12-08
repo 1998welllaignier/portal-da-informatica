@@ -21,8 +21,8 @@
 
 ### 🛠️ Fila do portal (o Claude faz nesta ordem; cada item nasce com controle no painel e passa pela regressão completa)
 1. ✅ 🎛️ Controles fixos no código → gavetas no painel: **os 13 feitos em 08/12** (`docs/VARREDURA-CONTROLES.md`).
-2. ✅ 🗺️ Problemas abertos do painel: P14, P15, P18 e P24 fechados em 08/12 (`docs/PROBLEMAS-DO-PAINEL.md`). P2 e P31 só andam com a resposta do professor (item 3 de ⏳ Esperando). Sobrou um pequeno: P40 (a aba Aula rola para o lado no celular). **Próximo: o item 3.**
-3. 🎮 **Lobby, Etapas 3 a 5** (os jogos) + começar a gravar pódios, "vezes rei" e conquistas no fim de cada aula (hoje o lobby não tem esse histórico).
+2. ✅ 🗺️ Problemas abertos do painel: P14, P15, P18 e P24 fechados em 08/12 (`docs/PROBLEMAS-DO-PAINEL.md`). P2 e P31 só andam com a resposta do professor (item 3 de ⏳ Esperando). P40 fechado em 08/12. **Próximo: o item 3.**
+3. 🎮 **Lobby, Etapas 3 a 5:** ✅ memória, damas e batalha naval (08/12). **Próximo:** os cooperativos de dupla (mensagem secreta, quiz da dupla, revezamento, pixel art), depois a Etapa 4 (grupo e turma toda). O histórico de pódios e vezes no 1º lugar já é gravado no 🏁 Finalizar desde a Etapa 1 (29/11).
 4. 🔐 **Segurança** (seção 6 abaixo): limite de tentativas no login, cópia de segurança semanal, carregar mais rápido na sala, script que sobe as versões `?v=` sozinho. O login novo entra depois da decisão do item 5 acima.
 5. 🗓️ **Editor de horários** em ⚙️ Configurar (os horários de 2027 mudam).
 6. ⌨️ Treino de digitação · 🃏 cartas colecionáveis · 🟨🟥 Árbitro · 🎮 Byte com a cara da JK (esperar as fotos).
@@ -205,3 +205,4 @@ Fazer (em ordem):
 - **08/12/2026 — 🎛️ Ajustes da aula** (20261208a): os 7 controles 🔴 da varredura em ⚙️ Configurar › 🎛️ Ajustes da aula, com o valor de sempre como padrão ⭐. Testes: `roteiro-ajustes.js`; `roteiro-dia-prova.js` com relógio fixo.
 - **08/12/2026 — 🎛️ Os 6 controles que faltavam (🟠 e 🟡)** (20261208b): 🎮 lobby vivo (pontos, tempo do desafio, 🛡️ anti-bagunça), 🎲 anti-bagunça da Praça, 📝 questões da prova (congela no Ligar), ♾️ laboratório (ligado, pontos, pausa) e 🎮 Sala de jogos fora da aula. Testes: `roteiro-ajustes-lobby.js` e `roteiro-ajustes-prova.js`.
 - **08/12/2026 — 🗺️ Problemas do painel: P14, P15, P18 e P24** (20261208c): ⏰ relógio único da aula (a causa do “0 entraram / ninguém online”), sinal 🔑 Tarefas no 📊 Status com a mesma regra do aluno, nomes da nota separados e “qual botão usar?” para aluno de fora. Testes: `roteiro-relogio.js` e `roteiro-tarefas-status.js`; `testar-tudo.sh` roda em duas filas (`PORTA`).
+- **08/12/2026 — 🎲 Praça das Mesas, Etapa 3 (parte 1), e P40** (20261208d): 🃏 memória, 👑 damas e 🚢 batalha naval; mesas antigas cabendo no celular; tutorial de quem é chamado e ❓ Como joga consertados; aba Aula sem rolar para o lado em 360 px. Testes: `testar_mesas_jogos.js` e `roteiro-mesas-etapa3.js`.

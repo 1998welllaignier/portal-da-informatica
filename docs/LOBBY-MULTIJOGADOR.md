@@ -38,8 +38,14 @@ deixou a ordem a critério do Claude ("sigo o que você achar melhor").
 - **Código:** `js/praca.js` (tela do aluno e projetor), `js/juntos.js` (regras e servidor), `js/espera.js` (cartão e gavetas), `js/portal.js` (Sala de jogos), `js/painel.js` (rota do projetor e ajuda), `css/portal.css`. **Teste:** `ferramentas/aula-simulada/roteiro-praca.js`.
 
 ## Etapa 3: o resto dos jogos de dupla
-- Memória, damas e batalha naval.
-- Os cooperativos: mensagem secreta, quiz da dupla, revezamento, monte o PC e pixel art.
+**Parte 1: 🃏 memória, 👑 damas e 🚢 batalha naval ✅ publicada em 08/12/2026 (20261208d)**, com as mesmas regras de mesa, pontos, tempo e anti-bagunça da Etapa 2.
+- **🃏 Jogo da memória:** 16 cartas, 8 pares sorteados entre 14; o par é a **peça** e **o que ela faz**. Achou, joga de novo; não achou, as duas ficam à mostra por 3,5 s e a vez passa.
+- **👑 Damas:** regras brasileiras (64 casas): captura obrigatória, lei da maioria, dama que anda quantas casas quiser, pedra só vira dama se parar na última linha. Só dá para tocar no que vale. Empate nosso: 20 jogadas seguidas só com damas, sem capturar.
+- **🚢 Batalha naval:** mar de 8 × 8 com coordenadas como as da planilha (B4); frota de 4, 3, 2 e 2 casas, sorteada (🎲 até gostar), navios que não se encostam; acertou, atira de novo. 40 s para escolher a frota; faltando 6 s, a que está na tela vai sozinha.
+- **🤫 Segredo:** cartas viradas e frotas ficam em `prof/praca_<turma>` (só o professor lê; a regra `prof/**` já existia). Recarregar o painel não perde a partida.
+- **Código:** `js/mesas-jogos.js` (regras e desenho de cada jogo, com o modelo para criar outro no topo do arquivo); `js/juntos.js` e `js/praca.js` só chamam. **Testes:** `node ferramentas/testar_mesas_jogos.js` (regras, sem navegador) e `roteiro-mesas-etapa3.js`.
+
+**Parte 2 (falta):** os cooperativos: mensagem secreta, quiz da dupla, revezamento e pixel art. O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o professor.
 
 ## Etapa 4: grupo e turma toda
 - Dominó e ludo.
