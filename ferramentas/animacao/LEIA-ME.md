@@ -52,3 +52,8 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 | `videos/6ano-m2/` | primeiro vídeo (referência: Lara atuando, cidade isométrica, tela grande dos adesivos) |
 
 O renderizador é o `harness/render.mjs` do `mg-styles-15` (`/home/claude/mg-styles-15`; o `montar.sh` baixa e instala sozinho se faltar).
+
+## 📺 `mundo-tv.js` (08/12/2026, vídeo "Novela ou série?")
+Peças reaproveitáveis, carregadas depois do `efeitos.js`: sala de casa (`salaTV`), televisão antiga com qualquer cena dentro (`televisao`), sofá com alguém sentado (`noSofa`), controle remoto, estúdio (`estudio`), claquete, sala de informática (`salaAula`, `mesaPC`), robô narrador (`robo`), **fichas com carimbo** (`abreFicha`, `carimbada`, `sonsCarimbada`: a regra do jogo pronta), relógio da aula em fatias (`relogioFatias`), `pilula`, `visto`, `pers`, `maoDe` (onde está a mão do personagem).
+`personagem.js` ganhou `barba`, `cracha` (o professor) e os ganchos `corpo(t, P)` e `cabeca(t, P)` (chapéu, touca, boia). Sons novos no `audio.py`: `carimbo`, `tique`, `rasga`, `estatica`.
+Vídeo comprido: se a voz ganhar silêncio no começo ou no fim, rode o `tempos.py` **sem** o silêncio do fim e depois corrija só o `FIM` do `palavras.js` (senão a última fala se espalha pelo silêncio). Grave em trechos de 1 min (`--from/--to`) e junte no fim.

@@ -241,7 +241,7 @@ function bilhete(x, y, t, s, texto) { g.save(); g.translate(x, y + Math.sin(t * 
   txt(texto || "2 + 3", -36, 4, 64, 900, NAVY); txt("➜", 110, 2, 48, 900, NAVY); g.restore(); }
 
 /* ---------------- sons (lidos pelo montador do áudio: sons.js) ---------------- */
-/* tipos (audio.py): whoosh, voa, desce, pop, click, toque, tec, ding, sino, sumiu, desliga, zum, som, impressora, alerta, foto, misterio, festa, glitch */
+/* tipos (audio.py): whoosh, voa, desce, pop, click, toque, tec, ding, sino, sumiu, desliga, zum, som, impressora, alerta, foto, misterio, festa, glitch, carimbo, tique, rasga, estatica */
 
 /* ---------------- o quadro ---------------- */
 function iniciarVideo(CENAS) {

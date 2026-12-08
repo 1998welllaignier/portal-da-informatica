@@ -92,6 +92,18 @@ def fx(tipo):
             d = .02 + .03 * rng.random(); c = bp(ruido(d), 800, 7000) * (np.sign(np.sin(2 * np.pi * 90 * tt(d))) * .5 + .5) * .35
             s = int(k * .045 * SR); out[s:s + len(c)] += c[:len(out) - s]
         return out
+    if tipo == "carimbo":  # batida grave e seca do carimbo na mesa + papel
+        t = tt(.35); f = np.linspace(150, 55, len(t)); b = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 16) * .95
+        c = bp(ruido(.35), 500, 3500) * np.exp(-t * 60) * .6; return b + c
+    if tipo == "tique":  # tique-taque de relógio
+        out = np.zeros(int(SR * .6))
+        for k, f0 in enumerate((2400, 1800)):
+            t = tt(.04); x = np.sin(2 * np.pi * f0 * t) * np.exp(-t * 110) * .35; s = int(k * .3 * SR); out[s:s + len(x)] += x
+        return out
+    if tipo == "rasga":  # papel rasgando
+        t = tt(.45); return bp(ruido(.45), 1200, 8000) * (.4 + .6 * (np.sin(2 * np.pi * 38 * t) > 0)) * env(len(t), .02, .15) * .4
+    if tipo == "estatica":  # troca de canal da televisão
+        t = tt(.4); return bp(ruido(.4), 400, 6000) * env(len(t), .02, .2) * .22
     if tipo == "festa":
         out = np.zeros(int(SR * 1.2))
         for k, m in enumerate((72, 76, 79, 84)):

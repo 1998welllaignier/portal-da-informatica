@@ -76,7 +76,8 @@ function bracoP(cfg, lado, a1, a2, tecla, t) {
   linhaGrossa(ex, ey, hx, hy, cfg.pele || PELE, 30); linhaGrossa(sx, sy, ex, ey, cfg.camisa, 40);
   g.fillStyle = cfg.pele || PELE; g.strokeStyle = NAVY; g.lineWidth = 4.5; g.beginPath(); g.arc(hx, hy, 21, 0, 7); g.fill(); g.stroke();
 }
-/** desenha o personagem. cfg = { camisa, cabelo, tipo: "longo"|"curto", pele, calca, enfeite: "estrela"|null } */
+/** desenha o personagem. cfg = { camisa, cabelo, tipo: "longo"|"curto", pele, calca, enfeite: "estrela"|null,
+ *  barba: true|cor, cracha: true (professor), corpo(t,P) e cabeca(t,P): desenhos extras no tronco e na cabeça } */
 function personagem(cfg, x, y, s, P, t, parte, pernas) {
   const pele = cfg.pele || PELE, cab = cfg.cabelo || "#5a2e17";
   g.save(); g.translate(x, y + P.dy * s); g.rotate(P.rot || 0); g.scale(s * P.sx, s * P.sy * (1 + (P.respira || 0)));
@@ -90,11 +91,15 @@ function personagem(cfg, x, y, s, P, t, parte, pernas) {
     g.fillStyle = cfg.camisa; g.beginPath(); g.moveTo(-80, 20); g.lineTo(-76, -140); g.quadraticCurveTo(-80, -178, -40, -182); g.lineTo(40, -182); g.quadraticCurveTo(80, -178, 76, -140); g.lineTo(80, 20); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = "#fff"; g.beginPath(); g.moveTo(-26, -182); g.lineTo(0, -150); g.lineTo(26, -182); g.closePath(); g.fill(); g.stroke();
     if (cfg.enfeite === "estrela") estrela(40, -110, 16, 0);
+    if (cfg.cracha) { g.strokeStyle = "#2563eb"; g.lineWidth = 6; g.beginPath(); g.moveTo(-30, -180); g.lineTo(0, -86); g.lineTo(30, -180); g.stroke(); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-34, -90, 68, 46, 8); g.fill(); g.stroke(); txt("PROF", 0, -66, 22, 900, "#1d4ed8"); g.strokeStyle = NAVY; g.lineWidth = 5; }
+    if (cfg.corpo) cfg.corpo(t, P);                       // desenho extra no tronco (gravata, avental, boia…)
     // pescoço e cabeça
     g.fillStyle = pele; rr(-20, -212, 40, 36, 8); g.fill();
     g.save(); g.translate(0, -205); g.rotate(P.incl || 0); g.translate((P.fr || 0) * .3, 0); g.translate(0, 205);
     g.fillStyle = pele; g.beginPath(); g.arc(0, -292, 92, 0, 7); g.fill(); g.stroke();
     g.fillStyle = "rgba(240,110,120,.45)"; g.beginPath(); g.ellipse(-58, -258, 16, 10, 0, 0, 7); g.ellipse(58, -258, 16, 10, 0, 0, 7); g.fill();
+    if (cfg.barba) { g.fillStyle = cfg.barba === true ? cab : cfg.barba; g.beginPath(); g.arc(0, -292, 90, .02 * Math.PI, .98 * Math.PI); g.quadraticCurveTo(-74, -262, -46, -262); g.quadraticCurveTo(0, -276, 46, -262); g.quadraticCurveTo(74, -262, 90, -287); g.closePath(); g.fill();
+      g.fillStyle = pele; g.beginPath(); g.ellipse(0, -238, 33, 17, 0, 0, 7); g.fill(); }
     const ox = (P.ox || 0) * 8, oy = (P.oy || 0) * 7;
     [-34, 34].forEach(ex => {
       if (P.felizes) { g.strokeStyle = NAVY; g.lineWidth = 7; g.lineCap = "round"; g.beginPath(); g.arc(ex, -284, 17, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); return; }
@@ -119,6 +124,7 @@ function personagem(cfg, x, y, s, P, t, parte, pernas) {
       for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(i * 30, -378 + Math.abs(i) * 6, 20, 0, 7); g.fill(); } }
     else { g.beginPath(); g.arc(0, -292, 97, Math.PI + .1, 2 * Math.PI - .1); g.quadraticCurveTo(78, -330, 44, -326); g.quadraticCurveTo(14, -342, -12, -322); g.quadraticCurveTo(-48, -342, -74, -312); g.quadraticCurveTo(-90, -300, -96, -282); g.closePath(); g.fill(); g.stroke();
       g.fillStyle = YEL; g.beginPath(); g.ellipse(60, -352, 16, 10, -.5, 0, 7); g.fill(); g.stroke(); }
+    if (cfg.cabeca) cfg.cabeca(t, P);                     // desenho extra na cabeça, por cima do cabelo (chapéu, touca, véu…)
     g.restore();
   }
   if (parte !== "corpo") { bracoP(cfg, -1, P.be[0], P.be[1], P.tecla, t); bracoP(cfg, 1, P.bd[0], P.bd[1], P.tecla, t); }
