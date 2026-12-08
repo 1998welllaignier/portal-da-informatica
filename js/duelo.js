@@ -200,14 +200,14 @@
       // 🎡 2 ou 3 roletas, sem reposição: cada roleta tira o nome sorteado da anterior
       const k = jogo === "zou" ? 3 : 2, resto = R.pool.slice(), rodas = []; escolhidos = [];
       for (let i = 0; i < k; i++) { const n = resto.length, fat = 360 / n, w = Math.floor(Math.random() * n);
-        rodas.push({ nomes: resto.map(a => curto(a.nome)), final: 360 * (5 + Math.floor(Math.random() * 2)) + (360 - (w * fat + fat / 2)) + (Math.random() - .5) * fat * 0.6, dur: 6500 + i * 450, t0: Date.now() });
+        rodas.push({ nomes: resto.map(a => curto(a.nome)), final: 360 * (5 + Math.floor(Math.random() * 2)) + (360 - (w * fat + fat / 2)) + (Math.random() - .5) * fat * 0.6, dur: 6500 + i * 450, t0: P.relogio.agora() });
         escolhidos.push(resto[w]); resto.splice(w, 1); }
       R.publicar({ girando: true, id: null, nome: null, roda: null, maestra: null, porMaestra: null, porFem: null, duelo: null, rodas });
       R.area.innerHTML = palcoHTML({ rodas }, "prof"); girarTodas(R.area, rodas); R.bts.innerHTML = ""; R.info.textContent = "";
       // clec de uma roleta só (um som, mesmo com 2 ou 3 rodas)
       await new Promise(res => { const r0 = rodas[0], ease = x => 1 - Math.pow(1 - x, 3.2), fat = 360 / r0.nomes.length; let ult = -1;
-        const passo = () => { if (!R.cx.isConnected) return res(); const x = Math.min(1, (Date.now() - r0.t0) / r0.dur), a = r0.final * ease(x), f = Math.floor(((360 - (a % 360)) % 360) / fat); if (f !== ult) { ult = f; SOM.clec(); }
-          if (Date.now() - rodas[rodas.length - 1].t0 < rodas[rodas.length - 1].dur) requestAnimationFrame(passo); else res(); };
+        const passo = () => { if (!R.cx.isConnected) return res(); const x = Math.min(1, (P.relogio.agora() - r0.t0) / r0.dur), a = r0.final * ease(x), f = Math.floor(((360 - (a % 360)) % 360) / fat); if (f !== ult) { ult = f; SOM.clec(); }
+          if (P.relogio.agora() - rodas[rodas.length - 1].t0 < rodas[rodas.length - 1].dur) requestAnimationFrame(passo); else res(); };
         requestAnimationFrame(passo); });
       if (!R.cx.isConnected) return true;
       SOM.parou();

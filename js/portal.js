@@ -860,7 +860,7 @@
     const txt = (n, i) => { const m = i * fat + fat / 2, esq = m > 180; return `<text transform="rotate(${esq ? m + 90 : m - 90} ${c} ${c}) translate(${esq ? c - R * .58 : c + R * .58} ${c})" text-anchor="middle" dominant-baseline="middle" font-size="${N2 > 14 ? 13 : N2 > 8 ? 16 : 20}" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".6">${e(n)}</text>`; };
     return `<div class="rl-roda rl-roda-viva"><svg viewBox="0 0 420 420" class="rl-svg">${L.map((n, i) => arco(i)).join("")}${L.map(txt).join("")}<circle cx="210" cy="210" r="26" fill="#0f172a" stroke="#fff" stroke-width="5"/></svg><div class="rl-ponteiro" aria-hidden="true">▼</div></div>`; };
   P.rodaGirar = (box, roda) => { const svg = box && box.querySelector(".rl-svg"); if (!svg || !roda) return; const ease = x => 1 - Math.pow(1 - x, 3.2);
-    const passo = () => { if (!svg.isConnected) return; const x = Math.min(1, Math.max(0, (Date.now() - roda.t0) / roda.dur)); svg.style.transform = `rotate(${roda.final * ease(x)}deg)`; if (x < 1) requestAnimationFrame(passo); };
+    const passo = () => { if (!svg.isConnected) return; const x = Math.min(1, Math.max(0, (P.relogio.agora() - roda.t0) / roda.dur)); svg.style.transform = `rotate(${roda.final * ease(x)}deg)`; if (x < 1) requestAnimationFrame(passo); };
     requestAnimationFrame(passo); };
   /* 🌟 27/11/2026: no projetor, o nome sorteado — ou a maestra da leitura escolhendo, ou quem a maestra escolheu */
   P.rolTelaoNome = r => { const e = s => String(s == null ? "" : s).replace(/[&<>"]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]), c = n => P.podio && P.podio.nomeCurto ? P.podio.nomeCurto(n) : n;
@@ -900,7 +900,7 @@
     if (!s || !s.nuvem || !P.nuvem || !P.nuvem.app || !tR || rolTurma === tR) return;
     if (rolUnsub) rolUnsub(); rolTurma = tR;
     try { rolUnsub = P.nuvem.app(0).db.collection("config").doc("roleta_" + tR).onSnapshot(sn => {
-      const d = sn.exists ? sn.data() : null, ss = sess.get(); if (!d || !ss || d.dia !== P.nuvem.hoje() || !d.em || Date.now() - d.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "aluno"); return; }
+      const d = sn.exists ? sn.data() : null, ss = sess.get(); if (!d || !ss || d.dia !== P.nuvem.hoje() || !d.em || P.relogio.agora() - d.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "aluno"); return; }
       if (/^#\/(painel|prova)/.test(location.hash)) return; // não atrapalha a prova
       // 🎙️ 29/11/2026: duelo do microfone — quem foi sorteado escolhe escondido; os outros assistem
       if (P.duelo && (d.rodas || d.duelo)) { if (rolCx) { rolCx.remove(); rolCx = null; } rolVisto = ""; P.duelo.mostrar(d, "aluno", { ss }); return; } else if (P.duelo) P.duelo.mostrar(null, "aluno");

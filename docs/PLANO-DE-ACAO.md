@@ -20,8 +20,8 @@
 8. 🔒 Contas: ativar a verificação em duas etapas da conta Google do portal; configurar junto o alerta de uso do Firebase.
 
 ### 🛠️ Fila do portal (o Claude faz nesta ordem; cada item nasce com controle no painel e passa pela regressão completa)
-1. ✅ 🎛️ Controles fixos no código → gavetas no painel: **os 13 feitos em 08/12** (`docs/VARREDURA-CONTROLES.md`). **Próximo: o item 2.**
-2. 🗺️ **Problemas abertos do painel** (`docs/PROBLEMAS-DO-PAINEL.md`): achar a causa do P31 e do P15 (o contorno de 02/12 segue valendo); fechar o que ficou "em parte" (P2, P14, P18, P24).
+1. ✅ 🎛️ Controles fixos no código → gavetas no painel: **os 13 feitos em 08/12** (`docs/VARREDURA-CONTROLES.md`).
+2. ✅ 🗺️ Problemas abertos do painel: P14, P15, P18 e P24 fechados em 08/12 (`docs/PROBLEMAS-DO-PAINEL.md`). P2 e P31 só andam com a resposta do professor (item 3 de ⏳ Esperando). Sobrou um pequeno: P40 (a aba Aula rola para o lado no celular). **Próximo: o item 3.**
 3. 🎮 **Lobby, Etapas 3 a 5** (os jogos) + começar a gravar pódios, "vezes rei" e conquistas no fim de cada aula (hoje o lobby não tem esse histórico).
 4. 🔐 **Segurança** (seção 6 abaixo): limite de tentativas no login, cópia de segurança semanal, carregar mais rápido na sala, script que sobe as versões `?v=` sozinho. O login novo entra depois da decisão do item 5 acima.
 5. 🗓️ **Editor de horários** em ⚙️ Configurar (os horários de 2027 mudam).
@@ -204,3 +204,4 @@ Fazer (em ordem):
 - **08/12/2026 — 🧹 Faxina dos documentos de orientação** (🏭 Produção 2.0, pedido do professor): este plano refeito (só o que ainda vale; o antigo guardado inteiro em `docs/historico/`), "🚀 Comece por aqui", "onde anotar o quê", checklist de encerramento e regra das conversas em paralelo no `AGENTS.md`, sumário no topo do `docs/PADRAO-DE-QUALIDADE.md`.
 - **08/12/2026 — 🎛️ Ajustes da aula** (20261208a): os 7 controles 🔴 da varredura em ⚙️ Configurar › 🎛️ Ajustes da aula, com o valor de sempre como padrão ⭐. Testes: `roteiro-ajustes.js`; `roteiro-dia-prova.js` com relógio fixo.
 - **08/12/2026 — 🎛️ Os 6 controles que faltavam (🟠 e 🟡)** (20261208b): 🎮 lobby vivo (pontos, tempo do desafio, 🛡️ anti-bagunça), 🎲 anti-bagunça da Praça, 📝 questões da prova (congela no Ligar), ♾️ laboratório (ligado, pontos, pausa) e 🎮 Sala de jogos fora da aula. Testes: `roteiro-ajustes-lobby.js` e `roteiro-ajustes-prova.js`.
+- **08/12/2026 — 🗺️ Problemas do painel: P14, P15, P18 e P24** (20261208c): ⏰ relógio único da aula (a causa do “0 entraram / ninguém online”), sinal 🔑 Tarefas no 📊 Status com a mesma regra do aluno, nomes da nota separados e “qual botão usar?” para aluno de fora. Testes: `roteiro-relogio.js` e `roteiro-tarefas-status.js`; `testar-tudo.sh` roda em duas filas (`PORTA`).

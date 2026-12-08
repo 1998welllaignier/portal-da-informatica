@@ -299,7 +299,7 @@
       telaFim(s, { tempo, fim: e.fim, nota: e.mostrarNota ? { acertos, nq: NQ } : null });
     }
   }
-  /* ✅ FIM DA PROVA (modo prova, 28/11/2026): a nota só aparece se o professor ligar "📊 Mostrar a nota ao terminar" (o padrão
+  /* ✅ FIM DA PROVA (modo prova, 28/11/2026): a nota só aparece se o professor ligar "📊 Nota da prova na tela, ao entregar" (o padrão
      é ir para o 📒 Boletim no dia seguinte). O que fazer depois segue o professor, ao vivo: 🏠 vai para casa (sai sozinho em 15 s)
      ou 🎮 pode ficar (Sala de jogos, individual e em silêncio). Se ele trocar o modo, esta tela muda na hora. */
   function telaFim(s, o) {

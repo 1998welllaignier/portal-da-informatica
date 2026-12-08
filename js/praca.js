@@ -45,7 +45,7 @@
     const presenca = () => T.praca({ st: dnd ? "dnd" : "livre", onde: ctx.onde === "jogos" ? "jogos" : "espera" });
     presenca();
     const cfg = () => J.cfgPraca(st.praca && st.praca.cfg);
-    const servidorOn = () => !!(st.hoje && st.praca && Date.now() - (st.praca.vivoEm || 0) < 150000);
+    const servidorOn = () => !!(st.hoje && st.praca && P.relogio.agora() - (st.praca.vivoEm || 0) < 150000);
     const aberta = () => { const c = cfg(); return servidorOn() && st.liga && c.liga && (c.onde === "ambos" || c.onde === ctx.onde); };
     const quem = () => (st.praca && st.praca.quem) || [];
     const minhaMesa = () => Object.values(st.partidas || {}).filter(m => m.a === eu || m.b === eu).sort((a, b) => b.em - a.em)[0] || null;
@@ -126,7 +126,7 @@
         feed(`📨 Você chamou <b>${esc(c.n)}</b> para a mesa ${esc(mesaDef(escolhida).da)}. Esperando a resposta…`);
         // 📡 P21 (04/12/2026): quem leva o convite é o painel do professor (o "servidor"); se ele parou de responder há mais de 1 min,
         //    o convite não chega — avisa logo, em vez de deixar "Esperando…" sem explicação
-        const semServ = () => Date.now() - ((st.praca && st.praca.vivoEm) || 0) > 65000;
+        const semServ = () => P.relogio.agora() - ((st.praca && st.praca.vivoEm) || 0) > 65000;
         const msgServ = `📡 O convite não chegou até <b>${esc(c.n)}</b>: o computador do professor não está levando os jogos agora (ele precisa deixar o painel na aba 🎤 Aula). Avise o professor e tente de novo.`;
         if (semServ()) setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(msgServ); pintar(); } }, 8000);
         setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(semServ() ? msgServ : `⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.limPraca(cfg()).conv + 2000); alvo = null; pintar(); };
@@ -137,7 +137,7 @@
     function pintarMesa(m) {
       const md = mesaDef(m.jogo), eA = m.a === eu, outro = eA ? m.b : m.a, nOutro = eA ? m.nb : m.na, c = cfg();
       const av = id => ((quem().find(x => x.id === id) || {}).av) || null, cor = id => id === m.a ? "a" : "b";
-      const falta = m.prazo ? Math.max(0, Math.ceil((m.prazo - Date.now()) / 1000)) : 0;
+      const falta = m.prazo ? Math.max(0, Math.ceil((m.prazo - P.relogio.agora()) / 1000)) : 0;
       let faixa = "";
       if (!m.fim) {
         if (m.jogo === "ppt") faixa = m.feito && m.feito[eu] ? `⏳ Você já escolheu. Esperando <b>${esc(nOutro)}</b> escolher… <span class="pr-tempo">⏱️ ${falta} s</span>` : `👉 <b>ESCOLHA!</b> Rodada ${m.rod} <span class="pr-tempo">⏱️ ${falta} s</span>`;
@@ -231,7 +231,7 @@
     }
 
     // ⏱️ o relógio na tela anda sozinho (o tempo de verdade é o do servidor)
-    const iv = setInterval(() => { if (!box.isConnected) return fechar(); const t = corpo.querySelector(".pr-tempo"), m = minhaMesa(); if (t && m && m.prazo && !m.fim) { const r = Math.max(0, Math.ceil((m.prazo - Date.now()) / 1000)); t.textContent = "⏱️ " + r + " s"; t.classList.toggle("pouco", r <= 5); } }, 500);
+    const iv = setInterval(() => { if (!box.isConnected) return fechar(); const t = corpo.querySelector(".pr-tempo"), m = minhaMesa(); if (t && m && m.prazo && !m.fim) { const r = Math.max(0, Math.ceil((m.prazo - P.relogio.agora()) / 1000)); t.textContent = "⏱️ " + r + " s"; t.classList.toggle("pouco", r <= 5); } }, 500);
     // confirmação sem janela por cima (uma janela tiraria a praça da tela cheia): o 1º toque pergunta, o 2º confirma
     function dobro(b, pergunta, acao) { if (b.dataset.certeza) { delete b.dataset.certeza; return acao(); } const antes = b.innerHTML; b.dataset.certeza = "1"; b.innerHTML = pergunta; b.classList.add("certeza");
       setTimeout(() => { if (b.isConnected && b.dataset.certeza) { delete b.dataset.certeza; b.innerHTML = antes; b.classList.remove("certeza"); } }, 4000); }

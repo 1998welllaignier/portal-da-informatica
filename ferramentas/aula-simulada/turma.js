@@ -23,6 +23,8 @@ function semente(extra) {
   return s;
 }
 async function semear(extra) { await fetch(BASE + "/fb/semente", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(semente(extra)) }); }
+// ⏰ 08/12/2026: relógio do Windows errado (ms a mais ou a menos) por papel: T.desvio.prof = 10 * 60000 antes de abrir a página
+const desvio = { prof: 0, aluno: 0, lembrar: false };   // lembrar: o login do aluno volta depois de recarregar
 const loja = async () => (await fetch(BASE + "/fb/tudo")).json();
 async function pagina(browser, papel, vp) {
   const ctx = await browser.newContext({ viewport: vp || { width: 1366, height: 768 } });
@@ -30,6 +32,9 @@ async function pagina(browser, papel, vp) {
   pg.on("pageerror", e => pg.erros.push(e.message)); pg.on("dialog", d => d.dismiss().catch(() => {}));
   ctx.on("page", p2 => { p2.erros = []; p2.on("pageerror", e => p2.erros.push(e.message)); });
   await ctx.addInitScript(p => { window.__fbPapel = p; }, papel);
+  if (desvio.lembrar) await ctx.addInitScript(() => { window.__fbLembra = true; });
+  if (desvio[papel]) await ctx.addInitScript(dz => { const D0 = Date, real = D0.now.bind(D0); window.__horaReal = real;
+    window.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(real() + dz); } static now() { return real() + dz; } }; }, desvio[papel]);
   // 🎬📖 vinhetinhas (27/11/2026): desligadas nos roteiros antigos (eles testam o resto da aula sem esperar a vinheta); o roteiro-vinheta.js liga com VINHETA=1
   if (!process.env.VINHETA) await ctx.addInitScript(() => { try { localStorage.setItem("portal:vinhetas", "0"); } catch (e) {} });
   await ctx.route("**/firebase-app-compat.js", r => r.fulfill({ body: FB, contentType: "application/javascript" }));
@@ -48,9 +53,9 @@ async function aluno(browser, i, vp) {
   await pg.goto(BASE + "/");
   await pg.evaluate(a => sessionStorage.setItem("portalJK:sessao", JSON.stringify({ serie: "9", turma: "9A", modo: "sozinho", nuvem: true, alunoIds: [a.id], nomes: [a.nome], apelidos: [""], avatares: [{ tipo: "m" }], entrou: Date.now() })), a);
   await pg.evaluate(async a => { const N = window.PORTAL.nuvem; const app = N.app(0); await app.pronto; if (!app.auth.currentUser) await app.auth.signInAnonymously();
-    await app.db.collection("progresso").doc(a.id + "_sessao").set({ alunoId: a.id, turma: "9A", tipo: "sessao", ping: Date.now(), uid: app.auth.currentUser.uid }, { merge: true });
+    await app.db.collection("progresso").doc(a.id + "_sessao").set({ alunoId: a.id, turma: "9A", tipo: "sessao", ping: (window.__horaReal || Date.now)(), uid: app.auth.currentUser.uid }, { merge: true });
     await app.db.collection("progresso").doc(a.id + "_entrada").set({ alunoId: a.id, turma: "9A", tipo: "entrada", dias: { [N.hoje()]: Date.now() } }, { merge: true }); }, a);
   await pg.goto(BASE + "/#/espera"); await pg.reload();
   pg.aluno = a; return pg;
 }
-module.exports = { fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };
+module.exports = { desvio, fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };

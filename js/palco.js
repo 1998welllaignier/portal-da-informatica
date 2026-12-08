@@ -213,7 +213,7 @@
     return null;
   }
   function gravarAluno(extra) { const s = sessaoAluno(), d = ativoAluno(); if (!s || !d) return;
-    (s.alunoIds || []).forEach((id, i) => { try { P.nuvem.app(i).db.collection("progresso").doc(id + "_palco").set(Object.assign({ alunoId: id, turma: s.turma, tipo: "palco", sala: d.turmaAula, dia: hoje(), sessao: d.sessao, momento: d.momento, slide: d.slide || 0, ping: Date.now() }, extra || {}), { merge: true }).catch(() => {}); } catch (e) {} }); }
+    (s.alunoIds || []).forEach((id, i) => { try { P.nuvem.app(i).db.collection("progresso").doc(id + "_palco").set(Object.assign({ alunoId: id, turma: s.turma, tipo: "palco", sala: d.turmaAula, dia: hoje(), sessao: d.sessao, momento: d.momento, slide: d.slide || 0, ping: P.relogio.agora() }, extra || {}), { merge: true }).catch(() => {}); } catch (e) {} }); }
   let avTm = null;
   function avisoAluno() { if (!A.cx) return; let a = A.cx.querySelector(".pc-so-olhe"); if (!a) { a = h(`<div class="pc-so-olhe">👀 Só acompanhe: quem comanda é o professor</div>`); A.cx.appendChild(a); }
     a.classList.add("on"); clearTimeout(avTm); avTm = setTimeout(() => a.classList.remove("on"), 1800); }
@@ -264,7 +264,7 @@
     return { termo: semTags(alvo.termo), ops: ordem.map(k => ops[k]), certa: ordem.indexOf(0) };
   }
   const gravarUm = (i, extra) => { const s = sessaoAluno(), d = ativoAluno(); if (!s || !d) return; const id = (s.alunoIds || [])[i]; if (!id) return;
-    try { P.nuvem.app(i).db.collection("progresso").doc(id + "_palco").set(Object.assign({ alunoId: id, turma: s.turma, tipo: "palco", sala: d.turmaAula, dia: hoje(), sessao: d.sessao, momento: d.momento, slide: d.slide || 0, ping: Date.now() }, extra), { merge: true }).catch(() => {}); } catch (e) {} };
+    try { P.nuvem.app(i).db.collection("progresso").doc(id + "_palco").set(Object.assign({ alunoId: id, turma: s.turma, tipo: "palco", sala: d.turmaAula, dia: hoje(), sessao: d.sessao, momento: d.momento, slide: d.slide || 0, ping: P.relogio.agora() }, extra), { merge: true }).catch(() => {}); } catch (e) {} };
   A.hz = {};
   async function leituraAluno(d, s) {
     const M = await material(d.aid, d.mid, d.rev, d.cor); if (!M.slides.length) return;
@@ -422,7 +422,7 @@
     if (BC) BC.postMessage({ tipo: "pede", turma });
     // 🎡 a roleta também aparece no projetor (girando e depois o nome)
     let rolVisto = "", rolCx = null;
-    try { db().collection("config").doc("roleta_" + turma).onSnapshot(sn => { const r = sn.exists ? sn.data() : null; if (!r || r.dia !== hoje() || !r.em || Date.now() - r.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "telao"); return; }
+    try { db().collection("config").doc("roleta_" + turma).onSnapshot(sn => { const r = sn.exists ? sn.data() : null; if (!r || r.dia !== hoje() || !r.em || P.relogio.agora() - r.em > 90000) { if (P.duelo) P.duelo.mostrar(null, "telao"); return; }
       if (P.duelo && (r.rodas || r.duelo)) { if (rolCx) { rolCx.remove(); rolCx = null; } rolVisto = ""; P.duelo.mostrar(r, "telao"); return; } else if (P.duelo) P.duelo.mostrar(null, "telao");   // 🎙️ duelo do microfone (29/11/2026)
       const k = r.em + (r.girando ? "g" : "n"); if (k === rolVisto) return; rolVisto = k; if (rolCx) rolCx.remove();
       rolCx = h(`<div class="rol-aluno telao"><div>${r.girando ? (r.roda && P.rodaRoletaHTML ? `<h2 class="rol-tit-roda">🎡 A roleta está girando…</h2>${P.rodaRoletaHTML(r.roda)}` : `<p class="rol-ic rol-gira">🎡</p><h2>A roleta está girando…</h2>`)
@@ -512,7 +512,7 @@
 
     /* ---- quem está online e respostas ---- */
     const foraIds = () => P.foraAula ? P.foraAula.ids(t.id) : new Set();   // 🚪 tirados da aula pelo professor (03/12/2026): não são esperados nem contados
-    const online = () => { const pr = ctx.getProg(), ag = Date.now(), fo = foraIds(); return ctx.alunos.filter(a => { if (fo.has(a.id)) return false; const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); if (s2 && ag - ms(s2.ping) < 180000) return true;
+    const online = () => { const pr = ctx.getProg(), ag = P.relogio.agora(), fo = foraIds(); return ctx.alunos.filter(a => { if (fo.has(a.id)) return false; const s2 = pr.find(p => p.tipo === "sessao" && p.alunoId === a.id); if (s2 && ag - ms(s2.ping) < 180000) return true;
       /* 02/12/2026 (8º B): o aluno que está acompanhando o palco (ping do doc "palco") também conta como "entrou" — antes a tabela dizia "0 de 32 entraram · 8 acompanhando" e o 🎡 sorteio ficava sem ninguém */
       const pp = pr.find(p => p.tipo === "palco" && p.alunoId === a.id && p.dia === hoje()); if (pp && ag - ms(pp.ping) < 180000) return true;
       /* e, como na 🚦 sala de espera do painel, quem tem "entrada" hoje (o sinal da sessão às vezes não chega) */
@@ -846,7 +846,7 @@
       const pr = ctx.getProg(), on = new Set(online().map(a => a.id)), sl = M && M.slides[d.slide], perg = d.momento === "leitura" && sl && sl.t === "pergunta", k = d.sessao + "_" + d.slide;
       const fo = foraIds(), tirar = P.foraAula && P.foraAula.cfg().liga !== false;
       const linhas = ctx.alunos.filter(a => !fo.has(a.id)).map(a => { const p = docP(a.id), s2 = pr.find(x => x.tipo === "sessao" && x.alunoId === a.id), tl = pr.find(x => x.tipo === "tela" && x.alunoId === a.id);
-        const pc = s2 && /^PC\d+$/.test(s2.pc || "") ? s2.pc.slice(2) : "", junto = !!(p && p.momento === d.momento && Date.now() - ms(p.ping) < 45000), r = p && p.resp ? p.resp[k] : undefined;
+        const pc = s2 && /^PC\d+$/.test(s2.pc || "") ? s2.pc.slice(2) : "", junto = !!(p && p.momento === d.momento && P.relogio.agora() - ms(p.ping) < 45000), r = p && p.resp ? p.resp[k] : undefined;
         const leuA = Object.values(d.lidos).some(x => x && x.id === a.id), saiu = tl && tl.saidas && tl.saidas[hoje()] ? tl.saidas[hoje()] : 0;
         return { a, on: on.has(a.id), pc, junto, r, leuA, saiu, falhou: p && p.falhou, xp: d.xp[a.id] || 0 }; }).sort((x, y) => (y.on - x.on) || x.a.nome.localeCompare(y.a.nome, "pt-BR"));
       const nOn = linhas.filter(x => x.on).length, nJ = linhas.filter(x => x.junto).length, falhas = linhas.filter(x => x.falhou && d.momento === "video");

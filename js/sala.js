@@ -68,7 +68,7 @@
   function gravar(extra, todos) {
     const s = sessao(), d = ativo(); if (!s || !d) return;
     (s.alunoIds || []).forEach((id, i) => { if (!todos && i) return;
-      const base = { alunoId: id, turma: s.turma, tipo: "sala", sala: d.turmaAula, dia: hoje(), sessao: d.sessao, modo: d.modo, em: Date.now() };
+      const base = { alunoId: id, turma: s.turma, tipo: "sala", sala: d.turmaAula, dia: hoje(), sessao: d.sessao, modo: d.modo, em: P.relogio.agora() };
       refAluno(i).set(Object.assign(base, extra || {}), { merge: true }).catch(() => {}); });
   }
   const emTelaCheia = () => P.telaCheia ? P.telaCheia.esta() : (!!document.fullscreenElement || (Math.abs(innerHeight - screen.height) < 6 && Math.abs(innerWidth - screen.width) < 6));
@@ -262,7 +262,7 @@
   }
   async function pintarStatus() {
     const el = document.querySelectorAll(".sala-status"); if (!el.length) return;
-    const vivos = PR.pres.filter(d => Date.now() - (d.em || 0) < 45000 || d.fora);
+    const vivos = PR.pres.filter(d => P.relogio.agora() - (d.em || 0) < 45000 || d.fora);
     const fora = vivos.filter(d => d.fora), semVid = vivos.filter(d => d.falhou);
     const nomesFora = await Promise.all(fora.map(d => nome(d.alunoId))), nomesSem = await Promise.all(semVid.map(d => nome(d.alunoId)));
     const conectados = PR.stream ? Object.values(PR.pcs).filter(pc => pc.connectionState === "connected").length : null;

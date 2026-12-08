@@ -149,6 +149,25 @@
       }
       return this.estadoAula(s, mid);
     },
+    /* 🚦 P14 (08/12/2026): A REGRA DA TURMA TODA, num lugar só. A tela do aluno (estadoAula) e o painel (📊 sinal "Tarefas" e 🚨 Se
+       precisar) usam esta mesma conta; antes o painel tinha a dele e dizia "abertas" com a turma ainda na sala de espera.
+       Quem manda, do mais forte ao mais fraco: 🔒 fechada (🏁 Finalizar ou Fechar agora) › 🔓 liberada por você › ▶️ aula iniciada ›
+       🚦 sala de espera até a 🏁 largada › ⏰ fim do horário. (🚪 tirar da aula e 🔓 liberar só um aluno são por aluno e vêm antes.) */
+    regraTurma(turma, g, lib, h, ms) {
+      const modoAula = g.modoAula !== false;
+      if ((g.travaHorario || modoAula) && lib.fechadaAte && ms < lib.fechadaAte) return { aberta: false, fechada: true };
+      if (!modoAula) return { aberta: true, sempre: true };
+      if (lib.ate && ms < lib.ate) return { aberta: true, liberada: lib.ate };
+      if (!(h && h.iniciadaDia === N().hoje())) return { aberta: false, aguardando: true };
+      // 🚦 Sala de espera (20/11/2026): aula iniciada, mas as tarefas só abrem quando o professor der a 🏁 largada
+      if (h.espera && !h.largadaEm) return { aberta: false, espera: true };
+      // ⏰ fim automático (14/11/2026): sem o 🏁 Finalizar, as tarefas fecham sozinhas no fim do horário da aula
+      //    (+ tolerância). Aula iniciada fora do horário (reposição) dura o tempo de uma aula a partir do início.
+      const t0 = P.turma(turma), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.catalogo.duracaoAula || 75) * 60000, tl = tol();
+      let fim = (h.iniciadaEm || ms) + dur + tl;
+      if (t && t.aula && t.aula.ini && noHorario(t, h.iniciadaEm || ms)) { const d = new Date(h.iniciadaEm || ms), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M, 0, 0); fim = d.getTime() + dur + tl; }
+      return ms > fim ? { aberta: false, encerrada: true } : { aberta: true, fim };
+    },
     async estadoAula(s, mid) {
       let [g, lib, h] = await Promise.all([cfg("geral"), cfg("liberar_" + s.turma), this.hoje(s)]);
       // 🏫 aluno que frequenta a aula de outra turma (🏫 no painel, config/liberar_<turma>.outra): vale a aula iniciada
@@ -200,20 +219,10 @@
         if (!mid || so.includes(mid) || (h && h.mid === mid)) return { aberta: true };
         return { aberta: false, so: so[0], hoje: h && h.travar ? h : null };
       }
-      if ((g.travaHorario || modoAula) && lib.fechadaAte && ms < lib.fechadaAte) return { aberta: false, fechada: true };
+      const rt = this.regraTurma(tAula, g, lib, h, ms);
+      if (!rt.aberta) return rt.espera ? { aberta: false, espera: true, hoje: h } : rt;
       if (modoAula) {
-        if (lib.ate && ms < lib.ate) return { aberta: true };
-        const iniciada = h && h.iniciadaDia === N().hoje();
-        if (!iniciada) return { aberta: false, aguardando: true };
-        // 🚦 Sala de espera (20/11/2026): aula iniciada, mas as tarefas só abrem quando o professor der a 🏁 largada
-        if (h.espera && !h.largadaEm) return { aberta: false, espera: true, hoje: h };
-        // ⏰ fim automático (14/11/2026): sem o 🏁 Finalizar, as tarefas fecham sozinhas no fim do horário da aula
-        //    (+ tolerância). Aula iniciada fora do horário (reposição) dura o tempo de uma aula a partir do início.
-        const t0 = P.turma(tAula), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.catalogo.duracaoAula || 75) * 60000, tl = tol();
-        let fim = (h.iniciadaEm || ms) + dur + tl;
-        if (t && t.aula && t.aula.ini && noHorario(t, h.iniciadaEm || ms)) { const d = new Date(h.iniciadaEm || ms), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M, 0, 0); fim = d.getTime() + dur + tl; }
-        if (ms > fim) return { aberta: false, encerrada: true };
-        if (h.travar && h.mid && mid && mid !== h.mid) return { aberta: false, hoje: h };
+        if (!rt.liberada && h.travar && h.mid && mid && mid !== h.mid) return { aberta: false, hoje: h };
         return { aberta: true };
       }
       if (h && h.travar && mid && mid !== h.mid) return { aberta: false, hoje: h };     // 📌 só a missão de hoje

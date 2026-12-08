@@ -305,10 +305,10 @@
      Na 🎤 Aula ao vivo com 2 telas, uma cópia aparece no lado do professor. Com 1 tela, não: o palco vai para o projetor
      e os alunos veriam o quadro.
      ============================================================ */
-  const SA_SINAIS = [["aula", "▶️ Aula iniciada"], ["momento", "🚦 Momento da aula (sala de espera, vídeo, leitura)"], ["largada", "🏁 Largada"],
+  const SA_SINAIS = [["aula", "▶️ Aula iniciada"], ["momento", "🚦 Momento da aula (sala de espera, vídeo, leitura)"], ["largada", "🏁 Largada"], ["tarefas", "🔑 Tarefas abertas ou fechadas"],
     ["nota", "📝 Valendo nota (aula avaliativa ou dia de prova)"], ["tela", "🖥️ Tela cheia"], ["dentro", "👥 Quem está dentro"],
     ["praca", "🎲 Praça das Mesas"], ["helena", "🌟 Modo Helena"], ["avaliacao", "🧭 Avaliação do bimestre"]];
-  const SA_PADRAO = { mostrar: true, mini: false, ocultos: [], foraHora: true, atalhos: false, retomar: true, largadaFim: true, liberarPc: true, repetidos: false };
+  const SA_PADRAO = { mostrar: true, mini: false, ocultos: [], foraHora: true, atalhos: false, retomar: true, largadaFim: true, liberarPc: true, relogio: true, repetidos: false };
   const SA = { tid: null, unsubs: [], d: {}, cfg: Object.assign({}, SA_PADRAO), parts: null, prog: {}, T: null, box: null, iv: null, ajuda: false };
   const saMs = v => !v ? 0 : v.toMillis ? v.toMillis() : v.seconds ? v.seconds * 1000 : +v || 0;
   const saHm = ms => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
@@ -323,7 +323,7 @@
   function saLigar(tid) {
     saParar(); SA.tid = tid; const t = turmasDeAula().find(x => x.id === tid); if (!t) return;
     const c = db().collection("config"), ok = () => saPintar(), erro = () => {};
-    ["hoje", "palco", "tela", "prova"].forEach(k => SA.unsubs.push(c.doc(k + "_" + tid).onSnapshot(sn => { SA.d[k] = sn.exists ? sn.data() : null; ok(); }, erro)));
+    ["hoje", "palco", "tela", "prova", "liberar"].forEach(k => SA.unsubs.push(c.doc(k + "_" + tid).onSnapshot(sn => { SA.d[k] = sn.exists ? sn.data() : null; ok(); }, erro)));
     SA.unsubs.push(c.doc("geral").onSnapshot(sn => { const g = sn.exists ? sn.data() : {}; P.ajustes.aplicar(g); SA.d.geral = g; SA.cfg = Object.assign({}, SA_PADRAO, g.statusAula || {}); ok(); }, erro));
     SA.unsubs.push(db().collection(DIARIO).doc(tid).onSnapshot(sn => { SA.T = sn.exists ? sn.data() : {}; ok(); }, erro));
     if (P.foraAula) P.foraAula.ouvir(tid, saPintar);   // 🚪 quem foi tirado da aula
@@ -342,15 +342,30 @@
     const topo = document.querySelector(".painel-prof .pp-topo"); if (!topo) return;
     const tid = saTurmaAtual(); if (!tid) return;
     if (tid !== SA.tid) saLigar(tid);
+    P.relogio.prof();
     if (!SA.box) { SA.box = document.createElement("section"); SA.box.className = "pp-status"; SA.box.setAttribute("aria-label", "Status da aula agora"); SA.box.addEventListener("click", saClique); }
     topo.appendChild(SA.box);
-    if (!SA.iv) SA.iv = setInterval(() => { try { if (SA.box && SA.box.isConnected) saPintar(); else saPalco(); } catch (e) {} }, 5000);
+    if (!SA.iv) SA.iv = setInterval(() => { try { P.relogio.prof(); if (SA.box && SA.box.isConnected) saPintar(); else saPalco(); } catch (e) {} }, 5000);
     saPintar();
+  }
+  /* 🔑 P14 (08/12/2026): as tarefas da turma estão abertas AGORA? Usa a regra do próprio aluno (P.trava.regraTurma, js/trava.js) */
+  function tarefasTurma(t, g, lib, H) {
+    const ms = P.relogio.agora(), r = P.trava.regraTurma(t.id, g || {}, lib || {}, H && H.dia === N.hoje() ? H : null, ms);
+    const so = Object.entries((lib || {}).alunos || {}).filter(([, ate]) => ate > ms).length, mais = so ? ` · 🔓 ${so} ${so === 1 ? "aluno liberado à parte" : "alunos liberados à parte"}` : "";
+    const fin = H && H.finalizadaEm && H.iniciadaDia !== N.hoje() && new Date(saMs(H.finalizadaEm)).toDateString() === new Date().toDateString();
+    const [c, txt] = r.fechada ? ["off", fin ? "🔒 fechadas (aula finalizada)" : `🔒 fechadas por você até ${saHm(lib.fechadaAte)}`]
+      : r.sempre ? ["on", "🟢 sempre abertas (▶️ “só depois de Iniciar” está desligado)"]
+      : r.liberada ? ["on", `🔓 liberadas por você até ${saHm(r.liberada)}`]
+      : r.aguardando ? ["off", "⏳ fechadas até você iniciar a aula"]
+      : r.espera ? ["off", "🚦 fechadas até a 🏁 largada"]
+      : r.encerrada ? ["off", "⏰ fechadas: o horário da aula acabou"]
+      : ["on", `🟢 abertas até ${saHm(r.fim)}`];
+    return { c, txt: txt + mais };
   }
   /* o que está valendo agora: lista de sinais { k, c: on|off|nota|prova|info|aviso, txt, ir: [rota, alvo], tit } e de alertas */
   function saEstado() {
     const t = turmasDeAula().find(x => x.id === SA.tid); if (!t) return null;
-    const hoje = N.hoje(), agora = Date.now(), H = SA.d.hoje || {}, PL = SA.d.palco || {}, TL = SA.d.tela || {}, PV = SA.d.prova || {}, g = SA.d.geral || {};
+    const hoje = N.hoje(), agora = Date.now(), agS = P.relogio.agora(), H = SA.d.hoje || {}, PL = SA.d.palco || {}, TL = SA.d.tela || {}, PV = SA.d.prova || {}, g = SA.d.geral || {};
     const ini = H.dia === hoje && H.iniciadaDia === hoje;
     const aula = "#/painel/aula/" + t.id, prova = "#/painel/prova/" + t.id, naAula = /^#\/painel\/aula(\/|$)/.test(location.hash);
     const vivo = PL.dia === hoje && (PL.momento === "video" || PL.momento === "leitura") ? PL.momento : "";
@@ -365,6 +380,8 @@
       : !H.espera ? { k: "largada", c: "on", txt: "🏁 Sem sala de espera: tarefas abertas", ir: [aula, "#pp-barra-aula"] }
       : H.largadaEm ? { k: "largada", c: "on", txt: "🏁 Largada: dada às " + saHm(saMs(H.largadaEm)), ir: [aula, "#pp-barra-aula"] }
       : { k: "largada", c: "off", txt: "🏁 Largada: ainda não", ir: [aula, "#pp-barra-aula"], tit: "As tarefas abrem na 🏁 largada" });
+    if (SA.d.liberar !== undefined && SA.d.geral) { const tf = tarefasTurma(t, g, SA.d.liberar || {}, H);
+      S.push({ k: "tarefas", c: tf.c, txt: "🔑 Tarefas: " + tf.txt, ir: [aula, ".pp-emerg"], tit: "A mesma regra que vale na tela dos alunos. Quem manda, do mais forte ao mais fraco: 🚪 tirado da aula › 🔓 liberado só um aluno › 🔒 fechadas (Finalizar ou Fechar agora) › 🔓 turma liberada por você › ▶️ Iniciar e 🏁 largada › ⏰ fim do horário" }); }
     S.push(provaOn ? { k: "nota", c: "prova", txt: "📝 Dia de prova: ligado" + (PV.ate ? " até " + saHm(PV.ate) : ""), ir: [prova, ".pp-prova-st"] }
       : AV ? { k: "nota", c: "nota", txt: "📝 Valendo nota: aula avaliativa" + (AV.fimMs ? " até " + saHm(AV.fimMs) : ""), ir: [prova, ".pp-avaliar"] }
       : { k: "nota", c: "off", txt: "📝 Valendo nota: não", ir: [prova, ".pp-avaliar"] });
@@ -372,7 +389,7 @@
     S.push({ k: "tela", c: cheia ? "on" : "off", txt: cheia ? "🖥️ Tela cheia: exigida" : "🖥️ Tela cheia: não exigida", ir: [aula, "#tc-bt"], tit: "Liga e desliga em 🖥️ Tela cheia dos alunos, na aba 🎤 Aula" });
     if (SA.parts) {
       const al = SA.parts.alunos.filter(a => !a.casa), pr = Object.values(SA.prog).flat();
-      const onIds = new Set(pr.filter(p => (p.tipo === "sessao" || (p.tipo === "palco" && p.dia === hoje)) && agora - saMs(p.ping) < 180000).map(p => p.alunoId));
+      const onIds = new Set(pr.filter(p => (p.tipo === "sessao" || (p.tipo === "palco" && p.dia === hoje)) && agS - saMs(p.ping) < 180000).map(p => p.alunoId));
       const foraIds = P.foraAula ? P.foraAula.ids(t.id) : new Set(), nFora = al.filter(a => foraIds.has(a.id)).length;   // 🚪 tirados da aula
       const on = al.filter(a => onIds.has(a.id) && !foraIds.has(a.id)), vis = on.filter(a => a.visitante).length;
       if (provaOn) { const v = pr.filter(p => p.tipo === "provavivo" && p.dia === hoje && al.some(a => a.id === p.alunoId)), ent = v.filter(p => p.enviada).length;
@@ -381,7 +398,7 @@
       const helA = SA.parts.alunos.filter(a => a.modoHelena), d0 = new Date(hoje + "T00:00:00").getTime();
       /* 🔐 P30 (04/12/2026): aluno que trocou de computador. O aviso e o 🔓 Liberar entrada ficavam só no 📺 Painel ao vivo;
          agora aparecem aqui também. Some sozinho quando o computador novo assume o código ou depois de 30 min. */
-      if (SA.cfg.liberarPc !== false) pr.filter(p => p.tipo === "sessao" && p.bloqueio && saMs(p.bloqueio.em) >= d0 && agora - saMs(p.bloqueio.em) < 30 * 60000 && !(p.bloqueio.pc && p.pc === p.bloqueio.pc)).forEach(p => {
+      if (SA.cfg.liberarPc !== false) pr.filter(p => p.tipo === "sessao" && p.bloqueio && saMs(p.bloqueio.em) >= d0 && agS - saMs(p.bloqueio.em) < 30 * 60000 && !(p.bloqueio.pc && p.pc === p.bloqueio.pc)).forEach(p => {
         const a = al.find(x => x.id === p.alunoId); if (!a) return; const pcN = x => /^PC\d+$/.test(x || "") ? "💻 PC " + x.slice(2) : "outro computador";
         A.push({ c: "nota", txt: `🔐 ${(a.nome || "").split(" ").slice(0, 2).join(" ")} tentou entrar no ${pcN(p.bloqueio.pc)} às ${saHm(saMs(p.bloqueio.em))}, mas o código já está aberto${/^PC\d+$/.test(p.bloqueio.pcDono || "") ? " no " + pcN(p.bloqueio.pcDono) : " em outro computador"}. Se a troca de computador foi mesmo dessa pessoa, toque aqui para 🔓 liberar a entrada.`, ir: ["", ""], lib: { id: a.id, turma: a.turma || t.id, nome: (a.nome || "").split(" ")[0] } }); });
       const helTxt = helA.map(a => { const cs = (SA.hel && SA.hel[a.id] || []).flatMap(p => Object.values(p.atv || {}).filter(x => x && x.hz && x.quando >= d0));
@@ -398,11 +415,15 @@
       if (dia === hoje && modo === "prova" && ini && !provaOn) A.push({ c: "nota", txt: "📝 Hoje é o dia da prova desta turma, e o 📝 Dia de prova ainda não foi ligado.", ir: [prova, ".pp-prova-st"] });
       if (dia === hoje && modo === "aula" && ini && !AV) A.push({ c: "nota", txt: "📝 Hoje é a aula avaliativa desta turma, mas esta aula foi iniciada sem a caixinha “📝 Esta aula é a AVALIAÇÃO”.", ir: [aula, "#pp-barra-aula"] });
     } catch (e) {}
+    /* ⏰ P15 (08/12/2026): o portal já desconta a diferença na conta de quem está dentro; o aviso é para acertar o Windows, porque
+       os horários que o professor escolhe (🔓 liberar até, fim da prova) ainda saem do relógio deste computador */
+    if (SA.cfg.relogio !== false && Math.abs(P.relogio.dif()) >= 120000) { const m = Math.round(Math.abs(P.relogio.dif()) / 60000), tx = m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}` : m + " min";
+      A.push({ c: "nota", txt: `⏰ O relógio deste computador está ${tx} ${P.relogio.dif() < 0 ? "adiantado" : "atrasado"}. A contagem dos alunos já está corrigida, mas acerte a hora no Windows: clique com o botão direito no relógio › Ajustar data e hora › Sincronizar agora.`, ir: ["", ""] }); }
     if (vivo && !ini) A.push({ c: "prova", txt: `⚠️ O telão está ${vivo === "video" ? "passando o vídeo" : "na leitura guiada"}, mas a aula não foi iniciada: os alunos não veem nada. Toque em ▶️ Iniciar a aula.`, ir: [aula, "#pp-barra-aula"] });
     if (AV) { const R = AV.regras || {}, av = [R.avisoIni && "aviso no início", R.faixa && "faixa fixa", R.aviso15 && "aviso 15 min antes", R.avisoFim && "aviso no fim"].filter(Boolean);
       A.push({ c: "nota", txt: `📝 Regras desta aula avaliativa (valem desde o ▶️ Iniciar; mudar a gaveta agora não muda esta aula): nota no fim ${R.mostrarNota ? "aparece na hora" : "só no 📒 Boletim, à meia-noite"}${av.length ? " · " + av.join(" · ") : " · sem avisos"}${AV.pesoFinal != null ? ` · 🏆 Grande final ${AV.pesoFinal}%` : ""}${AV.fimMs ? " · termina às " + saHm(AV.fimMs) : ""}.`, ir: [prova, ".pp-avaliar"] }); }
     if (provaOn) A.push({ c: "prova", txt: "📝 Dia de prova ligado: quem está na prova não aparece na sala de espera e não vê vídeo, leitura nem roleta.", ir: [prova, ".pp-prova-st"] });
-    if (ini && !t.livre) { const dentroAG = new Set(H.agregados || []), agFora = (SA.agSes || []).filter(x => agora - saMs(x.ping) < 180000 && !dentroAG.has(x.alunoId));
+    if (ini && !t.livre) { const dentroAG = new Set(H.agregados || []), agFora = (SA.agSes || []).filter(x => agS - saMs(x.ping) < 180000 && !dentroAG.has(x.alunoId));
       if (agFora.length) A.push({ c: "nota", txt: `🎒 ${agFora.length === 1 ? "1 agregado está" : agFora.length + " agregados estão"} com o portal aberto, mas fora desta aula${cheia ? ": não recebe a 🖥️ tela cheia" : ""}. Toque para incluir pelo 🎒 Agregados.`, ir: [aula, ".pp-ag-bt"] }); }
     return { t, S: S.filter(x => !(SA.cfg.ocultos || []).includes(x.k)), A };
   }
@@ -423,6 +444,9 @@
   }
   function saPintar() {
     saPalco(); try { fhAplicar(); } catch (e) {}
+    // 🔑 a linha 🚨 Se precisar acompanha a aula (antes ficava com o texto de quando a aba abriu)
+    try { const em = document.querySelector(".painel-prof .pp-emerg"), tE = em && em.dataset.turma === SA.tid && turmasDeAula().find(x => x.id === SA.tid);
+      if (tE && SA.d.geral && SA.d.hoje !== undefined && SA.d.liberar !== undefined) { const tx = tarefasTurma(tE, SA.d.geral, SA.d.liberar || {}, SA.d.hoje || {}).txt, sp = em.querySelector(".st"); if (sp.textContent !== tx) sp.textContent = tx; } } catch (e) {}
     if (!SA.box || !SA.box.isConnected) return;
     if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; medirTopo(); return; }
     const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
@@ -496,7 +520,7 @@
       try { await db().collection("config").doc("liberar_" + b.dataset.turma).set({ sessaoLivre: { [b.dataset.stLib]: firebase.firestore.FieldValue.serverTimestamp() } }, { merge: true });
         toast("🔓 Entrada liberada: o aluno digita o código de novo no computador novo; o antigo sai sozinho."); } catch (e) { toast("Não foi possível liberar: " + (e.message || e)); } })();
     if (b.dataset.stIr) {
-      const [rota, alvo] = b.dataset.stIr.split("|");
+      const [rota, alvo] = b.dataset.stIr.split("|"); if (!rota) return;   // aviso que só informa (ex.: ⏰ relógio)
       const ir = () => { const el = alvo && document.querySelector(".painel-prof " + alvo); if (!el) return false; if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("pp-st-pisca"); setTimeout(() => el.classList.remove("pp-st-pisca"), 2200); return true; };
       if (location.hash.split("?")[0] === rota || (rota === "#/painel" && location.hash === "#/painel")) { ir(); return; }
       location.hash = rota; let n = 0; const tenta = () => { if (ir() || ++n > 12) return; setTimeout(tenta, 400); }; setTimeout(tenta, 600);
@@ -514,11 +538,12 @@
       <p><label><input type="checkbox" id="st-rep" ${c.repetidos === true ? "checked" : ""}> 🔁 Mostrar também os botões repetidos: 🎬 📖 na 🚦 Sala de espera, 🏆 e 🏁 no 🔴 Ao vivo, 🎡 no placar e 🔗 Vídeo do YouTube nas 🧰 Ferramentas (⭐ padrão: desligado)</label></p>
       <p><label><input type="checkbox" id="st-ret" ${c.retomar !== false ? "checked" : ""}> ↩️ Se a página recarregar (F5) no meio da leitura ou do vídeo, oferecer “Continuar de onde parou” na 🎤 Aula ao vivo (⭐ padrão: ligado)</label></p>
       <p><label><input type="checkbox" id="st-lp" ${c.liberarPc !== false ? "checked" : ""}> 🔐 Avisar aqui quando um aluno tentar entrar em outro computador, com o 🔓 Liberar entrada (⭐ padrão: ligado)</label></p>
+      <p><label><input type="checkbox" id="st-rlg" ${c.relogio !== false ? "checked" : ""}> ⏰ Avisar aqui quando o relógio deste computador estiver errado (2 minutos ou mais; ⭐ padrão: ligado)</label></p>
       <p><label><input type="checkbox" id="st-lf" ${c.largadaFim !== false ? "checked" : ""}> 🏁 Botão “Dar a largada” no fim da leitura (último slide) e quando o vídeo acaba (⭐ padrão: ligado)</label></p></fieldset>
             <fieldset><legend>Sinais que aparecem <small>(⭐ padrão: todos)</small></legend>${SA_SINAIS.map(([k, r]) => `<label class="pp-st-op"><input type="checkbox" data-sk="${k}" ${(c.ocultos || []).includes(k) ? "" : "checked"}> ${esc(r)}</label>`).join("")}</fieldset>
       <p class="row-btns"><button class="btn btn-ok" value="ok">💾 Salvar</button><button class="btn btn-sec" type="button" id="st-padrao">⭐ Voltar ao padrão</button><button class="btn btn-sec" value="x">Fechar</button></p></form></dialog>`);
     document.body.appendChild(dlg); dlg.addEventListener("close", () => {
-      if (dlg.returnValue === "ok") saGuardar({ repetidos: dlg.querySelector("#st-rep").checked, liberarPc: dlg.querySelector("#st-lp").checked, retomar: dlg.querySelector("#st-ret").checked, largadaFim: dlg.querySelector("#st-lf").checked, foraHora: dlg.querySelector("#st-fh").checked, atalhos: dlg.querySelector("#st-at").checked, mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
+      if (dlg.returnValue === "ok") saGuardar({ repetidos: dlg.querySelector("#st-rep").checked, liberarPc: dlg.querySelector("#st-lp").checked, relogio: dlg.querySelector("#st-rlg").checked, retomar: dlg.querySelector("#st-ret").checked, largadaFim: dlg.querySelector("#st-lf").checked, foraHora: dlg.querySelector("#st-fh").checked, atalhos: dlg.querySelector("#st-at").checked, mostrar: dlg.querySelector("#st-mostrar").checked, mini: dlg.querySelector('[name="st-mini"]:checked').value === "1",
         ocultos: [...dlg.querySelectorAll("[data-sk]")].filter(x => !x.checked).map(x => x.dataset.sk) });
       dlg.remove(); });
     dlg.querySelector("#st-padrao").onclick = () => { dlg.close(); saGuardar(Object.assign({}, SA_PADRAO)); };
@@ -655,7 +680,7 @@
       "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. <b>🎡 Duas roletas</b>: a de dentro da leitura sorteia quem lê; a das 🧰 Ferramentas serve para qualquer coisa (“O escolhido foi…”, em todas as telas), com a sua própria lista de quem já saiu. Com a Aula ao vivo aberta, toque em ⬇ Ir ao painel e use a 🎡 das Ferramentas. Os botões repetidos (🎬 📖 na Sala de espera, 🏆 🏁 no 🔴 Ao vivo, 🎡 no placar, 🔗 Vídeo do YouTube nas Ferramentas) também voltam no ⚙️. <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
       "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. Mesma série: as tarefas contam na turma dele; outra série: valem como participação. A presença no diário da turma dele não muda. Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento = o aluno foi retirado da sala: a tela dele também para, e fica anotado no diário (na chamada) e na ficha dele (“⚠️ Retirado da sala por comportamento”, com data e hora); 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão, perguntar ou não o motivo e o que o ⚠️ comportamento faz (padrão: tela parada + anotação; desligado, só travam as tarefas).",
-      "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
+      "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 🔑 tarefas abertas ou fechadas · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎲 Praça · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
       "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 15 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
       "<b>✏️ Pincel e ⬜ Quadro branco</b>: os botões redondos no canto direito (nesta aba, na 👀 apostila do aluno e no 🎬 modo apresentação). ✏️ = riscar, sublinhar, passar marca-texto, formas, texto, laser e carimbos <b>por cima da página</b> (os riscos acompanham a rolagem; 🖱️ Mouse deixa a página clicável de novo; ⇄ muda a barra de lugar; Ctrl+Z desfaz). ⬜ = quadro branco em tela cheia, com fundos (branco, quadriculado, pautado, lousa verde), páginas, colar imagem (Ctrl+V) e 💾 salvar em imagem. Espelhando a tela, os alunos veem tudo.",
@@ -672,7 +697,9 @@
       "<b>📋 Cartaz de entrada</b>: abre, numa aba nova, o mesmo cartaz da porta (endereço do site e os 4 passos para entrar), em tela cheia, para projetar no começo da aula. Aperte F11 para tela cheia.",
       "<b>📌 Missão de hoje</b>: escolha a missão na lista do quadro amarelo (qualquer uma, não precisa abrir antes). Quando o aluno digitar o código, ele cai direto nela. Ao escolher, ela já vem 🔒 travada: as tarefas das outras missões ficam fechadas para os alunos (desmarque se quiser liberar). A escolha fica anotada no 📒 Diário, na aula do dia. Vale só para hoje; para tirar, escolha “nenhuma”.",
       "<b>🔒 Travar só nela</b> (opcional): as tarefas das outras missões fecham hoje. Os textos continuam abertos. Quem você liberou individualmente (falta, reposição) continua podendo fazer as outras.",
-      "<b>🚨 Se precisar</b> (dentro do quadro da Missão de hoje): libera a turma toda agora, fecha antes da hora ou volta ao normal.",
+      "<b>🚨 Se precisar</b> (dentro do quadro da Missão de hoje): mostra se as tarefas estão abertas ou fechadas <b>agora</b> (o mesmo do sinal 🔑 Tarefas do 📊 Status) e libera a turma toda, fecha antes da hora ou volta ao normal. <b>Quem manda</b>, do mais forte ao mais fraco: 🚪 aluno tirado da aula › 🔓 liberação só de um aluno › 🔒 fechadas (🏁 Finalizar ou Fechar agora) › 🔓 turma liberada por você › ▶️ Iniciar + 🏁 largada › ⏰ fim do horário.",
+      "<b>👋 Aluno de fora: qual botão usar?</b> Veio <b>só hoje</b>: 🎟️ Chegou aluno de outra turma (é o do dia a dia). Vem <b>toda semana</b> na aula de outra turma: ficha do aluno › 🏫 frequenta a aula de outra turma. <b>Não é de nenhuma turma</b>: 🎒 Agregados. <b>Duas turmas no mesmo horário</b>: o ▶️ Iniciar a aula oferece começar as duas juntas.",
+      "<b>⏰ Relógio do computador</b>: se a hora do Windows estiver errada, o portal corrige sozinho a contagem de quem está dentro e avisa no 📊 Status, para você acertar. O aviso se desliga no ⚙️ do quadro.",
       "<b>🧩 Apoios</b>: o que fazer com cada aluno atípico da turma. Só você vê.",
       "<b>🔔 Avisos em dois grupos</b> (04/12/2026): <b>📣 Avisos para os alunos</b> = o que os alunos veem (📢 faixa da semana na gaveta da 🚦 Sala de espera + 📣 avisos de uma vez, pelo botão da mesma gaveta ou em 🏫 Turmas); <b>🔔 Para mim hoje</b> = o que só você vê (🟧 recados da turma, 🗣️ o que falar à turma e o atalho para 🔔 datas, feriados e prazos), num quadro só no alto da aba Aula.",
       "<b>📢 Aviso da semana</b> (gaveta 📣 Avisos para os alunos, no quadro 🚦 Sala de espera): uma faixa bem visível no lobby (tela dos alunos e projetor) até você tocar o vídeo do aviso. Ligado, o 🎬 Começar pelo vídeo passa primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho (na Aula ao vivo também há 📢 Tocar só o aviso). Na gaveta: ligar/desligar, vídeo antes sim/não, até que dia vale, os textos (geral e do 9º) e os códigos dos vídeos. Depois do dia escolhido, some sozinho.",
@@ -707,7 +734,7 @@
       "<b>📊 Status da aula</b> (quadrinho no alto): o sinal 🧭 mostra como esta turma vai ser avaliada e o dia; 📝 mostra se a aula avaliativa ou o dia de prova está valendo agora, com as regras <b>desta</b> aula (as da gaveta 📝 Regras valem para a próxima).",
       "<b>🧭 Como avaliar este bimestre?</b> (no topo desta aba, por turma): 📝 Prova · 📝 Aula avaliativa · 📘 Só tarefas · ⭐ Decidir depois (vale a prova). Dá para mudar até a hora da aula e aplicar a mesma escolha à série toda. Faltando 7 dias ou menos para a avaliação e ainda em “Decidir depois”, aparece um lembrete.",
       "<b>📝 Aula avaliativa</b>: no dia da avaliação, o ▶️ Iniciar aula já vem com a caixinha “📝 Esta aula é a AVALIAÇÃO do bimestre” marcada (dá para marcar em qualquer aula). O aluno vê um aviso no início, uma faixa roxa fixa, um lembrete 15 min antes do fim e “Avaliação entregue” quando termina o Básico. A nota (0 a 10) vem das atividades com correção automática do 🟢 Básico (certa de primeira = 100%; cada erro tira um pouco, até 25%; não feita = 0); com 🏆 Grande final, ele vale o peso escolhido (⭐ 50%). No boletim vale a metade (até 5,0), no lugar da prova. Ler em voz alta, roleta, votos e rapidez não contam. 📽️ Abrir a tela da aula avaliativa no projetor: horário do fim, tempo restante e quantos terminaram (sem nomes).",
-      "<b>📝 Regras da aula avaliativa</b> (gaveta): peso do 🏆 Grande final, mostrar a nota no fim da aula (⭐ não: sai no 📒 Boletim à meia-noite), os 4 avisos e quem faltou (⭐ faz a prova do portal na 2ª chamada, ou 🏠 refaz a mesma aula em casa).",
+      "<b>📝 Regras da aula avaliativa</b> (gaveta): peso do 🏆 Grande final, nota da aula avaliativa na tela no fim da aula (⭐ não: sai no 📒 Boletim à meia-noite), os 4 avisos e quem faltou (⭐ faz a prova do portal na 2ª chamada, ou 🏠 refaz a mesma aula em casa).",
       "<b>⚔️ Revanche</b>: na 1ª aula depois da prova, ao ▶️ Iniciar, o painel pergunta sozinho se quer começar pela Revanche (uma vez por bimestre).",
       "<b>Antes de ligar</b>: confira as missões marcadas. O painel já marca as missões <b>dadas de verdade</b> (com a data de cada aula, mesmo fora da ordem) e deixa desmarcadas as que ainda não foram dadas. Você pode desmarcar ou marcar à vontade.",
       "<b>📽️ Modo prova</b>: em 📝 Prova › 📽️ Abrir a tela da prova no projetor (horário final, cronômetro, relógio, quantos entregaram, sem nomes; música ☕ lo-fi automática, que dá para trocar no 🎵). Escolha 🏠 Vai para casa ou 🎮 Pode ficar (dá para trocar a qualquer hora), ⏱️ +5 minutos para a turma, avisos de 10 e 5 min e se mostra a nota ao terminar (padrão: não; vai para o Boletim). No 📡 Ao vivo: andamento de cada aluno, com ⏱️ +5 min e ⏸️ Pausar só para ele.",
@@ -1030,7 +1057,7 @@
     const fechar = () => { const du = cx.classList.contains("rl-duelo"); cx.remove(); if (du) publicar({ girando: false, id: null, nome: null }); }; cx.querySelector(".rl-x").onclick = fechar;   // 🎙️ fechou no meio do duelo: some das telas
     const area = cx.querySelector(".rl-area"), bts = cx.querySelector(".rl-bts"), info = cx.querySelector(".rl-info");
     if (P.foraAula) P.foraAula.ouvir(t.id);
-    const online = () => { const prog = getProg(), agora = Date.now(), fora = P.foraAula ? P.foraAula.ids(t.id) : new Set();   // 🚪 quem foi tirado da aula não entra na roleta
+    const online = () => { const prog = getProg(), agora = P.relogio.agora(), fora = P.foraAula ? P.foraAula.ids(t.id) : new Set();   // 🚪 quem foi tirado da aula não entra na roleta
       return alunos.filter(a => { if (fora.has(a.id)) return false; const d = prog.find(p => p.tipo === "sessao" && p.alunoId === a.id); const pg = d && msT(d.ping); if (pg && agora - pg < 180000) return true;
         /* 02/12/2026 (8º B): como na 🚦 sala de espera, quem tem "entrada" hoje também entra na roleta (o sinal da sessão às vezes não chega) */
         const hj = N.hoje(); return prog.some(p => p.tipo === "entrada" && p.alunoId === a.id && p.dias && p.dias[hj]); }); };
@@ -1058,14 +1085,14 @@
       info.innerHTML = `${esc(info.dataset.duelo || "")}${recomecou ? `🔁 Todos os online já ${L ? "leram" : "saíram"}: a roleta recomeçou com todo mundo. ` : ""}Na roleta: <b>${pool.length}</b> de ${on.length} online${lidos.length ? ` · já ${L ? "leram" : "saíram"} hoje: ${lidos.map(a => esc(curto(a.nome))).join(", ")}` : ""}`;
       bts.querySelector(".rl-girar").onclick = () => du ? duelo(pool) : girar(pool);
     }
-    const publicar = dados => Promise.all([...new Set([t.id, ...(turmas || [])])].map(id => db().collection("config").doc("roleta_" + id).set(Object.assign({ dia: N.hoje(), em: Date.now(), rodas: null, duelo: null, porDuelo: null, geral: L ? null : true, fem: null }, dados), { merge: true }))).catch(e => console.warn("roleta", e));
+    const publicar = dados => Promise.all([...new Set([t.id, ...(turmas || [])])].map(id => db().collection("config").doc("roleta_" + id).set(Object.assign({ dia: N.hoje(), em: P.relogio.agora(), rodas: null, duelo: null, porDuelo: null, geral: L ? null : true, fem: null }, dados), { merge: true }))).catch(e => console.warn("roleta", e));
     function girar(pool) {
       bts.innerHTML = ""; const n = pool.length, fat = 360 / n, k = Math.floor(Math.random() * n);
       // o ponteiro fica em cima (0°): a fatia k para embaixo dele
       const final = 360 * (5 + Math.floor(Math.random() * 2)) + (360 - (k * fat + fat / 2)) + (Math.random() - .5) * fat * 0.6;
       const svg = area.querySelector(".rl-svg"), T0 = performance.now(), DUR = 6500; let ultFat = -1;
       // 23/11/2026: a mesma roda gira no projetor e na tela dos alunos (mesmos nomes, mesmo ângulo final, mesmo tempo)
-      publicar({ girando: true, id: null, nome: null, maestra: null, porMaestra: null, porFem: null, roda: { nomes: pool.map(a => curto(a.nome)), final, dur: DUR, t0: Date.now() } });
+      publicar({ girando: true, id: null, nome: null, maestra: null, porMaestra: null, porFem: null, roda: { nomes: pool.map(a => curto(a.nome)), final, dur: DUR, t0: P.relogio.agora() } });
       const ease = x => 1 - Math.pow(1 - x, 3.2);
       const passo = agora => { if (!cx.isConnected) return; const x = Math.min(1, (agora - T0) / DUR), a = final * ease(x); svg.style.transform = `rotate(${a}deg)`;
         const f = Math.floor(((360 - (a % 360)) % 360) / fat); if (f !== ultFat) { ultFat = f; So && So.clec(); }
@@ -1308,7 +1335,7 @@
     // modo 3 telas: a roleta é girada no painel do professor; aqui no projetor aparece a MESMA roda girando e depois o nome
     let plRolVisto = "", plRolCx = null;
     const u4 = db().collection("config").doc("roleta_" + t.id).onSnapshot(sn => { const r = sn.exists ? sn.data() : null;
-      if (!r || r.dia !== N.hoje() || !r.em || Date.now() - r.em > 90000 || document.querySelector(".rl-cobre")) { if (P.duelo) P.duelo.mostrar(null, "telao"); return; }
+      if (!r || r.dia !== N.hoje() || !r.em || P.relogio.agora() - r.em > 90000 || document.querySelector(".rl-cobre")) { if (P.duelo) P.duelo.mostrar(null, "telao"); return; }
       if (P.duelo && (r.rodas || r.duelo)) { if (plRolCx) { plRolCx.remove(); plRolCx = null; } P.duelo.mostrar(r, "telao"); return; } else if (P.duelo) P.duelo.mostrar(null, "telao");   // 🎙️ duelo do microfone (29/11/2026)
       const k = r.em + (r.girando ? "g" : "n"); if (k === plRolVisto) return; plRolVisto = k; if (plRolCx) plRolCx.remove();
       plRolCx = h(`<div class="rol-aluno telao"><div>${r.girando ? (r.roda && P.rodaRoletaHTML ? `<h2 class="rol-tit-roda">🎡 A roleta está girando…</h2>${P.rodaRoletaHTML(r.roda)}` : `<p class="rol-ic rol-gira">🎡</p><h2>A roleta está girando…</h2>`)
@@ -2572,7 +2599,7 @@
         <p class="row-btns">
           ${ligada ? `<button class="btn btn-sec" id="pv-mais5" type="button">⏱️ +5 minutos para a turma toda</button>` : ""}
           <button class="btn btn-sec" id="pv-avisos" type="button">🔔 Avisos de 10 e 5 minutos: <b>${cfg.semAvisos ? "DESLIGADOS" : "LIGADOS"}</b></button>
-          <button class="btn btn-sec" id="pv-nota" type="button">📊 Mostrar a nota ao terminar: <b>${cfg.mostrarNota ? "SIM" : "NÃO (vai para o Boletim)"}</b></button></p>
+          <button class="btn btn-sec" id="pv-nota" type="button">📊 Nota da prova na tela, ao entregar: <b>${cfg.mostrarNota ? "SIM" : "NÃO (vai para o Boletim)"}</b></button></p>
         ${ligada ? `<h3>📡 Ao vivo</h3><div class="tabela-wrap"><table class="pv-vivo"><thead><tr><th>Aluno</th><th>Andamento</th><th>Saídas da tela cheia</th><th>Alarmes de chute</th><th></th></tr></thead><tbody id="pv-vivo-c"><tr><td colspan="5">Carregando…</td></tr></tbody></table></div>
           <p class="ajuda">⏱️ +5 min e ⏸️ Pausar valem só para aquele aluno (tempo extra de quem precisa).</p>` : ""}
       </div>
@@ -2757,7 +2784,7 @@
       <details class="pp-av-todas" id="av-todas-d"><summary>🗂️ Ver a escolha de todas as turmas</summary><div id="av-todas">Carregando…</div></details>
       <details class="pp-av-gav"><summary>📝 <b>Regras da aula avaliativa</b> <small>${R.pesoFinal}% Grande final · nota ${R.mostrarNota ? "na hora" : "só no boletim"} · quem faltou: ${R.faltou === "casa" ? "em casa" : "prova"}</small></summary>
         <p><b>Peso do 🏆 Grande final</b> (só nas apostilas que têm um, como a aula de IA): <button type="button" class="btn btn-sec btn-peq" data-avp="-10">➖</button> <b>${R.pesoFinal}%</b> <button type="button" class="btn btn-sec btn-peq" data-avp="10">➕</button> <small>(as outras atividades valem ${100 - R.pesoFinal}%; ⭐ 50%)</small></p>
-        <p><b>Mostrar a nota no fim da aula:</b> ${sel("mostrarNota:0", !R.mostrarNota, "⭐ Não (boletim à meia-noite)")} ${sel("mostrarNota:1", R.mostrarNota, "Sim, na hora")}</p>
+        <p><b>Nota da aula avaliativa na tela, no fim da aula:</b> ${sel("mostrarNota:0", !R.mostrarNota, "⭐ Não (boletim à meia-noite)")} ${sel("mostrarNota:1", R.mostrarNota, "Sim, na hora")}</p>
         <p><b>Avisos para o aluno:</b> ${sel("avisoIni", R.avisoIni, "👋 no início")} ${sel("faixa", R.faixa, "🟪 faixa fixa")} ${sel("aviso15", R.aviso15, "⏳ 15 min antes do fim")} ${sel("avisoFim", R.avisoFim, "⏰ no fim")} <small>(⭐ todos ligados; toque para ligar/desligar)</small></p>
         <p><b>Quem faltou à aula avaliativa:</b> ${sel("faltou:prova", R.faltou !== "casa", "⭐ faz a prova do portal (2ª chamada)")} ${sel("faltou:casa", R.faltou === "casa", "🏠 refaz a mesma aula em casa")}</p>
         <p class="ajuda">Valem para a próxima aula avaliativa que você iniciar (a que já começou continua com as regras do início). Não contam para a nota: ler em voz alta, roleta, votos e rapidez.</p>
@@ -3709,7 +3736,7 @@
       const [hj, ags, ses] = await Promise.all([db().collection("config").doc("hoje_" + t.id).get().then(x => x.exists ? x.data() : {}).catch(() => ({})),
         alunosDaTurma("AG").catch(() => []), db().collection("progresso").where("turma", "==", "AG").where("tipo", "==", "sessao").get().then(q => q.docs.map(d => d.data())).catch(() => [])]);
       const ini = hj.dia === hoje() && hj.iniciadaDia === hoje(), dentro = ini ? (hj.agregados || []) : [];
-      const on = new Set(ses.filter(x => Date.now() - msT(x.ping) < 180000).map(x => x.alunoId));
+      const on = new Set(ses.filter(x => P.relogio.agora() - msT(x.ping) < 180000).map(x => x.alunoId));
       const lista = ags.filter(a => a.ativo !== false && !a.teste).map(a => ({ ...a, on: on.has(a.id), dentro: dentro.includes(a.id) })).sort((a, b) => (b.on - a.on) || a.nome.localeCompare(b.nome, "pt-BR"));
       return { ini, dentro, lista };
     }
@@ -3924,18 +3951,17 @@
     try {
       const [g, ls] = await Promise.all([config(), db().collection("config").doc("liberar_" + t.id).get()]);
       const lib = ls.exists ? ls.data() : {}, ag = Date.now(), hm = ms => new Date(ms).toTimeString().slice(0, 5);
-      const noHor = P.trava && P.trava.noHorario(t, ag);
-      const modoAula = g.modoAula !== false, hjx = (await db().collection("config").doc("hoje_" + t.id).get()).data() || {}, ini = hjx.iniciadaDia === N.hoje();
-      const st = modoAula ? (lib.fechadaAte > ag ? `🔒 Fechadas (aula finalizada)` : lib.ate > ag ? `🔓 Liberadas por você até ${hm(lib.ate)}` : ini ? "🟢 Abertas (aula iniciada)" : "⏳ Fechadas até você iniciar a aula") : !g.travaHorario ? "⚪ Trava desligada: tarefas sempre abertas" : lib.fechadaAte > ag ? `🔒 Fechadas por você até ${hm(lib.fechadaAte)}` : lib.ate > ag ? `🔓 Liberadas por você até ${hm(lib.ate)}` : noHor ? "🟢 Abertas (horário da aula)" : `🔒 Fechadas (abrem ${P.trava ? P.trava.horarioTxt(t) : "no horário da aula"})`;
+      const modoAula = g.modoAula !== false, hjx = (await db().collection("config").doc("hoje_" + t.id).get()).data() || {};
+      const st = tarefasTurma(t, g, lib, hjx).txt;
       // ⚙️ 14/11/2026: não é mais um quadro separado; vira a linha "Se precisar" dentro do quadro da Missão de hoje
-      const box = document.createElement("div"); box.className = "pp-trava pp-emerg";
-      box.innerHTML = `<span>🚨 Se precisar:</span> <span class="st">${st}</span>
+      const box = document.createElement("div"); box.className = "pp-trava pp-emerg"; box.dataset.turma = t.id;
+      box.innerHTML = `<span>🚨 Se precisar (tarefas agora):</span> <span class="st">${st}</span>
         ${g.travaHorario || modoAula ? `<button class="btn btn-sec btn-peq" type="button" data-tr="lib" data-fh="liberar">🔓 Liberar a turma agora</button><button class="btn btn-sec btn-peq" type="button" data-tr="fecha">🔒 Fechar agora</button>${lib.ate > ag || lib.fechadaAte > ag ? `<button class="btn btn-sec btn-peq" type="button" data-tr="normal">↩️ Voltar ao horário normal</button>` : ""}` : `<a class="btn btn-sec btn-peq" href="#/painel/ano">Ligar a trava</a>`}`;
       (el.querySelector(".pp-hoje") || el.querySelector(".pp-barra")).appendChild(box);
       const ref = db().collection("config").doc("liberar_" + t.id);
       box.querySelectorAll("[data-tr]").forEach(b => b.onclick = async () => {
         const k = b.dataset.tr;
-        if (k === "lib") { const m = await P.perguntar("Liberar as tarefas da turma toda por quantos minutos?", "75"); if (!m || !(+m > 0)) return; await ref.set({ ate: Date.now() + (+m) * 60000, fechadaAte: 0 }, { merge: true }); }
+        if (k === "lib") { const m = await P.perguntar("Liberar as tarefas da turma toda por quantos minutos?", "75"); if (!m || !(+m > 0)) return; await ref.set({ ate: P.relogio.agora() + (+m) * 60000, fechadaAte: 0 }, { merge: true }); }
         if (k === "fecha") { const fimAula = (() => { const d = new Date(); if (!t.aula) return Date.now() + 75 * 60000; const [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M + (cat().duracaoAula || 75) + P.ajustes.v("tol"), 0, 0); return Math.max(d.getTime(), Date.now() + 60000); })(); await ref.set({ fechadaAte: fimAula, ate: 0 }, { merge: true }); }
         if (k === "normal") await ref.set({ ate: 0, fechadaAte: 0 }, { merge: true });
         toast("Feito!"); telaAula(u, t.id, mid);

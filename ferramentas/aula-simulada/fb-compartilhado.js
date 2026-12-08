@@ -20,7 +20,8 @@
 
   const FV = { serverTimestamp: () => ({ __fv: "ts" }), increment: n => ({ __fv: "inc", val: n }), arrayUnion: (...a) => ({ __fv: "u", val: a }), arrayRemove: (...a) => ({ __fv: "r", val: a }), delete: () => ({ __fv: "del" }) };
   function resolve(atual, v) {
-    if (v && typeof v === "object" && v.__fv) { if (v.__fv === "ts") return Date.now(); if (v.__fv === "inc") return (+atual || 0) + v.val; if (v.__fv === "u") return [...new Set([...(Array.isArray(atual) ? atual : []), ...v.val])];
+    if (v && typeof v === "object" && v.__fv) { if (v.__fv === "ts") return window.__horaReal ? window.__horaReal() : Date.now();   /* ⏰ o servidor tem a hora certa mesmo com o relógio da página errado (roteiro-relogio.js) */
+      if (v.__fv === "inc") return (+atual || 0) + v.val; if (v.__fv === "u") return [...new Set([...(Array.isArray(atual) ? atual : []), ...v.val])];
       if (v.__fv === "r") return (Array.isArray(atual) ? atual : []).filter(x => !v.val.includes(x)); if (v.__fv === "del") return undefined; }
     if (v && typeof v === "object" && !Array.isArray(v)) { const r = {}; Object.keys(v).forEach(k => { const x = resolve(undefined, v[k]); if (x !== undefined) r[k] = x; }); return r; }
     return v;
@@ -57,9 +58,11 @@
     runTransaction: async fn => fn({ get: r => r.get(), set: (r, o, opt) => r.set(o, opt), update: (r, o) => r.update(o) }), enablePersistence: async () => {} };
   function novoAuth() {
     let user = papel === "prof" ? { uid: "prof", email: "professorwelingtonlaignier@gmail.com", isAnonymous: false, displayName: "Prof. Welington" } : null;
+    // ⏰ 08/12/2026: com window.__fbLembra, o login anônimo volta depois de recarregar (como no Firebase de verdade): o sinal "estou aqui" é renovado
+    if (!user && window.__fbLembra) try { const g = sessionStorage.getItem("__fbUid"); if (g) setTimeout(() => { if (!user) { user = { uid: g, isAnonymous: true }; obs.forEach(c => c(user)); } }, 300); } catch (e) {}
     const obs = new Set();
     return { get currentUser() { return user; }, setPersistence: async () => {}, onAuthStateChanged: cb => { obs.add(cb); setTimeout(() => cb(user)); return () => obs.delete(cb); },
-      signOut: async () => { user = null; obs.forEach(c => c(user)); }, signInAnonymously: async () => { user = { uid: "anon" + Math.random().toString(36).slice(2, 9), isAnonymous: true }; obs.forEach(c => c(user)); return { user }; },
+      signOut: async () => { user = null; obs.forEach(c => c(user)); }, signInAnonymously: async () => { user = { uid: "anon" + Math.random().toString(36).slice(2, 9), isAnonymous: true }; if (window.__fbLembra) try { sessionStorage.setItem("__fbUid", user.uid); } catch (e) {} obs.forEach(c => c(user)); return { user }; },
       signInWithPopup: async () => ({ user }), getRedirectResult: async () => ({ user: null }) };
   }
   const apps = {};

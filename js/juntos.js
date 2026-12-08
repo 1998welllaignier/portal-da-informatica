@@ -56,13 +56,14 @@
     let unsub = null, vistos = new Set(), primeira = true;
     const enviar = (ac, extra) => {
       if (!ACOES[ac]) return null;
-      const it = Object.assign({ id: novoId(), ac, em: Date.now() }, extra || {});
+      F.ult = Math.max((F.ult || 0) + 1, P.relogio.agora());   // ⏰ sempre crescente: o painel só aceita pedido mais novo que o último
+      const it = Object.assign({ id: novoId(), ac, em: F.ult }, extra || {});
       F.fila = F.fila.concat([it]).slice(-MAX_FILA);
       ref.set({ tipo: "juntos", alunoId: eu, turma, dia: d, nome: meuNome, fila: F.fila }, { merge: true }).catch(e => console.warn("sala", e));
       return it.id;
     };
     // 🎲 presença na Praça das Mesas: { st: "livre" | "dnd" | null, onde: "espera" | "jogos", em, dia } (null = saiu da praça)
-    const praca = st => ref.set({ tipo: "juntos", alunoId: eu, turma, dia: d, nome: meuNome, praca: st ? Object.assign({ dia: d, em: Date.now() }, st) : null }, { merge: true }).catch(e => console.warn("praça", e));
+    const praca = st => ref.set({ tipo: "juntos", alunoId: eu, turma, dia: d, nome: meuNome, praca: st ? Object.assign({ dia: d, em: P.relogio.agora() }, st) : null }, { merge: true }).catch(e => console.warn("praça", e));
     try {
       unsub = N().app(0).db.collection("config").doc("juntos_" + turma).onSnapshot(sn => {
         const x = sn.exists ? sn.data() : {}; const valeHoje = x.dia === d;
@@ -91,7 +92,7 @@
     }).catch(() => { estado = novo(hoje(), {}); }));
     // o que vai para a tela dos alunos: as escolhas secretas do pedra, papel e tesoura NUNCA saem daqui antes de os dois escolherem
     const pracaPub = () => { const r = estado.pr; return { cfg: r.cfg, quem: Object.entries(r.quem).map(([id, q]) => ({ id, n: q.n, av: q.av || null, st: q.st, onde: q.onde })),
-      espera: r.espera, vit: r.vit, jog: r.jog, vivoEm: Date.now(), _p: { rec: r.rec, pares: r.pares } }; };
+      espera: r.espera, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
     const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
     const evento = ev => { estado.eventos.push(Object.assign({ id: novoId(), em: Date.now() }, ev)); };
 
@@ -101,7 +102,7 @@
     const par = (a, b) => [a, b].sort().join("+");
     function abrirMesa(jogo, a, b) {
       const r = estado.pr, pid = jogo + "-" + novoId(), comeca = Math.random() < .5 ? a : b;
-      const m = { id: pid, jogo, a: comeca, b: comeca === a ? b : a, em: Date.now(), vez: comeca, prazo: Date.now() + r.cfg.tempo * 1000, perde: {}, fim: null };
+      const m = { id: pid, jogo, a: comeca, b: comeca === a ? b : a, em: Date.now(), vez: comeca, prazo: P.relogio.agora() + r.cfg.tempo * 1000, perde: {}, fim: null };
       m.na = nomeDe(m.a); m.nb = nomeDe(m.b);
       if (jogo === "velha") m.tab = Array(9).fill(0);
       else if (jogo === "lig4") m.tab = Array(42).fill(0);
@@ -135,7 +136,7 @@
       const v = m.jogo === "velha" ? venceuVelha(m.tab) : venceuLig4(m.tab);
       if (v) { m.linha = v.l; fecharMesa(m, de, "linha"); return true; }
       if (m.tab.every(Boolean)) { fecharMesa(m, null, "empate"); return true; }
-      m.vez = outro; m.prazo = Date.now() + r.cfg.tempo * 1000; return true;
+      m.vez = outro; m.prazo = P.relogio.agora() + r.cfg.tempo * 1000; return true;
     }
     function resolverPpt(m, tempo) {
       const r = estado.pr, e = r.esc[m.id] || {}, A = e[m.a], B = e[m.b];
@@ -151,16 +152,16 @@
       if (quemSaiu) return fecharMesa(m, quemSaiu === m.a ? m.b : m.a, "ausente");
       const camp = [m.a, m.b].find(id => m.placar[id] >= m.alvo);
       if (camp) return fecharMesa(m, camp, "placar");
-      m.prazo = Date.now() + r.cfg.tempo * 1000;
+      m.prazo = P.relogio.agora() + r.cfg.tempo * 1000;
     }
     // ⏱️ o relógio do servidor: quem não joga a tempo perde a vez; 3 vezes seguidas = sai da mesa (o colega vence)
     function tick() {
-      if (!estado) return; const agora = Date.now(), r = estado.pr; let mudou = false;
-      Object.values(estado.partidas).forEach(m => { if (m.fim || !m.prazo || agora < m.prazo) return; mudou = true;
+      if (!estado) return; const agora = Date.now(), agoraS = P.relogio.agora(), r = estado.pr; let mudou = false;
+      Object.values(estado.partidas).forEach(m => { if (m.fim || !m.prazo || agoraS < m.prazo) return; mudou = true;
         if (m.jogo === "ppt") return resolverPpt(m, true);
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
         if (m.perde[m.vez] >= limPraca(r.cfg).aus) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
-        m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agora + r.cfg.tempo * 1000; });
+        m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agoraS + r.cfg.tempo * 1000; });
       Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > limPraca(r.cfg).conv) { delete r.conv[de]; mudou = true; } });
       Object.values(estado.partidas).forEach(m => { if (m.fim && m.rev && Object.keys(m.rev).length && agora - m.fim.em > 60000) { m.rev = {}; mudou = true; } });
       if (mudou || (r.cfg.liga && agora - vivoPub > 60000)) publicar();
@@ -216,7 +217,7 @@
     function lerPresenca(prog, nomes, avs) {
       const r = estado.pr, d = hoje(), q = {};
       prog.forEach(p => { if (p.tipo !== "juntos" || p.dia !== d || !p.praca || !p.praca.st || p.praca.dia !== d) return;
-        if (Date.now() - (p.praca.em || 0) > 30 * 60000) return;
+        if (P.relogio.agora() - (p.praca.em || 0) > 30 * 60000) return;
         q[p.alunoId] = { n: (nomes && nomes[p.alunoId]) || p.nome || "", av: (avs && avs[p.alunoId]) || null, st: p.praca.st === "dnd" ? "dnd" : "livre", onde: p.praca.onde === "jogos" ? "jogos" : "espera" }; });
       const antes = JSON.stringify(r.quem); r.quem = q;
       // quem saiu da praça: sai da espera e, se estava numa mesa, o colega vence

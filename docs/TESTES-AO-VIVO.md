@@ -13,3 +13,5 @@ Regra do professor (07/12/2026): o que passou na regressão segue para o ar e o 
 | 08/12/2026 (20261208b) | 🎮 Lobby: pontos, tempo e 🛡️ anti-bagunça | Com 2 alunos na sala de espera, abrir a gaveta 🎮 e trocar o tempo do desafio para 10 s: o menu do colega muda sem recarregar, e o desafio dura 10 s nas duas telas | ⏳ |
 | 08/12/2026 (20261208b) | 📝 Questões da prova | Na 🧪 turma de teste, escolher 6, ligar a prova e entrar com o aluno de teste: vêm 6 questões | ⏳ |
 | 08/12/2026 (20261208b) | 🎮 Sala de jogos fora da aula | Fechar em 🎛️ Ajustes e entrar como aluno fora da aula: aparece 🔒; terminar o Básico abre | ⏳ |
+| 08/12/2026 (20261208c) | ⏰ Relógio do computador | No PC do professor, abrir o painel e olhar o 📊 Status: se aparecer “⏰ O relógio deste computador está … adiantado”, era essa a causa do “0 entraram” de 02/12; acertar a hora no Windows e recarregar: o aviso some. Aproveitar e olhar a hora dos PCs dos alunos | ⏳ |
+| 08/12/2026 (20261208c) | 🔑 Sinal Tarefas | Na 🧪 turma de teste: ▶️ Iniciar com sala de espera → “fechadas até a 🏁 largada”; dar a largada → “abertas até …”; 🔒 Fechar agora → “fechadas por você” | ⏳ |
