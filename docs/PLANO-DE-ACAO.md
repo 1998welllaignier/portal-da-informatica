@@ -9,8 +9,8 @@
 **Situação:** o professor **encerrou as aulas de Informática de 2026** (decisão dele, início de dezembro); ele segue trabalhando até o fim do calendário (Conselho de Classe 14/12, formatura do 9º 15/12). **Férias = organizar o portal e preparar 2027**, "sem muita pressa, porém sem parar" (🔁 rotina no topo do `AGENTS.md`). Como não há aula, **o que precisa de teste ao vivo vai para `docs/TESTES-AO-VIVO.md`** e é conferido no começo de 2027 (ou quando ele quiser).
 **📥 Ideias novas** chegam primeiro na caixa de ideias (doc do Claude "📥 Caixa de ideias — Portal da Informática", https://claude.ai/artifact/8rnfEq4s8TyrSrFecoFcHc). Ao trazer uma ideia para cá, marque lá "✅ levada para o plano em [data]".
 
-### 🚀 MUTIRÃO 2027 (proposta de 08/12/2026, noite; ⏳ começa com o sim do professor)
-Pedido dele: aproveitar o limite semanal do Claude até quinta, 10/12, e tirar do papel as funções do portal e o material de 2027.
+### 🚀 MUTIRÃO 2027 (08/12/2026; trilha B, materiais, aprovada e em andamento)
+Pedido dele: tirar do papel as funções do portal e o material de 2027, usando bem o limite semanal do Claude. **Não é para terminar tudo até quinta, 10/12** (ele renovou por mais um mês): é adiantar o máximo **e sempre sobrar limite para as demandas da escola** (formatura do 9º, avaliações e o que surgir na semana), que passam na frente. Por isso: blocos pequenos, cada um publicado e anotado, para poder parar a qualquer hora.
 
 **📊 Retrato medido no repositório em 08/12 (não estimado):**
 | O quê | Pronto | Falta |
