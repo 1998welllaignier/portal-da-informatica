@@ -9,6 +9,25 @@
 **Situação:** o professor **encerrou as aulas de Informática de 2026** (decisão dele, início de dezembro); ele segue trabalhando até o fim do calendário (Conselho de Classe 14/12, formatura do 9º 15/12). **Férias = organizar o portal e preparar 2027**, "sem muita pressa, porém sem parar" (🔁 rotina no topo do `AGENTS.md`). Como não há aula, **o que precisa de teste ao vivo vai para `docs/TESTES-AO-VIVO.md`** e é conferido no começo de 2027 (ou quando ele quiser).
 **📥 Ideias novas** chegam primeiro na caixa de ideias (doc do Claude "📥 Caixa de ideias — Portal da Informática", https://claude.ai/artifact/8rnfEq4s8TyrSrFecoFcHc). Ao trazer uma ideia para cá, marque lá "✅ levada para o plano em [data]".
 
+### 🚀 MUTIRÃO 2027 (proposta de 08/12/2026, noite; ⏳ começa com o sim do professor)
+Pedido dele: aproveitar o limite semanal do Claude até quinta, 10/12, e tirar do papel as funções do portal e o material de 2027.
+
+**📊 Retrato medido no repositório em 08/12 (não estimado):**
+| O quê | Pronto | Falta |
+|---|---|---|
+| Apostilas interativas 2027 (4 séries × 4 bimestres) | 128 de 128 missões, com 👣 Trilha, prova, recuperação e roteiro; `verificar_modelo.js`: 0 erro | revisão do professor; 53 respostas que o `verificar_autonomia.js` pede para conferir |
+| BNCC Computação | as 42 habilidades do 6º ao 9º têm missão; 128 de 128 missões com código no roteiro | conferir cada código com o texto oficial (em 30/11 dois códigos da aula de IA do 6º estavam trocados) |
+| 🎬 Vídeos das missões | 5 no ar (6º 1º bim M1–M3; 7º 1º bim M1–M2) | 123. Há pasta com falas e cenas para 77 missões (1º e 2º bim inteiros e 13 do 3º), quase todas anteriores ao padrão de 30/11; 51 não têm nada |
+| 🎨 Cenas de abertura | 42 | 85 (+ 1 que fica só com a foto real); pausadas pelo professor |
+| 📘 Guia do professor 2027 | nenhum encontrado no repositório | 16 (um por série e bimestre) |
+
+Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 min dariam perto de US$ 14. O gargalo é desenhar, montar e conferir, não a voz.
+
+**🛤️ Três trilhas em paralelo, sem dividir arquivos:**
+- **A · 🎬 Vídeos (🏭 Produção 2.0, computador de casa):** os 27 que faltam do 1º bimestre, na ordem da aula. Roteiros em lote → vozes em lote → montagem um a um com o verificador. Medir tempo e limite do primeiro antes de seguir.
+- **B · 📚 Materiais (nuvem):** por bimestre, do 1º ao 4º: código × texto oficial da BNCC, 53 respostas, português, fatos; depois os 16 guias. Gabarito de prova nunca vai para o repositório público.
+- **C · 🛠️ Portal (nuvem):** a 🛠️ Fila do portal, do item 3 em diante. Uma conversa só mexe no código.
+
 ### ⏳ Esperando o professor (decisões; nada disso anda sem o sim dele)
 1. 🎬 **6º 2027 M2 refeito em animação de código:** comparar o antes × depois (Downloads › "VER 03-12 - Antes x Depois COMPLETO 6o ano M2") e dizer se troca (aí a 🎨 Estudo de Animação sobe no YouTube e liga no portal).
 2. 🖥️ **Monte o PC** (jogo cooperativo da Praça, branch `jogo-monte-o-pc-claude`): ver os prints e decidir quando fazer o teste ao vivo.
