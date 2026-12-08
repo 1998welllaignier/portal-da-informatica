@@ -245,7 +245,7 @@
   P.docProva = (turma, pid) => P.ehLegado(pid) ? "prova_" + turma : "prova_" + turma + "_" + (pid || P.periodoAtual());   // config da prova do bimestre
   P.carregarPeriodo = async () => {
     if (P._periodoLido) return; P._periodoLido = true;
-    try { if (P.nuvem && P.nuvem.pronto) { const g = await Promise.race([P.nuvem.db().collection("config").doc("geral").get(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 4000))]); if (g.exists && g.data().periodo) P._periodo = g.data().periodo; } } catch (e) {}
+    try { if (P.nuvem && P.nuvem.pronto) { const g = await Promise.race([P.nuvem.db().collection("config").doc("geral").get(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 4000))]); if (P.ajustes) P.ajustes.aplicar(g.exists ? g.data() : {}); if (g.exists && g.data().periodo) P._periodo = g.data().periodo; } } catch (e) {}
   };
   const serie = id => cat().series.find(s => s.id === id);
   const turma = id => { for (const s of cat().series) { const t = s.turmas.find(x => x.id === id); if (t) return { ...t, serie: s }; } return null; };
@@ -603,7 +603,7 @@
      cada tarefa do Básico vale de 0 a 100%: de primeira = 100%; cada erro antes de acertar tira 25% (nas tarefas grandes, com
      muitos itens, o desconto é dividido: 1 "erro que conta" a cada 4 itens); quem terminou com a resposta/ajuda fica com 25%
      (mínimo para quem concluiu). O visto sai quando a MÉDIA do Básico chega a 70% (👣 Trilha: 50%). Refazer vale a melhor. */
-  const LIMIAR_DOMINIO = 0.7, LIMIAR_DOMINIO_TRILHA = 0.5;
+  const limiarDominio = trilha => P.ajustes.v(trilha ? "vistoTrilha" : "visto") / 100;   // 🎛️ padrão ⭐ 70% e 50%: ⚙️ Configurar › Ajustes da aula (08/12/2026)
   function itensDe(at) { const n = (at.perguntas || at.itens || at.pares || at.passos || at.frases || at.palavras || []).length; const t = String(at.texto || at.frase || at.alvo || "").length; return Math.max(n, at.tipo === "teclado" ? Math.round(t / 25) : 0, 1); }
   function pontoAt(at, st) {
     if (!st) return 0; let p = 0;
@@ -628,7 +628,7 @@
       });
     });
     const feito = !!(res.basico[1] && res.basico[0] === res.basico[1]);
-    if (dominio && res.basico[1] && mid !== "rv" && mid !== "rc") { res.aprov = soma / res.basico[1]; res.limiar = ap.trilha ? LIMIAR_DOMINIO_TRILHA : LIMIAR_DOMINIO; res.basicoOk = feito && res.aprov >= res.limiar - 1e-9; }
+    if (dominio && res.basico[1] && mid !== "rv" && mid !== "rc") { res.aprov = soma / res.basico[1]; res.limiar = limiarDominio(ap.trilha); res.basicoOk = feito && res.aprov >= res.limiar - 1e-9; }
     else res.basicoOk = feito;
     return res;
   }
@@ -1637,6 +1637,7 @@
     // 🎟️ visitante de outra série (04/12/2026, P1): a apostila da aula que ele está visitando hoje também abre
     let naAulaV = false; if (s.serie !== a.serie && !naAulaAG && P.trava) { const hV = await P.trava.hoje(s).catch(() => null); naAulaV = !!(hV && (hV.aid === aid || hV.aid === a.base)); }
     if (s.serie !== a.serie && (s.serie !== "5" || P.agEh(s)) && !naAulaAG && !naAulaV) { toast("Esta apostila é de outra série."); location.hash = "#/apostilas"; return; }   // 🎒 o 5º ano faz a apostila da turma em que está assistindo à aula (25/11/2026); nos Agregados, só a da série dele
+    if (s.nuvem && P.ajustes) await P.ajustes.carregar();   // 🎛️ pesos do placar e visto escolhidos no painel
     await carregar(aid);
     await restaurarNuvem(aid);
     // 🎒 Agregados: uma missão por vez (a que começou e ainda não terminou o Básico)

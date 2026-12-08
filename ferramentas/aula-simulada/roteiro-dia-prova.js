@@ -6,7 +6,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
     ex["prof/diario/turmas/" + t + "/aulas/" + d] = { presencas: { ["x" + t]: "P" }, missaoHoje: { mid: "m1" }, encontro: "Missão 1" }; });
   await T.semear(ex);
   const R = {};
-  const pr = await T.professor(b, "#/painel"); await pr.waitForTimeout(2000);
+  const pr = await T.professor(b, "#/painel"); await pr.clock.setFixedTime(new Date("2026-12-01T18:00:00")); await pr.waitForTimeout(2000);   // relógio fixo (08/12/2026): o teste não depende do dia em que roda
   const abrir = async t => { await pr.goto(T.BASE + "/#/painel/prova/" + t); await pr.waitForTimeout(3500); };
   const dia = () => pr.locator(".pp-dia-prova").innerText().catch(() => "");
   const mudar = async (v, todas, botao) => { await pr.locator(".pp-mudar-prova").evaluate(e => e.open = true); await pr.locator("#pv-dia").fill(v);

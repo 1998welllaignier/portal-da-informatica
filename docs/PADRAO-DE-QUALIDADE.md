@@ -1089,3 +1089,10 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **A de dentro da leitura serve para a leitura** (🎡 Sortear quem lê: duelo, maestra/maestro, pontos de leitor).
 - **A das 🧰 Ferramentas é simplesmente a roleta**, para qualquer coisa: "O escolhido foi… / A escolhida foi…" no painel, no projetor e na tela de todos. Sem frase para escolher: o professor diz na hora o que quer. Sem duelo e sem pontos.
 - Cada uma tem a sua lista do dia (`ja` e `jaGeral` em `config/roleta_<turma>`): ninguém repete até todos saírem, e uma não mexe na vez da outra. Funciona com a Aula ao vivo aberta (⬇ Ir ao painel).
+
+## 🎛️ Ajustes da aula (08/12/2026; os itens 🔴 da varredura de controles)
+- **Valor que vale em todas as turmas** (pontos, tempos, mínimos, liga/desliga) mora em **⚙️ Configurar › 🎛️ Ajustes da aula**, numa gaveta com resumo do que está escolhido, ajuda curta e ⭐ no padrão; ↩️ volta tudo ao padrão.
+- **Nunca pôr um valor desses fixo no código:** acrescente o item na lista `G` de `js/ajustes.js` e leia com `P.ajustes.v("chave")` na hora de usar. Valor fora da lista = padrão ⭐ (nunca quebra a aula).
+- Registro único: `config/geral.ajustes`. Quem já lê `config/geral` chama `P.ajustes.aplicar(dados)`: nenhuma leitura a mais no Firebase.
+- 🏆 A missão completa vale sempre 1000: o ajuste do placar muda o **peso** de cada tarefa, nunca o total nem a nota do bimestre.
+- 🎯 O visto com domínio só vale nas apostilas em espiral (2027); visto ganho não se perde no Diário.

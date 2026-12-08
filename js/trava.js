@@ -35,14 +35,14 @@
   async function cfg(id, ttl) {
     const c = cache[id]; if (c && Date.now() - c.t < (ttl || 60000)) return c.v;
     let v = {};
-    try { const sn = await N().db().collection("config").doc(id).get(); v = sn.exists ? sn.data() : {}; } catch (e) { v = {}; }
+    try { const sn = await N().db().collection("config").doc(id).get(); v = sn.exists ? sn.data() : {}; if (id === "geral") P.ajustes.aplicar(v); } catch (e) { v = {}; }
     cache[id] = { t: Date.now(), v }; return v;
   }
   // 🎒 o aluno do 5º ano avisa ao painel em qual aula está hoje (progresso/<aluno>_visita), para aparecer no painel daquela turma
   const visitou = {};
   function visita(s, tAula, d) { (s.alunoIds || []).forEach((id, i) => { const k = id + tAula + d; if (visitou[k]) return; visitou[k] = 1;
     try { N().app(i).db.collection("progresso").doc(id + "_visita").set({ alunoId: id, turma: s.turma, tipo: "visita", dia: d, aulaTurma: tAula, em: Date.now() }, { merge: true }).catch(() => { visitou[k] = 0; }); } catch (e) {} }); }
-  const tol = () => (P.catalogo.toleranciaTarefas || 15) * 60000;
+  const tol = () => P.ajustes.tolMs();   // 🎛️ ⚙️ Configurar › Ajustes da aula (08/12/2026)
   const dur = () => (P.catalogo.duracaoAula || 75) * 60000;
   function noHorario(t, ms) {
     if (!t || !t.aula) return true;
@@ -59,7 +59,7 @@
     return `${DIAS[t.aula.dia]}, das ${hm(H, M)} às ${hm(fim.getHours(), fim.getMinutes())}`;
   }
   P.trava = {
-    noHorario, horarioTxt, limpar() { Object.keys(cache).forEach(k => delete cache[k]); },
+    noHorario, horarioTxt, geral: () => cfg("geral"), limpar() { Object.keys(cache).forEach(k => delete cache[k]); },
     /* 🏠 estudo em casa: progresso/<alunoId>_casa = { sessoes: { dia: início }, videos: { mid: quando } } */
     casaLivreEh(lib, ids) { const ano = String(new Date().getFullYear()); return !!(ids && ids.length && ids.every(id => String((lib.casaLivre || {})[id] || "") === ano)); },
     async casaLivre(s) { const lib = await cfg("liberar_" + s.turma); return this.casaLivreEh(lib, s.alunoIds || []); },
@@ -209,7 +209,7 @@
         if (h.espera && !h.largadaEm) return { aberta: false, espera: true, hoje: h };
         // ⏰ fim automático (14/11/2026): sem o 🏁 Finalizar, as tarefas fecham sozinhas no fim do horário da aula
         //    (+ tolerância). Aula iniciada fora do horário (reposição) dura o tempo de uma aula a partir do início.
-        const t0 = P.turma(tAula), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.catalogo.duracaoAula || 75) * 60000, tl = (P.catalogo.toleranciaTarefas || 15) * 60000;
+        const t0 = P.turma(tAula), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.catalogo.duracaoAula || 75) * 60000, tl = tol();
         let fim = (h.iniciadaEm || ms) + dur + tl;
         if (t && t.aula && t.aula.ini && noHorario(t, h.iniciadaEm || ms)) { const d = new Date(h.iniciadaEm || ms), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M, 0, 0); fim = d.getTime() + dur + tl; }
         if (ms > fim) return { aberta: false, encerrada: true };

@@ -248,7 +248,7 @@
         <div class="av-topo"><h1>🧍 Monte o seu avatar${nome ? `, <span>${esc(nome)}</span>` : ""}!</h1>
           <div class="av-tempo">⏱️ <span class="av-s" id="av-s">${segundos}</span>s<i><b class="av-b" id="av-b"></b></i></div></div>
         <div class="av-tempo av-tempo-flut" aria-hidden="true">⏱️ <span class="av-s">${segundos}</span>s<i><b class="av-b"></b></i></div>
-        <div class="av-dupla">${espera ? `🚦 <b>Sala de espera:</b> monte o seu avatar com calma, até o professor dar a 🏁 largada. ${anterior ? "Se você não mexer em nada, fica com o avatar da última vez." : "Se você não montar, o portal sorteia um avatar com o uniforme de Curionópolis."} Ao salvar pela primeira vez hoje, você ganha <b>+10 pontos</b>. <b>🔒 Depois da largada, o avatar não muda durante a aula.</b>` : dupla ? `👥 <b>Atividade em dupla: vez ${dupla.vez} de 2.</b> ${dupla.vez === 1 ? `Primeiro ${esc(nome)} monta o avatar; depois é a vez de <b>${esc(dupla.outro)}</b>.` : `Agora é a vez de <b>${esc(nome)}</b>.`} Cada um tem <b>${tempoTxt(segundos)}</b>.` : `⏱️ Você tem <b>${tempoTxt(segundos)}</b> para montar o seu avatar.`}
+        <div class="av-dupla">${espera ? `🚦 <b>Sala de espera:</b> monte o seu avatar com calma, até o professor dar a 🏁 largada. ${anterior ? "Se você não mexer em nada, fica com o avatar da última vez." : "Se você não montar, o portal sorteia um avatar com o uniforme de Curionópolis."} ${P.ajustes.v("avatarPt") ? `Ao salvar pela primeira vez hoje, você ganha <b>+${P.ajustes.v("avatarPt")} pontos</b>.` : ""} <b>🔒 Depois da largada, o avatar não muda durante a aula.</b>` : dupla ? `👥 <b>Atividade em dupla: vez ${dupla.vez} de 2.</b> ${dupla.vez === 1 ? `Primeiro ${esc(nome)} monta o avatar; depois é a vez de <b>${esc(dupla.outro)}</b>.` : `Agora é a vez de <b>${esc(nome)}</b>.`} Cada um tem <b>${tempoTxt(segundos)}</b>.` : `⏱️ Você tem <b>${tempoTxt(segundos)}</b> para montar o seu avatar.`}
           <span class="av-nao-espera">${`Se o tempo acabar${dupla && dupla.vez === 1 ? " (aí passa para o colega)" : ""}, o portal <b>salva sozinho o que você já escolheu</b>, do jeitinho que estiver.`} ${anterior ? "Se você não mexer em nada, entra com o avatar da última vez." : "Se você não escolher nada, o portal sorteia masculino ou feminino, pele e cabelo, e você entra com o uniforme de Curionópolis."}
           <b>🔒 Depois de entrar, o avatar não muda durante a aula.</b></span></div>
         ${P.temaAcessorio && P.temaAcessorio() ? (([ic, nome, alt]) => `<div class="av-tema">${ic} <b>${esc(((P.temaNome && P.temaNome(P.tema)) || "Data comemorativa").replace(/!*$/, "!"))}</b> Quem fica sem ${alt} ganha o <b>${nome}</b> automaticamente. Se você escolher ${alt}, fica o que você escolheu. Quando a data acabar, o enfeite sai sozinho. <button type="button" class="btn btn-sec btn-peq" id="av-enf">${ic} Tirar o ${nome}</button></div>`)(P.temaAcessorio()) : ""}
@@ -391,7 +391,7 @@
   }
 
   /* ======================= 🏆 PONTOS ======================= */
-  const BASE = { pratica: 60, basico: 100, desafio: 150, turbo: 200, lembra: 50, onde: 60, fechar: 60, chefao: 200 }, BONUS = 300, XP_BONUS = 150;
+  const BASE0 = { lembra: 50, onde: 60, fechar: 60, chefao: 200 }, baseDe = id => P.ajustes.pesos()[id] || BASE0[id], BONUS = 300, XP_BONUS = 150;
   /* 🌀 modelo em espiral: ♾️ Laboratório sem fim e 🃏 página do álbum completa (+50).
      26/11/2026: o laboratório guarda o próprio XP (lab.xp: sem teto, com combo e voltas; na Trilha até +150).
      Antes era +10 por acerto até +150: quem ainda não tem lab.xp continua com essa conta. */
@@ -440,7 +440,7 @@
     if (!P.montarMissao || !P.conteudo[aid]) return z;
     let mm; try { mm = P.montarMissao(aid, mid); } catch (e) { return z; }
     let max = 0, raw = 0;
-    mm.pages.forEach(pg => { const base = BASE[pg.id]; if (!base) return;
+    mm.pages.forEach(pg => { const base = baseDe(pg.id); if (!base) return;
       (pg.atividades || []).forEach(at => { const T = (P.tipos || {})[at.tipo] || {}; if (T.semStatus || at.opcional) return;
         max += base; const st = (atv || {})[at.id]; if (!st || !st.status) return; raw += base * fator(st); }); });
     z.tarefas = max ? Math.round(1000 * raw / max) : 0; z.bonus = bonusDe(mm, atv).xp; z.sequencia = sequencia(atv).bonus;
@@ -453,7 +453,7 @@
     if (!P.montarMissao || !P.conteudo[aid]) return 0;
     let mm; try { mm = P.montarMissao(aid, mid); } catch (e) { return 0; }
     let max = 0, raw = 0;
-    mm.pages.forEach(pg => { const base = BASE[pg.id]; if (!base) return;
+    mm.pages.forEach(pg => { const base = baseDe(pg.id); if (!base) return;
       (pg.atividades || []).forEach(at => { const T = (P.tipos || {})[at.tipo] || {}; if (T.semStatus || at.opcional) return;
         max += base; const st = (atv || {})[at.id]; if (!st || !st.status) return;
         raw += base * fator(st); }); });
@@ -480,7 +480,7 @@
     const porId = {}; alunos.forEach(a => { porId[a.id] = a; });
     const ent = {}, av = {}; prog.forEach(p => { if (p.tipo === "entrada" && p.dias && p.dias[hoje]) ent[p.alunoId] = p.dias[hoje]; if (p.tipo === "avatar") av[p.alunoId] = p.avatar; });
     // 🚦 Sala de espera (20/11/2026): quem entra cedo e espera no lugar sai na frente (aquecimento sem teto desde 28/11/2026 + avatar 10)
-    const esp = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === hoje) esp[p.alunoId] = (p.pontos || 0) + Math.min(10, p.avatarBonus || 0); });
+    const esp = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === hoje) esp[p.alunoId] = (p.pontos || 0) + Math.min(20, p.avatarBonus || 0); });
     const docs = {}; prog.forEach(p => { if (p.mid === mid && p.dias && p.dias[hoje] && porId[p.alunoId]) { const o = docs[p.alunoId]; if (!o || (p.atualizado || 0) > (o.atualizado || 0)) docs[p.alunoId] = p; } });
     const B = bonusHoje(hoje);
     const vistos = new Set(), out = [];

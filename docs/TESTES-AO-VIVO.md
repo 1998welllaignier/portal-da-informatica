@@ -9,3 +9,4 @@ Regra do professor (07/12/2026): o que passou na regressão segue para o ar e o 
 | 07/12/2026 (20261207e) | ❔ Pergunta das aulas sem registro | Abrir o painel depois de uma aula em que alunos entraram: essa aula não pode ser perguntada | ⏳ |
 | 07/12/2026 (20261207f) | 🎡 Roleta para qualquer coisa | Com alunos no portal: 🧰 Ferramentas › 🎡 Roleta › Girar. Aparece "O escolhido foi…" em todas as telas. Depois, na leitura, quem saiu nela ainda pode ser sorteado para ler | ⏳ |
 | 07/12/2026 (20261207f) | 🎤 Um botão só na Sala de espera | 🎤 Abrir a Aula ao vivo › começar pelo vídeo ou pela leitura, com 1 e com 2 telas | ⏳ |
+| 08/12/2026 (20261208a) | 🎛️ Ajustes da aula | ⚙️ Configurar › 🎛️ Ajustes da aula: pôr “Cada acerto nos jogos” em +10, entrar com o aluno de teste na sala de espera e ver “+10 por acerto”; desligar as vinhetas e começar o vídeo (começa direto); depois ↩️ Voltar tudo ao padrão | ⏳ |

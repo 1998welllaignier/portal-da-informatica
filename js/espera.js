@@ -36,7 +36,7 @@
     vid: (c, serie) => { c = P.avisoSemana.cfg(c); const v = String(serie) === "9" && c.vid9 ? c.vid9 : c.vid; return /^[\w-]{11}$/.test(v || "") ? v : ""; }
   };
   const hoje = () => N().hoje();
-  const TETO = Infinity, PONTO = 5, BONUS_AVATAR = 10;   // ♾️ sem teto desde 28/11/2026
+  const TETO = Infinity, ponto = () => P.ajustes.v("jogoPt"), bonusAvatar = () => P.ajustes.v("avatarPt");   // 🎛️ ⭐ 5 e 10 (⚙️ Configurar › Ajustes da aula) · ♾️ sem teto desde 28/11/2026
   const sorteio = n => Math.floor(Math.random() * n);
   const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = sorteio(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -51,7 +51,7 @@
      da turma em que assiste à aula. Antes, só a turma do cadastro era olhada, e ele ficava de fora (ia direto às apostilas). */
   async function calcular(s) {
     const db = N().app(0).db;
-    const [g, lib] = await Promise.all([db.collection("config").doc("geral").get().then(x => x.exists ? x.data() : {}).catch(() => ({})),
+    const [g, lib] = await Promise.all([db.collection("config").doc("geral").get().then(x => P.ajustes.aplicar(x.exists ? x.data() : {})).catch(() => ({})),
       db.collection("config").doc("liberar_" + s.turma).get().then(x => x.exists ? x.data() : {}).catch(() => ({}))]);
     if (g.modoAula === false || g.salaEspera === false) return null;
     if (P.trava && await P.trava.casaEh(s).catch(() => false)) return null;      // 🏠 em casa não tem sala de espera
@@ -127,7 +127,7 @@
     const recentes = { palavra: [], arquivo: [], tecla: [] };
     const novo = (lista, chave, n) => { let x, k = 0; do { x = lista[sorteio(lista.length)]; k++; } while (recentes[chave].includes(x) && k < 50); recentes[chave].push(x); if (recentes[chave].length > n) recentes[chave].shift(); return x; };
     const proximo = () => { parar(); const op = Object.keys(JOGOS).filter(k => k !== tipo); tipo = op[sorteio(op.length)]; feitos = 0; montar(); };
-    const acertou = (el) => { feitos++; ganhar(PONTO, el); if (feitos >= RODADA) { setTimeout(() => { if (box.isConnected) { box.querySelector(".es-jogo").innerHTML = `<p class="es-troca">✨ Muito bem! Próximo jogo…</p>`; setTimeout(() => box.isConnected && proximo(), 900); } }, 350); return true; } return false; };
+    const acertou = (el) => { feitos++; ganhar(ponto(), el); if (feitos >= RODADA) { setTimeout(() => { if (box.isConnected) { box.querySelector(".es-jogo").innerHTML = `<p class="es-troca">✨ Muito bem! Próximo jogo…</p>`; setTimeout(() => box.isConnected && proximo(), 900); } }, 350); return true; } return false; };
     function montar() {
       const J = JOGOS[tipo];
       box.innerHTML = `<div class="es-jogo-topo"><h3>${J.nome}</h3><span class="es-rod">${"●".repeat(feitos)}${"○".repeat(RODADA - feitos)}</span><button type="button" class="btn btn-sec btn-peq" data-es="trocar">🔀 Trocar de jogo</button></div>
@@ -307,7 +307,7 @@
           <div class="es-pedestal"><div class="es-raios" aria-hidden="true"></div><div class="es-avs${ids.length > 1 ? " dupla" : ""}"></div><div class="es-base" aria-hidden="true"></div></div>
           <div class="es-nome">${nomes.map(esc).join(" & ")}</div>
           <div class="es-conq" hidden></div>
-          <button type="button" class="es-card es-skin" data-op="avatar"><span class="es-card-ic">🎨</span><b>Trocar meu visual</b><small>${bonus ? "✅ bônus já ganho hoje" : `<i class="es-vale">+${BONUS_AVATAR} pontos</i> ao salvar`}</small></button>
+          <button type="button" class="es-card es-skin" data-op="avatar"><span class="es-card-ic">🎨</span><b>Trocar meu visual</b><small>${bonus ? "✅ bônus já ganho hoje" : bonusAvatar() ? `<i class="es-vale">+${bonusAvatar()} pontos</i> ao salvar` : "deixe do seu jeito"}</small></button>
         </aside>
         <div class="es-dir">
           <p class="es-aviso-semana" role="status" hidden></p>
@@ -320,7 +320,7 @@
           <p class="es-status" aria-live="polite">${h.antes || !valendo(h) ? "⏳ Esperando o professor iniciar a aula…" : "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"}</p>
           <div class="es-bloco es-jornada" hidden><span class="es-selo azul">Sua jornada</span><div class="es-trilha"></div></div>
           <div class="es-cards">
-            <button type="button" class="es-card c-jogos" data-op="jogos"><span class="es-card-ic">🎮</span><b>Jogos de aquecimento</b><small><i class="es-vale">+${PONTO} por acerto</i> sem limite!</small></button>
+            <button type="button" class="es-card c-jogos" data-op="jogos"><span class="es-card-ic">🎮</span><b>Jogos de aquecimento</b><small><i class="es-vale">+${ponto()} por acerto</i> sem limite!</small></button>
             <button type="button" class="es-card c-espiar" data-op="espiar"><span class="es-card-ic">👀</span><b>Espiar a missão</b><small>o que vamos aprender</small></button>
             <button type="button" class="es-card c-sabia" data-op="sabia"><span class="es-card-ic">💡</span><b>Você sabia?</b><small>curiosidades de informática</small></button>
             <button type="button" class="es-card c-praca" data-op="praca" hidden><span class="es-card-ic">🎲</span><b>Praça das Mesas</b><small>jogue com os colegas · <i class="es-vale">vale pontos</i></small></button>
@@ -419,10 +419,10 @@
         }
       }
       emAvatar = false;
-      if (!bonus) { bonus = BONUS_AVATAR; pintar(); gravar(); P.toast && P.toast(`🧑‍🎨 Avatar salvo! +${BONUS_AVATAR} pontos.`); }
+      if (!bonus && bonusAvatar()) { bonus = bonusAvatar(); pintar(); gravar(); P.toast && P.toast(`🧑‍🎨 Avatar salvo! +${bonus} pontos.`); } else if (!bonus) P.toast && P.toast("🧑‍🎨 Avatar salvo!");
       if (largou || !el.isConnected) return;
       el.querySelector(".es-cards").hidden = false;
-      el.querySelector('[data-op="avatar"] small').textContent = "✅ bônus já ganho hoje";
+      el.querySelector('[data-op="avatar"] small').textContent = bonus ? "✅ bônus já ganho hoje" : "deixe do seu jeito";
       palco.hidden = true; palco.innerHTML = ""; el.querySelectorAll(".es-card").forEach(b => b.classList.remove("on"));
     }
 
@@ -613,7 +613,7 @@
       if (!h.espera) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🎲 <b>Praça das Mesas · ${esc(rotulo)}</b></p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
       if (h.largadaEm) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🏁 <b>Largada dada às ${fmt(h.largadaEm)}.</b> As tarefas estão abertas para a turma.</p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
       const ent = new Set(prog.filter(p => p.tipo === "entrada" && p.dias && p.dias[d]).map(p => p.alunoId));
-      const pe = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === d) pe[p.alunoId] = Math.min(TETO, p.pontos || 0) + Math.min(BONUS_AVATAR, p.avatarBonus || 0); });
+      const pe = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === d) pe[p.alunoId] = Math.min(TETO, p.pontos || 0) + Math.min(20, p.avatarBonus || 0); });
       const tirados = P.foraAula ? P.foraAula.ids(t.id) : new Set(), tirar = P.foraAula && P.foraAula.cfg().liga !== false;   // 🚪 tirados da aula (03/12/2026)
       const dentro = alunos.filter(a => ent.has(a.id) && !tirados.has(a.id)), fora = alunos.filter(a => !ent.has(a.id) && !a.casa && !tirados.has(a.id));
       const vid = (() => { const v = ((P.videosMissao || {})[ap.base || ap.id] || {})[h.mid]; const l = (Array.isArray(v) ? v : [v]).filter(x => x && /^[\w-]{11}$/.test(x.id || x)); return l.length ? (l[0].id || l[0]) : null; })();
@@ -631,7 +631,7 @@
         ${btVis()}${P.foraAula && (tirados.size || tirar) ? P.foraAula.bloco(t.id) : ""}
         ${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
           return `${gavetaAviso()}${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>🌳 Jogos de sozinho (Banquinho): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
-            <p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
+            <p class="ajuda">Pontos, quantos jogos por dia e 🙈 esconder um jogo: <a href="#/painel/ajustes">⚙️ Configurar › 🎛️ Ajustes da aula</a>.</p><p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
             <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>${gavetasPraca()}`; })()}
         <div class="es-prof-acao">${P.aulaAoVivo ? `${(geral.statusAula || {}).repetidos === true ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : `<button type="button" class="btn btn-grande es-aovivo" data-m="palco" data-fh="aovivo" title="Vídeo, leitura e largada ficam lá dentro">🎤 Abrir a Aula ao vivo</button>`}` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>
           <p class="ajuda">Na 🎤 Aula ao vivo, comece pelo 🎬 vídeo ou pela 📖 leitura: aparecem em todas as telas ao mesmo tempo; ao fechar, todos voltam para cá. A 🏁 largada abre as tarefas para todos juntos (cada um no seu ritmo). Quem chegar depois da largada entra direto na missão.</p></div>`;

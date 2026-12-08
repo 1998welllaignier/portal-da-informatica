@@ -30,7 +30,9 @@
   const L = () => P.leitura;
   const semTags = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-  const W = 1280, H = 720, XP_LEITOR = 10, XP_PERGUNTA = 5, VELHO = 3 * 60 * 1000;
+  const W = 1280, H = 720, VELHO = 3 * 60 * 1000;
+  // 🎛️ pontos escolhidos no painel (⭐ 10 e 5). Ao revelar, o valor vai junto na pergunta (d.perg.pts): todas as telas mostram o que foi somado
+  const ptLer = () => P.ajustes.v("lerPt"), ptPerg = () => P.ajustes.v("pergPt"), ptDe = d => (d.perg && d.perg.pts) || 5;
   const BC = "BroadcastChannel" in window ? new BroadcastChannel("portal-palco") : null;
   const nomeCurto = n => String(n || "").split(" ").filter(Boolean).slice(0, 2).join(" ");
   const ms = v => v == null ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : (v.seconds || 0) * 1000;
@@ -136,7 +138,7 @@
       const acertou = resp != null && resp === sl.iCerta;
       const linha = x => { const naProva = x.caiu && x.marcou === sl.certa;
         if (rv) { if (resp == null) return `<p class="pc-meu sem">⏰ Você não respondeu a tempo. Veja a explicação 👇</p>`;
-          if (acertou) return x.caiu && naProva ? `<p class="pc-meu ok">🏆 Parabéns, você acertou de novo! <b>+${XP_PERGUNTA} XP</b></p>` : x.caiu ? `<p class="pc-meu ok">🎉 Viu? Com um pouquinho mais de atenção, você acertou! <b>+${XP_PERGUNTA} XP</b></p>` : `<p class="pc-meu ok">✅ Você acertou! <b>+${XP_PERGUNTA} XP</b></p>`;
+          if (acertou) return x.caiu && naProva ? `<p class="pc-meu ok">🏆 Parabéns, você acertou de novo! <b>+${ptDe(d)} XP</b></p>` : x.caiu ? `<p class="pc-meu ok">🎉 Viu? Com um pouquinho mais de atenção, você acertou! <b>+${ptDe(d)} XP</b></p>` : `<p class="pc-meu ok">✅ Você acertou! <b>+${ptDe(d)} XP</b></p>`;
           return `<p class="pc-meu no">🔎 Um pouquinho mais de atenção: veja a explicação 👇</p>`; }
         return !x.caiu ? `<p class="pc-meu sem">👀 Esta questão não caiu na sua prova.</p>` : x.marcou == null ? `<p class="pc-meu sem">⬜ Você deixou em branco na prova.</p>`
           : naProva ? `<p class="pc-meu ok">✅ Na prova, você acertou esta!</p>` : `<p class="pc-meu no">❌ Na prova, você marcou: <b>${esc(x.marcou)}</b></p>`; };
@@ -172,7 +174,7 @@
       const ops = q.ops.map((o, k) => `<button type="button" class="pc-op${rev && k === q.certa ? " certa" : ""}${rev && minha === k && k !== q.certa ? " errada" : ""}${minha === k ? " minha" : ""}" data-op="${k}" ${quem !== "aluno" || rev || minha != null ? "disabled" : ""}><span>${"ABC"[k]}</span>${esc(o)}</button>`).join("");
       let rodape = "";
       if (rev) { const lst = (t, arr, cls) => `<div class="pc-res ${cls}"><b>${t} (${arr.length})</b><p>${arr.length ? arr.map(n => `<span>${esc(n)}</span>`).join("") : "<i>ninguém</i>"}</p></div>`;
-        rodape = `${quem === "aluno" && minha != null ? `<p class="pc-meu ${minha === q.certa ? "ok" : "no"}">${minha === q.certa ? `✅ Você acertou! <b>+${XP_PERGUNTA} XP</b>` : "❌ Não foi dessa vez: veja a certa em verde"}</p>` : quem === "aluno" ? `<p class="pc-meu no">⏰ Você não respondeu a tempo</p>` : ""}
+        rodape = `${quem === "aluno" && minha != null ? `<p class="pc-meu ${minha === q.certa ? "ok" : "no"}">${minha === q.certa ? `✅ Você acertou! <b>+${ptDe(d)} XP</b>` : "❌ Não foi dessa vez: veja a certa em verde"}</p>` : quem === "aluno" ? `<p class="pc-meu no">⏰ Você não respondeu a tempo</p>` : ""}
           <div class="pc-resultado">${lst("✅ Acertaram", g.acertaram || [], "ok")}${lst("❌ Erraram", g.erraram || [], "no")}${(g.semResp || []).length ? lst("⏰ Não responderam", g.semResp, "sem") : ""}</div>`; }
       else rodape = quem === "aluno" ? `<p class="pc-info">${minha != null ? "✔ Resposta enviada! Espere todos responderem…" : "👆 Toque na resposta certa"}</p>` : `<p class="pc-info">✋ Responderam: <b>${(g && g.resp) || 0}</b> de ${(g && g.total) || 0}</p>`;
       return `${cab(d, M)}<div class="pc-perg"><p class="pc-perg-faixa">🤔 PERGUNTA!</p><h2>${esc(q.q)}</h2><div class="pc-ops">${ops}</div>${rodape}</div>`;
@@ -530,8 +532,8 @@
       const sl = M.slides[d.slide]; if (!sl || sl.t !== "pergunta") return;
       const k = d.sessao + "_" + d.slide, on = online(), resp = {}; ctx.alunos.forEach(a => { const r = (((docP(a.id) || {}).resp) || {})[k]; if (r != null) resp[a.id] = r; });
       const ac = ctx.alunos.filter(a => resp[a.id] === sl.q.certa), er = ctx.alunos.filter(a => resp[a.id] != null && resp[a.id] !== sl.q.certa), sem = on.filter(a => resp[a.id] == null);
-      ac.forEach(a => { const meia = !!((((docP(a.id) || {}).hzMeia) || {})[k]); d.xp[a.id] = (d.xp[a.id] || 0) + (meia ? 3 : XP_PERGUNTA); });   // 🌟 Modo Helena: acertou a figura na 2ª tentativa = 3 XP
-      d.perg = { slide: d.slide, revelada: true, certa: sl.q.certa, resp: ac.length + er.length, total: on.length, acertaram: ac.map(a => nomeCurto(a.nome)), erraram: er.map(a => nomeCurto(a.nome)), semResp: sem.map(a => nomeCurto(a.nome)) };
+      ac.forEach(a => { const meia = !!((((docP(a.id) || {}).hzMeia) || {})[k]); d.xp[a.id] = (d.xp[a.id] || 0) + (meia ? Math.ceil(ptPerg() / 2) : ptPerg()); });   // 🌟 Modo Helena: acertou a figura na 2ª tentativa = metade (⭐ 3 XP)
+      d.perg = { slide: d.slide, revelada: true, pts: ptPerg(), certa: sl.q.certa, resp: ac.length + er.length, total: on.length, acertaram: ac.map(a => nomeCurto(a.nome)), erraram: er.map(a => nomeCurto(a.nome)), semResp: sem.map(a => nomeCurto(a.nome)) };
       d.perguntas[d.slide] = { termo: sl.q.termo, acertos: ac.length, resp: ac.length + er.length, quem: ac.map(a => a.id) };
       if (P.sons && P.sons.tandam) try { P.sons.tandam(); } catch (e) {}   // 🥁 "tan-dam!" curtinho (pedido do professor)
       salvar(); agendarAuto();
@@ -644,9 +646,9 @@
     function trocarCpN(k) { const L3 = [5, 10, 15, 20, 0], i = Math.max(0, Math.min(L3.length - 1, L3.indexOf(cpN()) + k)); try { localStorage.setItem("pc-cp-n", String(L3[i])); } catch (e) {} pintar(); }
     function revelarCp() { const sl = M.slides[d.slide]; if (!sl || sl.k !== "q") return;
       let ac = 0, n = 0;
-      if (d.cor && d.cor.rev) { const k = d.sessao + "_" + d.slide; ctx.alunos.forEach(a => { const r = (((docP(a.id) || {}).resp) || {})[k]; if (r == null) return; n++; if (r === sl.iCerta) { ac++; d.xp[a.id] = (d.xp[a.id] || 0) + XP_PERGUNTA; } });
+      if (d.cor && d.cor.rev) { const k = d.sessao + "_" + d.slide; ctx.alunos.forEach(a => { const r = (((docP(a.id) || {}).resp) || {})[k]; if (r == null) return; n++; if (r === sl.iCerta) { ac++; d.xp[a.id] = (d.xp[a.id] || 0) + ptPerg(); } });
         d.rounds = d.rounds || {}; d.rounds[sl.num] = n > 0 && ac / n > (sl.n ? sl.ac / sl.n : 0); }   // 🏆 a turma foi melhor do que na prova neste round
-      d.perg = { slide: d.slide, revelada: true, ac, n, resp: n, total: (d.perg && d.perg.total) || online().length };
+      d.perg = { slide: d.slide, revelada: true, pts: ptPerg(), ac, n, resp: n, total: (d.perg && d.perg.total) || online().length };
       if (P.sons && P.sons.tandam) try { P.sons.tandam(); } catch (e) {} salvar(); agendarAutoRv(); }
     let tRv = 0;
     function agendarAutoRv() { clearTimeout(tRv); if (!(M && M.cor) || !rvAuto() || d.momento !== "leitura" || pend) return; const sl = M.slides[d.slide], k = d.slide; if (!sl) return;
@@ -682,7 +684,7 @@
       if ((sl.t === "pergunta" || (sl.t === "cp" && sl.k === "q")) && !doisTelas && P.sons && P.sons.pergunta) try { P.sons.pergunta(); } catch (e) {}   // 🤔 som de atenção (com 2 telas, toca no projetor; 🧾 também na correção)
       d.leitor = sl.t === "trecho" ? (d.lidos[sl.i] || null) : d.leitor; d.leu = sl.t === "trecho" ? !!d.lidos[sl.i] : d.leu; if (sl.t !== "pergunta" || !(d.perg && d.perg.slide === d.slide)) { if (sl.t === "pergunta") d.perg = null; } salvar(); agendarAuto(); agendarAutoRv(); }
     function sortear(pular) { if (!ctx.roleta) return; ctx.roleta({ leitura: true, pular: pular ? pular.id : null, aoEscolher: (a, ex) => { d.leitor = { id: a.id, nome: a.nome }; if (ex && ex.maestra) d.leitor.maestra = ex.maestra; if (ex && ex.duelo && ex.duelo.pts) ex.duelo.perderam.forEach(id => { d.xp[id] = (d.xp[id] || 0) + ex.duelo.pts; });   /* 🎙️ quem perdeu o duelo ganha os pontos por jogar */ d.leu = false; salvar(); } }); }
-    function leu() { const sl = M.slides[d.slide]; if (!d.leitor || !sl) return; d.leu = true; d.lidos[sl.i] = d.leitor; d.xp[d.leitor.id] = (d.xp[d.leitor.id] || 0) + XP_LEITOR; const mae = d.leitor.maestra; if (mae && mae.id) d.xp[mae.id] = (d.xp[mae.id] || 0) + XP_LEITOR; salvar(); }   // 🌟 a maestra que escolheu ganha os mesmos pontos de quem leu
+    function leu() { const sl = M.slides[d.slide]; if (!d.leitor || !sl) return; d.leu = true; d.lidos[sl.i] = d.leitor; d.xp[d.leitor.id] = (d.xp[d.leitor.id] || 0) + ptLer(); const mae = d.leitor.maestra; if (mae && mae.id) d.xp[mae.id] = (d.xp[mae.id] || 0) + ptLer(); salvar(); }   // 🌟 a maestra que escolheu ganha os mesmos pontos de quem leu
     async function registrarLeitura() {   // 📒 no Diário (aula do dia) e no relatório da família, como antes
       if (!M || M.cor) return; const leitores = Object.entries(d.lidos).filter(([, x]) => x).map(([i, x]) => ({ id: x.id, nome: x.nome, trecho: +i + 1 }));
       if (!leitores.length && !Object.keys(d.perguntas).length) return;
@@ -815,7 +817,7 @@
       } else if (sl) {
         if (sl.t === "trecho") {
           if (!d.leitor) B.push(["pc-g pc-roxo", "🎡 Sortear quem lê", () => sortear()]);
-          else if (!d.leu) { B.push(["pc-g pc-verde", `✔ Leu! (+${XP_LEITOR} XP)`, leu]); B.push(["", "⏭ Pular (sortear outro)", () => { const a = d.leitor; d.leitor = null; salvar(); sortear(a); }]); }
+          else if (!d.leu) { B.push(["pc-g pc-verde", `✔ Leu! (+${ptLer()} XP)`, leu]); B.push(["", "⏭ Pular (sortear outro)", () => { const a = d.leitor; d.leitor = null; salvar(); sortear(a); }]); }
           else B.push(["pc-roxo", "🎡 Sortear outro leitor", () => { d.leitor = null; d.leu = false; salvar(); sortear(); }]);
         } else if (sl.t === "estacao") {
           if (sl.vid) B.push(["pc-g pc-verde", sl.m === "abertura" ? "🎬 Ver a abertura da viagem" : "🎬 Ver o vídeo da estação", () => { d.voltaSlide = d.slide + 1; ir("video", { vid: sl.vid, nome: sl.m === "abertura" ? "Trem da Revisão" : "Estação " + sl.m.toUpperCase() + " · " + sl.titulo }); }, "Quando o vídeo acabar, as perguntas da estação aparecem sozinhas"]);

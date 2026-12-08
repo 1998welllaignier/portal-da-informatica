@@ -147,7 +147,7 @@
     const g = await (P.nuvem.db().collection("config").doc("geral").get().then(d => d.exists ? d.data() : {}).catch(() => ({})));
     x.regras = Object.assign(A.regras(g), x.av.regras || {});
     const agora = P.trava.agora ? await P.trava.agora().catch(() => Date.now()) : Date.now();
-    const tol = (P.catalogo.toleranciaTarefas || 15) * 60000;
+    const tol = P.ajustes.tolMs();
     if (agora > x.av.fimMs + tol) { estado = null; faixa(null); return; }
     estado = x; faixa(x);
     const r = rotaMissao();

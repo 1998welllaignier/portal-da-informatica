@@ -66,7 +66,7 @@
   - 🧭 Como avaliar (Prova / Aula avaliativa / Só tarefas / Decidir depois) · 📝 Regras da aula avaliativa (gaveta)
   - 📽️ Modo prova (tela do projetor, música, +5 min, mostrar nota) · 📝 Ligar o Dia de prova · 📆 Mudar o dia da prova · ⚔️ Revanche · 🚂 Revisão rápida
   - Recuperação por aluno · 📝 Atividade de recuperação · 3 alternativas (🧩)
-- **⚙️ Configurar:** 📥 Importar alunos · 📅 Ano letivo e aulas (bimestre, "tarefas só depois de Iniciar", 📸 foto dos dados, ano novo) · 🎨 Tema (📚 Leitura obrigatória). As ⚙️ Regras do 📆 Remarcar ficam dentro da janela 📆 Remarcar (conferido em 02/12)
+- **⚙️ Configurar:** 📥 Importar alunos · 📅 Ano letivo e aulas (bimestre, "tarefas só depois de Iniciar", 📸 foto dos dados, ano novo) · 🎛️ Ajustes da aula (08/12/2026: pontos, jogos por dia, vinhetas, placar, visto, tolerância) · 🎨 Tema (📚 Leitura obrigatória). As ⚙️ Regras do 📆 Remarcar ficam dentro da janela 📆 Remarcar (conferido em 02/12)
 
 ---
 

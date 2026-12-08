@@ -31,7 +31,7 @@
   const ease = u => u * u * (3 - 2 * u), cl = u => Math.max(0, Math.min(1, u));
   let fonteOk = null;
   const fonte = () => fonteOk = fonteOk || (window.FontFace ? new FontFace("VT323", "url(css/fontes/VT323.ttf)").load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve());
-  const ligada = () => { try { return localStorage.getItem("portal:vinhetas") !== "0"; } catch (e) { return true; } };
+  const ligada = () => { if (!P.ajustes.v("vinhetas")) return false; try { return localStorage.getItem("portal:vinhetas") !== "0"; } catch (e) { return true; } };
 
   /* ---------- desenho (tela lógica 640 × 360; o canvas tem 1280 × 720) ---------- */
   /* ✨ efeitos da régua 5.7 (06/12/2026): parallax nas estrelas, easing com mola, mask reveal nos títulos, split text na fala,

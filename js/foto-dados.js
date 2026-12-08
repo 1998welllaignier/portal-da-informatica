@@ -32,7 +32,7 @@
     /* esta foto ainda serve? t = turma do catálogo; H = config/hoje_<turma> */
     serve(f, t, ids, H, agora) {
       if (!f || f.dia !== P.nuvem.hoje() || f.ids !== assina(ids) || f.em > agora) return false;
-      const dur = (cat().duracaoAula || 75) * 60000, tol = (cat().toleranciaTarefas == null ? 15 : cat().toleranciaTarefas) * 60000;
+      const dur = (cat().duracaoAula || 75) * 60000, tol = P.ajustes.tolMs();
       // a foto foi tirada antes do fim da aula, e a aula já começou (tolerância antes e depois)
       const pegou = ini => agora >= ini - tol && f.em < ini + dur + tol;
       const d = new Date(agora), tR = P.remarcar ? P.remarcar.naData(t, agora) : t;

@@ -36,12 +36,13 @@
   /* jogos liberados hoje (data de estreia já passou ou o professor soltou antes) */
   let liberadosProf = [];
   async function lerLiberados() {
-    try { const sn = await P.nuvem.app(0).db.collection("config").doc("geral").get(); liberadosProf = (sn.exists && sn.data().jogosLiberados) || []; } catch (e) {}
+    try { const sn = await P.nuvem.app(0).db.collection("config").doc("geral").get(); const g = sn.exists ? sn.data() : {}; liberadosProf = g.jogosLiberados || []; P.ajustes.aplicar(g); } catch (e) {}
   }
-  const liberados = () => lista.filter(j => j.estreia <= hojeS() || liberadosProf.includes(j.id));
+  const estreados = () => lista.filter(j => j.estreia <= hojeS() || liberadosProf.includes(j.id));
+  const liberados = () => { const e = P.ajustes.escondidos(); return estreados().filter(j => !e.includes(j.id)); };   // 🙈 sem os que o professor escondeu (🎛️ Ajustes da aula, 08/12/2026)
   /* 🔁 rodízio do dia: até 6 jogos, sempre os novos + um sorteio fixo do dia para a turma (todos veem os mesmos) */
   function doDia(turma, max) {
-    max = max || 6;
+    max = max || P.ajustes.v("jogosDia");   // ⭐ 6
     const L = liberados(); if (L.length <= max) return L;
     let seed = 0; for (const c of hojeS() + (turma || "")) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
     const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -53,7 +54,7 @@
     while (out.length < max && resto.length) out.push(resto.shift());
     return out;
   }
-  const proximos = () => lista.filter(j => !liberados().includes(j)).sort((a, b) => a.estreia < b.estreia ? -1 : 1);
+  const proximos = () => lista.filter(j => !estreados().includes(j)).sort((a, b) => a.estreia < b.estreia ? -1 : 1);
 
   /* ---------------- ajudantes de desenho para os tutoriais animados ---------------- */
   const D = {
@@ -172,7 +173,7 @@
       const area = box.querySelector(".jg-area");
       let ultPonto = 0, acabou = false;
       const api = {
-        ponto: el => { const t = Date.now(); if (t - ultPonto < 1200) return; ultPonto = t; opc.ganhar && opc.ganhar(5, el || area); },
+        ponto: el => { const t = Date.now(); if (t - ultPonto < 1200) return; ultPonto = t; opc.ganhar && opc.ganhar(P.ajustes.v("jogoPt"), el || area); },
         fim: pts => { if (acabou) return; acabou = true; setTimeout(() => fim(j, Math.max(0, Math.round(pts || 0))), 500); },
         avatar: opc.avatar, area, esc, R, D,
         // 💾 progresso salvo do jogo (fases liberadas etc.; 25/11/2026): fica nos recordes do aluno com a chave "<jogo>_<nome>"
@@ -213,5 +214,5 @@
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.includes("xmlns") ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"')); } catch (e) { res(null); } });
   }
 
-  P.jogosEspera = { registrar, lista, abrir, doDia, liberados, proximos, ESTREIA, D, imagemAvatar, rr };
+  P.jogosEspera = { registrar, lista, abrir, doDia, liberados, estreados, lerLiberados, proximos, ESTREIA, D, imagemAvatar, rr };
 })();

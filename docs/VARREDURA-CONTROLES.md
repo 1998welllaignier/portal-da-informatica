@@ -9,7 +9,9 @@ Como foi feita: leitura do código (`js/*.js`) procurando valores fixos (pontos,
 navegador (`localStorage`) e as funções do padrão de qualidade sem botão no painel. Cada item já traz **onde o controle entraria**
 (em gaveta, como combinado) e o **padrão** (o valor de hoje, que continua igual até ele mudar).
 
-## 🔴 Mexem no dia a dia da aula (sugestão: fazer primeiro)
+## 🔴 Mexem no dia a dia da aula — ✅ FEITOS em 08/12/2026 (versão 20261208a)
+Os 7 estão em **⚙️ Configurar › 🎛️ Ajustes da aula** (`js/ajustes.js`, `config/geral.ajustes`). Mudou em relação à sugestão da tabela: ficaram **juntos numa tela só**, em vez de espalhados pela Sala de espera e pela Aula ao vivo, porque esses quadros só aparecem com a aula iniciada (nas férias não daria para mexer). A **duração da aula (75 min)** continua no catálogo: entra com o editor de horários (férias).
+
 | # | O que é | Como está hoje | Controle sugerido (gaveta) | Padrão |
 |---|---|---|---|---|
 | 1 | Pontos dos jogos de aquecimento e do avatar | +5 por acerto e +10 ao salvar o avatar, fixos no código | 🌳 Jogos de sozinho: pontos por acerto (3 / 5 / 10) e bônus do avatar (0 / 10 / 20) | 5 e 10 |
@@ -40,5 +42,5 @@ navegador (`localStorage`) e as funções do padrão de qualidade sem botão no 
 - Já têm controle e ficam como estão: música, tema do portal, tela cheia obrigatória, trava de horário (liga/desliga), missão de hoje e travar, liberações, prova (dia, modo prova, boletim), Revanche da Prova, Trem da Revisão, Trilha 👣, Modo Helena 🌟, 🧩 apoios, lobby vivo, comemorar, meta, Praça das Mesas.
 
 ## Próximo passo
-O professor escolhe a ordem (sugestão: 🔴 → 🟠 → 🟡). Cada controle nasce numa gaveta, com o valor de hoje como padrão ⭐,
+🔴 feitos. Próximos: 🟠 (8, 9 e 10) e depois 🟡 (11, 12 e 13). Cada controle nasce numa gaveta, com o valor de hoje como padrão ⭐,
 e com teste de regressão antes de publicar.
