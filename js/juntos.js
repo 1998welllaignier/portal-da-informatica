@@ -5,7 +5,7 @@
    - PAINEL → TODOS: o painel do professor (aba Aula aberta, que já ouve todo o progresso da turma) confere cada pedido (limites, se a
      sala está ligada) e publica em config/juntos_<turma>  { dia, liga, eventos: [últimos 40], vistos: {aluno: em}, atualizado }.
    Atraso esperado: 1 a 2 s. Por isso os jogos são de vez, de somar ou de comparar (nada de reflexo cara a cara).
-   Anti-bagunça: tudo pré-pronto (sem texto livre), 1 figurinha a cada 5 s, 1 "toca aqui" por dupla por aula, e o professor desliga tudo. */
+   Anti-bagunça: tudo pré-pronto (sem texto livre), 1 figurinha a cada 5 s (normal; o nível se escolhe no painel), 1 "toca aqui" por dupla por aula, e o professor desliga tudo. */
 (function () {
   "use strict";
   const P = window.PORTAL = window.PORTAL || {};
@@ -15,7 +15,14 @@
   // ações que o painel aceita (o resto é ignorado) e os limites de cada uma
   const ACOES = { fig: 1, toca: 1, comemora: 1, boasvindas: 1, convite: 1, aceita: 1, recusa: 1, fila: 1, jogada: 1, sai: 1, revanche: 1 };
   const FIGS = ["👏", "🔥", "😂", "⭐", "🤝", "🎉", "👋"];
-  const ESPERA_FIG = 5000, ESPERA_DANCA = 60000;   // 🕺 comemorar: 1 por minuto por aluno (29/11/2026)
+  /* 🛡️ ANTI-BAGUNÇA (08/12/2026, itens 9 e 10 da varredura): 3 níveis escolhidos no painel; "normal" ⭐ são os limites de sempre.
+     Lobby (config/geral.ajustes.calma): fig = tempo entre figurinhas, danca = tempo entre comemorações, max = bonecos dançando ao mesmo tempo.
+     Praça (config/geral.praca.calma): conv = quanto o chamado espera, porMin = chamados por minuto, rec = "agora não" que bloqueiam,
+     aus = vezes perdidas seguidas que tiram da mesa, pares = partidas com pontos cheios com o mesmo colega. */
+  const LIM_LOBBY = { calmo: { fig: 10000, danca: 120000, max: 1 }, normal: { fig: 5000, danca: 60000, max: 2 }, solto: { fig: 3000, danca: 30000, max: 4 } };
+  const LIM_PRACA = { calmo: { conv: 20000, porMin: 2, rec: 1, aus: 2, pares: 2 }, normal: { conv: 30000, porMin: 3, rec: 2, aus: 3, pares: 3 }, solto: { conv: 45000, porMin: 5, rec: 3, aus: 4, pares: 5 } };
+  const limLobby = l => LIM_LOBBY[(l || {}).calma] || LIM_LOBBY.normal, limPraca = c => LIM_PRACA[(c || {}).calma] || LIM_PRACA.normal;
+  const REL_PONTOS = { "53": [5, 3], "105": [10, 5], "0": [0, 0] };   // ⚡ desafio relâmpago: venceu · empate
   const FILAS = {};   // fila de pedidos de cada aluno (compartilhada entre o lobby vivo e a praça)
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -37,9 +44,8 @@
   const PPT_GANHA = { pedra: "tesoura", tesoura: "papel", papel: "pedra" };
   // pontos de cada fim (venceu · empate · jogou até o fim), escolhidos no painel
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
-  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto" };
+  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: { velha: true, lig4: true, ppt: true }, tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal" };
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
-  const ESPERA_CONVITE = 30000, MAX_CONVITES_MIN = 3, RECUSAS_BLOQUEIO = 2, AUSENCIAS_FIM = 3, PARES_CHEIOS = 3;
 
   /* ---------------- lado do ALUNO ---------------- */
   function entrar({ turma, ids, nomes, onEvento, onEstado }) {
@@ -60,7 +66,7 @@
     try {
       unsub = N().app(0).db.collection("config").doc("juntos_" + turma).onSnapshot(sn => {
         const x = sn.exists ? sn.data() : {}; const valeHoje = x.dia === d;
-        onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, danca: x.danca || "vitoria", partidas: valeHoje ? x.partidas || {} : {}, praca: valeHoje ? x.praca || null : null, hoje: valeHoje });
+        onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, danca: x.danca || "vitoria", lobby: valeHoje ? x.lobby || null : null, partidas: valeHoje ? x.partidas || {} : {}, praca: valeHoje ? x.praca || null : null, hoje: valeHoje });
         const evs = valeHoje ? x.eventos || [] : [];
         // na 1ª leitura, o que já aconteceu antes de eu entrar só é marcado como visto (não pipoca tudo de novo na tela)
         evs.forEach(e => { if (vistos.has(e.id)) return; vistos.add(e.id); if (!primeira && onEvento) onEvento(e, e.de === eu || e.para === eu); });
@@ -76,17 +82,17 @@
     const db = N().app(0).db, ref = db.collection("config").doc("juntos_" + turmaId);
     let estado = null, carregando = null, gravando = Promise.resolve(), relogio = null, vivoPub = 0;
     const PR0 = () => ({ cfg: cfgPraca(null), quem: {}, conv: {}, convEm: {}, espera: {}, rec: {}, pares: {}, vit: {}, jog: {}, esc: {} });
-    const novo = (d, x) => ({ dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", meta: null, partidas: {}, pr: PR0() });
+    const novo = (d, x) => ({ dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: P.ajustes.lobby(), meta: null, partidas: {}, pr: PR0() });
     const carregar = () => carregando || (carregando = ref.get().then(sn => {
       const x = sn.exists ? sn.data() : {}, d = hoje();
-      if (x.dia === d) { estado = { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", meta: x.meta || null, partidas: x.partidas || {}, pr: PR0() };
+      if (x.dia === d) { estado = { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: x.lobby || P.ajustes.lobby(), meta: x.meta || null, partidas: x.partidas || {}, pr: PR0() };
         const pp = (x.praca && x.praca._p) || {}; Object.assign(estado.pr, { espera: (x.praca && x.praca.espera) || {}, rec: pp.rec || {}, pares: pp.pares || {}, vit: (x.praca && x.praca.vit) || {}, jog: (x.praca && x.praca.jog) || {}, cfg: cfgPraca(x.praca && x.praca.cfg) }); }
       else estado = novo(d, x);
     }).catch(() => { estado = novo(hoje(), {}); }));
     // o que vai para a tela dos alunos: as escolhas secretas do pedra, papel e tesoura NUNCA saem daqui antes de os dois escolherem
     const pracaPub = () => { const r = estado.pr; return { cfg: r.cfg, quem: Object.entries(r.quem).map(([id, q]) => ({ id, n: q.n, av: q.av || null, st: q.st, onde: q.onde })),
       espera: r.espera, vit: r.vit, jog: r.jog, vivoEm: Date.now(), _p: { rec: r.rec, pares: r.pares } }; };
-    const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", partidas: e.partidas, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
+    const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
     const evento = ev => { estado.eventos.push(Object.assign({ id: novoId(), em: Date.now() }, ev)); };
 
     /* ---------- 🎲 Praça das Mesas: as mesas (partidas) ---------- */
@@ -109,13 +115,13 @@
     }
     function fecharMesa(m, venc, mot) {
       if (m.fim) return; const r = estado.pr, [pv, pe, pf] = PONTOS[r.cfg.pts] || PONTOS["532"], k = par(m.a, m.b), ja = r.pares[k] || 0;
-      const meia = r.cfg.dupla === "metade" && ja >= PARES_CHEIOS, aj = v => meia ? Math.round(v / 2) : v, pts = {};
+      const meia = r.cfg.dupla === "metade" && ja >= limPraca(r.cfg).pares, aj = v => meia ? Math.round(v / 2) : v, pts = {};
       if (mot === "encerrada" || mot === "largada") { pts[m.a] = aj(pf); pts[m.b] = aj(pf); }
       else if (!venc) { pts[m.a] = aj(pe); pts[m.b] = aj(pe); }
       else { const perd = venc === m.a ? m.b : m.a; pts[venc] = aj(pv); pts[perd] = mot === "desistiu" || mot === "ausente" || mot === "saiu" ? 0 : aj(pf); }
       if (venc && !["encerrada", "largada"].includes(mot)) r.vit[venc] = (r.vit[venc] || 0) + 1;
       [m.a, m.b].forEach(id => { r.jog[id] = (r.jog[id] || 0) + 1; }); r.pares[k] = ja + 1;
-      m.fim = { venc: venc || null, mot, pts, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === PARES_CHEIOS, em: Date.now() }; m.vez = null; m.rev = {};
+      m.fim = { venc: venc || null, mot, pts, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === limPraca(r.cfg).pares, em: Date.now() }; m.vez = null; m.rev = {};
       delete r.esc[m.id];
       evento({ ac: "pfim", de: venc || m.a, para: venc ? (venc === m.a ? m.b : m.a) : m.b, jogo: m.jogo, nome: venc ? nomeDe(venc) : m.na, dados: { pid: m.id, venc: venc || null, mot, pts, nb: m.nb } });
     }
@@ -141,7 +147,7 @@
       m.ultRod = { [m.a]: A || null, [m.b]: B || null, ganha, rod: m.rod };
       if (ganha) m.placar[ganha]++;
       r.esc[m.id] = {}; m.feito = {}; m.rod++;
-      const quemSaiu = [m.a, m.b].find(id => m.perde[id] >= AUSENCIAS_FIM);
+      const quemSaiu = [m.a, m.b].find(id => m.perde[id] >= limPraca(r.cfg).aus);
       if (quemSaiu) return fecharMesa(m, quemSaiu === m.a ? m.b : m.a, "ausente");
       const camp = [m.a, m.b].find(id => m.placar[id] >= m.alvo);
       if (camp) return fecharMesa(m, camp, "placar");
@@ -153,9 +159,9 @@
       Object.values(estado.partidas).forEach(m => { if (m.fim || !m.prazo || agora < m.prazo) return; mudou = true;
         if (m.jogo === "ppt") return resolverPpt(m, true);
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
-        if (m.perde[m.vez] >= AUSENCIAS_FIM) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
+        if (m.perde[m.vez] >= limPraca(r.cfg).aus) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
         m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agora + r.cfg.tempo * 1000; });
-      Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > ESPERA_CONVITE) { delete r.conv[de]; mudou = true; } });
+      Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > limPraca(r.cfg).conv) { delete r.conv[de]; mudou = true; } });
       Object.values(estado.partidas).forEach(m => { if (m.fim && m.rev && Object.keys(m.rev).length && agora - m.fim.em > 60000) { m.rev = {}; mudou = true; } });
       if (mudou || (r.cfg.liga && agora - vivoPub > 60000)) publicar();
     }
@@ -167,15 +173,15 @@
       if (it.ac === "convite" && JOGOS[jogo]) {
         if (!podeJogar(de) || !podeJogar(it.para) || !r.cfg.jogos[jogo] || ativa(de) || ativa(it.para)) return true;
         if ((r.quem[it.para] || {}).st === "dnd") return true;                          // 🔕 "não quero convites agora"
-        if (r.conv[de] && Date.now() - r.conv[de].em < ESPERA_CONVITE) return true;     // 1 convite esperando por vez
-        const ult = (r.convEm[de] || []).filter(t => Date.now() - t < 60000); if (ult.length >= MAX_CONVITES_MIN) return true;   // 3 por minuto
-        if ((r.rec[de + ">" + it.para] || 0) >= RECUSAS_BLOQUEIO) return true;          // disse "agora não" 2 vezes: não recebe mais deste colega hoje (sem aviso)
+        if (r.conv[de] && Date.now() - r.conv[de].em < limPraca(r.cfg).conv) return true;     // 1 convite esperando por vez
+        const ult = (r.convEm[de] || []).filter(t => Date.now() - t < 60000); if (ult.length >= limPraca(r.cfg).porMin) return true;   // 3 por minuto
+        if ((r.rec[de + ">" + it.para] || 0) >= limPraca(r.cfg).rec) return true;          // disse "agora não" 2 vezes: não recebe mais deste colega hoje (sem aviso)
         r.convEm[de] = ult.concat(Date.now()); const id = String(it.id || novoId()).slice(0, 20);
         r.conv[de] = { para: it.para, jogo, em: Date.now(), id };
         evento({ ac: "convite", id, de, para: it.para, jogo, nome: nomeDe(de) }); return true;
       }
       if (it.ac === "aceita" && JOGOS[jogo]) {
-        const c = r.conv[it.para]; if (!c || c.para !== de || c.jogo !== jogo || Date.now() - c.em > ESPERA_CONVITE + 3000) return true;
+        const c = r.conv[it.para]; if (!c || c.para !== de || c.jogo !== jogo || Date.now() - c.em > limPraca(r.cfg).conv + 3000) return true;
         if (!podeJogar(de) || !podeJogar(it.para) || ativa(de) || ativa(it.para) || !r.cfg.jogos[jogo]) { delete r.conv[it.para]; return true; }
         abrirMesa(jogo, it.para, de); return true;
       }
@@ -235,11 +241,11 @@
           if (it.jogo) ev.jogo = String(it.jogo).slice(0, 30);
           if (it.ac === "fig") {
             if (!FIGS.includes(it.fig)) return;
-            if (it.em - (estado.ultFig[de] || 0) < ESPERA_FIG) return;   // 1 a cada 5 s (pela hora do próprio pedido)
+            if (it.em - (estado.ultFig[de] || 0) < limLobby(estado.lobby).fig) return;   // 1 a cada 5 s (pela hora do próprio pedido)
             estado.ultFig[de] = it.em; ev.fig = it.fig;
           }
           if (it.ac === "comemora") {                                                     // 🕺 desligado no painel, ou antes de 1 minuto: ignora
-            if (estado.danca === "off" || it.em - ((estado.ultDanca || {})[de] || 0) < ESPERA_DANCA) return;
+            if (estado.danca === "off" || it.em - ((estado.ultDanca || {})[de] || 0) < limLobby(estado.lobby).danca) return;
             (estado.ultDanca = estado.ultDanca || {})[de] = it.em;
           }
           if (it.ac === "toca" || it.ac === "boasvindas") {
@@ -259,6 +265,8 @@
     async function meta(m) { await carregar(); if (JSON.stringify(estado.meta) === JSON.stringify(m)) return; estado.meta = m; await publicar(); }
     // 🕺 modo do comemorar: "vitoria" (padrão: só depois de uma conquista), "livre" ou "off"
     async function danca(m) { await carregar(); m = ["vitoria", "livre", "off"].includes(m) ? m : "vitoria"; if (estado.danca === m) return; estado.danca = m; await publicar(); }
+    // 🎛️ pontos, tempo e anti-bagunça do lobby (⚙️ Ajustes da aula): publicados para a turma toda usar os mesmos valores, na hora
+    async function lobby(l) { await carregar(); if (JSON.stringify(estado.lobby) === JSON.stringify(l)) return; estado.lobby = l; await publicar(); }
     async function ligada() { await carregar(); return estado.liga; }
     // 🎲 controles da praça (config/geral.praca, escolhidos no painel) e ações do professor
     async function praca(cfg) { await carregar(); const c = cfgPraca(cfg); if (JSON.stringify(c) === JSON.stringify(estado.pr.cfg)) return; estado.pr.cfg = c;
@@ -272,8 +280,8 @@
       Object.keys(estado.pr.espera).forEach(j => { if ((estado.pr.quem[estado.pr.espera[j]] || {}).onde !== "jogos") delete estado.pr.espera[j]; }); if (n) await publicar(); }
     const mesas = () => estado ? Object.values(estado.partidas) : [];
     const parar = () => { clearInterval(relogio); relogio = null; };
-    return { processar, ligar, ligada, meta, danca, praca, encerrar, tirarDaFila, largada, mesas, parar, _tick: tick };
+    return { processar, ligar, ligada, meta, danca, lobby, praca, encerrar, tirarDaFila, largada, mesas, parar, _tick: tick };
   }
 
-  P.juntos = { entrar, carteiro, FIGS, ESPERA_FIG, ESPERA_DANCA, JOGOS, PONTOS, CFG_PADRAO, cfgPraca, venceuVelha, venceuLig4, ESPERA_CONVITE, PARES_CHEIOS };
+  P.juntos = { entrar, carteiro, FIGS, limLobby, limPraca, REL_PONTOS, JOGOS, PONTOS, CFG_PADRAO, cfgPraca, venceuVelha, venceuLig4 };
 })();

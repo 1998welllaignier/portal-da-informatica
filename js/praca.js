@@ -103,7 +103,7 @@
               <span class="pr-lug">${jog ? `<i class="ocup">🪑 ${jog} jogando</i>` : ""}${quemE && quemE !== eu ? `<i class="vago">⏳ ${esc(nomeQ(quemE))} esperando</i>` : quemE === eu ? `<i class="vago">⏳ você está esperando</i>` : `<i class="vago">🟢 lugar vago</i>`}</span></button>`; }).join("") || `<p class="pr-vazio">${filtro === "juntos" ? "🤝 Os jogos de fazer <b>juntos</b> (cooperativos) chegam na próxima atualização da praça." : "Nenhuma mesa desse tipo aberta hoje."}</p>`}</div>
           ${md ? `<div class="pr-escolha"><div><h3>${md.ic} Mesa ${esc(md.da)}</h3>
             <p>${eS && eS !== eu ? `🪑 <b>Sente com ${esc(nomeQ(eS))}</b>, que já está esperando, ou chame um colega livre da lista.` : eS === eu ? `⏳ <b>Você está esperando um parceiro.</b> Quem tocar em "Sentar" nesta mesa joga com você.` : `Chame um colega <b>livre</b> da lista ou espere sentado: o primeiro que chegar joga com você.`}</p>
-            <p class="pr-regras"><b>Como ganhar pontos:</b> ${pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem cheio nas ${J.PARES_CHEIOS} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</p>
+            <p class="pr-regras"><b>Como ganhar pontos:</b> ${pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem cheio nas ${J.limPraca(cfg()).pares} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</p>
             <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
             <div class="pr-bts">${aguardo ? `<p class="pr-aguardo">📨 Esperando ${esc(aguardo.n)} responder…</p>` : ""}
               ${eS && eS !== eu ? `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar com ${esc(nomeQ(eS))}</button>` : eS === eu ? `<button type="button" class="btn btn-sec pr-levantar">✕ Parar de esperar</button>` : `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar e esperar um parceiro</button>`}
@@ -129,7 +129,7 @@
         const semServ = () => Date.now() - ((st.praca && st.praca.vivoEm) || 0) > 65000;
         const msgServ = `📡 O convite não chegou até <b>${esc(c.n)}</b>: o computador do professor não está levando os jogos agora (ele precisa deixar o painel na aba 🎤 Aula). Avise o professor e tente de novo.`;
         if (semServ()) setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(msgServ); pintar(); } }, 8000);
-        setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(semServ() ? msgServ : `⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.ESPERA_CONVITE + 2000); alvo = null; pintar(); };
+        setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(semServ() ? msgServ : `⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.limPraca(cfg()).conv + 2000); alvo = null; pintar(); };
       const dd = corpo.querySelector(".pr-dnd"); dd.onclick = () => { dnd = !dnd; presenca(); P.toast && P.toast(dnd ? "🔕 Ninguém vai te chamar agora. Você ainda pode chamar e sentar nas mesas." : "🔔 Os colegas podem te chamar de novo."); pintar(); };
     }
 
@@ -160,7 +160,7 @@
       corpo.querySelectorAll(".pr-cel[data-i]").forEach(b => b.onclick = () => { b.disabled = true; T.enviar("jogada", { jogo: m.jogo, dados: { pid: m.id, m: +b.dataset.i } }); b.classList.add("enviando"); });
       corpo.querySelectorAll(".pr-col4").forEach(b => b.onclick = () => { corpo.querySelectorAll(".pr-col4").forEach(x => x.disabled = true); T.enviar("jogada", { jogo: m.jogo, dados: { pid: m.id, m: +b.dataset.c } }); b.classList.add("enviando"); });
       corpo.querySelectorAll(".pr-ppt-b").forEach(b => b.onclick = () => { corpo.querySelectorAll(".pr-ppt-b").forEach(x => x.disabled = true); b.classList.add("escolhida"); T.enviar("jogada", { jogo: "ppt", dados: { pid: m.id, m: b.dataset.e } }); });
-      let ultFig = 0; corpo.querySelectorAll(".pr-fig").forEach(b => b.onclick = () => { if (Date.now() - ultFig < J.ESPERA_FIG) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ultFig = Date.now(); T.enviar("fig", { fig: b.dataset.fig, para: outro }); balao("esq", b.dataset.fig); });
+      let ultFig = 0; corpo.querySelectorAll(".pr-fig").forEach(b => b.onclick = () => { if (Date.now() - ultFig < J.limLobby(st.lobby).fig) { b.classList.add("espera"); setTimeout(() => b.classList.remove("espera"), 400); return; } ultFig = Date.now(); T.enviar("fig", { fig: b.dataset.fig, para: outro }); balao("esq", b.dataset.fig); });
       corpo.querySelector(".pr-como2").onclick = () => tutorial(m.jogo);
       const ds = corpo.querySelector(".pr-desistir"); if (ds) ds.onclick = () => dobro(ds, "🏳️ Tem certeza? O colega vence. Toque de novo", () => T.enviar("sai", { dados: { o: "mesa" } }));
       if (!m.fim && mesaVista !== m.id) { mesaVista = m.id; if (c.tutorial === "auto" && !tutVisto(m.jogo)) tutorial(m.jogo); }
@@ -171,12 +171,12 @@
       fimVisto[m.id] = 1; const f = m.fim, eA = m.a === eu, nOutro = eA ? m.nb : m.na, meus = (f.pts || {})[eu] || 0, ganhei = f.venc === eu, md = mesaDef(m.jogo);
       const tit = f.mot === "encerrada" ? ["⏹", "O professor encerrou esta mesa."] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : !f.venc ? ["🤝", "EMPATE!"] : ganhei ? ["🏆", "VOCÊ VENCEU!"] : ["💪", `Desta vez, ${esc(nOutro)} venceu!`];
       const sub = f.mot === "linha" ? (ganhei ? (m.jogo === "lig4" ? "4 em linha!" : "3 em linha!") : "Na próxima, fique de olho nas linhas dele 😉") : f.mot === "placar" ? `Placar: ${(m.placar || {})[eu] || 0} × ${(m.placar || {})[eA ? m.b : m.a] || 0}`
-        : f.mot === "ausente" ? (ganhei ? `${esc(nOutro)} perdeu a vez ${3} vezes seguidas e saiu da mesa.` : "Você perdeu a vez 3 vezes seguidas e saiu da mesa.") : f.mot === "desistiu" ? (ganhei ? `${esc(nOutro)} desistiu da partida.` : "Você desistiu da partida.")
+        : f.mot === "ausente" ? (ganhei ? `${esc(nOutro)} perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da mesa.` : `Você perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da mesa.`) : f.mot === "desistiu" ? (ganhei ? `${esc(nOutro)} desistiu da partida.` : "Você desistiu da partida.")
         : f.mot === "saiu" ? (ganhei ? `${esc(nOutro)} saiu da praça.` : "Você saiu da praça no meio da partida.") : f.mot === "empate" ? "O tabuleiro encheu e ninguém fez linha." : "";
       const k = Object.keys(SABIA), sab = SABIA[m.jogo] && Math.random() < .5 ? SABIA[m.jogo] : SABIA.rede;
       sobre.innerHTML = `<div class="pr-veu"></div><div class="pr-fim" role="dialog" aria-label="Fim da partida"><p class="pr-fim-ic">${tit[0]}</p><h2>${tit[1]}</h2>${sub ? `<p class="pr-fim-sub">${sub}</p>` : ""}
         ${meus ? `<p class="pr-pts">⭐ +${meus}</p>` : (J.PONTOS[cfg().pts] || [0])[0] ? `<p class="pr-fim-sub">Sem pontos desta vez.</p>` : ""}
-        ${f.meia ? `<p class="pr-aviso">🔁 Esta partida valeu <b>metade dos pontos</b>, porque vocês já jogaram ${J.PARES_CHEIOS} juntos. Chame outro colega para valer pontos cheios!</p>` : f.avisoMeia ? `<p class="pr-aviso">🔁 Vocês já jogaram <b>${J.PARES_CHEIOS} partidas juntos</b> hoje. A partir da próxima, os pontos valem <b>a metade</b>. Chame outro colega para valer pontos cheios!</p>` : ""}
+        ${f.meia ? `<p class="pr-aviso">🔁 Esta partida valeu <b>metade dos pontos</b>, porque vocês já jogaram ${J.limPraca(cfg()).pares} juntos. Chame outro colega para valer pontos cheios!</p>` : f.avisoMeia ? `<p class="pr-aviso">🔁 Vocês já jogaram <b>${J.limPraca(cfg()).pares} partidas juntos</b> hoje. A partir da próxima, os pontos valem <b>a metade</b>. Chame outro colega para valer pontos cheios!</p>` : ""}
         <div class="pr-sabia"><span>💡</span><p><b>Você sabia?</b> ${sab}</p></div>
         <div class="pr-fim-bts">${["encerrada", "largada"].includes(f.mot) ? "" : `<button type="button" class="btn pr-rev">🔁 Revanche <small>(${esc(nOutro)} também precisa tocar)</small></button>`}<button type="button" class="btn btn-sec pr-outra">🎮 Outra mesa</button><button type="button" class="btn btn-sec pr-outro">👥 Outro colega</button></div></div>`;
       void k;
@@ -191,7 +191,7 @@
       div.innerHTML = `<div class="pr-veu"></div><div class="pr-tut" role="dialog" aria-label="Como joga"><div class="pr-tut-topo"><h2>❓ Como joga: ${esc(md.nome)}</h2><button type="button" class="btn btn-sec btn-peq pr-tut-x">✕ Fechar</button></div>
         <div class="pr-byte"><span>🤖</span><p>Oi! Eu sou o Byte. São só 3 passos. ${cfg().tutorial === "auto" ? "(Eu apareço sozinho só na 1ª vez; depois, fico no botão ❓ Como joga.)" : ""}</p></div>
         <div class="pr-passos">${md.como.map(([ic, tx]) => `<div class="pr-passo"><span>${ic}</span><p>${tx}</p></div>`).join("")}</div>
-        <p class="pr-tut-tempo">⏱️ Você tem <b>${cfg().tempo} segundos</b> na sua vez. Jogou antes? Passa na hora para o colega. Se o tempo acabar, você <b>perde a vez</b>; perdeu 3 vezes seguidas, sai da mesa.</p>
+        <p class="pr-tut-tempo">⏱️ Você tem <b>${cfg().tempo} segundos</b> na sua vez. Jogou antes? Passa na hora para o colega. Se o tempo acabar, você <b>perde a vez</b>; perdeu ${J.limPraca(cfg()).aus} vezes seguidas, sai da mesa.</p>
         <div class="pr-tut-bts"><button type="button" class="btn btn-sec pr-tut-pula">⏭ Pular</button><button type="button" class="btn btn-ok pr-tut-ok">Entendi, bora jogar! ▶</button></div></div>`;
       sobre.appendChild(div);
       const fecha = () => { div.remove(); tutAberto = null; };
@@ -222,12 +222,12 @@
     function mostrarConvite(e) {
       tirarConvite(); const jg = mesaDef(e.jogo), div = document.createElement("div"); div.className = "pr-convite";
       div.innerHTML = `<span class="pr-selo lar">📨 Chamado para a mesa</span><p>${jg.ic} <b>${esc(e.nome || "Um colega")}</b> chamou você para a mesa ${esc(jg.da)}!</p>
-        <div class="pr-conv-bts"><button type="button" class="btn btn-ok" data-r="sim">🪑 Sentar ✔</button><button type="button" class="btn btn-sec" data-r="nao">Agora não</button></div><small>⏳ O chamado some sozinho em 30 s.</small>`;
+        <div class="pr-conv-bts"><button type="button" class="btn btn-ok" data-r="sim">🪑 Sentar ✔</button><button type="button" class="btn btn-sec" data-r="nao">Agora não</button></div><small>⏳ O chamado some sozinho em ${J.limPraca(cfg()).conv / 1000} s.</small>`;
       tela.appendChild(div); convite = div;
       div.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; tirarConvite();
         if (b.dataset.r === "sim") { T.enviar("aceita", { para: e.de, jogo: e.jogo, dados: { conv: e.id } }); feed(`🪑 Indo para a mesa com <b>${esc(e.nome || "")}</b>…`); }
         else T.enviar("recusa", { para: e.de, jogo: e.jogo }); };
-      setTimeout(() => { if (convite === div) tirarConvite(); }, J.ESPERA_CONVITE);
+      setTimeout(() => { if (convite === div) tirarConvite(); }, J.limPraca(cfg()).conv);
     }
 
     // ⏱️ o relógio na tela anda sozinho (o tempo de verdade é o do servidor)

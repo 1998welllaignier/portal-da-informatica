@@ -4,8 +4,11 @@
 cd "$(dirname "$0")"
 pkill -f servidor.js 2>/dev/null; (node servidor.js > /tmp/srv.log 2>&1 &); sleep 2
 ok=0; ruim=""
+# 🕘 08/12/2026: estes roteiros abrem o ▶️ Iniciar a aula do 9º A; rodando no horário de aula de outra turma (seg a qui, 7h às 17h59), o painel
+#    sugere a turma certa daquela hora e o teste falha sem o portal ter defeito. Nessas horas eles rodam com outro fuso (madrugada ou noite do mesmo dia).
+h=$((10#$(date +%H))); FUSO=""; if [ $h -ge 7 ] && [ $h -le 14 ]; then FUSO="TZ=Etc/GMT+$((h-2))"; elif [ $h -ge 15 ] && [ $h -le 17 ]; then FUSO="TZ=Etc/GMT-2"; fi
 for f in ${SO:-roteiro-*.js}; do
-  timeout 240 env NODE_PATH=/opt/npm-tools/node_modules $( [ "$f" = roteiro-vinheta.js ] && echo VINHETA=1 ) node "$f" > "/tmp/teste-$f.txt" 2>&1; s=$?
+  timeout 240 env NODE_PATH=/opt/npm-tools/node_modules $( [ "$f" = roteiro-vinheta.js ] && echo VINHETA=1 ) $( case "$f" in roteiro-remarcar.js|roteiro-aula-avaliativa.js) echo $FUSO;; esac ) node "$f" > "/tmp/teste-$f.txt" 2>&1; s=$?
   falhou=0
   [ $s -ne 0 ] && falhou=1                                                   # o roteiro quebrou ou passou do tempo
   grep -qE "erros.*\[ *['\"]" "/tmp/teste-$f.txt" && falhou=1                # erro de JavaScript na página (lista de erros com texto)

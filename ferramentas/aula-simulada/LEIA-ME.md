@@ -58,3 +58,5 @@ Sala de espera → leitura (slide igual em todas as telas, risco do pincel chega
 - `roteiro-foto-pendentes.js`: ❔ pergunta das aulas sem registro com a 📸 foto: mesma lista com e sem a foto, aula com alunos não é perguntada, aula vazia é, remarcada só no dia novo (07/12/2026).
 - `roteiro-duas-roletas.js`: 🎡 roleta das Ferramentas (para qualquer coisa) × roleta da leitura, com listas separadas, e 🔁 botões repetidos escondidos que voltam pelo ⚙️ do 📊 Status (07/12/2026).
 - `roteiro-ajustes.js`: 🎛️ Ajustes da aula — sem nada salvo, tudo como antes; cada controle tocado no painel é gravado e chega ao aluno (pontos, jogos do dia, escondido, leitura, vinheta, peso do placar, visto, tolerância); ↩️ padrão; valor estranho = padrão; 360 px (08/12/2026).
+- `roteiro-ajustes-lobby.js`: 🎮 pontos, tempo do desafio e 🛡️ anti-bagunça do lobby mudando na hora, com os alunos dentro; 🎲 níveis da Praça no servidor (08/12/2026).
+- `roteiro-ajustes-prova.js`: 📝 número de questões (congela no Ligar, recarregar não muda), ♾️ laboratório (pontos, pausa, treino, desligado) e 🎮 Sala de jogos fora da aula (08/12/2026).

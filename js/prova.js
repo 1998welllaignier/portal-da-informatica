@@ -5,7 +5,7 @@
    - O professor liga o "📝 Dia de prova" da turma no painel.
    - O aluno digita o código e cai direto na prova da sua série
      (ou da Trilha Passo a Passo, se tiver 👣).
-   - Até 10 questões, só das missões que a turma estudou (o professor
+   - Até 10 questões (⭐; o professor escolhe em 🎛️ Ajustes), só das missões que a turma estudou (o professor
      marca no painel). Nota de 0 a 5,0, proporcional aos acertos.
      Uma tentativa, sem dicas, questões e alternativas embaralhadas.
    - Aluno com 3 alternativas (quando o PEI pede): marcado no painel.
@@ -26,14 +26,14 @@
 
   /* Escolhe as questões da prova: só das missões estudadas, divididas igualmente,
      múltipla escolha primeiro. Mesma escolha para o mesmo aluno e tentativa. */
-  function montar(Pv, missoes, seed) {
+  function montar(Pv, missoes, seed, nq, nqTrilha) {
     const rnd = semente(seed + "|montar");
     const todas = (Pv.missoes || []).map(m => m.id);
     let sel = (missoes || []).filter(m => todas.includes(m));
     if (!sel.length) sel = todas;
     if (!Pv.missoes) return Pv.questoes.map(q => q.id); // formato antigo
     const filas = sel.map(m => [...embaralhar(Pv.questoes.filter(q => q.m === m && q.tipo === "me"), rnd), ...embaralhar(Pv.questoes.filter(q => q.m === m && q.tipo !== "me"), rnd)]);
-    const maxQ = Pv.trilha || /-trilha$/.test(Pv.aid || "") ? MAX_Q_TRILHA : MAX_Q;
+    const maxQ = Pv.trilha || /-trilha$/.test(Pv.aid || "") ? nqTrilha || MAX_Q_TRILHA : nq || MAX_Q;   // 🎛️ o número combinado no 📝 Ligar (config da prova)
     const total = Math.min(maxQ, filas.reduce((n, f) => n + f.length, 0)), out = [];
     for (let i = 0; out.length < total; i++) { const f = filas[i % filas.length]; if (f.length) out.push(f.shift().id); }
     return out;
@@ -82,7 +82,7 @@
     if (!t1.exists) tentativa = 1;
     else if (rec) { const t2 = await db().collection("provas").doc(alunoId + "_" + aid + "_2").get(); if (!t2.exists) tentativa = 2; }
     return { aberta, ate, aid, alunoId, tentativa, missoes: cfg.missoes || null, tres: (cfg.tres || []).includes(alunoId), feita: t1.exists ? t1.data() : null,
-      fim: cfg.fim === "ficar" ? "ficar" : "casa", mostrarNota: !!cfg.mostrarNota, avisos: !cfg.semAvisos };
+      fim: cfg.fim === "ficar" ? "ficar" : "casa", mostrarNota: !!cfg.mostrarNota, avisos: !cfg.semAvisos, nq: +cfg.nq || 0, nqTrilha: +cfg.nqTrilha || 0 };
   }
 
   /* Chamado pelo portal antes de abrir as apostilas: se for dia de prova, devolve o endereço da prova */
@@ -221,7 +221,7 @@
     const Pv = P.provas[aid];
     const seed = e.alunoId + "|" + aid + "|" + e.tentativa;
     const rnd = semente(seed);
-    const qs = montar(Pv, e.missoes, seed), NQ = qs.length;
+    const qs = montar(Pv, e.missoes, seed, e.nq, e.nqTrilha), NQ = qs.length;
     const escolhidas = qs.map(id => Pv.questoes.find(q => q.id === id));
     const ordem = embaralhar(escolhidas, rnd).map(q => ({ ...q, opcoes: q.tipo === "vf" ? q.opcoes : embaralhar(e.tres ? tresOpcoes(aid, q, rnd) : q.opcoes, rnd) }));
     const chave = "portalJK:prova:" + e.alunoId + ":" + aid + ":" + e.tentativa;

@@ -1465,25 +1465,26 @@
       const calmo = !!at.calmo;
       if (st.xp == null) st.xp = Math.min(150, st.ac * 10);   // quem já tinha jogado antes continua com o que ganhou
       st.hist = Array.isArray(st.hist) ? st.hist.slice(-10) : []; st.validos = st.validos || 0; st.voltasB = st.voltasB || 0;
-      const comboVal = n => n >= 20 ? 30 : n >= 10 ? 20 : n >= 5 ? 15 : 10;
+      const PT = P.ajustes.labPontos(), vale = PT[0] > 0, pausaS = P.ajustes.v("labPausa");   // 🎛️ ⭐ 10 · 15 · 20 · 30, volta +50 e pausa de 5 s (⚙️ Configurar › Ajustes da aula)
+      const comboVal = n => n >= 20 ? PT[3] : n >= 10 ? PT[2] : n >= 5 ? PT[1] : PT[0];
       const precisao = () => { const n = st.hist.length, a = st.hist.filter(Boolean).length; return { n, a, ok: n < 5 || a / n >= .6 }; };
       const voltar = []; let desde = 0, rapidos = 0, liberaEm = 0, pausaAte = 0;
       // 🏎️ a corrida: cada acerto que pontuou anda uma casa; 10 casas = 1 volta (na Trilha, a tartaruga 🐢, sem pressa)
-      const pista = () => { const base = calmo ? st.ac : st.validos, pos = base % 10, voltas = Math.floor(base / 10); return `<div class="lab-pista${calmo ? " calma" : ""}" aria-label="Corrida: ${base} acertos">${Array.from({ length: 10 }, (_, k) => `<span class="${k < pos ? "ok" : ""}">${k === pos ? (calmo ? "🐢" : "🏎️") : ""}</span>`).join("")}<b>🏁</b></div>${voltas ? `<p class="lab-voltas">🏁 ${voltas} volta${voltas > 1 ? "s" : ""} completa${voltas > 1 ? "s" : ""}!${calmo ? "" : " (+50 cada)"}</p>` : ""}`; };
+      const pista = () => { const base = calmo ? st.ac : st.validos, pos = base % 10, voltas = Math.floor(base / 10); return `<div class="lab-pista${calmo ? " calma" : ""}" aria-label="Corrida: ${base} acertos">${Array.from({ length: 10 }, (_, k) => `<span class="${k < pos ? "ok" : ""}">${k === pos ? (calmo ? "🐢" : "🏎️") : ""}</span>`).join("")}<b>🏁</b></div>${voltas ? `<p class="lab-voltas">🏁 ${voltas} volta${voltas > 1 ? "s" : ""} completa${voltas > 1 ? "s" : ""}!${calmo || !vale ? "" : ` (+${PT[4]} cada)`}</p>` : ""}`; };
       const placar = () => { if (calmo) return `<div class="lab-placar"><span>✅ Você já acertou <b>${st.ac}</b>. Continue no seu ritmo! 🙂</span></div>${pista()}`;
         const pr = precisao(), prox = st.seq < 5 ? 5 : st.seq < 10 ? 10 : st.seq < 20 ? 20 : 0;
-        return `${pista()}<div class="lab-placar"><span>⚡ XP do laboratório: <b>+${st.xp}</b></span><span>🔥 Combo: <b>${st.seq}</b> seguidas · acerto vale <b>${comboVal(st.seq + 1)}</b></span><span>🏅 Recorde: <b>${st.rec}</b></span><span class="${pr.ok ? "" : "lab-ruim"}">🎯 Precisão: <b>${pr.a} de ${pr.n}</b></span></div>
-          <p class="lab-dica">${prox ? `💡 Faltam <b>${prox - st.seq}</b> acerto${prox - st.seq > 1 ? "s" : ""} seguido${prox - st.seq > 1 ? "s" : ""} para cada acerto valer <b>${comboVal(prox)}</b>.` : "🔥 Combo máximo: cada acerto vale <b>30</b>!"} 🏁 A cada 10 acertos, <b>+50</b>.</p>`; };
+        return `${pista()}<div class="lab-placar"><span>⚡ XP do laboratório: <b>+${st.xp}</b></span><span>🔥 Combo: <b>${st.seq}</b> seguidas${vale ? ` · acerto vale <b>${comboVal(st.seq + 1)}</b>` : ""}</span><span>🏅 Recorde: <b>${st.rec}</b></span><span class="${pr.ok ? "" : "lab-ruim"}">🎯 Precisão: <b>${pr.a} de ${pr.n}</b></span></div>
+          <p class="lab-dica">${!vale ? "🎈 Hoje o laboratório é <b>só treino</b> (não vale pontos). Tente bater o seu recorde!</p>" : `${prox ? `💡 Faltam <b>${prox - st.seq}</b> acerto${prox - st.seq > 1 ? "s" : ""} seguido${prox - st.seq > 1 ? "s" : ""} para cada acerto valer <b>${comboVal(prox)}</b>.` : `🔥 Combo máximo: cada acerto vale <b>${PT[3]}</b>!`} 🏁 A cada 10 acertos, <b>+${PT[4]}</b>.</p>`}`; };
       const nova2 = () => { desde++; const i = voltar.findIndex(v => desde - v.em >= 4); if (i >= 0) { const v = voltar.splice(i, 1)[0]; const ord = v.q.opcoes.map((_, k) => k).sort(() => Math.random() - .5);
           return Object.assign({}, v.q, { opcoes: ord.map(k => v.q.opcoes[k]), certo: ord.indexOf(v.q.certo), volta: true }); } return nova(); };
       const draw = (fb) => { if (!q) q = nova2();
         if (!q) { c.innerHTML = "<p>Ainda não há perguntas para o laboratório.</p>"; return; }
         const espera = Math.max(0, pausaAte - Date.now());
         if (espera > 0 && !calmo) { let n = Math.ceil(espera / 1000);
-          c.innerHTML = `<div class="lab-cab">${placar()}</div><div class="lab-pausa" role="status"><p class="lab-pausa-n">⏸️ <b>${n}</b></p><p><b>Respira!</b> Você errou 3 seguidas rapidinho: isso é chute. Chutar não compensa: o combo zera e, acertando menos de 6 em 10, o laboratório não dá pontos. Leia a pergunta com calma e responda. 🙂</p></div>`;
+          c.innerHTML = `<div class="lab-cab">${placar()}</div><div class="lab-pausa" role="status"><p class="lab-pausa-n">⏸️ <b>${n}</b></p><p><b>Respira!</b> Você errou 3 seguidas rapidinho: isso é chute. Chutar não compensa: o combo zera${vale ? " e, acertando menos de 6 em 10, o laboratório não dá pontos" : ""}. Leia a pergunta com calma e responda. 🙂</p></div>`;
           const tk = setInterval(() => { if (!c.isConnected) return clearInterval(tk); n--; const el = c.querySelector(".lab-pausa-n b"); if (el) el.textContent = Math.max(0, n); if (n <= 0) { clearInterval(tk); draw(); } }, 1000); return; }
         const tam = (q.p + q.opcoes.join(" ")).length, leitura = calmo ? 1200 : Math.max(2000, Math.min(4500, 1200 + tam * 22));
-        c.innerHTML = `<div class="lab-cab">${placar()}</div>${q.volta ? `<p class="lab-volta-q">${calmo ? "🔁 Esta você errou antes. Tente de novo, com calma! 🙂" : "🔁 Esta você errou antes. Acertando agora, vale metade."}</p>` : ""}<fieldset class="esc-q lab-q"><legend>${md(q.p)}</legend><div class="lab-lendo" style="--t:${leitura}ms"><span></span><b>📖 Lendo… as respostas liberam já já</b></div>${q.opcoes.map((o, k) => `<button type="button" class="lab-op" data-k="${k}" disabled>${"ABC"[k] || ""} · ${md(o)}</button>`).join("")}</fieldset><div class="lab-fb">${fb || ""}</div>`;
+        c.innerHTML = `<div class="lab-cab">${placar()}</div>${q.volta ? `<p class="lab-volta-q">${calmo ? "🔁 Esta você errou antes. Tente de novo, com calma! 🙂" : "🔁 Esta você errou antes. Acertando agora, " + (vale ? "vale metade." : "você aprendeu!")}</p>` : ""}<fieldset class="esc-q lab-q"><legend>${md(q.p)}</legend><div class="lab-lendo" style="--t:${leitura}ms"><span></span><b>📖 Lendo… as respostas liberam já já</b></div>${q.opcoes.map((o, k) => `<button type="button" class="lab-op" data-k="${k}" disabled>${"ABC"[k] || ""} · ${md(o)}</button>`).join("")}</fieldset><div class="lab-fb">${fb || ""}</div>`;
         liberaEm = Date.now() + leitura;
         setTimeout(() => { if (!c.isConnected) return; c.querySelectorAll(".lab-op").forEach(b => { if (!b.classList.contains("certa") && !b.classList.contains("errada")) b.disabled = false; }); const l = c.querySelector(".lab-lendo"); if (l) l.remove(); }, leitura);
         c.querySelectorAll(".lab-op").forEach(b => b.onclick = () => { if (travado || Date.now() < liberaEm) return; travado = true; const k = +b.dataset.k, ok = k === q.certo; st.tot++;
@@ -1492,11 +1493,12 @@
           let msg = "", ganho = 0, combo0 = st.seq;
           if (ok) { st.ac++; st.seq++; if (st.seq > st.rec) st.rec = st.seq; rapidos = 0; } else { st.seq = 0; if (rapido) rapidos++; else rapidos = 0; voltar.push({ q: Object.assign({}, q, { volta: false }), em: desde }); }
           st.hist.push(ok ? 1 : 0); st.hist = st.hist.slice(-10); const pr = precisao();
-          if (calmo) { if (ok && st.xp < 150) { ganho = Math.min(10, 150 - st.xp); st.xp += ganho; } }
+          if (calmo) { if (ok && st.xp < 150) { ganho = Math.min(PT[0], 150 - st.xp); st.xp += ganho; } }
+          else if (ok && !vale) st.validos++;   // 🎈 só treino: a corrida anda, sem pontos
           else if (ok && !pr.ok) msg = `<p class="fb lab-aviso">⏸️ Certo, mas <b>não pontuou</b>: você acertou só <b>${pr.a} de ${pr.n}</b> nas últimas. Abaixo de 6 em 10 o laboratório não dá pontos. Pare de chutar e leia com calma: logo volta a pontuar!</p>`;
-          else if (ok) { ganho = comboVal(st.seq); if (q.volta) ganho = Math.ceil(ganho / 2 / 5) * 5; st.validos++; st.xp += ganho;
-            if (st.validos % 10 === 0) { st.voltasB++; st.xp += 50; msg = `<p class="fb lab-volta-ok">🏁 <b>Volta completa!</b> +50 de bônus (${st.validos} acertos valendo pontos).</p>`; } }
-          if (!ok && !calmo && rapidos >= 3) { rapidos = 0; pausaAte = Date.now() + 5000; }
+          else if (ok) { ganho = comboVal(st.seq); if (q.volta) ganho = PT[0] === 10 ? Math.ceil(ganho / 2 / 5) * 5 : Math.ceil(ganho / 2); st.validos++; st.xp += ganho;
+            if (st.validos % 10 === 0) { st.voltasB++; st.xp += PT[4]; msg = `<p class="fb lab-volta-ok">🏁 <b>Volta completa!</b> +${PT[4]} de bônus (${st.validos} acertos valendo pontos).</p>`; } }
+          if (!ok && !calmo && pausaS && rapidos >= 3) { rapidos = 0; pausaAte = Date.now() + pausaS * 1000; }
           ctx.salvar(); const de = q.de, txt = [q.p, q.opcoes[q.certo], q.why].join(" ");
           const pl = c.querySelector(".lab-cab"); if (pl) pl.innerHTML = placar();
           const f = c.querySelector(".lab-fb");

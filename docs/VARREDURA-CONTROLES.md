@@ -22,14 +22,18 @@ Os 7 estão em **⚙️ Configurar › 🎛️ Ajustes da aula** (`js/ajustes.js
 | 6 | Tolerância da trava de horário e duração da aula | 15 min antes e depois; aula de 75 min; só no catálogo (código) | ⚙️ Configurar › 🔒 Trava de horário: tolerância (0 / 10 / 15 / 30 min) | 15 min · 75 min |
 | 7 | Rodízio dos jogos da sala de espera | até 6 jogos por dia; não dá para **esconder** um jogo (só soltar antes da estreia) | 🌳 Jogos de sozinho: quantos jogos por dia (4 / 6 / todos) e 🙈 esconder um jogo | 6 |
 
-## 🟠 Lobby vivo e Praça das Mesas (valores que hoje são fixos)
+## 🟠 Lobby vivo e Praça das Mesas — ✅ FEITOS em 08/12/2026 (versão 20261208b)
+8 e 9: ⚙️ Configurar › 🎛️ Ajustes da aula › 🎮 Lobby vivo, e os mesmos botões na gaveta 🎮 da Sala de espera. 10: gaveta 🎲 Praça das Mesas › 🛡️ Anti-bagunça. Valem na hora, sem o aluno recarregar.
+
 | # | O que é | Como está hoje | Controle sugerido | Padrão |
 |---|---|---|---|---|
 | 8 | Valores do lobby vivo | 🙌 toca aqui +1; ⚡ desafio relâmpago 20 s, vitória +5, empate +3; medalha da meta +5 | 🎮 Lobby vivo: pontos e tempo do desafio | os de hoje |
 | 9 | Limites anti-bagunça do lobby | figurinha 1 a cada 5 s; comemorar 1 por minuto; 2 bonecos dançando | 🎮 Lobby vivo › 🛡️ Anti-bagunça (mais calmo / normal / mais solto) | normal |
 | 10 | Limites da praça | chamado some em 30 s; 3 chamados por minuto; 2 "agora não" bloqueiam; 3 perdas de vez = sai; 3 partidas cheias com o mesmo colega | 🎲 Praça das Mesas › 🛡️ Anti-bagunça (mais calmo / normal / mais solto) | normal |
 
-## 🟡 Prova, laboratório e salas
+## 🟡 Prova, laboratório e salas — ✅ FEITOS em 08/12/2026 (versão 20261208b)
+Os 3 em 🎛️ Ajustes da aula; o 11 também na aba 📝 Prova (gaveta 📝 Questões da prova). O número de questões congela no 📝 Ligar. O mínimo de 6 em 10 para pontuar no laboratório continua fixo (é a regra contra o chute).
+
 | # | O que é | Como está hoje | Controle sugerido | Padrão |
 |---|---|---|---|---|
 | 11 | Quantidade de questões da prova | 10 (Trilha: 6), fixo | 📝 Prova: número de questões (6 / 8 / 10 / 12) | 10 (Trilha 6) |
@@ -42,5 +46,5 @@ Os 7 estão em **⚙️ Configurar › 🎛️ Ajustes da aula** (`js/ajustes.js
 - Já têm controle e ficam como estão: música, tema do portal, tela cheia obrigatória, trava de horário (liga/desliga), missão de hoje e travar, liberações, prova (dia, modo prova, boletim), Revanche da Prova, Trem da Revisão, Trilha 👣, Modo Helena 🌟, 🧩 apoios, lobby vivo, comemorar, meta, Praça das Mesas.
 
 ## Próximo passo
-🔴 feitos. Próximos: 🟠 (8, 9 e 10) e depois 🟡 (11, 12 e 13). Cada controle nasce numa gaveta, com o valor de hoje como padrão ⭐,
+**Os 13 itens estão feitos (08/12/2026).** Valor fixo novo encontrado no código entra nesta lista. Cada controle nasce numa gaveta, com o valor de hoje como padrão ⭐,
 e com teste de regressão antes de publicar.

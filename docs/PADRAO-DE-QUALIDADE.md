@@ -1096,3 +1096,8 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - Registro único: `config/geral.ajustes`. Quem já lê `config/geral` chama `P.ajustes.aplicar(dados)`: nenhuma leitura a mais no Firebase.
 - 🏆 A missão completa vale sempre 1000: o ajuste do placar muda o **peso** de cada tarefa, nunca o total nem a nota do bimestre.
 - 🎯 O visto com domínio só vale nas apostilas em espiral (2027); visto ganho não se perde no Diário.
+- **O mesmo controle em dois lugares (08/12/2026):** use `P.ajustes.grupo("id")` + `P.ajustes.ligar(caixa, depois)`: os botões saem do mesmo registro e mostram sempre o mesmo estado (ex.: 🎮 Lobby vivo na Sala de espera, 📝 Questões na aba Prova).
+- 🎮 **Lobby:** o painel publica os valores para a turma (`config/juntos_<turma>.lobby`), para todas as telas usarem o mesmo. No ⚡ desafio, o tempo e os pontos são combinados no aceite e não mudam no meio.
+- 🛡️ **Anti-bagunça em 3 níveis** (mais calmo · ⭐ normal · mais solto), um para o lobby e um para a Praça; os números ficam em `LIM_LOBBY` e `LIM_PRACA` (`js/juntos.js`).
+- 📝 **Prova:** o número de questões (⭐ 10; Trilha ⭐ 6) é gravado no 📝 Ligar; mexer no controle depois não muda a prova em andamento, nem se o aluno recarregar.
+- ♾️ **Laboratório desligado** some da missão, mas o XP já ganho continua. 🎮 **Sala de jogos fechada fora da aula:** abre só para quem termina o Básico; 🎒 Agregados sempre aberta.

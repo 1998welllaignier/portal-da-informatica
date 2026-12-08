@@ -536,7 +536,7 @@
     [["basico", "Missão — Básico", "🟢"], ["desafio", "Desafio", "🟡"], ["turbo", "Turbo", "🔴"]].forEach(([k, r, i]) => { const arr = ativ(k, a[k]); if (arr.length) pages.push({ id: k, rotulo: r, icone: i, tipo: "missao", atividades: arr, sub: k !== "basico" }); });
     { const bz = ativ("bonus", a.bonus); if (bz.length) pages.push({ id: "bonus", rotulo: "Bônus relâmpago", icone: "⭐", tipo: "missao", atividades: bz }); }   // ⭐ 2026: o bônus relâmpago continua
     // ♾️ Laboratório sem fim: para quem termina antes (piso baixo, teto alto); perguntas sem fim desta missão e das anteriores
-    pages.push({ id: "lab", rotulo: "Laboratório sem fim", icone: "♾️", tipo: "missao", sub: true,
+    if (P.ajustes.v("lab")) pages.push({ id: "lab", rotulo: "Laboratório sem fim", icone: "♾️", tipo: "missao", sub: true,
       atividades: [{ id: mid + "-lab", nivel: "lab", tipo: "lab", opcional: true, calmo: trilha, titulo: trilha ? "♾️ Laboratório sem fim: treine no seu ritmo" : "♾️ Laboratório sem fim: quantas você acerta seguidas?", missoes: [mid, ...antes.map(x => x.id)] }] });
     // 🛠️ Onde eu uso isso? (agora é aplicar) + o "toque no que você já viveu" (opcional)
     const aplicar = a.aplicar || null;
@@ -1519,7 +1519,8 @@
     document.getElementById("exp").onclick = () => exportar(aid);
     // 🔒 na hora da aula da turma, a Sala de jogos livre fica fechada (abre pelo 🏁 fim da missão, com o básico concluído)
     const ctaJ = document.getElementById("cta-jogos");
-    if (ctaJ && !jogosLiberadoPeloFim(s)) aulaAgora(s).then(sim => { if (!sim || !ctaJ.isConnected) return;
+    const fechaJ = (t1, t2) => { if (ctaJ.isConnected) ctaJ.outerHTML = `<div class="jogos5-cta jogos5-fechada" id="cta-jogos" role="note"><span class="jogos5-ic">🔒</span><span><b>${t1}</b><small>${t2}</small></span></div>`; };
+    if (ctaJ && !jogosLiberadoPeloFim(s)) aulaAgora(s).then(async sim => { if (!sim && await salaForaFechada(s)) return fechaJ("Sala de jogos fechada por enquanto", "Termine o 🟢 Básico de uma missão: no “Resumo do que fiz” ela abre para você."); if (!sim || !ctaJ.isConnected) return;
       ctaJ.outerHTML = `<div class="jogos5-cta jogos5-fechada" id="cta-jogos" role="note"><span class="jogos5-ic">🔒</span><span><b>Sala de jogos fechada durante a aula</b><small>Termine o 🟢 Básico da missão: no “Resumo do que fiz” ela abre para você.</small></span></div>`; });
     document.getElementById("apagar").onclick = async () => {
       if (!(await confirmar("Apagar todas as suas respostas desta apostila neste computador? Não dá para desfazer.", "Sim, apagar"))) return;
@@ -1534,6 +1535,8 @@
     try { const h = await Promise.race([P.nuvem.db().collection("config").doc("hoje_" + s.turma).get(), new Promise((_, no) => setTimeout(() => no(new Error("tempo")), 4000))]);
       return !!(h.exists && h.data().iniciadaDia === P.nuvem.hoje()); } catch (e) { return false; }
   }
+  /* 🎛️ Sala de jogos fora da aula (08/12/2026): aberta ⭐ ou fechada (⚙️ Configurar › Ajustes da aula); 🎒 Agregados sempre aberta */
+  async function salaForaFechada(s) { if (!s || !s.nuvem || P.agEh(s)) return false; await P.ajustes.carregar(); return !P.ajustes.v("salaFora"); }
   const jogosLiberadoPeloFim = s => { try { return sessionStorage.getItem("jogos-liberados") === s.turma + "|" + new Date().toDateString(); } catch (e) { return false; } };
   /* 🎮 SALA DE JOGOS (25/11/2026, pedido do professor): começou no 5º ano e agora aparece para todas as séries, na lista de missões. Os alunos
      jogam TODOS os jogos da Sala de espera, a qualquer hora, sem contar pontos de aula. Os recordes e o progresso dos jogos
@@ -1541,7 +1544,7 @@
   async function telaJogos5() {
     const s = sess.get(); if (!s) return telaInicio();
     if (!P.jogosEspera) { location.replace("#/apostilas"); return; }   // 🎮 desde 25/11/2026 aberta para todas as séries (antes só o 5º ano), a pedido do professor
-    if (!jogosLiberadoPeloFim(s) && await aulaAgora(s)) { location.replace("#/apostilas"); return; }   // 🔒 na hora da aula, só pelo fim da missão
+    if (!jogosLiberadoPeloFim(s) && (await aulaAgora(s) || await salaForaFechada(s))) { location.replace("#/apostilas"); return; }   // 🔒 na hora da aula, só pelo fim da missão
     barra(`<span>🎮 Sala de jogos</span>`);
     const ids = s.alunoIds || [], nuvem = !!(s.nuvem && P.nuvem && P.nuvem.pronto);
     const refs = nuvem ? ids.map((id, i) => P.nuvem.app(i).db.collection("progresso").doc(id + "_espera")) : [];
