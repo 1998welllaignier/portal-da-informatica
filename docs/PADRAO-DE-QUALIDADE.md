@@ -7,6 +7,18 @@ nasce seguindo **tudo** daqui, sem o professor precisar relembrar.
 Regra combinada em 11/11/2026: **cada melhoria aprovada entra nesta lista no mesmo dia**, com a data.
 Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES.md` e `docs/PADRAO-VIDEOS-2D.md`.
 
+> 🧭 **COMO LER ESTE DOCUMENTO (faxina de 08/12/2026, pedido do professor: as conversas novas gastavam muito limite lendo tudo)**
+> - **Parte A — Regras (leia SEMPRE, inteira):** daqui até a seção "## 5. Marca". São as regras de ouro e o que todo material e toda função seguem.
+> - **Parte B — Registro das funcionalidades e decisões, por data:** começa em "## 📜 PARTE B". **Não precisa ler inteira:** procure (`grep -n`) o assunto em que vai mexer (ex.: "Roleta", "Leitura guiada", "Prova", "Lobby", "Vinheta") e leia só aquela seção.
+> - **Regras gerais que ficaram na Parte B** (valem para todo trabalho novo; leia a seção quando o trabalho tocar nesse assunto):
+>   - **Painel:** "🎛️ Toda funcionalidade tem controle no painel" · "🗄️ Controles do painel em gavetas" · "Contagem das telas" (1 tela = duplicado, 2 telas = estendido; o monitor do Veyon não conta) · "Caixas de mensagem" (nunca `alert()`, `confirm()` nem `prompt()`).
+>   - **Aluno e aula:** "📱 Celular sempre" · "🕺 Interação entre alunos sem bagunça" · "🧩 Emojis que o Windows 10 mostra" · "🪧 Sem plaquinha pendurada nos temas".
+>   - **Apostila:** "📖 Termo explicado antes de ser usado" · "📖 Só cobra o que foi explicado" · "👣 Trilha Passo a Passo já nasce junto" · "📝 Atividade de recuperação no portal" · "🌀 Novo modelo em espiral" · "🧭 Apostila em estações".
+>   - **Simuladores:** "🖥️ Simuladores fiéis ao programa real" · "🔎 Qual é o meu Windows?" · "🎬 Demonstração guiada antes do simulador" · "🖱️⌨️ Mousezinho e teclinhas" · "🃏 Cartão da missão em TODOS os simuladores" · "Robozinho assistente".
+>   - **Desenho:** "🎨 Desenhos e apostila com papel pedagógico de verdade" · "🎨 Todos os desenhos em LINHA CLARA" · "🎨 Desenhos: o Claude faz quase tudo".
+>   - **Vídeo** (além de `docs/PADRAO-VIDEOS-2D.md` e `docs/CARDAPIO-ANIMACAO.md`): "Vídeos 2D: nada encavalado" · "🎬 Vídeo: movimentos nunca travam" · "🇺🇸 Vídeos: termo em inglês".
+> - **Ao registrar algo novo:** regra que vale para todo material → Parte A (na seção certa); como uma função nova funciona → fim da Parte B, com a data.
+
 > 🚀 **Diretriz permanente de modernização (definida pelo professor em 17/11/2026)**
 > 1. **Abrangência:** vale para os **materiais novos** e também para os **materiais atuais** (revisões, bimestres em andamento, apostilas já publicadas).
 > 2. **Objetivo:** modernizar e atualizar o material didático dos alunos **o máximo possível**, sempre de forma **institucional, pedagógica, educativa e saudável** (sem exagero de telas, sem distração sem propósito, com linguagem adequada à idade e alinhada à BNCC).
@@ -170,6 +182,11 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 
 ## 5. Marca
 - Em tudo: **Prof. Welington Laignier** em evidência; a escola fica em segundo plano.
+
+---
+
+## 📜 PARTE B — Registro das funcionalidades e decisões, por data (consulte pelo assunto; não precisa ler inteira)
+
 - **12/11/2026 — "Pense e escreva" (🌎 Onde eu uso isso?) sem "professor confere"**: corrigido sozinho, como os outros textos pessoais: pelo menos 8 palavras e pelo menos uma palavra nova da missão (os termos do 📖 O que significa?). O professor continua lendo as respostas no painel (🏫 Turmas → clique na missão do aluno). Nenhuma atividade nova pode terminar em "enviada, o professor confere".
 - **📺 Vídeos das missões no painel (12/11/2026):** cada missão mostra o vídeo do YouTube (não listado, canal @professorwelllaignier) só no painel do professor. Em `P.videosMissao` (js/historia.js) a missão pode ter um ID ou uma lista `[principal, extra]`: o principal aparece aberto e o extra ("passo a passo, para quando a turma tiver dificuldade") aparece fechado logo abaixo. Título no YouTube: "Nº ano · 4º bim. 2026 · Missão N: Tema (v4) | Prof. Welington Laignier", playlist da série e do bimestre, conteúdo para crianças.
 

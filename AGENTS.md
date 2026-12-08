@@ -1,9 +1,52 @@
 # Instruções para qualquer IA que for mexer neste projeto
 
 > Vale para o Claude, o ChatGPT/Codex ou qualquer outro assistente.
-> Leia este arquivo inteiro **antes** de mudar qualquer coisa.
+> Siga o **🚀 Comece por aqui** logo abaixo **antes** de mudar qualquer coisa.
 
-> 📋 **NO COMEÇO DE TODA CONVERSA (regra do professor, 28/11/2026, automática, sem ele precisar pedir):** leia a "Lista única de pendências" no topo de `docs/PLANO-DE-ACAO.md` e a `docs/CAIXA-DE-IDEIAS.md`.
+# 🚀 COMECE POR AQUI (toda conversa nova, nesta ordem — faxina de 08/12/2026)
+1. `git pull`. Leia **este arquivo** (as regras em ▶ logo abaixo e as seções 1 a 5; a 3 é "onde fica cada coisa" no código, consulte pelo que for mexer).
+2. `docs/QUADRO.md` (quem está fazendo o quê **agora**; não mexa no que outra conversa declarou que está mexendo) e `docs/RECADOS.md` (o que é para você).
+3. A **"📋 Lista única de pendências"** no topo de `docs/PLANO-DE-ACAO.md` e a caixa de ideias (link no plano).
+4. A **Parte A** de `docs/PADRAO-DE-QUALIDADE.md` (as regras, ~180 linhas). A Parte B é consulta: procure só o assunto em que vai mexer.
+5. Só se o trabalho pedir: vídeo → `docs/PADRAO-VIDEOS-2D.md` + `docs/CARDAPIO-ANIMACAO.md`; atividade → `docs/PADRAO-ATIVIDADES.md`; painel → `docs/MAPA-DO-PAINEL.md` + `docs/PROBLEMAS-DO-PAINEL.md`; controles → `docs/VARREDURA-CONTROLES.md`.
+6. Escreva a sua linha no Quadro **antes** de mexer em qualquer arquivo (inclusive a lista "Mexe em:").
+7. `docs/historico/` é arquivo morto: só para saber o que foi decidido antes e por quê. **Não é lista de pendências.**
+
+## 🗂️ Onde anotar o quê (uma coisa, um lugar)
+| Aconteceu… | Anote em… |
+|---|---|
+| Comecei, mudei de etapa ou terminei um trabalho | **sua linha** em `docs/QUADRO.md` (com data e hora) |
+| Preciso que outra conversa faça algo / ela precisa saber de algo | `docs/RECADOS.md` (recado completo, para ela entender sozinha) |
+| O professor aprovou uma regra ou um jeito de fazer | `docs/PADRAO-DE-QUALIDADE.md`: Parte A se vale para todo material; fim da Parte B se é como uma função funciona (no mesmo dia, com a data) |
+| Tarefa nova, ou algo que espera decisão do professor | `docs/PLANO-DE-ACAO.md`, na Lista única (fila certa ou "⏳ Esperando o professor") |
+| Terminei uma tarefa da fila | tire da fila e ponha **uma linha** em ✅ Feito no fim do plano |
+| Problema ou defeito do painel | `docs/PROBLEMAS-DO-PAINEL.md` (número novo; nunca apagar, só marcar ✅) |
+| Algo para conferir na sala com os alunos | `docs/TESTES-AO-VIVO.md` |
+| Vídeo pronto que falta subir | `docs/VIDEOS-A-POSTAR.md` |
+| Ideia solta do professor, ainda sem plano | caixa de ideias (doc do Claude; link no plano) |
+| Fato sobre o professor, a escola ou a vida dele (não sobre o código) | memória do Claude (nunca dado de aluno no repositório) |
+
+## 🏁 Checklist de encerramento (no fim de TODO trabalho, antes de dizer "pronto")
+1. Testes: `node --check` + os roteiros ligados ao que mudou + **regressão completa** (`ferramentas/aula-simulada/testar-tudo.sh`) quando mexeu no portal; `docs/CHECKLIST-DE-MUDANCAS.md` (ajuda das abas, versão `?v=`, celular…).
+2. Padrão (se o professor aprovou algo novo), plano (fila → ✅ Feito) e problemas atualizados, pela tabela acima.
+3. Recados deixados para quem precisa saber (ids de vídeo, arquivos, decisões).
+4. Sua linha do Quadro: tirar de "Fazendo agora", escrever em "✅ Feito" (data e hora) e o "Próximo".
+5. `git pull --rebase` → commit em português → `git push`. Conferir que subiu.
+6. Contar ao professor em poucas linhas: o que mudou, o que **não** mudou, o que foi testado e o que espera dele.
+
+## 👯 Duas ou mais conversas trabalhando ao mesmo tempo (combinado em 08/12/2026)
+Pode, desde que cada uma tenha o **seu território** (ex.: uma na fila do portal, outra na fila de materiais e vídeos).
+- **Trava no Quadro:** antes de mexer, a conversa escreve na sua linha "Mexe em: <arquivos>". Se outra já declarou o mesmo arquivo, **não mexa**: deixe um recado pedindo a vez ou espere ela terminar.
+- **Arquivos comuns** (quase sempre dão conflito): `index.html` (versão), `js/painel.js`, `js/portal.js`, `dados/catalogo.js`, `css/portal.css`. Mexa neles por último, em pouco tempo, com `git pull --rebase` logo antes e `git push` logo depois.
+- Trabalho grande que mexe em arquivos comuns: faça num **ramo** próprio e só junte na `main` depois da regressão completa.
+- `docs/QUADRO.md`, `docs/RECADOS.md` e `docs/PLANO-DE-ACAO.md` são de todas: edite só o seu pedaço, com `pull` antes e `push` logo depois. Em conflito, **mantenha as duas versões** (nunca apague a linha da outra conversa).
+- Duas conversas gastam o limite duas vezes mais rápido: o professor decide quantas ficam abertas.
+
+---
+
+# ▶ Regras permanentes do professor
+
+> 📋 **NO COMEÇO DE TODA CONVERSA (regra do professor, 28/11/2026, automática, sem ele precisar pedir):** leia a "Lista única de pendências" no topo de `docs/PLANO-DE-ACAO.md` e a caixa de ideias (desde 28/11 é o doc do Claude "📥 Caixa de ideias — Portal da Informática", link no plano; o `docs/CAIXA-DE-IDEIAS.md` está parado).
 > - **Conversa de trabalho:** no fim do trabalho do dia, passe as ideias da caixa para o plano (💡 Ideias ou 📋 Pendências, encaixadas pelo calendário), apague da caixa as que passou e mova para ✅ Feito o que terminou. Faça `git pull --rebase` antes de publicar.
 > - **Conversa "📥 Anotações e ideias":** só escreve na caixa (uma linha por ideia, com data); não mexe no código nem no plano. Ela é a "dona" desta regra: se o professor perguntar o que dizer numa conversa nova, ela responde.
 
@@ -22,9 +65,9 @@
 
 > ✅ **No fim de TODA mudança, siga `docs/CHECKLIST-DE-MUDANCAS.md`** (ajuda das abas, padrão de qualidade, plano, versão, celular, aluno de casa…). Pedido do professor em 14/11/2026: nada pode ficar para trás.
 
-> 🏭 **Conversa nova de produção?** Leia também `docs/PASSAGEM-PRODUCAO.md` (passagem de bastão de 23/11/2026: o que está em andamento, pendências por série, como cada material é feito e o que não está no repositório).
+> 🏭 **Conversa nova de produção (vídeos)?** Leia `docs/PADRAO-VIDEOS-2D.md` (regras do professor sobre vídeos) e `docs/CARDAPIO-ANIMACAO.md`. A passagem de bastão de 23/11/2026 foi para `docs/historico/PASSAGEM-PRODUCAO-23-11-2026.md` (consulta: como cada material era feito e o que fica fora do repositório).
 
-> ⭐ **Leia primeiro `docs/PADRAO-DE-QUALIDADE.md`**: a lista viva de tudo o que o professor já aprovou. Todo material novo segue tudo de lá, e **cada melhoria aprovada entra lá no mesmo dia** (regra de 11/11/2026).
+> ⭐ **Leia a Parte A de `docs/PADRAO-DE-QUALIDADE.md`** (a Parte B é consulta pelo assunto): a lista viva de tudo o que o professor já aprovou. Todo material novo segue tudo de lá, e **cada melhoria aprovada entra lá no mesmo dia** (regra de 11/11/2026).
 
 > 🔁 **Releia o padrão ANTES de propor qualquer design (regra do professor, 28/11/2026):** antes de propor um vídeo, uma tela, uma atividade ou um jogo, **releia** `docs/PADRAO-DE-QUALIDADE.md` (sobretudo o topo: edutretenimento, com um "mundo" próprio, personagens, humor e surpresa) e o padrão do tipo de material (vídeo: `docs/PADRAO-VIDEOS-2D.md`; ilustração: Regra de ouro 4). Isso vale mesmo no meio de uma conversa longa: numa conversa grande (ou compactada), o que fica "na cabeça" é o que se conversou por último, não tudo o que ficou definido (perda de contexto). Exemplo real: a Revisão em partes foi proposta como "programa de auditório", sem um mundo; a versão certa é o 🚂 Trem da Revisão.
 
@@ -184,9 +227,7 @@ Combinado com o professor em 08/11/2026. Ao criar o material de um bimestre, ent
 6. **Cronograma**: `missoes4` (renomear para o bimestre) de cada turma no `dados/catalogo.js` + cronograma no 📒 Diário.
 7. **Atividade de recuperação** por série; **boletim em PDF** e planilha pelo Diário; lançamento no SIGE só do 6º ano.
 8. **Apoios dos alunos 🧩**: rever os PEIs novos (só leitura) e atualizar os 📝 Apoios, 👣 e "3 alternativas".
-9. **Vídeo da missão**: o professor pede na semana da aula (sem narração; ele dubla no **Grok**). Entregar a narração como **um único bloco pronto para colar no Grok**: instrução no topo ("não crie roteiro/tabela, só gere o ÁUDIO lendo o texto exato") + todas as falas em texto corrido. Nunca mandar tabela de tempos para ele colar.
-   - Fluxo (padrão desde 09/11/2026): (a) escrever a história "problema → solução" em `dados/historias/<apostila>.js` (um parágrafo de fala por cena; visual com setas/caixas; nada de tempos); (b) mandar no chat, numa caixa de código por série, o prompt do Grok: *"Gere somente o ÁUDIO, sem escrever roteiro, tabela ou comentários. Voz masculina brasileira, natural e animada, no estilo dos vídeos curtos de curiosidade e ciência das redes sociais (Reels e Shorts): um professor jovem e empolgado contando uma descoberta para alunos do Xº ano, com entonação variada, fazendo as perguntas com cara de pergunta e destacando as palavras importantes. Nada de voz de robô nem de locutor de rádio: fale como numa conversa animada, no ritmo normal. Leia exatamente o texto abaixo, sem mudar, tirar ou acrescentar palavras. Faça uma pausa curta só entre os parágrafos."* + as falas (NUNCA pedir para encaixar em tempo: o Grok fica artificial); (desde 09/11 ele gera a voz no **ChatGPT com a integração HeyGen**, voz "Murilo – Bright & Articulate"; o prompt é o mesmo) (c) com o MP3 dele: `python3 ferramentas/video_historia.py <apostila> <missão> narracao.mp3 saida.mp4 musica.wav` (música: `ferramentas/musica_fundo.py 240 musica.wav`). A voz não é esticada; as cenas se ajustam à voz. **Encaixe:** com `ASR_DIR` apontando para uma pasta com `ferramentas/asr2.mjs`, `npm i @huggingface/transformers@3.3.3` e o modelo do pacote npm `sts-whisper-tiny` (Whisper tiny, roda local), a ferramenta reconhece em que segundo cada palavra é dita e encaixa cenas e legenda nas palavras (sem isso, cai no encaixe pelas pausas, que erra em falas com letras soletradas). O início é cortado no fim de uma tela preta. **Nome do arquivo: série primeiro**, ex.: `9ano-Missao1-Grafos-e-arvores.mp4`. Nome do professor + série/turmas aparecem no canto e na capa/fim. Música baixinha com volume fixo.
-   - O vídeo é **só do professor** (projetor; os computadores dos alunos não têm som). Hospedagem combinada: YouTube **não listado** no canal dele, "conteúdo para crianças"; player só no painel (aba Aula), nunca para os alunos.
+9. **Vídeo da missão**: segue `docs/PADRAO-VIDEOS-2D.md` (voz Gemini/Charon com crivo e limite de custo, legenda sincronizada que não cobre nada, abertura, verificador) e `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe o estilo e os efeitos de cada cena). YouTube **não listado** no canal do professor, ligado em `P.videosMissao` (`js/historia.js`); o vídeo passa no projetor. *(O fluxo antigo com voz do Grok/HeyGen e `video_historia.py`, de 09/11/2026, está no histórico do git e não vale mais.)*
 10. **Revisão com o professor** na véspera de cada aula (assunto simples, respostas, perguntas comuns, pontos de atenção).
 11. Testar no simulador (Playwright + mock), subir a versão (`?v=`), commit em português, atualizar o `docs/PLANO-DE-ACAO.md`.
 
@@ -223,12 +264,8 @@ Combinado com o professor em 08/11/2026. Ao criar o material de um bimestre, ent
 - Na dúvida, **pergunte ao professor antes** e faça a menor mudança possível.
 
 ## 6. O que fica fora deste repositório
-- **Diário de Classe** (chamada, Básico/Desafio de cada aluno, registro da aula, boletim):
-  é uma página dentro da conta do Claude do professor. Outras IAs não conseguem abrir nem
-  editar. O professor pode preencher à mão (são botões).
-- **Relatório da aula**: no Painel do professor (`#/painel`), em cada dia, há o botão
-  "Copiar relatório", com presentes, ausentes e quem concluiu o Básico e o Desafio.
-  O professor cola esse texto na conversa com o Claude, que lança tudo no diário.
+- O **Diário de Classe** hoje fica **dentro do painel** (aba 📒 Diário, dados no Firebase; ver a seção 3). O diário antigo, que era uma página na conta do Claude, não é mais usado.
+- Gabaritos das provas (só a impressão digital fica no repositório), vozes e arquivos de trabalho dos vídeos, chaves de API (só em `~/.segredos/` no computador de casa).
 - Cadastro de alunos (Escola JK e Santos Dumont): pelo painel, guardado no Firebase.
 
 ## 7. Plano de ação
