@@ -21,7 +21,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   for (const p of al) { await p.locator(".c-praca").click(); await espera(300); }
   await espera(5000);
   conf(await a0.locator(".pr-aba").count() === 4 && /Mesinhas/.test(await a0.locator(".pr-aba.on").innerText()), "praça: 4 abas (🌳 🪑 🪑🪑 🎪), começa nas Mesinhas");
-  conf(await a0.locator(".pr-mesa").count() === 6, "6 mesas: velha, Lig 4, pedra-papel-tesoura, memória, damas e batalha naval");
+  conf(await a0.locator(".pr-mesa").count() === 10, "10 mesas: velha, Lig 4, pedra-papel-tesoura, memória, damas, batalha naval e os 4 de fazer juntos (09/12/2026)");
   conf(await a0.locator(".pr-cl").count() === 2, "lista: os 2 colegas na praça");
   await a0.screenshot({ path: "/tmp/praca-mesinhas.png" });
   conf(await prof.locator('.es-gav[data-g="praca"][open]').count() === 1, "a gaveta aberta continua aberta quando o quadro se redesenha");

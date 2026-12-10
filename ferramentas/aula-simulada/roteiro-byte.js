@@ -4,7 +4,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 const sh = (pg, n) => pg.screenshot({ path: "/tmp/byte-" + n + ".png" });
 const J = (pg, f, a) => pg.evaluate(f, a);
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
-  await T.semear({ "config/tema": { modo: "byte" } });
+  await T.semear({ "config/tema": { modo: "byte" }, "config/geral": { modoAula: true, salaEspera: true, ajustes: { jogosDia: 99 } } });   // 09/12/2026: o menu mostra só os jogos do dia (rodízio, ⭐ 6); aqui, todos, para o Byte sempre aparecer
   const al = await T.aluno(b, 0); await al.waitForTimeout(2500);
   await sh(al, "0-espera-tema");
   await al.locator('[data-op="jogos"]').click(); await al.waitForTimeout(1200);

@@ -552,6 +552,11 @@
       ["pts", "⭐ Pontos (venceu · empate · jogou até o fim)", [["532", "5 · 3 · 2"], ["1053", "10 · 5 · 3"], ["0", "Só diversão (0)"]]],
       ["dupla", "🔁 Mesma dupla", [["metade", "Cheio nas primeiras, depois metade"], ["livre", "Sem limite"]]],
       ["ppt", "✊ Pedra, papel e tesoura", [[3, "Melhor de 3"], [5, "Melhor de 5"]]],
+      // 🤝 cooperativos (09/12/2026): o nível de cada um (o que muda está em js/mesas-coop.js)
+      ["coopCifra", "🔐 Mensagem secreta", [["facil", "Fácil: chave 1 ou 2"], ["normal", "Normal: chave 1 a 3, 4 mensagens"], ["dificil", "Difícil: chave 1 a 5, 6 mensagens"]]],
+      ["coopQuiz", "❓ Quiz da dupla", [["facil", "Fácil: 5 perguntas, mais tempo"], ["normal", "Normal: 6 perguntas"], ["dificil", "Difícil: 8 perguntas, menos tempo"]]],
+      ["coopRev", "🏃 Revezamento do teclado", [["facil", "Fácil: 3 min, acento não conta"], ["normal", "Normal: 2 min, com acento"], ["dificil", "Difícil: 90 s, com acento"]]],
+      ["coopPix", "🎨 Pixel art em dupla", [["facil", "Fácil: 3 min"], ["normal", "Normal: 2 min"], ["dificil", "Difícil: 90 s"]]],
       ["calma", "🛡️ Anti-bagunça", [["calmo", "Mais calmo"], ["normal", "Normal"], ["solto", "Mais solto"]]],
       ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
       ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]]];
@@ -559,12 +564,12 @@
       const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
       const nAt = carteiro.mesas().filter(m => !m.fim).length;
       return gav("praca", "🎲 Praça das Mesas", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
-          `<p class="ajuda">Jogos com os colegas (mesas de dupla). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5.</p>${linha(OPC[0])}${linha(OPC[1])}
+          `<p class="ajuda">Jogos com os colegas (mesas de dupla). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
           <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
         + gav("mesas", "📡 Mesas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
     const pintarMesas = () => { const b = box.querySelector(".es-mesas-in"); if (!b || !carteiro) return; const ms = carteiro.mesas(), at = ms.filter(m => !m.fim), M = (P.praca && P.praca.MESAS) || [];
       const n = box.querySelector(".es-mesas-n"); if (n) n.textContent = at.length;
-      const k = JSON.stringify(at.map(m => [m.id, m.vez, m.rod, (m.tab || []).join(""), m.nav])); if (b.dataset.k === k && b.innerHTML) return; b.dataset.k = k;
+      const k = JSON.stringify(at.map(m => [m.id, m.vez, m.rod, (m.tab || []).join(""), m.nav, m.fase, m.r, m.i, m.est, m.ok])); if (b.dataset.k === k && b.innerHTML) return; b.dataset.k = k;
       b.innerHTML = `<p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-proj-praca">📽️ Abrir a praça no projetor</button>${at.length ? `<button type="button" class="btn btn-sec btn-peq es-enc-todas">⏹ Encerrar todas</button>` : ""}</p>
         ${at.length ? `<div class="es-mesas-l">${at.map(m => `<div><b>${(M.find(x => x.id === m.jogo) || {}).ic || ""} ${esc(m.na)} × ${esc(m.nb)}</b><br><small>${esc((M.find(x => x.id === m.jogo) || {}).nome || "")} · ${(P.mesasJogos || {})[m.jogo] ? P.mesasJogos[m.jogo].estado(m) + (m.vez ? " · " : "") : ""}${m.jogo === "ppt" ? "rodada " + m.rod : !m.vez ? "" : "vez de " + esc(m.vez === m.a ? m.na : m.nb)}</small><br><button type="button" class="btn btn-sec btn-peq" data-enc="${esc(m.id)}">⏹ Encerrar</button></div>`).join("")}</div>` : `<p class="ajuda">Nenhuma mesa jogando agora.</p>`}
         <p class="ajuda">⏹ Encerrar dá os pontos de "jogou até o fim" para os dois. 🏁 Na largada, as mesas da sala de espera acabam sozinhas. A praça só funciona com este painel aberto na aba Aula.</p>`;

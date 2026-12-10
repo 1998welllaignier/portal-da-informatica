@@ -63,7 +63,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   for (const n of nB.slice(1)) for (const i of n) await tiro(i);
   conf(await ate(async () => /afundou a frota toda/.test(await pgDe(m.a).locator(".pr-fim").innerText())), "frota toda afundada: vence");
   const antes = m.id; for (const p of al) await p.locator(".pr-rev").click(); conf(await ate(async () => { const x = await mesa("naval"); return x.id !== antes && x.fase === "montar" && x.vez === null; }) && await ate(async () => await a0.locator(".bn-montar").count() === 1), "🔁 revanche começa de novo pela frota");
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); conf(await prof.locator("[data-pj]").count() === 6, "painel: as 6 mesas aparecem em 🎲 Mesas abertas");
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); conf(await prof.locator("[data-pj]").count() === 10, "painel: as 10 mesas aparecem em 🎲 Mesas abertas");
   await prof.locator('.es-gav[data-g="praca"]').screenshot({ path: DIR + "/mesas3-painel.png" });
   await prof.locator('[data-pj="damas"]').click(); conf(await ate(async () => (await doc()).praca.cfg.jogos.damas === false), "painel: fechar a mesa de Damas vale na hora");
   const erros = [prof, proj, ...al].flatMap(p => p.erros || []); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));

@@ -39,7 +39,8 @@ const servidor = (pg, calma) => pg.evaluate(async calma => { const P = window.PO
   await poe("calma", "calmo"); await esp(8500); await fig("👏"); await esp(5800); await fig("🎉"); await esp(2500); C.calmo10s = await nf() === 3; await esp(3500); await fig("🎉"); await esp(2500); C.calmoDepoisVai = await nf() === 4;
   // 🎲 praça: o nível na gaveta dela, publicado para a turma
   await gav("praca"); await pr.locator(`[data-pc="calma"][data-v='"calmo"']`).click(); await esp(1500); C.pracaSalva = (await T.loja())["config/geral"].praca.calma === "calmo" && (await T.loja())["config/juntos_9A"].praca.cfg.calma === "calmo"; await pr.locator(".es-prof").screenshot({ path: "/tmp/ajl-praca.png" });
-  await a1.locator(".c-praca").click(); await esp(2500); R.regras = (await a1.locator(".es-palco").innerText()).replace(/\s+/g, " ").slice(0, 900); C.regraNoAluno = /cheio nas 2 primeiras/.test(R.regras); await a1.screenshot({ path: "/tmp/ajl-aluno-praca.png" });
+  // 09/12/2026: com 10 mesas na tela, o texto das regras ficou mais para baixo (1800 letras)
+  await a1.locator(".c-praca").click(); await esp(2500); R.regras = (await a1.locator(".es-palco").innerText()).replace(/\s+/g, " ").slice(0, 1800); C.regraNoAluno = /cheio nas 2 primeiras/.test(R.regras); await a1.screenshot({ path: "/tmp/ajl-aluno-praca.png" });
   R.serv = { nada: await servidor(pr, null), calmo: await servidor(pr, "calmo"), solto: await servidor(pr, "solto") }; const S = R.serv;
   C.servNormal = S.nada.recusasAteBloquear === 2 && S.nada.chamadosPorMinuto === 3; C.servCalmo = S.calmo.recusasAteBloquear === 1 && S.calmo.chamadosPorMinuto === 2; C.servSolto = S.solto.recusasAteBloquear === 3 && S.solto.chamadosPorMinuto === 5;
   // a tela ⚙️ Ajustes mostra o mesmo estado
