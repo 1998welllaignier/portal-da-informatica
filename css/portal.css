@@ -3921,3 +3921,83 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 @media (max-width:600px){.gm-mesa{flex-wrap:wrap}.gm-ponta{flex-basis:45%}.gm-p .dmo .dm-l{width:30px;height:30px}.gm-p .dmo .dm-l i{width:6px;height:6px}.gm-cad{width:72px}}
 @media (prefers-reduced-motion:reduce){.gm-p.pode,.dmo.nova{animation:none}}
 .dmo.ico{transform:rotate(-12deg);margin:2px 4px}.pr-mic .dmo.ico .dm-l{width:26px;height:26px;padding:3px}.pr-mic .dmo.ico .dm-l i{width:5px;height:5px}
+/* 🎲 Praça, Etapa 4 (10/12/2026): o Ludo na Mesa grande (tabuleiro em SVG, js/mesas-grupo.js) */
+.gm-ludo{display:grid;grid-template-columns:minmax(0,460px) minmax(220px,1fr);gap:14px;align-items:start;max-width:900px;margin:0 auto;color:#1d1d3a}
+.ld-tab{width:100%;height:auto;display:block;background:#fff;border-radius:12px;box-shadow:0 5px 0 #1d1d3a}
+.ld-tab.mini{width:150px;box-shadow:none;border-radius:6px}
+.ld-peao.pode{cursor:pointer}.ld-peao.pode .ld-brilho{fill:#fde047;stroke:#dc2626;stroke-width:1.4;animation:ld-pisca 1s infinite}
+.ld-peao.pode:focus{outline:none}.ld-peao.pode:focus .ld-brilho,.ld-peao.pode:hover .ld-brilho{fill:#facc15;stroke-width:1.6}
+.ld-peao.nova circle:nth-of-type(2){animation:ld-pula .5s ease-out}
+@keyframes ld-pisca{50%{opacity:.35}}
+@keyframes ld-pula{from{transform:translateY(-6px)}}
+.ld-peao.nova{transform-box:fill-box}
+.ld-lado{background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:10px 12px}
+.ld-lado .mj-rec{margin:0 0 8px}
+.ld-dado-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}
+.ld-dado{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:#fffdf5;border:3px solid #1d1d3a;border-radius:12px;box-shadow:0 4px 0 #1d1d3a;font-size:1.8rem}
+.ld-dado .dm-l{width:100%;height:100%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;box-sizing:border-box}
+.ld-dado .dm-l i{width:11px;height:11px;border-radius:50%;background:#1d1d3a;align-self:center;justify-self:center}
+.ld-dado.rola{animation:ld-rola .6s ease-out}
+@keyframes ld-rola{0%{transform:rotate(-200deg) scale(.6)}70%{transform:rotate(15deg) scale(1.1)}}
+.ld-rolar{font-size:1.15rem}
+.ld-sai{font-size:.9rem;margin:6px 0}
+.ld-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;color:#475569;margin:4px 0 0}
+.ld-bola{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #1d1d3a;vertical-align:-2px}
+.ld-ico{display:inline-grid;grid-template:1fr 1fr/1fr 1fr;width:40px;height:40px;border:3px solid #1d1d3a;border-radius:8px;overflow:hidden;transform:rotate(-8deg);vertical-align:middle;position:relative}
+.ld-ico i{display:block}.ld-ico::after{content:"";position:absolute;inset:11px;background:#fff;border:2px solid #1d1d3a;border-radius:50%}
+.pr-mtopo .ld-ico,.pr-selo .ld-ico,.es-pc-op .ld-ico,.es-mesas-l .ld-ico{width:20px;height:20px;border-width:2px;border-radius:5px}.pr-mtopo .ld-ico::after,.pr-selo .ld-ico::after,.es-pc-op .ld-ico::after,.es-mesas-l .ld-ico::after{inset:5px;border-width:1px}
+.gm-proj .ld-tab.mini{width:230px;margin:4px auto}
+@media (max-width:700px){.gm-ludo{grid-template-columns:1fr}.ld-dado{width:54px;height:54px}.ld-dado .dm-l{padding:7px}.ld-dado .dm-l i{width:9px;height:9px}}
+@media (prefers-reduced-motion:reduce){.ld-peao.pode .ld-brilho,.ld-dado.rola,.ld-peao.nova circle{animation:none}}
+/* 🎪 Praça, Etapa 4 (10/12/2026): o Coreto (jogos da turma toda, js/coreto.js) — 🧠 Quiz da turma e 🤖 Forca do robô */
+.cr-sala{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;max-height:220px;overflow:auto}
+.cr-sala-p{display:flex;flex-direction:column;align-items:center;width:64px;background:#fff;border:3px solid #1d1d3a;border-radius:12px;padding:3px 2px;animation:gm-cai .35s ease-out}.cr-sala-p.eu{background:#fef9c3}
+.cr-sala-p small{font-weight:700;font-size:.72rem;overflow-wrap:anywhere;text-align:center}
+.cr-conta{font-size:1.25rem;font-weight:800;background:#fde68a;border:3px solid #1d1d3a;border-radius:12px;padding:4px 12px;display:inline-block;margin:4px 0}
+.cr-quantos{text-align:center;font-weight:700;margin:4px 0 8px}
+.cr-quiz,.cr-forca,.cr-p-quiz,.cr-p-forca{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 16px;align-items:start;max-width:1000px;margin:0 auto;color:#1d1d3a}
+.cr-quiz>*:not(.cr-lado),.cr-forca>*:not(.cr-lado),.cr-p-quiz>*:not(.cr-lado),.cr-p-forca>*:not(.cr-lado){grid-column:1}
+.cr-lado{grid-column:2;grid-row:1/span 6;background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:8px 10px}
+.cr-lado-t{margin:0 0 6px;font-weight:800;text-align:center}
+.cr-rk{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cr-rk li{display:flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:10px;padding:3px 8px}.cr-rk li.eu{background:#fef9c3;outline:3px solid #facc15}
+.cr-rk li.p1{background:#fde68a}.cr-rk li span{width:28px;text-align:center;font-weight:800}.cr-rk li b{flex:1;font-size:.9rem;overflow-wrap:anywhere}.cr-rk li i{font-style:normal;font-weight:800}
+.cr-rk-eu{margin:6px 0 0;text-align:center;font-size:.9rem}
+.cr-num{margin:0;font-weight:700}.cr-perg{margin:2px 0 8px;font-size:1.35rem;line-height:1.3;background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:10px 14px}
+.cr-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cr-op{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-weight:700;font-size:1.05rem;color:#1d1d3a;border:4px solid #1d1d3a;border-radius:14px;padding:10px 12px;box-shadow:0 5px 0 #1d1d3a;cursor:pointer;position:relative;overflow:hidden;min-height:64px}
+.cr-op.l0{background:#fecaca}.cr-op.l1{background:#bfdbfe}.cr-op.l2{background:#fef08a}.cr-op.l3{background:#bbf7d0}
+.cr-op:not([disabled]):hover,.cr-op:focus-visible{transform:translateY(-2px);outline:4px solid #facc15}
+.cr-op[disabled]{cursor:default}.cr-op.marcada{outline:5px solid #1d1d3a;transform:translateY(3px);box-shadow:0 2px 0 #1d1d3a}
+.cr-op.certa{background:#22c55e;color:#fff}.cr-op.certa .cr-op-l{background:#fff;color:#166534}.cr-op.errada{background:#f87171}.cr-op.apagada{opacity:.45}
+.cr-op-l{flex:none;width:34px;height:34px;border-radius:50%;background:#1d1d3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.cr-op-t{flex:1;position:relative;z-index:1}.cr-op-n{flex:none;font-size:1.3rem;font-weight:900;position:relative;z-index:1}
+.cr-barra{position:absolute;inset:auto 0 0 0;height:8px;background:rgba(0,0,0,.12)}.cr-barra i{display:block;height:100%;background:#1d1d3a}
+.cr-ver{margin:10px 0 0;background:#fff;border:4px solid #1d1d3a;border-radius:14px;padding:8px 12px}.cr-ver.ok{background:#dcfce7}.cr-ver.nao{background:#fee2e2}.cr-ver p{margin:4px 0 0}
+.cr-espera{text-align:center;margin:10px 0 0;font-weight:600}
+.cr-p-expl{background:#fff;border:4px solid #1d1d3a;border-radius:14px;padding:8px 12px;font-size:1.2rem;margin:10px 0 0}.cr-p-cont{text-align:center;font-size:1.4rem;margin:10px 0 0}
+.cr-mini{margin:4px 0;font-weight:700;letter-spacing:.05em}
+/* 🤖 forca */
+.fc-cena{display:flex;gap:14px;align-items:center;background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:8px 12px}
+.rb{width:130px;flex:none;overflow:visible}.rb.grande{width:190px}
+.rb-cai{transform:translate(var(--tx,0),34px) rotate(35deg);transform-box:fill-box;transform-origin:center;opacity:.35}.rb-novo{animation:rb-cai .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rb-cai{from{transform:none;opacity:1}}
+.fc-info{flex:1;min-width:0}.fc-dica{margin:4px 0 8px}.fc-dica small{color:#475569}
+.fc-pal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.fc-pal span{width:38px;height:46px;border-bottom:5px solid #1d1d3a;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;background:#f8fafc;border-radius:6px 6px 0 0}
+.fc-pal span.ok{background:#dcfce7;animation:gm-cai .35s ease-out}.fc-pal span.faltou{color:#dc2626;background:#fee2e2}
+.fc-teclas{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:10px 0 0}
+.fc-t{position:relative;font:inherit;font-weight:900;font-size:1.15rem;padding:8px 0;border:3px solid #1d1d3a;border-radius:10px;background:#fff;box-shadow:0 4px 0 #1d1d3a;cursor:pointer;color:#1d1d3a}
+.fc-t:not([disabled]):hover,.fc-t:focus-visible{background:#fde68a;outline:none}
+.fc-t[disabled]{cursor:default}.fc-t.certa{background:#22c55e;color:#fff;box-shadow:none;opacity:.8}.fc-t.errada{background:#e2e8f0;color:#94a3b8;box-shadow:none;text-decoration:line-through}
+.fc-t.voto{background:#facc15;outline:4px solid #1d1d3a}
+.fc-t small{position:absolute;top:-8px;right:-6px;background:#1d1d3a;color:#fff;border-radius:10px;font-size:.7rem;padding:0 5px}
+.fc-tent b{display:inline-block;padding:0 4px;border-radius:4px}.fc-tent b.ok{background:#bbf7d0}.fc-tent b.nao{background:#fecaca;text-decoration:line-through}
+/* 📽️ coreto no projetor */
+.cr-proj{grid-column:1/-1;width:100%;background:#fffdf5;border:5px solid #1d1d3a;border-radius:22px;box-shadow:0 8px 0 #1d1d3a;padding:12px 18px;margin-bottom:12px;box-sizing:border-box}
+.cr-proj-t{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0 0 8px;font-size:1.1rem}.cr-proj-t b{font-size:1.3rem}
+.cr-proj .cr-perg{font-size:1.8rem}.cr-proj .cr-op{font-size:1.35rem;min-height:76px;cursor:default}
+.cr-proj.sala{text-align:center;background:#fef3c7}.cr-proj.sala h3{font-size:2rem;margin:0}.cr-proj.sala p{font-size:1.35rem;margin:6px 0}.cr-proj-sala-ic{font-size:3.6rem!important;margin:0!important}.cr-proj-dica{color:#475569}
+.cr-p-forca .fc-pal span{width:56px;height:66px;font-size:2.4rem}
+@media (max-width:760px){.cr-quiz,.cr-forca{grid-template-columns:1fr}.cr-lado{grid-column:1;grid-row:auto}.cr-ops{grid-template-columns:1fr}.fc-teclas{grid-template-columns:repeat(7,1fr)}.fc-cena{flex-direction:column}.rb{width:110px}.fc-pal span{width:28px;height:38px;font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.rb-novo,.cr-sala-p,.fc-pal span.ok{transition:none;animation:none}}

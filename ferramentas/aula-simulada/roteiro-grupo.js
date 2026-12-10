@@ -15,7 +15,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   const grupo = async () => Object.values((await doc()).grupos || {}).sort((x, y) => y.em - x.em)[0];
   const pgDe = id => al[T.ALUNOS.findIndex(a => a.id === id)];
   for (const p of al) { await p.locator('.pr-aba[data-aba="grande"]').click(); await espera(300); }
-  conf(await a0.locator('.pr-mesa[data-g="domino"]').count() === 1 && /em breve/i.test(await a0.locator(".pr-grade").innerText()), "🪑🪑 a Mesa grande mostra o Dominó (e o Ludo “em breve”)");
+  conf(await a0.locator('.pr-mesa[data-g="domino"]').count() === 1 && await a0.locator('.pr-mesa[data-g="ludo"]').count() === 1, "🪑🪑 a Mesa grande mostra o Dominó e o Ludo (10/12)");
   await a0.locator(".gm-sentar").click(); await a1.locator(".gm-sentar").click();
   conf(await ate(async () => ((await doc()).praca.gsala || {}).domino.length === 2), "dois sentados esperando a mesa");
   await ate(async () => await a2.locator(".gm-cad.ocupada").count() === 2); conf(!(await a0.locator(".gm-comeca").isDisabled()), "com 2 sentados, ▶️ Começar agora fica liberado");

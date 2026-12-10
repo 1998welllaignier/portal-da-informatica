@@ -64,9 +64,23 @@ O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o 
 - **Pontos:** quem vence +5 (empate na frente, +3 cada) e conta 1 vitória no projetor; quem jogou até o fim +2; quem sai no meio, 0. Se sobrar 1, ele vence. Tempo da vez e "perdeu a vez 3 vezes, sai" iguais às mesas de dupla.
 - **Código:** `js/mesas-grupo.js` (regras, cifra e desenho; modelo para o próximo jogo de grupo no topo); em `js/juntos.js`, o bloco "🪑🪑 Mesa grande" (`abrirGrupo`, `fecharGrupo`, `pedidoGrupo`, `tirarDoGrupo`); em `js/praca.js`, `pintarGrande`, `pintarGrupo`, `mostrarFimG` e o projetor. **Testes:** `node ferramentas/testar_mesas_grupo.js` e `roteiro-grupo.js`.
 
+**Parte 2: 🎲 Ludo na Mesa grande ✅ (10/12/2026).**
+- **Tabuleiro** de 15 × 15 casas desenhado em SVG (caminho comum de 52 casas, a reta colorida de cada cor e o centro 🏁); ícone da mesa desenhado (4 cores), porque o 🎲 já é o da praça. Com 2 jogadores, as cores ficam em cantos opostos.
+- **Regras (as mais comuns no Brasil, simplificadas):** o **painel sorteia o dado** (nenhuma tela escolhe o número); sai da casinha com **1 ou 6** ⭐ (ou só o 6); tirou 6, joga de novo (3 seis seguidos: a vez passa); só os peões que podem andar **brilham**, e se só um pode, ele anda sozinho; parou na casa de outra cor = captura (o peão volta para a casinha e quem capturou joga de novo); ⭐ estrelas, saídas e 2 peões da mesma cor juntos ficam protegidos; para chegar ao centro, número exato. Vence quem leva todos os peões ao centro.
+- **Tempo da partida** (⭐ 8 min): passou, vence quem andou mais casas (empate na frente = +3 cada). Em média, 2 peões dão ~90 jogadas com 2 jogadores e ~180 com 4.
+- **Controles** (gaveta 🎲): `ludoPeoes` (⭐ 2 · 3 · 4 clássico), `ludoSai` (⭐ 1 ou 6 · só o 6), `ludoTempo` (6 · ⭐ 8 · 12 min · sem limite). Recarregar o painel não encerra a partida (o ludo não tem segredo).
+- Fatos do “Você sabia?” conferidos em 10/12/2026: o Ludo vem do Pachisi, da Índia; foi patenteado na Inglaterra em 1896; “ludo” é latim para “eu jogo”.
+- **Código:** `ludo` em `js/mesas-grupo.js` (junto do dominó); a Mesa grande ficou genérica: `segredo` (só o dominó tem mão secreta e chave), `fimTempo`, `info`, `faixa` e `subFim` vêm do jogo. **Testes:** `node ferramentas/testar_mesas_grupo.js` (agora com o ludo) e `roteiro-ludo.js`.
+
+**Parte 3: 🎪 Coreto ✅ (10/12/2026): 🧠 Quiz da turma e 🤖 Forca do robô.**
+- **Sala com contagem** (como aprovado em 28/11): o aluno entra na sala do jogo; com **2 ou mais**, começa a contagem (⭐ 30 s) e quem entrar até o fim joga (até 40). Quem está na sala pode tocar em ▶️ Começar agora. O **projetor** chama a turma ("A sala do Quiz da turma está aberta!", com a contagem) e, durante o jogo, mostra a pergunta (ou a forca) em **tela grande**, com o placar.
+- **🧠 Quiz da turma:** a mesma pergunta em todas as telas, ao mesmo tempo (banco do ❓ Quiz da dupla, 30 perguntas com explicação); a resposta certa fica só no segredo do professor; quando todos respondem (ou o tempo acaba), aparece a certa, **quantos marcaram cada uma** e a explicação; acertou = +1 ⭐. **Sem bônus de rapidez** (o atraso da rede não pode decidir). Vence quem fez mais ⭐ (empate na frente = +3 cada).
+- **🤖 Forca do robô** (sem o enforcado, como aprovado): a turma toda **vota** numa letra a cada rodada e vale a **mais votada** (empate: sorteio entre as mais votadas); letra errada = o robô Bip perde uma peça (6 = desmonta); a dica explica a palavra (22 palavras de Informática, sem acento). **Cooperativo:** salvou o robô em todas as palavras = vitória para todos; em parte = empate; em nenhuma = jogou até o fim. Votou numa letra que está na palavra = +1 ⭐ no placar da forca.
+- **Controles** (gaveta 🎲): cada jogo liga e desliga em 🎲 Mesas abertas; `crConta` (20 · ⭐ 30 · 45 s), `crQuiz` (5 · ⭐ 8 · 10 perguntas), `crTempo` (15 · ⭐ 20 · 30 s por pergunta), `crForca` (1 · ⭐ 2 · 3 palavras), `crVoto` (8 · ⭐ 12 · 20 s por votação).
+- **Código:** `js/coreto.js` (regras e desenho; modelo para o próximo jogo do coreto no topo) entra em `P.mesasGrupo` com `mesa.turma`, `simultaneo` (todos jogam ao mesmo tempo; o painel aceita a jogada de quem está na partida) e `coop` (fim com `nivel`). Em `js/juntos.js`: `esperaSala`, `gsalaEm` publicado e no relógio do servidor, `prazoMs`, `nivel`; em `js/praca.js`: `pintarCoreto`, o projetor e os títulos do fim cooperativo (`G.titulos`). **Testes:** `node ferramentas/testar_coreto.js` e `roteiro-coreto.js`.
+
 **Falta da Etapa 4:**
-- Ludo.
-- Stop, forca (com o robô que desmonta), quiz da turma, desenhe e adivinhe (só figurinhas), torneio, chefão, mural, turma × turma e parceiro surpresa.
+- 🛑 Stop, ✏️ desenhe e adivinhe (só figurinhas) e ✊ torneio (chave de eliminação) no 🎪 Coreto; depois 👾 chefão, 🖼️ mural, ⚔️ turma × turma e 🎁 parceiro surpresa.
 
 ## Etapa 5: acabamento
 - O guia dos tutoriais: o Byte por enquanto, e o professor quando houver um desenho dele aprovado a partir da foto. Ele recusou o pixel neon e os 3 pixels novos.

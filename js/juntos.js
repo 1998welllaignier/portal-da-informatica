@@ -49,7 +49,8 @@
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
   // 🤝 nível de cada cooperativo (fácil · normal ⭐ · difícil; o que cada nível muda está em js/mesas-coop.js)
   const CFG_PADRAO = { liga: true, onde: "ambos", jogos: Object.keys(JOGOS).reduce((o, k) => { o[k] = true; return o; }, {}), tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal",
-    coopCifra: "normal", coopQuiz: "normal", coopRev: "normal", coopPix: "normal", domCompra: "com", gAuto: 45 };
+    coopCifra: "normal", coopQuiz: "normal", coopRev: "normal", coopPix: "normal", domCompra: "com", gAuto: 45, ludoPeoes: 2, ludoSai: "16", ludoTempo: 8,
+    crConta: 30, crQuiz: "normal", crTempo: 20, crForca: "2", crVoto: 12 };   // 🎪 coreto (10/12/2026)
   // 🪑🪑 Mesa grande (Etapa 4, 09/12/2026): os jogos de 2 a 4 (js/mesas-grupo.js) ligam e desligam na mesma lista de mesas
   const GR = P.mesasGrupo || {}; Object.keys(GR).forEach(k => { CFG_PADRAO.jogos[k] = true; });
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
@@ -94,7 +95,7 @@
     const carregar = () => carregando || (carregando = ref.get().then(sn => {
       const x = sn.exists ? sn.data() : {}, d = hoje();
       if (x.dia === d) { estado = { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: x.lobby || P.ajustes.lobby(), meta: x.meta || null, partidas: x.partidas || {}, grupos: x.grupos || {}, pr: PR0() };
-        const pp = (x.praca && x.praca._p) || {}; Object.assign(estado.pr, { espera: (x.praca && x.praca.espera) || {}, gsala: (x.praca && x.praca.gsala) || {}, rec: pp.rec || {}, pares: pp.pares || {}, vit: (x.praca && x.praca.vit) || {}, jog: (x.praca && x.praca.jog) || {}, cfg: cfgPraca(x.praca && x.praca.cfg) }); }
+        const pp = (x.praca && x.praca._p) || {}; Object.assign(estado.pr, { espera: (x.praca && x.praca.espera) || {}, gsala: (x.praca && x.praca.gsala) || {}, gsalaEm: (x.praca && x.praca.gsalaEm) || {}, rec: pp.rec || {}, pares: pp.pares || {}, vit: (x.praca && x.praca.vit) || {}, jog: (x.praca && x.praca.jog) || {}, cfg: cfgPraca(x.praca && x.praca.cfg) }); }
       else estado = novo(d, x);
       // 🤫 a parte secreta (cartas viradas, frotas, mãos do dominó) fica num documento só do professor: recarregar o painel não estraga a partida
       const abertasMJ = Object.values(estado.partidas).filter(m => !m.fim && MJ[m.jogo]).concat(Object.values(estado.grupos).filter(g => !g.fim)); if (!abertasMJ.length) return;
@@ -102,7 +103,7 @@
     }).catch(() => { estado = novo(hoje(), {}); }));
     // o que vai para a tela dos alunos: as escolhas secretas do pedra, papel e tesoura NUNCA saem daqui antes de os dois escolherem
     const pracaPub = () => { const r = estado.pr; return { cfg: r.cfg, quem: Object.entries(r.quem).map(([id, q]) => ({ id, n: q.n, av: q.av || null, st: q.st, onde: q.onde })),
-      espera: r.espera, gsala: r.gsala, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
+      espera: r.espera, gsala: r.gsala, gsalaEm: r.gsalaEm, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
     const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, grupos: e.grupos, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
     const guardarSegredo = () => { const e = {}; Object.values(estado.partidas).concat(Object.values(estado.grupos)).forEach(m => { if (!m.fim && (MJ[m.jogo] || GR[m.jogo]) && estado.pr.esc[m.id]) e[m.id] = estado.pr.esc[m.id]; });
       const dados = JSON.parse(JSON.stringify({ dia: estado.dia, esc: e })); gravando = gravando.then(() => refSeg.set(dados).catch(err => console.warn("praça segredo", err))); };
@@ -199,9 +200,13 @@
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
         if (m.perde[m.vez] >= limPraca(r.cfg).aus) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
         m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agoraS + r.cfg.tempo * 1000; });
-      Object.values(estado.grupos || {}).forEach(g => { if (g.fim || !g.prazo || agoraS < g.prazo) return; mudou = true; const q = g.vez; g.perde[q] = (g.perde[q] || 0) + 1;
+      // ⏰ jogo de grupo com hora para acabar (Ludo, 10/12/2026): passou de m.ate, o próprio jogo diz quem venceu
+      Object.values(estado.grupos || {}).forEach(g => { if (!g.fim && g.ate && agoraS >= g.ate && GR[g.jogo] && GR[g.jogo].fimTempo) { mudou = true; seguirG(g, GR[g.jogo].fimTempo(g, r.esc[g.id] || {})); } });
+      Object.values(estado.grupos || {}).forEach(g => { if (g.fim || !g.prazo || agoraS < g.prazo) return; mudou = true;
+        if (GR[g.jogo] && GR[g.jogo].simultaneo) return seguirG(g, GR[g.jogo].tempo(g, r.esc[g.id] || (r.esc[g.id] = {}), r.cfg));   // 🎪 coreto: acabou o tempo da rodada
+        const q = g.vez; g.perde[q] = (g.perde[q] || 0) + 1;
         if (g.perde[q] >= limPraca(r.cfg).aus) return tirarDoGrupo(g, q, "ausente"); g.pulou = q; seguirG(g, GR[g.jogo].tempo(g, r.esc[g.id] || {})); });
-      Object.keys(r.gsala).forEach(j => { if (GR[j] && r.gsalaEm[j] && (r.gsala[j] || []).length >= GR[j].mesa.min && agora - r.gsalaEm[j] > (r.cfg.gAuto || 45) * 1000) { abrirGrupo(j); mudou = true; } });
+      Object.keys(r.gsala).forEach(j => { if (GR[j] && r.gsalaEm[j] && (r.gsala[j] || []).length >= GR[j].mesa.min && agoraS - r.gsalaEm[j] > esperaSala(j) * 1000) { abrirGrupo(j); mudou = true; } });
       Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > limPraca(r.cfg).conv) { delete r.conv[de]; mudou = true; } });
       Object.values(estado.partidas).forEach(m => { if (m.fim && m.rev && Object.keys(m.rev).length && agora - m.fim.em > 60000) { m.rev = {}; mudou = true; } });
       if (mudou || (r.cfg.liga && agora - vivoPub > 60000)) publicar();
@@ -212,14 +217,15 @@
     /* ---------- 🪑🪑 Mesa grande: jogos de 2 a 4 (Etapa 4, 09/12/2026; regras em js/mesas-grupo.js) ----------
        gsala[jogo] = quem está sentado esperando aquela mesa. Começa sozinha quando enche, quando alguém toca em ▶️ Começar (com 2 ou mais),
        ou depois de gAuto segundos com o mínimo sentado. A mão de cada um vai cifrada com a chave dele (chaves[id], que só o professor lê). */
+    const esperaSala = j => GR[j] && GR[j].mesa.turma ? (estado.pr.cfg.crConta || 30) : (estado.pr.cfg.gAuto || 45);   // 🎪 coreto: contagem da sala · 🪑🪑 mesa grande: começo automático
     const emGrupo = id => Object.values(estado.grupos || {}).find(g => !g.fim && g.js.includes(id) && !(g.fora || {})[id]);
     const tirarDasSalas = id => { const r = estado.pr; Object.keys(r.gsala).forEach(j => { r.gsala[j] = (r.gsala[j] || []).filter(x => x !== id); if (!r.gsala[j].length) { delete r.gsala[j]; delete r.gsalaEm[j]; } }); };
     function abrirGrupo(jogo) {
-      const r = estado.pr, G = GR[jogo], ids = (r.gsala[jogo] || []).filter(id => r.chaves[id]).slice(0, G.mesa.max); if (ids.length < G.mesa.min) return null;
+      const r = estado.pr, G = GR[jogo], ids = (r.gsala[jogo] || []).filter(id => !G.segredo || r.chaves[id]).slice(0, G.mesa.max); if (ids.length < G.mesa.min) return null;
       ids.forEach(tirarDasSalas); Object.keys(r.espera).forEach(j => { if (ids.includes(r.espera[j])) delete r.espera[j]; });
       const gid = jogo + "-" + novoId(), g = { id: gid, jogo, grupo: 1, js: ids.slice().sort(() => Math.random() - .5), em: Date.now(), perde: {}, fora: {}, fim: null };
       g.ns = g.js.map(nomeDe); g.js.forEach(id => { g.perde[id] = 0; });
-      G.novo(g, r.esc[gid] = {}, P.relogio.agora(), r.cfg); g.prazo = P.relogio.agora() + r.cfg.tempo * 1000; G.maos(g, r.esc[gid], r.chaves);
+      G.novo(g, r.esc[gid] = {}, P.relogio.agora(), r.cfg); g.prazo = P.relogio.agora() + (g.pz || r.cfg.tempo * 1000); if (G.maos) G.maos(g, r.esc[gid], r.chaves);
       estado.grupos[gid] = g; guardarSegredo();
       evento({ ac: "ginicio", de: g.js[0], jogo, nome: g.ns.join(", "), dados: { gid, js: g.js } });
       const ks = Object.keys(estado.grupos).sort((x, y) => estado.grupos[x].em - estado.grupos[y].em); while (ks.length > 6) { const k = ks.find(z => estado.grupos[z].fim) || ks[0]; delete estado.grupos[k]; ks.splice(ks.indexOf(k), 1); }
@@ -227,25 +233,27 @@
     }
     function fecharGrupo(g, ven, mot) {
       if (g.fim) return; const r = estado.pr, [pv, pe, pf] = PONTOS[r.cfg.pts] || PONTOS["532"], pts = {}, fim = ["encerrada", "largada"].includes(mot);
-      g.js.forEach(id => { pts[id] = (g.fora || {})[id] ? 0 : fim ? pf : (ven || []).includes(id) ? (ven.length > 1 ? pe : pv) : pf; r.jog[id] = (r.jog[id] || 0) + 1; });
-      if (!fim && ven && ven.length === 1) r.vit[ven[0]] = (r.vit[ven[0]] || 0) + 1;
+      const coop = GR[g.jogo].coop, niv = g.nivel || 0;   // 🤝 coreto cooperativo: nivel 2 = missão cumprida (vitória), 1 = metade (empate), 0 = jogou até o fim
+      g.js.forEach(id => { pts[id] = (g.fora || {})[id] ? 0 : fim ? pf : coop ? [pf, pe, pv][niv] : (ven || []).includes(id) ? (ven.length > 1 ? pe : pv) : pf; r.jog[id] = (r.jog[id] || 0) + 1; });
+      if (!fim && coop && niv === 2) (ven || []).forEach(id => { if (!(g.fora || {})[id]) r.vit[id] = (r.vit[id] || 0) + 1; });
+      else if (!fim && !coop && ven && ven.length === 1) r.vit[ven[0]] = (r.vit[ven[0]] || 0) + 1;
       if (GR[g.jogo].acabou) GR[g.jogo].acabou(g, r.esc[g.id]);
       g.fim = { ven: fim ? [] : (ven || []), mot, pts, em: Date.now() }; g.vez = null; g.cm = {}; delete r.esc[g.id]; guardarSegredo();
       const nomes = g.fim.ven.map(nomeDe).filter(Boolean).join(" e ");
       evento({ ac: "gfim", de: g.fim.ven[0] || g.js[0], jogo: g.jogo, nome: nomes, dados: { gid: g.id, ven: g.fim.ven, mot, pts, res: fim || !nomes ? "" : String(GR[g.jogo].resumo(g, nomes)).slice(0, 120) } });
     }
-    function seguirG(g, x) { if ("fim" in x) return fecharGrupo(g, x.fim, x.mot); g.vez = x.vez; if (!x.mantem) g.prazo = P.relogio.agora() + estado.pr.cfg.tempo * 1000; GR[g.jogo].maos(g, estado.pr.esc[g.id], estado.pr.chaves); guardarSegredo(); }
+    function seguirG(g, x) { if ("fim" in x) { if (x.nivel != null) g.nivel = x.nivel; return fecharGrupo(g, x.fim, x.mot); } g.vez = x.vez == null ? null : x.vez; if (!x.mantem) g.prazo = P.relogio.agora() + (x.prazoMs || estado.pr.cfg.tempo * 1000); if (GR[g.jogo].maos) GR[g.jogo].maos(g, estado.pr.esc[g.id], estado.pr.chaves); guardarSegredo(); }
     function tirarDoGrupo(g, id, mot) { if (g.fim || (g.fora || {})[id]) return; const s = estado.pr.esc[g.id] || {}; GR[g.jogo].sai(g, s, id);
       const ficam = g.js.filter(x => !g.fora[x]); if (ficam.length < 2) return fecharGrupo(g, ficam, mot);
-      g.prazo = P.relogio.agora() + estado.pr.cfg.tempo * 1000; GR[g.jogo].maos(g, s, estado.pr.chaves); }
+      g.prazo = P.relogio.agora() + estado.pr.cfg.tempo * 1000; if (GR[g.jogo].maos) GR[g.jogo].maos(g, s, estado.pr.chaves); }
     function pedidoGrupo(de, it) {
       const r = estado.pr, jogo = it.jogo, dd = it.dados || {}, G = GR[jogo]; if (!G) return false;
-      if (it.ac === "fila") { if (!podeJogar(de) || ativa(de) || r.cfg.jogos[jogo] === false || !r.chaves[de]) return true;
+      if (it.ac === "fila") { if (!podeJogar(de) || ativa(de) || r.cfg.jogos[jogo] === false || (G.segredo && !r.chaves[de])) return true;
         tirarDasSalas(de); Object.keys(r.espera).forEach(j => { if (r.espera[j] === de) delete r.espera[j]; });
-        r.gsala[jogo] = (r.gsala[jogo] || []).concat(de); if (r.gsala[jogo].length === G.mesa.min && !r.gsalaEm[jogo]) r.gsalaEm[jogo] = Date.now();
+        r.gsala[jogo] = (r.gsala[jogo] || []).concat(de); if (r.gsala[jogo].length === G.mesa.min && !r.gsalaEm[jogo]) r.gsalaEm[jogo] = P.relogio.agora();
         if (r.gsala[jogo].length >= G.mesa.max) abrirGrupo(jogo); return true; }
       if (it.ac === "comeca") { if ((r.gsala[jogo] || []).includes(de) && r.gsala[jogo].length >= G.mesa.min) abrirGrupo(jogo); return true; }
-      if (it.ac === "jogada") { const g = estado.grupos[dd.pid]; if (!g || g.fim || g.vez !== de || g.jogo !== jogo) return true; const s = r.esc[g.id]; if (!s) { fecharGrupo(g, [], "encerrada"); return true; }
+      if (it.ac === "jogada") { const g = estado.grupos[dd.pid]; if (!g || g.fim || g.jogo !== jogo || (G.simultaneo ? !g.js.includes(de) || (g.fora || {})[de] : g.vez !== de)) return true; const s = r.esc[g.id] || (G.segredo ? null : (r.esc[g.id] = {})); if (!s) { fecharGrupo(g, [], "encerrada"); return true; }   // sem segredo (Ludo), recarregar o painel não encerra
         const x = G.jogar(g, de, dd.m, s, r.cfg); if (!x) return true; g.perde[de] = 0; g.pulou = null; seguirG(g, x); return true; }
       return false;
     }

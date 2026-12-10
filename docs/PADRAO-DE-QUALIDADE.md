@@ -1111,3 +1111,12 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - O 📊 Status avisa ⏰ com 2 min ou mais de erro no computador do professor (controle no ⚙️ do quadro; ⭐ ligado).
 - **“As tarefas da turma estão abertas?” tem uma conta só:** `P.trava.regraTurma` (`js/trava.js`), usada pela tela do aluno, pelo sinal 🔑 Tarefas e pela linha 🚨 Se precisar. Regra nova de abrir ou fechar a turma entra ali, nunca no painel.
 - Testes: `roteiro-relogio.js` (PC do professor e PC do aluno adiantados) e `roteiro-tarefas-status.js` (10 situações; painel e aluno têm de concordar).
+
+## 🎲 Ludo e 🎪 Coreto da Praça (10/12/2026; lobby, Etapa 4)
+- **Jogo da turma toda = sala com contagem** (pacote aprovado em 28/11): com 2 ou mais na sala, a contagem começa (⭐ 30 s) e quem entrar até o fim joga. O projetor chama a turma e mostra o jogo em tela grande.
+- **Nada de bônus de rapidez** nos jogos ao mesmo tempo: a rede da escola atrasa 1 ou 2 s, e isso não pode decidir quem ganha. Vale pensar, não correr.
+- **O que é sorteado ou secreto fica no painel do professor** (dado do ludo, resposta do quiz, palavra da forca); o documento que todos leem só leva o que pode aparecer. O "Você sabia?" conta isso ao aluno (servidor, gerador de números aleatórios, contagem de votos).
+- **Jogo longo tem hora para acabar** (ludo: ⭐ 8 min; vence quem andou mais), para caber na sala de espera e na recreação.
+- **Forca sem enforcado:** o robô Bip perde uma peça por erro; a turma joga do mesmo lado (salvou todas = vitória para todos).
+- Fim de jogo cooperativo do coreto usa os títulos do próprio jogo (`G.titulos`), nunca "empate na frente".
+

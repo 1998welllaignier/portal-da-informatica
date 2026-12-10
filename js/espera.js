@@ -559,6 +559,15 @@
       ["coopPix", "🎨 Pixel art em dupla", [["facil", "Fácil: 3 min"], ["normal", "Normal: 2 min"], ["dificil", "Difícil: 90 s"]]],
       // 🪑🪑 Mesa grande (09/12/2026)
       ["domCompra", "🪑🪑 Dominó (mesa grande)", [["com", "Com compra do monte (2 ou 3 jogadores)"], ["sem", "Sem compra: quem não tem peça passa"]]],
+      ["ludoPeoes", "🎲 Ludo: peões de cada um", [[2, "2 (partida mais curta)"], [3, "3"], [4, "4 (clássico)"]]],
+      ["ludoSai", "🎲 Ludo: sai da casinha com", [["16", "1 ou 6"], ["6", "Só o 6 (clássico)"]]],
+      ["ludoTempo", "🎲 Ludo: a partida acaba em", [[6, "6 min"], [8, "8 min"], [12, "12 min"], [0, "Sem limite (só quando alguém chegar)"]]],
+      // 🎪 coreto (10/12/2026): jogos da turma toda
+      ["crConta", "🎪 Coreto: contagem da sala", [[20, "20 s"], [30, "30 s"], [45, "45 s"]]],
+      ["crQuiz", "🧠 Quiz da turma", [["curto", "5 perguntas"], ["normal", "8 perguntas"], ["longo", "10 perguntas"]]],
+      ["crTempo", "🧠 Quiz: tempo de cada pergunta", [[15, "15 s"], [20, "20 s"], [30, "30 s"]]],
+      ["crForca", "🤖 Forca do robô", [["1", "1 palavra"], ["2", "2 palavras"], ["3", "3 palavras"]]],
+      ["crVoto", "🤖 Forca: tempo de cada votação", [[8, "8 s"], [12, "12 s"], [20, "20 s"]]],
       ["gAuto", "🪑🪑 Mesa grande começa sozinha", [[30, "30 s depois de ter 2"], [45, "45 s depois de ter 2"], [90, "90 s depois de ter 2"]]],
       ["calma", "🛡️ Anti-bagunça", [["calmo", "Mais calmo"], ["normal", "Normal"], ["solto", "Mais solto"]]],
       ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
@@ -567,7 +576,7 @@
       const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
       const nAt = carteiro.mesas().filter(m => !m.fim).length;
       return gav("praca", "🎲 Praça das Mesas", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
-          `<p class="ajuda">Jogos com os colegas (mesas de dupla e a 🪑🪑 mesa grande, de 2 a 4). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
+          `<p class="ajuda">Jogos com os colegas (mesas de dupla, a 🪑🪑 mesa grande, de 2 a 4, com o 🀫 dominó e o 🎲 ludo, e o 🎪 coreto, da turma toda, com o 🧠 quiz da turma e a 🤖 forca do robô). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
           <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.concat(P.praca.GRUPOS || []).map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
         + gav("mesas", "📡 Mesas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
     const pintarMesas = () => { const b = box.querySelector(".es-mesas-in"); if (!b || !carteiro) return; const ms = carteiro.mesas(), at = ms.filter(m => !m.fim), M = (P.praca && P.praca.MESAS) || [];
