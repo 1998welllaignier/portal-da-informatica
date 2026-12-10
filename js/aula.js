@@ -165,7 +165,39 @@
         html = `<p>Fica: ${forte(ord.join(", "))}</p>`; break;
       }
       case "blocos": {
-        const txt = bl => (bl || []).map(b => Array.isArray(b) ? (b[0] === "repita" ? `repita ${b[1]} vezes [ ${txt(b[2])} ]` : b[0] === "se" || b[0] === "seSenao" ? `${b[0]} ${esc(JSON.stringify(b[1]))} [ ${txt(b[2])} ]${b[3] ? " senão [ " + txt(b[3]) + " ]" : ""}` : `${b[0]} ${b.slice(1).filter(x => !Array.isArray(x)).map(x => `“${x}”`).join(" ")}`) : String(b)).join(" · ");
+        /* ✅ 10/12/2026: programa escrito como os blocos que o aluno vê (antes saía "[object Object]" e a condição em código) */
+        const OPS = { ">=": "≥", "<=": "≤", "=": "=", "≠": "≠", ">": ">", "<": "<", "+": "+", "-": "−", "*": "×", "/": "÷" };
+        const ex = e => { if (e == null) return "";
+          if (typeof e === "number") return String(e).replace(".", ",");
+          if (typeof e === "boolean") return e ? "verdadeiro" : "falso";
+          if (typeof e === "string") return `“${esc(e)}”`;
+          if (!Array.isArray(e)) return e.v != null ? `<i>${esc(e.v)}</i>` : "";
+          const [op, ...a] = e;
+          if (OPS[op]) return `${ex(a[0])} ${esc(OPS[op])} ${ex(a[1])}`;
+          if (op === "juntar") return `juntar ${a.map(ex).join(" + ")}`;
+          if (op === "lista") return `lista [${a.map(ex).join(", ")}]`;
+          if (op === "item") return `item ${ex(a[1])} de ${ex(a[0])}`;
+          if (op === "tamanho") return `tamanho de ${ex(a[0])}`;
+          if (op === "e" || op === "ou") return `(${ex(a[0])} ${op} ${ex(a[1])})`;
+          if (op === "nao") return `não ${ex(a[0])}`;
+          if (op === "ficha") return "nova ficha";
+          if (op === "campo") return `campo “${esc(a[1])}” da ficha ${ex(a[0])}`;
+          return esc(op); };
+        const txt = bl => (bl || []).map(b => { if (!Array.isArray(b)) return esc(String(b));
+          const [c, ...a] = b, dentro = x => `[ ${txt(x)} ]`;
+          if (c === "mostrar") return `mostrar na tela ${ex(a[0])}`;
+          if (c === "repita") return `repita ${a[0]} vezes ${dentro(a[1])}`;
+          if (c === "se" || c === "seSenao") return `se ${ex(a[0])} ${dentro(a[1])}${a[2] ? " senão " + dentro(a[2]) : ""}`;
+          if (c === "enquanto") return `repita enquanto ${ex(a[0])} ${dentro(a[1])}`;
+          if (c === "definir") return `definir <i>${esc(a[0])}</i> para ${ex(a[1])}`;
+          if (c === "mudar") return `alterar <i>${esc(a[0])}</i> por ${ex(a[1])}`;
+          if (c === "paracada") return `para cada item <i>${esc(a[0])}</i> na lista ${ex(a[1])} ${dentro(a[2])}`;
+          if (c === "ficha_por") return `na ficha <i>${esc(a[0])}</i> o campo “${esc(a[1])}” vale ${ex(a[2])}`;
+          if (c === "adicionar") return `na lista <i>${esc(a[0])}</i> adicionar no fim ${ex(a[1])}`;
+          if (c === "funcao") return `bloco novo “${esc(a[0])}” ${dentro(a[1])}`;
+          if (c === "chamar") return `usar o bloco “${esc(a[0])}”`;
+          if (c === "quando") { const ev = (at.eventos || []).find(x => x[1] === a[0]); return `⚡ quando acontecer ${esc(ev ? ev[0] : a[0])} ${dentro(a[1])}`; }
+          return `${esc(c)} ${a.filter(x => !Array.isArray(x)).map(ex).join(" ")}`; }).join(" · ");
         html = `${at.solucao ? `<p>Programa: ${forte(txt(at.solucao))}</p>` : ""}${(at.esperado || []).length ? `<p>A tela mostra: ${forte(at.esperado.join(" · "))}</p>` : ""}`; break;
       }
       default:

@@ -1,0 +1,29 @@
+# 📘 Guias do professor de 2027 (10/12/2026, conversa 📘 Guias 2027, Mutirão trilha B)
+
+O guia é **planejamento e correção** (cronograma, BNCC, tempo da aula, missões com o 🌎 Onde eu uso isso? e o gabarito
+completo, avaliação, revisão, recuperação, 👣 Trilha). A condução da aula fica no Roteiro do professor (Tela da aula).
+O **gabarito da prova não entra** no guia (fica no painel, 👁️ Mostrar gabarito, e no Drive).
+
+Ele é **gerado da apostila que está no portal**, para nunca ficar diferente dela. Mudou a apostila? Gere de novo.
+
+## Como gerar
+```bash
+node ferramentas/aula-simulada/servidor.js &                                   # sobe o portal em http://localhost:8790
+NODE_PATH=/opt/npm-tools/node_modules node ferramentas/guias_2027/ler_portal.js 1   # lê as 4 séries do 1º bimestre → /tmp/guias/dados-1bim.json
+node ferramentas/guias_2027/prova.js 1                                         # conta o banco da prova → /tmp/guias/prova-1.json
+python3 ferramentas/guias_2027/gerar_guia.py 1                                 # um .docx por série em /tmp/guias/ (ou: gerar_guia.py 1 6 7)
+```
+Depois, cada `.docx` é importado num doc do Claude (Docs), um por série e bimestre. Os `.docx` não vão para o repositório.
+
+## Os docs (Claude Docs, do professor)
+| Bimestre | 6º | 7º | 8º | 9º |
+|---|---|---|---|---|
+| 1º | https://claude.ai/artifact/PwWhgWxioBQt8BnBbdsHmi | https://claude.ai/artifact/WPKBeAb78XN1gYYkdZxx5j | https://claude.ai/artifact/J3HTZX98dxsSktaikHsEKx | https://claude.ai/artifact/1KcDrVogvZn5XViCDGQ1QX |
+| 2º | — | — | — | — |
+| 3º | — | — | — | — |
+| 4º | — | — | — | — |
+
+## O que o gerador confere sozinho
+- Missões, objetivos, BNCC (do roteiro), palavras do 📖, 🌎 Onde eu uso isso? e as respostas vêm do próprio portal (as mesmas da Tela da aula).
+- Tamanho da leitura guiada (palavras do 💡 Para começar na fonte) e vídeo de cada missão (`P.videosMissao`).
+- Avisa quando o **tema** escrito na tabela “Como usar esta apostila” não é o **eixo** da habilidade da BNCC escolhida.
