@@ -998,7 +998,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Tolerância a falhas</strong> é essa capacidade de <strong>continuar funcionando</strong> mesmo quando uma parte quebra. É como um time de futebol: se um jogador se machuca, entra o reserva e o jogo continua."
+     "h": "<strong>Tolerância a falhas</strong> é essa capacidade de <strong>continuar funcionando</strong> mesmo quando uma parte quebra. Um servidor do site quebrou? Outro assume e o site continua no ar. As <strong>cópias</strong> também protegem: se os dados estão em <strong>dois data centers</strong> e um deles pega fogo, os dados continuam guardados no outro. Mas, se o site tem <strong>um único servidor</strong> ou o arquivo está <strong>só num aparelho</strong>, quando ele quebra, tudo para ou se perde. É como um time de futebol: se um jogador (até o goleiro) se machuca, entra o reserva e o jogo continua."
     },
     {
      "t": "p",

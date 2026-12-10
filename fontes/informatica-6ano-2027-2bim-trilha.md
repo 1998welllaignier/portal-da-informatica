@@ -186,6 +186,7 @@ Um problema grande fica fácil se dividirmos em **partes menores**. Isso é **de
 | 🧹 Limpeza | recolher o lixo e arrumar as cadeiras |
 
 Cada parte se chama **subproblema**. Quando todas ficam prontas, o problema grande está resolvido.
+**Outro exemplo:** arrumar o quarto = arrumar a cama + guardar as roupas + recolher os brinquedos. Assistir à TV **não é parte** da arrumação.
 ### 📖 O que significa?
 - **Decompor**: dividir um problema grande em partes menores.
 - **Subproblema**: cada parte menor.
@@ -214,6 +215,7 @@ Em 1947, a equipe da cientista Grace Hopper achou uma mariposa presa dentro de u
 | 4. Corrigir | Mude só esse passo e teste de novo |
 
 Erros comuns: um passo **fora de ordem**, um passo que **falta** ou um passo **a mais**.
+Achei o passo errado? **Mudo só esse passo e testo** de novo. Não precisa apagar tudo.
 ### 📖 O que significa?
 - **Bug**: um erro no algoritmo ou no programa.
 - **Depurar**: achar e corrigir o erro.

@@ -176,6 +176,7 @@ Um programa por eventos funciona assim: **QUANDO** algo acontece, **FAÇA** uma 
 | 3 | O código é errado 3 vezes | Mandar aviso ao celular do professor |
 
 **Evento** é o que **acontece**. **Ação** é o que o programa **faz**.
+📱 **No seu celular:** QUANDO chega uma mensagem (evento), FAÇA o celular vibrar (ação). Chegar a mensagem é o **evento**; vibrar é a **ação**.
 ### 📖 O que significa?
 - **Evento**: algo que acontece e o programa percebe.
 - **Ação**: o que o programa faz.

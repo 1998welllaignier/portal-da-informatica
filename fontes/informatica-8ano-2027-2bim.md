@@ -335,7 +335,7 @@ Quando você faz uma pesquisa no buscador, **não é um computador só** que res
 | 📍 Ficar perto de você | Cópias do site ficam em vários lugares do mundo | O vídeo vem do servidor mais perto, mais rápido |
 | 💾 Não parar se um quebrar | Outro computador assume o trabalho | O site continua no ar mesmo com um servidor com defeito |
 
-**Tolerância a falhas** é essa capacidade de **continuar funcionando** mesmo quando uma parte quebra. É como um time de futebol: se um jogador se machuca, entra o reserva e o jogo continua.
+**Tolerância a falhas** é essa capacidade de **continuar funcionando** mesmo quando uma parte quebra. Um servidor do site quebrou? Outro assume e o site continua no ar. As **cópias** também protegem: se os dados estão em **dois data centers** e um deles pega fogo, os dados continuam guardados no outro. Mas, se o site tem **um único servidor** ou o arquivo está **só num aparelho**, quando ele quebra, tudo para ou se perde. É como um time de futebol: se um jogador (até o goleiro) se machuca, entra o reserva e o jogo continua.
 **O jogo on-line** também é distribuído: vários jogadores, em casas diferentes, veem o mesmo mapa. Os servidores do jogo recebem os movimentos de todos e mandam a mesma partida para cada um.
 ### 📖 O que significa?
 - **Sistema distribuído**: vários computadores, em lugares diferentes, ligados em rede e trabalhando juntos como se fossem um só.

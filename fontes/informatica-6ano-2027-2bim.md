@@ -280,6 +280,12 @@ Um problema grande parece difícil. Mas, se dividirmos em **partes menores**, ca
 Cada parte vira um problema menor, chamado **subproblema**, que pode ser resolvido por **uma pessoa ou um grupo**. Quando todas as partes ficam prontas, o problema grande está resolvido.
 **Os programadores fazem assim:** um jogo de celular é dividido em partes (os personagens, o cenário, os pontos, os sons), e cada equipe cuida de uma.
 **Como decompor:** 1. diga qual é o problema grande; 2. pergunte “de que partes ele é feito?”; 3. resolva uma parte de cada vez; 4. junte tudo e confira.
+**Mais exemplos de decomposição:**
+| Problema grande | Partes menores (subproblemas) |
+| 🛏️ Arrumar o quarto | arrumar a cama · guardar as roupas · recolher os brinquedos |
+| 📚 Fazer um trabalho em grupo | pesquisar o assunto · fazer o cartaz · ensaiar a apresentação · apresentar para a turma |
+
+Cuidado: o que **não ajuda** a resolver o problema (como assistir à TV no meio da arrumação) **não é parte** dele.
 ### 📖 O que significa?
 - **Decompor**: dividir um problema grande em partes menores e mais fáceis. O nome do processo é **decomposição**.
 - **Subproblema**: cada parte menor de um problema grande. Exemplo: “a comida” é um subproblema de “organizar o aniversário”.
@@ -320,6 +326,7 @@ Até os melhores programadores erram. Um erro num programa se chama **bug** (em 
 | 4. Corrigir | Mude só esse passo e teste de novo |
 
 **Erros mais comuns:** um passo **fora de ordem**, um passo que **falta**, um passo **a mais** ou um número errado na repetição.
+**Exemplo de passo fora de ordem:** 1. Calçar o sapato. 2. Colocar a meia. Não dá para colocar a meia **depois** do sapato: o passo 2 tinha de vir **antes** do passo 1. Para achar esse erro, pergunte em cada passo: “dá para fazer isto **agora**, com o que já foi feito antes?”
 ### 📖 O que significa?
 - **Bug**: em inglês, “inseto”: um erro no algoritmo ou no programa, que faz o resultado sair errado.
 - **Depurar**: achar e corrigir o erro. Em inglês, *debug* (“tirar o inseto”).

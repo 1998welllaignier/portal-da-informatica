@@ -788,6 +788,31 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     {
      "t": "p",
      "h": "<strong>Como decompor:</strong> 1. diga qual é o problema grande; 2. pergunte “de que partes ele é feito?”; 3. resolva uma parte de cada vez; 4. junte tudo e confira."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Mais exemplos de decomposição:</strong>"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Problema grande",
+      "Partes menores (subproblemas)"
+     ],
+     "linhas": [
+      [
+       "🛏️ Arrumar o quarto",
+       "arrumar a cama · guardar as roupas · recolher os brinquedos"
+      ],
+      [
+       "📚 Fazer um trabalho em grupo",
+       "pesquisar o assunto · fazer o cartaz · ensaiar a apresentação · apresentar para a turma"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "Cuidado: o que <strong>não ajuda</strong> a resolver o problema (como assistir à TV no meio da arrumação) <strong>não é parte</strong> dele."
     }
    ],
    "termos": [
@@ -892,6 +917,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     {
      "t": "p",
      "h": "<strong>Erros mais comuns:</strong> um passo <strong>fora de ordem</strong>, um passo que <strong>falta</strong>, um passo <strong>a mais</strong> ou um número errado na repetição."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Exemplo de passo fora de ordem:</strong> 1. Calçar o sapato. 2. Colocar a meia. Não dá para colocar a meia <strong>depois</strong> do sapato: o passo 2 tinha de vir <strong>antes</strong> do passo 1. Para achar esse erro, pergunte em cada passo: “dá para fazer isto <strong>agora</strong>, com o que já foi feito antes?”"
     }
    ],
    "termos": [

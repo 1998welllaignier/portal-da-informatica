@@ -581,6 +581,10 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
     {
      "t": "p",
      "h": "<strong>Evento</strong> é o que <strong>acontece</strong>. <strong>Ação</strong> é o que o programa <strong>faz</strong>."
+    },
+    {
+     "t": "p",
+     "h": "📱 <strong>No seu celular:</strong> QUANDO chega uma mensagem (evento), FAÇA o celular vibrar (ação). Chegar a mensagem é o <strong>evento</strong>; vibrar é a <strong>ação</strong>."
     }
    ],
    "termos": [

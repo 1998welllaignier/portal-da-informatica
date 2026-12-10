@@ -634,6 +634,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       ["Gato!Azul7Pula", "Rio#Tocantins55Peixe", "Lua#Verde42Mar"],
       [["123456", "Curta e só números."], ["davi2011", "Tem nome e data."], ["futebol", "Só letras, curta e fácil de adivinhar."]],
       "Senha forte: comprida, misturando maiúsculas, minúsculas, números e símbolos, sem nada pessoal."));
+  /* 🔎 conferida à mão (10/12/2026): Lua#Verde42Mar é aplicação da regra da tabela "Senha fraca × Senha forte" */
+  A.m5.desafio[A.m5.desafio.length - 1].autonomia = { ok: ["Gato!Azul7Pula", "Rio#Tocantins55Peixe", "Lua#Verde42Mar"], onde: "💡 Para começar: tabela Senha fraca × Senha forte e a dica da frase-senha" };
   mais("m5", "turbo",
     mem("🧩 Jogo da memória das senhas", [["Frase-senha", "Palavras misturadas: Gato!Azul7Pula"], ["Hash", "Resumo embaralhado que não dá para desfazer"], ["Verificação em duas etapas", "Senha + código no celular"],
       ["Gerenciador de senhas", "Guarda todas; você decora só uma"], ["Vazamento de dados", "Dados de um site roubados"], ["Senha pessoal", "Nem para o melhor amigo"]],

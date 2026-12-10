@@ -603,6 +603,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     {
      "t": "p",
      "h": "Cada parte se chama <strong>subproblema</strong>. Quando todas ficam prontas, o problema grande está resolvido."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Outro exemplo:</strong> arrumar o quarto = arrumar a cama + guardar as roupas + recolher os brinquedos. Assistir à TV <strong>não é parte</strong> da arrumação."
     }
    ],
    "termos": [
@@ -688,6 +692,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     {
      "t": "p",
      "h": "Erros comuns: um passo <strong>fora de ordem</strong>, um passo que <strong>falta</strong> ou um passo <strong>a mais</strong>."
+    },
+    {
+     "t": "p",
+     "h": "Achei o passo errado? <strong>Mudo só esse passo e testo</strong> de novo. Não precisa apagar tudo."
     }
    ],
    "termos": [

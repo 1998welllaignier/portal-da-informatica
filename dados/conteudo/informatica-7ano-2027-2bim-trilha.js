@@ -310,7 +310,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
     },
     {
      "t": "p",
-     "h": "A rede social sugere os <strong>amigos dos seus amigos</strong>. Mas <strong>só aceite quem você conhece de verdade</strong>."
+     "h": "A rede social sugere os <strong>amigos dos seus amigos</strong>. Mas <strong>só aceite quem você conhece de verdade</strong>, fora da internet: um primo que eu conheço, um colega de sala. Desconhecido que a rede sugeriu: não aceite."
     }
    ],
    "termos": [
@@ -543,7 +543,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "Hoje a equipe <strong>constrói</strong> o guia. Depois <strong>testa</strong> e <strong>melhora</strong>."
+     "h": "Hoje a equipe <strong>constrói</strong> o guia. Depois de construir, eu <strong>testo</strong> junto com a equipe e nós <strong>melhoramos</strong> o que estava errado."
     },
     {
      "t": "tabela",
@@ -722,7 +722,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Estratégia “tentar e voltar”:</strong> se chegar num beco sem saída, <strong>volte</strong> e tente outro caminho."
+     "h": "<strong>Estratégia “tentar e voltar”:</strong> cheguei num beco sem saída? Eu <strong>volto</strong> até o último cruzamento e <strong>tento outro caminho</strong>. Nada de desistir!"
     }
    ],
    "termos": [

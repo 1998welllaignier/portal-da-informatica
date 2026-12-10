@@ -90,7 +90,7 @@ Num grafo de amizades, cada **pessoa** é um ponto e cada **amizade** é uma lin
 | Eva | Davi | 1 |
 
 A **Ana** tem mais amigos: o grau dela é **3**.
-A rede social sugere os **amigos dos seus amigos**. Mas **só aceite quem você conhece de verdade**.
+A rede social sugere os **amigos dos seus amigos**. Mas **só aceite quem você conhece de verdade**, fora da internet: um primo que eu conheço, um colega de sala. Desconhecido que a rede sugeriu: não aceite.
 ### 📖 O que significa?
 - **Rede social**: um grafo de pessoas.
 - **Grau**: quantos amigos a pessoa tem no grafo.
@@ -167,7 +167,7 @@ O **plano** tem problema, ideia e tarefas. Cada pessoa tem um **papel**. A equip
 **Objetivo:** construir, testar e mostrar o projeto.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Hoje a equipe **constrói** o guia. Depois **testa** e **melhora**.
+Hoje a equipe **constrói** o guia. Depois de construir, eu **testo** junto com a equipe e nós **melhoramos** o que estava errado.
 | Passo | O que fazer |
 | 🛠️ 1. Construir | Montar o grafo |
 | 🧪 2. Testar | Conferir os caminhos |
@@ -225,7 +225,7 @@ Um **labirinto** tem corredores e **becos sem saída**.
 | Beco sem saída | Ponto sem continuação |
 | Corredor | Linha |
 
-**Estratégia “tentar e voltar”:** se chegar num beco sem saída, **volte** e tente outro caminho.
+**Estratégia “tentar e voltar”:** cheguei num beco sem saída? Eu **volto** até o último cruzamento e **tento outro caminho**. Nada de desistir!
 ### 📖 O que significa?
 - **Labirinto**: lugar com muitos corredores.
 - **Beco sem saída**: corredor que não continua.
