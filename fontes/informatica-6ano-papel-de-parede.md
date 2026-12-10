@@ -31,7 +31,7 @@ Muita gente procura uma imagem na internet, baixa, consegue ver no navegador… 
 | .png | ✅ Aceita | Desenhos, prints da tela, imagens com fundo transparente |
 | .bmp, .gif, .tif | ✅ Aceita | Formatos mais antigos |
 | .webp | ❌ Não aceita (Windows 10 e Windows 11 comum) | Muitas imagens baixadas de sites |
-| .jxl 🆕 | ❌ Não aceita | O “novo JPEG”, de 2026 |
+| .jxl 🆕 | ❌ Não aceita (sem instalar extensão) | O “novo JPEG”, que chegou aos navegadores em 2026 |
 
 **Por que tantos sites usam .webp?** O **WebP** deixa a imagem **bem menor**, e o site abre mais rápido. O navegador abre .webp sem problema. O papel de parede do Windows é que ainda não aceita (a Microsoft está testando isso numa versão de teste do Windows 11, que ainda não chegou para todos).
 **Passo 3: como descobrir o formato da imagem baixada.**

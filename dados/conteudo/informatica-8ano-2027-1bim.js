@@ -708,8 +708,8 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
    "ondeUso": {
     "itens": [
      "Procurar uma palavra no <strong>dicionário</strong> de papel: abrimos no meio e vamos para a frente ou para trás.",
-     "Os <strong>contatos do celular</strong>, em ordem alfabética, são achados pelo aplicativo com busca binária.",
-     "Os sites de <strong>busca</strong> e os <strong>bancos de dados</strong> usam listas ordenadas para responder em milésimos de segundo."
+     "Os <strong>contatos do celular</strong> ficam em ordem alfabética: dá para achar um nome sem olhar um por um, pulando direto para perto dele, como na busca binária.",
+     "Os sites de <strong>busca</strong> e os <strong>bancos de dados</strong> usam dados guardados em ordem (os <strong>índices</strong>) para responder em milésimos de segundo."
     ],
     "reflexao": "Pense e escreva: por que a lista precisa estar ordenada para a busca binária funcionar?"
    },

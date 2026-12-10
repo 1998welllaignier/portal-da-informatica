@@ -444,7 +444,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
       ],
       [
        "💡 Fibra óptica",
-       "Fio de vidro mais fino que um cabelo",
+       "Fio de vidro fino como um fio de cabelo",
        "Leva os dados como <strong>pulsos de luz</strong>, muito rápido"
       ],
       [

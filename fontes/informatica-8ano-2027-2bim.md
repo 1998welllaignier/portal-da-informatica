@@ -155,7 +155,7 @@ O **DNS** é a agenda da internet: traduz o **domínio** (nome do site) no **end
 Muita gente acha que a internet vem do **satélite**. Na verdade, a **maior parte** dos dados que viajam entre os continentes passa por **cabos submarinos**: cabos de **fibra óptica** deitados no fundo do mar, com milhares de quilômetros.
 | Parte | O que é | Detalhe |
 | 🌊 Cabo submarino | Cabo de fibra óptica no fundo do oceano | Liga continentes: Brasil, América do Norte, Europa, África |
-| 💡 Fibra óptica | Fio de vidro mais fino que um cabelo | Leva os dados como **pulsos de luz**, muito rápido |
+| 💡 Fibra óptica | Fio de vidro fino como um fio de cabelo | Leva os dados como **pulsos de luz**, muito rápido |
 | 🏖️ Estação de chegada | Lugar na praia onde o cabo sai do mar | No Brasil, o principal ponto é **Fortaleza (CE)**, na Praia do Futuro |
 
 **Os data centers:** quando você abre um vídeo, ele vem de um **data center**, um prédio cheio de **servidores** ligados o dia inteiro.

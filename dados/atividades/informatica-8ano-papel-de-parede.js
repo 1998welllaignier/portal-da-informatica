@@ -13,7 +13,7 @@ PORTAL.registrarAtividades("informatica-8ano-papel-de-parede", {
           { t: "ferias.jpg", ic: "📷", c: "S" },
           { t: "desenho.png", ic: "🎨", c: "S" },
           { t: "estadio.webp", ic: "🏟️", c: "N", why: "O papel de parede do Windows não aceita .webp: converta para .png ou .jpg no Paint." },
-          { t: "foto-nova.jxl", ic: "🆕", c: "N", why: "O .jxl é novo demais: o papel de parede ainda não aceita." },
+          { t: "foto-nova.jxl", ic: "🆕", c: "N", why: "O .jxl é novo: sem instalar uma extensão, o papel de parede não aceita." },
           { t: "antiga.bmp", ic: "🖼️", c: "S" }],
         explicacao: "Aceitam: <strong>.jpg, .png, .bmp, .gif e .tif</strong>. Não aceitam: <strong>.webp</strong> e <strong>.jxl</strong>." }
     ],

@@ -74,7 +74,7 @@ Todo algoritmo tem **começo**, **meio** e **fim**: começa num ponto, segue os 
 ### 🌎 Onde eu uso isso?
 - A **receita de bolo** da sua família é um algoritmo: ingredientes, passos em ordem e o bolo no fim.
 - O **manual de montagem** de um brinquedo ou de um móvel mostra os passos numerados, com desenhos.
-- O **GPS** do celular dá instruções passo a passo: “siga em frente”, “vire à direita”.
+- O **aplicativo de mapa** do celular (que usa o **GPS**, do inglês *Global Positioning System*, “Sistema de Posicionamento Global”, para saber onde você está) dá instruções passo a passo: “siga em frente”, “vire à direita”.
 - O **jogo** que você joga no celular funciona porque alguém escreveu milhares de instruções para ele.
 ### 🎯 Missão
 🟢 **Básico** — no portal: monte o algoritmo do copo de suco, separe as instruções claras das vagas, jogue a memória das palavras novas e responda às perguntas.

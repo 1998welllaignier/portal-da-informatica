@@ -239,8 +239,8 @@ Só **2** comparações. A busca sequencial precisaria de **6**.
 - **Dividir para conquistar**: estratégia de resolver um problema grande cortando-o em pedaços menores, como a busca binária faz.
 ### 🌎 Onde eu uso isso?
 - Procurar uma palavra no **dicionário** de papel: abrimos no meio e vamos para a frente ou para trás.
-- Os **contatos do celular**, em ordem alfabética, são achados pelo aplicativo com busca binária.
-- Os sites de **busca** e os **bancos de dados** usam listas ordenadas para responder em milésimos de segundo.
+- Os **contatos do celular** ficam em ordem alfabética: dá para achar um nome sem olhar um por um, pulando direto para perto dele, como na busca binária.
+- Os sites de **busca** e os **bancos de dados** usam dados guardados em ordem (os **índices**) para responder em milésimos de segundo.
 | ✍️ Pense e escreva: por que a lista precisa estar ordenada para a busca binária funcionar? |
 |  |
 |  |

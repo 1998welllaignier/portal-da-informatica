@@ -673,7 +673,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "🆕 <strong>Novidade de 2026: o .jxl.</strong> O <strong>JPEG XL</strong> é um formato de imagem novo, que os navegadores Chrome e Firefox começaram a abrir em 2026. Ele deixa a foto <strong>menor</strong> com a mesma qualidade, aceita <strong>fundo transparente</strong> (como o .png), tem <strong>mais cores</strong> e pode ser <strong>animado</strong> (como o .gif). Mas o <strong>.jpg continua sendo o mais usado</strong>: o celular, a câmera e o WhatsApp ainda salvam em .jpg, e muitos programas (como o papel de parede do Windows) ainda <strong>não aceitam</strong> .jxl. Formato novo demora para chegar a todo lugar."
+     "h": "🆕 <strong>Novidade: o .jxl.</strong> O <strong>JPEG XL</strong> é um formato de imagem novo, que os navegadores Chrome e Firefox só passaram a abrir sozinhos em 2026 (o Safari, dos aparelhos da Apple, já abria antes). Ele deixa a foto <strong>menor</strong> com a mesma qualidade, aceita <strong>fundo transparente</strong> (como o .png), tem <strong>mais cores</strong> e pode ser <strong>animado</strong> (como o .gif). Mas o <strong>.jpg continua sendo o mais usado</strong>: o celular, a câmera e o WhatsApp ainda salvam em .jpg, e muitos programas ainda <strong>não abrem</strong> .jxl sem instalar nada (no Windows, por exemplo, só com uma extensão, e só no Windows 11). Formato novo demora para chegar a todo lugar."
     },
     {
      "t": "p",

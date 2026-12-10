@@ -585,7 +585,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
     VIDA(
       ["O manual de montagem de um brinquedo, com os passos numerados, é…", ["Um algoritmo", "Um desenho", "Um jogo"], "Passos em ordem para montar o brinquedo: é um <b>algoritmo</b>."],
       ["“Faz o suco aí.” Por que essa instrução é ruim?", ["É vaga: não diz exatamente o que fazer", "É comprida demais", "Fala de suco"], "Uma boa instrução é <b>clara e precisa</b>: diz exatamente o que fazer."],
-      ["O GPS diz “siga em frente” e “vire à direita”. Cada frase dessas é uma…", ["Instrução", "Foto", "Música"], "Cada passo do algoritmo é uma <b>instrução</b>."])
+      ["O aplicativo de mapa diz “siga em frente” e “vire à direita”. Cada frase dessas é uma…", ["Instrução", "Foto", "Música"], "Cada passo do algoritmo é uma <b>instrução</b>."])
   ];
   mais("m1", "desafio",
     { tipo: "rota", titulo: "🦷 O algoritmo de escovar os dentes",

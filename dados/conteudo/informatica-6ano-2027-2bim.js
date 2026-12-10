@@ -206,7 +206,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     "itens": [
      "A <strong>receita de bolo</strong> da sua família é um algoritmo: ingredientes, passos em ordem e o bolo no fim.",
      "O <strong>manual de montagem</strong> de um brinquedo ou de um móvel mostra os passos numerados, com desenhos.",
-     "O <strong>GPS</strong> do celular dá instruções passo a passo: “siga em frente”, “vire à direita”.",
+     "O <strong>aplicativo de mapa</strong> do celular (que usa o <strong>GPS</strong>, do inglês <em>Global Positioning System</em>, “Sistema de Posicionamento Global”, para saber onde você está) dá instruções passo a passo: “siga em frente”, “vire à direita”.",
      "O <strong>jogo</strong> que você joga no celular funciona porque alguém escreveu milhares de instruções para ele."
     ],
     "reflexao": ""

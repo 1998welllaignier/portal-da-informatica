@@ -598,7 +598,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
       enunciado: "<p>Marque só as frases <b>verdadeiras</b>.</p>",
       opcoes: [{ t: "A maior parte dos dados entre os continentes passa por cabos no fundo do mar", certo: true }, { t: "O principal ponto de chegada dos cabos no Brasil é Fortaleza (CE)", certo: true },
         { t: "O satélite é usado onde não chega cabo, como em áreas rurais e navios", certo: true },
-        { t: "A maior parte da internet vem do satélite", certo: false, why: "A maior parte passa por cabos submarinos." }, { t: "A fibra óptica é um fio de cobre grosso", certo: false, why: "É um fio de vidro mais fino que um cabelo." },
+        { t: "A maior parte da internet vem do satélite", certo: false, why: "A maior parte passa por cabos submarinos." }, { t: "A fibra óptica é um fio de cobre grosso", certo: false, why: "É um fio de vidro fino como um fio de cabelo." },
         { t: "O satélite leva mais dados e é mais rápido que a fibra", certo: false, why: "Leva menos dados e demora mais." }],
       explicacao: "Cabos submarinos de fibra óptica levam a maior parte dos dados; o satélite ajuda onde não chega cabo." });
 

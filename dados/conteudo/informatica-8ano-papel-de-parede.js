@@ -123,8 +123,8 @@ PORTAL.registrarConteudo("informatica-8ano-papel-de-parede", {
       ],
       [
        ".jxl 🆕",
-       "❌ Não aceita",
-       "O “novo JPEG”, de 2026"
+       "❌ Não aceita (sem instalar extensão)",
+       "O “novo JPEG”, que chegou aos navegadores em 2026"
       ]
      ]
     },
