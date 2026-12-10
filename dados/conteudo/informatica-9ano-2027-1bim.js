@@ -156,7 +156,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
       [
        "🔗 Grau",
        "Quantas arestas saem de um vértice",
-       "Quantas ruas chegam numa esquina"
+       "Quantas ruas chegam a uma esquina"
       ]
      ]
     },

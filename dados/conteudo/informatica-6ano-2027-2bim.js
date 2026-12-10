@@ -477,7 +477,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
      "cab": [
       "Se… (condição)",
       "então… (quando é verdade)",
-      "senão… (quando é mentira)"
+      "senão… (quando é falso)"
      ],
      "linhas": [
       [
@@ -712,7 +712,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     "itens": [
      "Na <strong>calculadora do celular</strong>: você digita os números (entradas) e vê o resultado (saída).",
      "No <strong>aplicativo de mapa</strong>: você informa aonde quer ir (entrada) e recebe o caminho (saída).",
-     "Na <strong>máquina de café</strong> ou de <strong>refrigerante</strong>: escolhe a bebida e põe o dinheiro (entradas) e recebe a bebida (saída)."
+     "Na <strong>máquina de café</strong> ou de <strong>refrigerante</strong>: você escolhe a bebida e põe o dinheiro (entradas); depois, recebe a bebida (saída)."
     ],
     "reflexao": ""
    },

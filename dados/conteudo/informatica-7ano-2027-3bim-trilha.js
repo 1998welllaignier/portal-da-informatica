@@ -354,7 +354,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     {
      "termo": "Código",
      "rotulo": "<strong>Código</strong>",
-     "def": "números que chegam no celular para entrar na conta."
+     "def": "números que chegam ao celular para entrar na conta."
     }
    ],
    "ondeUso": {

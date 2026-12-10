@@ -42,7 +42,7 @@ Cada pacote leva um **número**. Assim, o celular do amigo junta os pacotes **na
 - **Pacote**: pedacinho dos dados que viaja.
 - **Roteador**: aparelho que manda os pacotes pelo caminho.
 - **Provedor**: empresa que leva a internet até você.
-- **Wi-Fi**: internet sem fio.
+- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 - **Link**: endereço que, ao ser tocado, abre uma página da internet.
 - **Aplicativo**: programa do celular ou do computador.
 - **Arquivo**: uma foto, um texto, uma música ou um vídeo guardado no aparelho.

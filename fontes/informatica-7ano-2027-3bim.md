@@ -162,10 +162,10 @@ Escreva **V** para verdadeiro ou **F** para falso:
 **Verificação em duas etapas:** além da senha, a conta pede uma **segunda prova**. Assim, mesmo se alguém descobrir a senha, não entra.
 | Tipo de prova | Exemplo |
 | 🧠 Algo que você **sabe** | A senha, o PIN |
-| 📱 Algo que você **tem** | O código que chega no celular |
+| 📱 Algo que você **tem** | O código que chega ao celular |
 | 👆 Algo que você **é** | A digital, o rosto |
 
-**Regra de ouro:** o código que chega no celular é **só seu**. Se alguém pedir esse código, **é golpe**.
+**Regra de ouro:** o código que chega ao celular é **só seu**. Se alguém pedir esse código, **é golpe**.
 ### 📖 O que significa?
 - **Senha forte**: senha comprida e misturada, sem nada pessoal.
 - **Frase-senha**: várias palavras misturadas com números e símbolos, longa e fácil de lembrar.
@@ -185,7 +185,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Uma senha com o seu nome e o ano em que você nasceu é forte.
 2. ( ) Senha forte mistura letras, números e símbolos.
 3. ( ) Na verificação em duas etapas, a conta pede uma segunda prova além da senha.
-4. ( ) Pode passar para outra pessoa o código que chegou no seu celular.
+4. ( ) Pode passar para outra pessoa o código que chegou ao seu celular.
 5. ( ) A digital é um exemplo de algo que você é.
 ### 🧠 Resumo da Aula
 Senha forte é **comprida**, **misturada** e sem nada **pessoal**; a **frase-senha** ajuda a lembrar. A **verificação em duas etapas** pede a senha e mais uma prova: algo que você **tem** (código no celular) ou que você **é** (digital). O código é **só seu**: quem pede é golpista.
@@ -206,7 +206,7 @@ Senha forte é **comprida**, **misturada** e sem nada **pessoal**; a **frase-sen
 | Sinal | Exemplo |
 | ⏰ **Pressa** | “Só hoje!”, “Em 1 hora!” |
 | 🎁 **Prêmio fácil** | Algo caro de graça |
-| 🔑 Pede **senha ou código** | “Mande o código que chegou no SMS” |
+| 🔑 Pede **senha ou código** | “Mande o código que chegou por SMS” |
 | 💸 Pede **dinheiro** | “Me empresta, depois te pago” |
 | ✍️ **Erros** de português ou endereço estranho | “Promossão”, “banc0-oficial.xyz” |
 

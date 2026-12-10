@@ -32,7 +32,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
       categorias: [{ id: "P", rot: "🛡️ Protege" }, { id: "R", rot: "⚠️ Arrisca" }],
       itens: [{ t: "Duas etapas", c: "P" }, { t: "Sair da conta na escola", c: "P" }, { t: "Passar o código para o amigo", c: "R" }], explicacao: "Duas etapas e sair da conta protegem." }],
     basico: [
-      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Conta", b: "O seu cadastro num jogo, e-mail ou rede social" }, { a: "Código", b: "O número que chega no celular para entrar na conta" }], explicacao: "Conta e código." },
+      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Conta", b: "O seu cadastro num jogo, e-mail ou rede social" }, { a: "Código", b: "O número que chega ao celular para entrar na conta" }], explicacao: "Conta e código." },
       E("Passo 2 · Na escola", "No fim da aula, eu:", ["Saio da conta", "Deixo a conta aberta"], "Saio da conta."),
       E("Passo 3 · O código", "O amigo pede o código. Eu:", ["Não passo", "Passo"], "Não passo.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Passo o código", opcoes: ["Passo o código", "Não passo o código"], certo: "Não passo o código" } }]
@@ -152,7 +152,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
     msg("🛠️ Na vida real: seguro ou arriscado?", "🔐 Contas", [["S", "✅ Seguro"], ["R", "⚠️ Arriscado"]], "Use a tabela dos hábitos.",
       [["Senha diferente em cada conta", "S", "Se uma vazar, as outras ficam seguras."], ["Passar o código para o amigo", "R", "Nunca passe o código."], ["Sair da conta na escola", "S", "O próximo não entra."]],
       "Conta protegida! 🔐", "Senha diferente, duas etapas e sair da conta."),
-    VIDA(["Pediram o código que chegou no seu celular. Você…", ["Não passa", "Passa rapidinho"], "<b>Não passe</b>."], ["Com duas etapas, sem o código…", ["Ninguém entra", "Todo mundo entra"], "<b>Ninguém entra</b>."])
+    VIDA(["Pediram o código que chegou ao seu celular. Você…", ["Não passa", "Passa rapidinho"], "<b>Não passe</b>."], ["Com duas etapas, sem o código…", ["Ninguém entra", "Todo mundo entra"], "<b>Ninguém entra</b>."])
   ];
   A.m4.aplicar = [
     msg("🛠️ Na vida real: protegida ou exposta?", "⚙️ Configurações", [["P", "🔒 Protegida"], ["E", "⚠️ Exposta"]], "Use a tabela da opção mais protegida.",

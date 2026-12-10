@@ -476,7 +476,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
       ],
       [
        "📱 Algo que você <strong>tem</strong>",
-       "O código que chega no celular"
+       "O código que chega ao celular"
       ],
       [
        "👆 Algo que você <strong>é</strong>",
@@ -486,7 +486,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Regra de ouro:</strong> o código que chega no celular é <strong>só seu</strong>. Se alguém pedir esse código, <strong>é golpe</strong>."
+     "h": "<strong>Regra de ouro:</strong> o código que chega ao celular é <strong>só seu</strong>. Se alguém pedir esse código, <strong>é golpe</strong>."
     }
    ],
    "termos": [
@@ -529,7 +529,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     "Uma senha com o seu nome e o ano em que você nasceu é forte.",
     "Senha forte mistura letras, números e símbolos.",
     "Na verificação em duas etapas, a conta pede uma segunda prova além da senha.",
-    "Pode passar para outra pessoa o código que chegou no seu celular.",
+    "Pode passar para outra pessoa o código que chegou ao seu celular.",
     "A digital é um exemplo de algo que você é."
    ],
    "resumo": {
@@ -600,7 +600,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
       ],
       [
        "🔑 Pede <strong>senha ou código</strong>",
-       "“Mande o código que chegou no SMS”"
+       "“Mande o código que chegou por SMS”"
       ],
       [
        "💸 Pede <strong>dinheiro</strong>",

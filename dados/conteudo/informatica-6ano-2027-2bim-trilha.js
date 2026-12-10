@@ -236,7 +236,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     },
     {
      "t": "p",
-     "h": "Cuidado com as paredes 🧱! O robô precisa chegar na estrela ⭐."
+     "h": "Cuidado com as paredes 🧱! O robô precisa chegar à estrela ⭐."
     }
    ],
    "termos": [
@@ -360,7 +360,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
    "id": "m4",
    "icone": "🔀",
    "titulo": "Missão 4 – Seleção: se… então… senão",
-   "objetivo": "escolher o que fazer respondendo uma pergunta de sim ou não.",
+   "objetivo": "escolher o que fazer respondendo a uma pergunta de sim ou não.",
    "comecar": [
     {
      "t": "p",
@@ -431,7 +431,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     "Quando a condição é falsa, o computador faz o senão."
    ],
    "resumo": {
-    "texto": "Na **seleção**, o computador responde uma **condição** (sim ou não). **Se** for sim, faz o **então**; **senão**, faz o outro caminho.",
+    "texto": "Na **seleção**, o computador responde a uma **condição** (sim ou não). **Se** for sim, faz o **então**; **senão**, faz o outro caminho.",
     "chaves": [
      "seleção",
      "condição",

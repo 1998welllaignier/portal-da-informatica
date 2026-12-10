@@ -468,7 +468,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 O vídeo chocante na véspera da eleição",
-        enunciado: "<p>Na véspera da eleição, chega no grupo um vídeo de um candidato dizendo algo absurdo. O vídeo causa muita raiva e pede: “Repasse para todos!”.</p>",
+        enunciado: "<p>Na véspera da eleição, chega ao grupo um vídeo de um candidato dizendo algo absurdo. O vídeo causa muita raiva e pede: “Repasse para todos!”.</p>",
         dicas: ["Use a tabela Atitude · Por quê."],
         perguntas: [
           { p: "Qual é o primeiro cuidado?", opcoes: ["Desconfiar: raiva e pressa são sinais de boato", "Repassar para todos", "Acreditar porque é vídeo"], certo: 0 },
@@ -736,7 +736,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       "Recursos que incluem todo mundo."));
 
   /* ---------- M8 · eleições e informação ---------- */
-  A.m8.gancho = { html: "<p>📲 Perto da eleição, chegou no grupo um vídeo chocante com um candidato dizendo algo absurdo. O tio repassou na hora: “olha que vergonha!”.</p><p>🤔 E se o vídeo for uma montagem? Quem pode confirmar? Como agir antes de repassar?</p>" };
+  A.m8.gancho = { html: "<p>📲 Perto da eleição, chegou ao grupo um vídeo chocante com um candidato dizendo algo absurdo. O tio repassou na hora: “olha que vergonha!”.</p><p>🤔 E se o vídeo for uma montagem? Quem pode confirmar? Como agir antes de repassar?</p>" };
   A.m8.aplicar = [
     msg("🛠️ Na vida real: protege ou espalha o boato?", "🗳️ Grupo da família", [["P", "🛡️ Protege"], ["E", "📢 Espalha o boato"]],
       "Cada atitude protege contra a desinformação ou ajuda o boato a crescer?",

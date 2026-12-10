@@ -130,7 +130,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     pratica: [
       { tipo: "medidor_senha", titulo: "Mão na massa: laboratório de senhas",
         robo: BIT("🔐 Montando uma senha de mentira", [["Começo com palavras que eu imagino: <b>Pipa Verde Voa</b>.", "PipaVerdeVoa"], ["Misturo número e símbolo: <b>Pipa!Verde8Voa</b> → muito forte.", "Pipa!Verde8Voa ✔", true]]),
-        enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar em <strong>Muito forte</strong>.</p>",
+        enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar a <strong>Muito forte</strong>.</p>",
         explicacao: "Senha forte: comprida, com maiúscula, minúscula, número e símbolo, e sem nada pessoal. E nunca conte para ninguém!" }
     ],
     basico: [
@@ -146,7 +146,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
       { tipo: "escolha", titulo: "Duas etapas",
         perguntas: [
           { p: "Alguém descobriu a sua senha, mas a conta tem duas etapas. Ele:", opcoes: ["Não entra sem a segunda prova", "Entra na hora", "Apaga a conta"], certo: 0 },
-          { p: "Um “amigo” pede o código que chegou no seu celular. Isso é:", opcoes: ["Golpe", "Normal", "Uma brincadeira sem risco"], certo: 0 }],
+          { p: "Um “amigo” pede o código que chegou ao seu celular. Isso é:", opcoes: ["Golpe", "Normal", "Uma brincadeira sem risco"], certo: 0 }],
         explicacao: "Sem a segunda prova, ninguém entra; quem pede o código é golpista." }
     ],
     desafio: [
@@ -161,7 +161,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         dicas: ["Releia a tabela Tipo de prova · Exemplo."],
         colunaItem: "Prova", colunaResp: "É algo que você…",
         categorias: [{ id: "S", rot: "🧠 Sabe" }, { id: "T", rot: "📱 Tem" }, { id: "E", rot: "👆 É" }],
-        itens: [{ t: "A senha", c: "S" }, { t: "O PIN", c: "S" }, { t: "O código que chega no celular", c: "T" }, { t: "A digital", c: "E" }, { t: "O rosto", c: "E" }],
+        itens: [{ t: "A senha", c: "S" }, { t: "O PIN", c: "S" }, { t: "O código que chega ao celular", c: "T" }, { t: "A digital", c: "E" }, { t: "O rosto", c: "E" }],
         explicacao: "Sabe: senha e PIN. Tem: o código no celular. É: digital e rosto." }
     ],
     vf: [
@@ -189,7 +189,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     basico: [
       { tipo: "sinais", titulo: "Quais são sinais de golpe nesta mensagem?",
-        enunciado: "<p>“<strong>PROMOSSÃO SÓ HOJE!</strong> Você ganhou um fone. Mande o código que chegou no seu SMS para liberar: banc0-premio.xyz”</p><p>Marque <strong>só</strong> os sinais de golpe.</p>",
+        enunciado: "<p>“<strong>PROMOSSÃO SÓ HOJE!</strong> Você ganhou um fone. Mande o código que chegou por SMS para liberar: banc0-premio.xyz”</p><p>Marque <strong>só</strong> os sinais de golpe.</p>",
         opcoes: [{ t: "Pressa (“só hoje”)", certo: true }, { t: "Prêmio fácil", certo: true }, { t: "Pede o código do SMS", certo: true }, { t: "Erro de português e endereço estranho", certo: true },
           { t: "Fala de um fone", certo: false, why: "Falar de um fone não é sinal; o pedido do código é." }],
         explicacao: "Pressa, prêmio, pedido de código e erros são sinais de golpe." },
@@ -311,7 +311,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Você está no grupo: ajuda ou piora?",
-        enunciado: "<p>Chegou no grupo uma montagem zombando de um colega. Para cada atitude, decida.</p>",
+        enunciado: "<p>Chegou ao grupo uma montagem zombando de um colega. Para cada atitude, decida.</p>",
         app: "👀 Espectador", botoes: [{ id: "A", rot: "💚 Ajuda" }, { id: "P", rot: "💥 Piora" }],
         itens: [{ de: "Você", t: "Curtir e rir da montagem", c: "P", why: "Curtir espalha e incentiva." },
           { de: "Você", t: "Mandar uma mensagem de apoio ao colega", c: "A" },
@@ -571,11 +571,11 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
   A.m3.aplicar = [
     msg("🛠️ Na vida real: que tipo de prova é?", "🔐 Verificação em duas etapas", [["S", "🧠 Algo que você sabe"], ["T", "📱 Algo que você tem"], ["E", "👆 Algo que você é"]],
       "Na verificação em duas etapas, a conta pede uma segunda prova. Cada prova abaixo é de qual tipo?",
-      [["A senha da conta", "S", "Você sabe: algo que você sabe."], ["O código que chegou por SMS", "T", "Chega no celular que você tem."], ["A sua digital", "E", "Faz parte de você."],
+      [["A senha da conta", "S", "Você sabe: algo que você sabe."], ["O código que chegou por SMS", "T", "Chega ao celular que você tem."], ["A sua digital", "E", "Faz parte de você."],
         ["O PIN do celular", "S", "Você sabe de cabeça."], ["O seu rosto para desbloquear", "E", "Algo que você é."]],
       "Mandou bem! 🔐", "Com duas provas de tipos diferentes, mesmo quem descobrir a senha não entra."),
     VIDA(
-      ["Alguém pediu o código que chegou no seu celular. Isso é…", ["Golpe: o código é só seu", "Normal entre amigos", "Um sorteio de verdade"], "Regra de ouro: o código é só seu. Se alguém pedir, <b>é golpe</b>."],
+      ["Alguém pediu o código que chegou ao seu celular. Isso é…", ["Golpe: o código é só seu", "Normal entre amigos", "Um sorteio de verdade"], "Regra de ouro: o código é só seu. Se alguém pedir, <b>é golpe</b>."],
       ["Uma senha forte tem…", ["12 caracteres ou mais, misturando maiúsculas, minúsculas, números e símbolos", "Só o seu nome", "Só números"], "Comprida e <b>misturada</b>, sem nada pessoal."],
       ["Usar a mesma senha em todos os sites é…", ["Fraco: o certo é uma diferente para cada conta importante", "O mais seguro", "Obrigatório"], "Use <b>uma senha diferente</b> para cada conta importante."])
   ];
@@ -614,7 +614,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
       "Agiu certinho! 🆘", "Parar, trocar a senha, ativar as duas etapas, contar a um adulto e avisar os contatos."));
   mais("m4", "turbo",
     sin("🚩 Marque os sinais de golpe", "Marque só os <b>sinais de golpe</b>.",
-      ["“Só hoje!”, “Em 1 hora!”", "Algo caro de graça", "“Mande o código que chegou no SMS”", "Endereço estranho, como banc0-oficial.xyz"],
+      ["“Só hoje!”, “Em 1 hora!”", "Algo caro de graça", "“Mande o código que chegou por SMS”", "Endereço estranho, como banc0-oficial.xyz"],
       [["Uma mensagem da escola com o horário da reunião", "Não pede nada."], ["O site oficial com o nome certo e o cadeado", "É o site verdadeiro."]],
       "Pressa, prêmio fácil, pedido de senha, código ou dinheiro, erros de português e endereço estranho."));
 

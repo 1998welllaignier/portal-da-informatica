@@ -85,10 +85,10 @@ A **LGPD** é a lei que protege os seus dados. Ela diz que você pode pedir para
 | 📲 Verificação em duas etapas | Sem o código, ninguém entra |
 | 🚪 Sair da conta na escola | O próximo não entra na sua conta |
 
-**Nunca** passe a senha ou o código, nem para o amigo. Pediram o código que chegou no celular? Eu **não passo**. E você? **Não passa** também!
+**Nunca** passe a senha ou o código, nem para o amigo. Pediram o código que chegou ao celular? Eu **não passo**. E você? **Não passa** também!
 ### 📖 O que significa?
 - **Conta**: o seu cadastro num jogo, e-mail ou rede social.
-- **Código**: o número que chega no celular para entrar na conta.
+- **Código**: o número que chega ao celular para entrar na conta.
 ### 🌎 Onde eu uso isso?
 - No **computador da escola**.
 - Na conta de um **jogo**.

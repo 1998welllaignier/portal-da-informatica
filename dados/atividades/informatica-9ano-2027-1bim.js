@@ -62,7 +62,7 @@
           { t: "Uma esquina do bairro", c: "V", why: "Ponto = vértice." },
           { t: "A rua entre duas esquinas", c: "A", why: "Ligação = aresta." },
           { t: "“4 minutos” escrito na rua", c: "P", why: "Número da aresta = peso." },
-          { t: "Quantas ruas chegam numa esquina", c: "G", why: "Quantidade de arestas = grau." },
+          { t: "Quantas ruas chegam a uma esquina", c: "G", why: "Quantidade de arestas = grau." },
           { t: "Uma pessoa numa rede social", c: "V", why: "Cada pessoa é um vértice." },
           { t: "A amizade entre duas pessoas", c: "A", why: "A ligação é uma aresta." }],
         explicacao: "Vértice = ponto; aresta = ligação; peso = número da aresta; grau = quantas arestas saem do vértice." }
@@ -628,7 +628,7 @@
     VIDA(
       ["No aplicativo de entrega, o tempo de cada rua, no grafo, é o…", ["Peso da aresta", "Grau do vértice", "Nome do vértice"], "O número escrito na aresta (minutos ou metros) é o <b>peso</b>."],
       ["Numa rede social, cada <b>pessoa</b> é um…", ["Vértice", "Peso", "Caminho"], "Cada pessoa é um <b>vértice</b>, e cada amizade é uma <b>aresta</b>."],
-      ["Quantas ruas chegam numa esquina: no grafo, isso é o…", ["Grau do vértice", "Peso da aresta", "Caminho mais curto"], "O <b>grau</b> é quantas arestas saem de um vértice."])
+      ["Quantas ruas chegam a uma esquina: no grafo, isso é o…", ["Grau do vértice", "Peso da aresta", "Caminho mais curto"], "O <b>grau</b> é quantas arestas saem de um vértice."])
   ];
   mais("m1", "desafio",
     { tipo: "sim_grafo", titulo: "🚲 O passeio de bicicleta até a cachoeira",

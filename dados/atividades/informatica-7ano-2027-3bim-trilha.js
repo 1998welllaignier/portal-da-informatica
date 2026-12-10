@@ -269,7 +269,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim-trilha", {
     msg("🛠️ Na vida real: forte ou fraca?", "🔐 Senhas inventadas", [["F", "💪 Forte"], ["X", "😟 Fraca"]], "São senhas <b>inventadas</b>, só para treinar.",
       [["Pipa!Verde8Voa", "F", "Comprida e misturada."], ["123456", "X", "Curta e só números."], ["bia2014", "X", "Tem o nome."]],
       "Mandou bem! 🔐", "Senha forte é comprida, misturada e sem nada pessoal."),
-    VIDA(["Alguém pediu o código que chegou no seu celular. Você…", ["Não passa: o código é só seu", "Passa rapidinho"], "O código é só seu: <b>não passe</b>."], ["Senha forte mistura…", ["Letras, números e símbolos", "Só o seu nome"], "Mistura <b>letras, números e símbolos</b>."])
+    VIDA(["Alguém pediu o código que chegou ao seu celular. Você…", ["Não passa: o código é só seu", "Passa rapidinho"], "O código é só seu: <b>não passe</b>."], ["Senha forte mistura…", ["Letras, números e símbolos", "Só o seu nome"], "Mistura <b>letras, números e símbolos</b>."])
   ];
   A.m4.aplicar = [
     msg("🛠️ Na vida real: golpe ou não?", "💬 Mensagens", [["G", "⚠️ Golpe"], ["O", "✅ Confiável"]], "Procure os sinais: pressa, prêmio fácil, pedido de senha, código ou dinheiro.",

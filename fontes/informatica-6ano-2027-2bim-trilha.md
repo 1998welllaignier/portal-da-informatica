@@ -68,7 +68,7 @@ O **robô** do labirinto também segue uma sequência. Cada seta anda **uma casa
 | ⬆️ | Anda uma casa para cima |
 | ⬇️ | Anda uma casa para baixo |
 
-Cuidado com as paredes 🧱! O robô precisa chegar na estrela ⭐.
+Cuidado com as paredes 🧱! O robô precisa chegar à estrela ⭐.
 ### 📖 O que significa?
 - **Sequência**: passos um depois do outro, na ordem.
 - **Comando**: uma ordem para o robô, como uma seta.
@@ -111,7 +111,7 @@ A **repetição** faz o mesmo passo várias vezes. O **repita** diz quantas veze
 **Palavras-chave:** repetição · repita · laço infinito
 
 ## 🔀 Missão 4 – Seleção: se… então… senão
-**Objetivo:** escolher o que fazer respondendo uma pergunta de sim ou não.
+**Objetivo:** escolher o que fazer respondendo a uma pergunta de sim ou não.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Às vezes o computador precisa **escolher**. Ele faz uma pergunta de **sim ou não**, a **condição**.
@@ -134,7 +134,7 @@ A **repetição** faz o mesmo passo várias vezes. O **repita** diz quantas veze
 2. ( ) “Que horas são?” é uma boa condição.
 3. ( ) Quando a condição é falsa, o computador faz o senão.
 ### 🧠 Resumo da Aula
-Na **seleção**, o computador responde uma **condição** (sim ou não). **Se** for sim, faz o **então**; **senão**, faz o outro caminho.
+Na **seleção**, o computador responde a uma **condição** (sim ou não). **Se** for sim, faz o **então**; **senão**, faz o outro caminho.
 **Palavras-chave:** seleção · condição · se · então · senão
 
 ## 📥 Missão 5 – Entradas e saídas de um problema

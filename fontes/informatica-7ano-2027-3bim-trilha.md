@@ -102,7 +102,7 @@ O código do celular é **só seu**. Quem pede é **golpista**.
 ### 📖 O que significa?
 - **Senha forte**: comprida e misturada.
 - **Verificação em duas etapas**: senha + mais uma prova.
-- **Código**: números que chegam no celular para entrar na conta.
+- **Código**: números que chegam ao celular para entrar na conta.
 ### 🌎 Onde eu uso isso?
 - Na conta do **jogo**.
 - No **celular**, com a digital.

@@ -271,7 +271,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Nunca</strong> passe a senha ou o código, nem para o amigo. Pediram o código que chegou no celular? Eu <strong>não passo</strong>. E você? <strong>Não passa</strong> também!"
+     "h": "<strong>Nunca</strong> passe a senha ou o código, nem para o amigo. Pediram o código que chegou ao celular? Eu <strong>não passo</strong>. E você? <strong>Não passa</strong> também!"
     }
    ],
    "termos": [
@@ -283,7 +283,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     {
      "termo": "Código",
      "rotulo": "<strong>Código</strong>",
-     "def": "o número que chega no celular para entrar na conta."
+     "def": "o número que chega ao celular para entrar na conta."
     }
    ],
    "ondeUso": {

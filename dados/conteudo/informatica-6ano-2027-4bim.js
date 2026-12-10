@@ -306,7 +306,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     {
      "termo": "Wi-Fi",
      "rotulo": "<strong>Wi-Fi</strong>",
-     "def": "internet sem fio, que chega pelo ar até o aparelho."
+     "def": "rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet)."
     },
     {
      "termo": "Provedor",

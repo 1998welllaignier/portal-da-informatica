@@ -401,7 +401,7 @@
           { p: "Por que pastas dentro de pastas são recursivas?", opcoes: ["Cada pasta pode ter pastas dentro, do mesmo jeito", "Porque são amarelas", "Porque não têm arquivos"], certo: 0 }],
         explicacao: "Recursão = o problema dentro do problema, com caso base. Sem caso base, não para (espelhos)." },
 
-      { tipo: "tabela", titulo: "Siga a contagem recursiva", robo: {"paineis": ["🔁 Outra função: pular(n)"], "passos": [{"fala": "pular(n): <b>se n = 0</b>, mostra “Chegou!”; <b>senão</b>, mostra n e chama pular(n − 1). Começo com pular(2):", "painel": 0, "linha": "pular(2) → mostra 2"}, {"fala": "", "painel": 0, "linha": "pular(1) → mostra 1", "espera": 1000}, {"fala": "Chegou no zero: é o <b>caso base</b>, que faz a função parar!", "painel": 0, "linha": "pular(0) → mostra “Chegou!”", "marca": true, "espera": 2600}], "fim": "Agora é a sua vez: siga contar(3)! 💪"},
+      { tipo: "tabela", titulo: "Siga a contagem recursiva", robo: {"paineis": ["🔁 Outra função: pular(n)"], "passos": [{"fala": "pular(n): <b>se n = 0</b>, mostra “Chegou!”; <b>senão</b>, mostra n e chama pular(n − 1). Começo com pular(2):", "painel": 0, "linha": "pular(2) → mostra 2"}, {"fala": "", "painel": 0, "linha": "pular(1) → mostra 1", "espera": 1000}, {"fala": "Chegou ao zero: é o <b>caso base</b>, que faz a função parar!", "painel": 0, "linha": "pular(0) → mostra “Chegou!”", "marca": true, "espera": 2600}], "fim": "Agora é a sua vez: siga contar(3)! 💪"},
         enunciado: "<p>contar(n): <strong>se n = 0</strong>, mostrar “Fogo!”; <strong>senão</strong>, mostrar n e contar(n − 1). Começando com contar(3):</p>",
         colunas: ["Chamada", "O que mostra"],
         linhas: [["contar(3)", { r: "3" }], ["contar(2)", { r: "2" }], ["contar(1)", { r: "1" }], ["contar(0)", { r: "Fogo!", tipo: "letras" }]],
@@ -822,11 +822,11 @@
   ];
   mais("m6", "desafio",
     { tipo: "blocos", titulo: "🐸 O sapo recursivo: de 2 em 2",
-      enunciado: "<p>O sapo está na pedra <b>10</b> e pula de <b>2 em 2</b> até a margem (0). Monte o bloco recursivo <b>pular</b>: <b>se n = 0</b>, mostrar <b>Chegou na margem!</b>; senão, mostrar n, <b>alterar n por -2</b> e chamar pular. A tela deve mostrar:</p><p><b>10</b> · <b>8</b> · <b>6</b> · <b>4</b> · <b>2</b> · <b>Chegou na margem!</b> (um por linha)</p>",
+      enunciado: "<p>O sapo está na pedra <b>10</b> e pula de <b>2 em 2</b> até a margem (0). Monte o bloco recursivo <b>pular</b>: <b>se n = 0</b>, mostrar <b>Chegou à margem!</b>; senão, mostrar n, <b>alterar n por -2</b> e chamar pular. A tela deve mostrar:</p><p><b>10</b> · <b>8</b> · <b>6</b> · <b>4</b> · <b>2</b> · <b>Chegou à margem!</b> (um por linha)</p>",
       caixa: ["mostrar", "texto", "numero", "variavel", "se", "comparar", "funcao"],
       inicio: [["definir", "n", 10]],
-      esperado: ["10", "8", "6", "4", "2", "Chegou na margem!"], exige: ["se", "funcao"],
-      solucao: [["funcao", "pular", [["se", ["=", v("n"), 0], [["mostrar", "Chegou na margem!"]], [["mostrar", v("n")], ["mudar", "n", -2], ["chamar", "pular"]]]]], ["definir", "n", 10], ["chamar", "pular"]],
+      esperado: ["10", "8", "6", "4", "2", "Chegou à margem!"], exige: ["se", "funcao"],
+      solucao: [["funcao", "pular", [["se", ["=", v("n"), 0], [["mostrar", "Chegou à margem!"]], [["mostrar", v("n")], ["mudar", "n", -2], ["chamar", "pular"]]]]], ["definir", "n", 10], ["chamar", "pular"]],
       dicas: ["Crie o bloco “para pular” na gaveta 🧩 Meus blocos.", "Embaixo do “definir n para 10”, chame pular.", "Dentro do pular, o senão termina chamando pular de novo."],
       explicacao: "Cada chamada resolve o mesmo problema, menor (n − 2), até o caso base n = 0." });
   mais("m6", "turbo",

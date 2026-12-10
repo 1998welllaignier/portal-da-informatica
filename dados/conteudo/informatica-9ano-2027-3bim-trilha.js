@@ -332,7 +332,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     {
      "termo": "Wi-Fi",
      "rotulo": "<strong>Wi-Fi</strong>",
-     "def": "internet sem fio."
+     "def": "rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet)."
     },
     {
      "termo": "Equidade",

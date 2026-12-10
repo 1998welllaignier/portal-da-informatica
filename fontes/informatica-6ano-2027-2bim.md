@@ -180,7 +180,7 @@ A **repetição** (ou **laço**) faz o mesmo passo várias vezes. Com o comando 
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Às vezes o algoritmo precisa **escolher** um caminho. Para isso usamos a **seleção**: **se** uma **condição** for verdadeira, **então** faz uma coisa; **senão**, faz outra.
-| Se… (condição) | então… (quando é verdade) | senão… (quando é mentira) |
+| Se… (condição) | então… (quando é verdade) | senão… (quando é falso) |
 | estiver chovendo | levo o guarda-chuva | vou sem guarda-chuva |
 | o sinal estiver verde | atravesso | espero |
 | a senha estiver certa | o celular abre | aparece “senha incorreta” |
@@ -249,7 +249,7 @@ No computador é igual. Na **calculadora**, as **entradas** são os números e a
 ### 🌎 Onde eu uso isso?
 - Na **calculadora do celular**: você digita os números (entradas) e vê o resultado (saída).
 - No **aplicativo de mapa**: você informa aonde quer ir (entrada) e recebe o caminho (saída).
-- Na **máquina de café** ou de **refrigerante**: escolhe a bebida e põe o dinheiro (entradas) e recebe a bebida (saída).
+- Na **máquina de café** ou de **refrigerante**: você escolhe a bebida e põe o dinheiro (entradas); depois, recebe a bebida (saída).
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe as entradas e as saídas de problemas do dia a dia, ligue cada problema à sua saída e complete a tabela da calculadora.
 🟡 **Desafio** — no portal: complete o texto sobre entradas e saídas.

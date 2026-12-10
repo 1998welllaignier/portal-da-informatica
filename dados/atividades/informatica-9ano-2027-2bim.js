@@ -33,7 +33,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     basico: [
       { tipo: "ligar", titulo: "Cada malware e o que ele faz",
         robo: BIT("🔗 Outro exemplo", [["“Ladrão de bicicleta” → leva a bicicleta.", "ladrão → leva"], ["Eu leio a coluna <b>O que faz</b> da tabela e ligo.", "malware → o que faz ✔", true]]),
-        pares: [{ a: "🦠 Vírus", b: "Gruda em arquivos e se espalha quando são abertos" }, { a: "🐛 Worm", b: "Se espalha sozinho pela rede" },
+        pares: [{ a: "🦠 Vírus", b: "Gruda em arquivos e se espalha quando são abertos" }, { a: "🐛 Worm", b: "Espalha-se sozinho pela rede" },
           { a: "🐴 Cavalo de Troia", b: "Finge ser um programa bom" }, { a: "👀 Spyware", b: "Espiona o que você digita" }, { a: "📢 Adware", b: "Enche a tela de propagandas" }],
         explicacao: "Vírus gruda; worm anda sozinho; cavalo de Troia se disfarça; spyware espiona; adware enche de anúncios." },
       { tipo: "sinais", titulo: "Quais atitudes protegem contra malware?",
@@ -59,7 +59,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       { tipo: "caca", titulo: "🔴 Caça-palavras dos malwares",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 🧠 Resumo da Aula."],
         palavras: ["MALWARE", "VIRUS", "WORM", "SPYWARE", "ANTIVIRUS"],
-        pistas: ["Programa feito para prejudicar", "Gruda em arquivos (sem acento)", "Se espalha sozinho", "Espiona o que você digita", "Procura e bloqueia malwares (sem acento)"], tam: 11,
+        pistas: ["Programa feito para prejudicar", "Gruda em arquivos (sem acento)", "Espalha-se sozinho", "Espiona o que você digita", "Procura e bloqueia malwares (sem acento)"], tam: 11,
         explicacao: "Malware, vírus, worm, spyware e antivírus." }
     ],
     vf: [
@@ -85,8 +85,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     basico: [
       { tipo: "sinais", titulo: "Quais são sinais de golpe nesta mensagem?",
         robo: BIT("📩 Outra mensagem", [["“Parabéns! Você ganhou um celular! Pague só o frete HOJE.” Tem <b>prêmio fácil</b>? Sim.", "✔ prêmio fácil"], ["Tem <b>pressa</b>? Sim: “HOJE”.", "✔ pressa", true]]),
-        enunciado: "<p>“<strong>URGENTE!</strong> Sua conta da escola será bloqueada em 1 hora. Mande a sua senha e o código que chegou no celular para este número: (00) 0000-0000.”</p><p>Marque <strong>só</strong> os sinais de golpe.</p>",
-        opcoes: [{ t: "Pressa (“urgente”, “em 1 hora”)", certo: true }, { t: "Pede a senha", certo: true }, { t: "Pede o código que chegou no celular", certo: true }, { t: "Número estranho", certo: true },
+        enunciado: "<p>“<strong>URGENTE!</strong> Sua conta da escola será bloqueada em 1 hora. Mande a sua senha e o código que chegou ao celular para este número: (00) 0000-0000.”</p><p>Marque <strong>só</strong> os sinais de golpe.</p>",
+        opcoes: [{ t: "Pressa (“urgente”, “em 1 hora”)", certo: true }, { t: "Pede a senha", certo: true }, { t: "Pede o código que chegou ao celular", certo: true }, { t: "Número estranho", certo: true },
           { t: "Fala da escola", certo: false, why: "Falar da escola não prova nada: o golpista usa nomes conhecidos." }],
         explicacao: "Pressa, pedido de senha e de código e número estranho são sinais de golpe." },
       { tipo: "tabela", titulo: "Quantas combinações tem a senha?",
@@ -242,7 +242,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     pratica: [
       { tipo: "medidor_senha", titulo: "Mão na massa: laboratório de senhas",
         robo: BIT("🔐 Montando uma senha de mentira", [["Começo com palavras que eu lembro: <b>Gato Azul Pula</b>.", "GatoAzulPula"], ["Misturo número e símbolo: <b>Gato!Azul7Pula</b> → muito forte.", "Gato!Azul7Pula ✔", true]]),
-        enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar em <strong>Muito forte</strong>.</p>",
+        enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar a <strong>Muito forte</strong>.</p>",
         explicacao: "Senha forte: comprida, com maiúscula, minúscula, número e símbolo, e sem sequências fáceis. E nunca conte para ninguém!" }
     ],
     basico: [
@@ -440,7 +440,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "ligar", de: "m1", titulo: "M1 · Malwares", enunciado: "<p>Ligue cada malware ao que ele faz.</p>", pares: [{ a: "Worm", b: "Se espalha sozinho" }, { a: "Cavalo de Troia", b: "Finge ser bom" }, { a: "Spyware", b: "Espiona" }], explicacao: "Worm, cavalo de Troia e spyware." },
+      { tipo: "ligar", de: "m1", titulo: "M1 · Malwares", enunciado: "<p>Ligue cada malware ao que ele faz.</p>", pares: [{ a: "Worm", b: "Espalha-se sozinho" }, { a: "Cavalo de Troia", b: "Finge ser bom" }, { a: "Spyware", b: "Espiona" }], explicacao: "Worm, cavalo de Troia e spyware." },
       { tipo: "relembre", de: "m2" },
       { tipo: "classificar", de: "m2", titulo: "M2 · Qual ataque?", enunciado: "<p>Separe cada caso.</p>", categorias: [{ id: "E", rot: "Engenharia social" }, { id: "F", rot: "Força bruta" }, { id: "D", rot: "DDoS" }],
         itens: [{ t: "Falso parente pede Pix", c: "E" }, { t: "Testa 0000 a 9999", c: "F" }, { t: "Milhares de acessos derrubam o site", c: "D" }], explicacao: "Enganar, testar senhas e derrubar." },
@@ -522,7 +522,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     msg("🛠️ Na vida real: que malware é esse?", "🛡️ Antivírus", [["V", "🦠 Vírus"], ["W", "🐛 Worm"], ["T", "🐴 Cavalo de Troia"], ["S", "👀 Spyware"], ["A", "📢 Adware"]],
       "O antivírus achou estes problemas nos celulares da família. Qual tipo de malware é cada um?",
       [["Um “jogo grátis” que escondia um programa malicioso dentro", "T", "Finge ser bom e esconde o malware: cavalo de Troia."], ["Propagandas abrindo sem parar na tela", "A", "Enche a tela de propagandas: adware."],
-        ["Um programa que guardava tudo o que a pessoa digitava e mandava para o criminoso", "S", "Espiona: spyware."], ["Um malware que passou sozinho de computador em computador pela rede da empresa", "W", "Se espalha sozinho pela rede: worm."],
+        ["Um programa que guardava tudo o que a pessoa digitava e mandava para o criminoso", "S", "Espiona: spyware."], ["Um malware que passou sozinho de computador em computador pela rede da empresa", "W", "Espalha-se sozinho pela rede: worm."],
         ["Um malware que grudou nos arquivos e se espalhou quando eles foram abertos", "V", "Gruda em arquivos: vírus."]],
       "Detetive de malwares! 🛡️", "Vírus gruda em arquivos; worm anda sozinho pela rede; cavalo de Troia finge ser bom; spyware espiona; adware enche de propaganda."),
     VIDA(
@@ -559,7 +559,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     msg("🎭 Qual é o ataque?", "🛡️ Central de segurança", [["E", "🎭 Engenharia social"], ["P", "🎣 Phishing"], ["F", "🔢 Força bruta"], ["D", "🌊 DDoS"]],
       "Cada situação é qual ataque?",
       [["Um programa testa 0000, 0001, 0002… até achar o PIN", "F", "Tenta todas as senhas: força bruta."], ["Um site falso imita a página do banco", "P", "Site falso como isca: phishing."],
-        ["Alguém liga dizendo ser do suporte e pede o código que chegou no seu celular", "E", "Engana a pessoa para ela entregar o código."], ["Milhares de computadores acessam o site da escola ao mesmo tempo para derrubá-lo", "D", "Para o site cair: DDoS."]],
+        ["Alguém liga dizendo ser do suporte e pede o código que chegou ao seu celular", "E", "Engana a pessoa para ela entregar o código."], ["Milhares de computadores acessam o site da escola ao mesmo tempo para derrubá-lo", "D", "Para o site cair: DDoS."]],
       "Mandou bem! 🛡️", "Engenharia social engana a pessoa; phishing usa iscas falsas; força bruta testa senhas; DDoS derruba sites."));
   mais("m2", "turbo",
     sin("🚩 Os sinais do golpe", "Marque só os <b>sinais de golpe</b>.",

@@ -150,7 +150,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
       ],
       [
        "🐛 Worm (verme)",
-       "Se espalha <strong>sozinho</strong> pela rede, de computador em computador",
+       "Espalha-se <strong>sozinho</strong> pela rede, de computador em computador",
        "Uma praga que anda sozinha"
       ],
       [
@@ -928,7 +928,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "O <strong>ransomware</strong> é um malware que <strong>sequestra</strong> os arquivos: ele vai <strong>cifrando todos eles</strong>, um por um (fotos, trabalhos, documentos), e mostra uma mensagem pedindo <strong>dinheiro</strong> (o <strong>resgate</strong>) para devolver. A palavra junta <em>ransom</em> (resgate) e <em>software</em> (programa)."
+     "h": "O <strong>ransomware</strong> é um malware que <strong>sequestra</strong> os arquivos: ele <strong>cifra cada um deles</strong>, um por um (fotos, trabalhos, documentos), e mostra uma mensagem pedindo <strong>dinheiro</strong> (o <strong>resgate</strong>) para devolver. A palavra junta <em>ransom</em> (resgate) e <em>software</em> (programa)."
     },
     {
      "t": "p",
@@ -1001,7 +1001,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     {
      "termo": "Pen drive",
      "rotulo": "<strong>Pen drive</strong>",
-     "def": "pequeno dispositivo de memória ligado na entrada USB."
+     "def": "pequeno dispositivo de memória que se liga à entrada USB."
     },
     {
      "termo": "Nuvem",

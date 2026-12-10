@@ -60,7 +60,7 @@ Como o aplicativo de mapa sabe o caminho mais rápido de casa até a escola? Ele
 | ⚪ Vértice | Um ponto | Uma esquina, uma casa, a escola |
 | ➖ Aresta | Uma ligação entre dois vértices | Uma rua entre duas esquinas |
 | 🔢 Peso | Um número na aresta | Os minutos (ou metros) daquela rua |
-| 🔗 Grau | Quantas arestas saem de um vértice | Quantas ruas chegam numa esquina |
+| 🔗 Grau | Quantas arestas saem de um vértice | Quantas ruas chegam a uma esquina |
 
 Um **caminho** é uma sequência de vértices ligados por arestas, como Casa → Padaria → Escola. O **tamanho** do caminho é a **soma dos pesos** das arestas dele.
 **Exemplo: o bairro**

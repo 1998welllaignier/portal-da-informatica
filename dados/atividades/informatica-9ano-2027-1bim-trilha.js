@@ -484,7 +484,7 @@
       okMsg: "Você atravessou em segurança!",
       explicacao: "Verde + botão → amarelo; depois do tempo do amarelo, vermelho: o pedestre atravessa." },
     VIDA(["Depois do verde, o semáforo fica…", ["Amarelo", "Vermelho"], "Verde → <b>amarelo</b> → vermelho → verde…"],
-      ["O ciclo do semáforo…", ["Se repete para sempre", "Acontece uma vez só"], "O ciclo <b>se repete</b>."])
+      ["O ciclo do semáforo…", ["Repete-se para sempre", "Acontece uma vez só"], "O ciclo <b>se repete</b>."])
   ];
   A.m8.aplicar = [
     Object.assign({ tipo: "grafo", titulo: "🛠️ Na vida real: a rota de fuga com o corredor em reforma", de: "In", para: "Po", unidade: "minutos", descricao: "Grafo da escola sem o corredor Pátio–Informática (em reforma)" }, escolaReforma,

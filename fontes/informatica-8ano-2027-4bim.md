@@ -80,7 +80,7 @@ Bem-vindo ao 4º bimestre! O tema é **Privacidade**: o que são os seus dados, 
 - Ao postar uma **foto** com o uniforme ou a fachada da casa.
 - Quando alguém desconhecido pede o seu **telefone** num jogo.
 ### 🎯 Missão
-🟢 **Básico** — no portal: separe o que é dado pessoal, marque o que pode identificar alguém e responda as três perguntas antes de informar um dado.
+🟢 **Básico** — no portal: separe o que é dado pessoal, marque o que pode identificar alguém e responda às três perguntas antes de informar um dado.
 🟡 **Desafio** — no portal: o cadastro da promoção: o que ele precisa mesmo?
 🔴 **Turbo** — no portal: jogo da memória dos dados pessoais.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
@@ -326,7 +326,7 @@ O celular sabe onde você está pelo **GPS**, pelo **Wi-Fi** e pelas **antenas**
 - **Check-in**: marcar num post o lugar onde você está.
 - **Rastreamento**: registrar o que alguém faz ou por onde anda.
 - **Cookies**: pequenos arquivos que os sites guardam no navegador para lembrar de você.
-- **Wi-Fi**: internet sem fio.
+- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 - **Aplicativo**: programa do celular ou do computador.
 ### 🌎 Onde eu uso isso?
 - Ao **tirar e mandar fotos** pelo celular.
@@ -372,7 +372,7 @@ O celular sabe onde você está (**GPS**, Wi-Fi, antenas). A localização apare
 - Numa **ligação** que já sabe o seu nome completo.
 - Num **SMS de entrega** que você não esperava.
 ### 🎯 Missão
-🟢 **Básico** — no portal: descubra o golpe de cada mensagem, coloque em ordem o que fazer depois de um vazamento e responda a regra de ouro.
+🟢 **Básico** — no portal: descubra o golpe de cada mensagem, coloque em ordem o que fazer depois de um vazamento e responda à pergunta da regra de ouro.
 🟡 **Desafio** — no portal: a ligação que sabia tudo.
 🔴 **Turbo** — no portal: caça-palavras do vazamento.
 ### ✅ Perguntas rápidas

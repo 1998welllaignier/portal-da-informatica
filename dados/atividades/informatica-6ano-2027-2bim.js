@@ -213,7 +213,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
           { p: "O personagem pegou a moeda. O que acontece?", opcoes: ["Ganha 10 pontos", "Continua com os mesmos pontos", "O jogo acaba"], certo: 0, why: "A condição é verdadeira: vale o então." },
           { p: "O personagem passou longe da moeda. O que acontece?", opcoes: ["Continua com os mesmos pontos", "Ganha 10 pontos", "Perde 10 pontos"], certo: 0, why: "A condição é falsa: vale o senão." },
           { p: "Qual é a condição desse algoritmo?", opcoes: ["Pegou a moeda?", "Ganhar 10 pontos", "Continuar com os mesmos pontos"], certo: 0, why: "A condição é a pergunta de sim ou não." }],
-        explicacao: "Primeiro responda a condição; depois siga o então (sim) ou o senão (não)." }
+        explicacao: "Primeiro responda à condição; depois siga o então (sim) ou o senão (não)." }
     ],
     turbo: [
       { tipo: "sinais", titulo: "Marque as boas condições",

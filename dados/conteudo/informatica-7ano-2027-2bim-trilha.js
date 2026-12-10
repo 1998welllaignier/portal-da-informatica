@@ -722,7 +722,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Estratégia “tentar e voltar”:</strong> cheguei num beco sem saída? Eu <strong>volto</strong> até o último cruzamento e <strong>tento outro caminho</strong>. Nada de desistir!"
+     "h": "<strong>Estratégia “tentar e voltar”:</strong> cheguei a um beco sem saída? Eu <strong>volto</strong> até o último cruzamento e <strong>tento outro caminho</strong>. Nada de desistir!"
     }
    ],
    "termos": [
@@ -756,7 +756,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
     "Todo corredor leva até a saída."
    ],
    "resumo": {
-    "texto": "O labirinto tem **cruzamentos**, **corredores** e **becos sem saída**. Chegou num beco? **Volte** e tente outro caminho.",
+    "texto": "O labirinto tem **cruzamentos**, **corredores** e **becos sem saída**. Chegou a um beco? **Volte** e tente outro caminho.",
     "chaves": [
      "labirinto",
      "beco sem saída",

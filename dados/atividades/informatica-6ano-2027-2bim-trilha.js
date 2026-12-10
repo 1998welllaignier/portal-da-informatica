@@ -45,7 +45,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim-trilha", {
         grade: ["R..", "##.", "..*"],
         solucao: [["R", 1], ["R", 1], ["D", 1], ["D", 1]],
         dicas: ["Vá 2 casas para a direita e desça 2."],
-        explicacao: "➡️ ➡️ ⬇️ ⬇️: o robô chega na estrela." }
+        explicacao: "➡️ ➡️ ⬇️ ⬇️: o robô chega à estrela." }
     ],
     basico: [
       { tipo: "ordenar", titulo: "Passo 1 · Atravessar a rua",
@@ -193,7 +193,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim-trilha", {
   m8: {
     pratica: [
       { tipo: "robo", titulo: "🐢 Desenhe uma linha", icone: "🐢",
-        enunciado: "<p>Passe por todos os pontos ⚪ e chegue na estrela.</p>",
+        enunciado: "<p>Passe por todos os pontos ⚪ e chegue à estrela.</p>",
         grade: ["Ro.", ".o.", ".o*"],
         solucao: [["R", 1], ["D", 1], ["D", 1], ["R", 1]],
         dicas: ["➡️, depois ⬇️ ⬇️ e ➡️."],
@@ -201,7 +201,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim-trilha", {
     ],
     basico: [
       { tipo: "robo", titulo: "Passo 1 · 🐢 O quadrado", icone: "🐢",
-        enunciado: "<p>Passe por todos os pontos ⚪ e chegue na estrela. É um quadrado!</p>",
+        enunciado: "<p>Passe por todos os pontos ⚪ e chegue à estrela. É um quadrado!</p>",
         grade: ["Roo", "*.o", "ooo"],
         solucao: [["R", 1], ["R", 1], ["D", 1], ["D", 1], ["L", 1], ["L", 1], ["U", 1]],
         dicas: ["➡️ ➡️, ⬇️ ⬇️, ⬅️ ⬅️ e ⬆️."],

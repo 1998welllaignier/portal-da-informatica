@@ -225,7 +225,7 @@ Um **labirinto** tem corredores e **becos sem saída**.
 | Beco sem saída | Ponto sem continuação |
 | Corredor | Linha |
 
-**Estratégia “tentar e voltar”:** cheguei num beco sem saída? Eu **volto** até o último cruzamento e **tento outro caminho**. Nada de desistir!
+**Estratégia “tentar e voltar”:** cheguei a um beco sem saída? Eu **volto** até o último cruzamento e **tento outro caminho**. Nada de desistir!
 ### 📖 O que significa?
 - **Labirinto**: lugar com muitos corredores.
 - **Beco sem saída**: corredor que não continua.
@@ -238,7 +238,7 @@ Um **labirinto** tem corredores e **becos sem saída**.
 2. ( ) No beco sem saída, eu volto e tento outro caminho.
 3. ( ) Todo corredor leva até a saída.
 ### 🧠 Resumo da Aula
-O labirinto tem **cruzamentos**, **corredores** e **becos sem saída**. Chegou num beco? **Volte** e tente outro caminho.
+O labirinto tem **cruzamentos**, **corredores** e **becos sem saída**. Chegou a um beco? **Volte** e tente outro caminho.
 **Palavras-chave:** labirinto · beco sem saída · voltar
 
 ## 🔁 Revisão para a prova

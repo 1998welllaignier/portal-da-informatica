@@ -97,7 +97,7 @@ O **nome** e a **nota** de um aluno são **dados pessoais**: não são publicado
 ### 📖 O que significa?
 - **Desigualdade digital**: nem todos têm o mesmo acesso à tecnologia.
 - **Acesso**: ter aparelho e internet.
-- **Wi-Fi**: internet sem fio.
+- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 - **Equidade**: dar mais apoio a quem tem menos.
 - **Poder na tecnologia**: quem controla computadores, dados e dinheiro decide mais.
 ### 🌎 Onde eu uso isso?

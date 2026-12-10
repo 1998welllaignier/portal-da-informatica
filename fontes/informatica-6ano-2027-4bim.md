@@ -111,7 +111,7 @@ Do seu celular até o site, cada pacote passa por várias paradas:
 **Debaixo do mar:** a maior parte da internet entre os continentes passa por **cabos de fibra óptica** no fundo do oceano. Um deles, o **EllaLink**, liga **Fortaleza** (Brasil) a **Portugal** desde 2021.
 ### 📖 O que significa?
 - **Roteador**: aparelho que escolhe o caminho dos pacotes.
-- **Wi-Fi**: internet sem fio, que chega pelo ar até o aparelho.
+- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 - **Provedor**: a empresa que liga a sua casa à internet.
 - **Servidor**: computador que guarda sites e serviços e responde aos pedidos.
 - **Endereço IP**: o número que identifica cada aparelho na rede.

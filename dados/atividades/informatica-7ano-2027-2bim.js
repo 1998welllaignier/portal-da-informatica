@@ -488,7 +488,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
   A.m1.gancho = { html: "<p>🚌 O motorista do ônibus escolar tem um mapa com as paradas e as ruas entre elas, todo rabiscado. Ele quer passar o mapa para o computador.</p><p>🤔 Como desenhar esse mapa de um jeito que o computador entenda? E como saber qual parada tem <b>mais ruas</b> chegando?</p>" };
   A.m1.lembra = [perg("🔍 O que você já sabe?", "Começou o 2º bimestre! Responda o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
     ["Uma <b>sequência de passos, em ordem, para resolver um problema</b> é um…", ["Algoritmo", "Aplicativo", "Wi-Fi"], "É um <b>algoritmo</b>."],
-    ["O <b>Wi-Fi</b> é…", ["Internet sem fio", "Um cabo de rede", "Um aplicativo de mapa"], "Wi-Fi é a <b>internet sem fio</b>."],
+    ["O <b>Wi-Fi</b> é…", ["Uma rede sem fio", "Um cabo de rede", "Um aplicativo de mapa"], "Wi-Fi é a <b>rede sem fio</b>: liga os aparelhos ao roteador, sem cabo."],
     ["No aplicativo de mapa, cada esquina pode ser vista como…", ["Um ponto ligado às ruas", "Uma senha", "Uma pasta"], "O computador enxerga o mapa como <b>pontos ligados por linhas</b>: o grafo."])];
   A.m1.aplicar = [
     Object.assign({ tipo: "grafo_montar", titulo: "🛠️ Na vida real: a rede de computadores da sala", semPeso: true,
@@ -606,7 +606,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
       "Mandou bem! 🧠", "Pense: importa a ordem? Tem várias informações? Importa o que está ligado?"));
 
   /* ---------- M5 · projeto: planejar ---------- */
-  A.m5.gancho = { html: "<p>🗺️ Um aluno novo chegou na escola e passou o recreio inteiro procurando a Sala de Informática. Chegou atrasado e com vergonha.</p><p>🤔 Como a turma poderia ajudar todo aluno novo? E por onde começa um projeto, para não virar bagunça?</p>" };
+  A.m5.gancho = { html: "<p>🗺️ Um aluno novo chegou à escola e passou o recreio inteiro procurando a Sala de Informática. Chegou atrasado e com vergonha.</p><p>🤔 Como a turma poderia ajudar todo aluno novo? E por onde começa um projeto, para não virar bagunça?</p>" };
   A.m5.aplicar = [
     { tipo: "rota", titulo: "🛠️ Na vida real: planejar a horta da escola",
       enunciado: "<p>A turma quer fazer uma horta, mas as plantas sempre morrem porque ninguém rega. Coloque as etapas do plano <b>na ordem</b>.</p>",

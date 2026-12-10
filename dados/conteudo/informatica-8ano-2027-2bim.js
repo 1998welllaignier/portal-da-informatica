@@ -355,7 +355,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "Se o DNS parou de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome."
+     "h": "Se o DNS parar de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome."
     }
    ],
    "termos": [
@@ -372,7 +372,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     {
      "termo": "Servidor DNS",
      "rotulo": "<strong>Servidor DNS</strong>",
-     "def": "computador que guarda e responde as traduções de nome para IP."
+     "def": "computador que guarda as traduções de nome para IP e responde às perguntas dos navegadores."
     },
     {
      "termo": "Navegador",

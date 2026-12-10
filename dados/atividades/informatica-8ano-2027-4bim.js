@@ -133,7 +133,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         explicacao: "Trocar a senha → sair de todos os aparelhos → ativar as duas etapas → avisar um adulto." },
       { tipo: "escolha", titulo: "Segurança das contas",
         perguntas: [
-          { p: "O colega pede o código que chegou no seu celular. Você:", opcoes: ["Não passa", "Passa, porque é amigo", "Passa só a metade"], certo: 0 },
+          { p: "O colega pede o código que chegou ao seu celular. Você:", opcoes: ["Não passa", "Passa, porque é amigo", "Passa só a metade"], certo: 0 },
           { p: "“Novo acesso de outro aparelho” e não foi você. Isso pode ser:", opcoes: ["Invasão", "Uma mensagem de parabéns", "Um elogio"], certo: 0 }],
         explicacao: "Nunca passe senha ou código. Acesso desconhecido pode ser invasão." }
     ],

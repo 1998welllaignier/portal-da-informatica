@@ -64,7 +64,7 @@ Os continentes se ligam por **cabos no fundo do mar**.
 ### 📖 O que significa?
 - **Roteador**: escolhe o caminho dos pacotes.
 - **Servidor**: computador que guarda o site.
-- **Wi-Fi**: internet sem fio.
+- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 ### 🌎 Onde eu uso isso?
 - O **roteador** da escola.
 - Vídeos de **outro país**.

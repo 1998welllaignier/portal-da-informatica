@@ -58,7 +58,7 @@ Bem-vindo ao 2º bimestre! O tema agora é **Segurança**: os programas que atac
 **Malware** é todo programa feito para **prejudicar**: estragar, espionar, roubar dados ou pedir dinheiro. A palavra junta *malicious* (malicioso) e *software* (programa).
 | Tipo | O que faz | Parece com… |
 | 🦠 Vírus | Gruda em outros arquivos e se espalha quando eles são abertos | Uma gripe que passa de pessoa para pessoa |
-| 🐛 Worm (verme) | Se espalha **sozinho** pela rede, de computador em computador | Uma praga que anda sozinha |
+| 🐛 Worm (verme) | Espalha-se **sozinho** pela rede, de computador em computador | Uma praga que anda sozinha |
 | 🐴 Cavalo de Troia | Finge ser um programa bom (um jogo grátis) e esconde um malware dentro | O presente de madeira da lenda grega |
 | 👀 Spyware | Espiona: guarda o que você digita e manda para o criminoso | Alguém olhando por cima do seu ombro |
 | 📢 Adware | Enche a tela de propagandas | Panfletos jogados sem parar |
@@ -320,7 +320,7 @@ Num **programa por eventos**, o computador espera um **evento** (clique, tecla, 
 **Objetivo:** entender o que é o ransomware e como o backup protege os arquivos.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-O **ransomware** é um malware que **sequestra** os arquivos: ele vai **cifrando todos eles**, um por um (fotos, trabalhos, documentos), e mostra uma mensagem pedindo **dinheiro** (o **resgate**) para devolver. A palavra junta *ransom* (resgate) e *software* (programa).
+O **ransomware** é um malware que **sequestra** os arquivos: ele **cifra cada um deles**, um por um (fotos, trabalhos, documentos), e mostra uma mensagem pedindo **dinheiro** (o **resgate**) para devolver. A palavra junta *ransom* (resgate) e *software* (programa).
 **Pagar não é garantia:** o criminoso pode não devolver nada. Especialistas em segurança recomendam **não pagar** e ter **backup**.
 **O backup é o remédio:** quem tem cópia dos arquivos apaga o computador infectado e **recupera tudo da cópia**.
 **A regra 3-2-1 do backup:**
@@ -336,7 +336,7 @@ O **ransomware** é um malware que **sequestra** os arquivos: ele vai **cifrando
 - **Backup** (em português, “cópia de segurança”): cópia dos arquivos para recuperar se algo der errado.
 - **Regra 3-2-1**: 3 cópias, em 2 tipos de armazenamento, 1 fora do local.
 - **HD externo**: disco rígido (em inglês, *Hard Disk*) que fica fora do computador, ligado pelo cabo USB.
-- **Pen drive**: pequeno dispositivo de memória ligado na entrada USB.
+- **Pen drive**: pequeno dispositivo de memória que se liga à entrada USB.
 - **Nuvem**: guardar arquivos em computadores de uma empresa, pela internet.
 ### 🌎 Onde eu uso isso?
 - **Hospitais e prefeituras** já ficaram sem sistema por causa de ransomware.

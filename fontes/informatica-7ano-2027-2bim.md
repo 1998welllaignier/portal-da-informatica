@@ -77,7 +77,7 @@ Nesse grafo há **3 vértices** (Escola, Praça e Mercado) e **3 arestas**. A Pr
 - **Peso**: o número escrito numa aresta; pode ser distância (metros), tempo (minutos) ou preço (reais).
 - **Grau**: quantas arestas chegam a um vértice; mostra quantas conexões ele tem.
 - **Vizinho**: vértice ligado diretamente a outro por uma aresta.
-- **Wi-Fi**: internet sem fio.
+- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 - **Aplicativo**: programa do celular ou do computador.
 - **Algoritmo**: uma sequência de passos, em ordem, para resolver um problema.
 ### 🌎 Onde eu uso isso?
