@@ -68,7 +68,102 @@
   const pega = (mid, id) => Object.assign({}, C8[mid].find(c => c.id === id), { id: mid + id });
   C8.rv = [pega("m1", "achar7"), pega("m2", "cabo"), pega("m3", "senha"), pega("m4", "ler"), pega("m2", "datacenter"), pega("m3", "endereco"),
     { id: "explica", tipo: "explica", pergunta: "Conte o que você mais gostou de aprender neste bimestre." }];
-  const CARTAS = { "informatica-8ano-4bim": C8 };
+  /* 🌟 9º ano · 1º bimestre de 2027 (09/12/2026, pedido do professor: o Modo Helena acompanha a aluna no 9º ano).
+     Mesmo estilo das cartas do 8º: um toque, 2 ou 3 opções, frases curtas, textos que servem a menino e a menina. */
+  const C9b1 = {
+    m1: [
+      { id: "ponto", tipo: "imagem", pergunta: "No mapa, cada lugar vira um ponto. Qual destes é um lugar do mapa?", opcoes: [{ ic: "🏫", txt: "A escola" }, { ic: "🍌", txt: "Uma banana" }, { ic: "🎵", txt: "Uma música" }], certo: 0,
+        festa: "Isso! A escola é um lugar: no mapa, ela vira um ponto. Esse ponto se chama vértice." },
+      { id: "rua", tipo: "imagem", pergunta: "O que liga uma esquina a outra?", opcoes: [{ ic: "🛣️", txt: "A rua" }, { ic: "☁️", txt: "A nuvem" }], certo: 0,
+        festa: "Isso! A rua liga dois lugares. No grafo, essa ligação se chama aresta." },
+      { id: "menor", tipo: "imagem", pergunta: "Qual caminho chega mais rápido na escola?", opcoes: [{ ic: "🐢", txt: "9 minutos" }, { ic: "🐇", txt: "5 minutos" }, { ic: "🐌", txt: "8 minutos" }], certo: 1,
+        festa: "Isso! 5 minutos é o menor tempo. O aplicativo de mapa procura sempre o caminho de menor soma." },
+      { id: "app", tipo: "simnao", pergunta: "O aplicativo de mapa ajuda a achar o caminho mais rápido?", certo: true,
+        festa: "Sim! Ele faz as contas de todas as ruas e mostra o caminho mais rápido." },
+      { id: "explica", tipo: "explica", pergunta: "Conte qual é o caminho que você faz de casa até a escola." }
+    ],
+    m2: [
+      { id: "raiz", tipo: "imagem", pergunta: "Na árvore das pastas, onde fica a raiz, onde tudo começa?", opcoes: [{ ic: "⬆️", txt: "Em cima" }, { ic: "⬇️", txt: "Embaixo" }], certo: 0,
+        festa: "Isso! Na computação, a árvore fica de cabeça para baixo: a raiz fica em cima." },
+      { id: "pasta", tipo: "imagem", pergunta: "Qual destes guarda arquivos dentro dele?", opcoes: [{ ic: "📁", txt: "Pasta" }, { ic: "🍎", txt: "Maçã" }, { ic: "⚽", txt: "Bola" }], certo: 0,
+        festa: "Isso! A pasta guarda arquivos. As pastas formam uma árvore." },
+      { id: "folha", tipo: "imagem", pergunta: "No fim do galho fica a folha. Qual destes é uma folha da árvore das pastas?", opcoes: [{ ic: "📄", txt: "Um arquivo" }, { ic: "📁", txt: "A pasta Documentos" }], certo: 0,
+        festa: "Isso! O arquivo fica no fim do galho: ele é a folha." },
+      { id: "ordem", tipo: "ordem", pergunta: "Toque na ordem, de cima para baixo: da raiz até o arquivo.", itens: [{ ic: "📁", txt: "Documentos" }, { ic: "📂", txt: "Escola" }, { ic: "📄", txt: "redação" }],
+        festa: "Isso! Documentos → Escola → redação. Esse é o caminho na árvore." },
+      { id: "explica", tipo: "explica", pergunta: "Conte onde você guardaria uma foto no computador." }
+    ],
+    m3: [
+      { id: "simnao", tipo: "imagem", pergunta: "Na árvore de decisão, as perguntas têm que resposta?", opcoes: [{ ic: "👍👎", txt: "Sim ou não" }, { ic: "🎨", txt: "Uma cor" }], certo: 0,
+        festa: "Isso! Cada pergunta tem resposta sim ou não. Cada resposta leva para um galho." },
+      { id: "eletronico", tipo: "simnao", pergunta: "O monitor é eletrônico?", certo: true,
+        festa: "Sim! O monitor liga na tomada: é eletrônico." },
+      { id: "tela", tipo: "imagem", pergunta: "É eletrônico e tem tela. O que é?", opcoes: [{ ic: "🖥️", txt: "Monitor" }, { ic: "✏️", txt: "Lápis" }, { ic: "🪑", txt: "Cadeira" }], certo: 0,
+        festa: "Isso! Você seguiu os galhos da árvore e chegou à resposta: monitor." },
+      { id: "escrever", tipo: "imagem", pergunta: "Não é eletrônico e serve para escrever. O que é?", opcoes: [{ ic: "✏️", txt: "Lápis" }, { ic: "⌨️", txt: "Teclado" }], certo: 0,
+        festa: "Isso! Lápis não é eletrônico e serve para escrever." },
+      { id: "explica", tipo: "explica", pergunta: "Faça uma pergunta de sim ou não para o seu colega adivinhar um objeto." }
+    ],
+    m4: [
+      { id: "vizinho", tipo: "imagem", pergunta: "Do pátio dá para ir à cantina. A cantina é vizinha do pátio?", opcoes: [{ ic: "👍", txt: "Sim, é vizinha" }, { ic: "👎", txt: "Não é" }], certo: 0,
+        festa: "Isso! Os lugares ligados são vizinhos. O computador guarda a lista dos vizinhos de cada lugar." },
+      { id: "contar", tipo: "imagem", pergunta: "O pátio tem 4 vizinhos: portão, cantina, informática e biblioteca. Quantos são?", opcoes: [{ ic: "4️⃣", txt: "4" }, { ic: "2️⃣", txt: "2" }], certo: 0,
+        festa: "Isso! 4 vizinhos. Esse número se chama grau." },
+      { id: "se", tipo: "imagem", pergunta: "No programa, qual bloco faz uma pergunta?", opcoes: [{ ic: "❓", txt: "se" }, { ic: "📢", txt: "mostrar" }], certo: 0,
+        festa: "Isso! O bloco se faz a pergunta. O bloco mostrar mostra a resposta." },
+      { id: "lista", tipo: "simnao", pergunta: "O computador pode guardar os lugares numa lista?", certo: true,
+        festa: "Sim! Ele guarda uma lista com os vizinhos de cada lugar." },
+      { id: "explica", tipo: "explica", pergunta: "Conte quais lugares ficam perto da sala de informática." }
+    ],
+    m5: [
+      { id: "travada", tipo: "imagem", pergunta: "A catraca do ônibus está travada. O que libera a catraca?", opcoes: [{ ic: "💳", txt: "Passar o cartão" }, { ic: "🚶", txt: "Empurrar" }], certo: 0,
+        festa: "Isso! O cartão muda a catraca de travada para liberada." },
+      { id: "dois", tipo: "imagem", pergunta: "Como a catraca pode estar?", opcoes: [{ ic: "🔒🔓", txt: "Travada ou liberada" }, { ic: "🌈", txt: "Colorida" }], certo: 0,
+        festa: "Isso! Travada ou liberada: esses são os estados da catraca." },
+      { id: "gira", tipo: "simnao", pergunta: "Depois que uma pessoa passa, a catraca trava de novo?", certo: true,
+        festa: "Sim! Uma pessoa passa e ela trava de novo, esperando o próximo cartão." },
+      { id: "maquina", tipo: "imagem", pergunta: "Qual destes também muda de estado?", opcoes: [{ ic: "🚦", txt: "Semáforo" }, { ic: "🪨", txt: "Pedra" }], certo: 0,
+        festa: "Isso! O semáforo muda: verde, amarelo, vermelho. É uma máquina de estados." },
+      { id: "explica", tipo: "explica", pergunta: "Conte como a catraca do ônibus funciona." }
+    ],
+    m6: [
+      { id: "tocar", tipo: "imagem", pergunta: "Você toca no ícone do aplicativo. O que acontece?", opcoes: [{ ic: "📲", txt: "O aplicativo abre" }, { ic: "🌧️", txt: "Começa a chover" }], certo: 0,
+        festa: "Isso! Tocar é um evento. O programa responde abrindo o aplicativo." },
+      { id: "mensagem", tipo: "imagem", pergunta: "Chegou uma mensagem. O que o celular faz?", opcoes: [{ ic: "📳", txt: "Vibra e avisa" }, { ic: "🔌", txt: "Desliga" }], certo: 0,
+        festa: "Isso! A mensagem chegou (evento) e o celular vibra (resposta)." },
+      { id: "pular", tipo: "simnao", pergunta: "No jogo, apertar o botão de pular faz o personagem pular?", certo: true,
+        festa: "Sim! Cada vez que você aperta, ele pula de novo." },
+      { id: "contador", tipo: "ordem", pergunta: "O botão foi apertado 3 vezes. Toque nos números na ordem em que aparecem.", itens: [{ ic: "1️⃣", txt: "1" }, { ic: "2️⃣", txt: "2" }, { ic: "3️⃣", txt: "3" }],
+        festa: "Isso! A cada clique, o contador aumenta: 1, 2, 3." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que acontece quando você toca num aplicativo do celular." }
+    ],
+    m7: [
+      { id: "ciclo", tipo: "ordem", pergunta: "Toque nas cores do semáforo na ordem certa, começando pelo verde.", itens: [{ ic: "🟢", txt: "Verde" }, { ic: "🟡", txt: "Amarelo" }, { ic: "🔴", txt: "Vermelho" }],
+        festa: "Isso! Verde → amarelo → vermelho, e depois volta para o verde." },
+      { id: "vermelho", tipo: "imagem", pergunta: "O semáforo está vermelho para os carros. Os carros...", opcoes: [{ ic: "🛑", txt: "Param" }, { ic: "🏎️", txt: "Correm" }], certo: 0,
+        festa: "Isso! No vermelho os carros param." },
+      { id: "botao", tipo: "simnao", pergunta: "Em muitos semáforos, o pedestre aperta um botão para atravessar?", certo: true,
+        festa: "Sim! O botão avisa o semáforo que tem alguém querendo atravessar." },
+      { id: "depois", tipo: "imagem", pergunta: "Depois do amarelo vem qual cor?", opcoes: [{ ic: "🔴", txt: "Vermelho" }, { ic: "🟢", txt: "Verde" }], certo: 0,
+        festa: "Isso! Depois do amarelo vem o vermelho." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que você faz para atravessar a rua com segurança." }
+    ],
+    m8: [
+      { id: "lugar", tipo: "imagem", pergunta: "Qual destes é um lugar da nossa escola?", opcoes: [{ ic: "🍽️", txt: "Cantina" }, { ic: "🏖️", txt: "Praia" }, { ic: "✈️", txt: "Aeroporto" }], certo: 0,
+        festa: "Isso! A cantina é um lugar da escola. No grafo, ela vira um ponto." },
+      { id: "patio", tipo: "imagem", pergunta: "Qual lugar da escola tem caminho para quase todos os outros?", opcoes: [{ ic: "🏃", txt: "O pátio" }, { ic: "📚", txt: "A biblioteca" }], certo: 0,
+        festa: "Isso! O pátio liga com 4 lugares. É o lugar mais conectado." },
+      { id: "rapido", tipo: "imagem", pergunta: "Do portão até a informática: qual caminho é mais rápido?", opcoes: [{ ic: "🐇", txt: "3 minutos" }, { ic: "🐢", txt: "4 minutos" }], certo: 0,
+        festa: "Isso! 3 minutos é mais rápido que 4." },
+      { id: "fechado", tipo: "simnao", pergunta: "Se um corredor fecha para reforma, a gente precisa achar outro caminho?", certo: true,
+        festa: "Sim! Quando um caminho fecha, a gente procura outro. O aplicativo de mapa faz isso também." },
+      { id: "explica", tipo: "explica", pergunta: "Conte qual caminho você faz do portão até a sala de informática." }
+    ]
+  };
+  const pega9 = (mid, id) => Object.assign({}, C9b1[mid].find(c => c.id === id), { id: mid + id });
+  C9b1.rv = [pega9("m1", "menor"), pega9("m2", "raiz"), pega9("m3", "tela"), pega9("m5", "travada"), pega9("m6", "tocar"), pega9("m7", "ciclo"),
+    { id: "explica", tipo: "explica", pergunta: "Conte o que você mais gostou de aprender neste bimestre." }];
+  const CARTAS = { "informatica-8ano-4bim": C8, "informatica-9ano-2027-1bim": C9b1 };
 
   const baseDe = aid => { const a = P.apostila(aid) || {}; return a.base || aid; };
   function cartas(aid, mid) { return ((CARTAS[baseDe(aid)] || {})[mid] || []).slice(); }
