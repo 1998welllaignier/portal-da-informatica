@@ -70,13 +70,74 @@ conf(P.mesasGrupo.stop.mesa.turma && Q.mesa.turma && Q.simultaneo && F.mesa.turm
   S.tempo(m, s); conf(m.r === 1 && m.fase === "letra" && m.letra !== m.letras[0] && m.cf && !Object.keys(m.cf).length, "2ª rodada com outra letra");
   S.tempo(m, s); S.tempo(m, s); S.tempo(m, s); S.tempo(m, s); const f = S.tempo(m, s); conf(f.fim && f.fim.join() === "A" && f.mot === "placar", "fim: vence quem somou mais");
   const C2 = CO; conf(C2.normal("Maçã ") === "maca" && C2.feio("pqp") && C2.feio("Porra") && !C2.feio("Viaduto") && !C2.feio("Piranha") && !C2.feio("Corneta") && !C2.feio("Pastel"), "normaliza (sem acento e minúscula); o filtro pega palavrão e deixa passar viaduto, piranha, corneta, pastel"); }
+/* ---------- ✏️ desenhe e adivinhe ---------- */
+{ const D = P.mesasGrupo.desenhe, [m, s] = nova(D, 4), Q0 = "--".repeat(24), fig = (q, i, f) => q.slice(0, i * 2) + CO.dzCod(f) + q.slice(i * 2 + 2);
+  conf(D.mesa.turma && D.simultaneo && !D.coop && m.nr === 4 && m.td === 60 && m.fase === "esc" && m.ops.length === 6 && new Set(m.ops).size === 6 && m.pz === 15000 && new Set(m.ordem).size === 4, "desenhe: 5 rodadas (padrão), no máximo uma por aluno (4 alunos = 4); 6 palavras diferentes; a 1ª escolha tem 3 s a mais");
+  const des = m.des, outros = m.js.filter(id => id !== des), [o1, o2, o3] = outros;
+  conf(D.jogar(m, o1, "w2", s) === null && D.jogar(m, des, "w9", s) === null && D.jogar(m, o1, "g1", s) === null, "só o desenhista escolhe a palavra (e só uma das 6); ninguém adivinha antes da hora");
+  let x = D.jogar(m, des, "w3", s); conf(x && x.prazoMs === 60000 && m.fase === "des" && s.w === 3 && !JSON.stringify(m).includes('"w"') && m.cert === -1, "escolheu: a palavra vai só para o segredo do professor; começa o desenho (60 s, padrão)");
+  conf(D.jogar(m, o1, "g3", s) === null, "com o quadro vazio, ninguém adivinha (nada de chute antes da 1ª figurinha)");
+  conf(D.jogar(m, des, "dABC", s) === null && D.jogar(m, des, "d" + fig(Q0, 0, 999), s) === null && D.jogar(m, o1, "d" + fig(Q0, 0, 1), s) === null, "quadro com tamanho errado, figurinha que não existe, ou quadro de quem não é o desenhista: não vale");
+  x = D.jogar(m, des, "d" + fig(fig(Q0, 0, 1), 7, 30), s); conf(x && x.mantem && m.qd.startsWith("01") && CO.dzCasas(m.qd)[7] === 30, "o quadro do desenhista vai para todos (2 figurinhas)");
+  conf(D.jogar(m, des, "d" + m.qd, s) === null, "o mesmo quadro de novo não grava (economiza o banco)");
+  x = D.jogar(m, o1, "g3", s); conf(x && x.mantem && m.nresp === 1 && m.resp[o1] && !JSON.stringify(m).includes('"minha":{"'), "adivinhou: conta quem tentou, sem mostrar o quê");
+  conf(D.jogar(m, o1, "g1", s) === null && D.jogar(m, des, "g3", s) === null, "uma tentativa só; o desenhista não adivinha");
+  D.jogar(m, o2, "g0", s); x = D.jogar(m, o3, "g3", s);
+  conf(x && x.prazoMs && m.fase === "ver" && m.cert === 3 && m.acert.length === 2 && m.pl[o1] === 1 && m.pl[o2] === 0 && m.pl[o3] === 1 && m.dpts === 2 && m.pl[des] === 2 && m.dist[3] === 2 && m.expl.length > 10, "todos tentaram: mostra a certa e a explicação; +1 para quem acertou; metade ou mais acertou = +2 para o desenhista");
+  x = D.tempo(m, s, {}); conf(m.r === 1 && m.fase === "esc" && m.des !== des && x.prazoMs === 12000 && m.qd === Q0 && m.nresp === 0, "2ª rodada: outro desenhista, quadro limpo, 12 s para escolher");
+  const d2 = m.des, antes = JSON.stringify(m.pl); x = D.tempo(m, s, {}); conf(m.fase === "ver" && m.semEsc && m.cert === -1 && !m.acert.length && JSON.stringify(m.pl) === antes, "o desenhista não escolheu (a tela não mandou): a rodada não vale para ninguém");
+  D.tempo(m, s, {}); const d3 = m.des, ad = m.js.filter(id => id !== d3); D.jogar(m, d3, "w0", s); D.jogar(m, d3, "d" + fig(Q0, 5, 2), s); D.jogar(m, ad[0], "g0", s); D.jogar(m, ad[1], "g4", s);
+  x = D.tempo(m, s, {}); conf(m.fase === "ver" && m.acert.length === 1 && m.dpts === 1, "o tempo acabou: 1 de 3 acertou = +1 para o desenhista");
+  D.tempo(m, s, {}); const d4 = m.des; D.sai(m, s, d4); conf(m.saiu, "o desenhista saiu no meio: a rodada fica marcada");
+  x = D.tempo(m, s, {}); conf(m.fase === "ver" && !m.dpts, "rodada de quem saiu: ninguém ganha");
+  const f = D.tempo(m, s, {}); conf(f.fim && f.mot === "placar" && !f.fim.includes(d4), "acabaram os desenhistas: vence quem tem mais ⭐ (quem saiu não conta)");
+  const [m2] = nova(D, 6, { crDesR: "3", crDesT: 45 }); conf(m2.nr === 3 && m2.td === 45, "painel: 3 desenhistas e 45 s valem");
+  conf(CO.DZ_FIG.length >= 80 && CO.DZ_FIG.length < 36 * 36 && new Set(CO.DZ_FIG.map(z => z[0])).size === CO.DZ_FIG.length && CO.DZ_PAL.length >= 24 && CO.DZ_PAL.every(([p, d]) => p && d.length > 20 && /[.!]$/.test(d)), "figurinhas sem repetir e palavras com explicação");
+  conf(!/[\u{1FA70}-\u{1FAFF}\u{1F971}-\u{1F97A}\u{1F7E0}-\u{1F7EB}\u{1F6FB}-\u{1F6FF}\u{1F90C}-\u{1F90F}\u{1F972}]/u.test(CO.DZ_FIG.map(z => z[0]).join("") + JSON.stringify(D.mesa) + D.sabia), "nenhuma figurinha que o Windows 10 não mostra (todas de antes da versão 12)"); }
+/* ---------- ✊ torneio ---------- */
+{ const R = P.mesasGrupo.torneio, ids = n => Array.from({ length: n }, (_, i) => "J" + i), novaT = (n, cfg) => { const m = { id: "t1", js: ids(n), fora: {}, fim: null }, s = {}; R.novo(m, s, 0, cfg || {}); return [m, s]; };
+  const quem = (m, id) => R.minha(m, id), joga = (m, s, id, k) => R.jogar(m, id, "e" + k, s);
+  { const [m, s] = novaT(6); const l = m.ch["0"];
+    conf(R.mesa.turma && R.simultaneo && m.nr === 3 && l.length === 4 && l.filter(p => !p.b).length === 2 && l.filter(p => p.b).length === 2 && new Set(l.flatMap(p => [p.a, p.b]).filter(Boolean)).size === 6 && m.fase === "chave" && m.alvo === 2, "torneio com 6: chave de 8 (3 rodadas), 2 passam direto, cada um aparece uma vez; melhor de 3 (padrão)");
+    conf(l.every((p, i) => i % 2 || !(!p.b && !(l[i + 1] || {}).b)), "nunca dois “passa direto” se enfrentam");
+    conf(R.jogar(m, "J0", "e0", s) === null, "na tela da chave ninguém joga");
+    R.tempo(m, s); conf(m.fase === "esc" && R.abertas(m).length === 2, "depois da chave, as 2 partidas jogam ao mesmo tempo");
+    const [p1, p2] = R.abertas(m), bye = l.find(p => !p.b).a;
+    conf(R.jogar(m, bye, "e0", s) === null && R.jogar(m, "X", "e0", s) === null && R.jogar(m, p1.a, "e5", s) === null, "quem passou direto, quem não está no torneio, ou escolha que não existe: não vale");
+    let x = joga(m, s, p1.a, 0); conf(x && x.mantem && m.ja[p1.a] && !JSON.stringify(m).includes('"e":') && s.e[p1.a] === 0, "a escolha fica no segredo; o documento só diz que já escolheu");
+    conf(joga(m, s, p1.a, 1) === null, "não dá para trocar a escolha");
+    joga(m, s, p1.b, 2); joga(m, s, p2.a, 1); x = joga(m, s, p2.b, 1);
+    conf(x && x.prazoMs && m.fase === "ver" && p1.pa === 1 && p1.pb === 0 && p1.ult.a === 0 && p1.ult.b === 2 && p1.ult.v === "a" && p2.ult.v === "" && p2.pa === 0 && p2.pb === 0, "todos escolheram: mostra na hora; ✊ ganha de ✌️; empate não conta ponto");
+    R.tempo(m, s); joga(m, s, p1.a, 1); joga(m, s, p1.b, 0); x = R.tempo(m, s);
+    conf(p1.ven === p1.a && p1.pa === 2 && p2.pa + p2.pb === 1 && !p2.ven, "✋ ganha de ✊: 2 a 0, passa; o tempo acabou e só um escolheu no outro jogo: ponto para quem escolheu");
+    R.tempo(m, s); conf(m.fase === "esc" && R.abertas(m).length === 1 && R.jogar(m, p1.a, "e0", s) === null, "quem já passou espera; só a partida que falta joga");
+    const lider = p2.pa ? "a" : "b"; joga(m, s, p2[lider], 2); x = joga(m, s, p2[lider === "a" ? "b" : "a"], 1);
+    conf(x && x.prazoMs && p2.ven === p2[lider], "✌️ ganha de ✋: a outra partida também termina");
+    R.tempo(m, s); conf(m.r === 1 && m.fase === "chave" && m.ch["1"].length === 2 && m.ch["1"].every(p => p.a && p.b) && m.ch["1"].every(p => [p.a, p.b].filter(id => l.find(z => !z.b && z.a === id)).length === 1), "semifinal: cada um que passou direto enfrenta um vencedor");
+    const v = m.ch["1"][0].a; R.sai(m, s, v); conf(m.ch["1"][0].ven === m.ch["1"][0].b && m.ch["1"][0].wo === "saiu", "saiu do torneio: o adversário passa (W.O.)");
+    R.tempo(m, s); const sf = R.abertas(m)[0]; let q = 0; while (!sf.ven && q++ < 20) { R.tempo(m, s); if (m.fase === "esc") R.tempo(m, s); }
+    conf(!!sf.ven && sf.j <= 9, "ninguém escolhe: o sorteio decide e a partida não trava (" + sf.j + " jogadas)");
+    x = R.tempo(m, s); conf(m.r === 2 && m.ch["2"].length === 1 && R.mesa && x.prazoMs, "final!");
+    const fi = m.ch["2"][0]; R.tempo(m, s); joga(m, s, fi.a, 0); joga(m, s, fi.b, 2); R.tempo(m, s); joga(m, s, fi.a, 0); joga(m, s, fi.b, 2); const f = R.tempo(m, s);
+    conf(f.fim && f.fim.length === 1 && f.fim[0] === fi.a && f.mot === "torneio", "a final acaba: 1 campeão");
+    m.fim = { ven: f.fim }; conf(/campeão/.test(R.subFim(m, id => id, fi.a)) && /chegou até: <b>Final/.test(R.subFim(m, id => id, fi.b)), "o fim diz até onde cada um chegou"); }
+  { const [m, s] = novaT(2, { crTorM: "1", crTorT: 10 }); R.tempo(m, s); const p = R.abertas(m)[0]; joga(m, s, p.a, 1); joga(m, s, p.b, 2); const f = R.tempo(m, s);
+    conf(m.nr === 1 && m.tj === 10 && f.fim && f.fim[0] === p.b, "painel: com 2 é só a final; “quem vencer a 1ª” acaba em 1 jogada; 10 s"); }
+  { const [m] = novaT(40); conf(m.nr === 6 && m.ch["0"].filter(p => p.b).length === 8 && R.desde(m) === 2, "com 40: chave de 64, 24 passam direto e 8 partidas na 1ª rodada; a árvore começa nas oitavas");
+    conf(!/"\[|\]\]/.test(JSON.stringify(m.ch).replace(/"[^"]*"/g, '""')) && !Array.isArray(m.ch), "a chave não tem lista dentro de lista (o Firestore não aceita)"); }
+  { let ruim = 0, onde = "", fins = 0; for (let p = 0; p < 400; p++) { const [m, s] = novaT(2 + p % 39, { crTorM: p % 2 ? "1" : "3" }); let x = {}, q = 0;
+      do { if (m.fase === "esc") for (const id of m.js) if (Math.random() < .8) R.jogar(m, id, "e" + Math.floor(Math.random() * 3), s);
+        if (Math.random() < .02) { const vivos = m.js.filter(id => !m.fora[id]); if (vivos.length > 2) R.sai(m, s, vivos[0]); }
+        x = R.tempo(m, s); const u = semUndef(m); if (u) { ruim++; onde = u; break; } } while (!("fim" in x) && ++q < 900);
+      if (!("fim" in x)) { ruim++; onde = onde || "não terminou"; } else if (x.fim.length === 1) fins++; }
+    conf(!ruim && fins === 400, "400 torneios aleatórios de 2 a 40 terminam com 1 campeão, sem campo undefined " + (onde ? "(" + onde + ")" : "")); } }
 /* ---------- partidas aleatórias ---------- */
 { let ruim = 0, onde = "", fins = {};
-  for (let p = 0; p < 600; p++) { const J = [Q, F, P.mesasGrupo.stop][p % 3], n = 2 + p % 5, [m, s] = nova(J, n, { crQuiz: ["curto", "normal", "longo"][p % 3], crForca: String(1 + p % 3) }); let x, q = 0;
-    do { const ids = m.js.filter(id => !m.fora[id]); for (const id of ids) if (Math.random() < .75) { const mv = J === Q ? "a" + Math.floor(Math.random() * 4) : J === F ? "l" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random() * 26)] : ["r" + JSON.stringify((m.cats || []).map(() => (m.letra || "A") + Math.random().toString(36).slice(2, 5))), "stop", "ok", "x:" + (m.cats || ["info"])[0] + "|" + ids[ids.length - 1]][Math.floor(Math.random() * 4)]; const y = J.jogar(m, id, mv, s, {}); if (y && !y.mantem) { x = y; break; } }
+  for (let p = 0; p < 800; p++) { const J = [Q, F, P.mesasGrupo.stop, P.mesasGrupo.desenhe][p % 4], n = 2 + p % 5, [m, s] = nova(J, n, { crQuiz: ["curto", "normal", "longo"][p % 3], crForca: String(1 + p % 3) }); let x, q = 0;
+    do { const ids = m.js.filter(id => !m.fora[id]); for (const id of ids) if (Math.random() < .75) { const mv = J === P.mesasGrupo.desenhe ? ["w" + Math.floor(Math.random() * 6), "g" + Math.floor(Math.random() * 6), "d" + Array.from({ length: 24 }, () => Math.random() < .3 ? CO.dzCod(Math.floor(Math.random() * CO.DZ_FIG.length)) : "--").join("")][Math.floor(Math.random() * 3)] : J === Q ? "a" + Math.floor(Math.random() * 4) : J === F ? "l" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random() * 26)] : ["r" + JSON.stringify((m.cats || []).map(() => (m.letra || "A") + Math.random().toString(36).slice(2, 5))), "stop", "ok", "x:" + (m.cats || ["info"])[0] + "|" + ids[ids.length - 1]][Math.floor(Math.random() * 4)]; const y = J.jogar(m, id, mv, s, {}); if (y && !y.mantem) { x = y; break; } }
       if (Math.random() < .03 && ids.length > 2) J.sai(m, s, ids[0]);
       x = J.tempo(m, s, {}); const u = semUndef(m); if (u) { ruim++; onde = u; break; } } while (!("fim" in x) && ++q < 400);
     if (!x || !("fim" in x)) { ruim++; onde = onde || "não terminou"; } else fins[x.mot + (x.nivel != null ? x.nivel : "")] = (fins[x.mot + (x.nivel != null ? x.nivel : "")] || 0) + 1; }
-  conf(!ruim, "600 partidas aleatórias de 2 a 6 jogadores terminam, sem nenhum campo undefined " + (onde ? "(" + onde + ") " : "") + JSON.stringify(fins)); }
+  conf(!ruim, "800 partidas aleatórias de 2 a 6 jogadores terminam, sem nenhum campo undefined " + (onde ? "(" + onde + ") " : "") + JSON.stringify(fins)); }
 conf(!/[\u{1FA70}-\u{1FAFF}]/u.test(JSON.stringify(Q.mesa) + JSON.stringify(F.mesa) + JSON.stringify(P.mesasGrupo.stop.mesa) + Q.sabia + F.sabia + P.mesasGrupo.stop.sabia + JSON.stringify(CO.STOP_CATS)), "nenhum emoji que o Windows 10 não mostra");
 console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); process.exit(falhas ? 1 : 0);

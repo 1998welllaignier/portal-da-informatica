@@ -4023,4 +4023,55 @@ button.st-chip{cursor:pointer;box-shadow:0 3px 0 #1d1d3a}button.st-chip:hover{ba
 .st-chip.nao{background:#f1f5f9;opacity:.75}.st-chip.nao b{text-decoration:line-through}.st-chip.meu{background:#fee2e2;outline:3px solid #ef4444}.st-chip.eu{background:#fef9c3}
 .st-p{position:absolute;top:-9px;right:-8px;background:#1d1d3a;color:#fff!important;border-radius:10px;padding:0 6px;font-size:.78rem!important;font-weight:800}.st-p.p10{background:#16a34a}.st-p.p5{background:#2563eb}
 .st-cats-p{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}.st-cats-p span{background:#fff;border:3px solid #1d1d3a;border-radius:12px;padding:8px 14px;font-size:1.3rem;font-weight:700}
+/* ✏️ Desenhe e adivinhe (coreto, 10/12/2026) */
+.cr-desenhe,.cr-p-desenhe{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 16px;align-items:start;max-width:1000px;margin:0 auto;color:#1d1d3a}
+.cr-desenhe>*:not(.cr-lado),.cr-p-desenhe>*:not(.cr-lado){grid-column:1}
+.dz-escolha{background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:10px 12px}.dz-tit{margin:0 0 8px;font-size:1.05rem}
+.dz-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.dz-op{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;text-align:center;font:inherit;font-weight:800;font-size:1.02rem;color:#1d1d3a;background:#e0f2fe;border:3px solid #1d1d3a;border-radius:12px;padding:6px 8px;box-shadow:0 4px 0 #1d1d3a}
+button.dz-op{cursor:pointer}button.dz-op:not([disabled]):hover,button.dz-op:focus-visible{background:#fde68a;outline:none;transform:translateY(-2px)}button.dz-op[disabled]{cursor:default}
+.dz-op.marcada{background:#facc15;outline:4px solid #1d1d3a;transform:translateY(3px);box-shadow:0 1px 0 #1d1d3a}.dz-op.certa{background:#22c55e;color:#fff}.dz-op.errada{background:#f87171}.dz-op.apagada{opacity:.45}
+.dz-op small{position:relative;z-index:1;background:#1d1d3a;color:#fff;border-radius:10px;padding:0 6px;font-size:.8rem}
+.dz-secreta{margin:0 0 6px;font-size:1.1rem;background:#fef9c3;border:3px dashed #1d1d3a;border-radius:12px;padding:6px 12px;text-align:center}.dz-secreta b{font-size:1.25rem}
+.dz-mesa{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.dz-quadro{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fffdf5;border:5px solid #1d1d3a;border-radius:16px;padding:8px;box-shadow:inset 0 0 0 3px #fde68a;margin:4px 0 0}
+.dz-casa{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:inherit;font-size:clamp(1.4rem,4.2vw,2.3rem);line-height:1;background:#fff;border:2px dashed #cbd5e1;border-radius:10px;padding:0;color:#1d1d3a;min-width:0}
+.dz-casa.cheia{border-style:solid;border-color:#94a3b8;background:#f8fafc}
+button.dz-casa{cursor:pointer}button.dz-casa:hover,button.dz-casa:focus-visible{border-color:#2563eb;background:#eff6ff;outline:none}
+.dz-casa.pulo{animation:gm-cai .25s ease-out}
+.dz-jogo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:center;margin:4px 0 0}.dz-jogo>.dz-quadro{margin:0}.dz-jogo>.cr-p-cont{margin:0}
+.dz-ops.um{grid-template-columns:1fr;margin:0}.dz-ops.um .dz-op{min-height:46px}
+.dz-quadro.grande{width:100%;margin:0}.dz-quadro.grande .dz-casa{font-size:3rem}.cr-p-desenhe .dz-op{font-size:1.3rem;min-height:56px}.dz-quadro.ver{box-shadow:inset 0 0 0 3px #86efac}
+.dz-paleta{background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:6px 8px}
+.dz-abas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dz-aba{display:flex;flex-direction:column;align-items:center;font:inherit;font-size:1.3rem;background:#f1f5f9;border:2px solid #1d1d3a;border-radius:10px;padding:3px 2px;cursor:pointer;color:#1d1d3a}.dz-aba small{font-size:.62rem;font-weight:700}
+.dz-aba.on{background:#facc15}
+.dz-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px;margin:6px 0}
+.dz-fig{font:inherit;font-size:1.55rem;line-height:1;aspect-ratio:1;background:#fff;border:2px solid #cbd5e1;border-radius:10px;cursor:pointer;padding:0}
+.dz-fig:hover{background:#fef9c3}.dz-fig.on{background:#fde68a;border:3px solid #1d1d3a;transform:scale(1.08)}.dz-fig.borr{background:#fee2e2}
+.dz-ajuda{margin:0;font-size:.82rem;color:#334155}
+@media (max-width:760px){.cr-desenhe{grid-template-columns:1fr}.cr-desenhe .cr-lado{grid-column:1;grid-row:auto}.dz-mesa,.dz-jogo{grid-template-columns:1fr}.dz-ops.um{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-ops{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-op{font-size:.95rem}}
+/* ✊ Torneio de pedra, papel e tesoura (coreto, 10/12/2026) */
+.cr-torneio,.cr-p-torneio{max-width:1100px;margin:0 auto;color:#1d1d3a}
+.tr-meu{background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:10px 12px;margin:6px 0;text-align:center}
+.tr-vs{display:flex;align-items:center;justify-content:center;gap:14px;margin:0;font-size:1.25rem;font-weight:700;flex-wrap:wrap}.tr-vs b{font-size:1.8rem;background:#1d1d3a;color:#fff;border-radius:10px;padding:0 10px}.tr-vs .eu b{background:#2563eb}.tr-vs i{font-style:normal;font-weight:900;font-size:1.5rem}
+.tr-alvo{margin:2px 0 8px;color:#475569;font-size:.9rem}
+.tr-bts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto}
+.tr-bt{display:flex;flex-direction:column;align-items:center;font:inherit;font-weight:800;font-size:1rem;background:#fde68a;border:4px solid #1d1d3a;border-radius:16px;box-shadow:0 5px 0 #1d1d3a;padding:8px 4px;cursor:pointer;color:#1d1d3a}
+.tr-bt span{font-size:3rem;line-height:1.1}.tr-bt:not([disabled]):hover,.tr-bt:focus-visible{background:#facc15;transform:translateY(-2px);outline:none}.tr-bt[disabled]{opacity:.5;cursor:default}.tr-bt.on{opacity:1;background:#86efac;transform:translateY(3px);box-shadow:0 2px 0 #1d1d3a}
+.tr-rev{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0}.tr-rev span{display:flex;flex-direction:column;align-items:center;font-size:3.4rem;line-height:1.1;animation:gm-cai .35s ease-out}.tr-rev small{font-size:.8rem;font-weight:700}.tr-rev b{font-size:1.6rem}
+.tr-res{margin:2px 0;font-weight:700;font-size:1.05rem}
+.tr-msg{margin:6px 0;font-weight:600;text-align:center;background:#f8fafc;border:3px solid #1d1d3a;border-radius:12px;padding:6px 10px}.tr-msg.ok{background:#dcfce7}.tr-msg.nao{background:#fee2e2}
+.tr-ver-chave{margin:8px 0 0;background:#fffdf5;border:4px solid #1d1d3a;border-radius:16px;padding:6px 10px}.tr-ver-chave>summary{font-weight:800;cursor:pointer}
+.tr-arv{display:flex;gap:10px;overflow-x:auto;padding:6px 2px}
+.tr-col{flex:1 0 150px;display:flex;flex-direction:column;min-width:150px}.tr-col-t{margin:0 0 4px;text-align:center;font-weight:800;font-size:.85rem;background:#e2e8f0;border-radius:8px;padding:2px 4px}.tr-col.agora .tr-col-t{background:#facc15}
+.tr-col-l{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}
+.tr-par{background:#fff;border:3px solid #1d1d3a;border-radius:10px;padding:3px 5px;display:grid;gap:2px;position:relative}.tr-par.minha{outline:4px solid #2563eb}.tr-par.vazio{opacity:.45;border-style:dashed}.tr-par.bye{background:#f1f5f9}
+.tr-par>small{font-size:.7rem;color:#475569;text-align:center}
+.tr-lad{display:flex;align-items:center;gap:4px;font-size:.85rem;border-radius:6px;padding:1px 4px}.tr-lad b{flex:1;overflow-wrap:anywhere}.tr-lad em{font-style:normal;font-weight:900}.tr-lad.eu{background:#dbeafe}.tr-lad.ven{background:#bbf7d0}.tr-lad.perd{color:#94a3b8;text-decoration:line-through}
+.tr-esc{font-style:normal;font-size:1.05rem}
+.tr-col.camp{flex:0 0 130px;min-width:130px}.tr-taca{display:flex;flex-direction:column;align-items:center;font-size:2.6rem;background:#fef3c7;border:4px solid #1d1d3a;border-radius:14px;padding:6px}.tr-taca b{font-size:.95rem;text-align:center;overflow-wrap:anywhere}
+.tr-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:6px 0}
+.cr-p-torneio .tr-lad{font-size:1.05rem}.cr-p-torneio .tr-col{min-width:180px}.cr-p-torneio .tr-col-t{font-size:1rem}.cr-p-torneio .tr-taca{font-size:3.4rem}.cr-p-torneio .tr-taca b{font-size:1.2rem}.cr-p-torneio .tr-esc{font-size:1.4rem}
+@media (max-width:760px){.tr-bt span{font-size:2.4rem}.tr-rev span{font-size:2.6rem}.tr-col{min-width:130px}}
 @media (max-width:760px){.cr-stop{grid-template-columns:1fr}.cr-stop .cr-lado{grid-column:1;grid-row:auto}.st-lin{grid-template-columns:1fr 24px}.st-lin span{grid-column:1/-1}.st-letra{width:58px;height:58px;font-size:2.3rem}}

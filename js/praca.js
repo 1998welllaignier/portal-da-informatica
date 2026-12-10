@@ -119,7 +119,7 @@
     }
     function pintarGrupo(g) {
       { const G0 = GRP[g.jogo], mm = memo[g.id] = memo[g.id] || {};   // 🛑 jogo com digitação (Stop): só redesenha quando muda o que aparece, para não atrapalhar quem está escrevendo
-        if (G0 && G0.chave && !g.fim) { const k = G0.chave(g) + "|" + !!(g.fora || {})[eu]; if (mm.__k === k && corpo.querySelector(".pr-grupo")) return; mm.__k = k; } }
+        if (G0 && G0.chave && !g.fim) { const k = G0.chave(g, eu) + "|" + !!(g.fora || {})[eu]; if (mm.__k === k && corpo.querySelector(".pr-grupo")) return; mm.__k = k; } }
       const G = GRP[g.jogo], md = G.mesa, c = cfg(), nome = id => g.ns[g.js.indexOf(id)] || "", av = id => ((quem().find(x => x.id === id) || {}).av) || null;
       const falta = g.prazo ? Math.max(0, Math.ceil((g.prazo - P.relogio.agora()) / 1000)) : 0;
       let mao = [], semChave = false;

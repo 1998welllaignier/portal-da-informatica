@@ -86,8 +86,14 @@ O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o 
 - **Controles:** `crStopR` (1 · ⭐ 2 · 3 rodadas), `crStopT` (60 · ⭐ 90 · 120 s para escrever), `crStopC` (20 · ⭐ 30 · 45 s de conferência). **Testes:** `testar_coreto.js` e `roteiro-stop.js`.
 - ⚠️ Lição: o quadro 📡 Mesas jogando agora (`js/espera.js`) lê `m.tab` como lista (velha e Lig 4). Jogo novo não usa `m.tab` para outra coisa (o Stop usa `m.cf`).
 
+**Parte 5: ✏️ Desenhe e adivinhe e ✊ Torneio no Coreto ✅ (10/12/2026, tarde).**
+- **✏️ Desenhe e adivinhe (só com figurinhas prontas, como no pacote de 28/11):** a cada rodada um aluno é o desenhista (sorteado; cada um desenha no máximo uma vez). O portal mostra 6 palavras de Informática a todos; ele escolhe uma **em segredo** (vai só para o painel; faltando 2,5 s, a tela dele escolhe sozinha e mostra qual é) e monta a palavra num quadro de **6 × 4 casas** com figurinhas de 4 abas (💻 aparelhos, 🌐 internet, ➡️ sinais, 🙂 gente e coisas; todas de antes da versão 12 dos emojis), 🧽 borracha e 🗑️ limpar. Sem letras, sem desenho livre, sem digitar. O quadro vai para todos no máximo 1 vez por segundo; os colegas tocam numa das 6 palavras (**uma tentativa**, só depois da 1ª figurinha). Na resposta: a certa, quantos marcaram cada uma e a explicação. **Pontos:** acertou +1 ⭐; desenhista +2 ⭐ com metade ou mais acertando, +1 ⭐ com algum. Vence quem tiver mais ⭐.
+- **✊ Torneio de pedra, papel e tesoura:** chave sorteada (potência de 2); quem sobra **passa direto** na 1ª rodada, espalhado na chave. Todas as partidas da rodada jogam **ao mesmo tempo**, com escolha secreta (só o painel sabe até a revelação). Empate joga de novo; não escolheu = ponto do outro; nenhum escolheu = sorteio; 9 jogadas sem decidir = sorteio; saiu = W.O. A **árvore** (oitavas → quartas → semi → final → 🏆) aparece no projetor e na tela de quem está esperando; rodada com mais de 8 partidas aparece em cartões. O campeão ganha os pontos de vitória e 1 vitória no projetor; quem jogou até o fim, os de participação.
+- **Controles** (gaveta 🎲): `crDesR` (3 · ⭐ 5 · 8 desenhistas), `crDesT` (45 · ⭐ 60 · 90 s), `crTorM` (⭐ melhor de 3 · quem vencer a 1ª), `crTorT` (10 · ⭐ 15 · 20 s para escolher).
+- **Código:** `desenhe` e `torneio` em `js/coreto.js`; `chave(m, eu)` (a tela de quem monta o quadro não se redesenha); em `js/praca.js`, só a chave passou a receber `eu`. A chave do torneio é objeto (`m.ch["0"]`, `["1"]`…), porque o Firestore não aceita lista dentro de lista. **Testes:** `testar_coreto.js` (com 800 partidas e 400 torneios aleatórios de 2 a 40), `roteiro-desenhe.js` e `roteiro-torneio.js`.
+
 **Falta da Etapa 4:**
-- ✏️ desenhe e adivinhe (só figurinhas) e ✊ torneio (chave de eliminação) no 🎪 Coreto; depois 👾 chefão, 🖼️ mural, ⚔️ turma × turma e 🎁 parceiro surpresa.
+- 👾 chefão, 🖼️ mural, ⚔️ turma × turma e 🎁 parceiro surpresa (desenho de cada um para o professor aprovar antes).
 
 ## Etapa 5: acabamento
 - O guia dos tutoriais: o Byte por enquanto, e o professor quando houver um desenho dele aprovado a partir da foto. Ele recusou o pixel neon e os 3 pixels novos.

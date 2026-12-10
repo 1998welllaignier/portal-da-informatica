@@ -255,6 +255,232 @@
     mini: m => `<p class="cr-mini">🛑 ${m.letra}</p>`
   };
 
-  Object.assign(GR, { quizt, forca, stop });
-  P.coreto = { quizt, forca, stop, FORCA, QT_N, ERROS, placar, normal, feio, STOP_CATS };
+
+  /* ================= ✏️ DESENHE E ADIVINHE (só com figurinhas prontas) =================
+     Combinado no pacote de 28/11/2026: "desenhe e adivinhe só com figurinhas prontas" (nada de desenho livre nem de texto).
+     A cada rodada, um aluno é o DESENHISTA: o portal mostra 6 palavras de Informática para todos, e ele escolhe uma em segredo
+     (a escolha vai só para o painel do professor). Ele monta a palavra num quadro de 6 × 4 casas, só com figurinhas prontas.
+     Os colegas veem o quadro mudar ao vivo e tocam na palavra que acham que é (uma tentativa só por rodada).
+     Pontos: acertou = +1 ⭐ · o desenhista ganha +2 ⭐ se metade ou mais acertou, +1 ⭐ se alguém acertou. Sem bônus de rapidez.
+     Cada aluno desenha no máximo uma vez por partida. Vence quem fizer mais ⭐ (empate na frente = +3 cada).
+     Fatos: as explicações são definições simples de cada termo, conferidas em 10/12/2026; as figurinhas são todas de antes da versão 12 dos emojis
+     (o Windows 10 da sala mostra até a 12, ver "🧩 Emojis que o Windows 10 mostra" no padrão). */
+  const DZ_PAL = [["Computador", "Máquina que recebe dados, faz contas com eles e mostra o resultado."], ["Teclado", "Peça de entrada cheia de teclas, usada para digitar letras e números."],
+    ["Mouse", "Peça de entrada que move a setinha na tela e clica."], ["Impressora", "Peça de saída que passa para o papel o que está no computador."],
+    ["Monitor", "Peça de saída: a tela que mostra as imagens do computador."], ["Fone de ouvido", "Peça de saída de som que a gente põe nos ouvidos."],
+    ["Celular", "Telefone que também é um pequeno computador: tem internet, câmera e aplicativos."], ["Câmera", "Aparelho de entrada que captura fotos e vídeos."],
+    ["Internet", "A grande rede que liga computadores do mundo inteiro."], ["Wi-Fi", "O jeito de ligar os aparelhos à rede sem fio, pelo ar."],
+    ["Senha", "O segredo que protege a sua conta. Não se conta para ninguém!"], ["Vírus de computador", "Programa feito para atrapalhar: ele se espalha e pode estragar arquivos ou roubar dados."],
+    ["E-mail", "Correio eletrônico: a mensagem chega pela internet na caixa de entrada da pessoa."], ["Nuvem", "Guardar os arquivos em computadores da internet (servidores), para abrir de qualquer lugar."],
+    ["Download", "Trazer um arquivo da internet para o seu aparelho."], ["Upload", "Mandar um arquivo do seu aparelho para a internet."],
+    ["Lixeira", "Para onde vão os arquivos apagados no Windows, antes de sumirem de vez."], ["Pasta", "O lugar do computador onde a gente organiza os arquivos."],
+    ["Bateria", "Guarda a energia que faz o celular ou o notebook funcionar sem tomada."], ["Carregador", "Leva a energia da tomada até a bateria do aparelho."],
+    ["Videogame", "Aparelho (ou programa) feito para jogar, ligado à TV ou na mão."], ["Robô", "Máquina que segue um programa para fazer tarefas sozinha."],
+    ["Pesquisa na internet", "Procurar uma informação num buscador, digitando palavras-chave."], ["Mensagem de texto", "Texto enviado de um aparelho para outro, como num aplicativo de conversa."],
+    ["Pen drive", "Pecinha que guarda arquivos e se liga na entrada USB."], ["Notebook", "Computador portátil: tela, teclado e bateria numa peça só."],
+    ["Selfie", "Foto que a pessoa tira de si mesma, quase sempre com o celular."], ["Backup", "Cópia de segurança dos arquivos, guardada em outro lugar para não perder nada."],
+    ["Videochamada", "Ligação em que as pessoas conversam e se veem pela câmera."], ["Música on-line", "Ouvir música pela internet, sem precisar guardar o arquivo no aparelho."]];
+  // as figurinhas (todas de antes da versão 12 dos emojis); o código de cada uma é a posição na lista, em base 36 com 2 letras
+  const DZ_ABAS = [["💻", "Aparelhos", "💻 🖥️ ⌨️ 🖱️ 🖨️ 📱 📷 📹 🎧 🔋 🔌 💾 💿 📺 📡 🕹️ 🎮 🤖 ☎️ 🎤 🔊"],
+    ["🌐", "Internet", "🌐 ☁️ 📶 📧 ✉️ 📨 💬 📁 📂 📄 🗑️ 🔒 🔓 🔑 🔍 🎵 🖼️ 🐛 👾 ⚠️ 🔔"],
+    ["➡️", "Sinais", "➡️ ⬅️ ⬆️ ⬇️ 🔄 ➕ ➖ ❌ ✅ ❓ ❗ ⚡ 🔥 💡 ⭐ ❤️ 🚫 💯 🔢 ⏳ 🕐"],
+    ["🙂", "Gente e coisas", "🙂 😀 😱 😡 😴 👀 👂 👆 ✋ 👍 🤳 🗣️ 👪 🏠 🏫 🌍 📚 ✏️ 💰 🎁 🎂 ⚽ 🍕 🐟"]];
+  const DZ_FIG = []; DZ_ABAS.forEach((a, k) => a[2].split(" ").forEach(e => DZ_FIG.push([e, k])));
+  const DZ_COL = 6, DZ_LIN = 4, DZ_N = DZ_COL * DZ_LIN, DZ_VAZIO = "--".repeat(DZ_N), DZ_ESC = 12000, DZ_VER = 6500, DZ_OPS = 6, DZ_R = { "3": 3, "5": 5, "8": 8 };
+  const dzCod = i => i.toString(36).padStart(2, "0"), dzCasas = q => Array.from({ length: DZ_N }, (_, i) => { const c = String(q || DZ_VAZIO).slice(i * 2, i * 2 + 2); return c === "--" ? -1 : parseInt(c, 36); });
+  const dzQtd = q => dzCasas(q).filter(i => i >= 0).length;
+  const dzQuadro = (q, cls, edit, sel) => `<div class="dz-quadro ${cls || ""}" role="img" aria-label="quadro com ${dzQtd(q)} figurinhas">${dzCasas(q).map((f, i) => `<${edit ? `button type="button" data-c="${i}"` : "span"} class="dz-casa${f >= 0 ? " cheia" : ""}${edit && sel === i ? " sel" : ""}">${f >= 0 && DZ_FIG[f] ? DZ_FIG[f][0] : ""}</${edit ? "button" : "span"}>`).join("")}</div>`;
+  const desenhe = {
+    mesa: { id: "desenhe", nome: "Desenhe e adivinhe", da: "do Desenhe e adivinhe", no: "no Desenhe e adivinhe", ic: "✏️", icTx: "✏️", dur: "⏳ 4 a 7 min", min: 2, max: 40, turma: true,
+      como: [["✏️", "A cada rodada, um colega é o <b>desenhista</b>: ele escolhe em segredo uma das 6 palavras e monta a palavra no quadro, <b>só com figurinhas</b> (nada de letras)."],
+        ["👀", "Os outros veem o quadro mudar ao vivo e tocam na palavra que acham que é. Pense bem: é <b>uma tentativa só</b> por rodada!"],
+        ["⭐", "Acertou? <b>+1 ⭐</b>. O desenhista ganha <b>+2 ⭐</b> se metade ou mais da turma acertou (ou +1 ⭐ se pelo menos um acertou)."],
+        ["🏆", "Cada um desenha no máximo uma vez. No fim, vence quem tiver mais ⭐. Adivinhar rápido não dá ponto a mais: vale <b>pensar com calma</b>!"]] },
+    simultaneo: true,
+    sabia: "Para o computador, cada figurinha (emoji) é um <b>número</b>: o padrão <b>Unicode</b> dá um código para cada uma. É por isso que o emoji que você manda de um celular chega como o mesmo emoji em outro aparelho, mesmo que o desenho mude um pouco de um sistema para outro.",
+    novo(m, s, agora, cfg) { const c = cfg || {}; m.nr = Math.min(DZ_R[c.crDesR] || 5, m.js.length); m.td = +c.crDesT || 60; m.ordem = embaralhar(m.js).slice(0, m.nr); m.r = -1;
+      m.pl = {}; m.js.forEach(id => { m.pl[id] = 0; }); m.vez = null; m.v = 0; s.w = null; desenhe.rodada(m, s); m.pz = DZ_ESC + 3000; },   // a 1ª escolha tem 3 s a mais (a turma está chegando na tela)
+    rodada(m, s) { m.r++; while (m.r < m.nr && (m.fora || {})[m.ordem[m.r]]) m.r++;   // o desenhista da vez saiu: pula para o próximo
+      if (m.r >= m.nr) { m.fase = "acabou"; return; }
+      m.des = m.ordem[m.r]; m.ops = embaralhar(DZ_PAL.map((_, i) => i)).slice(0, DZ_OPS).map(i => DZ_PAL[i][0]); m.qd = DZ_VAZIO; m.fase = "esc";
+      m.resp = {}; m.nresp = 0; m.cert = -1; m.dist = Array(DZ_OPS).fill(0); m.acert = []; m.expl = ""; m.minha = {}; m.dpts = 0; m.saiu = false; m.semEsc = false; s.w = null; s.g = {}; m.v++; },
+    adiv: m => ativos(m).filter(id => id !== m.des),
+    jogar(m, de, mv, s) { if (!ativos(m).includes(de) || typeof mv !== "string") return null;
+      if (de === m.des) {
+        if (mv[0] === "w") { const k = +mv.slice(1); if (m.fase !== "esc" || !/^w[0-5]$/.test(mv)) return null; s.w = k; m.fase = "des"; m.v++; return { vez: null, prazoMs: m.td * 1000 }; }
+        if (mv[0] === "d") { const q = mv.slice(1); if (m.fase !== "des" || q.length !== DZ_N * 2 || !dzCasas(q).every(f => f === -1 || (f >= 0 && f < DZ_FIG.length)) || !/^([0-9a-z]{2}|--)+$/.test(q)) return null;
+          if (q === m.qd) return null; m.qd = q; m.v++; return { vez: null, mantem: true }; }
+        return null; }
+      if (mv[0] === "g") { if (m.fase !== "des" || !/^g[0-5]$/.test(mv) || (s.g || {})[de] != null || !dzQtd(m.qd)) return null;   // só adivinha depois da 1ª figurinha
+        s.g = s.g || {}; s.g[de] = +mv[1]; m.resp[de] = 1; m.nresp = Object.keys(m.resp).length; m.v++;
+        if (desenhe.adiv(m).every(id => s.g[id] != null)) return desenhe.ver(m, s);
+        return { vez: null, mantem: true }; }
+      return null; },
+    ver(m, s) { const w = s.w, l = desenhe.adiv(m); m.fase = "ver"; m.cert = w == null ? -1 : w; m.dist = Array(DZ_OPS).fill(0); m.minha = {};
+      Object.keys(s.g || {}).forEach(id => { m.dist[s.g[id]]++; m.minha[id] = s.g[id]; });
+      m.acert = w == null ? [] : l.filter(id => (s.g || {})[id] === w); m.acert.forEach(id => { m.pl[id] = (m.pl[id] || 0) + 1; });
+      m.dpts = m.saiu || !m.acert.length ? 0 : m.acert.length * 2 >= l.length ? 2 : 1; if (m.dpts && m.pl[m.des] != null) m.pl[m.des] += m.dpts;
+      const p = DZ_PAL.find(x => x[0] === m.ops[m.cert]); m.expl = p ? p[1] : ""; m.v++; return { vez: null, prazoMs: DZ_VER }; },
+    fimJogo(m) { const l = ativos(m), mx = Math.max(0, ...l.map(id => m.pl[id] || 0)); return { fim: l.filter(id => (m.pl[id] || 0) === mx), mot: "placar" }; },
+    tempo(m, s, cfg) {
+      if (m.fase === "esc") { m.semEsc = true; return desenhe.ver(m, s); }   // a tela do desenhista escolhe sozinha antes do fim; se nem assim chegou (saiu, caiu a internet), a rodada passa
+      if (m.fase === "des") return desenhe.ver(m, s);
+      desenhe.rodada(m, s); if (m.fase === "acabou" || ativos(m).length < 2) return desenhe.fimJogo(m);
+      return { vez: null, prazoMs: DZ_ESC }; },
+    sai(m, s, id) { (m.fora = m.fora || {})[id] = 1; delete m.resp[id]; m.nresp = Object.keys(m.resp).length; if (id === m.des && ["esc", "des"].includes(m.fase)) m.saiu = true; m.v++; },
+    chave: (m, eu) => [m.fase, m.r, eu === m.des && m.fase === "des" ? "" : m.qd + "|" + m.nresp + "|" + m.v].join("|"),
+    estado: m => `rodada ${m.r + 1} de ${m.nr} · ${({ esc: "escolhendo a palavra", des: `desenhando · ${m.nresp} de ${desenhe.adiv(m).length} já tentaram`, ver: "vendo a resposta", acabou: "fim" })[m.fase] || ""}`,
+    resumo: (m, nomes) => `${nomes} ${m.fim.ven.length > 1 ? "fizeram" : "fez"} mais pontos no Desenhe e adivinhe`,
+    subFim: (m, nome, eu) => { const mx = Math.max(0, ...ativos(m).map(id => m.pl[id] || 0)); return `Você fez <b>${(m.pl || {})[eu] || 0}</b> ⭐. O 1º lugar fez <b>${mx}</b>.`; },
+    faixa: (m, u) => m.fase === "esc" ? (u && u.eu === m.des ? "Escolha a sua palavra" : "O desenhista está escolhendo…") : m.fase === "des" ? (u && u.eu === m.des ? "Monte a palavra com figurinhas" : "Adivinhe a palavra") : "Veja a resposta",
+    /* ---------- desenho ---------- */
+    mem(u, m) { const k = "praca:dz:" + m.id + ":" + m.r, mem = u.mem; if (mem.r !== m.r) { mem.r = m.r; mem.q = m.qd || DZ_VAZIO; mem.fig = mem.fig == null ? 0 : mem.fig; mem.aba = mem.aba || 0; mem.w = null; mem.sujo = false;
+        try { const x = sessionStorage.getItem(k); if (x != null) mem.w = +x; } catch (e) {} }   // recarregou a página no meio: a palavra escolhida volta
+      mem.chaveW = k; return mem; },
+    tela(m, u) { const eu = u.eu, sou = eu === m.des, nomeD = sou ? "Você" : u.esc(u.nome(m.des)), mem = desenhe.mem(u, m), tot = desenhe.adiv(m).length;
+      const cab = `<p class="cr-num">✏️ Rodada <b>${m.r + 1}</b> de ${m.nr} · desenhista: <b>${nomeD}</b></p>`;
+      let corpo = "";
+      if (m.fase === "esc") corpo = sou && u.joga ? `<div class="dz-escolha"><p class="dz-tit">🤫 Escolha a palavra que você vai montar. <b>Ninguém vai ver a sua escolha!</b></p><div class="dz-ops">${m.ops.map((t, k) => `<button type="button" class="dz-op" data-w="${k}">${u.esc(t)}</button>`).join("")}</div>
+          <p class="st-aviso">Não escolheu até o fim do tempo? O portal escolhe uma para você.</p></div>`
+        : `<div class="dz-escolha"><p class="dz-tit">🤫 <b>${nomeD}</b> está escolhendo em segredo uma destas palavras. Daqui a pouco, ele vai montá-la com figurinhas!</p><div class="dz-ops">${m.ops.map(t => `<span class="dz-op">${u.esc(t)}</span>`).join("")}</div></div>`;
+      else if (m.fase === "des" && sou && u.joga) { const sel = mem.fig, palavra = mem.w != null ? m.ops[mem.w] : null;
+        corpo = `<p class="dz-secreta">🤫 Sua palavra: <b>${palavra ? u.esc(palavra) : "?"}</b></p>
+          <div class="dz-mesa">${dzQuadro(mem.q, "", true, -1)}
+            <div class="dz-paleta"><div class="dz-abas">${DZ_ABAS.map((a, k) => `<button type="button" class="dz-aba${mem.aba === k ? " on" : ""}" data-aba="${k}" title="${a[1]}">${a[0]}<small>${a[1]}</small></button>`).join("")}</div>
+              <div class="dz-figs">${DZ_FIG.map((f, i) => f[1] === mem.aba ? `<button type="button" class="dz-fig${sel === i ? " on" : ""}" data-f="${i}" aria-label="figurinha ${f[0]}">${f[0]}</button>` : "").join("")}<button type="button" class="dz-fig borr${sel === -1 ? " on" : ""}" data-f="-1" title="Borracha: toque numa casa para apagar">🧽</button></div>
+              <p class="dz-ajuda">1️⃣ Toque numa figurinha · 2️⃣ toque numa casa do quadro. Na mesma figurinha de novo, ela sai. <button type="button" class="pr-link dz-limpa">🗑️ Limpar o quadro</button></p></div></div>
+          <p class="st-aviso">Os colegas veem o quadro ao vivo. ⭐ Você ganha <b>+2</b> se metade ou mais acertar (ou +1 se alguém acertar).</p>`; }
+      else { const ver = m.fase === "ver", ja = (m.resp || {})[eu], minha = (m.minha || {})[eu], pode = m.fase === "des" && !ja && u.joga && !sou && dzQtd(m.qd) > 0;
+        const ops = m.ops.map((t, k) => { const cl = ver ? (k === m.cert ? " certa" : k === minha ? " errada" : " apagada") : (u.mem.g === k && u.mem.gr === m.r ? " marcada" : "");
+          return `<button type="button" class="dz-op${cl}" data-g="${k}" ${pode ? "" : "disabled"}>${u.esc(t)}${ver ? `<small>${m.dist[k]}</small>` : ""}</button>`; }).join("");
+        const info = ver ? (sou ? `<div class="cr-ver ${m.dpts ? "ok" : "nao"}"><b>${m.dpts ? `✏️ Que desenho! +${m.dpts} ⭐ para você.` : "✏️ Desta vez ninguém acertou."}</b> ${m.acert.length} de ${tot} acertaram.<p>💬 <b>${u.esc(m.ops[m.cert] || "")}:</b> ${m.expl}</p></div>`
+            : `<div class="cr-ver ${m.acert.includes(eu) ? "ok" : "nao"}"><b>${m.acert.includes(eu) ? "✅ Você acertou! +1 ⭐" : minha == null ? "⏱️ Você não tentou a tempo." : "❌ Não foi desta vez."}</b> ${m.saiu ? "O desenhista saiu da partida. " : m.semEsc ? "A palavra não chegou: esta rodada não vale. " : ""}${m.acert.length} de ${tot} acertaram.<p>💬 <b>${u.esc(m.ops[m.cert] || "")}:</b> ${m.expl}</p></div>`)
+          : sou ? `<p class="cr-espera">✏️ O tempo de desenhar acabou.</p>` : ja ? `<p class="cr-espera">✅ Resposta enviada! <b>${m.nresp} de ${tot}</b> já tentaram.</p>` : `<p class="cr-espera">${dzQtd(m.qd) ? `👀 Que palavra é essa? Toque nela. <b>Uma tentativa só!</b>` : `⏳ Esperando a 1ª figurinha de ${nomeD}…`} · ${m.nresp} de ${tot} já tentaram.</p>`;
+        corpo = `<div class="dz-jogo">${dzQuadro(m.qd, ver ? "ver" : "")}<div class="dz-ops um">${ops}</div></div>${info}`; }
+      return `<div class="cr-desenhe">${cab}${corpo}<div class="cr-lado"><p class="cr-lado-t">🏆 Placar</p>${placar(m, u.nome, eu, 5)}</div></div>`; },
+    ligar(b, m, u) { const mem = desenhe.mem(u, m), eu = u.eu;
+      const escolhe = x => { mem.w = +x.dataset.w; try { sessionStorage.setItem(mem.chaveW, x.dataset.w); } catch (e) {} b.querySelectorAll(".dz-op").forEach(y => { y.disabled = true; }); x.classList.add("marcada"); u.enviar("w" + x.dataset.w); };
+      const ws = [...b.querySelectorAll(".dz-op[data-w]")]; ws.forEach(x => x.onclick = () => escolhe(x)); clearTimeout(mem.auto);
+      if (ws.length && m.prazo) mem.auto = setTimeout(() => { if (b.isConnected && !ws[0].disabled) escolhe(ws[Math.floor(Math.random() * ws.length)]); }, Math.max(0, m.prazo - u.agora - 2500));   // faltando 2,5 s, a tela escolhe sozinha (e o desenhista fica sabendo qual é)
+      b.querySelectorAll(".dz-op[data-g]:not([disabled])").forEach(x => x.onclick = () => { u.mem.g = +x.dataset.g; u.mem.gr = m.r; b.querySelectorAll(".dz-op").forEach(y => { y.disabled = true; }); x.classList.add("marcada"); u.enviar("g" + x.dataset.g); });
+      clearInterval(mem.iv); if (!(m.fase === "des" && eu === m.des && u.joga)) return;
+      const envia = () => { mem.sujo = false; mem.envEm = Date.now(); u.enviar("d" + mem.q); };
+      mem.iv = setInterval(() => { if (!b.isConnected) return clearInterval(mem.iv); if (mem.sujo && Date.now() - (mem.envEm || 0) > 900) envia(); }, 300);   // manda o quadro no máximo 1 vez por segundo (não grava a cada toque)
+      const pinta = () => { b.querySelectorAll(".dz-casa").forEach((c, i) => { const f = dzCasas(mem.q)[i]; c.textContent = f >= 0 && DZ_FIG[f] ? DZ_FIG[f][0] : ""; c.classList.toggle("cheia", f >= 0); }); };
+      const pinta2 = () => { b.querySelectorAll(".dz-fig").forEach(x => x.classList.toggle("on", +x.dataset.f === mem.fig)); };
+      b.querySelectorAll(".dz-casa[data-c]").forEach(c => c.onclick = () => { const i = +c.dataset.c, l = dzCasas(mem.q), novo = mem.fig === -1 || l[i] === mem.fig ? -1 : mem.fig;
+        l[i] = novo; mem.q = l.map(f => f < 0 ? "--" : dzCod(f)).join(""); mem.sujo = true; pinta(); c.classList.add("pulo"); setTimeout(() => c.classList.remove("pulo"), 250); });
+      b.querySelectorAll(".dz-fig").forEach(x => x.onclick = () => { mem.fig = +x.dataset.f; pinta2(); });
+      b.querySelectorAll(".dz-aba").forEach(x => x.onclick = () => { mem.aba = +x.dataset.aba; b.querySelectorAll(".dz-aba").forEach(y => y.classList.toggle("on", y === x));
+        b.querySelector(".dz-figs").innerHTML = DZ_FIG.map((f, i) => f[1] === mem.aba ? `<button type="button" class="dz-fig${mem.fig === i ? " on" : ""}" data-f="${i}" aria-label="figurinha ${f[0]}">${f[0]}</button>` : "").join("") + `<button type="button" class="dz-fig borr${mem.fig === -1 ? " on" : ""}" data-f="-1" title="Borracha: toque numa casa para apagar">🧽</button>`;
+        b.querySelectorAll(".dz-fig").forEach(y => y.onclick = () => { mem.fig = +y.dataset.f; pinta2(); }); });
+      const lp = b.querySelector(".dz-limpa"); if (lp) lp.onclick = () => { if (lp.dataset.ok) { mem.q = DZ_VAZIO; mem.sujo = true; pinta(); lp.textContent = "🗑️ Limpar o quadro"; delete lp.dataset.ok; } else { lp.dataset.ok = 1; lp.textContent = "🗑️ Limpar tudo? Toque de novo"; setTimeout(() => { if (lp.isConnected) { lp.textContent = "🗑️ Limpar o quadro"; delete lp.dataset.ok; } }, 3000); } }; },
+    proj(m, nome) { const ver = m.fase === "ver", tot = desenhe.adiv(m).length, mx = Math.max(1, ...m.dist);
+      const topo = `<p class="cr-num">✏️ Rodada <b>${m.r + 1}</b> de ${m.nr} · desenhista: <b>${esc0(nome(m.des))}</b></p>`;
+      const meio = m.fase === "esc" ? `<p class="cr-p-cont">🤫 <b>${esc0(nome(m.des))}</b> está escolhendo em segredo uma destas palavras…</p>` : dzQuadro(m.qd, "grande" + (ver ? " ver" : ""));
+      const ops = `<div class="dz-ops um">${m.ops.map((t, k) => `<div class="dz-op${ver ? (k === m.cert ? " certa" : " apagada") : ""}">${esc0(t)}${ver ? `<span class="cr-barra"><i style="width:${Math.round(m.dist[k] / mx * 100)}%"></i></span><small>${m.dist[k]}</small>` : ""}</div>`).join("")}</div>`;
+      return `<div class="cr-p-desenhe">${topo}<div class="dz-jogo">${meio}${ops}</div>${ver ? `<p class="cr-p-expl">💬 <b>${esc0(m.ops[m.cert] || "")}:</b> ${m.expl} <b>${m.acert.length} de ${tot}</b> acertaram.</p>` : m.fase === "des" ? `<p class="cr-p-cont"><b>${m.nresp}</b> de ${tot} já tentaram</p>` : ""}
+        <div class="cr-lado"><p class="cr-lado-t">🏆 Placar</p>${placar(m, nome, null, 8)}</div></div>`; },
+    mini: m => `<p class="cr-mini">✏️ ${dzCasas(m.qd).filter(f => f >= 0).slice(0, 6).map(f => DZ_FIG[f][0]).join("")}</p>`
+  };
+
+
+  /* ================= ✊ TORNEIO DE PEDRA, PAPEL E TESOURA (chave de eliminação, a turma toda) =================
+     Combinado no pacote de 28/11/2026: "o torneio" do coreto; pedido de 10/12/2026: pedra, papel e tesoura com chave de eliminação, a chave no projetor.
+     O portal sorteia a CHAVE (como numa Copa): duplas se enfrentam e quem vence passa para a próxima rodada, até a final.
+     Se o número de jogadores não fecha a chave (ex.: 6), alguns PASSAM DIRETO na 1ª rodada (sorteados), e nunca dois "passa direto" se enfrentam.
+     Todas as partidas da rodada acontecem AO MESMO TEMPO: cada um escolhe ✊ ✋ ✌️ em segredo (a escolha fica só no painel do professor até os dois escolherem).
+     Empate: joga de novo. Não escolheu a tempo: o outro ganha a jogada. Nenhum dos dois escolheu: sorteio. Saiu do torneio: o adversário passa (W.O.).
+     Cada partida é "melhor de 3" ⭐ (2 vitórias) ou "quem vencer a 1ª" (painel). Depois de 9 jogadas sem decidir, o sorteio decide (para não travar).
+     Pontos: o campeão ganha os de vitória e conta 1 vitória no projetor; todos que jogaram até o fim, os de "jogou até o fim". */
+  const TR_IC = ["✊", "✋", "✌️"], TR_NOME = ["pedra", "papel", "tesoura"], TR_GANHA = [2, 0, 1];   // pedra ganha da tesoura, papel da pedra, tesoura do papel
+  const TR_VER = 3800, TR_CHAVE = 5000, TR_MAXJ = 9;
+  const trRodNome = n => n === 1 ? "Final" : n === 2 ? "Semifinal" : n === 4 ? "Quartas de final" : n === 8 ? "Oitavas de final" : null;   // n = partidas da rodada
+  const trNomeR = (m, r) => trRodNome(Math.pow(2, m.nr - r - 1)) || `${r + 1}ª rodada`;
+  const torneio = {
+    mesa: { id: "torneio", nome: "Torneio de pedra, papel e tesoura", da: "do Torneio", no: "no Torneio", ic: "✊", icTx: "✊🏆", dur: "⏳ 3 a 6 min", min: 2, max: 40, turma: true,
+      como: [["🏆", "O portal sorteia a <b>chave</b>, como numa Copa: você enfrenta um colega e quem vence passa para a próxima rodada, até a <b>final</b>."],
+        ["🤫", "Escolha ✊ pedra, ✋ papel ou ✌️ tesoura <b>em segredo</b>. A escolha só aparece quando os dois escolherem. ✊ ganha de ✌️, ✌️ ganha de ✋ e ✋ ganha de ✊."],
+        ["🔁", "Empate? Joga de novo. Não escolheu a tempo? O colega ganha a jogada. Se faltar gente para fechar a chave, alguém <b>passa direto</b> na 1ª rodada (sorteio)."],
+        ["📽️", "Perdeu? Continue de olho: a chave aparece na sua tela e no projetor. O <b>campeão</b> ganha os pontos de vitória; quem jogou até o fim também ganha."]] },
+    simultaneo: true,
+    sabia: "A chave do torneio é um tipo de <b>árvore</b>, uma estrutura que a Computação usa muito: cada partida é um galho, e o vencedor sobe até a final. Com 32 jogadores, bastam <b>5 rodadas</b> para achar o campeão, porque a cada rodada a turma cai pela <b>metade</b> (32 → 16 → 8 → 4 → 2 → 1).",
+    novo(m, s, agora, cfg) { const c = cfg || {}, n = m.js.length; m.tj = +c.crTorT || 15; m.alvo = c.crTorM === "1" ? 1 : 2; let P = 2; while (P < n) P *= 2;
+      m.nr = Math.log2(P); m.vez = null; m.v = 0; m.jg = 0; m.r = 0; m.ch = {}; s.e = {};
+      const ids = embaralhar(m.js), byes = P - n, l = Array(P / 2).fill(null);   // os primeiros "byes" sorteados passam direto (cada um enfrenta uma vaga vazia)
+      // quem passa direto fica espalhado na chave (um por dupla de partidas, quando dá), para encontrar quem jogou, e não outro que passou direto
+      const pos = embaralhar(Array.from({ length: P / 4 || 1 }, (_, k) => k * 2)).concat(embaralhar(Array.from({ length: P / 4 }, (_, k) => k * 2 + 1))).slice(0, byes);
+      pos.forEach((q, i) => { l[q] = torneio.partida(ids[i], null); }); let k = byes; for (let i = 0; i < l.length; i++) if (!l[i]) { l[i] = torneio.partida(ids[k], ids[k + 1]); k += 2; }
+      m.ch["0"] = l; m.fase = "chave"; m.ja = {}; m.pz = TR_CHAVE + 3000; torneio.decide(m); },
+    partida: (a, b) => ({ a, b: b || "", pa: 0, pb: 0, ven: b ? "" : a, j: 0, ult: null, wo: b ? "" : "bye" }),
+    atual: m => m.ch[String(m.r)] || [],
+    abertas: m => torneio.atual(m).filter(p => !p.ven),
+    minha: (m, id) => torneio.atual(m).find(p => p.a === id || p.b === id),
+    decide(m) { torneio.atual(m).forEach(p => { if (p.ven) return; const fa = (m.fora || {})[p.a], fb = (m.fora || {})[p.b]; if (fa || fb) { p.ven = fa && fb ? "" : fa ? p.b : p.a; p.wo = "saiu"; if (fa && fb) p.ven = p.a; } }); },
+    jogar(m, de, mv, s) { if (m.fase !== "esc" || !/^e[0-2]$/.test(mv) || !ativos(m).includes(de)) return null; const p = torneio.minha(m, de); if (!p || p.ven || (s.e || {})[de] != null) return null;
+      s.e = s.e || {}; s.e[de] = +mv[1]; m.ja[de] = 1; m.v++;
+      if (torneio.abertas(m).every(q => s.e[q.a] != null && s.e[q.b] != null)) return torneio.resolve(m, s);   // todas as partidas da rodada já escolheram: mostra na hora
+      return { vez: null, mantem: true }; },
+    resolve(m, s) { const e = s.e || {}; m.jg++;
+      torneio.abertas(m).forEach(p => { const ka = e[p.a] != null ? e[p.a] : -1, kb = e[p.b] != null ? e[p.b] : -1; p.j++; let v = null, sorteio = false;
+        if (ka < 0 && kb < 0) { v = Math.random() < .5 ? "a" : "b"; sorteio = true; }   // nenhum dos dois escolheu: sorteio (para não travar)
+        else if (ka < 0) v = "b"; else if (kb < 0) v = "a"; else if (ka !== kb) v = TR_GANHA[ka] === kb ? "a" : "b";
+        if (!v && p.j >= TR_MAXJ) { v = Math.random() < .5 ? "a" : "b"; sorteio = true; }
+        if (v === "a") p.pa++; else if (v === "b") p.pb++;
+        p.ult = { a: ka, b: kb, v: v || "", s: sorteio ? 1 : 0 };
+        if (p.pa >= m.alvo) p.ven = p.a; else if (p.pb >= m.alvo) p.ven = p.b; });
+      s.e = {}; m.ja = {}; m.fase = "ver"; m.v++; return { vez: null, prazoMs: TR_VER }; },
+    proxRodada(m) { const l = torneio.atual(m), nova = []; for (let i = 0; i < l.length; i += 2) nova.push(torneio.partida(l[i].ven, l[i + 1] ? l[i + 1].ven : null));
+      m.r++; m.ch[String(m.r)] = nova; torneio.decide(m); m.fase = "chave"; m.v++; },
+    campeao: m => m.r === m.nr - 1 && torneio.atual(m)[0] && torneio.atual(m)[0].ven,
+    tempo(m, s) {
+      if (m.fase === "esc") return torneio.resolve(m, s);
+      if (m.fase === "ver" || m.fase === "chave") {
+        const c = torneio.campeao(m); if (c) return { fim: [c], mot: "torneio" };
+        if (!torneio.abertas(m).length) { torneio.proxRodada(m); const c2 = torneio.campeao(m); if (c2) return { fim: [c2], mot: "torneio" }; return { vez: null, prazoMs: TR_CHAVE }; }
+        m.fase = "esc"; m.ja = {}; m.v++; return { vez: null, prazoMs: m.tj * 1000 }; }
+      return { vez: null, prazoMs: m.tj * 1000 }; },
+    sai(m, s, id) { (m.fora = m.fora || {})[id] = 1; if (s && s.e) delete s.e[id]; torneio.decide(m); m.v++; },
+    estado: m => `${trNomeR(m, m.r)} · ${torneio.abertas(m).length} de ${torneio.atual(m).filter(p => p.b).length} partidas jogando · ${({ chave: "chave nova", esc: "escolhendo", ver: "mostrando" })[m.fase] || ""}`,
+    resumo: (m, nomes) => `${nomes} ${m.fim.ven.length > 1 ? "foram campeões" : "foi campeão"} do Torneio de pedra, papel e tesoura`,
+    subFim: (m, nome, eu) => { const c = (m.fim.ven || [])[0], ate = torneio.chegou(m, eu);
+      return c === eu ? `🏆 Você é o <b>campeão</b> do torneio da turma!` : `🏆 Campeão: <b>${nome(c)}</b>. ${ate != null ? `Você chegou até: <b>${ate}</b>.` : ""}`; },
+    chegou(m, id) { let ult = null; for (let r = 0; r <= m.r; r++) { const p = (m.ch[String(r)] || []).find(q => q.a === id || q.b === id); if (p && p.b) ult = trNomeR(m, r); } return ult; },
+    faixa: (m, u) => { const p = u && torneio.minha(m, u.eu); return m.fase === "chave" ? `${trNomeR(m, m.r)}: veja a chave` : m.fase === "ver" ? "Veja quem venceu a jogada" : p && !p.ven && u.joga ? "Escolha ✊ ✋ ✌️ em segredo" : "Acompanhe as partidas"; },
+    /* ---------- desenho ---------- */
+    lado(p, k, nome, eu, ver) { const id = p[k], ult = p.ult, ch = ult ? ult[k] : -1, ganhou = p.ven && p.ven === id;
+      return `<span class="tr-lad${id === eu ? " eu" : ""}${ganhou ? " ven" : p.ven ? " perd" : ""}"><b>${id ? esc0(nome(id)) + (id === eu ? " (você)" : "") : "—"}</b>${ver && ult && p.b ? `<i class="tr-esc">${ch >= 0 ? TR_IC[ch] : "⏱️"}</i>` : ""}<em>${p.b ? (k === "a" ? p.pa : p.pb) : ""}</em></span>`; },
+    cartao(m, p, nome, eu) { const ver = m.fase === "ver" || !!p.ven, j = !p.ven && m.fase === "esc";
+      if (!p.b) return `<div class="tr-par bye">${torneio.lado(p, "a", nome, eu, false)}<small>➡️ passou direto (sem adversário)</small></div>`;
+      return `<div class="tr-par${p.ven ? " feita" : ""}${p.a === eu || p.b === eu ? " minha" : ""}">${torneio.lado(p, "a", nome, eu, ver)}${torneio.lado(p, "b", nome, eu, ver)}
+        <small>${p.ven ? (p.wo === "saiu" ? "🏳️ W.O. (o colega saiu)" : "🏆 " + esc0(nome(p.ven)) + " passa") : j ? `${(m.ja || {})[p.a] ? "✅" : "⏳"} ${(m.ja || {})[p.b] ? "✅" : "⏳"} escolhendo…` : p.ult && !p.ult.v ? "🔁 empate: joga de novo" : p.ult && p.ult.s ? "🎲 decidido no sorteio" : ""}</small></div>`; },
+    arvore(m, nome, eu, desde) { let cols = "";
+      for (let r = desde; r < m.nr; r++) { const l = m.ch[String(r)], n = Math.pow(2, m.nr - r - 1);
+        cols += `<div class="tr-col${r === m.r ? " agora" : ""}"><p class="tr-col-t">${trNomeR(m, r)}</p><div class="tr-col-l">${(l || Array.from({ length: n }, () => null)).map(p => p ? torneio.cartao(m, p, nome, eu) : `<div class="tr-par vazio"><span class="tr-lad"><b>?</b></span><span class="tr-lad"><b>?</b></span></div>`).join("")}</div></div>`; }
+      const c = torneio.campeao(m); return `<div class="tr-arv">${cols}<div class="tr-col camp"><p class="tr-col-t">🏆 Campeão</p><div class="tr-col-l"><div class="tr-taca">${c ? `🏆<b>${esc0(nome(c))}</b>` : "🏆<b>?</b>"}</div></div></div></div>`; },
+    desde: m => Math.max(0, m.nr - 4),   // a árvore mostra só as rodadas de até 8 partidas (oitavas, quartas, semi e final); rodada maior aparece em cartões
+    tela(m, u) { const eu = u.eu, p = torneio.minha(m, eu), mem = u.mem, nome = u.nome, rodada = trNomeR(m, m.r);
+      if (mem.jg !== m.jg) { mem.jg = m.jg; mem.k = null; }
+      let meu = "";
+      if (!p) meu = (m.fora || {})[eu] ? "" : `<p class="tr-msg">👀 ${torneio.chegou(m, eu) ? `Você chegou até: <b>${torneio.chegou(m, eu)}</b>. ` : ""}Acompanhe a chave: quem vai ser o campeão?</p>`;
+      else if (!p.b) meu = `<p class="tr-msg ok">➡️ Você <b>passou direto</b> nesta rodada (não tinha adversário). Espere a ${trNomeR(m, m.r + 1)}!</p>`;
+      else { const sou = p.a === eu ? "a" : "b", ele = sou === "a" ? "b" : "a", outro = p[ele], ult = p.ult, ja = (m.ja || {})[eu], vs = `<p class="tr-vs"><span class="eu">Você <b>${sou === "a" ? p.pa : p.pb}</b></span><i>×</i><span><b>${sou === "a" ? p.pb : p.pa}</b> ${esc0(nome(outro))}</span></p><p class="tr-alvo">${rodada} · ${m.alvo === 2 ? "melhor de 3 (vence quem fizer 2)" : "quem vencer a 1ª jogada passa"}</p>`;
+        const rev = ult && (m.fase === "ver" || p.ven) ? `<div class="tr-rev"><span>${ult[sou] >= 0 ? TR_IC[ult[sou]] : "⏱️"}<small>você</small></span><b>×</b><span>${ult[ele] >= 0 ? TR_IC[ult[ele]] : "⏱️"}<small>${esc0(nome(outro))}</small></span></div>
+          <p class="tr-res">${!ult.v ? "🔁 Empate! Vão jogar de novo." : ult.v === sou ? (ult.s ? "🎲 O sorteio deu a jogada para você." : ult[ele] < 0 ? `✅ Ponto seu: ${esc0(nome(outro))} não escolheu a tempo.` : `✅ Ponto seu! ${TR_IC[ult[sou]]} ganha de ${TR_IC[ult[ele]]}.`) : (ult.s ? `🎲 O sorteio deu a jogada para ${esc0(nome(outro))}.` : ult[sou] < 0 ? "⏱️ Você não escolheu a tempo: ponto do colega." : `❌ Ponto de ${esc0(nome(outro))}: ${TR_IC[ult[ele]]} ganha de ${TR_IC[ult[sou]]}.`)}</p>` : "";
+        if (p.ven) meu = `<div class="tr-meu">${vs}${rev}<p class="tr-msg ${p.ven === eu ? "ok" : "nao"}">${p.ven === eu ? (p.wo === "saiu" ? `🏳️ ${esc0(nome(outro))} saiu: você passa!` : "🎉 <b>Você venceu esta partida!</b>") + (m.r < m.nr - 1 ? ` Espere a ${trNomeR(m, m.r + 1)}.` : "") : "💪 Desta vez não deu. Fique de olho na chave e torça!"}</p></div>`;
+        else if (m.fase === "esc" && u.joga) meu = `<div class="tr-meu">${vs}${ja ? `<p class="tr-msg">✅ Você escolheu ${mem.k != null ? TR_IC[mem.k] : ""} <b>em segredo</b>. ${(m.ja || {})[outro] ? `${esc0(nome(outro))} também já escolheu!` : `Esperando ${esc0(nome(outro))}…`}</p>`
+            : `<div class="tr-bts">${TR_IC.map((ic, k) => `<button type="button" class="tr-bt" data-e="${k}"><span>${ic}</span>${TR_NOME[k]}</button>`).join("")}</div>`}</div>`;
+        else meu = `<div class="tr-meu">${vs}${rev || `<p class="tr-msg">🏁 Prepare-se: a partida já vai começar!</p>`}</div>`; }
+      return `<div class="cr-torneio"><p class="cr-num">✊ <b>${rodada}</b> · ${torneio.abertas(m).length} partida${torneio.abertas(m).length === 1 ? "" : "s"} em jogo</p>${meu}
+        <details class="tr-ver-chave"${p && p.b && !p.ven ? "" : " open"}><summary>🏆 Ver a chave do torneio</summary>${m.r < torneio.desde(m) ? `<p class="tr-msg">A ${trNomeR(m, m.r)} tem ${torneio.atual(m).length} partidas: a chave mostra a partir das ${trNomeR(m, torneio.desde(m)).toLowerCase()}.</p>` : ""}${torneio.arvore(m, nome, eu, torneio.desde(m))}</details></div>`; },
+    ligar(b, m, u) { b.querySelectorAll(".tr-bt").forEach(x => x.onclick = () => { u.mem.k = +x.dataset.e; u.mem.jg = m.jg; b.querySelectorAll(".tr-bt").forEach(y => { y.disabled = true; }); x.classList.add("on"); u.enviar("e" + x.dataset.e); }); },
+    proj(m, nome) { const atual = torneio.atual(m).filter(p => p.b), grande = m.r < torneio.desde(m);
+      return `<div class="cr-p-torneio"><p class="cr-num">✊ <b>${trNomeR(m, m.r)}</b> · ${m.alvo === 2 ? "melhor de 3" : "quem vencer a 1ª passa"} · ${torneio.abertas(m).length} de ${atual.length} partida${atual.length === 1 ? "" : "s"} em jogo</p>
+        ${grande ? `<div class="tr-grade">${atual.map(p => torneio.cartao(m, p, nome, null)).join("")}</div><p class="tr-msg">➡️ Os vencedores desta rodada vão para a chave abaixo.</p>` : ""}
+        ${torneio.arvore(m, nome, null, torneio.desde(m))}</div>`; },
+    mini: m => `<p class="cr-mini">✊ ${trNomeR(m, m.r)}</p>`
+  };
+
+  Object.assign(GR, { quizt, forca, stop, desenhe, torneio });
+  P.coreto = { quizt, forca, stop, desenhe, torneio, FORCA, QT_N, ERROS, placar, normal, feio, STOP_CATS, DZ_PAL, DZ_FIG, DZ_ABAS, dzCasas, dzCod };
 })();
