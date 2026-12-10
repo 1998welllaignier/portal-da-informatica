@@ -13,7 +13,7 @@
   const hoje = () => N().hoje();
   const MAX_FILA = 20, MAX_EVENTOS = 40;
   // ações que o painel aceita (o resto é ignorado) e os limites de cada uma
-  const ACOES = { fig: 1, toca: 1, comemora: 1, boasvindas: 1, convite: 1, aceita: 1, recusa: 1, fila: 1, jogada: 1, sai: 1, revanche: 1 };
+  const ACOES = { fig: 1, toca: 1, comemora: 1, boasvindas: 1, convite: 1, aceita: 1, recusa: 1, fila: 1, jogada: 1, sai: 1, revanche: 1, comeca: 1 };
   const FIGS = ["👏", "🔥", "😂", "⭐", "🤝", "🎉", "👋"];
   /* 🛡️ ANTI-BAGUNÇA (08/12/2026, itens 9 e 10 da varredura): 3 níveis escolhidos no painel; "normal" ⭐ são os limites de sempre.
      Lobby (config/geral.ajustes.calma): fig = tempo entre figurinhas, danca = tempo entre comemorações, max = bonecos dançando ao mesmo tempo.
@@ -49,7 +49,9 @@
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
   // 🤝 nível de cada cooperativo (fácil · normal ⭐ · difícil; o que cada nível muda está em js/mesas-coop.js)
   const CFG_PADRAO = { liga: true, onde: "ambos", jogos: Object.keys(JOGOS).reduce((o, k) => { o[k] = true; return o; }, {}), tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal",
-    coopCifra: "normal", coopQuiz: "normal", coopRev: "normal", coopPix: "normal" };
+    coopCifra: "normal", coopQuiz: "normal", coopRev: "normal", coopPix: "normal", domCompra: "com", gAuto: 45 };
+  // 🪑🪑 Mesa grande (Etapa 4, 09/12/2026): os jogos de 2 a 4 (js/mesas-grupo.js) ligam e desligam na mesma lista de mesas
+  const GR = P.mesasGrupo || {}; Object.keys(GR).forEach(k => { CFG_PADRAO.jogos[k] = true; });
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
 
   /* ---------------- lado do ALUNO ---------------- */
@@ -72,7 +74,7 @@
     try {
       unsub = N().app(0).db.collection("config").doc("juntos_" + turma).onSnapshot(sn => {
         const x = sn.exists ? sn.data() : {}; const valeHoje = x.dia === d;
-        onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, danca: x.danca || "vitoria", lobby: valeHoje ? x.lobby || null : null, partidas: valeHoje ? x.partidas || {} : {}, praca: valeHoje ? x.praca || null : null, hoje: valeHoje });
+        onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, danca: x.danca || "vitoria", lobby: valeHoje ? x.lobby || null : null, partidas: valeHoje ? x.partidas || {} : {}, grupos: valeHoje ? x.grupos || {} : {}, praca: valeHoje ? x.praca || null : null, hoje: valeHoje });
         const evs = valeHoje ? x.eventos || [] : [];
         // na 1ª leitura, o que já aconteceu antes de eu entrar só é marcado como visto (não pipoca tudo de novo na tela)
         evs.forEach(e => { if (vistos.has(e.id)) return; vistos.add(e.id); if (!primeira && onEvento) onEvento(e, e.de === eu || e.para === eu); });
@@ -87,22 +89,22 @@
   function carteiro(turmaId) {
     const db = N().app(0).db, ref = db.collection("config").doc("juntos_" + turmaId), refSeg = db.collection("prof").doc("praca_" + turmaId);
     let estado = null, carregando = null, gravando = Promise.resolve(), relogio = null, vivoPub = 0;
-    const PR0 = () => ({ cfg: cfgPraca(null), quem: {}, conv: {}, convEm: {}, espera: {}, rec: {}, pares: {}, vit: {}, jog: {}, esc: {} });
-    const novo = (d, x) => ({ dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: P.ajustes.lobby(), meta: null, partidas: {}, pr: PR0() });
+    const PR0 = () => ({ cfg: cfgPraca(null), quem: {}, conv: {}, convEm: {}, espera: {}, rec: {}, pares: {}, vit: {}, jog: {}, esc: {}, gsala: {}, gsalaEm: {}, chaves: {} });
+    const novo = (d, x) => ({ dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: P.ajustes.lobby(), meta: null, partidas: {}, grupos: {}, pr: PR0() });
     const carregar = () => carregando || (carregando = ref.get().then(sn => {
       const x = sn.exists ? sn.data() : {}, d = hoje();
-      if (x.dia === d) { estado = { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: x.lobby || P.ajustes.lobby(), meta: x.meta || null, partidas: x.partidas || {}, pr: PR0() };
-        const pp = (x.praca && x.praca._p) || {}; Object.assign(estado.pr, { espera: (x.praca && x.praca.espera) || {}, rec: pp.rec || {}, pares: pp.pares || {}, vit: (x.praca && x.praca.vit) || {}, jog: (x.praca && x.praca.jog) || {}, cfg: cfgPraca(x.praca && x.praca.cfg) }); }
+      if (x.dia === d) { estado = { dia: d, liga: x.liga !== false, eventos: x.eventos || [], vistos: x.vistos || {}, tocas: x.tocas || {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: x.lobby || P.ajustes.lobby(), meta: x.meta || null, partidas: x.partidas || {}, grupos: x.grupos || {}, pr: PR0() };
+        const pp = (x.praca && x.praca._p) || {}; Object.assign(estado.pr, { espera: (x.praca && x.praca.espera) || {}, gsala: (x.praca && x.praca.gsala) || {}, rec: pp.rec || {}, pares: pp.pares || {}, vit: (x.praca && x.praca.vit) || {}, jog: (x.praca && x.praca.jog) || {}, cfg: cfgPraca(x.praca && x.praca.cfg) }); }
       else estado = novo(d, x);
-      // 🤫 a parte secreta (cartas viradas, frotas) fica num documento só do professor: recarregar o painel não estraga a partida
-      const abertasMJ = Object.values(estado.partidas).filter(m => !m.fim && MJ[m.jogo]); if (!abertasMJ.length) return;
+      // 🤫 a parte secreta (cartas viradas, frotas, mãos do dominó) fica num documento só do professor: recarregar o painel não estraga a partida
+      const abertasMJ = Object.values(estado.partidas).filter(m => !m.fim && MJ[m.jogo]).concat(Object.values(estado.grupos).filter(g => !g.fim)); if (!abertasMJ.length) return;
       return refSeg.get().then(s2 => { const y = s2.exists ? s2.data() : {}; abertasMJ.forEach(m => { if (y.dia === d && (y.esc || {})[m.id]) estado.pr.esc[m.id] = y.esc[m.id]; }); }).catch(() => {});
     }).catch(() => { estado = novo(hoje(), {}); }));
     // o que vai para a tela dos alunos: as escolhas secretas do pedra, papel e tesoura NUNCA saem daqui antes de os dois escolherem
     const pracaPub = () => { const r = estado.pr; return { cfg: r.cfg, quem: Object.entries(r.quem).map(([id, q]) => ({ id, n: q.n, av: q.av || null, st: q.st, onde: q.onde })),
-      espera: r.espera, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
-    const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
-    const guardarSegredo = () => { const e = {}; Object.values(estado.partidas).forEach(m => { if (!m.fim && MJ[m.jogo] && estado.pr.esc[m.id]) e[m.id] = estado.pr.esc[m.id]; });
+      espera: r.espera, gsala: r.gsala, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
+    const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, grupos: e.grupos, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
+    const guardarSegredo = () => { const e = {}; Object.values(estado.partidas).concat(Object.values(estado.grupos)).forEach(m => { if (!m.fim && (MJ[m.jogo] || GR[m.jogo]) && estado.pr.esc[m.id]) e[m.id] = estado.pr.esc[m.id]; });
       const dados = JSON.parse(JSON.stringify({ dia: estado.dia, esc: e })); gravando = gravando.then(() => refSeg.set(dados).catch(err => console.warn("praça segredo", err))); };
     const evento = ev => { estado.eventos.push(Object.assign({ id: novoId(), em: Date.now() }, ev)); };
 
@@ -120,7 +122,7 @@
       else { m.vez = null; m.rod = 1; m.placar = { [m.a]: 0, [m.b]: 0 }; m.alvo = Math.ceil((r.cfg.ppt === 5 ? 5 : 3) / 2); m.feito = {}; r.esc[pid] = {}; }
       m.perde[m.a] = 0; m.perde[m.b] = 0;
       estado.partidas[pid] = m; if (jogo === "memoria" || (MJ[jogo] && MJ[jogo].segredo)) guardarSegredo();
-      [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; });
+      [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; tirarDasSalas(id); });
       evento({ ac: "pinicio", de: m.a, para: m.b, jogo, nome: m.na, dados: { pid, nb: m.nb } });
       // só as 12 mesas mais novas ficam guardadas (as que já acabaram saem primeiro)
       const ks = Object.keys(estado.partidas).sort((x, y) => estado.partidas[x].em - estado.partidas[y].em); while (ks.length > 12) { const k = ks.find(z => estado.partidas[z].fim) || ks[0]; delete estado.partidas[k]; ks.splice(ks.indexOf(k), 1); }
@@ -197,15 +199,60 @@
         m.perde[m.vez] = (m.perde[m.vez] || 0) + 1;
         if (m.perde[m.vez] >= limPraca(r.cfg).aus) return fecharMesa(m, m.vez === m.a ? m.b : m.a, "ausente");
         m.pulou = m.vez; m.vez = m.vez === m.a ? m.b : m.a; m.prazo = agoraS + r.cfg.tempo * 1000; });
+      Object.values(estado.grupos || {}).forEach(g => { if (g.fim || !g.prazo || agoraS < g.prazo) return; mudou = true; const q = g.vez; g.perde[q] = (g.perde[q] || 0) + 1;
+        if (g.perde[q] >= limPraca(r.cfg).aus) return tirarDoGrupo(g, q, "ausente"); g.pulou = q; seguirG(g, GR[g.jogo].tempo(g, r.esc[g.id] || {})); });
+      Object.keys(r.gsala).forEach(j => { if (GR[j] && r.gsalaEm[j] && (r.gsala[j] || []).length >= GR[j].mesa.min && agora - r.gsalaEm[j] > (r.cfg.gAuto || 45) * 1000) { abrirGrupo(j); mudou = true; } });
       Object.keys(r.conv).forEach(de => { if (agora - r.conv[de].em > limPraca(r.cfg).conv) { delete r.conv[de]; mudou = true; } });
       Object.values(estado.partidas).forEach(m => { if (m.fim && m.rev && Object.keys(m.rev).length && agora - m.fim.em > 60000) { m.rev = {}; mudou = true; } });
       if (mudou || (r.cfg.liga && agora - vivoPub > 60000)) publicar();
     }
     const ligarRelogio = () => { if (!relogio) relogio = setInterval(() => { try { tick(); } catch (e) { console.warn("praça relógio", e); } }, 1000); };
-    const podeJogar = id => { const q = estado.pr.quem[id], c = estado.pr.cfg; return !!(q && q.st && c.liga && estado.liga && (c.onde === "ambos" || c.onde === q.onde)); };
+    const podeJogar = id => { const q = estado.pr.quem[id], c = estado.pr.cfg; return !!(q && q.st && c.liga && estado.liga && (c.onde === "ambos" || c.onde === q.onde)) && !emGrupo(id); };
+
+    /* ---------- 🪑🪑 Mesa grande: jogos de 2 a 4 (Etapa 4, 09/12/2026; regras em js/mesas-grupo.js) ----------
+       gsala[jogo] = quem está sentado esperando aquela mesa. Começa sozinha quando enche, quando alguém toca em ▶️ Começar (com 2 ou mais),
+       ou depois de gAuto segundos com o mínimo sentado. A mão de cada um vai cifrada com a chave dele (chaves[id], que só o professor lê). */
+    const emGrupo = id => Object.values(estado.grupos || {}).find(g => !g.fim && g.js.includes(id) && !(g.fora || {})[id]);
+    const tirarDasSalas = id => { const r = estado.pr; Object.keys(r.gsala).forEach(j => { r.gsala[j] = (r.gsala[j] || []).filter(x => x !== id); if (!r.gsala[j].length) { delete r.gsala[j]; delete r.gsalaEm[j]; } }); };
+    function abrirGrupo(jogo) {
+      const r = estado.pr, G = GR[jogo], ids = (r.gsala[jogo] || []).filter(id => r.chaves[id]).slice(0, G.mesa.max); if (ids.length < G.mesa.min) return null;
+      ids.forEach(tirarDasSalas); Object.keys(r.espera).forEach(j => { if (ids.includes(r.espera[j])) delete r.espera[j]; });
+      const gid = jogo + "-" + novoId(), g = { id: gid, jogo, grupo: 1, js: ids.slice().sort(() => Math.random() - .5), em: Date.now(), perde: {}, fora: {}, fim: null };
+      g.ns = g.js.map(nomeDe); g.js.forEach(id => { g.perde[id] = 0; });
+      G.novo(g, r.esc[gid] = {}, P.relogio.agora(), r.cfg); g.prazo = P.relogio.agora() + r.cfg.tempo * 1000; G.maos(g, r.esc[gid], r.chaves);
+      estado.grupos[gid] = g; guardarSegredo();
+      evento({ ac: "ginicio", de: g.js[0], jogo, nome: g.ns.join(", "), dados: { gid, js: g.js } });
+      const ks = Object.keys(estado.grupos).sort((x, y) => estado.grupos[x].em - estado.grupos[y].em); while (ks.length > 6) { const k = ks.find(z => estado.grupos[z].fim) || ks[0]; delete estado.grupos[k]; ks.splice(ks.indexOf(k), 1); }
+      return g;
+    }
+    function fecharGrupo(g, ven, mot) {
+      if (g.fim) return; const r = estado.pr, [pv, pe, pf] = PONTOS[r.cfg.pts] || PONTOS["532"], pts = {}, fim = ["encerrada", "largada"].includes(mot);
+      g.js.forEach(id => { pts[id] = (g.fora || {})[id] ? 0 : fim ? pf : (ven || []).includes(id) ? (ven.length > 1 ? pe : pv) : pf; r.jog[id] = (r.jog[id] || 0) + 1; });
+      if (!fim && ven && ven.length === 1) r.vit[ven[0]] = (r.vit[ven[0]] || 0) + 1;
+      if (GR[g.jogo].acabou) GR[g.jogo].acabou(g, r.esc[g.id]);
+      g.fim = { ven: fim ? [] : (ven || []), mot, pts, em: Date.now() }; g.vez = null; g.cm = {}; delete r.esc[g.id]; guardarSegredo();
+      const nomes = g.fim.ven.map(nomeDe).filter(Boolean).join(" e ");
+      evento({ ac: "gfim", de: g.fim.ven[0] || g.js[0], jogo: g.jogo, nome: nomes, dados: { gid: g.id, ven: g.fim.ven, mot, pts, res: fim || !nomes ? "" : String(GR[g.jogo].resumo(g, nomes)).slice(0, 120) } });
+    }
+    function seguirG(g, x) { if ("fim" in x) return fecharGrupo(g, x.fim, x.mot); g.vez = x.vez; if (!x.mantem) g.prazo = P.relogio.agora() + estado.pr.cfg.tempo * 1000; GR[g.jogo].maos(g, estado.pr.esc[g.id], estado.pr.chaves); guardarSegredo(); }
+    function tirarDoGrupo(g, id, mot) { if (g.fim || (g.fora || {})[id]) return; const s = estado.pr.esc[g.id] || {}; GR[g.jogo].sai(g, s, id);
+      const ficam = g.js.filter(x => !g.fora[x]); if (ficam.length < 2) return fecharGrupo(g, ficam, mot);
+      g.prazo = P.relogio.agora() + estado.pr.cfg.tempo * 1000; GR[g.jogo].maos(g, s, estado.pr.chaves); }
+    function pedidoGrupo(de, it) {
+      const r = estado.pr, jogo = it.jogo, dd = it.dados || {}, G = GR[jogo]; if (!G) return false;
+      if (it.ac === "fila") { if (!podeJogar(de) || ativa(de) || r.cfg.jogos[jogo] === false || !r.chaves[de]) return true;
+        tirarDasSalas(de); Object.keys(r.espera).forEach(j => { if (r.espera[j] === de) delete r.espera[j]; });
+        r.gsala[jogo] = (r.gsala[jogo] || []).concat(de); if (r.gsala[jogo].length === G.mesa.min && !r.gsalaEm[jogo]) r.gsalaEm[jogo] = Date.now();
+        if (r.gsala[jogo].length >= G.mesa.max) abrirGrupo(jogo); return true; }
+      if (it.ac === "comeca") { if ((r.gsala[jogo] || []).includes(de) && r.gsala[jogo].length >= G.mesa.min) abrirGrupo(jogo); return true; }
+      if (it.ac === "jogada") { const g = estado.grupos[dd.pid]; if (!g || g.fim || g.vez !== de || g.jogo !== jogo) return true; const s = r.esc[g.id]; if (!s) { fecharGrupo(g, [], "encerrada"); return true; }
+        const x = G.jogar(g, de, dd.m, s, r.cfg); if (!x) return true; g.perde[de] = 0; g.pulou = null; seguirG(g, x); return true; }
+      return false;
+    }
     // a praça de cada pedido: devolve true quando o pedido era da praça (e já foi tratado aqui)
     function pedidoPraca(de, it) {
       const r = estado.pr, jogo = it.jogo, dd = it.dados || {};
+      if (GR[jogo] && pedidoGrupo(de, it)) return true;
       if (it.ac === "convite" && JOGOS[jogo]) {
         if (!podeJogar(de) || !podeJogar(it.para) || !r.cfg.jogos[jogo] || ativa(de) || ativa(it.para)) return true;
         if ((r.quem[it.para] || {}).st === "dnd") return true;                          // 🔕 "não quero convites agora"
@@ -243,8 +290,9 @@
         return true;
       }
       if (it.ac === "sai" && (dd.o === "fila" || dd.o === "mesa" || dd.o === "praca")) {
-        Object.keys(r.espera).forEach(j => { if (r.espera[j] === de) delete r.espera[j]; });
-        if (dd.o !== "fila") { const m = ativa(de); if (m) fecharMesa(m, de === m.a ? m.b : m.a, dd.o === "mesa" ? "desistiu" : "saiu"); delete r.conv[de]; }
+        Object.keys(r.espera).forEach(j => { if (r.espera[j] === de) delete r.espera[j]; }); tirarDasSalas(de);
+        if (dd.o !== "fila") { const m = ativa(de); if (m) fecharMesa(m, de === m.a ? m.b : m.a, dd.o === "mesa" ? "desistiu" : "saiu"); delete r.conv[de];
+          const g = emGrupo(de); if (g) tirarDoGrupo(g, de, dd.o === "mesa" ? "desistiu" : "saiu"); }
         return true;
       }
       return false;
@@ -254,11 +302,14 @@
       const r = estado.pr, d = hoje(), q = {};
       prog.forEach(p => { if (p.tipo !== "juntos" || p.dia !== d || !p.praca || !p.praca.st || p.praca.dia !== d) return;
         if (P.relogio.agora() - (p.praca.em || 0) > 30 * 60000) return;
-        q[p.alunoId] = { n: (nomes && nomes[p.alunoId]) || p.nome || "", av: (avs && avs[p.alunoId]) || null, st: p.praca.st === "dnd" ? "dnd" : "livre", onde: p.praca.onde === "jogos" ? "jogos" : "espera" }; });
+        q[p.alunoId] = { n: (nomes && nomes[p.alunoId]) || p.nome || "", av: (avs && avs[p.alunoId]) || null, st: p.praca.st === "dnd" ? "dnd" : "livre", onde: p.praca.onde === "jogos" ? "jogos" : "espera" };
+        if (typeof p.praca.k === "string" && /^[0-9a-f]{8,40}$/.test(p.praca.k)) r.chaves[p.alunoId] = p.praca.k; });   // 🔐 a chave da mão secreta (nunca vai para o documento dos alunos)
       const antes = JSON.stringify(r.quem); r.quem = q;
       // quem saiu da praça: sai da espera e, se estava numa mesa, o colega vence
       Object.keys(r.espera).forEach(j => { if (!q[r.espera[j]]) delete r.espera[j]; });
       Object.values(estado.partidas).forEach(m => { if (!m.fim && (!q[m.a] || !q[m.b])) fecharMesa(m, q[m.a] ? m.a : m.b, "saiu"); });
+      Object.keys(r.gsala).forEach(j => { (r.gsala[j] || []).forEach(id => { if (!q[id]) tirarDasSalas(id); }); });
+      Object.values(estado.grupos || {}).forEach(g => { if (!g.fim) g.js.forEach(id => { if (!q[id] && !(g.fora || {})[id]) tirarDoGrupo(g, id, "saiu"); }); });
       return antes !== JSON.stringify(q);
     }
 
@@ -307,15 +358,19 @@
     async function ligada() { await carregar(); return estado.liga; }
     // 🎲 controles da praça (config/geral.praca, escolhidos no painel) e ações do professor
     async function praca(cfg) { await carregar(); const c = cfgPraca(cfg); if (JSON.stringify(c) === JSON.stringify(estado.pr.cfg)) return; estado.pr.cfg = c;
-      if (!c.liga) Object.values(estado.partidas).forEach(m => { if (!m.fim) fecharMesa(m, null, "encerrada"); });
+      if (!c.liga) { Object.values(estado.partidas).forEach(m => { if (!m.fim) fecharMesa(m, null, "encerrada"); }); Object.values(estado.grupos || {}).forEach(g => { if (!g.fim) fecharGrupo(g, [], "encerrada"); }); }
+      Object.keys(estado.pr.gsala).forEach(j => { if (!c.jogos[j]) { delete estado.pr.gsala[j]; delete estado.pr.gsalaEm[j]; } });
       Object.keys(estado.pr.espera).forEach(j => { if (!c.jogos[j]) delete estado.pr.espera[j]; });
       await publicar(); if (c.liga) ligarRelogio(); }
-    async function encerrar(pid) { await carregar(); Object.values(estado.partidas).forEach(m => { if (!m.fim && (!pid || m.id === pid)) fecharMesa(m, null, "encerrada"); }); await publicar(); }
+    async function encerrar(pid) { await carregar(); Object.values(estado.partidas).forEach(m => { if (!m.fim && (!pid || m.id === pid)) fecharMesa(m, null, "encerrada"); });
+      Object.values(estado.grupos || {}).forEach(g => { if (!g.fim && (!pid || g.id === pid)) fecharGrupo(g, [], "encerrada"); }); await publicar(); }
     async function tirarDaFila(id) { await carregar(); Object.keys(estado.pr.espera).forEach(j => { if (estado.pr.espera[j] === id) delete estado.pr.espera[j]; }); await publicar(); }
     // 🏁 na largada, as mesas de quem estava na sala de espera acabam sozinhas (+ os pontos de "jogou até o fim" para os dois)
     async function largada() { await carregar(); let n = 0; Object.values(estado.partidas).forEach(m => { const q = estado.pr.quem; if (!m.fim && (q[m.a] || {}).onde !== "jogos" && (q[m.b] || {}).onde !== "jogos") { fecharMesa(m, null, "largada"); n++; } });
-      Object.keys(estado.pr.espera).forEach(j => { if ((estado.pr.quem[estado.pr.espera[j]] || {}).onde !== "jogos") delete estado.pr.espera[j]; }); if (n) await publicar(); }
-    const mesas = () => estado ? Object.values(estado.partidas) : [];
+      Object.keys(estado.pr.espera).forEach(j => { if ((estado.pr.quem[estado.pr.espera[j]] || {}).onde !== "jogos") delete estado.pr.espera[j]; });
+      Object.values(estado.grupos || {}).forEach(g => { if (!g.fim && g.js.every(id => (estado.pr.quem[id] || {}).onde !== "jogos")) { fecharGrupo(g, [], "largada"); n++; } });
+      Object.keys(estado.pr.gsala).forEach(j => { estado.pr.gsala[j].filter(id => (estado.pr.quem[id] || {}).onde !== "jogos").forEach(tirarDasSalas); }); if (n) await publicar(); }
+    const mesas = () => estado ? Object.values(estado.partidas).concat(Object.values(estado.grupos || {})) : [];
     const parar = () => { clearInterval(relogio); relogio = null; };
     return { processar, ligar, ligada, meta, danca, lobby, praca, encerrar, tirarDaFila, largada, mesas, parar, _tick: tick };
   }

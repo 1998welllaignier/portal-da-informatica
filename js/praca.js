@@ -15,6 +15,7 @@
     { id: "ppt", nome: "Pedra, papel e tesoura", da: "de Pedra, papel e tesoura", no: "em Pedra, papel e tesoura", ic: "✊✋✌️", dur: "⚡ 1 min", tipo: ["rapido", "contra"], como: [["🤫", "Os dois escolhem <b>ao mesmo tempo</b>, em segredo: ninguém vê a escolha do outro antes."], ["✊✌️", "✊ Pedra quebra ✌️ tesoura · ✌️ tesoura corta ✋ papel · ✋ papel embrulha ✊ pedra."], ["🏆", "Ganha quem vencer mais rodadas: a melhor de 3 (ou de 5)."]] }
   ].concat(Object.values(P.mesasJogos || {}).map(j => j.mesa));   // 🃏 memória, ⚫ damas e 🚢 batalha naval (js/mesas-jogos.js, 08/12/2026) + 🤝 os cooperativos (js/mesas-coop.js, 09/12/2026)
   const MJ = P.mesasJogos || {};
+  const GRP = P.mesasGrupo || {}, GRUPOS = Object.values(GRP).map(j => j.mesa);   // 🪑🪑 Mesa grande (js/mesas-grupo.js, 09/12/2026)
   const ABAS = [["banco", "🌳 Banquinho", "sozinho"], ["mesinhas", "🪑 Mesinhas", "em dupla"], ["grande", "🪑🪑 Mesa grande", "grupo de 2 a 4"], ["coreto", "🎪 Coreto", "a turma toda"]];
   const FILTROS = [["todos", "Todos"], ["rapido", "⚡ Rápidos"], ["longo", "⏳ Longos"], ["contra", "⚔️ Contra"], ["juntos", "🤝 Juntos"]];
   const PPT = { pedra: "✊", papel: "✋", tesoura: "✌️" }, PPT_N = { pedra: "Pedra", papel: "Papel", tesoura: "Tesoura" };
@@ -43,7 +44,9 @@
     cheiaOn();
     // 🔌 o servidor (painel do professor) só existe na aula: sem ele, as mesas ficam fechadas
     const T = J.entrar({ turma: ctx.turma, ids: ctx.ids, nomes: ctx.nomes, onEvento: (e, meu) => { try { evento(e, meu); } catch (x) { console.warn("praça", x); } }, onEstado: x => { st = x; try { pintar(); } catch (e) { console.warn("praça", e); } } });
-    const presenca = () => T.praca({ st: dnd ? "dnd" : "livre", onde: ctx.onde === "jogos" ? "jogos" : "espera" });
+    // 🔐 chave secreta desta tela (Mesa grande): só vai no documento do próprio aluno; a mão do dominó chega cifrada com ela
+    const chave = (() => { if (!GRP._c) return ""; const k = "praca:chave:" + eu + ":" + P.nuvem.hoje(); let v = ""; try { v = sessionStorage.getItem(k) || ""; } catch (e) {} if (!/^[0-9a-f]{8,40}$/.test(v)) { v = GRP._c.novaChave(); try { sessionStorage.setItem(k, v); } catch (e) {} } return v; })();
+    const presenca = () => T.praca(Object.assign({ st: dnd ? "dnd" : "livre", onde: ctx.onde === "jogos" ? "jogos" : "espera" }, chave ? { k: chave } : {}));
     presenca();
     const cfg = () => J.cfgPraca(st.praca && st.praca.cfg);
     const servidorOn = () => !!(st.hoje && st.praca && P.relogio.agora() - (st.praca.vivoEm || 0) < 150000);
@@ -53,7 +56,9 @@
     const ativaDe = id => Object.values(st.partidas || {}).find(m => !m.fim && (m.a === id || m.b === id));
     const esperaDe = id => Object.keys((st.praca && st.praca.espera) || {}).find(j => st.praca.espera[j] === id);
     const avSvg = (av, s, corpo) => P.avatar ? P.avatar.svg(av || P.avatar.PADRAO, s, !corpo) : "🙂";
-    const mesaDef = id => MESAS.find(x => x.id === id);
+    const mesaDef = id => MESAS.find(x => x.id === id) || GRUPOS.find(x => x.id === id);
+    const minhaGrupo = () => Object.values(st.grupos || {}).filter(g => g.js.includes(eu)).sort((a, b) => b.em - a.em)[0] || null;
+    let grupoVisto = null, escG = null; const fimVistoG = {};
     const pontosTx = () => { const [v, e, f] = J.PONTOS[cfg().pts] || J.PONTOS["532"]; return v ? `🏆 venceu <b>+${v}</b> · 🤝 empate <b>+${e}</b> para os dois · 💪 perdeu, mas jogou até o fim <b>+${f}</b>` : "🎈 Hoje as mesas são <b>só por diversão</b> (não valem pontos)."; };
     // 🤝 jogos de fazer juntos: o time ganha os mesmos pontos (09/12/2026)
     const pontosCoop = id => { const [v, e, f] = J.PONTOS[cfg().pts] || J.PONTOS["532"], G = MJ[id] || {}; return v ? `🤝 <b>vocês dois jogam do mesmo lado</b> e ganham os mesmos pontos: 🏆 ${G.meta || "missão cumprida"} <b>+${v}</b> para cada · 👍 chegaram à metade <b>+${e}</b> · 💪 jogaram até o fim <b>+${f}</b> (quem desiste ou sai no meio: 0)` : "🎈 Hoje as mesas são <b>só por diversão</b> (não valem pontos)."; };
@@ -63,10 +68,13 @@
     /* ---------------- desenho ---------------- */
     function pintar() {
       if (!vivo || !box.isConnected) return fechar();
+      const g = minhaGrupo();
+      if (g && ((!g.fim && !(g.fora || {})[eu]) || grupoVisto === g.id)) { aba = "grande"; return pintarGrupo(g); }
       const m = minhaMesa();
       if (m && (!m.fim || mesaVista === m.id)) { if (aba === "banco") trocarAba("mesinhas", true); return pintarMesa(m); }
       if (aba === "banco") return;   // a biblioteca de jogos sozinho já está montada
-      if (aba === "grande" || aba === "coreto") return pintarEmBreve();
+      if (aba === "grande") return pintarGrande();
+      if (aba === "coreto") return pintarEmBreve();
       pintarMesinhas();
     }
     function cabAbas() {
@@ -79,6 +87,68 @@
       if (k === "banco") { corpo.innerHTML = cabAbas() + `<div class="pr-banco"><p class="pr-banco-tx">🌳 <b>Banquinho:</b> jogos para jogar sozinho e bater o seu recorde.</p><div class="pr-banco-box painel"></div></div>`; ligarAbas();
         const b = corpo.querySelector(".pr-banco-box"); if (P.jogosEspera && ctx.jogosOpts) pararBanco = P.jogosEspera.abrir(b, ctx.jogosOpts); else b.innerHTML = `<p>Os jogos de sozinho ficam na 🎮 Sala de jogos.</p>`; return; }
       if (!quieto) pintar();
+    }
+    /* ---------------- 🪑🪑 Mesa grande (2 a 4 colegas) ---------------- */
+    function pintarGrande() {
+      const c = cfg(), ok = aberta(), gs = (st.praca && st.praca.gsala) || {}, lista = GRUPOS.filter(x => c.jogos[x.id] !== false), q = quem();
+      if (!escG || !lista.find(x => x.id === escG)) escG = lista[0] ? lista[0].id : null;
+      const md = escG && mesaDef(escG), sent = (escG && gs[escG]) || [], euSent = sent.includes(eu), [pv, pe, pf] = J.PONTOS[c.pts] || J.PONTOS["532"];
+      const pessoa = id => q.find(x => x.id === id) || { n: "colega" }, ativas = Object.values(st.grupos || {}).filter(g => !g.fim);
+      const fechada = !ok ? `<div class="pr-fechada">🪑 <b>As mesas estão fechadas agora.</b> Elas abrem na hora da aula, quando o professor libera.</div>` : "";
+      corpo.innerHTML = cabAbas() + `<div class="pr-mesinhas pr-grande"><div class="pr-esq">${fechada}
+        <div class="pr-grade">${lista.map(x => { const n = (gs[x.id] || []).length, jog = ativas.filter(g => g.jogo === x.id).length;
+          return `<button type="button" class="pr-mesa${escG === x.id ? " on" : ""}" data-g="${x.id}"><span class="pr-tampo"><span class="pr-mic">${x.icTx || x.ic}</span><b>${esc(x.nome)}</b>
+            <span class="pr-tags"><i class="pr-selo lar">${x.dur}</i><i class="pr-selo azul">👥 ${x.min} a ${x.max}</i></span></span><span class="pr-lug">${jog ? `<i class="ocup">🪑 ${jog} jogando</i>` : ""}<i class="vago">${n ? `🪑 ${n} de ${x.max} sentados` : "🟢 mesa vazia"}</i></span></button>`; }).join("")}
+          <div class="pr-mesa breve" aria-disabled="true"><span class="pr-tampo"><span class="pr-mic">🎲</span><b>Ludo</b><span class="pr-tags"><i class="pr-selo roxo">em breve</i></span></span></div></div>
+        ${md ? `<div class="pr-escolha"><div><h3>${md.icTx || md.ic} Mesa grande ${esc(md.da)}</h3>
+          <p>De <b>${md.min} a ${md.max}</b> colegas. Sente e espere: a partida começa sozinha quando a mesa enche, ou ${c.gAuto || 45} segundos depois de ter ${md.min} sentados. Quem está sentado também pode tocar em ▶️ <b>Começar agora</b>.</p>
+          <div class="gm-cadeiras">${Array.from({ length: md.max }, (_, i) => { const id = sent[i]; return `<div class="gm-cad${id ? " ocupada" : ""}"><span class="pr-av">${id ? avSvg(pessoa(id).av, 54) : "🪑"}</span><small>${id ? esc(id === eu ? "você" : pessoa(id).n) : "lugar vago"}</small></div>`; }).join("")}</div>
+          <p class="pr-regras"><b>Como ganhar pontos:</b> ${pv ? `🏆 quem vence <b>+${pv}</b> · 🤝 empate na frente <b>+${pe}</b> para cada · 💪 quem jogou até o fim <b>+${pf}</b> (quem sai no meio: 0)` : "🎈 Hoje as mesas são <b>só por diversão</b> (não valem pontos)."}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</p>
+          <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
+          <div class="pr-bts">${euSent ? `<p class="pr-aguardo">⏳ Você está sentado. ${sent.length < md.min ? "Esperando mais um colega…" : `Já são ${sent.length}!`}</p>
+            <button type="button" class="btn btn-ok gm-comeca" ${sent.length >= md.min ? "" : "disabled"}>▶️ Começar agora (${sent.length} jogador${sent.length === 1 ? "" : "es"})</button><button type="button" class="btn btn-sec pr-levantar">✕ Levantar</button>`
+            : `<button type="button" class="btn btn-ok gm-sentar" ${ok && sent.length < md.max ? "" : "disabled"}>🪑 Sentar na mesa ${esc(md.da)}</button>`}</div></div>` : `<p class="pr-vazio">Nenhuma mesa grande aberta hoje.</p>`}</div>
+        <div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed" aria-live="polite"></div></div></div>`;
+      ligarAbas(); repintarFeed();
+      corpo.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { escG = b.dataset.g; pintar(); if (cfg().tutorial === "auto" && !tutVisto(escG)) tutorial(escG); });
+      const cm = corpo.querySelector(".pr-como"); if (cm) cm.onclick = () => tutorial(cm.dataset.como);
+      const sn = corpo.querySelector(".gm-sentar"); if (sn) sn.onclick = () => { if (!aberta()) return; T.enviar("fila", { jogo: escG }); sn.disabled = true; sn.textContent = "⏳ Sentando…"; };
+      const co = corpo.querySelector(".gm-comeca"); if (co) co.onclick = () => { T.enviar("comeca", { jogo: escG }); co.disabled = true; co.textContent = "⏳ Começando…"; };
+      const lv = corpo.querySelector(".pr-levantar"); if (lv) lv.onclick = () => { T.enviar("sai", { dados: { o: "fila" } }); lv.disabled = true; };
+    }
+    function pintarGrupo(g) {
+      const G = GRP[g.jogo], md = G.mesa, c = cfg(), nome = id => g.ns[g.js.indexOf(id)] || "", av = id => ((quem().find(x => x.id === id) || {}).av) || null;
+      const falta = g.prazo ? Math.max(0, Math.ceil((g.prazo - P.relogio.agora()) / 1000)) : 0;
+      let mao = [], semChave = false;
+      if (!g.fim && g.cm && g.cm[eu] && chave) { const t = GRP._c.decifrar(g.cm[eu], chave, g.id + ":" + g.v); mao = t && t !== "-" ? t.split(".") : []; if (mao.some(x => !/^[0-6]-[0-6]$/.test(x))) { mao = []; semChave = true; } }
+      else if (!g.fim) semChave = true;
+      const u = { eu, esc, nome, mao, semChave, mem: memo[g.id] = memo[g.id] || {}, enviar: mv => T.enviar("jogada", { jogo: g.jogo, dados: { pid: g.id, m: mv } }), repintar: () => { if (vivo && corpo.querySelector(".pr-grupo")) pintar(); } };
+      const faixa = g.fim ? "" : g.vez === eu ? `👉 <b>SUA VEZ!</b> Jogue uma peça que encaixe <span class="pr-tempo">⏱️ ${falta} s</span>` : `⏳ Vez de <b>${esc(nome(g.vez))}</b>: está pensando na jogada… <span class="pr-tempo">⏱️ ${falta} s</span>`;
+      const pulou = g.pulou && !g.fim ? `<p class="pr-pulou">⏭ ${g.pulou === eu ? "Você perdeu a vez" : esc(nome(g.pulou)) + " perdeu a vez"} (o tempo acabou).</p>` : "";
+      if (!g.fim) grupoVisto = g.id;
+      corpo.innerHTML = `<div class="pr-partida pr-grupo j-${g.jogo}">
+        <div class="pr-mtopo"><b>${md.icTx || md.ic} Mesa grande ${esc(md.da)}</b><span class="pr-mtopo-n">${g.ns.map(esc).join(" · ")}</span><button type="button" class="btn btn-sec btn-peq pr-como2">❓ Como joga</button>${g.fim ? "" : `<button type="button" class="btn btn-sec btn-peq pr-desistir">🏳️ Sair da partida</button>`}</div>
+        ${faixa ? `<p class="pr-faixa${g.vez === eu ? " minha" : ""}">${faixa}</p>` : ""}${pulou}
+        <div class="gm-jogs">${g.js.map(id => `<div class="gm-jog${id === g.vez && !g.fim ? " vez" : ""}${(g.fora || {})[id] ? " fora" : ""}"><span class="pr-av">${avSvg(av(id), 50)}</span><b>${esc(nome(id))}${id === eu ? " (você)" : ""}</b><small>${(g.fora || {})[id] ? "saiu da mesa" : `🖐️ ${(g.nmao || {})[id] || 0} peça${(g.nmao || {})[id] === 1 ? "" : "s"}`}</small></div>`).join("")}</div>
+        <div class="pr-tab-mesa">${G.tela(g, u)}</div></div>`;
+      if (G.ligar && !g.fim) G.ligar(corpo, g, u);
+      corpo.querySelector(".pr-como2").onclick = () => tutorial(g.jogo);
+      const ds = corpo.querySelector(".pr-desistir"); if (ds) ds.onclick = () => dobro(ds, "🏳️ Sair? Você fica sem os pontos. Toque de novo", () => T.enviar("sai", { dados: { o: "mesa" } }));
+      if (!g.fim && fimVistoG.abriu !== g.id) { fimVistoG.abriu = g.id; sobre.innerHTML = ""; tutAberto = null; if (c.tutorial === "auto" && !tutVisto(g.jogo)) tutorial(g.jogo); }
+      if (g.fim && !fimVistoG[g.id]) mostrarFimG(g);
+    }
+    function mostrarFimG(g) {
+      fimVistoG[g.id] = 1; const f = g.fim, G = GRP[g.jogo], nome = id => g.ns[g.js.indexOf(id)] || "", meus = (f.pts || {})[eu] || 0, ven = f.ven || [], nomes = ven.map(nome).map(esc).join(" e ");
+      const tit = f.mot === "encerrada" ? ["⏹", "O professor encerrou esta mesa."] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : (g.fora || {})[eu] ? ["🏳️", "Você saiu da partida"]
+        : ven.includes(eu) ? (ven.length > 1 ? ["🤝", "EMPATE NA FRENTE!"] : ["🏆", "VOCÊ VENCEU!"]) : ["💪", `Desta vez, ${nomes} venceu!`];
+      const sub = f.mot === "bateu" ? `${ven.includes(eu) ? "Você bateu" : nomes + " bateu"}: jogou a última peça!` : f.mot === "trancou" ? `O jogo <b>trancou</b>: ninguém conseguia jogar. Venceu quem tinha menos pontos na mão: ${g.js.filter(id => (g.ptsMao || {})[id] != null).map(id => `${esc(nome(id))} ${g.ptsMao[id]}`).join(" · ")}.` : f.mot === "saiu" || f.mot === "ausente" || f.mot === "desistiu" ? "Os outros colegas saíram da mesa." : "";
+      sobre.innerHTML = `<div class="pr-veu"></div><div class="pr-fim" role="dialog" aria-label="Fim da partida"><p class="pr-fim-ic">${tit[0]}</p><h2>${tit[1]}</h2>${sub ? `<p class="pr-fim-sub">${sub}</p>` : ""}
+        ${meus ? `<p class="pr-pts">⭐ +${meus}</p>` : (J.PONTOS[cfg().pts] || [0])[0] ? `<p class="pr-fim-sub">Sem pontos desta vez.</p>` : ""}
+        <div class="pr-sabia"><span>💡</span><p><b>Você sabia?</b> ${G.sabia}</p></div>
+        <div class="pr-fim-bts">${["encerrada", "largada"].includes(f.mot) ? "" : `<button type="button" class="btn gm-denovo">🪑 Jogar de novo</button>`}<button type="button" class="btn btn-sec pr-outra">🎮 Outra mesa</button></div></div>`;
+      const voltar = () => { sobre.innerHTML = ""; grupoVisto = null; aba = "grande"; pintar(); };
+      const dn = sobre.querySelector(".gm-denovo"); if (dn) dn.onclick = () => { escG = g.jogo; voltar(); if (aberta()) T.enviar("fila", { jogo: g.jogo }); };
+      sobre.querySelector(".pr-outra").onclick = voltar;
     }
     function pintarEmBreve() {
       const g = aba === "grande";
@@ -226,6 +296,8 @@
         if (ativaDe(eu)) return T.enviar("recusa", { para: e.de, jogo: e.jogo });
         mostrarConvite(e); return; }
       if (e.ac === "recusa" && e.para === eu && jogo) { if (aguardo && aguardo.id === e.de) aguardo = null; feed(`🙂 <b>${esc(e.nome || "O colega")}</b> não pode agora. Tente outro colega!`); pintar(); return; }
+      if (e.ac === "ginicio") { if ((dd.js || []).includes(eu)) { aguardo = null; tirarConvite(); } else feed(`🪑🪑 <b>${esc(e.nome || "")}</b> começaram uma partida ${esc((jogo || {}).da || "")}`); return; }
+      if (e.ac === "gfim") { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".gm-jogs") || corpo); if (dd.res) feed(`🏆 ${esc(dd.res)}!`); return; }
       if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); } else feedSentou(e.nome || "", dd.nb || ""); return; }
       if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
       if (e.ac === "pfim" && jogo && dd.coop) { if (dd.res) feed(`${dd.nivel === 2 ? "🏆" : "🤝"} <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> ${esc(dd.res)}${dd.nivel === 2 ? "!" : ""}`); return; }   // 🤝 cooperativo: o time aparece junto
@@ -245,7 +317,7 @@
     }
 
     // ⏱️ o relógio na tela anda sozinho (o tempo de verdade é o do servidor)
-    const iv = setInterval(() => { if (!box.isConnected) return fechar(); const t = corpo.querySelector(".pr-tempo"), m = minhaMesa(); if (t && m && m.prazo && !m.fim) { const r = Math.max(0, Math.ceil((m.prazo - P.relogio.agora()) / 1000)); t.textContent = "⏱️ " + r + " s"; t.classList.toggle("pouco", r <= 5); } }, 500);
+    const iv = setInterval(() => { if (!box.isConnected) return fechar(); const t = corpo.querySelector(".pr-tempo"), gg = minhaGrupo(), m = gg && !gg.fim && grupoVisto === gg.id ? gg : minhaMesa(); if (t && m && m.prazo && !m.fim) { const r = Math.max(0, Math.ceil((m.prazo - P.relogio.agora()) / 1000)); t.textContent = "⏱️ " + r + " s"; t.classList.toggle("pouco", r <= 5); } }, 500);
     // confirmação sem janela por cima (uma janela tiraria a praça da tela cheia): o 1º toque pergunta, o 2º confirma
     function dobro(b, pergunta, acao) { if (b.dataset.certeza) { delete b.dataset.certeza; return acao(); } const antes = b.innerHTML; b.dataset.certeza = "1"; b.innerHTML = pergunta; b.classList.add("certeza");
       setTimeout(() => { if (b.isConnected && b.dataset.certeza) { delete b.dataset.certeza; b.innerHTML = antes; b.classList.remove("certeza"); } }, 4000); }
@@ -271,21 +343,26 @@
     let feito = new Set();
     const un = db.collection("config").doc("juntos_" + turma).onSnapshot(sn => { if (!box.isConnected) return un();
       const x = sn.exists ? sn.data() : {}, ok = x.dia === hoje, pr = ok ? x.praca || {} : {}, c = P.juntos.cfgPraca(pr.cfg), mesas = ok ? Object.values(x.partidas || {}) : [];
-      const ativas = mesas.filter(m => !m.fim).sort((a, b) => a.em - b.em).slice(0, 6);
+      const ativas = mesas.filter(m => !m.fim).sort((a, b) => a.em - b.em).slice(0, 6), grupos = ok ? Object.values(x.grupos || {}) : [], gAtivas = grupos.filter(g => !g.fim).slice(0, 3);
       box.querySelector(".pr-proj-n").textContent = ativas.length ? `${ativas.length} ${ativas.length === 1 ? "mesa jogando" : "mesas jogando"}` : "nenhuma mesa jogando agora";
       const mb = box.querySelector(".pr-proj-mesas");
       if (c.proj === "esconder") mb.innerHTML = `<p class="pr-vazio pr-grande">🙈 O professor escondeu as mesas do projetor.</p>`;
       else mb.innerHTML = ativas.length ? ativas.map(m => { const md = MESAS.find(z => z.id === m.jogo) || {}; return `<div class="pr-mesa pr-mini"><span class="pr-tampo"><i class="pr-selo ${md.coop ? "verde" : "roxo"}">${md.ic || ""} ${esc(md.nome || "")}</i><b>${esc(m.na)} ${md.coop ? "🤝" : "×"} ${esc(m.nb)}</b>${tab(m)}<small>${MJ[m.jogo] ? MJ[m.jogo].estado(m) + (m.vez ? " · " : "") : ""}${m.jogo === "ppt" ? `rodada ${m.rod}` : !m.vez ? "" : `vez de ${esc(m.vez === m.a ? m.na : m.nb)}`}</small></span></div>`; }).join("")
-        : `<p class="pr-vazio pr-grande">🪑 As mesas estão vazias. Quem vai ser o primeiro a sentar?</p>`;
+        : gAtivas.length ? "" : `<p class="pr-vazio pr-grande">🪑 As mesas estão vazias. Quem vai ser o primeiro a sentar?</p>`;
+      // 🪑🪑 mesas grandes ao vivo (Etapa 4)
+      if (c.proj !== "esconder" && gAtivas.length) mb.innerHTML += gAtivas.map(g => { const G = GRP[g.jogo]; if (!G) return ""; const md = G.mesa;
+        return `<div class="pr-mesa pr-mini gm-proj"><span class="pr-tampo"><i class="pr-selo lar">${md.icTx || md.ic} ${esc(md.nome)} · mesa grande</i><b>${g.ns.map(esc).join(" · ")}</b>${G.mini(g)}<small>${G.estado(g)}${g.vez ? ` · vez de ${esc(g.ns[g.js.indexOf(g.vez)] || "")}` : ""}</small></span></div>`; }).join("");
+      if (gAtivas.length) { const tg = `${gAtivas.length} mesa${gAtivas.length > 1 ? "s" : ""} grande${gAtivas.length > 1 ? "s" : ""}`; box.querySelector(".pr-proj-n").textContent = ativas.length ? box.querySelector(".pr-proj-n").textContent + " · " + tg : tg + " jogando"; }
       // 🏆 vitórias de hoje: do 1º ao último (padrão do professor, 29/11/2026), ou só os 3 primeiros, ou escondido
-      const vit = pr.vit || {}, jog = pr.jog || {}, nomes = {}; (pr.quem || []).forEach(q => { nomes[q.id] = q.n; }); mesas.forEach(m => { nomes[m.a] = nomes[m.a] || m.na; nomes[m.b] = nomes[m.b] || m.nb; });
+      const vit = pr.vit || {}, jog = pr.jog || {}, nomes = {}; (pr.quem || []).forEach(q => { nomes[q.id] = q.n; }); mesas.forEach(m => { nomes[m.a] = nomes[m.a] || m.na; nomes[m.b] = nomes[m.b] || m.nb; }); grupos.forEach(g => g.js.forEach((id, i) => { nomes[id] = nomes[id] || g.ns[i]; }));
       let rk = Object.keys(Object.assign({}, jog, vit)).filter(id => nomes[id]).map(id => [id, vit[id] || 0]).sort((a, b) => b[1] - a[1] || String(nomes[a[0]]).localeCompare(nomes[b[0]]));
       if (c.proj === "top3") rk = rk.slice(0, 3);
       const vb = box.querySelector(".pr-proj-vit");
       vb.hidden = c.proj === "esconder";
       vb.innerHTML = `<span class="pr-selo ama">🏆 Vitórias de hoje${c.proj === "top3" ? " · 3 primeiros" : ""}</span>${rk.length ? `<ol>${rk.map(([id, n], i) => `<li><span>${["🥇", "🥈", "🥉"][i] || (i + 1) + "º"}</span><b>${esc(nomes[id])}</b><i>${n}</i></li>`).join("")}</ol>` : `<p class="pr-vazio">Ainda ninguém jogou hoje.</p>`}`;
       // mural: as vitórias e os empates (nunca o nome de quem perdeu)
-      const ls = (x.eventos || []).filter(e => e.ac === "pfim" && (e.dados || {}).mot !== "encerrada" && (e.dados || {}).mot !== "largada" && (!(e.dados || {}).coop || (e.dados || {}).res)).slice(-4).reverse().map(e => { const md = MESAS.find(z => z.id === e.jogo) || {}, dd = e.dados || {};
+      const ls = (x.eventos || []).filter(e => (e.ac === "gfim" && (e.dados || {}).res) || e.ac === "pfim" && (e.dados || {}).mot !== "encerrada" && (e.dados || {}).mot !== "largada" && (!(e.dados || {}).coop || (e.dados || {}).res)).slice(-4).reverse().map(e => { const md = MESAS.find(z => z.id === e.jogo) || {}, dd = e.dados || {};
+        if (e.ac === "gfim") return `🏆 ${esc(dd.res)}!`;
         if (dd.coop) return `${dd.nivel === 2 ? "🏆" : "🤝"} <b>${esc(e.nome)}</b> e <b>${esc(dd.nb || "")}</b> ${esc(dd.res)}${dd.nivel === 2 ? "!" : ""}`;
         return (e.dados || {}).venc ? `🏆 <b>${esc(e.nome)}</b> venceu ${esc(md.no || "")}!` : `🤝 <b>${esc(e.nome)}</b> e <b>${esc((e.dados || {}).nb || "")}</b> empataram ${esc(md.no || "")}`; });
       box.querySelector(".pr-feed").innerHTML = ls.length ? ls.map(l => `<p>${l}</p>`).join("") : `<p class="pr-vazio">As vitórias aparecem aqui.</p>`;
@@ -294,5 +371,5 @@
     return () => { try { un(); } catch (e) {} };
   }
 
-  P.praca = { abrir, projetor, MESAS };
+  P.praca = { abrir, projetor, MESAS, GRUPOS };
 })();

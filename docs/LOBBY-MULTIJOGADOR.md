@@ -57,7 +57,15 @@ deixou a ordem a critério do Claude ("sigo o que você achar melhor").
 O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o professor; ao juntar, ele pode usar o mesmo fim cooperativo (recado em `docs/RECADOS.md`).
 
 ## Etapa 4: grupo e turma toda
-- Dominó e ludo.
+**Parte 1: 🪑🪑 Mesa grande + Dominó ✅ publicada em 09/12/2026, de madrugada (20261210a).**
+- **Mesa grande (2 a 4 colegas):** aba 🪑🪑 da praça. O aluno escolhe o jogo e toca em 🪑 Sentar; as cadeiras mostram quem já sentou. A partida começa quando a mesa enche (4), quando alguém sentado toca em ▶️ **Começar agora** (com 2 ou mais) ou sozinha depois de `gAuto` segundos com 2 sentados (⭐ 45). Fica em `config/juntos_<turma>.grupos` (as mesas de dupla, em `.partidas`, não mudaram) e as cadeiras em `.praca.gsala`.
+- **🀫 Dominó (regras de bar do Brasil, simplificadas):** 28 peças, 7 para cada; com 2 ou 3, o resto fica no **monte** e quem não tem peça que encaixe compra até encaixar (sem monte, passa); com 4, não tem monte. Começa quem tem a maior carroça. Vence quem **bate**; se ninguém consegue jogar, o jogo **tranca** e vence quem tem menos pontos na mão. O painel pode tirar a compra (`domCompra: "sem"`: as peças que sobram "dormem").
+- **🔐 Mão secreta:** o painel não pode escrever no documento do aluno e o documento da praça é lido por todos. Cada tela cria uma chave aleatória e manda só no próprio documento (`praca.k`); o painel cifra a mão de cada um com a chave dele (cifra de fluxo, `js/mesas-grupo.js`) e publica em `grupos.<id>.cm`. As mãos de verdade ficam em `prof/praca_<turma>`. O "Você sabia?" do fim conta isso ao aluno.
+- **Pontos:** quem vence +5 (empate na frente, +3 cada) e conta 1 vitória no projetor; quem jogou até o fim +2; quem sai no meio, 0. Se sobrar 1, ele vence. Tempo da vez e "perdeu a vez 3 vezes, sai" iguais às mesas de dupla.
+- **Código:** `js/mesas-grupo.js` (regras, cifra e desenho; modelo para o próximo jogo de grupo no topo); em `js/juntos.js`, o bloco "🪑🪑 Mesa grande" (`abrirGrupo`, `fecharGrupo`, `pedidoGrupo`, `tirarDoGrupo`); em `js/praca.js`, `pintarGrande`, `pintarGrupo`, `mostrarFimG` e o projetor. **Testes:** `node ferramentas/testar_mesas_grupo.js` e `roteiro-grupo.js`.
+
+**Falta da Etapa 4:**
+- Ludo.
 - Stop, forca (com o robô que desmonta), quiz da turma, desenhe e adivinhe (só figurinhas), torneio, chefão, mural, turma × turma e parceiro surpresa.
 
 ## Etapa 5: acabamento
