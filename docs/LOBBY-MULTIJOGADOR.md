@@ -99,8 +99,10 @@ O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o 
 - **⚔️ Copa das turmas (turma × turma):** as turmas da mesma série (sem Agregados, arquivadas e a 🧪 de teste) pela **média de pontos por aluno presente** no placar da aula; o 🏁 Finalizar grava `config/historico_<turma>.copa[dia] = { m, n }`. Aparece no lobby do aluno e no projetor da praça. Controles em 🎛️ Ajustes da aula: `copa` (⭐ ligada) e `copaJan` (última · ⭐ últimas 4 · todas as aulas).
 - **Testes:** `testar_coreto.js` (chefão e mural, com 1000 partidas aleatórias) e `roteiro-coreto-2.js`.
 
-**A Etapa 4 está completa.** Falta só a Etapa 5 (acabamento).
+**A Etapa 4 está completa.**
 
-## Etapa 5: acabamento
-- O guia dos tutoriais: o Byte por enquanto, e o professor quando houver um desenho dele aprovado a partir da foto. Ele recusou o pixel neon e os 3 pixels novos.
-- Revisão ortográfica, prints, regressão completa e publicação.
+## Etapa 5: acabamento ✅ (10/12/2026, noite; conversa ✨ Lobby: acabamento)
+- **🤖 Guia dos tutoriais = o Byte** (o professor só entra quando houver um desenho dele aprovado a partir da foto; ele recusou o pixel neon e os 3 pixels novos). O ❓ Como joga de **todos** os jogos da praça (mesinhas, mesa grande e coreto) mostra o Byte **desenhado** (o mesmo do 🤖 Byte: a Aventura, `P.pixelByte`, andando no lugar com os 2 quadros) com um balão de fala. ⭐ **Um passo por vez:** o passo da vez acende em amarelo com 👇 em cima, os já vistos ficam, os próximos esperam com “?”; bolinhas mostram o progresso; ◀ Voltar e Próximo ▶; o tempo da vez e “Entendi, bora jogar! ▶” só no último; ⏭ Pular e ✕ Fechar sempre. As colunas acompanham o número de passos (3 ou 4). No celular, só o passo da vez. Sem animação para quem pediu menos movimento no sistema.
+- **Controle** (gaveta 🎲): `tutGuia` = ⭐ `passo` (Byte, um passo por vez) · `juntos` (Byte, todos os passos de uma vez) · `sem` (só os passos). Continua valendo o `tutorial` (abre sozinho na 1ª vez ⭐ / só no botão).
+- **Revisão de português** de todos os textos dos jogos da praça e da sala de espera (`js/praca.js`, `coreto.js`, `mesas-*.js`, `juntos.js`, `copa.js`, `espera.js`, ~1050 textos), com o verificador `ferramentas/portugues/` e leitura atenta: “deixa ela” → “deixa-a”; “te chamar” → “chamar você”; “quando tiver 2” → “quando houver 2”; “a gente” → “você”; “não tem como” → “não há como”; frases do chefão mais claras; o aviso “o convite não chegou” sem “painel” para o aluno (a dica para o professor vai à parte); o aviso antigo “os cooperativos chegam na próxima atualização” virou “estão fechados agora”.
+- **Teste:** `roteiro-guia-byte.js` (19 conferências, com celular e os 3 modos do painel); `roteiro-praca.js` agora pula o tutorial pelo ⏭ Pular (o “Entendi” só aparece no último passo).

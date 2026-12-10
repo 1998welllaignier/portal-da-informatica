@@ -86,7 +86,7 @@
 
   /* ---------------- 💡 Você sabia? (fatos conferidos) ---------------- */
   const FATOS = [
-    ["🏋️", "O ENIAC, um dos primeiros computadores eletrônicos (Estados Unidos, 1946), pesava cerca de 27 toneladas e ocupava uma sala inteira. Hoje, um celular faz muito mais coisa e cabe no bolso.", "img/fotos/curiosidades/eniac.webp", "O ENIAC ocupava uma sala inteira, cheia de armários com fios e válvulas.", "Foto: Exército dos Estados Unidos · Wikimedia Commons · domínio público"],
+    ["🏋️", "O ENIAC, um dos primeiros computadores eletrônicos (Estados Unidos, 1946), pesava cerca de 27 toneladas e ocupava uma sala inteira. Hoje, um celular faz muito mais coisas e cabe no bolso.", "img/fotos/curiosidades/eniac.webp", "O ENIAC ocupava uma sala inteira, cheia de armários com fios e válvulas.", "Foto: Exército dos Estados Unidos · Wikimedia Commons · domínio público"],
     ["🦋", "Por que um erro de programa se chama “bug” (inseto, em inglês)? Em 1947, a equipe da cientista Grace Hopper achou uma mariposa presa dentro do computador Harvard Mark II e colou o inseto no caderno de anotações.", "img/fotos/curiosidades/bug.webp", "A página do caderno com a mariposa colada. Em inglês, está escrito: “primeiro caso de bug (inseto) encontrado de verdade”.", "Foto: Naval Surface Warfare Center, Dahlgren (EUA) · Wikimedia Commons · domínio público"],
     ["⌨️", "O teclado QWERTY tem esse nome por causa das 6 primeiras letras da fileira de cima. Esse jeito de arrumar as letras foi criado para as máquinas de escrever, no século 19.", "img/fotos/curiosidades/qwerty.webp", "Máquina de escrever Remington Nº 1 (1873 a 1878): olhe a segunda fileira de teclas, Q W E R T Y.", "Foto: Daderot · Wikimedia Commons · CC0"],
     ["🖱️", "O primeiro mouse, inventado por Douglas Engelbart nos anos 1960, era uma caixinha de madeira com duas rodinhas embaixo.", "img/fotos/curiosidades/mouse.webp", "O primeiro mouse: uma caixinha de madeira com um botão vermelho e um fio.", "Foto: SRI International · Wikimedia Commons · licença CC BY-SA 3.0"],
@@ -101,7 +101,7 @@
     ["🌊", "Quase toda a internet que vai de um continente para outro passa por cabos no fundo do mar, e não por satélites.", "img/fotos/cabo-submarino-praia-crozet.webp", "Um cabo submarino chegando à praia: daqui, ele segue pelo fundo do mar.", "Foto: CTBTO Preparatory Commission · Wikimedia Commons · licença CC BY 2.0"],
     ["⌨️", "A barra de espaço é a maior tecla do teclado, porque é a mais usada: aparece entre todas as palavras."],
     ["💾", "O ícone de “Salvar” de muitos programas é um disquete, um jeito antigo de guardar arquivos que cabia na mão e guardava só 1,44 MB.", "img/fotos/curiosidades/disquete.webp", "Três disquetes de tamanhos diferentes. O menor (azul) guardava só 1,44 MB.", "Foto: George Chernilevsky · Wikimedia Commons · domínio público"],
-    ["🤖", "Inteligência artificial aprende com exemplos: para reconhecer gatos, ela vê muitas e muitas fotos de gatos. Mas ela também erra, por isso a gente sempre confere."]
+    ["🤖", "Inteligência artificial aprende com exemplos: para reconhecer gatos, ela vê muitas e muitas fotos de gatos. Mas ela também erra, por isso é bom sempre conferir o que ela diz."]
   ];
 
   /* ---------------- 🎮 jogos de aquecimento ---------------- */
@@ -155,7 +155,7 @@
         const arq = area.querySelector(".es-arq"); let pego = false;
         const soltar = alvo => { const b = alvo && alvo.closest && alvo.closest(".es-pasta"); if (!b) return;
           if (b.dataset.p === cert) { b.classList.add("ok"); arq.classList.add("dentro"); rod(); if (!acertou(b)) setTimeout(() => box.isConnected && montar(), 450); rod(); }
-          else { b.classList.add("erro"); setTimeout(() => b.classList.remove("erro"), 450); P.toast && P.toast(`Não é aí: arquivo ${ext} vai em outra pasta.`); } };
+          else { b.classList.add("erro"); setTimeout(() => b.classList.remove("erro"), 450); P.toast && P.toast(`Não é essa: arquivo ${ext} vai para outra pasta.`); } };
         area.querySelectorAll(".es-pasta").forEach(b => b.onclick = () => { if (pego) { pego = false; arq.classList.remove("pego"); soltar(b); } });
         arq.onpointerdown = e => { if (e.button) return; e.preventDefault(); const r = arq.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; let andou = false;
           const mv = ev => { if (!andou && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return; andou = true; arq.classList.add("arrastando");
@@ -584,7 +584,8 @@
       ["gAuto", "🪑🪑 Mesa grande começa sozinha", [[30, "30 s depois de ter 2"], [45, "45 s depois de ter 2"], [90, "90 s depois de ter 2"]]],
       ["calma", "🛡️ Anti-bagunça", [["calmo", "Mais calmo"], ["normal", "Normal"], ["solto", "Mais solto"]]],
       ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
-      ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]]];
+      ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]],
+      ["tutGuia", "🤖 Guia do tutorial", [["passo", "Byte, um passo por vez"], ["juntos", "Byte, todos os passos juntos"], ["sem", "Sem o guia (só os passos)"]]]];
     const gavetasPraca = () => { if (!carteiro || !P.juntos || !P.praca) return ""; const c = pracaCfg(), pd = P.juntos.CFG_PADRAO, M = P.praca.MESAS;
       const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
       const nAt = carteiro.mesas().filter(m => !m.fim).length;

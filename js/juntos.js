@@ -48,7 +48,7 @@
   // pontos de cada fim (venceu · empate · jogou até o fim), escolhidos no painel
   const PONTOS = { "532": [5, 3, 2], "1053": [10, 5, 3], "0": [0, 0, 0] };
   // 🤝 nível de cada cooperativo (fácil · normal ⭐ · difícil; o que cada nível muda está em js/mesas-coop.js)
-  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: Object.keys(JOGOS).reduce((o, k) => { o[k] = true; return o; }, {}), tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal",
+  const CFG_PADRAO = { liga: true, onde: "ambos", jogos: Object.keys(JOGOS).reduce((o, k) => { o[k] = true; return o; }, {}), tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", tutGuia: "passo", calma: "normal",
     coopCifra: "normal", coopQuiz: "normal", coopRev: "normal", coopPix: "normal", domCompra: "com", gAuto: 45, ludoPeoes: 2, ludoSai: "16", ludoTempo: 8,
     crConta: 30, crQuiz: "normal", crTempo: 20, crForca: "2", crVoto: 12, crStopR: 2, crStopT: 90, crStopC: 30, crDesR: "5", crDesT: 60, crTorM: "3", crTorT: 15, crChefe: "normal", crChefeF: "normal", surpresa: true, crMural: "3" };   // 🎪 coreto (10/12/2026)
   // 🪑🪑 Mesa grande (Etapa 4, 09/12/2026): os jogos de 2 a 4 (js/mesas-grupo.js) ligam e desligam na mesma lista de mesas

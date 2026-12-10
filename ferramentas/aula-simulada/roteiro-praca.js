@@ -65,10 +65,10 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   for (const p of [a0, a1]) { const o = p.locator(".pr-outra"); if (await o.count()) await o.click(); }
   await espera(1500);
   // 5) fila: "sentar e esperar" + o outro senta (Lig 4)
-  await a2.locator('.pr-mesa[data-m="lig4"]').click(); await espera(300); if (await a2.locator(".pr-tut").count()) await a2.locator(".pr-tut-ok").click();
+  await a2.locator('.pr-mesa[data-m="lig4"]').click(); await espera(300); if (await a2.locator(".pr-tut").count()) await a2.locator(".pr-tut-pula").click();
   await a2.locator(".pr-sentar").click(); await espera(4500);
   conf(/esperando/.test(await a0.locator('.pr-mesa[data-m="lig4"]').innerText()), "fila: a mesa do Lig 4 mostra quem está esperando");
-  await a0.locator('.pr-mesa[data-m="lig4"]').click(); await espera(300); if (await a0.locator(".pr-tut").count()) await a0.locator(".pr-tut-ok").click();
+  await a0.locator('.pr-mesa[data-m="lig4"]').click(); await espera(300); if (await a0.locator(".pr-tut").count()) await a0.locator(".pr-tut-pula").click();
   await a0.locator(".pr-sentar").click(); await espera(4500);
   conf(await a0.locator(".pr-lig4").count() === 1 && await a2.locator(".pr-lig4").count() === 1, "🪑 sentar com quem esperava: começa o Lig 4");
   for (const p of [a0, a2]) if (await p.locator(".pr-tut").count()) await p.locator(".pr-tut-pula").click();

@@ -207,15 +207,15 @@
           <div class="pr-grade">${lista.map(x => { const jog = mesas.filter(m => m.jogo === x.id).length, quemE = esp[x.id];
             return `<button type="button" class="pr-mesa${escolhida === x.id ? " on" : ""}" data-m="${x.id}"><span class="pr-tampo"><span class="pr-mic">${x.ic}</span><b>${esc(x.nome)}</b>
               <span class="pr-tags"><i class="pr-selo ${x.tipo.includes("rapido") ? "azul" : "lar"}">${x.dur}</i><i class="pr-selo ${x.coop ? "verde" : "roxo"}">${x.coop ? "🤝 juntos" : "⚔️ " + (x.id === "ppt" ? "melhor de " + (c.ppt === 5 ? 5 : 3) : "contra")}</i></span></span>
-              <span class="pr-lug">${jog ? `<i class="ocup">🪑 ${jog} jogando</i>` : ""}${quemE && quemE !== eu ? `<i class="vago">⏳ ${esc(nomeQ(quemE))} esperando</i>` : quemE === eu ? `<i class="vago">⏳ você está esperando</i>` : `<i class="vago">🟢 lugar vago</i>`}</span></button>`; }).join("") || `<p class="pr-vazio">${filtro === "juntos" ? "🤝 Os jogos de fazer <b>juntos</b> (cooperativos) chegam na próxima atualização da praça." : "Nenhuma mesa desse tipo aberta hoje."}</p>`}</div>
+              <span class="pr-lug">${jog ? `<i class="ocup">🪑 ${jog} jogando</i>` : ""}${quemE && quemE !== eu ? `<i class="vago">⏳ ${esc(nomeQ(quemE))} esperando</i>` : quemE === eu ? `<i class="vago">⏳ você está esperando</i>` : `<i class="vago">🟢 lugar vago</i>`}</span></button>`; }).join("") || `<p class="pr-vazio">${filtro === "juntos" ? "🤝 Os jogos de fazer <b>juntos</b> (cooperativos) estão fechados agora." : "Nenhuma mesa desse tipo aberta hoje."}</p>`}</div>
           ${md ? `<div class="pr-escolha"><div><h3>${md.ic} Mesa ${esc(md.da)}</h3>
             <p>${eS && eS !== eu ? `🪑 <b>Sente com ${esc(nomeQ(eS))}</b>, que já está esperando, ou chame um colega livre da lista.` : eS === eu ? `⏳ <b>Você está esperando um parceiro.</b> Quem tocar em "Sentar" nesta mesa joga com você.` : `Chame um colega <b>livre</b> da lista ou espere sentado: o primeiro que chegar joga com você.`}</p>
-            <p class="pr-regras"><b>Como ganhar pontos:</b> ${md.coop ? pontosCoop(md.id) : pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem cheio nas ${J.limPraca(cfg()).pares} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>${md.tutTempo || `⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.`}</p>
+            <p class="pr-regras"><b>Como ganhar pontos:</b> ${md.coop ? pontosCoop(md.id) : pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem inteiros nas ${J.limPraca(cfg()).pares} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>${md.tutTempo || `⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.`}</p>
             <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
             <div class="pr-bts">${aguardo ? `<p class="pr-aguardo">📨 Esperando ${esc(aguardo.n)} responder…</p>` : ""}
               ${eS && eS !== eu ? `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar com ${esc(nomeQ(eS))}</button>` : eS === eu ? `<button type="button" class="btn btn-sec pr-levantar">✕ Parar de esperar</button>` : `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🪑 Sentar e esperar um parceiro</button>`}
               <button type="button" class="btn pr-chamar" ${ok && alvo && !aguardo ? "" : "disabled"}>📨 ${alvo ? "Chamar " + esc((colegas.find(x => x.id === alvo) || {}).n || "") : "Chamar um colega"}</button>
-              ${alvo ? "" : `<p class="pr-passos">👉 <b>Para jogar com um colega:</b> 1️⃣ escolha a mesa · 2️⃣ toque no <b>nome de um colega livre</b> na lista ao lado · 3️⃣ toque em <b>📨 Chamar</b> e espere ele aceitar.</p>`}</div></div>` : ""}
+              ${alvo ? "" : `<p class="pr-passos">👉 <b>Para jogar com um colega:</b> 1️⃣ escolha a mesa · 2️⃣ toque no <b>nome de um colega livre</b> na lista ao lado · 3️⃣ toque em <b>📨 Chamar</b> e espere o colega aceitar.</p>`}</div></div>` : ""}
         </div>
         <aside class="pr-col"><span class="pr-selo roxo">Colegas na praça · ${colegas.length}</span>
           <div class="pr-lista">${colegas.length ? colegas.map(x => `<button type="button" class="pr-cl${alvo === x.id ? " sel" : ""}" data-c="${esc(x.id)}" ${x.s === "livre" ? "" : "disabled"}><span class="pr-av">${avSvg(x.av, 46)}</span><b>${esc(x.n)}</b><span class="pr-st ${corSt[x.s][0]}">${esc(x.txt)}</span></button>`).join("") : `<p class="pr-vazio">Ninguém mais na praça ainda. Chame os colegas! 😉</p>`}</div>
@@ -235,7 +235,7 @@
         // 📡 P21 (04/12/2026): quem leva o convite é o painel do professor (o "servidor"); se ele parou de responder há mais de 1 min,
         //    o convite não chega — avisa logo, em vez de deixar "Esperando…" sem explicação
         const semServ = () => P.relogio.agora() - ((st.praca && st.praca.vivoEm) || 0) > 65000;
-        const msgServ = `📡 O convite não chegou até <b>${esc(c.n)}</b>: o computador do professor não está levando os jogos agora (ele precisa deixar o painel na aba 🎤 Aula). Avise o professor e tente de novo.`;
+        const msgServ = `📡 O convite não chegou até <b>${esc(c.n)}</b>: os jogos com os colegas estão parados no computador do professor agora. Avise o professor e tente de novo. <small>(Professor: deixe o painel aberto na aba 🎤 Aula.)</small>`;
         if (semServ()) setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(msgServ); pintar(); } }, 8000);
         setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(semServ() ? msgServ : `⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.limPraca(cfg()).conv + 2000); alvo = null; pintar(); };
       // 🎁 parceiro surpresa (10/12/2026): sorteia um colega livre (de preferência um com quem ainda não jogou hoje) e um jogo de fazer juntos
@@ -246,7 +246,7 @@
         T.enviar("convite", { para: cl.id, jogo: jg.id, dados: { sur: 1 } }); aguardo = { id: cl.id, n: cl.n, jogo: jg.id };
         feed(`🎁 <b>Parceiro surpresa:</b> o sorteio escolheu <b>${esc(cl.n)}</b> para a mesa ${esc(jg.da)}${novos.length ? "" : " (você já jogou com todos os colegas livres hoje, então este não vale o +1 extra)"}. Esperando a resposta…`);
         setTimeout(() => { if (aguardo && aguardo.id === cl.id) { aguardo = null; feed(`⏳ <b>${esc(cl.n)}</b> não respondeu a tempo. Sorteie de novo!`); pintar(); } }, J.limPraca(cfg()).conv + 2000); alvo = null; pintar(); };
-      const dd = corpo.querySelector(".pr-dnd"); dd.onclick = () => { dnd = !dnd; presenca(); P.toast && P.toast(dnd ? "🔕 Ninguém vai te chamar agora. Você ainda pode chamar e sentar nas mesas." : "🔔 Os colegas podem te chamar de novo."); pintar(); };
+      const dd = corpo.querySelector(".pr-dnd"); dd.onclick = () => { dnd = !dnd; presenca(); P.toast && P.toast(dnd ? "🔕 Ninguém vai chamar você agora. Você ainda pode chamar e sentar nas mesas." : "🔔 Os colegas podem chamar você de novo."); pintar(); };
     }
 
     /* ---------------- 🪑 a mesa (partida) ---------------- */
@@ -311,17 +311,38 @@
       sobre.querySelector(".pr-outra").onclick = voltar;
       sobre.querySelector(".pr-outro").onclick = () => { escolhida = m.jogo; voltar(); };
     }
+    /* ❓ tutorial com o guia 🤖 Byte (Etapa 5 do lobby, 10/12/2026): o Byte desenhado (o mesmo do 🤖 Byte: a Aventura, js/pixel-byte.js)
+       apresenta os passos um por vez e aponta para o passo da vez; ⏭ Pular sempre à mão. Controle `tutGuia` na gaveta 🎲:
+       "passo" ⭐ (um passo por vez) · "juntos" (todos de uma vez, com o Byte) · "sem" (só os passos, sem o guia). */
+    function byteGuia() { const pb = P.pixelByte; if (!pb) return `<span class="pr-guia-emo" aria-hidden="true">🤖</span>`;
+      return `<span class="pr-guia-byte" aria-hidden="true"><span class="pr-guia-f1">${pb.svg("byte", 5)}</span><span class="pr-guia-f2">${pb.svg("byte2", 5)}</span></span>`; }
     function tutorial(j) {
       const md = mesaDef(j); if (!md || tutAberto) return; tutAberto = j; marcarTut(j);
+      const c = cfg(), modo = ["passo", "juntos", "sem"].includes(c.tutGuia) ? c.tutGuia : "passo", n = md.como.length;
+      const tempoTx = md.tutTempo ? md.tutTempo + ` Quem deixar o tempo acabar ${J.limPraca(c).aus} vezes seguidas sai da mesa.` : `⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez. Jogou antes? Passa na hora para o colega. Se o tempo acabar, você <b>perde a vez</b>; perdeu ${J.limPraca(c).aus} vezes seguidas, sai da mesa.`;
+      const ola = `Oi! Eu sou o <b>Byte</b>. São só ${n} passos.${c.tutorial === "auto" ? " <small>(Eu apareço sozinho só na 1ª vez; depois, fico no botão ❓ Como joga.)</small>" : ""}`;
       const div = document.createElement("div"); div.className = "pr-tut-wrap";
-      div.innerHTML = `<div class="pr-veu"></div><div class="pr-tut" role="dialog" aria-label="Como joga"><div class="pr-tut-topo"><h2>❓ Como joga: ${esc(md.nome)}</h2><button type="button" class="btn btn-sec btn-peq pr-tut-x">✕ Fechar</button></div>
-        <div class="pr-byte"><span>🤖</span><p>Oi! Eu sou o Byte. São só 3 passos. ${cfg().tutorial === "auto" ? "(Eu apareço sozinho só na 1ª vez; depois, fico no botão ❓ Como joga.)" : ""}</p></div>
-        <div class="pr-passos">${md.como.map(([ic, tx]) => `<div class="pr-passo"><span>${ic}</span><p>${tx}</p></div>`).join("")}</div>
-        <p class="pr-tut-tempo">${md.tutTempo ? md.tutTempo + ` Quem deixar o tempo acabar ${J.limPraca(cfg()).aus} vezes seguidas sai da mesa.` : `⏱️ Você tem <b>${cfg().tempo} segundos</b> na sua vez. Jogou antes? Passa na hora para o colega. Se o tempo acabar, você <b>perde a vez</b>; perdeu ${J.limPraca(cfg()).aus} vezes seguidas, sai da mesa.`}</p>
-        <div class="pr-tut-bts"><button type="button" class="btn btn-sec pr-tut-pula">⏭ Pular</button><button type="button" class="btn btn-ok pr-tut-ok">Entendi, bora jogar! ▶</button></div></div>`;
+      div.innerHTML = `<div class="pr-veu"></div><div class="pr-tut pr-tut-${modo}" role="dialog" aria-label="Como joga"><div class="pr-tut-topo"><h2>❓ Como joga: ${esc(md.nome)}</h2><button type="button" class="btn btn-sec btn-peq pr-tut-x">✕ Fechar</button></div>
+        ${modo === "sem" ? "" : `<div class="pr-guia">${byteGuia()}<p class="pr-guia-fala" aria-live="polite">${ola}</p></div>`}
+        ${modo === "passo" ? `<p class="pr-tut-pontos" aria-hidden="true">${md.como.map((_, i) => `<i data-i="${i}"></i>`).join("")}</p>` : ""}
+        <div class="pr-passos" style="--n:${n}">${md.como.map(([ic, tx], i) => `<div class="pr-passo" data-i="${i}"><b class="pr-passo-n">${i + 1}</b><span>${ic}</span><p>${tx}</p></div>`).join("")}</div>
+        <p class="pr-tut-tempo">${tempoTx}</p>
+        <div class="pr-tut-bts"><button type="button" class="btn btn-sec pr-tut-pula">⏭ Pular</button>${modo === "passo" ? `<button type="button" class="btn btn-sec pr-tut-ant">◀ Voltar</button><button type="button" class="btn btn-ok pr-tut-prox">Próximo ▶</button>` : ""}<button type="button" class="btn btn-ok pr-tut-ok">Entendi, bora jogar! ▶</button></div></div>`;
       sobre.appendChild(div);
       const fecha = () => { div.remove(); tutAberto = null; };
       div.querySelectorAll(".pr-tut-x, .pr-tut-pula, .pr-tut-ok").forEach(b => b.onclick = fecha); div.querySelector(".pr-veu").onclick = fecha;
+      if (modo !== "passo") return;
+      // 👣 um passo por vez: o passo da vez acende, os já vistos ficam, os próximos esperam escondidos; o Byte fala o número do passo
+      let i = 0; const fala = div.querySelector(".pr-guia-fala"), ant = div.querySelector(".pr-tut-ant"), prox = div.querySelector(".pr-tut-prox"), ok = div.querySelector(".pr-tut-ok"), tempo = div.querySelector(".pr-tut-tempo");
+      const mostra = () => {
+        div.querySelectorAll(".pr-passo").forEach(el => { const k = +el.dataset.i; el.classList.toggle("vez", k === i); el.classList.toggle("visto", k < i); el.classList.toggle("depois", k > i); });
+        div.querySelectorAll(".pr-tut-pontos i").forEach(el => el.classList.toggle("on", +el.dataset.i <= i));
+        if (fala) fala.innerHTML = i === 0 ? ola : `<b>Passo ${i + 1} de ${n}.</b> ${i === n - 1 ? "É o último! Depois, é só jogar." : "Leu? Toque em <b>Próximo ▶</b>."}`;
+        const ult = i === n - 1; ant.hidden = i === 0; prox.hidden = ult; ok.hidden = !ult; tempo.hidden = !ult;
+        const vez = div.querySelector(".pr-passo.vez"); if (vez && vez.scrollIntoView) try { vez.scrollIntoView({ block: "nearest" }); } catch (e) {}
+      };
+      prox.onclick = () => { if (i < n - 1) { i++; mostra(); } }; ant.onclick = () => { if (i > 0) { i--; mostra(); } };
+      mostra();
     }
 
     /* ---------------- mural e convites ---------------- */

@@ -31,7 +31,7 @@
   const cifra = {
     coop: true, segredo: true, meta: "todas as mensagens chegaram certas",
     mesa: { id: "cifra", nome: "Mensagem secreta", da: "da Mensagem secreta", no: "na Mensagem secreta", ic: "🔐✉️", dur: "⏳ 4 min", tipo: ["longo", "juntos"], coop: true,
-      como: [["🔒✉️", "Vocês dois são <b>agentes secretos</b> do mesmo time. Um <b>cifra</b> a mensagem (deixa ela embaralhada) e o outro <b>decifra</b> (desembaralha). Depois, vocês trocam."],
+      como: [["🔒✉️", "Vocês dois são <b>agentes secretos</b> do mesmo time. Um <b>cifra</b> a mensagem (deixa-a embaralhada) e o outro <b>decifra</b> (desembaralha). Depois, vocês trocam."],
         ["🔑➡️", "A <b>chave</b> diz quantas casas cada letra anda no alfabeto. Com a chave 3, o A vira D e o B vira E. Depois do Z, volta para o começo: com a chave 3, o Z vira C. Para <b>decifrar</b>, ande as casas para <b>trás</b>."],
         ["🤝⭐", "A mensagem só chega certa se os <b>dois</b> acertarem. Cada mensagem certa é um ponto do time. O 🤖 robô ajuda a contar as casas!"]],
       tutTempo: "⏱️ Cada um tem um tempo para cifrar ou decifrar. Se o tempo acabar, a mensagem se perde e vocês passam para a próxima." },
@@ -69,7 +69,7 @@
         let why = "";
         if (x.perdeu) why = `⏱️ O tempo acabou para <b>${quemTx(u, x.perdeu)}</b>${x.orig ? `. A mensagem era <b>${x.orig}</b>.` : " antes de a mensagem sair."}`;
         else if (x.ok) why = `✅ <b>A mensagem chegou certinha!</b> ${quemTx(u, x.rem) === "você" ? "Você cifrou" : u.esc(u.nOutro) + " cifrou"} e ${quemTx(u, x.dest) === "você" ? "você decifrou" : u.esc(u.nOutro) + " decifrou"}.`;
-        else if (!x.cer) { const i = [...x.cif].findIndex((c, k) => c !== certo[k]); why = `❌ A cifra saiu com um erro: na ${i + 1}ª letra, o <b>${x.orig[i]}</b> andando ${x.ch} casa${x.ch > 1 ? "s" : ""} vira <b>${certo[i]}</b>, mas foi <b>${x.cif[i]}</b>. Com a cifra errada, não tem como decifrar certo!`; }
+        else if (!x.cer) { const i = [...x.cif].findIndex((c, k) => c !== certo[k]); why = `❌ A cifra saiu com um erro: na ${i + 1}ª letra, o <b>${x.orig[i]}</b> andando ${x.ch} casa${x.ch > 1 ? "s" : ""} vira <b>${certo[i]}</b>, mas foi <b>${x.cif[i]}</b>. Com a cifra errada, não há como decifrar certo!`; }
         else { const i = [...x.dec].findIndex((c, k) => c !== x.orig[k]); why = `❌ A cifra estava certa, mas a decifração errou a ${i + 1}ª letra: o <b>${x.cif[i]}</b> voltando ${x.ch} casa${x.ch > 1 ? "s" : ""} vira <b>${x.orig[i]}</b>, não <b>${x.dec[i]}</b>.`; }
         return `<div class="cf"><p class="cf-cab">${cifra.cabeca(m)}</p><div class="cf-ver${x.ok ? " ok" : " nao"}">${x.orig ? `<div class="cf-viagem"><div><small>Mensagem</small>${caixas(x.orig)}</div><span>🔒➡️</span><div><small>Cifrada (chave ${x.ch})</small>${caixas(x.cif || "?".repeat(x.orig.length))}</div><span>➡️🔓</span><div><small>Decifrada</small>${caixas(x.dec || "?".repeat(x.orig.length))}</div></div>` : ""}<p>${why}</p></div></div>`; }
       const eRem = m.rem === u.eu, minha = m.vez === u.eu;
@@ -206,7 +206,7 @@
   const revez = {
     coop: true, meta: "terminaram o texto antes do tempo",
     mesa: { id: "revez", nome: "Revezamento do teclado", da: "do Revezamento do teclado", no: "no Revezamento do teclado", ic: "🏃⌨️", dur: "⚡ 2 min", tipo: ["rapido", "juntos"], coop: true,
-      como: [["🏃🔁", "É uma corrida de <b>revezamento</b>: o time digita um texto juntos, <b>uma palavra cada um</b>. Terminou a sua? O bastão passa para o colega."],
+      como: [["🏃🔁", "É uma corrida de <b>revezamento</b>: vocês digitam um texto juntos, <b>uma palavra cada um</b>. Terminou a sua? O bastão passa para o colega."],
         ["⌨️↩️", "Digite a palavra <b>igualzinha</b>, com os acentos, e aperte <b>Enter</b>. Errou? Confira letra por letra e tente de novo. O 🤖 robô mostra como fazer o acento."],
         ["⏱️🏁", "O time tem um tempo para terminar o texto todo. Se a sua vez demorar demais, o colega <b>assume a palavra</b>!"]],
       tutTempo: "⏱️ Cada vez tem um tempo; se acabar, o bastão passa e o colega digita a mesma palavra. A corrida toda também tem um tempo." },

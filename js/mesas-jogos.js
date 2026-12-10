@@ -25,7 +25,7 @@
   const MEM_VER = 3500;   // quanto tempo as duas cartas diferentes ficam à mostra
   const memoria = {
     mesa: { id: "memoria", nome: "Jogo da memória", da: "do Jogo da memória", no: "no Jogo da memória", ic: "🃏", dur: "⏳ 5 min", tipo: ["longo", "contra"],
-      como: [["🃏👆", "Na sua vez, vire <b>2 cartas</b>, uma de cada vez."], ["🖱️ = 💬", "O par é a <b>peça</b> e <b>o que ela faz</b>. Ex.: 🖱️ Mouse e “Move a setinha e clica”."], ["🔁", "Achou o par? Ele é seu e você <b>joga de novo</b>. Não achou? Guarde na memória onde elas estão!"]] },
+      como: [["🃏👆", "Na sua vez, vire <b>2 cartas</b>, uma de cada vez."], ["🖱️ = 💬", "O par é a <b>peça</b> e <b>o que ela faz</b>. Ex.: 🖱️ Mouse e “Move a setinha e clica”."], ["🔁", "Achou o par? Ele é seu e você <b>joga de novo</b>. Não achou? Guarde na memória onde as cartas estão!"]] },
     sabia: "A <b>memória RAM</b> do computador guarda só o que está sendo usado agora e se esvazia quando ele é desligado. Quem guarda os seus arquivos mesmo sem energia é o <b>SSD</b> ou o <b>HD</b>.",
     novo(m, s) { const ks = embaralhar(Object.keys(PARES)).slice(0, 8); s.d = embaralhar(ks.flatMap(k => [k + ":a", k + ":b"]));
       m.tab = zeros(16); m.cart = Array(16).fill(""); m.ab = []; m.jn = 0; m.placar = { [m.a]: 0, [m.b]: 0 }; },
@@ -52,7 +52,7 @@
       const face = c => { const [k, f] = c.split(":"), p = PARES[k]; return f === "a" ? `<span class="mm-ic">${p[0]}</span><b>${p[1]}</b>` : `<span class="mm-tx">${p[2]}</span>`; };
       const pr = m.par && PARES[m.par.k];
       return `<div class="mm-tab">${m.tab.map((v, i) => { const c = v ? m.cart[i] : abertas[i]; return `<button type="button" class="mm-c${c ? " vir" : ""}${i === nova ? " nova" : ""}${v ? " d" + v : ""}${dif && abertas[i] ? " dif" : ""}" data-mv="${i}" ${!m.fim && m.vez === u.eu && !c ? "" : "disabled"} aria-label="carta ${i + 1}${c ? "" : ", virada para baixo"}">${c ? face(c) : `<span class="mm-v">?</span>`}</button>`; }).join("")}</div>
-        <p class="mj-rec" aria-live="polite">${pr ? `✅ ${m.par.de === u.eu ? "Par seu" : "Par de " + u.esc(u.nOutro)}: ${pr[0]} <b>${pr[1]}</b> = ${pr[2].toLowerCase()}` : dif && ver ? "❌ Não é par. Guarde onde elas estão!" : "O par é a peça e o que ela faz."}</p>`; },
+        <p class="mj-rec" aria-live="polite">${pr ? `✅ ${m.par.de === u.eu ? "Par seu" : "Par de " + u.esc(u.nOutro)}: ${pr[0]} <b>${pr[1]}</b> = ${pr[2].toLowerCase()}` : dif && ver ? "❌ Não é par. Guarde onde as cartas estão!" : "O par é a peça e o que ela faz."}</p>`; },
     mini: m => `<div class="mm-mini">${m.tab.map(v => `<i class="${v ? "d" + v : ""}"></i>`).join("")}</div>`
   };
 
