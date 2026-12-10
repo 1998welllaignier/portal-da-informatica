@@ -702,7 +702,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Antes de trocar, pergunte:</strong> 1) Ele ainda <strong>funciona</strong>? 2) Dá para <strong>consertar</strong>? 3) Eu <strong>preciso</strong> mesmo de um novo, ou só <strong>quero</strong>?"
+     "h": "<strong>Antes de trocar, pergunte:</strong> 1) Ele ainda <strong>funciona</strong>? 2) Dá para <strong>consertar</strong>? 3) Eu <strong>preciso</strong> mesmo de um novo, ou só <strong>quero</strong>? Aquilo de que você precisa de verdade é <strong>necessidade</strong>; o que você quer, mas não é necessário, é <strong>desejo</strong>."
     },
     {
      "t": "p",

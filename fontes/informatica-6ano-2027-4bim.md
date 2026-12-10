@@ -244,7 +244,7 @@ Muitos aparelhos são trocados **ainda funcionando**. Isso é a **obsolescência
 | 🔄 Por falta de atualização | O aparelho para de receber atualizações e alguns aplicativos deixam de funcionar |
 | 🔧 Por dificuldade de conserto | A peça é cara ou difícil de achar, e fica mais fácil comprar outro |
 
-**Antes de trocar, pergunte:** 1) Ele ainda **funciona**? 2) Dá para **consertar**? 3) Eu **preciso** mesmo de um novo, ou só **quero**?
+**Antes de trocar, pergunte:** 1) Ele ainda **funciona**? 2) Dá para **consertar**? 3) Eu **preciso** mesmo de um novo, ou só **quero**? Aquilo de que você precisa de verdade é **necessidade**; o que você quer, mas não é necessário, é **desejo**.
 **Para o aparelho durar mais:**
 | Cuidado | Por quê |
 | 🛡️ Capa e película | Protegem de quedas e arranhões |
