@@ -342,7 +342,7 @@ Os termos de uso (e a **política de privacidade**, que costuma vir junto) respo
 | 🔄 Mudanças | “Os termos podem mudar a qualquer momento; avisaremos por e-mail.” | O contrato pode mudar depois que você aceitou |
 
 **Quando o serviço é grátis, quem paga?** Muitas vezes, quem paga é a **propaganda**, e os seus **dados** ajudam a escolher que propaganda mostrar para você.
-A **LGPD** (Lei Geral de Proteção de Dados) dá direitos a você: **saber** quais dados a empresa tem, **corrigir** dados errados, **pedir para apagar** os dados e **retirar o consentimento** (desistir da autorização que deu). Para crianças de até 12 anos, a lei exige a autorização de pelo menos um dos **pais ou responsáveis**.
+A **LGPD** (Lei Geral de Proteção de Dados) dá direitos a você: **saber** quais dados a empresa tem, **corrigir** dados errados, **pedir para apagar** os dados e **retirar o consentimento** (desistir da autorização que deu). Para crianças (menores de 12 anos), a lei exige a autorização de pelo menos um dos **pais ou responsáveis**.
 **Antes de aceitar, faça 3 perguntas:** 1) Que dados ele pega? 2) Com quem ele compartilha? 3) Consigo apagar a minha conta?
 ### 📖 O que significa?
 - **Termos de uso** (ou termos de serviço): o **contrato** com as regras do aplicativo ou site, que você aceita ao clicar em “Aceito”. Onde se vê: na hora de criar a conta e no menu Configurações → Sobre.

@@ -163,7 +163,7 @@
       },
       atencao: [
         "Os termos do JogoMania e dos Jogos A e B são inventados, para treinar. Não peça aos alunos que entrem nos próprios aplicativos.",
-        "A LGPD protege de forma especial crianças e adolescentes; para crianças de até 12 anos, exige a autorização dos pais ou responsáveis.",
+        "A LGPD protege de forma especial crianças e adolescentes; para crianças (menores de 12 anos), exige a autorização de pelo menos um dos pais ou responsáveis.",
         "Ligue com a Missão 3 (dados pessoais e permissões): termos de uso é o “contrato” por trás das permissões."
       ],
       perguntas: [

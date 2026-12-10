@@ -89,7 +89,7 @@
         { p: "E se um cabo submarino quebrar?", r: "Os dados passam por outros cabos, mas a internet da região pode ficar mais lenta até o conserto, feito por navios especiais." },
         { p: "Tem cabo submarino perto de Curionópolis?", r: "Não: o Pará fica longe dos pontos de chegada; os dados vêm por cabos em terra até aqui." }
       ],
-      curiosidade: "A fibra óptica é um fio de vidro mais fino que um cabelo."
+      curiosidade: "A fibra óptica é um fio de vidro fino como um fio de cabelo."
     },
     m4: {
       datas: "BNCC EF08CO05 · datas pelo calendário da SEMED 2027",

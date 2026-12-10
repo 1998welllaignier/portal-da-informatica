@@ -328,8 +328,8 @@ PORTAL.registrarAtividades("informatica-8ano-4bim", {
           { p: "Se o aplicativo é grátis, como ele costuma ganhar dinheiro?", opcoes: ["Com propaganda, usando os meus dados para escolher os anúncios", "Ele nunca ganha dinheiro", "Cobrando da escola"], certo: 0, why: "Serviço grátis costuma ser pago com propaganda e dados." },
           { p: "Clicar em “Li e aceito” sem ler significa:", opcoes: ["Concordar com tudo o que está escrito, mesmo sem ter lido", "Não concordar com nada", "Que posso mudar as regras depois"], certo: 0, why: "É um contrato: o clique vale como concordância." },
           { p: "Chegou o aviso “Atualizamos nossos termos”. O que isso quer dizer?", opcoes: ["O contrato mudou; vale a pena ver o que mudou", "O aplicativo foi apagado", "Nada mudou"], certo: 0 },
-          { p: "Para uma criança de 10 anos criar uma conta, o que a LGPD exige?", opcoes: ["A autorização de pelo menos um dos pais ou responsáveis", "Nada, basta clicar em Aceito", "Que ela mostre o CPF"], certo: 0, why: "Para crianças de até 12 anos, a lei exige o consentimento dos pais ou responsáveis." }],
-        explicacao: "Grátis costuma ser pago com propaganda e dados; aceitar é concordar com o contrato; aviso de atualização = o contrato mudou; criança de até 12 anos precisa da autorização dos pais." }
+          { p: "Para uma criança de 10 anos criar uma conta, o que a LGPD exige?", opcoes: ["A autorização de pelo menos um dos pais ou responsáveis", "Nada, basta clicar em Aceito", "Que ela mostre o CPF"], certo: 0, why: "Para crianças (menores de 12 anos), a lei exige a autorização de pelo menos um dos pais ou responsáveis." }],
+        explicacao: "Grátis costuma ser pago com propaganda e dados; aceitar é concordar com o contrato; aviso de atualização = o contrato mudou; criança (menor de 12 anos) precisa da autorização dos pais." }
     ],
     desafio: [
       { tipo: "info", titulo: "Dois jogos, dois termos de uso",

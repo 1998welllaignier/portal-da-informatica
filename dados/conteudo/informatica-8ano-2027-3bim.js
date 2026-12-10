@@ -667,7 +667,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "A <strong>LGPD</strong> (Lei Geral de Proteção de Dados) dá direitos a você: <strong>saber</strong> quais dados a empresa tem, <strong>corrigir</strong> dados errados, <strong>pedir para apagar</strong> os dados e <strong>retirar o consentimento</strong> (desistir da autorização que deu). Para crianças de até 12 anos, a lei exige a autorização de pelo menos um dos <strong>pais ou responsáveis</strong>."
+     "h": "A <strong>LGPD</strong> (Lei Geral de Proteção de Dados) dá direitos a você: <strong>saber</strong> quais dados a empresa tem, <strong>corrigir</strong> dados errados, <strong>pedir para apagar</strong> os dados e <strong>retirar o consentimento</strong> (desistir da autorização que deu). Para crianças (menores de 12 anos), a lei exige a autorização de pelo menos um dos <strong>pais ou responsáveis</strong>."
     },
     {
      "t": "p",
