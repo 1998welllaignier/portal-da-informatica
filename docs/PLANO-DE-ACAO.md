@@ -16,7 +16,7 @@ Pedido dele: tirar do papel as funções do portal e o material de 2027, usando 
 | O quê | Pronto | Falta |
 |---|---|---|
 | Apostilas interativas 2027 (4 séries × 4 bimestres) | 128 de 128 missões, com 👣 Trilha, prova, recuperação e roteiro; `verificar_modelo.js`: 0 erro | revisão do professor; 53 respostas que o `verificar_autonomia.js` pede para conferir |
-| BNCC Computação | as 42 habilidades do 6º ao 9º têm missão; 128 de 128 missões com código no roteiro; ✅ **as 6 lacunas fechadas em 09/12** (6º b2 M5, 6º b4 M5, 8º b3 M2, 9º b3 M3 e M4, 9º b4 M3: apostila, trilha, atividades, roteiro e figurinhas) | conferir cada código com o texto oficial (em 30/11 dois códigos da aula de IA do 6º estavam trocados); ✅ provas com 2 questões do pedaço novo em cada uma das 6 missões (09/12) |
+| BNCC Computação | as 42 habilidades do 6º ao 9º têm missão; 128 de 128 missões com código no roteiro; ✅ **as 6 lacunas fechadas em 09/12** (6º b2 M5, 6º b4 M5, 8º b3 M2, 9º b3 M3 e M4, 9º b4 M3: apostila, trilha, atividades, roteiro e figurinhas) | ✅ código × texto oficial conferido nas 128 missões (08/12); ✅ provas com 2 questões do pedaço novo em cada uma das 6 missões (09/12) |
 | 🎬 Vídeos das missões | 5 no ar (6º 1º bim M1–M3; 7º 1º bim M1–M2) | 123. Há pasta com falas e cenas para 77 missões (1º e 2º bim inteiros e 13 do 3º), quase todas anteriores ao padrão de 30/11; 51 não têm nada |
 | 🎨 Cenas de abertura | 42 | 85 (+ 1 que fica só com a foto real); pausadas pelo professor |
 | 📘 Guia do professor 2027 | nenhum encontrado no repositório | 16 (um por série e bimestre) |
@@ -25,7 +25,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 
 **🛤️ Três trilhas em paralelo, sem dividir arquivos:**
 - **A · 🎬 Vídeos (🏭 Produção 2.0, computador de casa):** os 27 que faltam do 1º bimestre, na ordem da aula. Roteiros em lote → vozes em lote → montagem um a um com o verificador. Medir tempo e limite do primeiro antes de seguir.
-- **B · 📚 Materiais (nuvem):** por bimestre, do 1º ao 4º: código × texto oficial da BNCC, 53 respostas, português, fatos; depois os 16 guias. Gabarito de prova nunca vai para o repositório público. ✅ **Fontes e `dados/conteudo` iguais nas 114 apostilas desde 09/12/2026** (as 27 correções feitas à mão foram levadas para as `fontes/`): `gerar_conteudo.py` pode rodar sem medo. Corrija sempre na fonte e gere.
+- **B · 📚 Materiais (nuvem):** por bimestre, do 1º ao 4º: ~~código × texto oficial da BNCC~~ ✅ 08/12, **53 respostas (próximo)**, português, fatos; depois os 16 guias. Gabarito de prova nunca vai para o repositório público. ✅ **Fontes e `dados/conteudo` iguais nas 114 apostilas desde 09/12/2026** (as 27 correções feitas à mão foram levadas para as `fontes/`): `gerar_conteudo.py` pode rodar sem medo. Corrija sempre na fonte e gere.
 - **C · 🛠️ Portal (nuvem):** a 🛠️ Fila do portal, do item 3 em diante. Uma conversa só mexe no código.
 
 ### ⏳ Esperando o professor (decisões; nada disso anda sem o sim dele)
@@ -36,6 +36,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 5. 🔐 **Login dos alunos:** escolher o jeito (código OU data de nascimento; ver a seção 🔐 Login abaixo).
 6. 🎚️ **Ritmo do aluno × ritmo do professor:** as 3 decisões da proposta (seção 5, abaixo).
 7. 🎮 **Lobby:** o "pacote do lobby" (interações, jogos, categorias) e a proposta do ⌨️ treino de digitação (seção 🎮 abaixo).
+9. 👀 **Ver depois (pedido de 10/12):** os prints do 🌟 Modo Helena do 9º de 2027 e das 6 missões da BNCC; a lista está em `docs/TESTES-AO-VIVO.md`, junto com os testes ao vivo.
 8. 🔒 Contas: ativar a verificação em duas etapas da conta Google do portal; configurar junto o alerta de uso do Firebase.
 
 ### 🛠️ Fila do portal (o Claude faz nesta ordem; cada item nasce com controle no painel e passa pela regressão completa)
@@ -45,7 +46,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 4. 🔐 **Segurança** (seção 6 abaixo): limite de tentativas no login, cópia de segurança semanal, carregar mais rápido na sala, ~~script que sobe as versões `?v=` sozinho~~ ✅ 10/12 (`ferramentas/subir_versao.py`). O login novo entra depois da decisão do item 5 acima.
 5. 🗓️ **Editor de horários** em ⚙️ Configurar (os horários de 2027 mudam).
 6. ⌨️ Treino de digitação · 🃏 cartas colecionáveis · 🟨🟥 Árbitro · 🎮 Byte com a cara da JK (esperar as fotos).
-7. 🌟 Modo Helena (aprovar as telas) · 🎬 faixa "onde estou" na leitura guiada normal · 🎒 Agregados (3 decisões) · 🎨 cores novas do portal · 📋 aba "Plano" no painel (mostrar esta lista no celular).
+7. 🌟 Modo Helena: ✅ cartas do 9º de 2027 nos 4 bimestres (09/12); falta ele aprovar as telas e os prints · 🎬 faixa "onde estou" na leitura guiada normal · 🎒 Agregados (3 decisões) · 🎨 cores novas do portal · 📋 aba "Plano" no painel (mostrar esta lista no celular).
 
 ### 🎬 Fila de materiais e vídeos
 1. 🎙️ **Vídeos do 1º bimestre de 2027:** vozes e montagem, em lotes (lembretes: 18/01/2027 leva 1, 01/03/2027 leva 2; tabela na seção 🗓️ Material de 2027). Antes de cada vídeo: `docs/PADRAO-VIDEOS-2D.md` + `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe os efeitos; o professor não escolhe cena a cena).
