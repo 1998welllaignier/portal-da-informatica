@@ -381,7 +381,7 @@ Discordar é normal e até bom: é assim que as ideias melhoram. O importante é
 
 **Regras do debate:**
 | Regra | Como fazer |
-| 👂 Ouvir até o fim | Esperar o outro terminar antes de responder |
+| 👂 Ouvir até o fim | Esperar o outro terminar antes de responder: enquanto ele fala, você ouve até o fim (nada de interromper nem gritar mais alto) |
 | ✋ Esperar a vez | Um fala de cada vez |
 | 📚 Dar um motivo | Dizer **por que** pensa assim e, se puder, de onde veio a informação (a **fonte**) |
 | 🤝 Aceitar discordar | No fim, cada um pode continuar com a sua opinião, e tudo bem |

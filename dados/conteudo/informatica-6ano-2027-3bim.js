@@ -174,7 +174,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>A ordem importa:</strong> “mostrar ‘Bom dia’” e depois “mostrar ‘Tchau’” é diferente de “mostrar ‘Tchau’” e depois “mostrar ‘Bom dia’”."
+     "h": "<strong>A ordem importa:</strong> trocar a ordem muda o resultado. “mostrar ‘Bom dia’” e depois “mostrar ‘Tchau’” é diferente de “mostrar ‘Tchau’” e depois “mostrar ‘Bom dia’”. Na vida também: numa receita de bolo, pôr no forno antes de misturar os ingredientes pode estragar o resultado."
     },
     {
      "t": "p",

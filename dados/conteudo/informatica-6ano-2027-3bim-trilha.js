@@ -129,7 +129,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim-trilha", {
     },
     {
      "t": "p",
-     "h": "O computador lê os blocos <strong>de cima para baixo</strong>."
+     "h": "Os blocos para escolher ficam guardados nas <strong>gavetas</strong>."
+    },
+    {
+     "t": "p",
+     "h": "O computador lê os blocos <strong>de cima para baixo</strong>: o bloco de cima aparece <strong>primeiro</strong>, e o de baixo, por último."
     }
    ],
    "termos": [

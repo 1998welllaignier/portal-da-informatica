@@ -65,7 +65,7 @@ Um **programa** é um **algoritmo** escrito numa linguagem que o computador ente
 | 5 | Aperte **▶️ Rodar o programa** e veja a **📺 Tela do programa** |
 
 O computador lê os blocos **de cima para baixo**, um de cada vez, e faz **exatamente** o que eles mandam. Isso é a **sequência**.
-**A ordem importa:** “mostrar ‘Bom dia’” e depois “mostrar ‘Tchau’” é diferente de “mostrar ‘Tchau’” e depois “mostrar ‘Bom dia’”.
+**A ordem importa:** trocar a ordem muda o resultado. “mostrar ‘Bom dia’” e depois “mostrar ‘Tchau’” é diferente de “mostrar ‘Tchau’” e depois “mostrar ‘Bom dia’”. Na vida também: numa receita de bolo, pôr no forno antes de misturar os ingredientes pode estragar o resultado.
 **O bloco solto não roda:** se o bloco não estiver **encaixado** no programa, o computador não executa ele.
 ### 📖 O que significa?
 - **Programa**: algoritmo escrito numa linguagem que o computador entende.

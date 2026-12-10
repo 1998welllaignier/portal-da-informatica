@@ -304,7 +304,7 @@ Na Missão 4 você viu que a tecnologia muda o trabalho. A **inteligência artif
 ### 🌎 Onde eu uso isso?
 - No **vídeo seguinte** que aparece sozinho no aplicativo: é uma recomendação feita por IA.
 - No **corretor e nas sugestões do teclado** do celular, que adivinham a próxima palavra.
-- No **tradutor** e na **legenda automática** de vídeos.
+- No **tradutor** e na **legenda automática** de vídeos: a legenda ajuda pessoas com deficiência auditiva (surdez ou baixa audição) e também quem está num lugar barulhento ou sem fone.
 ### 🎯 Missão
 🟢 **Básico** — no portal: seja a IA e separe os e-mails (spam ou normal); coloque em ordem as etapas de como a IA aprende; diga o que usa IA e o que não usa; responda sobre viés e sobre o chatbot.
 🟡 **Desafio** — no portal: classifique os impactos da IA (👍 ajuda ou ⚠️ pede cuidado) e resolva os casos da cidade.

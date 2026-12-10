@@ -584,6 +584,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
       ["Pipa!Verde8Voa", "Lago#Sol55Peixe", "Bola?Azul29Gol"],
       [["123456", "Curta e só números."], ["bia2014", "Tem nome e data."], ["senha", "Curta e fácil demais."]],
       "Forte: comprida, misturada e sem nada pessoal."));
+  /* 🔎 conferida à mão (10/12/2026): Bola?Azul29Gol é aplicação da regra da tabela "Senha fraca × Senha forte" */
+  A.m3.desafio[A.m3.desafio.length - 1].autonomia = { ok: ["Pipa!Verde8Voa", "Lago#Sol55Peixe", "Bola?Azul29Gol"], onde: "💡 Para começar: tabela Senha fraca × Senha forte e a dica da frase-senha" };
   mais("m3", "turbo",
     msg("🚨 Pedido de código: o que fazer?", "📱 Mensagens", [["F", "✅ Faça"], ["N", "🚫 Não faça"]],
       "Chegou um código por SMS e alguém está pedindo. Para cada atitude, faça ou não faça?",

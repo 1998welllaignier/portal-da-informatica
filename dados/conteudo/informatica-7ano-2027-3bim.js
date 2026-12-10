@@ -1103,7 +1103,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
      "linhas": [
       [
        "👂 Ouvir até o fim",
-       "Esperar o outro terminar antes de responder"
+       "Esperar o outro terminar antes de responder: enquanto ele fala, você ouve até o fim (nada de interromper nem gritar mais alto)"
       ],
       [
        "✋ Esperar a vez",

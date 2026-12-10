@@ -982,7 +982,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     "itens": [
      "No <strong>vídeo seguinte</strong> que aparece sozinho no aplicativo: é uma recomendação feita por IA.",
      "No <strong>corretor e nas sugestões do teclado</strong> do celular, que adivinham a próxima palavra.",
-     "No <strong>tradutor</strong> e na <strong>legenda automática</strong> de vídeos."
+     "No <strong>tradutor</strong> e na <strong>legenda automática</strong> de vídeos: a legenda ajuda pessoas com deficiência auditiva (surdez ou baixa audição) e também quem está num lugar barulhento ou sem fone."
     ],
     "reflexao": ""
    },

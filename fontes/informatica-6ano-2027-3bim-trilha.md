@@ -35,7 +35,8 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 | 3 | **Encaixar** um bloco embaixo do outro |
 | 4 | Apertar **▶️ Rodar o programa** |
 
-O computador lê os blocos **de cima para baixo**.
+Os blocos para escolher ficam guardados nas **gavetas**.
+O computador lê os blocos **de cima para baixo**: o bloco de cima aparece **primeiro**, e o de baixo, por último.
 ### 📖 O que significa?
 - **Programa**: instruções que o computador segue.
 - **Bloco**: peça do programa.
