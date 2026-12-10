@@ -50,7 +50,7 @@
   // 🤝 nível de cada cooperativo (fácil · normal ⭐ · difícil; o que cada nível muda está em js/mesas-coop.js)
   const CFG_PADRAO = { liga: true, onde: "ambos", jogos: Object.keys(JOGOS).reduce((o, k) => { o[k] = true; return o; }, {}), tempo: 20, pts: "532", dupla: "metade", ppt: 3, proj: "todos", tutorial: "auto", calma: "normal",
     coopCifra: "normal", coopQuiz: "normal", coopRev: "normal", coopPix: "normal", domCompra: "com", gAuto: 45, ludoPeoes: 2, ludoSai: "16", ludoTempo: 8,
-    crConta: 30, crQuiz: "normal", crTempo: 20, crForca: "2", crVoto: 12, crStopR: 2, crStopT: 90, crStopC: 30, crDesR: "5", crDesT: 60, crTorM: "3", crTorT: 15 };   // 🎪 coreto (10/12/2026)
+    crConta: 30, crQuiz: "normal", crTempo: 20, crForca: "2", crVoto: 12, crStopR: 2, crStopT: 90, crStopC: 30, crDesR: "5", crDesT: 60, crTorM: "3", crTorT: 15, crChefe: "normal", crChefeF: "normal", surpresa: true, crMural: "3" };   // 🎪 coreto (10/12/2026)
   // 🪑🪑 Mesa grande (Etapa 4, 09/12/2026): os jogos de 2 a 4 (js/mesas-grupo.js) ligam e desligam na mesma lista de mesas
   const GR = P.mesasGrupo || {}; Object.keys(GR).forEach(k => { CFG_PADRAO.jogos[k] = true; });
   const cfgPraca = c => { const x = Object.assign({}, CFG_PADRAO, c || {}); x.jogos = Object.assign({}, CFG_PADRAO.jogos, (c || {}).jogos || {}); return x; };
@@ -144,8 +144,10 @@
       else if (!venc) { pts[m.a] = aj(pe); pts[m.b] = aj(pe); }
       else { const perd = venc === m.a ? m.b : m.a; pts[venc] = aj(pv); pts[perd] = mot === "desistiu" || mot === "ausente" || mot === "saiu" || mot === "atraso" ? 0 : aj(pf); }
       if (venc && !["encerrada", "largada"].includes(mot)) r.vit[venc] = (r.vit[venc] || 0) + 1;
+      // 🎁 parceiro surpresa: jogaram até o fim com um colega novo = +1 para cada (quem desistiu, saiu ou sumiu não ganha)
+      const bonus = m.sur && pv && !["encerrada", "largada", "desistiu", "ausente", "saiu", "atraso"].includes(mot) && !(coop && fica); if (bonus) { pts[m.a] += 1; pts[m.b] += 1; }
       [m.a, m.b].forEach(id => { r.jog[id] = (r.jog[id] || 0) + 1; }); r.pares[k] = ja + 1;
-      m.fim = { venc: venc || null, mot, pts, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === limPraca(r.cfg).pares, em: Date.now() }; m.vez = null; m.rev = {};
+      m.fim = { venc: venc || null, mot, pts, sur: bonus ? 1 : 0, meia, avisoMeia: r.cfg.dupla === "metade" && ja + 1 === limPraca(r.cfg).pares, em: Date.now() }; m.vez = null; m.rev = {};
       if (coop) { m.fim.coop = 1; m.fim.fica = fica; m.fim.nivel = niv; }
       if (MJ[m.jogo] && MJ[m.jogo].acabou) MJ[m.jogo].acabou(m, r.esc[m.id]);
       delete r.esc[m.id]; if (G && G.segredo) guardarSegredo();
@@ -268,13 +270,15 @@
         const ult = (r.convEm[de] || []).filter(t => Date.now() - t < 60000); if (ult.length >= limPraca(r.cfg).porMin) return true;   // 3 por minuto
         if ((r.rec[de + ">" + it.para] || 0) >= limPraca(r.cfg).rec) return true;          // disse "agora não" 2 vezes: não recebe mais deste colega hoje (sem aviso)
         r.convEm[de] = ult.concat(Date.now()); const id = String(it.id || novoId()).slice(0, 20);
-        r.conv[de] = { para: it.para, jogo, em: Date.now(), id };
-        evento({ ac: "convite", id, de, para: it.para, jogo, nome: nomeDe(de) }); return true;
+        // 🎁 parceiro surpresa (10/12/2026): o colega foi sorteado pela tela; vale o bônus só se os dois ainda não jogaram juntos hoje
+        const sur = !!((it.dados || {}).sur && r.cfg.surpresa !== false && !r.pares[par(de, it.para)]);
+        r.conv[de] = Object.assign({ para: it.para, jogo, em: Date.now(), id }, sur ? { sur: 1 } : {});
+        evento(Object.assign({ ac: "convite", id, de, para: it.para, jogo, nome: nomeDe(de) }, sur ? { dados: { sur: 1 } } : {})); return true;
       }
       if (it.ac === "aceita" && JOGOS[jogo]) {
         const c = r.conv[it.para]; if (!c || c.para !== de || c.jogo !== jogo || Date.now() - c.em > limPraca(r.cfg).conv + 3000) return true;
         if (!podeJogar(de) || !podeJogar(it.para) || ativa(de) || ativa(it.para) || !r.cfg.jogos[jogo]) { delete r.conv[it.para]; return true; }
-        abrirMesa(jogo, it.para, de); return true;
+        const mn = abrirMesa(jogo, it.para, de); if (c.sur && mn) mn.sur = 1; return true;
       }
       if (it.ac === "recusa" && JOGOS[jogo]) {
         const c = r.conv[it.para]; if (c && c.para === de) { delete r.conv[it.para]; r.rec[it.para + ">" + de] = (r.rec[it.para + ">" + de] || 0) + 1; }

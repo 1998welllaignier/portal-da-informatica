@@ -55,14 +55,14 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   await G1.screenshot({ path: DIR + "/desenhe-resposta.png" }); await proj.screenshot({ path: DIR + "/desenhe-projetor-resposta.png" });
   // 2ª rodada: o desenhista não escolhe; a tela dele escolhe sozinha faltando 2,5 s e ele fica sabendo qual é
   conf(await ate(async () => { const x = await jogo(); return x.r === 1 && x.fase === "esc" && x.des !== d1; }, 12000), "2ª rodada: outro desenhista");
-  g = await jogo(); const d2 = g.des, D2 = pag(d2);
+  g = await jogo(); const d2 = g.des, D2 = pag(d2), antes2 = g.pl[d2] || 0;
   conf(await ate(async () => (await jogo()).fase === "des", 15000), "o desenhista não escolheu: a tela dele escolheu sozinha antes do tempo acabar");
   g = await jogo(); const w2 = (((await segredo()).esc || {})[g.id] || {}).w;
   conf(typeof w2 === "number" && await ate(async () => (await D2.locator(".dz-secreta").innerText()).includes(g.ops[w2])), "…e ele vê qual palavra foi");
   await D2.locator(".dz-fig").first().click(); await D2.locator('.dz-casa[data-c="0"]').click();
   await ate(async () => (await jogo()).qd !== "--".repeat(24));
   for (const id of g.js.filter(id => id !== d2)) await ate(async () => { const bt = pag(id).locator(`.dz-op[data-g="${w2}"]:not([disabled])`); if (await bt.count()) { await bt.click(); return true; } return false; });
-  conf(await ate(async () => (await jogo()).fase === "ver") && (await jogo()).pl[d2] === 2, "todos acertaram: +2 para o desenhista");
+  conf(await ate(async () => (await jogo()).fase === "ver") && (await jogo()).pl[d2] === antes2 + 2, "todos acertaram: +2 para o desenhista");
   // 3ª rodada (3 desenhistas, painel): passa direto e acaba
   conf(await ate(async () => (await jogo()).r === 2, 12000), "3ª rodada");
   g = await jogo(); const D3 = pag(g.des); await ate(async () => await D3.locator(".dz-op[data-w]").count() === 6); await D3.locator('.dz-op[data-w="0"]').click();

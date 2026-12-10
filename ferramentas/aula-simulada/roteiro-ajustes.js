@@ -23,7 +23,7 @@ const contas = pg => pg.evaluate(async () => { const P = window.PORTAL, A = "inf
   const c0 = await contas(a0); R.c0 = c0; C.padraoPlacar = c0.xp === c0.esperado.hoje; C.padraoVisto = c0.limiar === 0.7 && c0.limiarTrilha === 0.5; C.padraoTol = c0.noHor === true && c0.noHor20 === false;
   // 2) o professor mexe em tudo, tocando nos botões
   const pr = await T.professor(b, "#/painel/ajustes"); await pr.waitForSelector("#aj-box .es-gav"); await T.fecharJanelas(pr);
-  C.gavetas = await pr.locator("#aj-box .es-gav").count() === 11; C.tudoNoPadrao = /Tudo no padrão/.test(await pr.locator("#aj-box").innerText()) && await pr.locator("#aj-padrao").isDisabled();
+  C.gavetas = await pr.locator("#aj-box .es-gav").count() === 12;   // 10/12/2026: + ⚔️ Copa das turmas C.tudoNoPadrao = /Tudo no padrão/.test(await pr.locator("#aj-box").innerText()) && await pr.locator("#aj-padrao").isDisabled();
   await pr.screenshot({ path: "/tmp/aj-fechado.png" });
   const abre = g => pr.locator(`#aj-box [data-g="${g}"]>summary`).click(), poe = async (k, v) => { await pr.locator(`[data-aj="${k}"][data-v='${JSON.stringify(v)}']`).click(); await esp(350); };
   await abre("espera"); await poe("jogoPt", 10); C.gavetaFicaAberta = await pr.locator('[data-g="espera"]').evaluate(x => x.open); await poe("avatarPt", 20);

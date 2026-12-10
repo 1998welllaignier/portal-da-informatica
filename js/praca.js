@@ -219,6 +219,7 @@
         </div>
         <aside class="pr-col"><span class="pr-selo roxo">Colegas na praça · ${colegas.length}</span>
           <div class="pr-lista">${colegas.length ? colegas.map(x => `<button type="button" class="pr-cl${alvo === x.id ? " sel" : ""}" data-c="${esc(x.id)}" ${x.s === "livre" ? "" : "disabled"}><span class="pr-av">${avSvg(x.av, 46)}</span><b>${esc(x.n)}</b><span class="pr-st ${corSt[x.s][0]}">${esc(x.txt)}</span></button>`).join("") : `<p class="pr-vazio">Ninguém mais na praça ainda. Chame os colegas! 😉</p>`}</div>
+          ${c.surpresa !== false ? `<button type="button" class="btn pr-surpresa" ${ok && !aguardo && colegas.some(x => x.s === "livre") ? "" : "disabled"} title="O portal sorteia um colega livre (de preferência um com quem você ainda não jogou hoje) e um jogo de fazer juntos">🎁 Parceiro surpresa <small>+1 ⭐ extra para cada um</small></button>` : ""}
           <button type="button" class="pr-dnd${dnd ? " on" : ""}">${dnd ? "🔔 Quero receber convites de novo" : "🔕 Não quero convites agora"}</button></aside>
         <div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed" aria-live="polite"></div></div></div>`;
       ligarAbas(); repintarFeed();
@@ -237,6 +238,14 @@
         const msgServ = `📡 O convite não chegou até <b>${esc(c.n)}</b>: o computador do professor não está levando os jogos agora (ele precisa deixar o painel na aba 🎤 Aula). Avise o professor e tente de novo.`;
         if (semServ()) setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(msgServ); pintar(); } }, 8000);
         setTimeout(() => { if (aguardo && aguardo.id === c.id) { aguardo = null; feed(semServ() ? msgServ : `⏳ <b>${esc(c.n)}</b> não respondeu a tempo. Tente outro colega!`); pintar(); } }, J.limPraca(cfg()).conv + 2000); alvo = null; pintar(); };
+      // 🎁 parceiro surpresa (10/12/2026): sorteia um colega livre (de preferência um com quem ainda não jogou hoje) e um jogo de fazer juntos
+      const su = corpo.querySelector(".pr-surpresa"); if (su) su.onclick = () => { if (!aberta() || aguardo) return; const pares = ((st.praca || {})._p || {}).pares || {}, livres = colegas.filter(x => x.s === "livre");
+        const novos = livres.filter(x => !pares[[eu, x.id].sort().join("+")]), lc = novos.length ? novos : livres; if (!lc.length) return;
+        const jogos = MESAS.filter(x => c.jogos[x.id] && x.coop), jl = jogos.length ? jogos : MESAS.filter(x => c.jogos[x.id]); if (!jl.length) return;
+        const cl = lc[Math.floor(Math.random() * lc.length)], jg = jl[Math.floor(Math.random() * jl.length)];
+        T.enviar("convite", { para: cl.id, jogo: jg.id, dados: { sur: 1 } }); aguardo = { id: cl.id, n: cl.n, jogo: jg.id };
+        feed(`🎁 <b>Parceiro surpresa:</b> o sorteio escolheu <b>${esc(cl.n)}</b> para a mesa ${esc(jg.da)}${novos.length ? "" : " (você já jogou com todos os colegas livres hoje, então este não vale o +1 extra)"}. Esperando a resposta…`);
+        setTimeout(() => { if (aguardo && aguardo.id === cl.id) { aguardo = null; feed(`⏳ <b>${esc(cl.n)}</b> não respondeu a tempo. Sorteie de novo!`); pintar(); } }, J.limPraca(cfg()).conv + 2000); alvo = null; pintar(); };
       const dd = corpo.querySelector(".pr-dnd"); dd.onclick = () => { dnd = !dnd; presenca(); P.toast && P.toast(dnd ? "🔕 Ninguém vai te chamar agora. Você ainda pode chamar e sentar nas mesas." : "🔔 Os colegas podem te chamar de novo."); pintar(); };
     }
 
@@ -292,7 +301,7 @@
         : f.mot === "saiu" ? (ganhei ? `${esc(nOutro)} saiu da praça.` : "Você saiu da praça no meio da partida.") : f.mot === "empate" ? "O tabuleiro encheu e ninguém fez linha." : "";
       const k = Object.keys(SABIA), sj = SABIA[m.jogo] || (MJ[m.jogo] || {}).sabia, sab = sj && Math.random() < .5 ? sj : SABIA.rede;
       sobre.innerHTML = `<div class="pr-veu"></div><div class="pr-fim${coop && f.nivel === 2 ? " missao" : ""}" role="dialog" aria-label="Fim da partida"><p class="pr-fim-ic">${tit[0]}</p><h2>${tit[1]}</h2>${sub ? `<p class="pr-fim-sub">${sub}</p>` : ""}
-        ${meus ? `<p class="pr-pts">⭐ +${meus}${coop && !f.fica ? " <small>para cada um</small>" : ""}</p>` : (J.PONTOS[cfg().pts] || [0])[0] ? `<p class="pr-fim-sub">Sem pontos desta vez.</p>` : ""}
+        ${meus ? `<p class="pr-pts">⭐ +${meus}${coop && !f.fica ? " <small>para cada um</small>" : ""}</p>${f.sur ? `<p class="pr-fim-sub">🎁 Já conta o <b>+1 ⭐ do parceiro surpresa</b>: valeu por jogar com alguém novo!</p>` : ""}` : (J.PONTOS[cfg().pts] || [0])[0] ? `<p class="pr-fim-sub">Sem pontos desta vez.</p>` : ""}
         ${f.meia ? `<p class="pr-aviso">🔁 Esta partida valeu <b>metade dos pontos</b>, porque vocês já jogaram ${J.limPraca(cfg()).pares} juntos. Chame outro colega para valer pontos cheios!</p>` : f.avisoMeia ? `<p class="pr-aviso">🔁 Vocês já jogaram <b>${J.limPraca(cfg()).pares} partidas juntos</b> hoje. A partir da próxima, os pontos valem <b>a metade</b>. Chame outro colega para valer pontos cheios!</p>` : ""}
         <div class="pr-sabia"><span>💡</span><p><b>Você sabia?</b> ${sab}</p></div>
         <div class="pr-fim-bts">${["encerrada", "largada"].includes(f.mot) ? "" : `<button type="button" class="btn pr-rev">🔁 Revanche <small>(${esc(nOutro)} também precisa tocar)</small></button>`}<button type="button" class="btn btn-sec pr-outra">🎮 Outra mesa</button><button type="button" class="btn btn-sec pr-outro">👥 Outro colega</button></div></div>`;
@@ -340,8 +349,9 @@
     }
     function tirarConvite() { if (convite) { convite.remove(); convite = null; } }
     function mostrarConvite(e) {
-      tirarConvite(); const jg = mesaDef(e.jogo), div = document.createElement("div"); div.className = "pr-convite";
-      div.innerHTML = `<span class="pr-selo lar">📨 Chamado para a mesa</span><p>${jg.ic} <b>${esc(e.nome || "Um colega")}</b> chamou você para a mesa ${esc(jg.da)}!</p>
+      tirarConvite(); const jg = mesaDef(e.jogo), div = document.createElement("div"), sur = !!(e.dados || {}).sur; div.className = "pr-convite" + (sur ? " surpresa" : "");
+      div.innerHTML = (sur ? `<span class="pr-selo verde">🎁 Parceiro surpresa!</span><p>${jg.ic} O sorteio de <b>${esc(e.nome || "um colega")}</b> caiu em <b>você</b>, na mesa ${esc(jg.da)}! Jogando até o fim, <b>cada um ganha +1 ⭐ extra</b>.</p>`
+        : `<span class="pr-selo lar">📨 Chamado para a mesa</span><p>${jg.ic} <b>${esc(e.nome || "Um colega")}</b> chamou você para a mesa ${esc(jg.da)}!</p>`) + `
         <div class="pr-conv-bts"><button type="button" class="btn btn-ok" data-r="sim">🪑 Sentar ✔</button><button type="button" class="btn btn-sec" data-r="nao">Agora não</button></div><small>⏳ O chamado some sozinho em ${J.limPraca(cfg()).conv / 1000} s.</small>`;
       tela.appendChild(div); convite = div;
       div.onclick = ev => { const b = ev.target.closest("button"); if (!b) return; tirarConvite();
@@ -371,11 +381,13 @@
   function projetor(box, turma, rotulo) {
     const db = P.nuvem.app(0).db, hoje = P.nuvem.hoje();
     box.innerHTML = `<div class="pr-proj"><div class="pr-topo"><span class="pr-ic">🎲</span><h2>PRAÇA DAS MESAS · ${esc(rotulo || turma)} · AO VIVO</h2><span class="pr-sub pr-proj-n"></span><span class="pr-eu">Prof. Welington Laignier</span></div>
-      <div class="pr-proj-corpo"><div class="pr-proj-mesas"></div><aside class="pr-proj-vit"></aside></div><div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed"></div></div></div>`;
+      <div class="pr-proj-corpo"><div class="pr-proj-mesas"></div><aside class="pr-proj-lado"><div class="pr-proj-vit"></div><div class="pr-proj-copa" hidden></div></aside></div><div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed"></div></div></div>`;
     const tab = m => MJ[m.jogo] ? MJ[m.jogo].mini(m) : m.jogo === "velha" ? `<div class="pr-mini-v">${m.tab.map(v => `<i class="${v ? "v" + v : ""}">${v === 1 ? "X" : v === 2 ? "O" : ""}</i>`).join("")}</div>`
       : m.jogo === "lig4" ? `<div class="pr-mini-l">${m.tab.map(v => `<i class="${v ? "f" + v : ""}"></i>`).join("")}</div>`
       : `<div class="pr-mini-p">❔ × ❔<small>${(m.placar || {})[m.a] || 0} × ${(m.placar || {})[m.b] || 0}</small></div>`;
     let feito = new Set();
+    // ⚔️ Copa das turmas (10/12/2026): embaixo das vitórias de hoje; relê a cada 2 min
+    const copa = () => { if (!box.isConnected || !P.copa) return; P.copa.ler(turma).then(l => { const cb = box.querySelector(".pr-proj-copa"), h = P.copa.html(l, turma, true); if (cb) { cb.innerHTML = h; cb.hidden = !h; } }).catch(() => {}); setTimeout(copa, 125000); }; copa();
     const un = db.collection("config").doc("juntos_" + turma).onSnapshot(sn => { if (!box.isConnected) return un();
       const x = sn.exists ? sn.data() : {}, ok = x.dia === hoje, pr = ok ? x.praca || {} : {}, c = P.juntos.cfgPraca(pr.cfg), mesas = ok ? Object.values(x.partidas || {}) : [];
       const ativas = mesas.filter(m => !m.fim).sort((a, b) => a.em - b.em).slice(0, 6), grupos = ok ? Object.values(x.grupos || {}) : [], gAtivas = grupos.filter(g => !g.fim && !(GRP[g.jogo] && GRP[g.jogo].mesa.turma)).slice(0, 3), cAt = grupos.filter(g => !g.fim && GRP[g.jogo] && GRP[g.jogo].mesa.turma).sort((a, b) => b.em - a.em)[0];

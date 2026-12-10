@@ -31,6 +31,9 @@
     { id: "leitura", t: "📖 Pontos da leitura guiada", ajuda: "Vale na hora, até com a leitura aberta. A pergunta vale também no 🚂 Trem da Revisão e na ⚔️ Revanche. No 🌟 Modo Helena, acertar na 2ª tentativa vale metade.", itens: [
       ["lerPt", 10, "🎙️ Quem lê em voz alta", [[5, "+5"], [10, "+10"], [20, "+20"]]],
       ["pergPt", 5, "🤔 Acertar a pergunta", [[3, "+3"], [5, "+5"], [10, "+10"]]]] },
+    { id: "copa", t: "⚔️ Copa das turmas", ajuda: "As turmas da mesma série disputam pela <b>média de pontos por aluno presente</b> no placar da aula (a turma pequena não perde só por ter menos gente). Conta a aula depois do 🏁 Finalizar. Aparece no lobby do aluno e no projetor da praça.", itens: [
+      ["copa", true, "⚔️ Mostrar a copa", [[true, "Ligada"], [false, "Desligada"]]],
+      ["copaJan", 4, "📅 Aulas que contam", [[1, "Só a última"], [4, "As últimas 4"], [99, "Todas"]]]] },
     { id: "vinheta", t: "🎬 Vinhetas de abertura", ajuda: "A vinheta que aparece em todas as telas antes do vídeo e da leitura. Desligada, o vídeo e a leitura começam direto. Durante a aula, o ⏭ Pular vinheta continua lá.", itens: [
       ["vinhetas", true, "🎬📖 Vinhetas do vídeo e da leitura", [[true, "Ligadas"], [false, "Desligadas"]]]] },
     { id: "placar", t: "🏆 Pontos do placar", ajuda: "A missão completa vale sempre 1000 pontos. Aqui você escolhe quanto pesa cada tarefa dentro dos 1000 (🎮 Mão na massa · 🟢 Básico · 🟡 Desafio · 🔴 Turbo). Não muda a nota do bimestre. Prefira trocar entre uma aula e outra: os pontos de quem está no meio da missão são refeitos.", itens: [
@@ -81,7 +84,7 @@
     const R = k => rot(k, v(k)), RES = { espera: () => `jogos ${R("jogoPt")} · avatar ${R("avatarPt").toLowerCase()}`, jogos: () => `${R("jogosDia").toLowerCase()} por dia${esp.length ? ` · 🙈 ${esp.length} escondido${esp.length > 1 ? "s" : ""}` : ""}`.replace("todos por dia", "todos, todo dia"),
       lobby: () => `toca aqui ${R("tocaPt")} · desafio ${R("relSeg")} (${R("relPt").toLowerCase()}) · medalha ${R("metaPt")} · ${R("calma").toLowerCase()}`,
       leitura: () => `quem lê ${R("lerPt")} · pergunta ${R("pergPt")}`, vinheta: () => R("vinhetas").toLowerCase(), placar: () => R("placar").replace(/ \(.*/, "").toLowerCase(), visto: () => `turma ${R("visto")} · Trilha ${R("vistoTrilha")}`, tol: () => `${v("tol")} min antes e depois`,
-      prova: () => `turma ${v("nq")} · Trilha ${v("nqTrilha")}`, lab: () => v("lab") ? `ligado · ${({ cheio: "pontos cheios", metade: "metade dos pontos", zero: "só treino" })[v("labPt")]} · ${v("labPausa") ? `pausa de ${v("labPausa")} s` : "sem pausa"}` : "desligado", sala: () => R("salaFora").toLowerCase() };
+      prova: () => `turma ${v("nq")} · Trilha ${v("nqTrilha")}`, lab: () => v("lab") ? `ligado · ${({ cheio: "pontos cheios", metade: "metade dos pontos", zero: "só treino" })[v("labPt")]} · ${v("labPausa") ? `pausa de ${v("labPausa")} s` : "sem pausa"}` : "desligado", sala: () => R("salaFora").toLowerCase(), copa: () => v("copa") ? `ligada · ${R("copaJan").toLowerCase()}` : "desligada" };
     box.innerHTML = `<h2>🎛️ Ajustes da aula</h2><p>Valem para <strong>todas as turmas</strong> e ficam salvos na hora. ⭐ = padrão. ${mudou ? `<b>${mudou} fora do padrão.</b>` : "Tudo no padrão agora."}</p>
       ${G.map(g => `<details class="es-gav" data-g="${g.id}"${abertas.has(g.id) ? " open" : ""}><summary>${g.t} <small>${esc(RES[g.id]())}</small></summary><div class="es-gav-in"><p class="ajuda">${g.ajuda}</p>${g.itens.map(linha).join("")}${g.id === "jogos" ? jogos() : ""}</div></details>`).join("")}
       <div class="row-btns"><button type="button" class="btn btn-sec" id="aj-padrao" ${mudou ? "" : "disabled"}>↩️ Voltar tudo ao padrão ⭐</button></div>`;

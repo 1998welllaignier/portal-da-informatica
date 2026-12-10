@@ -3452,6 +3452,9 @@ body.hz-aberta .cx-bt,body.hz-aberta .cx-caixa{z-index:9001}body.hz-aberta .cx-b
 .pr-av svg{width:56px;height:auto}
 .pr-st{margin-left:auto;font-size:.76rem;font-weight:700;border-radius:10px;padding:1px 8px;white-space:nowrap}
 .pr-st.livre{background:#dcfce7;color:#14532d}.pr-st.ocup{background:#f1f5f9;color:#475569}.pr-st.fila{background:#ede9fe;color:#5b21b6}.pr-st.conc{background:#fee2e2;color:#991b1b}
+.pr-surpresa{margin-top:auto;display:flex;flex-direction:column;align-items:center;background:#a7f3d0;color:#064e3b;font-weight:900}.pr-surpresa small{font-weight:700;font-size:.72rem}
+.pr-convite.surpresa{background:#ecfdf5;border-color:#059669}
+.pr-surpresa+.pr-dnd{margin-top:0}
 .pr-dnd{margin-top:auto;border:0;border-top:3px dashed #cbd5e1;background:none;padding:8px 0 0;font:inherit;font-weight:800;color:#1d1d3a;cursor:pointer;text-align:left;text-decoration:underline}
 .pr-mural{grid-column:1/-1;background:#fff;border:4px solid #1d1d3a;border-radius:18px;box-shadow:5px 5px 0 #1d1d3a;padding:8px 14px}
 .pr-feed p{margin:3px 0}
@@ -3535,6 +3538,15 @@ body.hz-aberta .cx-bt,body.hz-aberta .cx-caixa{z-index:9001}body.hz-aberta .cx-b
 .pr-mini-l{display:grid;grid-template-columns:repeat(7,22px);grid-template-rows:repeat(6,22px);gap:3px;background:#2563eb;border:3px solid #1d1d3a;border-radius:8px;padding:4px}
 .pr-mini-l i{border-radius:50%;background:#dbeafe;border:2px solid #1d1d3a}
 .pr-mini-p{font-size:2.4rem;display:flex;flex-direction:column}.pr-mini-p small{font-size:1rem;font-weight:800}
+.pr-proj-lado{align-self:start;display:grid;gap:12px;min-width:0}
+/* ⚔️ Copa das turmas (10/12/2026) */
+.copa{background:#fff;border:4px solid #1d1d3a;border-radius:16px;box-shadow:4px 4px 0 #1d1d3a;padding:8px 12px;color:#1d1d3a;text-align:left}
+.copa-t{margin:0;font-weight:900;font-size:1.05rem}.copa ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.copa li{display:flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:10px;padding:3px 8px;font-size:.95rem}.copa li.eu{background:#fef9c3;outline:3px solid #facc15}.copa li.sem{opacity:.6}
+.copa li span{width:28px;text-align:center}.copa li b{flex:1}.copa li i{font-style:normal;font-weight:900}
+.copa-r{margin:6px 0 0;font-size:.75rem;color:#475569}
+.copa.grande li{font-size:1.2rem}.copa.grande .copa-t{font-size:1.25rem}
+.es-copa{margin:8px 0}
 .pr-proj-vit{background:#fff;border:4px solid #1d1d3a;border-radius:18px;box-shadow:5px 5px 0 #1d1d3a;padding:12px 16px;align-self:start;max-height:70vh;overflow:auto}
 .pr-proj-vit ol{list-style:none;margin:8px 0 0;padding:0}
 .pr-proj-vit li{display:flex;gap:8px;align-items:center;font-size:1.2rem;padding:3px 0;border-bottom:2px dashed #e2e8f0}
@@ -4051,6 +4063,33 @@ button.dz-casa{cursor:pointer}button.dz-casa:hover,button.dz-casa:focus-visible{
 .dz-fig:hover{background:#fef9c3}.dz-fig.on{background:#fde68a;border:3px solid #1d1d3a;transform:scale(1.08)}.dz-fig.borr{background:#fee2e2}
 .dz-ajuda{margin:0;font-size:.82rem;color:#334155}
 @media (max-width:760px){.cr-desenhe{grid-template-columns:1fr}.cr-desenhe .cr-lado{grid-column:1;grid-row:auto}.dz-mesa,.dz-jogo{grid-template-columns:1fr}.dz-ops.um{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-ops{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-op{font-size:.95rem}}
+/* 👾 Chefão da turma (coreto, 10/12/2026) */
+.cr-chefao{max-width:1000px;margin:0 auto;color:#1d1d3a}
+.ch-arena{display:flex;align-items:center;gap:16px;background:linear-gradient(#2e1065,#4c1d95);color:#fff;border:4px solid #1d1d3a;border-radius:18px;padding:10px 16px;margin:0 0 10px}
+.ch-rei{position:relative;flex:none;animation:ch-flutua 2.4s ease-in-out infinite}.ch-rei svg{display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.ch-rei.leva svg{animation:ch-leva .5s ease-out 2}.ch-rei.caiu svg{transform:rotate(90deg) translateY(10px);opacity:.55;transition:transform .6s,opacity .6s}
+.ch-dano{position:absolute;top:-6px;right:-14px;font-size:1.7rem;font-weight:900;color:#fde047;text-shadow:0 3px 0 #1d1d3a;animation:gm-cai .4s ease-out}
+.ch-info{flex:1;min-width:0}.ch-nome{margin:0;font-weight:900;font-size:1.15rem}.ch-cor{margin:4px 0 0;font-size:1.1rem}.ch-msg{margin:6px 0 0}
+.ch-barra{position:relative;height:26px;background:#1e1b4b;border:3px solid #fff;border-radius:14px;overflow:hidden;margin:4px 0}.ch-barra i{display:block;height:100%;background:#22c55e;transition:width .8s}.ch-barra i.meio{background:#f59e0b}.ch-barra i.fraco{background:#ef4444}
+.ch-barra span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;text-shadow:0 2px 0 #1d1d3a}
+.ch-arena.grande{padding:14px 22px}.ch-arena.grande .ch-nome{font-size:1.6rem}.ch-arena.grande .ch-barra{height:38px}.ch-arena.grande .ch-msg,.ch-arena.grande .ch-cor{font-size:1.35rem}
+@keyframes ch-flutua{50%{transform:translateY(-6px)}}@keyframes ch-leva{25%{transform:translateX(-8px);filter:brightness(2.2)}75%{transform:translateX(8px)}}
+@media (max-width:760px){.ch-arena{flex-direction:column;text-align:center}}
+@media (prefers-reduced-motion:reduce){.ch-rei,.ch-rei svg{animation:none!important}}
+/* 🖼️ Mural de pixels (coreto, 10/12/2026) */
+.cr-mural{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 16px;align-items:start;max-width:1000px;margin:0 auto;width:100%;min-width:min(960px,90vw);box-sizing:border-box;color:#1d1d3a}.cr-mural>*:not(.cr-lado){grid-column:1}
+.mu-jogo{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:start}.mu-jogo.proj{grid-template-columns:220px minmax(0,1fr)}
+.mu-mod{background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:8px}.mu-mod small{font-weight:800}
+.mu-g{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:1px;background:#e2e8f0;border:3px solid #1d1d3a;border-radius:8px;padding:2px;touch-action:none}
+.mu-g>*{aspect-ratio:1;min-width:0;background:#fff;border:0;padding:0;display:block}.mu-g .mu-f{background:#f8fafc}.mu-g .mu-c{background:#cbd5e1}
+.mu-g.mini{max-width:180px;margin:4px auto}.mu-g.big{width:100%;max-width:min(560px,64vh);background:#94a3b8;margin:0 auto;background:#cbd5e1;box-sizing:border-box}
+.mu-c{cursor:pointer;border-radius:3px;box-shadow:inset 0 0 0 1px #f8fafc}.mu-c[disabled]{cursor:default;opacity:.7}
+.mu-c.meu{box-shadow:inset 0 0 0 2px #2563eb;opacity:1}.mu-c.ajuda{box-shadow:inset 0 0 0 2px #16a34a;opacity:1}.mu-c.errado{outline:2px dashed #dc2626;outline-offset:-3px}
+.mu-meu{margin:6px 0;font-size:.88rem}.mu-pal{display:flex;flex-wrap:wrap;gap:6px}
+.mu-cor{width:38px;height:38px;border:3px solid #1d1d3a;border-radius:10px;cursor:pointer;font-size:1.2rem;background:#fff}.mu-cor.on{outline:4px solid #facc15;transform:scale(1.1)}
+.mu-barra{height:16px;border:3px solid #1d1d3a;border-radius:10px;overflow:hidden;background:#fff;margin:8px 0 0}.mu-barra i{display:block;height:100%;background:#22c55e;transition:width .6s}
+.mu-jogo.proj .mu-g.big{max-width:600px}
+@media (max-width:760px){.cr-mural{grid-template-columns:1fr}.cr-mural .cr-lado{grid-column:1;grid-row:auto}.mu-jogo{grid-template-columns:1fr}.mu-g.mini{max-width:120px}}
 /* ✊ Torneio de pedra, papel e tesoura (coreto, 10/12/2026) */
 .cr-torneio,.cr-p-torneio{max-width:1100px;margin:0 auto;color:#1d1d3a}
 .tr-meu{background:#fff;border:4px solid #1d1d3a;border-radius:16px;padding:10px 12px;margin:6px 0;text-align:center}

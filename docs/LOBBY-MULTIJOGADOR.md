@@ -92,8 +92,14 @@ O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o 
 - **Controles** (gaveta 🎲): `crDesR` (3 · ⭐ 5 · 8 desenhistas), `crDesT` (45 · ⭐ 60 · 90 s), `crTorM` (⭐ melhor de 3 · quem vencer a 1ª), `crTorT` (10 · ⭐ 15 · 20 s para escolher).
 - **Código:** `desenhe` e `torneio` em `js/coreto.js`; `chave(m, eu)` (a tela de quem monta o quadro não se redesenha); em `js/praca.js`, só a chave passou a receber `eu`. A chave do torneio é objeto (`m.ch["0"]`, `["1"]`…), porque o Firestore não aceita lista dentro de lista. **Testes:** `testar_coreto.js` (com 800 partidas e 400 torneios aleatórios de 2 a 40), `roteiro-desenhe.js` e `roteiro-torneio.js`.
 
-**Falta da Etapa 4:**
-- 👾 chefão, 🖼️ mural, ⚔️ turma × turma e 🎁 parceiro surpresa (desenho de cada um para o professor aprovar antes).
+**Parte 6: 👾 Chefão, 🖼️ Mural, 🎁 Parceiro surpresa e ⚔️ Copa das turmas ✅ (10/12/2026, fim da tarde; propostas aprovadas pelo professor às 16h19).**
+- **👾 Chefão da turma (coreto, cooperativo):** o Rei Vírus (o mesmo do 🤖 Byte: a Aventura, desenhado em `js/pixel-byte.js`) invade a praça. Perguntas do banco do ❓ Quiz da dupla, respondidas em segredo por todos ao mesmo tempo; cada acerto é um golpe (−1 de vida). Com menos da metade acertando, o chefão ataca e a turma perde um ❤️ (são 3; sem ❤️, ele foge). Vida = jogadores × perguntas × 60% ⭐ (45% fácil, 75% difícil). Zerou = missão cumprida; metade ou mais = em parte. Controles: `crChefe` (6 · ⭐ 8 · 10 perguntas), `crChefeF` (vida); o tempo de cada pergunta é o do quiz (`crTempo`).
+- **🖼️ Mural de pixels (coreto, cooperativo):** a turma copia um desenho nosso em pixel art (Byte, Rei Vírus, Bug ou Portal), **nunca desenho livre**. Os quadradinhos coloridos são divididos em faixas, uma por jogador; só se pinta o desenho (o fundo fica vazio); terminou a sua parte sem erro, ajuda os colegas (borda verde); quem sai deixa o pedaço livre. Pacote a cada 1,2 s. Pronto (100%) = missão cumprida; metade = em parte. Controle `crMural` (2 · ⭐ 3 · 4 min). O desenho fica em `m.mu` (nunca `m.tab`).
+- **🎁 Parceiro surpresa (Mesinhas):** botão verde na lista de colegas; a tela sorteia um colega livre com quem o aluno ainda não jogou hoje e um jogo de fazer juntos; o convite chega verde. Jogando até o fim, **+1 ⭐ extra para cada um** (o painel confere que o par é novo; encerrada, desistência ou saída não ganham). Controle `surpresa` (⭐ ligado).
+- **⚔️ Copa das turmas (turma × turma):** as turmas da mesma série (sem Agregados, arquivadas e a 🧪 de teste) pela **média de pontos por aluno presente** no placar da aula; o 🏁 Finalizar grava `config/historico_<turma>.copa[dia] = { m, n }`. Aparece no lobby do aluno e no projetor da praça. Controles em 🎛️ Ajustes da aula: `copa` (⭐ ligada) e `copaJan` (última · ⭐ últimas 4 · todas as aulas).
+- **Testes:** `testar_coreto.js` (chefão e mural, com 1000 partidas aleatórias) e `roteiro-coreto-2.js`.
+
+**A Etapa 4 está completa.** Falta só a Etapa 5 (acabamento).
 
 ## Etapa 5: acabamento
 - O guia dos tutoriais: o Byte por enquanto, e o professor quando houver um desenho dele aprovado a partir da foto. Ele recusou o pixel neon e os 3 pixels novos.

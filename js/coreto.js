@@ -481,6 +481,127 @@
     mini: m => `<p class="cr-mini">✊ ${trNomeR(m, m.r)}</p>`
   };
 
-  Object.assign(GR, { quizt, forca, stop, desenhe, torneio });
-  P.coreto = { quizt, forca, stop, desenhe, torneio, FORCA, QT_N, ERROS, placar, normal, feio, STOP_CATS, DZ_PAL, DZ_FIG, DZ_ABAS, dzCasas, dzCod };
+
+  /* ================= 👾 CHEFÃO DA TURMA: o Rei Vírus (a turma toda do mesmo lado) =================
+     Aprovado pelo professor em 10/12/2026. O Rei Vírus (personagem nosso, o mesmo do 🤖 Byte: a Aventura) invadiu a praça.
+     Cada pergunta (banco do ❓ Quiz da dupla) aparece para todos ao mesmo tempo, respondida em segredo, como no 🧠 Quiz da turma.
+     Cada acerto é um GOLPE: tira 1 de vida do chefão. Se MENOS da metade acertar, o chefão ataca e a turma perde um ❤️ (são 3).
+     A vida do chefão cresce com o tamanho da turma: jogadores × perguntas × (60% ⭐ · 45% fácil · 75% difícil).
+     Vitória da turma: zerou a vida = missão cumprida (nivel 2) · tirou metade ou mais = em parte (1) · senão = jogou até o fim (0).
+     Os 3 ❤️ acabaram? O chefão foge com o que sobrou de vida (a partida acaba ali; ninguém "morre").
+     No placar, cada um vê quantos golpes deu (sem bônus de rapidez). */
+  const CH_N = { curto: 6, normal: 8, longo: 10 }, CH_F = { facil: .45, normal: .6, dificil: .75 }, CH_COR = 3;
+  const chefao = {
+    mesa: { id: "chefao", nome: "Chefão da turma", da: "do Chefão da turma", no: "no Chefão da turma", ic: "👾", icTx: "👾", dur: "⚡ 3 a 5 min", min: 2, max: 40, turma: true,
+      como: [["👾", "O <b>Rei Vírus</b> invadiu a praça! A turma toda luta junta contra ele, <b>do mesmo lado</b>."],
+        ["👆", "A pergunta aparece para todos ao mesmo tempo. Cada resposta certa é um <b>golpe</b>: tira 1 de vida do chefão."],
+        ["❤️", "Se <b>menos da metade</b> da turma acertar, o chefão ataca e vocês perdem um ❤️. Sem os 3 ❤️, ele foge!"],
+        ["🏆", "Zerem a vida dele e é <b>missão cumprida</b> para todos. Responder rápido não dá golpe a mais: pense com calma!"]] },
+    simultaneo: true, coop: true, meta: "zerar a vida do Rei Vírus",
+    titulos: [["💪", "O REI VÍRUS ESCAPOU… MAS VOCÊS LUTARAM ATÉ O FIM!"], ["👍", "VOCÊS DEIXARAM O REI VÍRUS FRACO!"], ["🏆", "REI VÍRUS DERROTADO! MISSÃO CUMPRIDA, TURMA!"]],
+    sabia: "Nos jogos, a <b>barra de vida</b> do chefão é só um número guardado na memória do computador. Cada golpe é uma <b>subtração</b>, e a barra é desenhada de novo na tela, do tamanho do número que sobrou.",
+    novo(m, s, agora, cfg) { const c = cfg || {}; quizt.novo(m, s, agora, Object.assign({}, c, { crQuiz: c.crChefe || "normal" }));
+      const B = (P.mesasCoop || {}).QUIZ || []; m.n = Math.min(CH_N[c.crChefe] || 8, B.length); m.qs = embaralhar(B.map((_, i) => i)).slice(0, m.n); m.i = -1; quizt.proxima(m, s); m.vmax = Math.max(4, Math.ceil(m.js.length * m.n * (CH_F[c.crChefeF] || .6))); m.vida = m.vmax; m.cor = CH_COR; m.golpe = 0; m.ataque = false; m.ultI = -1; },
+    efeito(m) { if (m.fase !== "ver" || m.ultI === m.i) return; m.ultI = m.i; const tot = ativos(m).length; m.golpe = m.acert.length; m.vida = Math.max(0, m.vida - m.golpe);
+      m.ataque = m.vida > 0 && m.golpe * 2 < tot; if (m.ataque) m.cor = Math.max(0, m.cor - 1); },
+    nivel: m => m.vida <= 0 ? 2 : m.vida * 2 <= m.vmax ? 1 : 0,
+    jogar(m, de, mv, s, cfg) { const x = quizt.jogar(m, de, mv, s, cfg); chefao.efeito(m); return x; },
+    tempo(m, s, cfg) {
+      if (m.fase === "perg") { const x = quizt.ver(m, s); chefao.efeito(m); return x; }
+      if (m.vida <= 0 || m.cor <= 0 || m.i + 1 >= m.n) return { fim: ativos(m), mot: "chefao", nivel: chefao.nivel(m) };
+      quizt.proxima(m, s); m.minha = {}; m.ataque = false; m.golpe = 0; return { vez: null, prazoMs: ((cfg || {}).crTempo || 20) * 1000 }; },
+    sai: quizt.sai,
+    estado: m => `pergunta ${m.i + 1} de ${m.n} · vida ${m.vida} de ${m.vmax} · ${"❤️".repeat(m.cor)}${m.fase === "perg" ? ` · ${m.nresp} de ${ativos(m).length} responderam` : ""}`,
+    resumo: m => m.vida <= 0 ? "A turma derrotou o Rei Vírus no Chefão da turma" : `A turma tirou ${m.vmax - m.vida} de ${m.vmax} de vida do Rei Vírus`,
+    subFim: (m, nome, eu) => `👾 A turma tirou <b>${m.vmax - m.vida} de ${m.vmax}</b> de vida do Rei Vírus. Você deu <b>${(m.pl || {})[eu] || 0}</b> golpe${((m.pl || {})[eu] || 0) === 1 ? "" : "s"}.`,
+    faixa: m => m.fase === "perg" ? "Acerte para dar um golpe!" : m.ataque ? "O chefão atacou!" : "Veja o golpe da turma",
+    /* ---------- desenho ---------- */
+    arena(m, grande) { const pv = Math.round(m.vida / m.vmax * 100), ver = m.fase === "ver", px = P.pixelByte && P.pixelByte.svg ? P.pixelByte.svg("rei", grande ? 9 : 6, 'class="ch-rei-svg" role="img" aria-label="Rei Vírus"') : "<span style=\"font-size:4rem\">👾</span>";
+      return `<div class="ch-arena${grande ? " grande" : ""}"><div class="ch-rei${ver && m.golpe ? " leva" : ""}${m.vida <= 0 ? " caiu" : ""}">${px}${ver && m.golpe ? `<b class="ch-dano">−${m.golpe}</b>` : ""}</div>
+        <div class="ch-info"><p class="ch-nome">👾 Rei Vírus</p><div class="ch-barra" role="progressbar" aria-valuenow="${m.vida}" aria-valuemax="${m.vmax}"><i style="width:${pv}%" class="${pv <= 25 ? "fraco" : pv <= 50 ? "meio" : ""}"></i><span>${m.vida} / ${m.vmax}</span></div>
+          <p class="ch-cor">Turma: ${"❤️".repeat(m.cor)}${"🖤".repeat(CH_COR - m.cor)}</p>
+          <p class="ch-msg">${!ver ? "⚔️ Cada resposta certa é um golpe!" : m.vida <= 0 ? `💥 <b>${m.golpe} golpe${m.golpe === 1 ? "" : "s"}!</b> O Rei Vírus caiu!` : m.ataque ? `💥 ${m.golpe} golpe${m.golpe === 1 ? "" : "s"}… mas menos da metade acertou: <b>o chefão atacou!</b> A turma perdeu um ❤️.` : `💥 <b>${m.golpe} golpe${m.golpe === 1 ? "" : "s"}!</b> Metade ou mais acertou: o chefão não conseguiu atacar.`}</p></div></div>`; },
+    tela(m, u) { return `<div class="cr-chefao">${chefao.arena(m, false)}${quizt.tela(m, u).replace("🏆 Placar do quiz", "⚔️ Golpes de cada um").replace("✅ Você acertou! +1 ⭐", "✅ Você acertou! Foi um golpe! ⚔️")}</div>`; },
+    ligar: (b, m, u) => quizt.ligar(b, m, u),
+    proj(m, nome) { return `<div class="cr-chefao">${chefao.arena(m, true)}${quizt.proj(m, nome).replace("🏆 Placar", "⚔️ Golpes")}</div>`; },
+    mini: m => `<p class="cr-mini">👾 ${m.vida}/${m.vmax}</p>`
+  };
+
+
+  /* ================= 🖼️ MURAL DE PIXELS (a turma toda copia um desenho, cada um com o seu pedaço) =================
+     Aprovado pelo professor em 10/12/2026: copiar juntos um desenho modelo, NUNCA desenho livre (para não sair nada impróprio).
+     Os modelos são os personagens nossos em pixel art (js/pixel-byte.js): o robô Byte, o Rei Vírus, o Bug e o Portal.
+     Os quadradinhos coloridos do modelo são divididos entre os jogadores, em faixas (cada um tem o seu pedaço, marcado na tela).
+     Só dá para pintar os quadradinhos do desenho (o fundo fica vazio). Terminou a sua parte sem erro? Pode AJUDAR: pintar o que ainda está errado
+     ou vazio no pedaço dos colegas. Quem sai da partida deixa o pedaço livre para todos. Pacote a cada 1,2 s (não grava a cada toque).
+     Fim: ficou igual ao modelo (100%) = missão cumprida · metade ou mais = em parte · senão = jogou até o fim. */
+  const MU_MOD = { byte: "o robô Byte", rei: "o Rei Vírus", bug: "o Bug", portal: "o Portal" }, MU_T = { "2": 120, "3": 180, "4": 240 };
+  const muGrade = mod => ((P.pixelByte || {}).grades || {})[mod] || ["KK", "KK"];
+  const muPal = mod => { const l = []; muGrade(mod).join("").split("").forEach(c => { if (c !== "." && !l.includes(c)) l.push(c); }); return l; };
+  const muCor = c => (((P.pixelByte || {}).cores || {})[c]) || "#888";
+  const muAlvo = mod => muGrade(mod).join("");
+  const mural = {
+    mesa: { id: "mural", nome: "Mural de pixels", da: "do Mural de pixels", no: "no Mural de pixels", ic: "🖼️", icTx: "🖼️", dur: "⏳ 2 a 4 min", min: 2, max: 40, turma: true,
+      como: [["🖼️", "A turma toda vai copiar <b>um desenho</b> em pixel art, quadradinho por quadradinho. Cada pixel é um quadradinho colorido da tela."],
+        ["🧩", "Cada um tem <b>o seu pedaço</b> do desenho (ele aparece destacado). Escolha a cor igual à do modelo e toque (ou arraste) nos quadradinhos."],
+        ["🤝", "Terminou a sua parte sem erro? <b>Ajude os colegas</b>: você pode pintar o que ainda falta no pedaço deles."],
+        ["🏆", "Ficou igualzinho ao modelo antes do tempo acabar? <b>Missão cumprida</b> para todos!"]] },
+    simultaneo: true, coop: true, meta: "deixar o mural igualzinho ao modelo",
+    titulos: [["💪", "O MURAL NÃO FICOU PRONTO… MAS VOCÊS PINTARAM ATÉ O FIM!"], ["👍", "MAIS DA METADE DO MURAL PRONTA!"], ["🏆", "MURAL PRONTO! MISSÃO CUMPRIDA, TURMA!"]],
+    sabia: "Cada pixel da tela é formado por três luzinhas: <b>vermelha, verde e azul</b> (RGB, do inglês <i>red, green, blue</i>). Misturando a força de cada uma, a tela forma todas as cores que você vê!",
+    novo(m, s, agora, cfg) { const ks = Object.keys(MU_MOD); m.mod = ks[Math.floor(Math.random() * ks.length)]; const g = muGrade(m.mod); m.w = g[0].length; m.h = g.length;
+      const al = muAlvo(m.mod); m.mu = al.replace(/[^.]/g, "0"); m.donos = embaralhar(m.js); m.nalvo = al.replace(/\./g, "").length; m.ok = 0; m.pct = 0; m.pl = {}; m.js.forEach(id => { m.pl[id] = 0; });
+      m.vez = null; m.v = 0; m.T = MU_T[(cfg || {}).crMural] || 180; m.pz = m.T * 1000 + 3000; m.fase = "pinta"; },
+    // dono de cada quadradinho do desenho: os quadradinhos coloridos, em ordem, divididos em faixas iguais
+    dono(m, i) { const al = muAlvo(m.mod); if (al[i] === ".") return null; let k = 0; for (let j = 0; j < i; j++) if (al[j] !== ".") k++; return m.donos[Math.floor(k * m.donos.length / m.nalvo)]; },
+    donosDe(m) { const al = muAlvo(m.mod), d = []; let k = 0; for (let i = 0; i < al.length; i++) { if (al[i] === ".") { d.push(null); continue; } d.push(m.donos[Math.floor(k * m.donos.length / m.nalvo)]); k++; } return d; },
+    minhaOk(m, id, d) { const al = muAlvo(m.mod); d = d || mural.donosDe(m); return d.every((x, i) => x !== id || m.mu[i] === al[i]); },
+    pode(m, id, i, d) { const al = muAlvo(m.mod); if (al[i] === "." || i >= al.length) return false; const x = d[i]; return x === id || !!(m.fora || {})[x] || (m.mu[i] !== al[i] && mural.minhaOk(m, id, d)); },
+    conta(m) { const al = muAlvo(m.mod); let ok = 0; for (let i = 0; i < al.length; i++) if (al[i] !== "." && m.mu[i] === al[i]) ok++; m.ok = ok; m.pct = Math.round(ok / m.nalvo * 100); },
+    jogar(m, de, mv, s) { if (m.fase !== "pinta" || typeof mv !== "string" || mv.length > 600 || !ativos(m).includes(de)) return null; const al = muAlvo(m.mod), pal = muPal(m.mod), d = mural.donosDe(m), t = m.mu.split(""); let n = 0;
+      mv.split("|").slice(0, 60).forEach(x => { const [i, c] = x.split(".").map(Number); if (!Number.isInteger(i) || !Number.isInteger(c) || c < 0 || c > pal.length || !mural.pode(m, de, i, d)) return;
+        const nv = c ? pal[c - 1] : "0"; if (t[i] === nv) return; if (nv === al[i] && t[i] !== al[i]) m.pl[de] = (m.pl[de] || 0) + 1; t[i] = nv; n++; });
+      if (!n) return null; m.mu = t.join(""); mural.conta(m); m.v++;
+      if (m.ok === m.nalvo) return { fim: ativos(m), mot: "mural", nivel: 2 };
+      return { vez: null, mantem: true }; },
+    tempo(m) { mural.conta(m); return { fim: ativos(m), mot: "mural", nivel: m.ok === m.nalvo ? 2 : m.pct >= 50 ? 1 : 0 }; },
+    sai(m, s, id) { (m.fora = m.fora || {})[id] = 1; m.v++; },
+    estado: m => `${MU_MOD[m.mod]} · ${m.pct}% pronto`,
+    resumo: m => m.pct >= 100 ? `A turma copiou ${MU_MOD[m.mod]} inteiro no Mural de pixels` : `A turma deixou ${m.pct}% do Mural de pixels pronto`,
+    subFim: (m, nome, eu) => `🖼️ O mural (${MU_MOD[m.mod]}) ficou <b>${m.pct}%</b> pronto. Você acertou <b>${(m.pl || {})[eu] || 0}</b> quadradinho${((m.pl || {})[eu] || 0) === 1 ? "" : "s"}.`,
+    faixa: () => "Pinte o seu pedaço do mural",
+    /* ---------- desenho ---------- */
+    grade(m, cls, f) { return `<div class="mu-g ${cls}" style="--w:${m.w}">${f}</div>`; },
+    modelo(m, cls) { return mural.grade(m, cls || "mini", muAlvo(m.mod).split("").map(c => `<i${c !== "." ? ` style="background:${muCor(c)}"` : ""}></i>`).join("")); },
+    tela(m, u) { const mem = u.mem, al = muAlvo(m.mod), pal = muPal(m.mod), d = mural.donosDe(m), pend = mem.pend = mem.pend || {}, eu = u.eu;
+      if (mem.cor == null || mem.cor > pal.length) mem.cor = 1;
+      Object.keys(pend).forEach(i => { if (m.mu[i] === (pend[i] ? pal[pend[i] - 1] : "0") && !(mem.fila || {})[i]) delete pend[i]; });
+      const meus = d.filter(x => x === eu).length, okMeus = d.filter((x, i) => x === eu && m.mu[i] === al[i]).length, ajuda = meus && okMeus === meus;
+      const cel = (i) => { const c = pend[i] != null ? (pend[i] ? pal[pend[i] - 1] : "0") : m.mu[i], fundo = al[i] === "."; if (fundo) return `<i class="mu-f"></i>`;
+        const pode = u.joga && mural.pode(m, eu, i, d), meu = d[i] === eu;
+        return `<button type="button" class="mu-c${meu ? " meu" : pode ? " ajuda" : " outro"}${c !== "0" && c !== al[i] ? " errado" : ""}" data-px="${i}" ${pode ? "" : "disabled"}${c !== "0" ? ` style="background:${muCor(c)}"` : ""} aria-label="quadradinho ${Math.floor(i / m.w) + 1}, ${i % m.w + 1}"></button>`; };
+      return `<div class="cr-mural"><p class="cr-num">🖼️ Desenho: <b>${MU_MOD[m.mod]}</b> · pronto: <b>${m.pct}%</b> (${m.ok} de ${m.nalvo})</p>
+        <div class="mu-jogo"><div class="mu-mod"><small>🖼️ O modelo</small>${mural.modelo(m)}<p class="mu-meu">${!u.joga ? "" : ajuda ? "✅ <b>Sua parte está pronta!</b> Agora ajude: os quadradinhos com borda verde ainda faltam no pedaço dos colegas." : `🧩 Sua parte (borda azul): <b>${okMeus} de ${meus}</b> certos.`}</p>
+          <div class="mu-pal">${pal.map((c, k) => `<button type="button" class="mu-cor${mem.cor === k + 1 ? " on" : ""}" data-cor="${k + 1}" style="background:${muCor(c)}" aria-label="cor ${k + 1}"></button>`).join("")}<button type="button" class="mu-cor borr${mem.cor === 0 ? " on" : ""}" data-cor="0" aria-label="borracha">🧽</button></div></div>
+          <div class="mu-tela">${mural.grade(m, "big", al.split("").map((_, i) => cel(i)).join(""))}</div></div>
+        <div class="cr-lado"><p class="cr-lado-t">🎨 Quem mais acertou</p>${placar(m, u.nome, eu, 5).replace(/ ⭐/g, " 🟩")}</div></div>`; },
+    ligar(b, m, u) { const mem = u.mem, pal = muPal(m.mod); mem.pend = mem.pend || {}; mem.fila = mem.fila || {};
+      b.querySelectorAll(".mu-cor").forEach(x => x.onclick = () => { mem.cor = +x.dataset.cor; b.querySelectorAll(".mu-cor").forEach(z => z.classList.toggle("on", z === x)); });
+      const g = b.querySelector(".mu-g.big"); if (!g || !u.joga) return;
+      const mandar = () => { mem.tm = null; const ks = Object.keys(mem.fila); if (!ks.length) return; const tx = ks.slice(0, 60).map(i => i + "." + mem.fila[i]).join("|"); ks.slice(0, 60).forEach(i => { delete mem.fila[i]; }); u.enviar(tx); if (Object.keys(mem.fila).length) mem.tm = setTimeout(mandar, 1200); };
+      const pinta = el => { if (!el || !el.dataset || el.dataset.px == null || el.disabled) return; const i = +el.dataset.px; if (mem.pend[i] === mem.cor) return;
+        mem.pend[i] = mem.cor; mem.fila[i] = mem.cor; el.style.background = mem.cor ? muCor(pal[mem.cor - 1]) : ""; if (!mem.tm) mem.tm = setTimeout(mandar, 1200); };
+      g.onpointerdown = e => { mem.arr = true; try { g.releasePointerCapture(e.pointerId); } catch (x) {} pinta(e.target.closest(".mu-c")); e.preventDefault(); };
+      g.onpointermove = e => { if (!mem.arr) return; pinta(document.elementFromPoint(e.clientX, e.clientY)); };
+      if (!mem.solta) { mem.solta = () => { mem.arr = false; }; window.addEventListener("pointerup", mem.solta); window.addEventListener("pointercancel", mem.solta); } },
+    proj(m, nome) { const al = muAlvo(m.mod);
+      return `<div class="cr-mural"><p class="cr-num">🖼️ Desenho: <b>${MU_MOD[m.mod]}</b> · pronto: <b>${m.pct}%</b> (${m.ok} de ${m.nalvo})</p>
+        <div class="mu-jogo proj"><div class="mu-mod"><small>🖼️ O modelo</small>${mural.modelo(m)}<div class="mu-barra"><i style="width:${m.pct}%"></i></div></div>
+          <div class="mu-tela">${mural.grade(m, "big", al.split("").map((c, i) => c === "." ? `<i class="mu-f"></i>` : `<i class="mu-c${m.mu[i] !== "0" && m.mu[i] !== c ? " errado" : ""}"${m.mu[i] !== "0" ? ` style="background:${muCor(m.mu[i])}"` : ""}></i>`).join(""))}</div></div>
+        <div class="cr-lado"><p class="cr-lado-t">🎨 Quem mais acertou</p>${placar(m, nome, null, 8).replace(/ ⭐/g, " 🟩")}</div></div>`; },
+    mini: m => `<p class="cr-mini">🖼️ ${m.pct}%</p>`
+  };
+
+  Object.assign(GR, { quizt, forca, stop, desenhe, torneio, chefao, mural });
+  P.coreto = { quizt, forca, stop, desenhe, torneio, chefao, mural, MU_MOD, muAlvo, muPal, FORCA, QT_N, ERROS, placar, normal, feio, STOP_CATS, DZ_PAL, DZ_FIG, DZ_ABAS, dzCasas, dzCod };
 })();

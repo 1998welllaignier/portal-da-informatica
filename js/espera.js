@@ -308,7 +308,7 @@
         <aside class="es-eu">
           <div class="es-pedestal"><div class="es-raios" aria-hidden="true"></div><div class="es-avs${ids.length > 1 ? " dupla" : ""}"></div><div class="es-base" aria-hidden="true"></div></div>
           <div class="es-nome">${nomes.map(esc).join(" & ")}</div>
-          <div class="es-conq" hidden></div>
+          <div class="es-conq" hidden></div><div class="es-copa" hidden></div>
           <button type="button" class="es-card es-skin" data-op="avatar"><span class="es-card-ic">🎨</span><b>Trocar meu visual</b><small>${bonus ? "✅ bônus já ganho hoje" : bonusAvatar() ? `<i class="es-vale">+${bonusAvatar()} pontos</i> ao salvar` : "deixe do seu jeito"}</small></button>
         </aside>
         <div class="es-dir">
@@ -348,6 +348,8 @@
     N().app(0).db.collection("config").doc("historico_" + s.turma).get().then(x => { const pd = (x.exists && x.data().porDia) || {}, c = el.querySelector(".es-conq"); if (!c) return;
       let pod = 0, rei = 0; Object.values(pd).forEach(dia => { const pos = Math.min(...ids.map(id => dia[id] || 9)); if (pos <= 3) pod++; if (pos === 1) rei++; });
       if (!pod) return; c.hidden = false; c.innerHTML = `🏆 <b>${pod}</b> ${pod === 1 ? "pódio" : "pódios"}${rei ? ` · 👑 <b>${rei}</b> ${rei === 1 ? "vez" : "vezes"} no 1º lugar` : ""}`; }).catch(() => {});
+    // ⚔️ Copa das turmas (10/12/2026): a turma do aluno contra as outras da mesma série
+    if (P.copa) P.copa.ler(tAula0).then(l => { const c = el.querySelector(".es-copa"), h = P.copa.html(l, tAula0); if (c && h) { c.innerHTML = h; c.hidden = false; } }).catch(() => {});
     // 🔢 números sobem do 0 até o valor ao entrar
     const contar = (node, alvo, ms) => { if (!node) return; const t0 = performance.now(), rm = matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (rm || !alvo) { node.textContent = alvo; return; }
@@ -575,6 +577,10 @@
       ["crDesT", "✏️ Desenhe: tempo para desenhar e adivinhar", [[45, "45 s"], [60, "60 s"], [90, "90 s"]]],
       ["crTorM", "✊ Torneio: cada partida", [["3", "Melhor de 3"], ["1", "Quem vencer a 1ª jogada"]]],
       ["crTorT", "✊ Torneio: tempo para escolher", [[10, "10 s"], [15, "15 s"], [20, "20 s"]]],
+      ["surpresa", "🎁 Parceiro surpresa (nas Mesinhas)", [[true, "Ligado: +1 ⭐ extra para cada um"], [false, "Desligado"]]],
+      ["crChefe", "👾 Chefão da turma: perguntas", [["curto", "6 perguntas"], ["normal", "8 perguntas"], ["longo", "10 perguntas"]]],
+      ["crMural", "🖼️ Mural de pixels: tempo", [["2", "2 min"], ["3", "3 min"], ["4", "4 min"]]],
+      ["crChefeF", "👾 Chefão: vida do Rei Vírus", [["facil", "Fácil (a turma acerta 45%)"], ["normal", "Normal (60%)"], ["dificil", "Difícil (75%)"]]],
       ["gAuto", "🪑🪑 Mesa grande começa sozinha", [[30, "30 s depois de ter 2"], [45, "45 s depois de ter 2"], [90, "90 s depois de ter 2"]]],
       ["calma", "🛡️ Anti-bagunça", [["calmo", "Mais calmo"], ["normal", "Normal"], ["solto", "Mais solto"]]],
       ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
@@ -583,7 +589,7 @@
       const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
       const nAt = carteiro.mesas().filter(m => !m.fim).length;
       return gav("praca", "🎲 Praça das Mesas", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
-          `<p class="ajuda">Jogos com os colegas (mesas de dupla, a 🪑🪑 mesa grande, de 2 a 4, com o 🀫 dominó e o 🎲 ludo, e o 🎪 coreto, da turma toda, com o 🧠 quiz da turma, a 🤖 forca do robô, o 🛑 stop, o ✏️ desenhe e adivinhe e o ✊ torneio de pedra, papel e tesoura). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
+          `<p class="ajuda">Jogos com os colegas (mesas de dupla, a 🪑🪑 mesa grande, de 2 a 4, com o 🀫 dominó e o 🎲 ludo, e o 🎪 coreto, da turma toda, com o 🧠 quiz da turma, a 🤖 forca do robô, o 🛑 stop, o ✏️ desenhe e adivinhe, o ✊ torneio de pedra, papel e tesoura, o 👾 chefão da turma e o 🖼️ mural de pixels). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
           <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.concat(P.praca.GRUPOS || []).map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
         + gav("mesas", "📡 Mesas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
     const pintarMesas = () => { const b = box.querySelector(".es-mesas-in"); if (!b || !carteiro) return; const ms = carteiro.mesas(), at = ms.filter(m => !m.fim), M = (P.praca && P.praca.MESAS) || [];
