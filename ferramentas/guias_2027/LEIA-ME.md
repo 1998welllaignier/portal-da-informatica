@@ -20,7 +20,7 @@ O upload para o doc não lê arquivos em /tmp: copie os `.docx` para a pasta de 
 |---|---|---|---|---|
 | 1º | https://claude.ai/artifact/PwWhgWxioBQt8BnBbdsHmi | https://claude.ai/artifact/WPKBeAb78XN1gYYkdZxx5j | https://claude.ai/artifact/J3HTZX98dxsSktaikHsEKx | https://claude.ai/artifact/1KcDrVogvZn5XViCDGQ1QX |
 | 2º | https://claude.ai/artifact/PkJFzQZJwSL6UkjzjUphVr | https://claude.ai/artifact/UhHCXJgrqYGnHNfZciiTCB | https://claude.ai/artifact/5uyUFqe9M9i7BDxAZzSqXp | https://claude.ai/artifact/KebpMurvLYyhyma7A7U6Aa |
-| 3º | — | — | — | — |
+| 3º | https://claude.ai/artifact/Gj9yNYcAhLRKeQwSnkSUL8 | https://claude.ai/artifact/DPFKVe9jpAYWNnUvPqyhNd | https://claude.ai/artifact/HSLf43NYNzDDt92e8h7ZPp | https://claude.ai/artifact/VW7yQJWUHj1CttkGJUKpfY |
 | 4º | — | — | — | — |
 
 ## O que o gerador confere sozinho
