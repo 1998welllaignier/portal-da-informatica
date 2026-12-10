@@ -1128,3 +1128,12 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - Não use isso para tapar buraco: se o fato não está no texto, **escreva no texto** (na fonte) e gere com `gerar_conteudo.py`.
 - Ao reescrever uma frase do texto, rode o verificador da apostila inteira: outra atividade pode depender da frase antiga (aconteceu com “Esperar o outro terminar antes de responder” e com “eu bloqueio / não clico”).
 - **Stop (decisão do professor, 10/12/2026):** é o único jogo da praça em que o aluno digita texto livre. Proteções no lugar do anti-bagunça: palavrão vira 🙊 e vale 0, resposta fora da letra vale 0, e a turma anula com 👎 na conferência.
+
+## 📝 Português: o que a revisão de 2027 encontrou e que não pode voltar (10/12/2026)
+- **Ferramenta:** `ferramentas/portugues/` (`extrai.js` + `verificar_portugues.py`, com instruções no topo). Rode em todo material novo **antes** de publicar e confira cada apontamento; ela não substitui a leitura atenta (concordância, ambiguidade, clareza).
+- **Pronome:** nada de “troque ele”, “chama ele”, “faz ela girar”, “deixa ele”: use “troque-o / troque esse item”, “o chama”, “a faz girar”. Nem “se espalha” no começo da frase (“Espalha-se”). Não misture **você** com **te** (“não representa mais você”).
+- **Regência:** chegar **a** (à estrela, ao celular, a um beco); responder **a** (a uma pergunta, aos colegas, às perguntas); precisar **de** quando vem um nome (“aquilo de que você precisa”; com verbo é direto: “o que precisa conferir”); ligar **a** (à porta USB); gostar **de** (“de que você deve gostar”).
+- **Termos:** Wi-Fi é a **rede sem fio** que liga os aparelhos ao roteador (não “internet sem fio”). Toda sigla vem explicada na primeira vez (HTML, CC BY, GPS…).
+- **Frase que é resposta:** antes de reescrever uma frase do texto, procure-a nas atividades e nas provas (`grep`): muitas são o “trecho” de uma pergunta (corrigir, ligar, “Ver onde está explicado”). Depois rode `verificar_autonomia.js` e `verificar_modelo.js` na apostila inteira.
+- **Prova:** pode corrigir o texto (`"p"`) de uma questão em `dados/provas/` sem regerar: o hash da resposta depende só da apostila, da questão e da resposta. Avise quem cuida dos gabaritos no Drive, para o texto novo não se perder se a prova for regerada.
+

@@ -667,7 +667,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       "Os 5 Rs na prática! ♻️", "Repensar, recusar, reduzir, reutilizar e reciclar."),
     VIDA(
       ["Pilhas e baterias gastas vão para…", ["O ponto de coleta (muitas lojas têm caixas)", "O lixo comum", "O fogo"], "<b>Ponto de coleta</b>: nunca no lixo comum."],
-      ["Queimar lixo eletrônico…", ["Solta fumaça tóxica", "É o jeito certo", "Faz ele virar celular novo"], "Solta <b>fumaça tóxica</b>."],
+      ["Queimar lixo eletrônico…", ["Solta fumaça tóxica", "É o jeito certo", "Faz o lixo virar celular novo"], "Solta <b>fumaça tóxica</b>."],
       ["No lixo comum, os metais e as pilhas podem…", ["Contaminar o solo e a água", "Virar adubo", "Sumir sozinhos"], "Podem <b>contaminar</b> o solo e a água."])
   ];
   mais("m6", "desafio",

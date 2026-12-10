@@ -607,7 +607,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       ["mostrar", "texto"], ["Atenção, turma!", "Amanhã tem passeio.", "Tragam lanche."], [["mostrar", "Atenção, turma!"], ["mostrar", "Amanhã tem passeio."], ["mostrar", "Tragam lanche."]],
       ["Encaixe os blocos: eles grudam um embaixo do outro.", "Clique no texto do bloco para escrever."], "O computador mostrou as frases na ordem dos blocos, de cima para baixo: é a sequência."),
     VIDA(
-      ["Um bloco ficou <b>solto</b>, sem encaixar no programa. O que acontece com ele?", ["Não roda: o computador não executa ele", "Roda primeiro", "Roda duas vezes"], "O bloco solto <b>não roda</b>."],
+      ["Um bloco ficou <b>solto</b>, sem encaixar no programa. O que acontece com ele?", ["Não roda: o computador não o executa", "Roda primeiro", "Roda duas vezes"], "O bloco solto <b>não roda</b>."],
       ["Para ver o resultado do programa, você aperta…", ["▶️ Rodar o programa", "O botão de desligar", "A gaveta 🔤 Texto"], "Aperte <b>▶️ Rodar o programa</b> e veja a 📺 Tela do programa."],
       ["Na receita de bolo, trocar a ordem dos passos…", ["Pode estragar o resultado", "Não muda nada", "Deixa o bolo maior"], "A <b>ordem importa</b>, na receita e no programa."])
   ];
