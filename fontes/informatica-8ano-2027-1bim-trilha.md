@@ -238,7 +238,7 @@ Contar a partir de 3 → 3, 2, 1, “Fogo!”.
 Na **ordenação por seleção**, a cada rodada você **escolhe o menor** do que sobrou e põe na frente.
 | Passo | O que fazer |
 | 1 | Procure o **menor** item de toda a lista |
-| 2 | **Troque** ele com o item da **1ª posição** |
+| 2 | **Troque** esse item com o da **1ª posição** |
 | 3 | Procure o menor **do que sobrou** e troque com a 2ª |
 | 4 | Repita até a última posição |
 

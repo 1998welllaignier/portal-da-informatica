@@ -1031,7 +1031,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
       ],
       [
        "2",
-       "<strong>Troque</strong> ele com o item da <strong>1ª posição</strong>: agora a 1ª posição está pronta"
+       "<strong>Troque</strong> esse item com o da <strong>1ª posição</strong>: agora a 1ª posição está pronta"
       ],
       [
        "3",
@@ -1370,7 +1370,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong>, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota)."
+     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong> e entra sozinha no boletim: se for <strong>maior</strong> que a sua nota do bimestre, fica valendo <strong>no lugar dela</strong>."
     },
     {
      "t": "tabela",

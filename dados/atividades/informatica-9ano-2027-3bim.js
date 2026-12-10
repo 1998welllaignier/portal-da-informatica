@@ -418,7 +418,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     desafio: [
       { tipo: "sinais", titulo: "🟡 O que deixa o site da escola mais acessível?",
-        enunciado: "<p>O site da escola vai ser refeito. Marque <strong>só</strong> o que deixa ele mais acessível.</p>",
+        enunciado: "<p>O site da escola vai ser refeito. Marque <strong>só</strong> o que o deixa mais acessível.</p>",
         dicas: ["Use a tabela dos recursos."],
         opcoes: [{ t: "Descrever as fotos (texto alternativo)", certo: true }, { t: "Colocar legenda nos vídeos", certo: true }, { t: "Permitir aumentar a letra", certo: true }, { t: "Funcionar também pelo teclado", certo: true },
           { t: "Escrever em letra cinza-clara sobre fundo branco", certo: false, why: "Pouco contraste dificulta a leitura." }],

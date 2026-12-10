@@ -366,7 +366,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 Outro jeito de ordenar é a **ordenação por seleção** (*selection sort*). A ideia é como escolher os times no recreio: **escolhe o melhor, depois o melhor do que sobrou…**
 | Passo | O que fazer |
 | 1 | Procure o **menor** item de toda a lista |
-| 2 | **Troque** ele com o item da **1ª posição**: agora a 1ª posição está pronta |
+| 2 | **Troque** esse item com o da **1ª posição**: agora a 1ª posição está pronta |
 | 3 | Procure o menor **do que sobrou** (da 2ª posição em diante) e troque com a 2ª |
 | 4 | Repita até a última posição |
 
@@ -479,7 +479,7 @@ Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 *
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.
 ### 💡 Para começar
-Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10**, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota).
+Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10** e entra sozinha no boletim: se for **maior** que a sua nota do bimestre, fica valendo **no lugar dela**.
 | Como funciona | O que quer dizer |
 | 📚 Só as missões estudadas | O portal mostra só as missões que a sua turma estudou |
 | 🎯 Vale nota | Atividade certa de primeira vale o ponto inteiro; cada erro tira um pouco |

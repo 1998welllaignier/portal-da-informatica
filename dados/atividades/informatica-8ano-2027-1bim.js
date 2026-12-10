@@ -107,8 +107,8 @@
       { tipo: "lista_ops", titulo: "O carrinho da loja", nome: "CARRINHO",
         inicial: ["fone", "capinha", "carregador"],
         passos: [
-          { tipo: "inserir", instr: "Adicione pelicula no fim.", esperado: ["fone", "capinha", "carregador", "pelicula"] },
-          { tipo: "remover", instr: "Desistiu da capinha: remova capinha.", esperado: ["fone", "carregador", "pelicula"] },
+          { tipo: "inserir", instr: "Adicione película no fim.", esperado: ["fone", "capinha", "carregador", "película"] },
+          { tipo: "remover", instr: "Desistiu da capinha: remova capinha.", esperado: ["fone", "carregador", "película"] },
           { tipo: "pergunta", instr: "Quem está na posição 2 agora?", r: "carregador" },
           { tipo: "pergunta", instr: "Quantos itens o carrinho tem?", r: "3", num: true }],
         explicacao: "Ao remover a capinha (posição 2), o carregador andou para a posição 2. O número no ícone do carrinho é o tamanho: 3." },

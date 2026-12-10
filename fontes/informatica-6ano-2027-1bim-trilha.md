@@ -268,7 +268,7 @@ No teclado brasileiro, o acento vem **antes** da letra:
 ### 📖 O que significa?
 - **Digitação**: escrever no computador usando o teclado.
 - **Fileira base**: a fileira do meio do teclado, onde os dedos descansam.
-- **Acento agudo** ( ´ ): o acento de café e você.
+- **Acento agudo** ( ´ ): o acento de café e de até.
 - **Til** ( ~ ): o sinal de mãe e pão.
 - **Cedilha** ( ç ): o sinal embaixo do c, como em maçã.
 ### 🌎 Onde eu uso isso?

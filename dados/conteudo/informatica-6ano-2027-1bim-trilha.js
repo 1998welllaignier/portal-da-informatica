@@ -960,7 +960,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
     {
      "termo": "Acento agudo",
      "rotulo": "<strong>Acento agudo</strong> ( ´ )",
-     "def": "o acento de café e você."
+     "def": "o acento de café e de até."
     },
     {
      "termo": "Til",

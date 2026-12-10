@@ -103,7 +103,7 @@ A **variável** guarda um **valor**. **Definir** coloca; **alterar por** soma.
 **Objetivo:** chamar um bloco que já existe.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Você pode **criar um bloco** e **chamar** ele quando quiser: para o bloco funcionar, eu **chamo** o bloco.
+Você pode **criar um bloco** e **chamá-lo** quando quiser: para o bloco funcionar, eu **chamo** o bloco.
 | Blocos do programa | Tela |
 | definir nome para “Ana” · saudar | Olá, Ana |
 | definir nome para “Leo” · saudar | Olá, Leo |
@@ -116,7 +116,7 @@ O **nome** é o **parâmetro**: o valor que muda.
 - O botão **curtir** é o mesmo em todos os posts.
 - A **receita de suco**: a fruta muda.
 ### ✅ Perguntas rápidas
-1. ( ) Chamar o bloco faz ele funcionar.
+1. ( ) Quando eu chamo o bloco, ele funciona.
 2. ( ) O nome é o parâmetro.
 3. ( ) A cada nome, preciso de um bloco novo.
 ### 🧠 Resumo da Aula

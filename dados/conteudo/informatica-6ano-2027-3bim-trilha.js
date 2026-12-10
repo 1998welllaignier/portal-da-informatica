@@ -328,7 +328,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "Você pode <strong>criar um bloco</strong> e <strong>chamar</strong> ele quando quiser: para o bloco funcionar, eu <strong>chamo</strong> o bloco."
+     "h": "Você pode <strong>criar um bloco</strong> e <strong>chamá-lo</strong> quando quiser: para o bloco funcionar, eu <strong>chamo</strong> o bloco."
     },
     {
      "t": "tabela",
@@ -373,7 +373,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim-trilha", {
    },
    "alertas": [],
    "vf": [
-    "Chamar o bloco faz ele funcionar.",
+    "Quando eu chamo o bloco, ele funciona.",
     "O nome é o parâmetro.",
     "A cada nome, preciso de um bloco novo."
    ],

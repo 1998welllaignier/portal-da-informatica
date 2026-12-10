@@ -424,7 +424,7 @@ Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 *
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.
 ### 💡 Para começar
-Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10**, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota).
+Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10** e entra sozinha no boletim: se for **maior** que a sua nota do bimestre, fica valendo **no lugar dela**.
 | Como funciona | O que quer dizer |
 | 📚 Só as missões estudadas | O portal mostra só as missões que a sua turma estudou |
 | 🎯 Vale nota | Atividade certa de primeira vale o ponto inteiro; cada erro tira um pouco |

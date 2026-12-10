@@ -243,7 +243,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     ],
     desafio: [
       { tipo: "blocos", titulo: "🟡 O bloco aniversário",
-        enunciado: "<p>O bloco <strong>parabens</strong> já existe. Use ele para três aniversariantes:</p><p><strong>Parabéns, Bia!</strong><br><strong>Parabéns, Caio!</strong><br><strong>Parabéns, Duda!</strong></p>",
+        enunciado: "<p>O bloco <strong>parabens</strong> já existe. Use-o para três aniversariantes:</p><p><strong>Parabéns, Bia!</strong><br><strong>Parabéns, Caio!</strong><br><strong>Parabéns, Duda!</strong></p>",
         caixa: ["mostrar", "texto", "variavel", "funcao"],
         inicio: [["funcao", "parabens", [["mostrar", ["juntar", "Parabéns, ", v("nome"), "!"]]]]],
         esperado: ["Parabéns, Bia!", "Parabéns, Caio!", "Parabéns, Duda!"], exige: ["funcao", "variavel"],

@@ -386,7 +386,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
       ],
       [
        "De um vértice a outro existe <strong>um único caminho</strong>",
-       "Da raiz até mapa.png só existe: Documentos › Escola › mapa.png"
+       "Da raiz até mapa.png só existe um caminho: Documentos › Escola › mapa.png"
       ]
      ]
     },
@@ -862,13 +862,13 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
      "No <strong>videogame</strong>, o personagem tem estados (parado, correndo, pulando) que mudam com os botões.",
      "A <strong>máquina de refrigerante</strong> espera o dinheiro, libera a escolha e entrega a lata."
     ],
-    "reflexao": "Pense e escreva: escolha um aparelho que você usa. Quais são os estados dele? O que faz ele mudar de estado?"
+    "reflexao": "Pense e escreva: escolha um aparelho que você usa. Quais são os estados dele? O que o faz mudar de estado?"
    },
    "alertas": [],
    "vf": [
     "Um autômato está sempre em algum estado.",
     "A transição é a mudança de um estado para outro.",
-    "Na catraca travada, empurrar faz ela girar.",
+    "Na catraca travada, empurrar a faz girar.",
     "A tabela de transição diz o próximo estado para cada estado e cada entrada.",
     "O semáforo é um exemplo de autômato."
    ],
@@ -1059,7 +1059,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>O botão de pedestre:</strong> muitos semáforos têm um botão para quem atravessa. Uma regra comum: se o semáforo estiver <strong>verde</strong> e o pedestre apertar o botão, ele vai <strong>para o amarelo</strong> (para depois ficar vermelho e o pedestre atravessar). Em amarelo ou vermelho, o botão <strong>não muda nada</strong>."
+     "h": "<strong>O botão de pedestre:</strong> muitos semáforos têm um botão para quem atravessa. Uma regra comum: se o semáforo estiver <strong>verde</strong> e o pedestre apertar o botão, o semáforo passa <strong>para o amarelo</strong> (para depois ficar vermelho e o pedestre atravessar). Em amarelo ou vermelho, o botão <strong>não muda nada</strong>."
     },
     {
      "t": "tabela",
@@ -1330,7 +1330,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong>, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota)."
+     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong> e entra sozinha no boletim: se for <strong>maior</strong> que a sua nota do bimestre, fica valendo <strong>no lugar dela</strong>."
     },
     {
      "t": "tabela",

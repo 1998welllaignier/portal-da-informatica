@@ -828,7 +828,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
       ],
       [
        "2",
-       "<strong>Troque</strong> ele com o item da <strong>1ª posição</strong>"
+       "<strong>Troque</strong> esse item com o da <strong>1ª posição</strong>"
       ],
       [
        "3",

@@ -130,7 +130,7 @@ Uma **árvore**, na computação, é um grafo especial, desenhado **de cabeça p
 | Regra | Por quê |
 | Tem uma raiz | Tudo começa num lugar só |
 | **Não tem voltas** (ciclos) | Não dá para sair de um vértice e voltar a ele sem repetir caminho |
-| De um vértice a outro existe **um único caminho** | Da raiz até mapa.png só existe: Documentos › Escola › mapa.png |
+| De um vértice a outro existe **um único caminho** | Da raiz até mapa.png só existe um caminho: Documentos › Escola › mapa.png |
 
 Árvores servem para organizar coisas **em hierarquia** (do mais geral para o mais específico): pastas, árvore genealógica, campeonato mata-mata, organograma da escola.
 ### 📖 O que significa?
@@ -295,7 +295,7 @@ Essa é a **tabela de transição**: para cada **estado** e cada **entrada**, el
 - A **catraca** do ônibus e da escola, o **semáforo** e o **elevador** são autômatos.
 - No **videogame**, o personagem tem estados (parado, correndo, pulando) que mudam com os botões.
 - A **máquina de refrigerante** espera o dinheiro, libera a escolha e entrega a lata.
-| ✍️ Pense e escreva: escolha um aparelho que você usa. Quais são os estados dele? O que faz ele mudar de estado? |
+| ✍️ Pense e escreva: escolha um aparelho que você usa. Quais são os estados dele? O que o faz mudar de estado? |
 |  |
 |  |
 
@@ -307,7 +307,7 @@ Essa é a **tabela de transição**: para cada **estado** e cada **entrada**, el
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Um autômato está sempre em algum estado.
 2. ( ) A transição é a mudança de um estado para outro.
-3. ( ) Na catraca travada, empurrar faz ela girar.
+3. ( ) Na catraca travada, empurrar a faz girar.
 4. ( ) A tabela de transição diz o próximo estado para cada estado e cada entrada.
 5. ( ) O semáforo é um exemplo de autômato.
 ### 🧠 Resumo da Aula
@@ -374,7 +374,7 @@ O **semáforo** é um autômato com 3 estados. A entrada é o **tempo**: cada ve
 | 🔴 Vermelho | ⏱️ tique | 🟢 Verde |
 
 O ciclo se repete para sempre: verde → amarelo → vermelho → verde…
-**O botão de pedestre:** muitos semáforos têm um botão para quem atravessa. Uma regra comum: se o semáforo estiver **verde** e o pedestre apertar o botão, ele vai **para o amarelo** (para depois ficar vermelho e o pedestre atravessar). Em amarelo ou vermelho, o botão **não muda nada**.
+**O botão de pedestre:** muitos semáforos têm um botão para quem atravessa. Uma regra comum: se o semáforo estiver **verde** e o pedestre apertar o botão, o semáforo passa **para o amarelo** (para depois ficar vermelho e o pedestre atravessar). Em amarelo ou vermelho, o botão **não muda nada**.
 | Estado atual | Entrada | Próximo estado |
 | 🟢 Verde | 🚶 botão | 🟡 Amarelo |
 | 🟡 Amarelo | 🚶 botão | 🟡 Amarelo |
@@ -474,7 +474,7 @@ Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 *
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.
 ### 💡 Para começar
-Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10**, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota).
+Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10** e entra sozinha no boletim: se for **maior** que a sua nota do bimestre, fica valendo **no lugar dela**.
 | Como funciona | O que quer dizer |
 | 📚 Só as missões estudadas | O portal mostra só as missões que a sua turma estudou |
 | 🎯 Vale nota | Atividade certa de primeira vale o ponto inteiro; cada erro tira um pouco |

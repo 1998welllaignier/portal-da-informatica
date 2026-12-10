@@ -401,7 +401,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Mudar uma coisa de cada vez ajuda a saber o que resolveu o problema.
 5. ( ) Apareceu “(sem idade)”: o nome do campo pode estar escrito diferente.
 ### 🧠 Resumo da Aula
-Para depurar: **rodar**, **comparar** com o esperado, **achar** o bloco responsável e **mudar uma coisa só**. Pistas: item errado = **posição** errada; “(sem campo)” = **nome do campo** diferente; item repetido ou faltando = bloco fora do lugar ou lista errada; erro repetido em vários lugares = conserte dentro do **bloco próprio**. A **hipótese** é o palpite que você testa.
+Para depurar: **rodar**, **comparar** com o esperado, **achar** o bloco responsável e **mudar uma coisa só**. Pistas: item errado = **posição** errada; apareceu “(sem idade)”, “(sem nome)”… = **nome do campo** diferente; item repetido ou faltando = bloco fora do lugar ou lista errada; erro repetido em vários lugares = conserte dentro do **bloco próprio**. A **hipótese** é o palpite que você testa.
 **Palavras-chave:** pista · hipótese · corrigir · depurar · posição · campo
 
 ## ❓ Missão 8 – Extra: O placar do quiz
@@ -469,7 +469,7 @@ Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 *
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.
 ### 💡 Para começar
-Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10**, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota).
+Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10** e entra sozinha no boletim: se for **maior** que a sua nota do bimestre, fica valendo **no lugar dela**.
 | Como funciona | O que quer dizer |
 | 📚 Só as missões estudadas | O portal mostra só as missões que a sua turma estudou |
 | 🎯 Vale nota | Atividade certa de primeira vale o ponto inteiro; cada erro tira um pouco |

@@ -1122,7 +1122,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong>, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota)."
+     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong> e entra sozinha no boletim: se for <strong>maior</strong> que a sua nota do bimestre, fica valendo <strong>no lugar dela</strong>."
     },
     {
      "t": "tabela",

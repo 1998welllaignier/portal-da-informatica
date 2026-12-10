@@ -594,7 +594,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     "Um bloco próprio deixa o programa mais curto."
    ],
    "resumo": {
-    "texto": "Você pode **criar o seu bloco** (🧩 Meus blocos) e **chamar** ele várias vezes. O **parâmetro** é o valor que muda (como o **nome**). O bloco é o mesmo para **muitos casos**: o programa fica mais curto e a mudança é feita em um lugar só (**reaproveitar**).",
+    "texto": "Você pode **criar o seu bloco** (🧩 Meus blocos) e **chamá-lo** várias vezes. O **parâmetro** é o valor que muda (como o **nome**). O bloco é o mesmo para **muitos casos**: o programa fica mais curto e a mudança é feita em um lugar só (**reaproveitar**).",
     "chaves": [
      "meu bloco",
      "chamar",
@@ -1156,7 +1156,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong>, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota)."
+     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong> e entra sozinha no boletim: se for <strong>maior</strong> que a sua nota do bimestre, fica valendo <strong>no lugar dela</strong>."
     },
     {
      "t": "tabela",

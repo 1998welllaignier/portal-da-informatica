@@ -488,7 +488,7 @@
   ];
   A.m5.aplicar = [
     { tipo: "blocos", titulo: "🛠️ Na vida real: o aquecimento da Educação Física",
-      enunciado: "<p>O bloco próprio <b>alongar</b> já está pronto. Falta chamar ele <b>de novo</b> no final: pegue o bloco <b>alongar</b> na gaveta 🧩 Meus blocos, encaixe embaixo de <b>polichinelos</b> e rode. A tela deve mostrar:</p><p><b>corrida</b><br><b>alongar os braços</b><br><b>polichinelos</b><br><b>alongar os braços</b></p>",
+      enunciado: "<p>O bloco próprio <b>alongar</b> já está pronto. Falta chamá-lo <b>de novo</b> no final: pegue o bloco <b>alongar</b> na gaveta 🧩 Meus blocos, encaixe embaixo de <b>polichinelos</b> e rode. A tela deve mostrar:</p><p><b>corrida</b><br><b>alongar os braços</b><br><b>polichinelos</b><br><b>alongar os braços</b></p>",
       caixa: ["mostrar", "texto", "funcao"],
       inicio: [["funcao", "alongar", [["mostrar", "alongar os braços"]]], ["mostrar", "corrida"], ["chamar", "alongar"], ["mostrar", "polichinelos"]],
       esperado: ["corrida", "alongar os braços", "polichinelos", "alongar os braços"],
@@ -501,7 +501,7 @@
   ];
   A.m6.aplicar = [
     { tipo: "blocos", titulo: "🛠️ Na vida real: você é o navegador",
-      enunciado: "<p>Você é o 🧭 <b>navegador</b>. O título “Cardápio de hoje:” apareceu repetido porque está <b>dentro</b> do para cada. Arraste ele para <b>cima</b> do para cada e rode. A tela deve mostrar:</p><p><b>Cardápio de hoje:</b><br><b>arroz</b><br><b>feijão</b></p>",
+      enunciado: "<p>Você é o 🧭 <b>navegador</b>. O título “Cardápio de hoje:” apareceu repetido porque está <b>dentro</b> do para cada. Arraste esse título para <b>cima</b> do para cada e rode. A tela deve mostrar:</p><p><b>Cardápio de hoje:</b><br><b>arroz</b><br><b>feijão</b></p>",
       caixa: ["mostrar", "texto", "variavel", "lista", "paracada"],
       inicio: [["definir", "cardapio", L("arroz", "feijão")], ["paracada", "c", v("cardapio"), [["mostrar", "Cardápio de hoje:"], ["mostrar", v("c")]]]],
       esperado: ["Cardápio de hoje:", "arroz", "feijão"],

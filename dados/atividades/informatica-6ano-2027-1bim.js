@@ -871,7 +871,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { de: "", t: "Desconhecido: \"Me manda uma foto sua?\"", c: "A", why: "Desconhecido pedindo foto é sinal de perigo: pare a conversa e conte a um adulto." },
           { de: "", t: "Desconhecido: \"Qual é o seu endereço?\"", c: "A", why: "Endereço é dado pessoal: não se passa para quem você não conhece." },
           { de: "", t: "Grupo da turma: \"Parabéns pelo aniversário, Ana!\"", c: "R", why: "Mensagem boa: dá para responder com educação." },
-          { de: "", t: "Desconhecido: \"Não conta para ninguém que a gente conversa\"", c: "A", why: "Pedir segredo de um adulto é sinal de perigo." },
+          { de: "", t: "Desconhecido: \"Não conta para ninguém que a gente conversa\"", c: "A", why: "Pedir para você guardar segredo dos adultos é sinal de perigo." },
           { de: "", t: "Alguém: \"Me passa a sua senha do jogo?\"", c: "A", why: "Senha não se passa para ninguém, nem para o melhor amigo." },
           { de: "", t: "\"Você ganhou um celular! Clique no link, só hoje!\"", c: "A", why: "Prêmio fácil e pressa: é golpe. Não clique, não responda e conte a um adulto." }],
         explicacao: "Mensagem normal: responda com educação. Pedido de foto, endereço, segredo ou senha, ou prêmio fácil com link (golpe): pare a conversa, não clique, não responda e conte a um adulto de confiança." },

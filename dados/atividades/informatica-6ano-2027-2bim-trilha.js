@@ -157,7 +157,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim-trilha", {
         pares: [{ a: "Decompor", b: "Dividir em partes menores" }, { a: "Subproblema", b: "Cada parte menor" }, { a: "Equipe", b: "Grupo que divide o trabalho" }],
         explicacao: "Decompor = dividir. Subproblema = cada parte." },
       { tipo: "escolha", titulo: "Passo 3 · Fica fácil?",
-        perguntas: [{ p: "Dividir o problema em partes deixa ele:", opcoes: ["Mais fácil", "Mais difícil"], certo: 0 }],
+        perguntas: [{ p: "Dividir o problema em partes deixa o problema:", opcoes: ["Mais fácil", "Mais difícil"], certo: 0 }],
         explicacao: "Cada parte menor é mais fácil." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "mais difícil", opcoes: ["mais difícil", "mais fácil"], certo: "mais fácil" } }]

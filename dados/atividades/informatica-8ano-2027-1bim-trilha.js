@@ -384,7 +384,7 @@
   ];
   A.m2.aplicar = [
     { tipo: "lista_ops", titulo: "🛠️ Na vida real: a lista do passeio", nome: "PASSEIO",
-      enunciado: "<p>O Kauã chegou atrasado para o passeio. Coloque ele na lista e responda.</p>",
+      enunciado: "<p>O Kauã chegou atrasado para o passeio. Coloque o Kauã na lista e responda.</p>",
       inicial: ["Gabi", "Hugo", "Íris"],
       passos: [
         { tipo: "inserir", instr: "Insira Kauã no fim.", esperado: ["Gabi", "Hugo", "Íris", "Kauã"], dica: "Digite Kauã e clique em Inserir no fim." },

@@ -207,7 +207,7 @@
           { p: "Qual destes é um autômato?", opcoes: ["O semáforo", "Uma pedra"], certo: 0 }],
         explicacao: "O semáforo muda de estado (verde, amarelo, vermelho): é um <strong>autômato</strong>." }
     ],
-    vf: [{ v: true }, { v: false, why: "Empurrar a catraca <strong>travada</strong> não faz ela girar." }, { v: true }]
+    vf: [{ v: true }, { v: false, why: "Empurrar a catraca <strong>travada</strong> não a faz girar." }, { v: true }]
   },
 
   /* ======================= MISSÃO 6 ======================= */

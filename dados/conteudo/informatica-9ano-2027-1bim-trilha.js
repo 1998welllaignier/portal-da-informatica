@@ -651,7 +651,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim-trilha", {
    "alertas": [],
    "vf": [
     "Um autômato está sempre em algum estado.",
-    "Na catraca travada, empurrar faz ela girar.",
+    "Na catraca travada, empurrar a faz girar.",
     "O semáforo é um exemplo de autômato."
    ],
    "resumo": {
@@ -787,7 +787,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>O botão de pedestre:</strong> se o semáforo estiver <strong>verde</strong> e o pedestre apertar o botão, ele vai <strong>para o amarelo</strong>. Em amarelo ou vermelho, o botão <strong>não muda nada</strong>."
+     "h": "<strong>O botão de pedestre:</strong> se o semáforo estiver <strong>verde</strong> e o pedestre apertar o botão, o semáforo passa <strong>para o amarelo</strong>. Em amarelo ou vermelho, o botão <strong>não muda nada</strong>."
     },
     {
      "t": "tabela",

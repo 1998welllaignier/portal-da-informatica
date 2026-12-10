@@ -343,7 +343,7 @@
     vf: [
       { v: true, why: "Sempre em um estado." },
       { v: true, why: "Transição = mudança." },
-      { v: false, corrigir: { trecho: "faz ela girar", opcoes: ["faz ela girar", "não faz ela girar"], certo: "não faz ela girar" }, why: "Travada continua travada." },
+      { v: false, corrigir: { trecho: "a faz girar", opcoes: ["a faz girar", "não a faz girar"], certo: "não a faz girar" }, why: "Travada continua travada." },
       { v: true, why: "Estado + entrada → próximo." },
       { v: true, why: "Verde → amarelo → vermelho." }
     ]

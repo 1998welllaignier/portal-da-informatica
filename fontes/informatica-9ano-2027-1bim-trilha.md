@@ -188,7 +188,7 @@ A catraca **começa travada**. Cada mudança de estado é uma **transição**.
 - A **máquina de refrigerante** espera o dinheiro e entrega a lata.
 ### ✅ Perguntas rápidas
 1. ( ) Um autômato está sempre em algum estado.
-2. ( ) Na catraca travada, empurrar faz ela girar.
+2. ( ) Na catraca travada, empurrar a faz girar.
 3. ( ) O semáforo é um exemplo de autômato.
 ### 🧠 Resumo da Aula
 O **autômato** está sempre num **estado** e muda conforme as **entradas**. Cada mudança é uma **transição**. A catraca: travada + cartão = liberada; liberada + empurrar = gira e trava.
@@ -233,7 +233,7 @@ O **semáforo** tem 3 estados. Cada vez que o tempo acaba (evento **tique**), el
 | 🔴 Vermelho | ⏱️ tique | 🟢 Verde |
 
 O **ciclo** se repete para sempre: verde → amarelo → vermelho → verde…
-**O botão de pedestre:** se o semáforo estiver **verde** e o pedestre apertar o botão, ele vai **para o amarelo**. Em amarelo ou vermelho, o botão **não muda nada**.
+**O botão de pedestre:** se o semáforo estiver **verde** e o pedestre apertar o botão, o semáforo passa **para o amarelo**. Em amarelo ou vermelho, o botão **não muda nada**.
 | Estado atual | Entrada | Próximo estado |
 | 🟢 Verde | 🚶 botão | 🟡 Amarelo |
 | 🟡 Amarelo | 🚶 botão | 🟡 Amarelo |

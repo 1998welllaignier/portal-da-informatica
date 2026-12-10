@@ -1094,7 +1094,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     "Apareceu “(sem idade)”: o nome do campo pode estar escrito diferente."
    ],
    "resumo": {
-    "texto": "Para depurar: **rodar**, **comparar** com o esperado, **achar** o bloco responsável e **mudar uma coisa só**. Pistas: item errado = **posição** errada; “(sem campo)” = **nome do campo** diferente; item repetido ou faltando = bloco fora do lugar ou lista errada; erro repetido em vários lugares = conserte dentro do **bloco próprio**. A **hipótese** é o palpite que você testa.",
+    "texto": "Para depurar: **rodar**, **comparar** com o esperado, **achar** o bloco responsável e **mudar uma coisa só**. Pistas: item errado = **posição** errada; apareceu “(sem idade)”, “(sem nome)”… = **nome do campo** diferente; item repetido ou faltando = bloco fora do lugar ou lista errada; erro repetido em vários lugares = conserte dentro do **bloco próprio**. A **hipótese** é o palpite que você testa.",
     "chaves": [
      "pista",
      "hipótese",
@@ -1304,7 +1304,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong>, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota)."
+     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong> e entra sozinha no boletim: se for <strong>maior</strong> que a sua nota do bimestre, fica valendo <strong>no lugar dela</strong>."
     },
     {
      "t": "tabela",

@@ -278,7 +278,7 @@ Tudo o que o computador guarda é **dado**. Mas os dados não são todos iguais:
 | 📅 Data | 10/05/2027 | Contar quantos dias faltam, ver o que vem antes |
 | ✅ Lógico (verdadeiro ou falso) | sim / não | Decidir: “se veio à aula, marca presença” |
 | 🖼️ Imagem | foto, desenho | Mostrar, recortar, mudar o tamanho |
-| 🔊 Som | música, áudio do zap | Tocar, mudar o volume |
+| 🔊 Som | música, áudio do WhatsApp | Tocar, mudar o volume |
 | 🎬 Vídeo | filme, aula gravada | Tocar, pausar, avançar |
 
 📅 Uma **data** pode aparecer escrita de vários jeitos, e continua sendo data: **completa** (10/05/2027), **sem o ano** (a prova no dia 22/06) ou com o **mês por extenso** (o aniversário em 3 de maio). Se tem **dia e mês**, é data.
@@ -364,7 +364,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na internet, escrever tudo em maiúsculas parece que a pessoa está gritando.
 2. ( ) Posso contar a minha senha para o meu melhor amigo.
 3. ( ) Antes de postar a foto de alguém, devo pedir permissão.
-4. ( ) Se um desconhecido pedir segredo de um adulto, devo parar a conversa e contar para um adulto de confiança.
+4. ( ) Se um desconhecido pedir para eu guardar segredo dos adultos, devo parar a conversa e contar para um adulto de confiança.
 5. ( ) Compartilhar uma ofensa contra um colega ajuda a resolver o problema.
 ### 🧠 Resumo da Aula
 Na internet também há pessoas de verdade, por isso usamos a **netiqueta**: falar com respeito, não escrever tudo em maiúsculas (parece grito), pensar antes de postar e pedir permissão para postar fotos de alguém. **Senha** e **dados pessoais** (endereço, telefone, escola) não se passam para ninguém. Desconhecido pedindo foto, endereço ou segredo é **perigo**: parar, não responder e contar a um **adulto de confiança**. Viu alguém sendo ofendido? Não compartilhe: **apoie**, guarde o **print** e **denuncie**.
@@ -394,7 +394,7 @@ No teclado brasileiro (**ABNT2**), os acentos se fazem em **dois toques**: prime
 - **Digitação**: o ato de escrever no computador usando o teclado.
 - **Fileira base**: a fileira do meio do teclado (A S D F … J K L Ç), onde os dedos descansam.
 - **ABNT2**: o modelo de teclado brasileiro, com a tecla Ç. ABNT = Associação Brasileira de Normas Técnicas, que cria as regras (normas) dos produtos no Brasil.
-- **Acento agudo** ( ´ ): o acento de café, você, até.
+- **Acento agudo** ( ´ ): o acento de café, até, já.
 - **Til** ( ~ ): o sinal de mãe, pão, limões.
 - **Acento circunflexo** ( ^ ): o “chapeuzinho” de você, avô, lâmpada.
 - **Cedilha** ( ç ): o sinal embaixo do c, que faz o som de s, como em maçã.
@@ -494,7 +494,7 @@ Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 *
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.
 ### 💡 Para começar
-Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10**, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota).
+Esta atividade só aparece para quem o professor **liberou**. Ela vale **nota de 0 a 10** e entra sozinha no boletim: se for **maior** que a sua nota do bimestre, fica valendo **no lugar dela**.
 | Como funciona | O que quer dizer |
 | 📚 Só as missões estudadas | O portal mostra só as missões que a sua turma estudou |
 | 🎯 Vale nota | Atividade certa de primeira vale o ponto inteiro; cada erro tira um pouco |

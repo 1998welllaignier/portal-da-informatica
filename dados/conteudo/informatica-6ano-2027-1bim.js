@@ -819,7 +819,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
       ],
       [
        "🔊 Som",
-       "música, áudio do zap",
+       "música, áudio do WhatsApp",
        "Tocar, mudar o volume"
       ],
       [
@@ -1054,7 +1054,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     "Na internet, escrever tudo em maiúsculas parece que a pessoa está gritando.",
     "Posso contar a minha senha para o meu melhor amigo.",
     "Antes de postar a foto de alguém, devo pedir permissão.",
-    "Se um desconhecido pedir segredo de um adulto, devo parar a conversa e contar para um adulto de confiança.",
+    "Se um desconhecido pedir para eu guardar segredo dos adultos, devo parar a conversa e contar para um adulto de confiança.",
     "Compartilhar uma ofensa contra um colega ajuda a resolver o problema."
    ],
    "resumo": {
@@ -1170,7 +1170,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     {
      "termo": "Acento agudo",
      "rotulo": "<strong>Acento agudo</strong> ( ´ )",
-     "def": "o acento de café, você, até."
+     "def": "o acento de café, até, já."
     },
     {
      "termo": "Til",
@@ -1453,7 +1453,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong>, que entra sozinha no boletim, no lugar da recuperação (quando for maior que a sua nota)."
+     "h": "Esta atividade só aparece para quem o professor <strong>liberou</strong>. Ela vale <strong>nota de 0 a 10</strong> e entra sozinha no boletim: se for <strong>maior</strong> que a sua nota do bimestre, fica valendo <strong>no lugar dela</strong>."
     },
     {
      "t": "tabela",

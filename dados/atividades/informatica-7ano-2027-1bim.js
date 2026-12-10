@@ -364,7 +364,7 @@
         explicacao: "Bloco próprio: escrito uma vez, chamado quando precisar, consertado num lugar só, e permite dividir o trabalho." },
 
       { tipo: "blocos", titulo: "Crie o bloco e chame duas vezes",
-        enunciado: "<p>O bloco <strong>refrão</strong> já existe, mas ninguém chama ele. Complete para mostrar:</p><p><strong>verso 1 · la la la · verso 2 · la la la</strong> (um por linha)</p><p>Na gaveta 🧩 Meus blocos aparece o bloco <strong>refrão</strong> para chamar.</p>",
+        enunciado: "<p>O bloco <strong>refrão</strong> já existe, mas ninguém o chama. Complete para mostrar:</p><p><strong>verso 1 · la la la · verso 2 · la la la</strong> (um por linha)</p><p>Na gaveta 🧩 Meus blocos aparece o bloco <strong>refrão</strong> para chamar.</p>",
         caixa: ["mostrar", "texto", "funcao"],
         inicio: [["funcao", "refrão", [["mostrar", "la la la"]]], ["mostrar", "verso 1"], ["mostrar", "verso 2"]],
         esperado: ["verso 1", "la la la", "verso 2", "la la la"], exige: ["funcao"],
