@@ -925,6 +925,10 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim-trilha", {
        "Portão → Pátio → Informática = 1 + 2 = <strong>3</strong>"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "🚧 <strong>E se um corredor fechar</strong> (reforma, porta trancada)? A aresta some do grafo e o caminho mais curto <strong>pode mudar</strong>: é preciso procurar de novo, sem aquele corredor. O aplicativo de mapa faz isso quando uma rua é fechada."
     }
    ],
    "termos": [

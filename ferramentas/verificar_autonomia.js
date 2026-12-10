@@ -29,7 +29,7 @@ function blocos(x, out) {
   if (typeof x === "object") { if (x.t === "tabela") { (x.linhas || []).forEach(l => out.push(l.join(" | "))); return; } Object.values(x).forEach(v => blocos(v, out)); }
 }
 const RUIM = /chame o professor(?! quando)|chamar o professor(?! quando)|mostre ao professor|levante a m[aã]o e chame|carimb|apostila impressa|no papel\b(?! de parede)/i;
-let total = { prof: 0, texto: 0, falta: 0 };
+let total = { prof: 0, texto: 0, falta: 0, mao: 0 };
 for (const [aid, a] of Object.entries(A)) {
   if (so && aid !== so) continue;
   const c = C[aid]; if (!c) { console.log(`⚠️  ${aid}: sem conteúdo`); continue; }
@@ -66,8 +66,12 @@ for (const [aid, a] of Object.entries(A)) {
         const mr = sx.match(new RegExp(".{0,40}(" + RUIM.source + ").{0,30}", "i"));
         if (mr) { total.texto++; console.log(`  📄 ${mid} ${nivel}: “${tit}” → “${limpa(mr[0])}”`); }
         const enun = norm((x.enunciado || "") + " " + (x.titulo || ""));
+        // ✔️ conferida à mão: resposta que é APLICAÇÃO de uma regra escrita no texto (ex.: uma senha forte inventada);
+        // na atividade: autonomia: { ok: ["resposta", …], onde: "onde a regra está escrita" } (revisão de 10/12/2026)
+        const okMao = new Set(((x.autonomia && x.autonomia.ok) || []).map(limpa));
         fatos(x).forEach(ans => {
           if (achou(ans) >= 0.5 || palavras(ans).every(w => enun.includes(w))) return;
+          if (okMao.has(limpa(ans))) { total.mao++; return; }
           total.falta++; console.log(`  🔎 ${mid} ${nivel}: “${tit}” → resposta “${limpa(ans).slice(0, 80)}” não aparece no texto (revisar)`);
         });
       });
@@ -81,4 +85,4 @@ for (const f of fs.readdirSync(path.join(RAIZ, "js"))) {
   for (const mm of s.matchAll(/^\s*T\.([a-z_]+) = \{/gm)) (defs[mm[1]] = defs[mm[1]] || []).push(f);
 }
 Object.entries(defs).filter(([, v]) => v.length > 1).forEach(([k, v]) => console.log(`\n❌ O tipo “${k}” está definido em ${v.join(" e ")}: um apaga o outro!`));
-console.log(`\nResumo: ${total.prof} atividade(s) dependem do professor · ${total.texto} texto(s) com professor/carimbo/papel · ${total.falta} resposta(s) para revisar.`);
+console.log(`\nResumo: ${total.prof} atividade(s) dependem do professor · ${total.texto} texto(s) com professor/carimbo/papel · ${total.falta} resposta(s) para revisar` + (total.mao ? ` · ${total.mao} conferida(s) à mão (regra no texto)` : "") + ".");

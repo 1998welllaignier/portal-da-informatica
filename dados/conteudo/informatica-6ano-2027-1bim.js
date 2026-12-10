@@ -685,7 +685,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Nomes bons</strong> ajudam a achar: “redacao-meio-ambiente” é melhor que “sem título 3”, e “passeio-turma-2027.jpg” é melhor que “IMG_0001.jpg”."
+     "h": "<strong>Nomes bons</strong> ajudam a achar: um nome bom <strong>diz o que tem dentro</strong> do arquivo (o assunto e, se ajudar, a turma ou o ano, como numa foto da festa de 2027). “redacao-meio-ambiente” é melhor que “sem título 3”, e “passeio-turma-2027.jpg” é melhor que “IMG_0001.jpg”. Nome ruim não diz nada: nomes genéricos, como “novo arquivo (2)”, ou letras soltas, como “qwerty”, fazem você perder tempo procurando depois."
     }
    ],
    "termos": [
@@ -831,6 +831,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
+     "h": "📅 Uma <strong>data</strong> pode aparecer escrita de vários jeitos, e continua sendo data: <strong>completa</strong> (10/05/2027), <strong>sem o ano</strong> (a prova no dia 22/06) ou com o <strong>mês por extenso</strong> (o aniversário em 3 de maio). Se tem <strong>dia e mês</strong>, é data."
+    },
+    {
+     "t": "p",
      "h": "<strong>Cuidado:</strong> o número do telefone e o CEP parecem números, mas são <strong>texto</strong>: ninguém soma dois telefones! Se o dado é usado em contas, é número; se é só um “nome” feito de algarismos, é texto."
     },
     {
@@ -970,6 +974,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
        "A senha é como a chave de casa: é só sua"
       ],
       [
+       "📰 Não espalhe mensagens sem saber se são verdade",
+       "Boato (notícia falsa) engana a turma e pode machucar alguém"
+      ],
+      [
        "🙋 Algo estranho ou ruim? Conte para um adulto de confiança",
        "Você não precisa resolver sozinho"
       ]
@@ -977,7 +985,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Dados pessoais</strong> (nome completo, endereço, telefone, escola, onde você está agora) não devem ser passados para quem você não conhece. Se alguém desconhecido pedir foto, endereço ou para manter <strong>segredo</strong> de um adulto, é sinal de <strong>perigo</strong>. O que fazer: <strong>parar a conversa e contar para um adulto de confiança</strong>, sem responder."
+     "h": "<strong>Dados pessoais</strong> (nome completo, endereço, telefone, escola, onde você está agora) não devem ser passados para quem você não conhece. Se alguém desconhecido pedir foto, endereço, onde você está agora ou para você <strong>guardar segredo dos adultos</strong>, é sinal de <strong>perigo</strong>. Pediu um dado pessoal? <strong>Não responda</strong>: pare a conversa e <strong>conte a um adulto de confiança</strong>."
     },
     {
      "t": "p",
@@ -985,7 +993,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "🔐 <strong>Senha forte</strong> é a que ninguém adivinha: é <strong>comprida</strong> e mistura <strong>letras maiúsculas, minúsculas, números e símbolos</strong>. Nunca use o seu nome, a sua data de nascimento, o nome do seu time ou sequências como 123456."
+     "h": "✏️ <strong>Mensagem grosseira? Dá para dizer a mesma ideia com respeito.</strong> Tire o xingamento e o grito (as maiúsculas), diga a ideia com calma (por exemplo, o que dá para melhorar num trabalho) e ofereça ajuda (“quer ajuda?”) ou proponha <strong>combinar juntos</strong> as regras do grupo. Exemplo: “SUA LETRA É HORRÍVEL” vira “Não entendi algumas palavras. Você pode me ajudar a ler?”. E foto de alguém só vai para o grupo <strong>se a pessoa deixar</strong>."
+    },
+    {
+     "t": "p",
+     "h": "🔐 <strong>Senha forte</strong> é a que ninguém adivinha: é <strong>comprida</strong> e mistura <strong>letras maiúsculas, minúsculas, números e símbolos</strong>. Nunca use o seu nome, a sua data de nascimento, o nome do seu time ou sequências como 123456. Um jeito fácil de criar: junte <strong>palavras que não têm nada a ver com você</strong> e ponha <strong>números e símbolos</strong> no meio. Exemplo (inventado, não use este!): <strong>Pipa$Rio8Vento</strong> tem maiúsculas (P, R, V), minúsculas, um número (8) e um símbolo ($)."
     },
     {
      "t": "p",

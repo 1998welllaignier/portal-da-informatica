@@ -193,6 +193,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
      "def": "um espaço com nome na memória do computador que guarda um valor, e esse valor pode mudar. Exemplo: a variável <strong>pontos</strong> começa em 0 e aumenta a cada acerto."
     },
     {
+     "termo": "Repetição",
+     "rotulo": "<strong>Repetição</strong>",
+     "def": "fazer o mesmo passo (ou o mesmo grupo de passos) várias vezes, sem precisar escrever tudo de novo. Exemplo: “repita 3 vezes: ande um passo”."
+    },
+    {
      "termo": "Aplicativo",
      "rotulo": "<strong>Aplicativo</strong> (ou <strong>app</strong>, do inglês <em>application</em>)",
      "def": "programa que usamos no celular, no tablet ou no computador para fazer uma tarefa, como o aplicativo de mapas, o WhatsApp ou a calculadora."

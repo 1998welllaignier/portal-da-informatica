@@ -133,7 +133,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "Um <strong>programa</strong> é uma lista de passos que o computador entende. Aqui, os passos são <strong>blocos</strong> que se encaixam como peças de montar."
+     "h": "Um <strong>algoritmo</strong> é uma lista de <strong>passos em ordem para resolver um problema</strong>, como uma receita. Um <strong>programa</strong> é o algoritmo escrito de um jeito que o computador entende. Aqui, os passos são <strong>blocos</strong> que se encaixam como peças de montar."
     },
     {
      "t": "p",

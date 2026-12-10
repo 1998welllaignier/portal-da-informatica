@@ -271,6 +271,8 @@ Vamos transformar a escola num grafo! Cada **lugar** vira um **vértice** e cada
 | Pergunta | Como achar | Resposta |
 | Qual lugar é o mais conectado? | O vértice de **maior grau** | Pátio (grau 4) |
 | Caminho mais curto do Portão à Informática? | Menor soma | Portão → Pátio → Informática = 1 + 2 = **3** |
+
+🚧 **E se um corredor fechar** (reforma, porta trancada)? A aresta some do grafo e o caminho mais curto **pode mudar**: é preciso procurar de novo, sem aquele corredor. O aplicativo de mapa faz isso quando uma rua é fechada.
 ### 📖 O que significa?
 - **Mais conectado**: o lugar ligado a mais lugares (o de maior grau).
 - **Rota de fuga**: o caminho mais curto e seguro até a saída numa emergência.

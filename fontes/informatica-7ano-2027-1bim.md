@@ -226,7 +226,7 @@ Os erros mais comuns em blocos:
 | 1. Rodar | Aperte ▶️ e veja o que aparece |
 | 2. Comparar | Compare com o que **devia** aparecer: em que **linha** começou a diferença? |
 | 3. Achar | Procure o bloco responsável por aquela linha |
-| 4. Mudar uma coisa só e testar de novo | Se mudar tudo de uma vez, você não sabe o que resolveu |
+| 4. Mudar uma coisa só e testar de novo | Se mudar tudo de uma vez, você não sabe o que resolveu o problema (nem o que estragou) |
 
 O portal ajuda no passo 2: ele diz **qual linha** saiu diferente.
 ### 📖 O que significa?
@@ -237,7 +237,7 @@ O portal ajuda no passo 2: ele diz **qual linha** saiu diferente.
 - **Resultado obtido**: o que o programa **mostrou de verdade**.
 - **Repetição sem fim** (laço infinito): repetição que nunca termina, porque a condição de parar nunca acontece.
 ### 🌎 Onde eu uso isso?
-- Quando um **aplicativo atualiza** “com correções de erros”, foi alguém depurando o programa.
+- Quando um **aplicativo atualiza** “com correções de erros”, foi alguém depurando o programa: achou e consertou os bugs.
 - Quando a **receita** dá errado, você depura: o que eu fiz diferente? Muito sal? Pouco tempo no forno?
 - Em **jogos**, os testadores jogam muitas vezes procurando bugs antes de lançar.
 | ✍️ Pense e escreva: conte uma vez em que você achou o erro de alguma coisa (um jogo, uma receita, uma conta) testando e comparando. |

@@ -36,7 +36,7 @@ Neste bimestre você vai **programar**, montando blocos aqui no portal. São **6
 **Objetivo:** montar programas com blocos usando sequência, repetição e seleção.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Um **programa** é uma lista de passos que o computador entende. Aqui, os passos são **blocos** que se encaixam como peças de montar.
+Um **algoritmo** é uma lista de **passos em ordem para resolver um problema**, como uma receita. Um **programa** é o algoritmo escrito de um jeito que o computador entende. Aqui, os passos são **blocos** que se encaixam como peças de montar.
 O computador lê os blocos **de cima para baixo**, um de cada vez:
 | Bloco | O que faz | Exemplo |
 | 📺 mostrar na tela | Escreve uma mensagem na Tela do programa | mostrar na tela “Olá!” → aparece Olá! |

@@ -48,6 +48,7 @@ Uma lista pode estar **ordenada** (em ordem, como 3, 8, 12, 20) ou **desordenada
 - **Tamanho**: quantos itens a lista tem.
 - **Ordenada**: lista arrumada em ordem. **Crescente** é do menor para o maior.
 - **Variável**: um espaço com nome na memória do computador que guarda um valor, e esse valor pode mudar. Exemplo: a variável **pontos** começa em 0 e aumenta a cada acerto.
+- **Repetição**: fazer o mesmo passo (ou o mesmo grupo de passos) várias vezes, sem precisar escrever tudo de novo. Exemplo: “repita 3 vezes: ande um passo”.
 - **Aplicativo** (ou **app**, do inglês *application*): programa que usamos no celular, no tablet ou no computador para fazer uma tarefa, como o aplicativo de mapas, o WhatsApp ou a calculadora.
 ### 🌎 Onde eu uso isso?
 - As **mensagens** do aplicativo ficam numa lista: a mais nova embaixo.

@@ -231,7 +231,7 @@ Todo arquivo tem um **nome** e uma **extensão**, o final depois do ponto, que m
 
 O lugar onde o arquivo está guardado é o **caminho**, como um endereço: **Documentos › Escola › Informática › trabalho.docx** quer dizer que o arquivo está na pasta Informática, que fica dentro de Escola, que fica dentro de Documentos.
 Para **salvar** um trabalho: **Arquivo → Salvar como**, escolha **onde** guardar, dê um **nome** e clique em **Salvar** (atalho: **Ctrl + S**). Depois, para achar, abra o **Explorador de Arquivos** (ícone de pasta amarela) e siga o caminho.
-**Nomes bons** ajudam a achar: “redacao-meio-ambiente” é melhor que “sem título 3”, e “passeio-turma-2027.jpg” é melhor que “IMG_0001.jpg”.
+**Nomes bons** ajudam a achar: um nome bom **diz o que tem dentro** do arquivo (o assunto e, se ajudar, a turma ou o ano, como numa foto da festa de 2027). “redacao-meio-ambiente” é melhor que “sem título 3”, e “passeio-turma-2027.jpg” é melhor que “IMG_0001.jpg”. Nome ruim não diz nada: nomes genéricos, como “novo arquivo (2)”, ou letras soltas, como “qwerty”, fazem você perder tempo procurando depois.
 ### 📖 O que significa?
 - **Arquivo**: qualquer trabalho ou informação guardada no computador com um nome. Onde eu vejo: fotos da galeria, músicas, documentos.
 - **Pasta**: “gaveta” que organiza arquivos e outras pastas. Ícone: pasta amarela.
@@ -281,6 +281,7 @@ Tudo o que o computador guarda é **dado**. Mas os dados não são todos iguais:
 | 🔊 Som | música, áudio do zap | Tocar, mudar o volume |
 | 🎬 Vídeo | filme, aula gravada | Tocar, pausar, avançar |
 
+📅 Uma **data** pode aparecer escrita de vários jeitos, e continua sendo data: **completa** (10/05/2027), **sem o ano** (a prova no dia 22/06) ou com o **mês por extenso** (o aniversário em 3 de maio). Se tem **dia e mês**, é data.
 **Cuidado:** o número do telefone e o CEP parecem números, mas são **texto**: ninguém soma dois telefones! Se o dado é usado em contas, é número; se é só um “nome” feito de algarismos, é texto.
 Quando temos **muitos dados** juntos, organizamos em **coleções**:
 | Coleção | Como é | Exemplo |
@@ -330,11 +331,13 @@ Na internet tem gente de verdade do outro lado da tela. Por isso, as regras de e
 | 🤔 Pense antes de postar | O que vai para a internet pode ficar lá para sempre e ser copiado |
 | 📸 Peça permissão antes de postar foto de alguém | A imagem é da pessoa; ela decide |
 | 🔑 Não passe a senha (nem para o melhor amigo) | A senha é como a chave de casa: é só sua |
+| 📰 Não espalhe mensagens sem saber se são verdade | Boato (notícia falsa) engana a turma e pode machucar alguém |
 | 🙋 Algo estranho ou ruim? Conte para um adulto de confiança | Você não precisa resolver sozinho |
 
-**Dados pessoais** (nome completo, endereço, telefone, escola, onde você está agora) não devem ser passados para quem você não conhece. Se alguém desconhecido pedir foto, endereço ou para manter **segredo** de um adulto, é sinal de **perigo**. O que fazer: **parar a conversa e contar para um adulto de confiança**, sem responder.
+**Dados pessoais** (nome completo, endereço, telefone, escola, onde você está agora) não devem ser passados para quem você não conhece. Se alguém desconhecido pedir foto, endereço, onde você está agora ou para você **guardar segredo dos adultos**, é sinal de **perigo**. Pediu um dado pessoal? **Não responda**: pare a conversa e **conte a um adulto de confiança**.
 Se alguém for ofendido na rede, o que fazer: **não compartilhar** a ofensa, **apoiar o colega**, **guardar o print** (a prova) e **contar a um adulto** ou **denunciar**.
-🔐 **Senha forte** é a que ninguém adivinha: é **comprida** e mistura **letras maiúsculas, minúsculas, números e símbolos**. Nunca use o seu nome, a sua data de nascimento, o nome do seu time ou sequências como 123456.
+✏️ **Mensagem grosseira? Dá para dizer a mesma ideia com respeito.** Tire o xingamento e o grito (as maiúsculas), diga a ideia com calma (por exemplo, o que dá para melhorar num trabalho) e ofereça ajuda (“quer ajuda?”) ou proponha **combinar juntos** as regras do grupo. Exemplo: “SUA LETRA É HORRÍVEL” vira “Não entendi algumas palavras. Você pode me ajudar a ler?”. E foto de alguém só vai para o grupo **se a pessoa deixar**.
+🔐 **Senha forte** é a que ninguém adivinha: é **comprida** e mistura **letras maiúsculas, minúsculas, números e símbolos**. Nunca use o seu nome, a sua data de nascimento, o nome do seu time ou sequências como 123456. Um jeito fácil de criar: junte **palavras que não têm nada a ver com você** e ponha **números e símbolos** no meio. Exemplo (inventado, não use este!): **Pipa$Rio8Vento** tem maiúsculas (P, R, V), minúsculas, um número (8) e um símbolo ($).
 🎣 **Golpe** na internet costuma chegar como mensagem com **prêmio fácil** (“você ganhou um celular!”), **pressa** (“só hoje!”) ou **pedido de senha ou código**. O que fazer: **não clicar no link, não responder e contar a um adulto de confiança**.
 ### 📖 O que significa?
 - **Netiqueta**: junção de *net* (rede, em inglês) com **etiqueta** (regras de boa educação): as boas maneiras na internet.

@@ -656,7 +656,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
       ],
       [
        "4. Mudar uma coisa só e testar de novo",
-       "Se mudar tudo de uma vez, você não sabe o que resolveu"
+       "Se mudar tudo de uma vez, você não sabe o que resolveu o problema (nem o que estragou)"
       ]
      ]
     },
@@ -699,7 +699,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
    ],
    "ondeUso": {
     "itens": [
-     "Quando um <strong>aplicativo atualiza</strong> “com correções de erros”, foi alguém depurando o programa.",
+     "Quando um <strong>aplicativo atualiza</strong> “com correções de erros”, foi alguém depurando o programa: achou e consertou os bugs.",
      "Quando a <strong>receita</strong> dá errado, você depura: o que eu fiz diferente? Muito sal? Pouco tempo no forno?",
      "Em <strong>jogos</strong>, os testadores jogam muitas vezes procurando bugs antes de lançar."
     ],
