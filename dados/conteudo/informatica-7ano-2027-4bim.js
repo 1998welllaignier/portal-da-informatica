@@ -170,7 +170,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Antes de descartar:</strong> 1) dá para <strong>consertar</strong>? 2) dá para <strong>doar</strong>? 3) <strong>apague os seus dados</strong> e tire o chip e o cartão de memória; 4) leve a um <strong>ponto de coleta</strong>."
+     "h": "<strong>Antes de descartar:</strong> 1) dá para <strong>consertar</strong>? 2) dá para <strong>doar</strong>? (doar um aparelho que ainda funciona é <strong>reutilizar</strong>: outra pessoa continua usando); 3) <strong>apague os seus dados</strong> e tire o chip e o cartão de memória; 4) leve a um <strong>ponto de coleta</strong>."
     }
    ],
    "termos": [

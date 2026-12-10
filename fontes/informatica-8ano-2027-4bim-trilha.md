@@ -29,7 +29,7 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 **Objetivo:** saber quais informações são dados pessoais.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-**Dado pessoal** é uma informação que diz **quem você é**.
+**Dado pessoal** é uma informação que diz **quem você é**. Quem engana as pessoas para pegar os dados delas é um **golpista**.
 | Dado pessoal | Exemplo |
 | 🧑 Nome completo | Ana Souza Lima |
 | 🏠 Endereço | Rua das Flores, 10 |
@@ -85,7 +85,7 @@ A **LGPD** é a lei que protege os seus dados. Ela diz que você pode pedir para
 | 📲 Verificação em duas etapas | Sem o código, ninguém entra |
 | 🚪 Sair da conta na escola | O próximo não entra na sua conta |
 
-**Nunca** passe a senha ou o código, nem para o amigo. Pediram o código? Não passo.
+**Nunca** passe a senha ou o código, nem para o amigo. Pediram o código que chegou no celular? Eu **não passo**. E você? **Não passa** também!
 ### 📖 O que significa?
 - **Conta**: o seu cadastro num jogo, e-mail ou rede social.
 - **Código**: o número que chega no celular para entrar na conta.
@@ -110,7 +110,7 @@ Em **Configurações**, você escolhe quem vê o quê.
 | 📍 Localização nos posts | **Desligada** |
 | 💬 Quem pode mandar mensagem | **Só amigos** |
 
-**Bloquear**: a pessoa não fala mais com você. Desconhecido chato? Eu bloqueio.
+**Bloquear**: a pessoa não fala mais com você. Desconhecido chato mandando mensagens? Eu **bloqueio**. E você? **Bloqueia** também!
 ### 📖 O que significa?
 - **Conta privada**: só quem você aceita vê.
 - **Bloquear**: a pessoa não consegue mais falar com você.
@@ -205,7 +205,7 @@ A localização aparece na **foto**, no **tempo real** e no **check-in**. Tempo 
 | 📞 Falsa central | “Sou do banco, confirme o código” |
 | 📦 Falsa entrega | “Pague a taxa neste link” |
 
-**Regra de ouro:** saber o seu nome **não prova** que a pessoa é de confiança. Empresa séria **não pede** senha nem código.
+**Regra de ouro:** saber o seu nome **não prova** que a pessoa é de confiança. Empresa séria **nunca pede** senha nem código.
 ### 📖 O que significa?
 - **Vazamento**: dados que escapam e caem com criminosos.
 - **Golpe**: engano para tirar vantagem.

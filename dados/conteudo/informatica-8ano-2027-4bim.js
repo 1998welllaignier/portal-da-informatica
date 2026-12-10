@@ -167,14 +167,14 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
        "A sua selfie"
       ],
       [
-       "📍 Localização",
+       "📍 Localização (em tempo real)",
        "Onde você está agora"
       ]
      ]
     },
     {
      "t": "p",
-     "h": "<strong>Juntos, revelam mais:</strong> sozinho, “gosta de futebol” não diz quem você é. Mas “estuda na escola tal + 8º ano + joga no time do bairro + mora perto da praça” pode <strong>identificar</strong> você."
+     "h": "<strong>Juntos, revelam mais:</strong> sozinho, “gosta de futebol” não diz quem você é. Mas “estuda na escola tal + na turma do 8º ano + joga no time do bairro + mora perto da praça” pode <strong>identificar</strong> você."
     },
     {
      "t": "p",
@@ -994,7 +994,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Regra de ouro:</strong> <strong>saber os seus dados não prova que a pessoa é de confiança.</strong> Empresa séria não pede senha nem código. Na dúvida: <strong>desligar e ligar para o número oficial</strong> da empresa."
+     "h": "<strong>Regra de ouro:</strong> <strong>saber os seus dados não prova que a pessoa é de confiança.</strong> Empresa séria <strong>nunca</strong> pede senha nem código, nem por telefone. Na dúvida: <strong>desligar e ligar para o número oficial</strong> da empresa."
     },
     {
      "t": "p",

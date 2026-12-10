@@ -340,7 +340,7 @@ Toda informação falsa tem um **motivo**. Descobrir **quem ganha** ajuda a desc
 | 😂 **Humor** | Uma piada que vira “verdade” | Site de humor: “Escola troca a merenda por pizza” |
 | 🤷 **Engano** | Ninguém ganha: a pessoa acreditou e repassou | Tia repassa a corrente achando que ajuda |
 
-**A economia da atenção:** nas redes, **atenção vira dinheiro**. Títulos chocantes (“caça-cliques”), como “Você não vai acreditar…” ou “O número 7 vai te chocar!”, prendem a atenção e rendem propaganda, mesmo quando a notícia é falsa.
+**A economia da atenção:** nas redes, **atenção vira dinheiro**. Títulos chocantes (“caça-cliques”), como “Você não vai acreditar…” ou “O número 7 vai te chocar!”, prendem a atenção e rendem propaganda, mesmo quando a notícia é falsa. **Como reconhecer:** o título caça-cliques promete **choque ou surpresa**, mas **esconde** o que aconteceu, para você clicar e descobrir. O título **informativo** conta o fato logo de cara (“Biblioteca da cidade abre aos sábados”).
 **Se for golpe para vender algo:** não comprar, não compartilhar e conversar com um adulto.
 **Pergunta de ouro:** quem ganha se eu acreditar e compartilhar isso?
 ### 📖 O que significa?

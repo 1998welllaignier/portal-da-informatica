@@ -63,9 +63,9 @@ Bem-vindo ao 4º bimestre! O tema é **Privacidade**: o que são os seus dados, 
 | 🎂 Data de nascimento | 05/03/2013 |
 | 📇 Documentos | CPF, RG |
 | 📸 Foto do rosto | A sua selfie |
-| 📍 Localização | Onde você está agora |
+| 📍 Localização (em tempo real) | Onde você está agora |
 
-**Juntos, revelam mais:** sozinho, “gosta de futebol” não diz quem você é. Mas “estuda na escola tal + 8º ano + joga no time do bairro + mora perto da praça” pode **identificar** você.
+**Juntos, revelam mais:** sozinho, “gosta de futebol” não diz quem você é. Mas “estuda na escola tal + na turma do 8º ano + joga no time do bairro + mora perto da praça” pode **identificar** você.
 **Por que proteger?** Com os seus dados, um golpista pode **fingir ser você**, **descobrir onde você mora** ou criar **golpes mais convincentes**.
 **Regra prática:** antes de informar um dado, pergunte: **quem está pedindo? Para quê? Precisa mesmo?**
 **Privacidade** é o direito de decidir o que os outros sabem sobre você. Num cadastro, informe só o necessário: para avisar um ganhador, basta um contato (e-mail ou telefone). A **senha** nunca se informa a ninguém.
@@ -358,7 +358,7 @@ O celular sabe onde você está (**GPS**, Wi-Fi, antenas). A localização apare
 | 📦 Falsa entrega | “Seu pacote está retido, pague a taxa neste link” |
 | 🔑 Confirme os dados | “Atualize o cadastro para não perder a conta” |
 
-**Regra de ouro:** **saber os seus dados não prova que a pessoa é de confiança.** Empresa séria não pede senha nem código. Na dúvida: **desligar e ligar para o número oficial** da empresa.
+**Regra de ouro:** **saber os seus dados não prova que a pessoa é de confiança.** Empresa séria **nunca** pede senha nem código, nem por telefone. Na dúvida: **desligar e ligar para o número oficial** da empresa.
 **Se houve vazamento:** troque a senha daquele serviço (e de onde ela se repetia), ative as **duas etapas** e desconfie de contatos que “já sabem tudo” sobre você.
 ### 📖 O que significa?
 - **Vazamento de dados**: quando dados de muitas pessoas escapam e caem com criminosos.

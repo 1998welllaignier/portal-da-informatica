@@ -104,7 +104,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "<strong>Dado pessoal</strong> é uma informação que diz <strong>quem você é</strong>."
+     "h": "<strong>Dado pessoal</strong> é uma informação que diz <strong>quem você é</strong>. Quem engana as pessoas para pegar os dados delas é um <strong>golpista</strong>."
     },
     {
      "t": "tabela",
@@ -271,7 +271,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Nunca</strong> passe a senha ou o código, nem para o amigo. Pediram o código? Não passo."
+     "h": "<strong>Nunca</strong> passe a senha ou o código, nem para o amigo. Pediram o código que chegou no celular? Eu <strong>não passo</strong>. E você? <strong>Não passa</strong> também!"
     }
    ],
    "termos": [
@@ -341,7 +341,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Bloquear</strong>: a pessoa não fala mais com você. Desconhecido chato? Eu bloqueio."
+     "h": "<strong>Bloquear</strong>: a pessoa não fala mais com você. Desconhecido chato mandando mensagens? Eu <strong>bloqueio</strong>. E você? <strong>Bloqueia</strong> também!"
     }
    ],
    "termos": [
@@ -609,7 +609,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Regra de ouro:</strong> saber o seu nome <strong>não prova</strong> que a pessoa é de confiança. Empresa séria <strong>não pede</strong> senha nem código."
+     "h": "<strong>Regra de ouro:</strong> saber o seu nome <strong>não prova</strong> que a pessoa é de confiança. Empresa séria <strong>nunca pede</strong> senha nem código."
     }
    ],
    "termos": [

@@ -648,6 +648,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       ["“Você não vai acreditar…”", "“O número 7 vai te chocar!”", "“O que ela fez depois vai te deixar sem palavras!”"],
       [["“Prefeitura divulga o calendário de vacinação”", "Título informativo."], ["“Escola abre inscrições para a feira de ciências”", "Título informativo."]],
       "Títulos chocantes prendem a atenção e rendem propaganda."));
+  /* 🔎 conferida à mão (10/12/2026): o 3º título é aplicação da regra “Como reconhecer” do Para começar */
+  A.m7.desafio[A.m7.desafio.length - 1].autonomia = { ok: ["“O que ela fez depois vai te deixar sem palavras!”"], onde: "💡 Para começar: A economia da atenção › Como reconhecer (promete choque ou surpresa e esconde o que aconteceu)" };
   mais("m7", "turbo",
     mem("🧩 Jogo da memória dos motivos", [["💰 Dinheiro", "Cliques geram propaganda"], ["🗳️ Política", "Atacar ou favorecer um candidato"], ["😠 Ódio", "Humilhar uma pessoa ou grupo"],
       ["😂 Humor", "Piada que vira “verdade”"], ["🤷 Engano", "Ninguém ganha: acreditou e repassou"], ["Economia da atenção", "Atenção vira dinheiro"]],

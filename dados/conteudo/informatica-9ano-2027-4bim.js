@@ -985,7 +985,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>A economia da atenção:</strong> nas redes, <strong>atenção vira dinheiro</strong>. Títulos chocantes (“caça-cliques”), como “Você não vai acreditar…” ou “O número 7 vai te chocar!”, prendem a atenção e rendem propaganda, mesmo quando a notícia é falsa."
+     "h": "<strong>A economia da atenção:</strong> nas redes, <strong>atenção vira dinheiro</strong>. Títulos chocantes (“caça-cliques”), como “Você não vai acreditar…” ou “O número 7 vai te chocar!”, prendem a atenção e rendem propaganda, mesmo quando a notícia é falsa. <strong>Como reconhecer:</strong> o título caça-cliques promete <strong>choque ou surpresa</strong>, mas <strong>esconde</strong> o que aconteceu, para você clicar e descobrir. O título <strong>informativo</strong> conta o fato logo de cara (“Biblioteca da cidade abre aos sábados”)."
     },
     {
      "t": "p",

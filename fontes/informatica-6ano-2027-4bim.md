@@ -55,14 +55,14 @@ Bem-vindo ao 4º bimestre! O tema é **Rede, arquivos e planeta**: como a inform
 **Objetivo:** entender que a informação viaja pela internet dividida em pacotes.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Quando você manda uma foto pela internet, ela **não vai inteira**. O computador **divide** a foto em muitos pedaços pequenos, os **pacotes**.
+Uma foto, um texto ou uma música guardados no computador são **arquivos**. Quando você manda uma foto pela internet, ela **não vai inteira**. O computador **divide** a foto em muitos pedaços pequenos, os **pacotes**.
 | Etiqueta do pacote | Para que serve |
 | 📬 Endereço de destino | Diz **para onde** o pacote vai |
 | 📮 Endereço de origem | Diz **de onde** ele saiu (para a resposta voltar) |
 | 🔢 Número de ordem | Diz a **posição** do pedaço (1, 2, 3…) |
 | 🧩 Dados | O **pedaço** da foto, da mensagem ou do vídeo |
 
-**Como um quebra-cabeça pelo correio:** imagine mandar um quebra-cabeça para um amigo, uma peça em cada envelope. Os envelopes podem chegar **fora de ordem**, mas o número de cada peça ajuda a **montar de novo**. Se um envelope se **perder**, o amigo pede **só aquela peça** outra vez.
+**Como um quebra-cabeça pelo correio:** imagine mandar um quebra-cabeça para um amigo, uma peça em cada envelope. Os envelopes podem chegar **fora de ordem**, mas o número de cada peça ajuda a **montar de novo**. Se um envelope se **perder**, o amigo pede **só aquela peça** outra vez. Na internet é igual: se um pacote se perde, é pedido **só aquele pedaço** outra vez, e a foto inteira não some. E, como na carta, cada envelope precisa do **endereço de quem vai receber**: é o endereço de destino do pacote.
 **Por que em pedaços?** Pedaços pequenos **dividem a estrada** com os pacotes de outras pessoas, e um erro faz reenviar **só um pedaço**, não o arquivo inteiro.
 {{cena:pacotes}}
 ### 📖 O que significa?

@@ -64,7 +64,7 @@ Celular, carregador, pilha ou fone jogados no lixo comum viram **lixo eletrônic
 | ♻️ Ponto de coleta | O aparelho vai para a **reciclagem** e os materiais voltam a ser usados |
 
 **Quem é responsável?** A **Política Nacional de Resíduos Sólidos** (Lei nº 12.305/2010) criou a **logística reversa**: o produto faz o caminho de volta. O **consumidor** leva o aparelho a um ponto de coleta; as **lojas** e os **fabricantes** recolhem e mandam para a reciclagem.
-**Antes de descartar:** 1) dá para **consertar**? 2) dá para **doar**? 3) **apague os seus dados** e tire o chip e o cartão de memória; 4) leve a um **ponto de coleta**.
+**Antes de descartar:** 1) dá para **consertar**? 2) dá para **doar**? (doar um aparelho que ainda funciona é **reutilizar**: outra pessoa continua usando); 3) **apague os seus dados** e tire o chip e o cartão de memória; 4) leve a um **ponto de coleta**.
 ### 📖 O que significa?
 - **Lixo eletrônico**: aparelhos eletrônicos jogados fora, como celulares, carregadores, fones e baterias.
 - **Contaminar**: sujar com substâncias que fazem mal.

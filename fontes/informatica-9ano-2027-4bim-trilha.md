@@ -119,7 +119,7 @@ Se a sua foto for exposta: **guarde as provas** e **conte para um adulto**.
 | 🤖 Voz | Parece de robô |
 | 🎁 Promessa | Presente fácil por link |
 
-Deepfake de colega é **cyberbullying**. Vídeo com presente fácil por link? Não clico.
+Deepfake de colega é **cyberbullying**. Vídeo com presente fácil por link? Eu **não clico**. E você? **Não clica** também!
 ### 📖 O que significa?
 - **Deepfake**: vídeo ou áudio falso feito com IA.
 - **IA**: inteligência artificial.

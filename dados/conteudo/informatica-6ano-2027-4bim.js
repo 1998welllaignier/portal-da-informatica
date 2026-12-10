@@ -133,7 +133,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Quando você manda uma foto pela internet, ela <strong>não vai inteira</strong>. O computador <strong>divide</strong> a foto em muitos pedaços pequenos, os <strong>pacotes</strong>."
+     "h": "Uma foto, um texto ou uma música guardados no computador são <strong>arquivos</strong>. Quando você manda uma foto pela internet, ela <strong>não vai inteira</strong>. O computador <strong>divide</strong> a foto em muitos pedaços pequenos, os <strong>pacotes</strong>."
     },
     {
      "t": "tabela",
@@ -162,7 +162,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Como um quebra-cabeça pelo correio:</strong> imagine mandar um quebra-cabeça para um amigo, uma peça em cada envelope. Os envelopes podem chegar <strong>fora de ordem</strong>, mas o número de cada peça ajuda a <strong>montar de novo</strong>. Se um envelope se <strong>perder</strong>, o amigo pede <strong>só aquela peça</strong> outra vez."
+     "h": "<strong>Como um quebra-cabeça pelo correio:</strong> imagine mandar um quebra-cabeça para um amigo, uma peça em cada envelope. Os envelopes podem chegar <strong>fora de ordem</strong>, mas o número de cada peça ajuda a <strong>montar de novo</strong>. Se um envelope se <strong>perder</strong>, o amigo pede <strong>só aquela peça</strong> outra vez. Na internet é igual: se um pacote se perde, é pedido <strong>só aquele pedaço</strong> outra vez, e a foto inteira não some. E, como na carta, cada envelope precisa do <strong>endereço de quem vai receber</strong>: é o endereço de destino do pacote."
     },
     {
      "t": "p",

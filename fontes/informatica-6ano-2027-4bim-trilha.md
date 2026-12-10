@@ -29,7 +29,8 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 **Objetivo:** saber que a foto viaja em pedaços.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Na internet, a foto viaja dividida em **pacotes** (pedaços).
+Uma foto guardada no computador é um **arquivo**. Na internet, a foto viaja dividida em **pacotes** (pedaços).
+É como uma carta: o envelope precisa do **endereço de quem vai receber**. O pacote também leva esse endereço.
 | Etiqueta do pacote | Para que serve |
 | 📬 Endereço de destino | Para onde vai |
 | 🔢 Número de ordem | A posição do pedaço |

@@ -376,7 +376,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "Deepfake de colega é <strong>cyberbullying</strong>. Vídeo com presente fácil por link? Não clico."
+     "h": "Deepfake de colega é <strong>cyberbullying</strong>. Vídeo com presente fácil por link? Eu <strong>não clico</strong>. E você? <strong>Não clica</strong> também!"
     }
    ],
    "termos": [

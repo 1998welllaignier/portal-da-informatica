@@ -104,7 +104,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "Na internet, a foto viaja dividida em <strong>pacotes</strong> (pedaços)."
+     "h": "Uma foto guardada no computador é um <strong>arquivo</strong>. Na internet, a foto viaja dividida em <strong>pacotes</strong> (pedaços)."
+    },
+    {
+     "t": "p",
+     "h": "É como uma carta: o envelope precisa do <strong>endereço de quem vai receber</strong>. O pacote também leva esse endereço."
     },
     {
      "t": "tabela",
