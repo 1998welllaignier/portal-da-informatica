@@ -344,7 +344,7 @@ Para resolver problemas grandes, usamos a **decomposição**: dividir em partes 
 - Discordar é normal. Critique a **ideia**, nunca a **pessoa**. Leia com calma antes de responder.
 - **Empatia** é se colocar no lugar do outro: pense em como a pessoa vai se sentir ao ler.
 - **Cyberbullying** é ofender, excluir, ameaçar ou expor alguém de forma repetida no ambiente digital, com montagens, apelidos ou fotos.
-- O que fazer: não responda com ofensa, **guarde provas** (print), **bloqueie**, **denuncie** na plataforma e **conte a um adulto de confiança**. Quem vê também ajuda: não compartilha e apoia quem está sofrendo.
+- O que fazer: não responda com ofensa, **guarde provas** (print), **bloqueie**, **denuncie** na plataforma e **conte a um adulto de confiança**. Quem vê também ajuda: não vai compartilhar (repassar) a ofensa e apoia quem está sofrendo.
 ### 📖 O que significa?
 - **Golpe**: mentira para enganar e tirar dinheiro, senha ou dados de alguém.
 - **Phishing** (do inglês *fishing*, pescar): mensagem falsa que joga uma “isca”, como um prêmio ou um aviso urgente, para a pessoa entregar a senha ou um código. Onde aparece: SMS, WhatsApp, e-mail e jogos.

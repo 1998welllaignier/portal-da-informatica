@@ -187,6 +187,7 @@ O **produto digital** (vídeo ou **podcast**) começa pelo **roteiro**: o que ap
 | 🎤 Celular **perto** de quem fala | O som fica mais forte |
 | 🔁 Gravar **cada cena** separada | Se errar, regrava só aquela |
 
+**Tomada:** cada vez que você grava a mesma cena é uma **tomada**. Grave duas ou três e, no editor, use a melhor (rosto claro, celular deitado, sem barulho).
 **Montar no editor:** o **editor** de vídeo ou de áudio junta as partes. Os passos são:
 1. **Importar**: trazer os arquivos gravados para o editor;
 2. **Ordenar**: colocar os trechos na **linha do tempo**, na ordem do roteiro;

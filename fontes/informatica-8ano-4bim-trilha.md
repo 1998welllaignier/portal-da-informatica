@@ -124,14 +124,14 @@ O meu **nome**, o meu endereço e a minha **senha** são meus dados: eu protejo.
 **Objetivo:** saber que “Li e aceito” é um contrato e fazer 3 perguntas antes de aceitar.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Quando você cria uma conta, aparece o botão **“Li e aceito”**. Clicar nele é assinar um **contrato**: os **termos de uso**.
+Quando você cria uma conta, aparece uma janela com o botão **“Li e aceito”**. Clicar nele é assinar um **contrato**: os **termos de uso**.
 Nos termos está escrito:
 - 📋 quais **dados** o aplicativo pega (nome, telefone, localização);
 - 🤝 se ele **passa os dados** para outras empresas;
 - 📢 se ele mostra **propaganda** feita para você;
 - 🗑️ se dá para **apagar a conta**.
 
-Aplicativo **grátis** costuma ganhar dinheiro com **propaganda**.
+Aplicativo **grátis** costuma ganhar dinheiro com **propaganda**. Quando os termos mudam, o aplicativo avisa por e-mail.
 **Antes de aceitar, pergunte:** 1) Que dados ele pega? 2) Com quem ele compartilha? 3) Consigo apagar a minha conta?
 ### 📖 O que significa?
 - **Termos de uso**: o contrato com as regras do aplicativo.

@@ -102,11 +102,16 @@ def parse_termos(lines):
         if cut < 0:
             continue
         termo, defin = txt[:cut], txt[cut + 1:]
+        # 09/12/2026: "- **Navegador** (na dupla) {termo=Navegador da dupla}: ..." dá um nome próprio ao termo,
+        # para não se confundir com outro de mesmo nome (o navegador de internet), sem mudar o que o aluno lê
+        forcado = re.search(r"\s*\{termo=([^}]+)\}", termo)
+        if forcado:
+            termo = termo.replace(forcado.group(0), "")
         # casos em que o ':' ficou dentro do negrito: "**Cyberbullying***: ...*"
         termo_html = inline(termo.replace("***", "**"))
         nucleo = re.findall(r"\*\*(.+?)\*\*", termo)
         termos.append({
-            "termo": plain(nucleo[0]) if nucleo else plain(termo),
+            "termo": forcado.group(1).strip() if forcado else (plain(nucleo[0]) if nucleo else plain(termo)),
             "rotulo": termo_html,
             "def": inline(defin.strip().replace("*", "", 1) if termo.endswith("***") else defin.strip()),
         })

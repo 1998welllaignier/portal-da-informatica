@@ -29,6 +29,7 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 **Objetivo:** usar o mouse e o teclado e controlar as janelas (minimizar, maximizar e fechar).
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
+O fundo da tela, com os ícones, é a **área de trabalho**.
 Para conversar com o computador usamos o **mouse** e o **teclado**. Cada programa aberto fica dentro de uma **janela**.
 O **mouse** mexe a **setinha** na tela:
 | Ação do mouse | Como fazer | Para que serve |
@@ -226,6 +227,8 @@ Na internet tem **gente de verdade** do outro lado da tela. As regras de boa edu
 | 🙋 Algo ruim? Conte para um adulto de confiança | Você não precisa resolver sozinho |
 
 **Dados pessoais** (nome completo, endereço, telefone, escola) não se passam para quem você não conhece. Se um desconhecido pedir foto, endereço ou **segredo**, é **perigo**: **pare a conversa e conte para um adulto de confiança**.
+🔐 **Senha forte** é comprida e mistura letras, números e símbolos. Nunca use o seu nome nem 123456.
+🎣 **Golpe**: mensagem de prêmio fácil ou pedindo a senha. **Não clique, não responda e conte a um adulto.**
 ### 📖 O que significa?
 - **Netiqueta**: *net* (rede, em inglês) + **etiqueta** (boa educação): as boas maneiras na internet.
 - **Postar**: publicar uma mensagem, foto ou vídeo na internet.
@@ -248,6 +251,7 @@ A **netiqueta** é a boa educação na internet: falar com respeito, não escrev
 **Objetivo:** digitar com as duas mãos, com letra maiúscula e acento.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
+O teclado do Brasil se chama **ABNT2**: é o que tem a tecla **Ç**.
 Os dedos descansam na **fileira base**, a fileira do meio do teclado:
 | Mão | Dedos na fileira base |
 | ✋ Esquerda | A · S · D · **F** |
@@ -283,6 +287,7 @@ Os dedos ficam na **fileira base** (A S D **F** e **J** K L Ç); o risquinho do 
 **Objetivo:** usar atalhos para copiar, colar, desfazer e salvar.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
+**Selecionar** é marcar o texto: segure o botão do mouse e passe por cima das palavras. **Ctrl + A** seleciona tudo de uma vez.
 Um **atalho** é um jeito rápido de fazer algo apertando duas teclas juntas. Segure a primeira (**Ctrl**) e aperte a segunda.
 | Atalho | O que faz | Para lembrar |
 | Ctrl + C | Copia | C de **c**opiar |

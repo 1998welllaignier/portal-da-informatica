@@ -117,7 +117,7 @@ O **nome** é o **parâmetro**: o valor que muda.
 ### ✅ Perguntas rápidas
 1. ( ) Chamar o bloco faz ele funcionar.
 2. ( ) O nome é o parâmetro.
-3. ( ) Para cada nome, preciso de um bloco novo.
+3. ( ) A cada nome, preciso de um bloco novo.
 ### 🧠 Resumo da Aula
 Crie o bloco uma vez e **chame** muitas vezes. O **parâmetro** é o que muda.
 **Palavras-chave:** chamar · parâmetro

@@ -241,7 +241,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 **Objetivo:** lembrar que do outro lado da tela tem uma pessoa e escrever com respeito.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-**Empatia** é se colocar no lugar do outro. Na internet, a gente não vê o rosto nem ouve o tom de voz da pessoa, por isso é fácil ser mal entendido.
+**Empatia** é se colocar no lugar do outro. Na internet e nos aplicativos de mensagens (programas do celular ou do computador), a gente não vê o rosto nem ouve o tom de voz da pessoa, por isso é fácil ser mal entendido.
 | Na conversa ao vivo | Na mensagem escrita |
 | Você vê o **rosto** da pessoa | Você **não vê** a reação dela |
 | O **tom de voz** mostra se é brincadeira | A brincadeira pode parecer **ofensa** |

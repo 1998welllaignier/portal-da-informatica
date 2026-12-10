@@ -116,6 +116,7 @@ Nem todo ataque usa um programa. Às vezes o criminoso **engana a pessoa**.
 **Sinais de engenharia social e phishing:** **pressa** (“agora!”, “só hoje!”), **prêmio fácil**, pedido de **código, senha ou dinheiro**, número ou endereço **estranho**, erros de português.
 **Contra a força bruta:** uma senha de **4 números** tem só **10.000** combinações (de 0000 a 9999); um programa testa todas rapidinho. Senha **longa** e com **letras, números e símbolos** tem tantas combinações que levaria anos. Muitos sistemas também **bloqueiam** depois de várias tentativas erradas.
 **Regra de ouro:** banco, escola e empresas sérias **nunca** pedem senha ou código por mensagem. Na dúvida, **ligue para o número oficial** da pessoa ou da empresa.
+**Se cair num golpe**, faça nesta ordem: 1) pare de responder ao golpista; 2) troque a senha da conta; 3) ative a **verificação em duas etapas** (além da senha, a conta passa a pedir um código no celular); 4) avise um adulto ou o responsável; 5) avise os seus contatos para não caírem também.
 ### 📖 O que significa?
 - **Engenharia social**: enganar uma pessoa para ela entregar dados, senhas ou dinheiro.
 - **Phishing** (do inglês, parecido com *fishing*, “pescaria”): golpe com mensagem ou site falso que serve de isca.
@@ -156,6 +157,7 @@ Depois do Z, volta para o começo: X → A, Y → B, Z → C.
 | **Cifrar** (esconder) | LUA → OXD |
 | **Decifrar** (revelar) | OXD → LUA (cada letra **volta** 3 casas) |
 
+A mensagem normal se chama **texto claro**; a mensagem depois de cifrada se chama **texto cifrado**.
 **O ponto fraco:** o alfabeto tem 26 letras, então só existem **25 chaves** úteis (andar 26 casas volta à mesma letra). Dá para testar **todas** em poucos minutos: é um ataque de **força bruta**. Por isso, hoje os computadores usam criptografias muito mais fortes.
 ### 📖 O que significa?
 - **Criptografia**: técnica de transformar uma mensagem para que só quem tem a chave consiga ler.

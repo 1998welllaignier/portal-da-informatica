@@ -213,7 +213,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Posso criar o meu próprio bloco na gaveta Meus blocos.
 2. ( ) Chamar o bloco faz o computador executar o que tem dentro dele.
 3. ( ) Parâmetro é o valor que muda a cada vez.
-4. ( ) Para cada nome novo, preciso criar um bloco diferente.
+4. ( ) A cada nome novo, preciso criar um bloco diferente.
 5. ( ) Um bloco próprio deixa o programa mais curto.
 ### 🧠 Resumo da Aula
 Você pode **criar o seu bloco** (🧩 Meus blocos) e **chamar** ele várias vezes. O **parâmetro** é o valor que muda (como o **nome**). O bloco é o mesmo para **muitos casos**: o programa fica mais curto e a mudança é feita em um lugar só (**reaproveitar**).

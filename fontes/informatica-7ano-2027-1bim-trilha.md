@@ -51,6 +51,7 @@ São três ideias:
 
 **Atenção à ordem:** se o “mostrar ‘fim’” ficar **dentro** do repita, ele aparece 3 vezes; se ficar **embaixo** do repita (fora dele), aparece só 1 vez.
 Uma **variável** é uma caixinha com nome que guarda um valor: **definir nota para 7** guarda 7 na caixinha “nota”.
+Para **mudar** o valor da caixinha, use **alterar … por**: **alterar vidas por -1** tira 1 (3 vira 2). É assim que os jogos contam as vidas.
 ### 📖 O que significa?
 - **Programa**: passos escritos numa linguagem que o computador entende. Todo aplicativo e todo jogo é um programa.
 - **Bloco**: peça do editor que dá uma ordem ao computador. Os blocos se encaixam.
@@ -226,7 +227,7 @@ Falem com respeito: o erro é **da dupla**, não de um só.
 ### 📖 O que significa?
 - **Programação em dupla**: duas pessoas programando juntas no mesmo computador.
 - **Piloto**: quem fica com o mouse e o teclado e monta os blocos.
-- **Navegador**: quem lê, planeja e confere, sem mexer no mouse.
+- **Navegador** (na dupla) {termo=Navegador da dupla}: quem lê, planeja e confere, sem mexer no mouse.
 - **Revezar**: trocar de papel de tempos em tempos.
 ### 🌎 Onde eu uso isso?
 - No **carro**, o motorista dirige e quem está ao lado olha o mapa.

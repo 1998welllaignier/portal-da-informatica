@@ -80,9 +80,6 @@ Nesse grafo há **3 vértices** (Escola, Praça e Mercado) e **3 arestas**. A Pr
 - **Wi-Fi**: internet sem fio.
 - **Aplicativo**: programa do celular ou do computador.
 - **Algoritmo**: uma sequência de passos, em ordem, para resolver um problema.
-- **Aplicativo**: programa do celular ou do computador.
-- **Aplicativo**: programa do celular ou do computador.
-- **Aplicativo**: programa do celular ou do computador.
 ### 🌎 Onde eu uso isso?
 - No **aplicativo de mapa**: cada esquina é um vértice e cada rua é uma aresta.
 - Na **rede de computadores** da escola: cada computador é um vértice e cada cabo (ou sinal de Wi-Fi) é uma aresta.

@@ -95,10 +95,10 @@ A **criptografia** esconde a mensagem com uma **chave**. Na **cifra de César**,
 **Quem cria tem direitos.** Quem fez a foto, a música ou o desenho é o **autor**. Estar na internet **não** quer dizer que é de graça para copiar.
 **Plágio** é copiar o trabalho de alguém e dizer que é seu.
 Ao usar a obra de outra pessoa, dê o **crédito**: escreva o **nome do autor**. Exemplo: *Foto: Ana Lima*.
-**Direito de imagem:** antes de postar a foto ou o vídeo de alguém, **peça autorização**.
+**Direito de imagem:** antes de postar a foto ou o vídeo de alguém, **peça autorização**. E antes de compartilhar (mandar para outras pessoas) qualquer coisa, confira.
 A **inteligência artificial** (IA) consegue fazer **vídeos falsos** de pessoas de verdade. Esse vídeo falso se chama **deepfake**.
 Sinais de **deepfake**:
-- 👄 a **boca** não acompanha a fala;
+- 👄 a **boca** não acompanha a fala (fica fora de sincronia);
 - 🤖 a **voz** parece de robô;
 - 🎁 a pessoa famosa **promete presente** por um link;
 - 📰 **nenhum site de notícias** confirma.

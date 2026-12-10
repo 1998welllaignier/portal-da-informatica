@@ -288,7 +288,7 @@ Como os arquivos têm muitos bytes, usamos medidas maiores, cada uma cerca de **
 
 Do menor para o maior: **bit → byte → KB → MB → GB → TB**.
 **Compactar** é diminuir o tamanho dos arquivos e juntar vários em **um só**, o arquivo **.zip**. Fica mais fácil mandar por e-mail ou guardar. Para usar de novo, é preciso **descompactar** (ou **extrair**). Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados.
-**Achar um arquivo** fica fácil com 3 truques: 🔍 **buscar** pelo nome (ou parte dele) na lupa da pasta; 🗂️ **filtrar pelo tipo**, olhando a **extensão** (.jpg e .png = foto ou imagem, .mp4 = vídeo, .txt = texto, .zip = compactado); 📅 **ordenar** por data (o mais recente primeiro) ou por tamanho. E dê **nomes bons**: “trabalho-ciencias-6A” se acha; “documento1” se perde.
+Na pasta, cada arquivo aparece com um **ícone** (o desenho pequeno que mostra o tipo dele) e o nome. **Achar um arquivo** fica fácil com 3 truques: 🔍 **buscar** pelo nome (ou parte dele) na lupa da pasta; 🗂️ **filtrar pelo tipo**, olhando a **extensão** (.jpg e .png = foto ou imagem, .mp4 = vídeo, .txt = texto, .zip = compactado); 📅 **ordenar** por data (o mais recente primeiro) ou por tamanho. E dê **nomes bons**: “trabalho-ciencias-6A” se acha; “documento1” se perde.
 ### 📖 O que significa?
 - **Bit** (de *binary digit*, dígito binário): a menor informação do computador; vale **0** ou **1**, como uma lâmpada apagada ou acesa.
 - **Binário**: o jeito de escrever tudo só com **0 e 1**.

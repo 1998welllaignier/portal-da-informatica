@@ -218,7 +218,7 @@ Na **árvore de decisão**, cada vértice é uma **pergunta** de sim ou não (co
 **Objetivo:** escrever programas que guardam um grafo como lista de vizinhos e que transformam uma árvore de decisão em blocos se … senão.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Como o computador **guarda** um grafo? Um jeito muito usado é a **lista de vizinhos** (lista de adjacência): para cada vértice, guardamos a **lista** dos vértices ligados a ele.
+Como o computador **guarda** um grafo? **Representar** é guardar uma coisa do mundo (um mapa, uma árvore) num formato que o computador entende. Um jeito muito usado é a **lista de vizinhos** (lista de adjacência): para cada vértice, guardamos a **lista** dos vértices ligados a ele.
 | Vértice | Vizinhos |
 | Pátio | Portão, Cantina, Informática, Biblioteca |
 | Portão | Pátio |

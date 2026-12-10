@@ -71,6 +71,7 @@ São as mesmas três ideias dos algoritmos:
 
 **Atenção à ordem:** se o “mostrar ‘fim’” ficar **dentro** do repita, ele aparece 3 vezes; se ficar **embaixo** do repita (fora dele), aparece só 1 vez, no final. A posição do bloco muda o resultado!
 Uma **variável** é uma caixinha com nome que guarda um valor: **definir nota para 7** guarda 7 na caixinha “nota”. Depois, o programa pode usar a nota numa conta ou numa condição.
+Para **mudar** o valor guardado, use o bloco **alterar … por** (gaveta 📦 Variáveis): **alterar vidas por -1** tira 1 da caixinha “vidas” (3 vira 2); **alterar pontos por 10** soma 10 aos pontos. É assim que os jogos contam vidas, pontos e tempo.
 ### 📖 O que significa?
 - **Programa**: algoritmo escrito numa linguagem que o computador entende. Onde eu vejo: todo aplicativo e todo jogo é um programa.
 - **Programar**: criar programas, dizendo ao computador o que fazer, passo a passo.
@@ -332,7 +333,7 @@ Programadores de verdade trabalham muito em **dupla**. Um computador, duas cabe�
 ### 📖 O que significa?
 - **Programação em dupla**: duas pessoas programando juntas no mesmo computador, com papéis diferentes.
 - **Piloto**: quem controla o mouse e o teclado e monta os blocos.
-- **Navegador**: quem lê, planeja, confere cada bloco e procura erros, sem mexer no mouse.
+- **Navegador** (na dupla) {termo=Navegador da dupla}: quem lê, planeja, confere cada bloco e procura erros, sem mexer no mouse.
 - **Revezar**: trocar de papel de tempos em tempos.
 - **Plano**: a lista das partes do programa, combinada antes de começar a montar.
 ### 🌎 Onde eu uso isso?

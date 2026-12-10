@@ -40,6 +40,8 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 | 🔄 Atualizar o celular | Fecha as falhas |
 | 🛡️ Usar antivírus | Ele bloqueia o malware |
 | 🏪 Baixar só da loja oficial | Lá os aplicativos são conferidos |
+
+A **atualização** é a versão nova do aplicativo ou do celular: ela fecha as falhas. Um **link** é um endereço que abre uma página: desconfie de link enviado por número estranho. Baixar de qualquer site **não é seguro**.
 ### 📖 O que significa?
 - **Malware**: programa do mal, feito para prejudicar.
 - **Antivírus**: programa que bloqueia o malware.

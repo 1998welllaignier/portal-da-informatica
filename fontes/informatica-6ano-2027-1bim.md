@@ -334,6 +334,8 @@ Na internet tem gente de verdade do outro lado da tela. Por isso, as regras de e
 
 **Dados pessoais** (nome completo, endereço, telefone, escola, onde você está agora) não devem ser passados para quem você não conhece. Se alguém desconhecido pedir foto, endereço ou para manter **segredo** de um adulto, é sinal de **perigo**. O que fazer: **parar a conversa e contar para um adulto de confiança**, sem responder.
 Se alguém for ofendido na rede, o que fazer: **não compartilhar** a ofensa, **apoiar o colega**, **guardar o print** (a prova) e **contar a um adulto** ou **denunciar**.
+🔐 **Senha forte** é a que ninguém adivinha: é **comprida** e mistura **letras maiúsculas, minúsculas, números e símbolos**. Nunca use o seu nome, a sua data de nascimento, o nome do seu time ou sequências como 123456.
+🎣 **Golpe** na internet costuma chegar como mensagem com **prêmio fácil** (“você ganhou um celular!”), **pressa** (“só hoje!”) ou **pedido de senha ou código**. O que fazer: **não clicar no link, não responder e contar a um adulto de confiança**.
 ### 📖 O que significa?
 - **Netiqueta**: junção de *net* (rede, em inglês) com **etiqueta** (regras de boa educação): as boas maneiras na internet.
 - **Postar**: publicar uma mensagem, foto ou vídeo numa rede social ou grupo.

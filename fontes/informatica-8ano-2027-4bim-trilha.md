@@ -158,7 +158,7 @@ Plano do guia: **tema**, **público** e **tarefas**. Use **exemplos inventados**
 | 🖼️ Imagem em cada dica | Ajuda a entender |
 | ⏱️ Respeitar o tempo | Todas as equipes apresentam |
 
-**Feedback**: algo bom + uma sugestão.
+Não passo do tempo: todas as equipes apresentam. **Feedback**: algo bom + uma sugestão.
 ### 📖 O que significa?
 - **Feedback**: comentário que ajuda a melhorar.
 - **Rubrica**: lista do que vai ser avaliado.

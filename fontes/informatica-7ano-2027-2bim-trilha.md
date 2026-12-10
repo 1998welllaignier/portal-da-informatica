@@ -135,7 +135,7 @@ Existem jeitos diferentes de guardar dados:
 **Objetivo:** planejar um projeto com a equipe.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-A turma vai fazer o **Guia de Rotas da Escola** em equipe. Primeiro, o **plano**:
+A turma vai fazer o **Guia de Rotas da Escola** em equipe. Todo projeto começa com um **plano**:
 | Etapa | Pergunta |
 | 1. Problema | O que queremos resolver? |
 | 2. Ideia | Como vamos resolver? |
@@ -173,7 +173,7 @@ Hoje a equipe **constrói** o guia. Depois **testa** e **melhora**.
 | 🧪 2. Testar | Conferir os caminhos |
 | 🔁 3. Melhorar | Corrigir o que estava errado |
 
-No fim, a equipe **apresenta**: o problema, o que fez e como usar.
+No fim, a equipe **apresenta**: na apresentação, a equipe mostra o problema, o que fez e como usar.
 ### 📖 O que significa?
 - **Construir**: montar o projeto.
 - **Testar**: conferir se funciona.

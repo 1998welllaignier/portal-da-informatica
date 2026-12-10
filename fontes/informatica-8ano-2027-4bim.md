@@ -68,6 +68,7 @@ Bem-vindo ao 4º bimestre! O tema é **Privacidade**: o que são os seus dados, 
 **Juntos, revelam mais:** sozinho, “gosta de futebol” não diz quem você é. Mas “estuda na escola tal + 8º ano + joga no time do bairro + mora perto da praça” pode **identificar** você.
 **Por que proteger?** Com os seus dados, um golpista pode **fingir ser você**, **descobrir onde você mora** ou criar **golpes mais convincentes**.
 **Regra prática:** antes de informar um dado, pergunte: **quem está pedindo? Para quê? Precisa mesmo?**
+**Privacidade** é o direito de decidir o que os outros sabem sobre você. Num cadastro, informe só o necessário: para avisar um ganhador, basta um contato (e-mail ou telefone). A **senha** nunca se informa a ninguém.
 ### 📖 O que significa?
 - **Dado pessoal**: informação que identifica uma pessoa.
 - **Identificar**: descobrir quem é a pessoa.
@@ -341,7 +342,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 2. ( ) Localização em tempo real mostra onde você está agora.
 3. ( ) Check-in num post diz para todos onde você está.
 4. ( ) Desligar a localização da câmera ajuda a proteger.
-5. ( ) Cookies são vírus que apagam o computador.
+5. ( ) Cookies são biscoitos que o computador come.
 ### 🧠 Resumo da Aula
 O celular sabe onde você está (**GPS**, Wi-Fi, antenas). A localização aparece nos **metadados** das fotos, na **localização em tempo real**, no **histórico** e no **check-in**. Proteja: localização da câmera desligada, tempo real só com a família, histórico apagado e postar depois de sair. **Cookies** rastreiam nos sites.
 **Palavras-chave:** GPS · metadados · localização em tempo real · histórico de localização · check-in · rastreamento · cookies

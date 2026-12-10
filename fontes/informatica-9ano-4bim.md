@@ -314,7 +314,7 @@ Antes de compartilhar uma informação, confira **quem publicou**, **quando**, s
 - A **inteligência artificial (IA) generativa** cria textos, imagens, vozes e vídeos novos a partir de um pedido.
 - **Deepfake** é um vídeo, uma foto ou um áudio **falso**, feito com IA, que imita o rosto ou a voz de uma pessoa real.
 - **Sinais de alerta:** boca fora de sincronia com a fala, voz robótica, piscar estranho, mãos e dedos deformados, letras borradas no fundo, uma fala que a pessoa nunca diria, uma **promessa de presente fácil por link** (famoso “dando” celular ou dinheiro) e nenhum site de notícias confirmando. Atenção: ser famoso ou ter imagem de boa qualidade **não** prova nada; deepfakes também podem ter ótima qualidade.
-- Criar um deepfake de um colega, mesmo “de brincadeira”, desrespeita o direito de imagem, é cyberbullying e pode ser crime.
+- Criar um deepfake de um colega, mesmo “de brincadeira”, desrespeita o direito de imagem, é cyberbullying e pode ser crime. Antes de **postar** ou compartilhar, confira a **fonte** (de onde veio). Desconfie de **perfil falso** (conta que finge ser outra pessoa). Se for vítima, guarde provas: tire um **print** (a foto da tela).
 **Por que foi espalhado?** Toda informação falsa tem um motivo:
 | Motivo | Exemplo |
 | 💰 Dinheiro | Título chamativo para ganhar cliques e propaganda; golpe para vender um produto falso |
