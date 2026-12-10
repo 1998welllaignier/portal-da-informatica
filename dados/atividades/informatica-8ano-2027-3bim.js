@@ -376,7 +376,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
       { tipo: "sinais", titulo: "O que cuida bem da sua pegada?",
         robo: BIT("🔎 A pergunta", [["Eu teria <b>orgulho</b> disso daqui a 10 anos?", "orgulho → cuida"], ["Algo que expõe ou que eu não postaria de novo? Não cuida.", "arrependimento → não", true]]),
         enunciado: "<p>Marque <strong>só</strong> as atitudes que cuidam bem da pegada digital.</p>",
-        opcoes: [{ t: "Pesquisar o próprio nome de vez em quando", certo: true }, { t: "Deixar a conta privada", certo: true }, { t: "Apagar posts antigos que não te representam", certo: true }, { t: "Postar os seus trabalhos e conquistas", certo: true },
+        opcoes: [{ t: "Pesquisar o próprio nome de vez em quando", certo: true }, { t: "Deixar a conta privada", certo: true }, { t: "Apagar posts antigos que não representam mais você", certo: true }, { t: "Postar os seus trabalhos e conquistas", certo: true },
           { t: "Xingar nos comentários, porque “ninguém vai lembrar”", certo: false, why: "O comentário fica, e alguém pode ter tirado print." }],
         explicacao: "Pesquisar o nome, conta privada, apagar o que não representa e postar coisas boas cuidam da pegada." },
       { tipo: "ligar", titulo: "Cada termo e o seu significado",
@@ -721,7 +721,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
   ];
   mais("m6", "desafio",
     sin("🧹 Como cuidar da pegada", "Marque só as atitudes que <b>cuidam</b> da sua pegada digital.",
-      ["Pesquisar o seu nome de vez em quando", "Apagar posts antigos que não te representam", "Deixar a conta privada", "Postar trabalhos e conquistas"],
+      ["Pesquisar o seu nome de vez em quando", "Apagar posts antigos que não representam mais você", "Deixar a conta privada", "Postar trabalhos e conquistas"],
       [["Comentar com raiva e apagar depois", "Alguém pode ter visto ou tirado print."], ["Postar tudo sem pensar", "A pegada fica por muito tempo."]],
       "A pegada fica por muito tempo: cuide dela."));
   mais("m6", "turbo",

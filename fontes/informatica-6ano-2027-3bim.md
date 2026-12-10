@@ -66,7 +66,7 @@ Um **programa** é um **algoritmo** escrito numa linguagem que o computador ente
 
 O computador lê os blocos **de cima para baixo**, um de cada vez, e faz **exatamente** o que eles mandam. Isso é a **sequência**.
 **A ordem importa:** trocar a ordem muda o resultado. “mostrar ‘Bom dia’” e depois “mostrar ‘Tchau’” é diferente de “mostrar ‘Tchau’” e depois “mostrar ‘Bom dia’”. Na vida também: numa receita de bolo, pôr no forno antes de misturar os ingredientes pode estragar o resultado.
-**O bloco solto não roda:** se o bloco não estiver **encaixado** no programa, o computador não executa ele.
+**O bloco solto não roda:** se o bloco não estiver **encaixado** no programa, o computador não o executa.
 ### 📖 O que significa?
 - **Programa**: algoritmo escrito numa linguagem que o computador entende.
 - **Bloco**: peça do editor que representa uma instrução.
@@ -183,7 +183,7 @@ A **variável** é uma caixinha com nome. **Definir** coloca um **valor**; **alt
 **Objetivo:** criar um bloco próprio e usar uma variável como parâmetro para ele servir em vários casos.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Às vezes um pedaço do programa se repete em vários lugares. Em vez de montar tudo de novo, você **cria o seu próprio bloco** (gaveta **🧩 Meus blocos**) e **chama** ele quando precisar. No editor, o bloco criado aparece como **para saudar** (com os blocos dentro), e na gaveta surge o bloco **saudar**, que serve para chamar.
+Às vezes um pedaço do programa se repete em vários lugares. Em vez de montar tudo de novo, você **cria o seu próprio bloco** (gaveta **🧩 Meus blocos**) e o **chama** quando precisar. No editor, o bloco criado aparece como **para saudar** (com os blocos dentro), e na gaveta surge o bloco **saudar**, que serve para chamar.
 | Ideia | Exemplo |
 | 🧩 **Criar um bloco** | O bloco **saudar** mostra “Olá, ” + nome |
 | 📞 **Chamar** o bloco | Toda vez que você chama **saudar**, ele faz o que tem dentro |

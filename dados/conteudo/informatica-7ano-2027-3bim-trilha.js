@@ -518,7 +518,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     {
      "termo": "Empatia",
      "rotulo": "<strong>Empatia</strong>",
-     "def": "se colocar no lugar do outro."
+     "def": "colocar-se no lugar do outro."
     },
     {
      "termo": "Postar",

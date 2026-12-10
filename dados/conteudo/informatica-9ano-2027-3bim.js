@@ -955,7 +955,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     {
      "termo": "Recomendação",
      "rotulo": "<strong>Recomendação</strong>",
-     "def": "quando a IA escolhe o próximo vídeo, música ou produto que você deve gostar, a partir do que você já viu."
+     "def": "quando a IA escolhe o próximo vídeo, música ou produto de que você deve gostar, a partir do que você já viu."
     },
     {
      "termo": "Deepfake",
@@ -1114,7 +1114,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     "itens": [
      "Ao decidir o que fazer com o <strong>celular velho</strong> de casa.",
      "Nas <strong>notícias sobre a Amazônia</strong>, quando falam de alertas de desmatamento.",
-     "Ao <strong>desligar o computador</strong> do laboratório no fim da aula."
+     "Ao <strong>apagar a luz e desligar a TV</strong> quando ninguém está usando, em casa."
     ],
     "reflexao": ""
    },

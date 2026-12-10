@@ -157,7 +157,7 @@ Sinais de golpe: **pressa**, **prêmio fácil**, pedido de **senha**, **código*
 
 Antes de postar: é **verdade**? É **gentil**? É **necessário**?
 ### 📖 O que significa?
-- **Empatia**: se colocar no lugar do outro.
+- **Empatia**: colocar-se no lugar do outro.
 - **Postar**: publicar na internet.
 - **Tom**: o jeito de falar (bravo, alegre, brincando).
 ### 🌎 Onde eu uso isso?

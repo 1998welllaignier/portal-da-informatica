@@ -117,7 +117,7 @@ Compartilhar leva um segundo; desfazer pode ser impossível (**prints**). Antes,
 | Site oficial (termina em .gov.br) | Perfil desconhecido com “EXCLUSIVO!!!” |
 | Pesquisa de universidade | Print sem link, de origem desconhecida |
 
-**Resumindo:** a fonte mais confiável **tem fonte oficial, data e detalhes que dá para conferir**.
+**Resumindo:** a informação mais confiável **tem fonte oficial, data e detalhes que dá para conferir**.
 
 **Confiável não basta: a fonte precisa servir para a SUA pesquisa.** Quem pesquisa bem confere mais 5 pontos:
 | Critério | A pergunta | Exemplo de quando falha |
@@ -309,7 +309,7 @@ Como os pés deixam marcas na areia, tudo o que você faz na internet deixa **ra
 **Como cuidar da sua pegada:**
 | Atitude | Por quê |
 | 🔎 Pesquisar o seu nome de vez em quando | Ver o que aparece sobre você |
-| 🧹 Apagar posts antigos que não te representam | Diminui o que fica exposto |
+| 🧹 Apagar posts antigos que não representam mais você | Diminui o que fica exposto |
 | 🔒 Deixar a conta **privada** | Só quem você aceita vê os seus posts |
 | 🤔 Pensar: “eu teria orgulho disso daqui a 10 anos?” | Evita postar algo de que vai se arrepender |
 | 🌟 Postar coisas boas | Trabalhos, projetos e conquistas também viram pegada |
@@ -336,7 +336,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) A pegada digital some depois de um dia.
 5. ( ) Postar os seus trabalhos e conquistas também é pegada digital.
 ### 🧠 Resumo da Aula
-A **pegada digital** é o conjunto de **rastros** na internet. **Ativa**: o que você publica (posts, comentários, curtidas). **Passiva**: o que coletam sem você ver (localização, histórico). Ela fica por **muito tempo**. Cuide: pesquise o seu nome, apague o que não te representa, use **conta privada**, pense “teria orgulho daqui a 10 anos?” e poste coisas boas.
+A **pegada digital** é o conjunto de **rastros** na internet. **Ativa**: o que você publica (posts, comentários, curtidas). **Passiva**: o que coletam sem você ver (localização, histórico). Ela fica por **muito tempo**. Cuide: pesquise o seu nome, apague o que não representa mais você, use **conta privada**, pense “teria orgulho daqui a 10 anos?” e poste coisas boas.
 **Palavras-chave:** pegada digital · pegada ativa · pegada passiva · rastro · histórico · conta privada
 
 ## ✅ Missão 7 – Extra: Checagem de fatos

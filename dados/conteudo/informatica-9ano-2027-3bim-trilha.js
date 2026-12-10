@@ -443,7 +443,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     {
      "termo": "Empatia",
      "rotulo": "<strong>Empatia</strong>",
-     "def": "se colocar no lugar do outro."
+     "def": "colocar-se no lugar do outro."
     },
     {
      "termo": "Alternativa",
@@ -606,7 +606,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
    "ondeUso": {
     "itens": [
      "Com o <strong>celular velho</strong> de casa.",
-     "Ao <strong>desligar</strong> o computador."
+     "Ao <strong>desligar</strong> a luz e a TV que ninguém está usando."
     ],
     "reflexao": ""
    },

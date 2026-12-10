@@ -754,7 +754,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     {
      "termo": "Empatia",
      "rotulo": "<strong>Empatia</strong>",
-     "def": "se colocar no lugar do outro e imaginar o que ele sente."
+     "def": "colocar-se no lugar do outro e imaginar o que ele sente."
     },
     {
      "termo": "Tom",
@@ -952,7 +952,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "<strong>Wi-Fi público</strong> é a rede de lugares como praças, rodoviárias, lanchonetes e shoppings. Muitas são <strong>abertas</strong>: entram sem senha."
+     "h": "<strong>Wi-Fi público</strong> é a rede de lugares como praças, rodoviárias, lanchonetes e shoppings. Muitas são <strong>abertas</strong>: qualquer um entra sem senha."
     },
     {
      "t": "tabela",
@@ -1018,7 +1018,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     {
      "termo": "Rede aberta",
      "rotulo": "<strong>Rede aberta</strong>",
-     "def": "rede que entra sem senha."
+     "def": "rede em que se entra sem senha."
     },
     {
      "termo": "Dados móveis",
@@ -1041,7 +1041,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
    },
    "alertas": [],
    "vf": [
-    "Rede aberta é a rede que entra sem senha.",
+    "Rede aberta é a rede em que se entra sem senha.",
     "Um golpista pode criar uma rede falsa com nome parecido.",
     "No Wi-Fi público, o melhor é entrar no banco e digitar todas as senhas.",
     "Os dados móveis são mais seguros para o que é importante.",

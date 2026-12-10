@@ -258,7 +258,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 
 **Antes de postar, faça três perguntas:** é **verdade**? É **gentil**? É **necessário**? Se a resposta for “não” para alguma delas, **não poste**.
 ### 📖 O que significa?
-- **Empatia**: se colocar no lugar do outro e imaginar o que ele sente.
+- **Empatia**: colocar-se no lugar do outro e imaginar o que ele sente.
 - **Tom**: o jeito como algo é dito (bravo, alegre, brincando).
 - **Postar**: publicar algo na internet.
 - **Emoji**: desenho pequeno que mostra emoções ou ideias nas mensagens.
@@ -332,7 +332,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 **Objetivo:** saber os riscos das redes Wi-Fi abertas e como se proteger nelas.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-**Wi-Fi público** é a rede de lugares como praças, rodoviárias, lanchonetes e shoppings. Muitas são **abertas**: entram sem senha.
+**Wi-Fi público** é a rede de lugares como praças, rodoviárias, lanchonetes e shoppings. Muitas são **abertas**: qualquer um entra sem senha.
 | Risco | Como acontece |
 | 👀 Bisbilhoteiro na rede | Numa rede aberta, alguém na mesma rede pode tentar ver o que **não está cifrado** |
 | 🎭 Rede falsa | Um golpista cria uma rede com nome parecido, como “Wi-Fi Gratis Praca”, para espiar quem entrar |
@@ -347,7 +347,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 | 🗑️ **Esquecer a rede** depois de usar | O celular não entra sozinho de novo |
 ### 📖 O que significa?
 - **Wi-Fi público**: rede sem fio de um lugar aberto ao público.
-- **Rede aberta**: rede que entra sem senha.
+- **Rede aberta**: rede em que se entra sem senha.
 - **Dados móveis**: a internet da operadora do celular (3G, 4G, 5G).
 - **Esquecer a rede**: apagar a rede da lista do celular para ele não entrar sozinho.
 ### 🌎 Onde eu uso isso?
@@ -360,7 +360,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 🔴 **Turbo** — no portal: jogo da memória do Wi-Fi.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
-1. ( ) Rede aberta é a rede que entra sem senha.
+1. ( ) Rede aberta é a rede em que se entra sem senha.
 2. ( ) Um golpista pode criar uma rede falsa com nome parecido.
 3. ( ) No Wi-Fi público, o melhor é entrar no banco e digitar todas as senhas.
 4. ( ) Os dados móveis são mais seguros para o que é importante.

@@ -331,7 +331,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Resumindo:</strong> a fonte mais confiável <strong>tem fonte oficial, data e detalhes que dá para conferir</strong>."
+     "h": "<strong>Resumindo:</strong> a informação mais confiável <strong>tem fonte oficial, data e detalhes que dá para conferir</strong>."
     },
     {
      "t": "p",
@@ -936,7 +936,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
        "Ver o que aparece sobre você"
       ],
       [
-       "🧹 Apagar posts antigos que não te representam",
+       "🧹 Apagar posts antigos que não representam mais você",
        "Diminui o que fica exposto"
       ],
       [
@@ -1003,7 +1003,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
     "Postar os seus trabalhos e conquistas também é pegada digital."
    ],
    "resumo": {
-    "texto": "A **pegada digital** é o conjunto de **rastros** na internet. **Ativa**: o que você publica (posts, comentários, curtidas). **Passiva**: o que coletam sem você ver (localização, histórico). Ela fica por **muito tempo**. Cuide: pesquise o seu nome, apague o que não te representa, use **conta privada**, pense “teria orgulho daqui a 10 anos?” e poste coisas boas.",
+    "texto": "A **pegada digital** é o conjunto de **rastros** na internet. **Ativa**: o que você publica (posts, comentários, curtidas). **Passiva**: o que coletam sem você ver (localização, histórico). Ela fica por **muito tempo**. Cuide: pesquise o seu nome, apague o que não representa mais você, use **conta privada**, pense “teria orgulho daqui a 10 anos?” e poste coisas boas.",
     "chaves": [
      "pegada digital",
      "pegada ativa",

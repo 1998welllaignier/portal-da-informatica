@@ -178,7 +178,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>O bloco solto não roda:</strong> se o bloco não estiver <strong>encaixado</strong> no programa, o computador não executa ele."
+     "h": "<strong>O bloco solto não roda:</strong> se o bloco não estiver <strong>encaixado</strong> no programa, o computador não o executa."
     }
    ],
    "termos": [
@@ -506,7 +506,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Às vezes um pedaço do programa se repete em vários lugares. Em vez de montar tudo de novo, você <strong>cria o seu próprio bloco</strong> (gaveta <strong>🧩 Meus blocos</strong>) e <strong>chama</strong> ele quando precisar. No editor, o bloco criado aparece como <strong>para saudar</strong> (com os blocos dentro), e na gaveta surge o bloco <strong>saudar</strong>, que serve para chamar."
+     "h": "Às vezes um pedaço do programa se repete em vários lugares. Em vez de montar tudo de novo, você <strong>cria o seu próprio bloco</strong> (gaveta <strong>🧩 Meus blocos</strong>) e o <strong>chama</strong> quando precisar. No editor, o bloco criado aparece como <strong>para saudar</strong> (com os blocos dentro), e na gaveta surge o bloco <strong>saudar</strong>, que serve para chamar."
     },
     {
      "t": "tabela",

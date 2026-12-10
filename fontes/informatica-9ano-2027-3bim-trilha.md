@@ -132,7 +132,7 @@ Para propor uma **alternativa**: 1) o desafio; 2) quem é afetado; 3) uma ação
 ### 📖 O que significa?
 - **Automação**: a máquina faz sozinha.
 - **Repetitiva**: que se repete sempre igual.
-- **Empatia**: se colocar no lugar do outro.
+- **Empatia**: colocar-se no lugar do outro.
 - **Alternativa**: uma proposta, outro caminho para resolver um desafio.
 ### 🌎 Onde eu uso isso?
 - No **autoatendimento** do mercado.
@@ -187,7 +187,7 @@ A **IA** aprende com **exemplos**. Ela **erra**: confira. Na escola: estudar, n�
 - **Ponto de coleta**: lugar que recebe o lixo eletrônico.
 ### 🌎 Onde eu uso isso?
 - Com o **celular velho** de casa.
-- Ao **desligar** o computador.
+- Ao **desligar** a luz e a TV que ninguém está usando.
 ### ✅ Perguntas rápidas
 1. ( ) Satélites vigiam a Amazônia.
 2. ( ) Pilha velha vai para o lixo comum.

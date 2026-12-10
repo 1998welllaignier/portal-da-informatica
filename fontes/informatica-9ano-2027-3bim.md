@@ -296,7 +296,7 @@ Na Missão 4 você viu que a tecnologia muda o trabalho. A **inteligência artif
 - **Viés**: quando os exemplos são poucos ou de um tipo só e a IA aprende de forma injusta ou errada.
 - **Chatbot** (*chat* = conversa; *bot* = robô): programa que conversa por texto ou voz.
 - **Reconhecimento facial**: IA que identifica uma pessoa pelo rosto, como no desbloqueio do celular.
-- **Recomendação**: quando a IA escolhe o próximo vídeo, música ou produto que você deve gostar, a partir do que você já viu.
+- **Recomendação**: quando a IA escolhe o próximo vídeo, música ou produto de que você deve gostar, a partir do que você já viu.
 - **Deepfake**: vídeo, foto ou áudio falso feito com IA, que parece verdadeiro.
 - **Pasta**: lugar do computador ou do e-mail onde guardamos e organizamos arquivos ou mensagens, como uma gaveta.
 - **Plágio**: apresentar o trabalho de outra pessoa como se fosse seu.
@@ -348,7 +348,7 @@ A tecnologia tem **dois lados** para o meio ambiente:
 ### 🌎 Onde eu uso isso?
 - Ao decidir o que fazer com o **celular velho** de casa.
 - Nas **notícias sobre a Amazônia**, quando falam de alertas de desmatamento.
-- Ao **desligar o computador** do laboratório no fim da aula.
+- Ao **apagar a luz e desligar a TV** quando ninguém está usando, em casa.
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que prejudica e o que ajuda, ligue cada termo ao seu significado e marque as atitudes que cuidam do meio ambiente.
 🟡 **Desafio** — no portal: o celular quebrou: qual é o melhor caminho?
