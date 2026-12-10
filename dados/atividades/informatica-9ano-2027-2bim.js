@@ -680,7 +680,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     msg("🛠️ Na vida real: o plano de backup da Lara segue a regra 3-2-1?", "💾 Backup da Lara", [["S", "✅ Está certo"], ["N", "⚠️ Está errado"]],
       "A Lara fez um plano de backup para os trabalhos da escola. Cada parte do plano está certa?",
       [["Ter o original e mais 2 cópias (3 cópias ao todo)", "S", "É o 3 da regra 3-2-1."], ["Guardar no computador e num HD externo (2 tipos diferentes)", "S", "É o 2 da regra."],
-        ["Uma cópia na nuvem, fora de casa", "S", "É o 1 da regra."], ["Deixar o HD externo sempre ligado no computador", "N", "Ligado, o ransomware pode cifrar a cópia também."],
+        ["Uma cópia na nuvem, fora de casa", "S", "É o 1 da regra."], ["Deixar o HD externo sempre ligado ao computador", "N", "Ligado, o ransomware pode cifrar a cópia também."],
         ["Guardar as 3 cópias no mesmo computador", "N", "Precisa de 2 tipos diferentes e 1 cópia fora de casa."]],
       "Backup de respeito! 💾", "Regra 3-2-1: 3 cópias, 2 tipos de armazenamento, 1 fora de casa. E o HD externo fica desligado depois do backup."),
     VIDA(

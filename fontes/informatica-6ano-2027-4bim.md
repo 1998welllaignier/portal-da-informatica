@@ -151,7 +151,7 @@ Como os arquivos têm muitos bytes, usamos medidas maiores, cada uma cerca de **
 
 Do menor para o maior: **bit → byte → KB → MB → GB → TB**.
 Por exemplo: GB significa gigabyte, e 1 GB é cerca de mil MB. E o **armazenamento** é onde os arquivos ficam guardados: HD, SSD, pen drive, cartão de memória ou a nuvem.
-**Compactar** é diminuir o tamanho dos arquivos e juntar vários em **um só**, o arquivo **.zip**. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que você recebeu, descompacto (extraio) o .zip. Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados.
+**Compactar** é diminuir o tamanho dos arquivos e juntar vários em **um só**, o arquivo **.zip**. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que recebi, eu descompacto (extraio) o .zip. Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados.
 **Achar um arquivo** fica fácil com 3 truques: 🔍 **buscar** pelo nome (ou parte dele) na lupa da pasta; 🗂️ **filtrar pelo tipo**, olhando a **extensão** (.jpg e .png = foto ou imagem, .mp4 = vídeo, .txt = texto, .zip = compactado); 📅 **ordenar** por data (o mais recente primeiro) ou por tamanho. E dê **nomes bons**: “trabalho-ciencias-6A” se acha; “documento1” se perde.
 ### 📖 O que significa?
 - **Bit** (de *binary digit*, dígito binário): a menor informação do computador; vale **0** ou **1**, como uma lâmpada apagada ou acesa.
@@ -235,7 +235,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 **Palavras-chave:** metadados · propriedades · data de modificação · pasta · subpasta · Área de Trabalho
 
 ## 🛒 Missão 5 – Consumo consciente e obsolescência
-**Objetivo:** pensar antes de trocar de aparelho e fazer ele durar mais.
+**Objetivo:** pensar antes de trocar de aparelho e fazê-lo durar mais.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Muitos aparelhos são trocados **ainda funcionando**. Isso é a **obsolescência**: o aparelho fica “velho” antes da hora.
@@ -265,7 +265,7 @@ Cada aparelho trocado antes da hora faz **todo esse caminho de novo**: mais mina
 **Consumo consciente** é comprar pensando no **bolso**, no **planeta** e no que você **precisa**.
 ### 📖 O que significa?
 - **Obsolescência**: quando um aparelho fica ultrapassado e é trocado, às vezes ainda funcionando.
-- **Consumo consciente**: comprar e usar pensando no que precisa e no planeta.
+- **Consumo consciente**: comprar e usar pensando no que é necessário e no planeta.
 - **Atualização**: nova versão do sistema ou do aplicativo, com correções e novidades.
 - **Aplicativo**: programa do celular ou do computador.
 - **Película**: plástico ou vidro fino que protege a tela.
@@ -273,8 +273,8 @@ Cada aparelho trocado antes da hora faz **todo esse caminho de novo**: mais mina
 - **Extração**: tirar da natureza os materiais (como os metais das minas) para fabricar as coisas.
 - **Cobalto**: metal usado na bateria do celular; a maior parte vem da República Democrática do Congo, na África.
 - **Sustentabilidade**: usar os recursos da natureza hoje sem faltar para as pessoas do futuro.
-- **Necessidade**: o que você precisa de verdade.
-- **Desejo**: o que você quer, mas não precisa.
+- **Necessidade**: aquilo de que você precisa de verdade.
+- **Desejo**: o que você quer, mas não é necessário.
 ### 🌎 Onde eu uso isso?
 - Quando sai um **celular novo** e todo mundo quer.
 - Quando o celular da família **quebra a tela**.
@@ -292,7 +292,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Antes de trocar, vale ver se dá para consertar.
 5. ( ) Consumo consciente é comprar tudo o que aparece na propaganda.
 ### 🧠 Resumo da Aula
-**Obsolescência**: o aparelho é trocado antes da hora, pela **moda**, pela falta de **atualização** ou pela dificuldade de **conserto**. Antes de trocar: **funciona? dá para consertar? preciso ou só quero?** Para durar: capa, **película**, longe do calor, carregador adequado. O **caminho da produção** de um aparelho: **extração** (minas) → fabricação → transporte → uso → descarte. Trocar antes da hora repete esse caminho; fazer durar é **sustentabilidade**. **Consumo consciente**: pensar no que precisa e no planeta.
+**Obsolescência**: o aparelho é trocado antes da hora, pela **moda**, pela falta de **atualização** ou pela dificuldade de **conserto**. Antes de trocar: **funciona? dá para consertar? preciso ou só quero?** Para durar: capa, **película**, longe do calor, carregador adequado. O **caminho da produção** de um aparelho: **extração** (minas) → fabricação → transporte → uso → descarte. Trocar antes da hora repete esse caminho; fazer durar é **sustentabilidade**. **Consumo consciente**: pensar no que é necessário e no planeta.
 **Palavras-chave:** obsolescência · consumo consciente · atualização · aplicativo · película · necessidade · desejo · caminho da produção · extração · sustentabilidade
 
 ## ♻️ Missão 6 – Lixo eletrônico
@@ -308,7 +308,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 **Os 5 Rs:**
 | R | O que fazer |
 | 🤔 Repensar | Pensar antes de comprar |
-| 🙅 Recusar | Dizer não ao que não precisa |
+| 🙅 Recusar | Dizer não ao que não é necessário |
 | 📉 Reduzir | Usar menos e fazer durar |
 | 🔁 Reutilizar | Doar, consertar, usar de outro jeito |
 | ♻️ Reciclar | Levar ao ponto de coleta |
@@ -398,7 +398,7 @@ Como fazer o backup: escolher os arquivos importantes, **copiar** para outro lug
 ### 📖 O que significa?
 - **Backup**: cópia de segurança dos arquivos.
 - **Nuvem**: guardar arquivos em servidores na internet.
-- **Pen drive**: pequeno aparelho que guarda arquivos e se liga na porta USB.
+- **Pen drive**: pequeno aparelho que guarda arquivos e se liga à porta USB.
 - **HD externo**: disco que guarda muitos arquivos, ligado por cabo.
 - **Original**: o arquivo de onde a cópia foi feita.
 ### 🌎 Onde eu uso isso?

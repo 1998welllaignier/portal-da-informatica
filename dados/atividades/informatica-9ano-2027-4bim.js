@@ -86,14 +86,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       { tipo: "escolha", titulo: "Autorização",
         perguntas: [
           { p: "Para publicar a foto de um aluno de 14 anos, a autorização é:", opcoes: ["Dos pais ou responsáveis", "De ninguém", "Do fotógrafo"], certo: 0 },
-          { p: "O colega disse “não posta”. Você:", opcoes: ["Não posta ou corta ele da foto", "Posta mesmo assim", "Posta com filtro"], certo: 0 }],
+          { p: "O colega disse “não posta”. Você:", opcoes: ["Não posta ou tira o colega da foto", "Posta mesmo assim", "Posta com filtro"], certo: 0 }],
         explicacao: "Menor de idade: responsáveis. Se a pessoa disser não, não poste ou corte." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 As fotos da formatura",
         perguntas: [
           { p: "Você tirou uma foto linda da turma toda. Antes de postar:", opcoes: ["Pergunto se todos concordam", "Posto logo", "Posto só no grupo da família, sem perguntar"], certo: 0 },
-          { p: "Um colega aparece de olhos fechados e pede para não postar. Você:", opcoes: ["Escolhe outra foto ou corta ele", "Posta porque ficou engraçado", "Posta e marca ele"], certo: 0 },
+          { p: "Um colega aparece de olhos fechados e pede para não postar. Você:", opcoes: ["Escolhe outra foto ou tira o colega", "Posta porque ficou engraçado", "Posta e marca ele"], certo: 0 },
           { p: "Alguém postou um vídeo seu dançando, sem pedir. O primeiro passo:", opcoes: ["Guardar o print e o link, sem apagar as provas", "Responder com ofensa", "Apagar a sua conta"], certo: 0 }],
         explicacao: "Perguntar antes, respeitar o não e, se for exposto, guardar as provas primeiro." }
     ],
@@ -526,7 +526,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     VIDA(
       ["A foto do Caio já foi postada. Qual é o primeiro passo?", ["Guardar as provas (prints e links)", "Apagar tudo correndo", "Postar outra foto"], "Primeiro, <b>guarde as provas</b>."],
       ["Depois de guardar as provas, ele…", ["Pede para retirar, denuncia na plataforma e conta para um adulto", "Responde com ofensas", "Fica quieto para sempre"], "<b>Pedir para retirar, denunciar e contar para um adulto</b>."],
-      ["Um colega da foto da turma disse “não posta”. Você…", ["Escolhe outra foto ou corta ele da imagem", "Posta assim mesmo", "Posta e marca ele"], "Escolha <b>outra foto</b> ou corte."])
+      ["Um colega da foto da turma disse “não posta”. Você…", ["Escolhe outra foto ou tira o colega da imagem", "Posta assim mesmo", "Posta e marca ele"], "Escolha <b>outra foto</b> ou corte."])
   ];
   mais("m2", "desafio",
     rota("🛡️ Minha imagem foi exposta", "Coloque <b>na ordem</b> o que fazer se a sua imagem for exposta.",

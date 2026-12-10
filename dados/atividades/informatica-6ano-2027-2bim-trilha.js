@@ -326,7 +326,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim-trilha", {
       "Na calculadora, cada coisa é entrada ou saída?",
       [["Os números que você digita", "E", "É o que você dá: entrada."], ["O resultado na tela", "S", "É o que sai no fim: saída."], ["O sinal de + que você aperta", "E", "Também é entrada."]],
       "Conta feita! 🧮", "Entradas: os números e a conta. Saída: o resultado na tela."),
-    VIDA(["No bolo, a farinha e os ovos são…", ["Entradas", "Saída"], "O que precisa para começar: <b>entradas</b>."],
+    VIDA(["No bolo, a farinha e os ovos são…", ["Entradas", "Saída"], "Do que precisa para começar: <b>entradas</b>."],
       ["O bolo pronto é a…", ["Saída", "Entrada"], "O que se quer no fim: <b>saída</b>."])
   ];
   A.m6.aplicar = [

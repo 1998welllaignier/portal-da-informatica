@@ -144,6 +144,16 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
      "def": "escrever o nome do autor."
     },
     {
+     "termo": "CC BY",
+     "rotulo": "<strong>CC BY</strong>",
+     "def": "licença <em>Creative Commons</em> (licenças grátis para o autor liberar a obra): pode usar, dando o <strong>crédito</strong>."
+    },
+    {
+     "termo": "Domínio público",
+     "rotulo": "<strong>Domínio público</strong>",
+     "def": "obra que todos podem usar livremente."
+    },
+    {
      "termo": "Plágio",
      "rotulo": "<strong>Plágio</strong>",
      "def": "copiar e dizer que é seu."

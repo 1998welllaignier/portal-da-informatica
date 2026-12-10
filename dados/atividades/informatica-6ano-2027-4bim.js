@@ -276,7 +276,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { tipo: "classificar", titulo: "Necessidade ou desejo?",
         categorias: [{ id: "N", rot: "✅ Necessidade" }, { id: "D", rot: "💭 Desejo" }],
         itens: [{ t: "Trocar o celular que quebrou e não tem conserto", c: "N" }, { t: "Trocar o celular só pela cor nova", c: "D" }, { t: "Comprar um carregador porque o seu estragou", c: "N" }, { t: "Comprar o terceiro fone, igual aos outros dois", c: "D" }],
-        explicacao: "Necessidade: o que precisa de verdade. Desejo: o que quer, mas não precisa." },
+        explicacao: "Necessidade: aquilo de que você precisa de verdade. Desejo: o que você quer, mas não é necessário." },
       { tipo: "ligar", titulo: "Cada cuidado e o seu motivo",
         pares: [{ a: "🛡️ Capa e película", b: "Protegem de quedas e arranhões" }, { a: "🌡️ Longe do calor", b: "O calor estraga a bateria" }, { a: "🧹 Apagar o que não usa", b: "Libera espaço e o aparelho fica mais rápido" }, { a: "🔌 Carregador adequado", b: "Carregador ruim pode estragar a bateria" }],
         explicacao: "Cuidados que fazem o aparelho durar." },
@@ -306,7 +306,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     turbo: [
       { tipo: "completar", titulo: "🔴 Complete: consumo consciente",
         enunciado: "<p>Complete cada espaço com a palavra certa. Todas estão no 🧠 Resumo da Aula.</p>", dicas: ["Releia o 🧠 Resumo da Aula."],
-        texto: "Trocar o aparelho antes da hora é **obsolescência**. Antes de trocar, veja se dá para **consertar**. Para durar, use capa e **película** e deixe longe do **calor**. Consumo **consciente** é pensar no que precisa e no planeta.",
+        texto: "Trocar o aparelho antes da hora é **obsolescência**. Antes de trocar, veja se dá para **consertar**. Para durar, use capa e **película** e deixe longe do **calor**. Consumo **consciente** é pensar no que é necessário e no planeta.",
         explicacao: "Obsolescência, consertar, película, calor e consciente." }
     ],
     vf: [
@@ -314,7 +314,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { v: true, why: "É a perceptiva." },
       { v: false, corrigir: { trecho: "ajuda a bateria a durar mais", opcoes: ["ajuda a bateria a durar mais", "estraga a bateria"], certo: "estraga a bateria" }, why: "O calor estraga a bateria." },
       { v: true, why: "Funciona? Dá para consertar?" },
-      { v: false, corrigir: { trecho: "é comprar tudo o que aparece na propaganda", opcoes: ["é comprar tudo o que aparece na propaganda", "é comprar pensando no que precisa e no planeta"], certo: "é comprar pensando no que precisa e no planeta" }, why: "Pensar antes de comprar." }
+      { v: false, corrigir: { trecho: "é comprar tudo o que aparece na propaganda", opcoes: ["é comprar tudo o que aparece na propaganda", "é comprar pensando no que é necessário e no planeta"], certo: "é comprar pensando no que é necessário e no planeta" }, why: "Pensar antes de comprar." }
     ]
   },
 
@@ -334,7 +334,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         itens: [{ t: "Pilha gasta", c: "S" }, { t: "Carregador estragado", c: "S" }, { t: "Casca de banana", c: "N" }, { t: "Controle remoto quebrado", c: "S" }, { t: "Folha de papel", c: "N" }],
         explicacao: "Pilha, carregador e controle são eletrônicos; casca e papel, não." },
       { tipo: "ligar", titulo: "Cada R e o que fazer",
-        pares: [{ a: "🤔 Repensar", b: "Pensar antes de comprar" }, { a: "🙅 Recusar", b: "Dizer não ao que não precisa" }, { a: "📉 Reduzir", b: "Usar menos e fazer durar" }, { a: "🔁 Reutilizar", b: "Doar, consertar, usar de outro jeito" }, { a: "♻️ Reciclar", b: "Levar ao ponto de coleta" }],
+        pares: [{ a: "🤔 Repensar", b: "Pensar antes de comprar" }, { a: "🙅 Recusar", b: "Dizer não ao que não é necessário" }, { a: "📉 Reduzir", b: "Usar menos e fazer durar" }, { a: "🔁 Reutilizar", b: "Doar, consertar, usar de outro jeito" }, { a: "♻️ Reciclar", b: "Levar ao ponto de coleta" }],
         explicacao: "Os 5 Rs." },
       { tipo: "escolha", titulo: "O destino certo",
         perguntas: [
@@ -426,7 +426,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     ],
     basico: [
       { tipo: "ligar", titulo: "Cada termo e o seu significado",
-        pares: [{ a: "Backup", b: "Cópia de segurança dos arquivos" }, { a: "Nuvem", b: "Guardar arquivos em servidores na internet" }, { a: "Pen drive", b: "Pequeno aparelho que guarda arquivos e se liga na porta USB" }, { a: "Original", b: "O arquivo de onde a cópia foi feita" }],
+        pares: [{ a: "Backup", b: "Cópia de segurança dos arquivos" }, { a: "Nuvem", b: "Guardar arquivos em servidores na internet" }, { a: "Pen drive", b: "Pequeno aparelho que guarda arquivos e se liga à porta USB" }, { a: "Original", b: "O arquivo de onde a cópia foi feita" }],
         explicacao: "Backup, nuvem, pen drive e original." },
       { tipo: "ordenar", titulo: "Fazendo o backup, em ordem",
         itens: ["Escolher os arquivos importantes", "Copiar para outro lugar (pen drive ou nuvem)", "Conferir se a cópia abre", "Repetir quando tiver arquivos novos"],
@@ -452,7 +452,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { tipo: "caca", titulo: "🔴 Caça-palavras do backup",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 🧠 Resumo da Aula."],
         palavras: ["BACKUP", "NUVEM", "COPIA", "PENDRIVE", "ORIGINAL"],
-        pistas: ["Cópia de segurança", "Guarda arquivos em servidores na internet", "O backup é uma… de segurança (sem acento)", "Pequeno aparelho que se liga na porta USB (sem espaço)", "O arquivo de onde a cópia foi feita"], tam: 10,
+        pistas: ["Cópia de segurança", "Guarda arquivos em servidores na internet", "O backup é uma… de segurança (sem acento)", "Pequeno aparelho que se liga à porta USB (sem espaço)", "O arquivo de onde a cópia foi feita"], tam: 10,
         explicacao: "Backup, nuvem, cópia, pen drive e original." }
     ],
     vf: [
@@ -645,7 +645,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     VIDA(
       ["Antes de trocar o celular, a 1ª pergunta é…", ["Ele ainda funciona?", "Qual é a cor nova?", "Quem tem o mais caro?"], "1) <b>Ainda funciona?</b> 2) Dá para consertar? 3) Preciso ou só quero?"],
       ["Deixar o celular no carro fechado, no sol…", ["Estraga a bateria", "Faz o celular durar mais", "Não faz nada"], "O <b>calor estraga a bateria</b>."],
-      ["Consumo consciente é comprar pensando…", ["No bolso, no planeta e no que você precisa", "Só na propaganda", "No que os colegas têm"], "No <b>bolso</b>, no <b>planeta</b> e na <b>necessidade</b>."])
+      ["Consumo consciente é comprar pensando…", ["No bolso, no planeta e no que é necessário", "Só na propaganda", "No que os colegas têm"], "No <b>bolso</b>, no <b>planeta</b> e na <b>necessidade</b>."])
   ];
   mais("m5", "desafio",
     rota("🤔 Antes de trocar", "Coloque <b>na ordem</b> as 3 perguntas do 💡 Para começar.",
@@ -676,7 +676,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       [["Pilha gasta", "E", "Pilha é lixo eletrônico."], ["Casca de banana", "L", "Não é eletrônico."], ["Carregador quebrado", "E", "É eletrônico."], ["Fone estragado", "E", "É eletrônico."], ["Papel de bala", "L", "Não é eletrônico."]],
       "Lixo bem separado! ♻️", "Aparelhos, pilhas e baterias vão para o ponto de coleta."));
   mais("m6", "turbo",
-    mem("🧩 Jogo da memória dos 5 Rs", [["🤔 Repensar", "Pensar antes de comprar"], ["🙅 Recusar", "Dizer não ao que não precisa"], ["📉 Reduzir", "Usar menos e fazer durar"],
+    mem("🧩 Jogo da memória dos 5 Rs", [["🤔 Repensar", "Pensar antes de comprar"], ["🙅 Recusar", "Dizer não ao que não é necessário"], ["📉 Reduzir", "Usar menos e fazer durar"],
       ["🔁 Reutilizar", "Doar, consertar, usar de outro jeito"], ["♻️ Reciclar", "Levar ao ponto de coleta"], ["🔥 Queimar", "Solta fumaça tóxica"]],
       "Os 5 Rs cuidam do planeta."));
 

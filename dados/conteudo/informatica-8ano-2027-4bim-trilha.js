@@ -616,7 +616,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     {
      "termo": "Vazamento",
      "rotulo": "<strong>Vazamento</strong>",
-     "def": "dados que escapam e caem com criminosos."
+     "def": "dados que escapam e caem nas mãos de criminosos."
     },
     {
      "termo": "Golpe",

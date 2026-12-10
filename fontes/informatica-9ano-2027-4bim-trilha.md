@@ -39,6 +39,8 @@ Quem cria uma obra é o **autor**.
 ### 📖 O que significa?
 - **Autor**: quem criou.
 - **Crédito**: escrever o nome do autor.
+- **CC BY**: licença *Creative Commons* (licenças grátis para o autor liberar a obra): pode usar, dando o **crédito**.
+- **Domínio público**: obra que todos podem usar livremente.
 - **Plágio**: copiar e dizer que é seu.
 ### 🌎 Onde eu uso isso?
 - Nos **trabalhos da escola**.

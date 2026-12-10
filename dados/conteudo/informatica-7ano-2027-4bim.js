@@ -677,7 +677,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
      "linhas": [
       [
        "Todos que aparecem <strong>autorizaram</strong> (e os responsáveis, se for menor)?",
-       "Não publica, ou corta a pessoa"
+       "Não publique ou corte a pessoa"
       ],
       [
        "Tem algum <strong>dado pessoal</strong> (endereço, telefone, uniforme com nome)?",
@@ -695,7 +695,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Licença do nosso trabalho:</strong> a equipe pode escolher uma licença, como a <strong>CC BY</strong>: outros podem usar, desde que deem o crédito à equipe."
+     "h": "<strong>Licença do nosso trabalho:</strong> a equipe pode escolher uma licença, como a <strong>CC BY</strong> (<strong>CC</strong> = <em>Creative Commons</em>, organização que cria licenças para compartilhar obras; <strong>BY</strong> = “por”, ou seja, dizer <strong>por quem</strong> a obra foi feita): outros podem usar, desde que deem o crédito à equipe."
     }
    ],
    "termos": [
@@ -1049,8 +1049,8 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
    "termos": [
     {
      "termo": "HTML",
-     "rotulo": "<strong>HTML</strong>",
-     "def": "a linguagem usada para escrever páginas da internet."
+     "rotulo": "<strong>HTML</strong> (do inglês <em>HyperText Markup Language</em>, “linguagem de marcação de hipertexto”)",
+     "def": "a linguagem usada para escrever páginas da internet. As <strong>tags</strong> marcam cada parte da página (título, parágrafo, imagem, link)."
     },
     {
      "termo": "Tag",

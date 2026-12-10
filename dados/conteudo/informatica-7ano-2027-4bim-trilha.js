@@ -625,7 +625,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim-trilha", {
    "termos": [
     {
      "termo": "HTML",
-     "rotulo": "<strong>HTML</strong>",
+     "rotulo": "<strong>HTML</strong> (do inglês <em>HyperText Markup Language</em>, “linguagem de marcação de hipertexto”)",
      "def": "a linguagem das páginas da internet."
     },
     {

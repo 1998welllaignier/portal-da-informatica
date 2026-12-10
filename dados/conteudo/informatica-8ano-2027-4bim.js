@@ -324,7 +324,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Um aplicativo pediu um dado sensível que não precisa?</strong> Não informa e conversa com um adulto."
+     "h": "<strong>Um aplicativo pediu um dado sensível de que não precisa?</strong> Você não informa e conversa com um adulto."
     }
    ],
    "termos": [
@@ -434,7 +434,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Recebi um alerta de acesso que não fui eu. E agora?</strong> 1) <strong>Troque a senha</strong>; 2) <strong>Saia de todos os aparelhos</strong> (a opção existe nas configurações de muitas contas); 3) <strong>Ative as duas etapas</strong>; 4) <strong>Avise um adulto</strong>."
+     "h": "<strong>Recebi um alerta de um acesso que não foi meu. E agora?</strong> 1) <strong>Troque a senha</strong>; 2) <strong>Saia de todos os aparelhos</strong> (a opção existe nas configurações de muitas contas); 3) <strong>Ative as duas etapas</strong>; 4) <strong>Avise um adulto</strong>."
     }
    ],
    "termos": [
@@ -883,7 +883,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
    "termos": [
     {
      "termo": "GPS",
-     "rotulo": "<strong>GPS</strong>",
+     "rotulo": "<strong>GPS</strong> (do inglês <em>Global Positioning System</em>, “Sistema de Posicionamento Global”)",
      "def": "sistema de satélites que mostra a posição de um aparelho."
     },
     {
@@ -1005,7 +1005,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     {
      "termo": "Vazamento de dados",
      "rotulo": "<strong>Vazamento de dados</strong>",
-     "def": "quando dados de muitas pessoas escapam e caem com criminosos."
+     "def": "quando dados de muitas pessoas escapam e caem nas mãos de criminosos."
     },
     {
      "termo": "Confiável",

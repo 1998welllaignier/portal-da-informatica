@@ -76,7 +76,7 @@ Pense antes: é **verdade**? É **meu**? Protege as **pessoas** e **você**? Cui
 - **Boato**: informação sem prova.
 - **Autor**: quem escreveu.
 - **Precisão**: detalhes certos.
-- **Relevância**: fala do assunto que você precisa.
+- **Relevância**: fala do assunto de que você precisa.
 - **Adequação**: serve para o seu nível.
 - **Abrangência**: mostra o assunto inteiro.
 ### 🌎 Onde eu uso isso?

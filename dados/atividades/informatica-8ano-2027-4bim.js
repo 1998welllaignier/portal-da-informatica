@@ -48,7 +48,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
           { de: "Campo", t: "Foto do seu documento de identidade", c: "N", why: "Para um sorteio de camiseta, não precisa." },
           { de: "Campo", t: "A senha do seu e-mail", c: "N", why: "Senha nunca se informa." },
           { de: "Campo", t: "Onde você está agora", c: "N", why: "A localização não é necessária." }],
-        okMsg: "Você só informa o que precisa! 📇",
+        okMsg: "Você só informa o necessário! 📇",
         explicacao: "Só o necessário: nome e um contato. Documento, senha e localização não." }
     ],
     turbo: [
@@ -127,7 +127,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       { tipo: "ligar", titulo: "Cada hábito e o seu motivo",
         pares: [{ a: "🔑 Senha diferente em cada conta importante", b: "Se uma vazar, as outras continuam seguras" }, { a: "📲 Verificação em duas etapas", b: "Mesmo com a senha, ninguém entra sem o código" }, { a: "🚪 Sair da conta em computador compartilhado", b: "O próximo não entra na sua conta" }, { a: "📧 Recuperação atualizada", b: "Se perder o acesso, você consegue voltar" }],
         explicacao: "Cada hábito tem um motivo." },
-      { tipo: "ordenar", titulo: "Alerta de acesso que não fui eu: o que fazer, em ordem?",
+      { tipo: "ordenar", titulo: "Alerta de um acesso que não foi meu: o que fazer, em ordem?",
         robo: BIT("🔔 Outro alerta", [["Chegou: “Novo acesso à sua conta do jogo”. Não fui eu!", "alerta"], ["Primeiro trocar a senha, depois tirar todos os aparelhos.", "senha → aparelhos → duas etapas → adulto", true]]),
         itens: ["Trocar a senha", "Sair de todos os aparelhos", "Ativar as duas etapas", "Avisar um adulto"],
         explicacao: "Trocar a senha → sair de todos os aparelhos → ativar as duas etapas → avisar um adulto." },
@@ -376,7 +376,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         itens: ["Trocar a senha daquele serviço", "Trocar também onde a senha se repetia", "Ativar as duas etapas", "Desconfiar de contatos que já sabem tudo sobre você"],
         explicacao: "Trocar a senha → trocar onde se repetia → duas etapas → desconfiar." },
       { tipo: "ligar", titulo: "Cada termo e o seu significado",
-        pares: [{ a: "Vazamento de dados", b: "Quando dados de muitas pessoas escapam e caem com criminosos" }, { a: "Confiável", b: "Que merece confiança" }, { a: "Falsa central", b: "Golpista que finge ser atendente de uma empresa" }, { a: "Taxa", b: "Valor cobrado; nos golpes, é a desculpa para pedir dinheiro" }],
+        pares: [{ a: "Vazamento de dados", b: "Quando dados de muitas pessoas escapam e caem nas mãos de criminosos" }, { a: "Confiável", b: "Que merece confiança" }, { a: "Falsa central", b: "Golpista que finge ser atendente de uma empresa" }, { a: "Taxa", b: "Valor cobrado; nos golpes, é a desculpa para pedir dinheiro" }],
         explicacao: "Vazamento, confiável, falsa central e taxa." },
       { tipo: "escolha", titulo: "A regra de ouro",
         robo: BIT("📞 Outra ligação", [["“Olá, Pedro, CPF terminado em 45…” Ele sabe o meu CPF!", "sabe o CPF"], ["Saber os dados não prova que é de confiança.", "regra de ouro", true]]),
@@ -519,7 +519,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         ["Quer excluir os dados do remédio, que o jogo não precisa", "A", "Direito de apagar."], ["Desistiu da autorização que deu ao jogo", "R", "Retirar o consentimento."]],
       "Você conhece os seus direitos! ⚖️", "A LGPD dá direitos: saber, corrigir, apagar e retirar o consentimento."),
     VIDA(
-      ["Um aplicativo pediu um dado sensível que não precisa. Você…", ["Não informa e conversa com um adulto", "Informa logo", "Inventa e manda"], "<b>Não informa</b> e conversa com um adulto."],
+      ["Um aplicativo pediu um dado sensível de que não precisa. Você…", ["Não informa e conversa com um adulto", "Informa logo", "Inventa e manda"], "<b>Não informa</b> e conversa com um adulto."],
       ["Quem fiscaliza a LGPD é a…", ["ANPD (Autoridade Nacional de Proteção de Dados)", "Escola", "Operadora do celular"], "É a <b>ANPD</b>."],
       ["Se dados sensíveis forem expostos, podem levar a…", ["Discriminação (tratar alguém de forma injusta)", "Um prêmio", "Mais bateria"], "Podem levar a <b>discriminação</b>."])
   ];

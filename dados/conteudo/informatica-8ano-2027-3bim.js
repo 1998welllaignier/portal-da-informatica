@@ -422,7 +422,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
     {
      "termo": "Relevância",
      "rotulo": "<strong>Relevância</strong>",
-     "def": "falar do assunto que você precisa."
+     "def": "falar do assunto de que você precisa."
     },
     {
      "termo": "Adequação",

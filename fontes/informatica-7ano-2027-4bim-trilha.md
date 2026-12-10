@@ -206,7 +206,7 @@ As páginas da internet são escritas em **HTML**.
 | <a> | Link | <a href="mais.html">Mais</a> |
 
 ### 📖 O que significa?
-- **HTML**: a linguagem das páginas da internet.
+- **HTML** (do inglês *HyperText Markup Language*, “linguagem de marcação de hipertexto”): a linguagem das páginas da internet.
 - **Tag**: etiqueta do HTML, como <p>.
 - **Link**: texto que abre outra página.
 ### 🌎 Onde eu uso isso?

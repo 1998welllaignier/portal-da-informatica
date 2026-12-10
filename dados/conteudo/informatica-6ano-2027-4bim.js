@@ -423,7 +423,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Compactar</strong> é diminuir o tamanho dos arquivos e juntar vários em <strong>um só</strong>, o arquivo <strong>.zip</strong>. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que você recebeu, descompacto (extraio) o .zip. Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados."
+     "h": "<strong>Compactar</strong> é diminuir o tamanho dos arquivos e juntar vários em <strong>um só</strong>, o arquivo <strong>.zip</strong>. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que recebi, eu descompacto (extraio) o .zip. Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados."
     },
     {
      "t": "p",
@@ -673,7 +673,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
    "id": "m5",
    "icone": "🛒",
    "titulo": "Missão 5 – Consumo consciente e obsolescência",
-   "objetivo": "pensar antes de trocar de aparelho e fazer ele durar mais.",
+   "objetivo": "pensar antes de trocar de aparelho e fazê-lo durar mais.",
    "comecar": [
     {
      "t": "p",
@@ -784,7 +784,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     {
      "termo": "Consumo consciente",
      "rotulo": "<strong>Consumo consciente</strong>",
-     "def": "comprar e usar pensando no que precisa e no planeta."
+     "def": "comprar e usar pensando no que é necessário e no planeta."
     },
     {
      "termo": "Atualização",
@@ -824,12 +824,12 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     {
      "termo": "Necessidade",
      "rotulo": "<strong>Necessidade</strong>",
-     "def": "o que você precisa de verdade."
+     "def": "aquilo de que você precisa de verdade."
     },
     {
      "termo": "Desejo",
      "rotulo": "<strong>Desejo</strong>",
-     "def": "o que você quer, mas não precisa."
+     "def": "o que você quer, mas não é necessário."
     }
    ],
    "ondeUso": {
@@ -850,7 +850,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     "Consumo consciente é comprar tudo o que aparece na propaganda."
    ],
    "resumo": {
-    "texto": "**Obsolescência**: o aparelho é trocado antes da hora, pela **moda**, pela falta de **atualização** ou pela dificuldade de **conserto**. Antes de trocar: **funciona? dá para consertar? preciso ou só quero?** Para durar: capa, **película**, longe do calor, carregador adequado. O **caminho da produção** de um aparelho: **extração** (minas) → fabricação → transporte → uso → descarte. Trocar antes da hora repete esse caminho; fazer durar é **sustentabilidade**. **Consumo consciente**: pensar no que precisa e no planeta.",
+    "texto": "**Obsolescência**: o aparelho é trocado antes da hora, pela **moda**, pela falta de **atualização** ou pela dificuldade de **conserto**. Antes de trocar: **funciona? dá para consertar? preciso ou só quero?** Para durar: capa, **película**, longe do calor, carregador adequado. O **caminho da produção** de um aparelho: **extração** (minas) → fabricação → transporte → uso → descarte. Trocar antes da hora repete esse caminho; fazer durar é **sustentabilidade**. **Consumo consciente**: pensar no que é necessário e no planeta.",
     "chaves": [
      "obsolescência",
      "consumo consciente",
@@ -914,7 +914,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
       ],
       [
        "🙅 Recusar",
-       "Dizer não ao que não precisa"
+       "Dizer não ao que não é necessário"
       ],
       [
        "📉 Reduzir",
@@ -1173,7 +1173,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     {
      "termo": "Pen drive",
      "rotulo": "<strong>Pen drive</strong>",
-     "def": "pequeno aparelho que guarda arquivos e se liga na porta USB."
+     "def": "pequeno aparelho que guarda arquivos e se liga à porta USB."
     },
     {
      "termo": "HD externo",

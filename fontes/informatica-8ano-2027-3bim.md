@@ -136,7 +136,7 @@ Compartilhar leva um segundo; desfazer pode ser impossível (**prints**). Antes,
 - **Link**: endereço clicável que leva a uma página.
 - **Aplicativo** (ou *app*): programa instalado no celular ou no computador.
 - **Precisão**: estar certo nos detalhes: números, nomes e datas.
-- **Relevância**: falar do assunto que você precisa.
+- **Relevância**: falar do assunto de que você precisa.
 - **Adequação**: servir para o seu nível e o seu objetivo.
 - **Abrangência**: mostrar o assunto inteiro, e não só um pedaço.
 - **Viés**: uma tendência que puxa para um lado. Numa fonte, é quando quem escreveu mostra só o lado que lhe interessa.

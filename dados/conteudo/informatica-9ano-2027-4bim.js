@@ -286,7 +286,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Como pedir:</strong> “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, <strong>não poste</strong>: escolhe outra foto ou corta ele (ou ela) da imagem."
+     "h": "<strong>Como pedir:</strong> “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, <strong>não poste</strong>: você escolhe outra foto ou tira o colega (ou a colega) da imagem."
     },
     {
      "t": "p",
@@ -468,7 +468,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "Assim, você avalia três coisas: a <strong>veracidade</strong> (é verdade?), a <strong>credibilidade</strong> (dá para confiar em quem publicou?) e a <strong>relevância</strong> (essa informação importa para o que eu preciso?)."
+     "h": "Assim, você avalia três coisas: a <strong>veracidade</strong> (é verdade?), a <strong>credibilidade</strong> (dá para confiar em quem publicou?) e a <strong>relevância</strong> (essa informação importa para aquilo de que eu preciso?)."
     },
     {
      "t": "p",
@@ -529,7 +529,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     {
      "termo": "Relevância",
      "rotulo": "<strong>Relevância</strong>",
-     "def": "importar para o que você precisa."
+     "def": "importar para aquilo de que você precisa."
     }
    ],
    "ondeUso": {
@@ -625,7 +625,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Golpe com famoso:</strong> um vídeo de famoso “dando” celular por link costuma ser um deepfake usado em golpe. Ao receber: não clica, não compartilha e avisa quem mandou."
+     "h": "<strong>Golpe com famoso:</strong> um vídeo de famoso “dando” celular por link costuma ser um deepfake usado em golpe. Ao receber, você não clica, não compartilha e avisa quem mandou."
     }
    ],
    "termos": [
@@ -726,7 +726,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
       ],
       [
        "📅 <strong>Cronograma</strong>",
-       "Quando fica pronto cada parte?",
+       "Quando fica pronta cada parte?",
        "Aula 1: plano · Aula 2: produção · Aula 3: apresentação"
       ],
       [

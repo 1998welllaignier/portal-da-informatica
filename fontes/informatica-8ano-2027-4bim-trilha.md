@@ -207,7 +207,7 @@ A localização aparece na **foto**, no **tempo real** e no **check-in**. Tempo 
 
 **Regra de ouro:** saber o seu nome **não prova** que a pessoa é de confiança. Empresa séria **nunca pede** senha nem código.
 ### 📖 O que significa?
-- **Vazamento**: dados que escapam e caem com criminosos.
+- **Vazamento**: dados que escapam e caem nas mãos de criminosos.
 - **Golpe**: engano para tirar vantagem.
 - **Link**: endereço que abre uma página da internet.
 ### 🌎 Onde eu uso isso?

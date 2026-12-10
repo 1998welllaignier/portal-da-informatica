@@ -80,7 +80,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
       categorias: [{ id: "C", rot: "📞 Falsa central" }, { id: "E", rot: "📦 Falsa entrega" }],
       itens: [{ t: "“Sou do banco, confirme o código”", c: "C" }, { t: "“Pague a taxa neste link”", c: "E" }], explicacao: "Banco e código: falsa central; taxa por link: falsa entrega." }],
     basico: [
-      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Vazamento", b: "Dados que escapam e caem com criminosos" }, { a: "Golpe", b: "Engano para tirar vantagem" }], explicacao: "Vazamento e golpe." },
+      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Vazamento", b: "Dados que escapam e caem nas mãos de criminosos" }, { a: "Golpe", b: "Engano para tirar vantagem" }], explicacao: "Vazamento e golpe." },
       E("Passo 2 · Regra de ouro", "A pessoa sabe o meu nome. Isso prova que é de confiança?", ["Não prova", "Prova"], "Não prova."),
       E("Passo 3 · Empresa séria", "Empresa séria pede o código?", ["Não pede", "Pede"], "Não pede.")],
     vf: [{ v: true }, { v: false, corrigir: { trecho: "é de confiança", opcoes: ["é de confiança", "não prova que é de confiança"], certo: "não prova que é de confiança" } }, { v: true }]

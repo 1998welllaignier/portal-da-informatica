@@ -235,12 +235,12 @@ Grave com o celular **deitado**, **luz** de frente, lugar **silencioso** e cada 
 
 **Publicar com segurança:**
 | Pergunta | Se a resposta for “não”… |
-| Todos que aparecem **autorizaram** (e os responsáveis, se for menor)? | Não publica, ou corta a pessoa |
+| Todos que aparecem **autorizaram** (e os responsáveis, se for menor)? | Não publique ou corte a pessoa |
 | Tem algum **dado pessoal** (endereço, telefone, uniforme com nome)? | Tire antes de publicar |
 | Tudo tem **crédito**? | Coloque os créditos |
 | O **lugar** de publicação é seguro (o portal da turma, a mostra da escola)? | Escolha outro lugar |
 
-**Licença do nosso trabalho:** a equipe pode escolher uma licença, como a **CC BY**: outros podem usar, desde que deem o crédito à equipe.
+**Licença do nosso trabalho:** a equipe pode escolher uma licença, como a **CC BY** (**CC** = *Creative Commons*, organização que cria licenças para compartilhar obras; **BY** = “por”, ou seja, dizer **por quem** a obra foi feita): outros podem usar, desde que deem o crédito à equipe.
 ### 📖 O que significa?
 - **Documentar**: registrar como o trabalho foi feito.
 - **Ficha técnica**: a lista de quem fez, com o quê e com quais créditos.
@@ -363,7 +363,7 @@ Toda página da internet é escrita em **HTML**. O HTML usa **etiquetas** (as **
 **O navegador lê o HTML e mostra a página:** você escreve as tags, e o navegador mostra o título grande, o texto, a imagem e o link.
 **Uma página bem-feita:** título claro, textos curtos, imagens com crédito e **texto alternativo** (a descrição da imagem para quem não enxerga), por exemplo **<img src="reciclagem.png" alt="Símbolo da reciclagem">**.
 ### 📖 O que significa?
-- **HTML**: a linguagem usada para escrever páginas da internet.
+- **HTML** (do inglês *HyperText Markup Language*, “linguagem de marcação de hipertexto”): a linguagem usada para escrever páginas da internet. As **tags** marcam cada parte da página (título, parágrafo, imagem, link).
 - **Tag**: a etiqueta do HTML, escrita entre os sinais de menor e maior (< e >).
 - **Navegador**: o programa que abre as páginas, como o Chrome e o Firefox.
 - **Link**: texto que, ao ser clicado, abre outra página.

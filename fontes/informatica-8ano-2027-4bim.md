@@ -116,7 +116,7 @@ Alguns dados pessoais são ainda mais delicados: os **dados sensíveis**. Se for
 | ↩️ Retirar o consentimento | Desistir da autorização que deu |
 
 Quem fiscaliza a LGPD é a **ANPD** (Autoridade Nacional de Proteção de Dados). Para dados de **crianças**, a lei exige a autorização de um dos **pais ou responsáveis**.
-**Um aplicativo pediu um dado sensível que não precisa?** Não informa e conversa com um adulto.
+**Um aplicativo pediu um dado sensível de que não precisa?** Você não informa e conversa com um adulto.
 ### 📖 O que significa?
 - **Dado sensível**: dado pessoal mais delicado, como saúde, religião ou biometria.
 - **Discriminação**: tratar alguém de forma injusta por causa de quem ele é.
@@ -156,7 +156,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 | 🔔 Ler os **alertas de login** | “Novo acesso de outro aparelho” pode ser invasão |
 | 🙅 Nunca passar senha ou código | Nem para o melhor amigo |
 
-**Recebi um alerta de acesso que não fui eu. E agora?** 1) **Troque a senha**; 2) **Saia de todos os aparelhos** (a opção existe nas configurações de muitas contas); 3) **Ative as duas etapas**; 4) **Avise um adulto**.
+**Recebi um alerta de um acesso que não foi meu. E agora?** 1) **Troque a senha**; 2) **Saia de todos os aparelhos** (a opção existe nas configurações de muitas contas); 3) **Ative as duas etapas**; 4) **Avise um adulto**.
 ### 📖 O que significa?
 - **Conta**: o seu cadastro num serviço (e-mail, jogo, rede social).
 - **Login**: entrar na conta com usuário e senha.
@@ -319,7 +319,7 @@ O celular sabe onde você está pelo **GPS**, pelo **Wi-Fi** e pelas **antenas**
 
 **Rastreamento** também acontece nos sites: **cookies** e outros rastreadores registram o que você vê para mostrar propaganda.
 ### 📖 O que significa?
-- **GPS**: sistema de satélites que mostra a posição de um aparelho.
+- **GPS** (do inglês *Global Positioning System*, “Sistema de Posicionamento Global”): sistema de satélites que mostra a posição de um aparelho.
 - **Metadados**: informações escondidas dentro de um arquivo (data, aparelho, local).
 - **Localização em tempo real**: mostrar no mapa onde você está naquele momento.
 - **Histórico de localização**: a lista dos lugares por onde o celular passou.
@@ -361,7 +361,7 @@ O celular sabe onde você está (**GPS**, Wi-Fi, antenas). A localização apare
 **Regra de ouro:** **saber os seus dados não prova que a pessoa é de confiança.** Empresa séria **nunca** pede senha nem código, nem por telefone. Na dúvida: **desligar e ligar para o número oficial** da empresa.
 **Se houve vazamento:** troque a senha daquele serviço (e de onde ela se repetia), ative as **duas etapas** e desconfie de contatos que “já sabem tudo” sobre você.
 ### 📖 O que significa?
-- **Vazamento de dados**: quando dados de muitas pessoas escapam e caem com criminosos.
+- **Vazamento de dados**: quando dados de muitas pessoas escapam e caem nas mãos de criminosos.
 - **Confiável**: que merece confiança.
 - **Falsa central**: golpista que finge ser atendente de uma empresa.
 - **Taxa**: valor cobrado; nos golpes, é a desculpa para pedir dinheiro.

@@ -105,7 +105,7 @@ O **direito de imagem** garante que **ninguém** pode publicar a sua foto, o seu
 | Vídeo da apresentação da escola, com a autorização das famílias | ✅ Sim |
 | Áudio de um colega, publicado sem ele saber | ❌ Não |
 
-**Como pedir:** “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, **não poste**: escolhe outra foto ou corta ele (ou ela) da imagem.
+**Como pedir:** “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, **não poste**: você escolhe outra foto ou tira o colega (ou a colega) da imagem.
 **Se a sua imagem for exposta:** o primeiro passo é guardar as provas: **não apague as provas** (guarde prints e links), **peça para retirar**, **denuncie** na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e **conte para um adulto de confiança**.
 ### 📖 O que significa?
 - **Direito de imagem**: direito de decidir se a sua foto, vídeo ou voz podem ser publicados.
@@ -163,7 +163,7 @@ Para checar uma informação, olhe **quem publicou**, **quando** foi publicada e
 | 🎣 **Aplicar um golpe** | Promete prêmio ou pede dados, senha ou dinheiro |
 | 😂 **Fazer rir** | Vem de um site ou perfil de humor (sátira) |
 
-Assim, você avalia três coisas: a **veracidade** (é verdade?), a **credibilidade** (dá para confiar em quem publicou?) e a **relevância** (essa informação importa para o que eu preciso?).
+Assim, você avalia três coisas: a **veracidade** (é verdade?), a **credibilidade** (dá para confiar em quem publicou?) e a **relevância** (essa informação importa para aquilo de que eu preciso?).
 
 **Antes de compartilhar, faça a pausa dos 3 passos:** 1) **Pare** (não compartilhe na hora); 2) **Pesquise** (leitura lateral e fonte original); 3) **Decida** (compartilhe só se for verdade).
 ### 📖 O que significa?
@@ -177,7 +177,7 @@ Assim, você avalia três coisas: a **veracidade** (é verdade?), a **credibilid
 - **Caça-cliques**: título chocante feito para ganhar cliques; cada visita rende dinheiro com propaganda.
 - **Veracidade**: ser verdade.
 - **Credibilidade**: merecer confiança.
-- **Relevância**: importar para o que você precisa.
+- **Relevância**: importar para aquilo de que você precisa.
 ### 🌎 Onde eu uso isso?
 - Num **trabalho de pesquisa** da escola.
 - Ao receber uma **notícia chocante** no grupo.
@@ -214,7 +214,7 @@ A **inteligência artificial generativa** cria textos, imagens, vozes e vídeos 
 **Atenção:** a tecnologia melhora a cada dia, e um deepfake pode **não ter nenhum sinal**. Por isso, o mais importante é **checar a fonte**: algum site de notícias confirma?
 **É sério:** fazer um deepfake de um colega, mesmo “de brincadeira”, desrespeita o **direito de imagem**, é **cyberbullying** e pode ser **crime**. Nas eleições, o **TSE proíbe** deepfake na propaganda.
 **Se for vítima:** não apague as provas, denuncie na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e conte para um adulto de confiança.
-**Golpe com famoso:** um vídeo de famoso “dando” celular por link costuma ser um deepfake usado em golpe. Ao receber: não clica, não compartilha e avisa quem mandou.
+**Golpe com famoso:** um vídeo de famoso “dando” celular por link costuma ser um deepfake usado em golpe. Ao receber, você não clica, não compartilha e avisa quem mandou.
 ### 📖 O que significa?
 - **IA generativa**: inteligência artificial que cria textos, imagens, vozes e vídeos.
 - **Deepfake** (de *deep learning*, um jeito de a IA aprender, + *fake*, falso): vídeo, foto ou áudio falso feito com IA.
@@ -251,7 +251,7 @@ O seu **projeto de conclusão** do Ensino Fundamental: um **guia digital para o 
 | 👥 **Público** | Para quem é? | Alunos do 6º ano |
 | 🖼️ **Formato** | Como vai ser? | Apresentação de slides, cartaz digital ou vídeo curto |
 | 🧩 **Tarefas** | Quem faz o quê? | Ana pesquisa, Leo escreve, Bia desenha, Caio apresenta |
-| 📅 **Cronograma** | Quando fica pronto cada parte? | Aula 1: plano · Aula 2: produção · Aula 3: apresentação |
+| 📅 **Cronograma** | Quando fica pronta cada parte? | Aula 1: plano · Aula 2: produção · Aula 3: apresentação |
 | 📚 **Fontes e créditos** | De onde veio cada informação e imagem? | Apostila, site oficial, imagem CC BY com crédito |
 
 **Decompor:** um projeto grande fica fácil quando é dividido em **tarefas pequenas**, cada uma com um responsável.

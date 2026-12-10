@@ -269,7 +269,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
     {
      "termo": "Relevância",
      "rotulo": "<strong>Relevância</strong>",
-     "def": "fala do assunto que você precisa."
+     "def": "fala do assunto de que você precisa."
     },
     {
      "termo": "Adequação",
