@@ -359,7 +359,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
         explicacao: "Ransomware, resgate, backup e HD externo." },
       { tipo: "escolha", titulo: "Ransomware",
         perguntas: [
-          { p: "O ransomware “sequestra” os arquivos:", opcoes: ["Cifrando todos eles", "Apagando a internet", "Quebrando o monitor"], certo: 0 },
+          { p: "O ransomware “sequestra” os arquivos:", opcoes: ["Cifrando cada um deles", "Apagando a internet", "Quebrando o monitor"], certo: 0 },
           { p: "Especialistas em segurança recomendam:", opcoes: ["Não pagar e ter backup", "Pagar logo", "Desligar a luz da escola"], certo: 0 }],
         explicacao: "Ele cifra os arquivos; o certo é não pagar e ter backup." }
     ],

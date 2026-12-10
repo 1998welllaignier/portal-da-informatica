@@ -355,7 +355,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "Se o DNS parar de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome."
+     "h": "Se o DNS parou de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome."
     }
    ],
    "termos": [

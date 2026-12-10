@@ -121,7 +121,7 @@ O DNS funciona como a **agenda de contatos** do celular: você toca no nome “M
 | 5 | A página chega e aparece na tela |
 
 **As partes de um nome de site:** em **portal.professorwell.com.br**, lendo da direita para a esquerda: **.br** é o país (Brasil), **.com** é o tipo (comercial), **professorwell** é o nome escolhido e **portal** é uma parte do site. No Brasil, os nomes que terminam em **.br** são registrados no **Registro.br**.
-Se o DNS parar de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome.
+Se o DNS parou de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome.
 ### 📖 O que significa?
 - **DNS** (do inglês *Domain Name System*, “Sistema de Nomes de Domínio”): o serviço que traduz o nome de um site no endereço IP.
 - **Domínio**: o nome de um site na internet, como professorwell.com.br.
