@@ -63,10 +63,22 @@ Pense antes: é **verdade**? É **meu**? Protege as **pessoas** e **você**? Cui
 | 🔁 Outras fontes confirmam? | A mesma notícia em outros lugares |
 
 **Sinais de alerta:** muitas MAIÚSCULAS e “!!!”, “compartilhe antes que apaguem”, sem autor, sem data.
+
+**A fonte serve para a SUA pesquisa?**
+| Critério | A pergunta |
+| 🎯 **Precisão** | Os detalhes estão certos? |
+| 📌 **Relevância** | Fala do meu assunto? |
+| 👥 **Adequação** | Serve para o meu nível? |
+| 🧩 **Abrangência** | Mostra o assunto inteiro? |
+| ⚖️ **Viés** | Puxa para um lado só? |
 ### 📖 O que significa?
 - **Fonte**: de onde vem a informação.
 - **Boato**: informação sem prova.
 - **Autor**: quem escreveu.
+- **Precisão**: detalhes certos.
+- **Relevância**: fala do assunto que você precisa.
+- **Adequação**: serve para o seu nível.
+- **Abrangência**: mostra o assunto inteiro.
 ### 🌎 Onde eu uso isso?
 - Na **pesquisa** da escola.
 - No **grupo da família**.
@@ -75,7 +87,7 @@ Pense antes: é **verdade**? É **meu**? Protege as **pessoas** e **você**? Cui
 2. ( ) A data não importa.
 3. ( ) “Compartilhe antes que apaguem” é sinal de alerta.
 ### 🧠 Resumo da Aula
-Pergunte: **quem** escreveu, **quando**, e se **outras fontes** confirmam. Desconfie de “!!!” e de mensagem sem autor.
+Pergunte: **quem** escreveu, **quando**, e se **outras fontes** confirmam. Desconfie de “!!!” e de mensagem sem autor. E confira se a fonte serve para você: **precisão**, **relevância**, **adequação**, **abrangência** e **viés**.
 **Palavras-chave:** fonte · boato · autor
 
 ## 🔵 Missão 3 – Vieses e bolhas

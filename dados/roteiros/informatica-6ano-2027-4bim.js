@@ -79,7 +79,7 @@
       onde: { pergunta: "Vocês já quiseram um celular novo só porque viram uma propaganda?", fechamento: "Desejo é normal; o importante é pensar antes de comprar.", dica: "Evite comparar marcas ou o celular dos alunos: fale de situações inventadas." },
       demonstracao: "No projetor, faça a prática: que tipo de obsolescência?",
       atencao: ["Sensibilidade: há alunos sem celular; nada de comparar aparelhos da turma.", "Calor estraga bateria: sol, carro fechado, debaixo do travesseiro carregando."],
-      perguntas: [{ p: "Atualizar o celular é ruim?", r: "Não: as atualizações corrigem falhas de segurança. O problema é quando o aparelho para de recebê-las." }, { p: "Película serve mesmo?", r: "Protege a tela de arranhões e de algumas quedas; é bem mais barata que trocar a tela." }],
+      perguntas: [{ p: "Atualizar o celular é ruim?", r: "Não: as atualizações corrigem falhas de segurança. O problema é quando o aparelho para de recebê-las." }, { p: "Película serve mesmo?", r: "Protege a tela de arranhões e de algumas quedas; é bem mais barata que trocar a tela." }, { p: "De onde vem o celular antes de chegar à loja?", r: "Do caminho da produção: extração (minas) → fabricação → transporte → uso → descarte. O cobre sai de minas como a do Sossego, em Canaã dos Carajás; a maior parte do cobalto da bateria vem da República Democrática do Congo." }, { p: "O que é sustentabilidade?", r: "Usar os recursos da natureza hoje sem faltar para as pessoas do futuro. Fazer o aparelho durar é sustentabilidade." }],
       curiosidade: "Consertar um aparelho em vez de trocar evita que ele vire lixo eletrônico antes da hora."
     },
     m6: {

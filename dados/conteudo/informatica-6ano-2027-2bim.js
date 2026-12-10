@@ -631,6 +631,39 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
        "o caminho na tela"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>Cada dado tem um tipo.</strong> <strong>Dado</strong> é cada informação que entra ou sai do algoritmo. O computador precisa saber de que <strong>tipo</strong> ele é, porque cada tipo serve para uma coisa:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Tipo de dado",
+      "O que é",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "🔢 <strong>Número</strong>",
+       "dá para fazer conta com ele",
+       "a nota 8, o preço 5 reais, a idade 12"
+      ],
+      [
+       "🔤 <strong>Texto</strong>",
+       "letras e palavras",
+       "o nome “Ana”, uma mensagem"
+      ],
+      [
+       "✅ <strong>Lógico</strong> (sim ou não)",
+       "só tem duas respostas",
+       "“acertou a senha?”, “o celular está carregado?”"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>Problema = ligação entre entrada e saída.</strong> Definir um problema é dizer: <strong>dadas estas entradas, eu quero esta saída</strong>. Exemplo: dadas as notas das provas (<strong>números</strong>), quero a média (<strong>número</strong>). Dado o nome do aluno (<strong>texto</strong>), quero saber se ele está na lista (<strong>lógico</strong>: sim ou não)."
     }
    ],
    "termos": [
@@ -658,6 +691,21 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
      "termo": "Resultado esperado",
      "rotulo": "<strong>Resultado esperado</strong>",
      "def": "a saída que deveria aparecer se tudo der certo; serve para conferir o algoritmo."
+    },
+    {
+     "termo": "Dado",
+     "rotulo": "<strong>Dado</strong>",
+     "def": "cada informação que entra ou sai do algoritmo. Exemplo: a nota 8, o nome “Ana”."
+    },
+    {
+     "termo": "Tipo de dado",
+     "rotulo": "<strong>Tipo de dado</strong>",
+     "def": "a espécie do dado: número, texto ou lógico (sim ou não)."
+    },
+    {
+     "termo": "Lógico",
+     "rotulo": "<strong>Lógico</strong>",
+     "def": "tipo de dado que só tem duas respostas, sim ou não (verdadeiro ou falso). Exemplo: “acertou a senha?”."
     }
    ],
    "ondeUso": {
@@ -677,13 +725,15 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     "Processamento são os passos que transformam as entradas na saída."
    ],
    "resumo": {
-    "texto": "Antes de resolver um problema, pergunte: **do que eu preciso** (as **entradas**) e **o que eu quero no fim** (a **saída**). O **processamento** são os passos que transformam as entradas na saída. Sem as entradas certas, o algoritmo não funciona; sabendo o **resultado esperado**, dá para conferir se ele deu certo.",
+    "texto": "Antes de resolver um problema, pergunte: **do que eu preciso** (as **entradas**) e **o que eu quero no fim** (a **saída**). O **processamento** são os passos que transformam as entradas na saída. Sem as entradas certas, o algoritmo não funciona; sabendo o **resultado esperado**, dá para conferir se ele deu certo. Cada dado tem um **tipo**: **número**, **texto** ou **lógico** (sim ou não). Definir o problema é dizer: **dadas estas entradas, quero esta saída**.",
     "chaves": [
      "entrada",
      "saída",
      "processamento",
      "problema",
-     "resultado esperado"
+     "resultado esperado",
+     "dado",
+     "tipo de dado"
     ]
    },
    "autoavaliacao": []

@@ -63,8 +63,8 @@
       ],
       perguntas: [
         { p: "Wikipédia é confiável?", r: "Pode ser um começo: veja as fontes no fim do artigo e confira nelas." },
-        { p: "E vídeo de youtuber?", r: "Faça as mesmas perguntas: quem é, de onde tirou a informação, tem provas?" }
-      ],
+        { p: "E vídeo de youtuber?", r: "Faça as mesmas perguntas: quem é, de onde tirou a informação, tem provas?" },
+        { p: "A fonte é confiável, mas serve para a minha pesquisa?", r: "Confira precisão (detalhes certos), relevância (fala do assunto), adequação (serve para o meu nível), abrangência (mostra o assunto inteiro) e viés (puxa para um lado?)." }],
       curiosidade: "Notícias velhas costumam voltar a circular anos depois como se fossem novas; olhar a data desmonta muitas delas."
     },
     m3: {

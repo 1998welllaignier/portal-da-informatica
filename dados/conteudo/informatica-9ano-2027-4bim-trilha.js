@@ -264,6 +264,39 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
     {
      "t": "p",
      "h": "<strong>Sátira</strong> é notícia de humor, não é verdade. Na pausa, o primeiro passo é parar: não compartilhe na hora."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Para que foi espalhada?</strong> Toda informação tem um <strong>propósito</strong>:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Propósito",
+      "A pista"
+     ],
+     "linhas": [
+      [
+       "📰 Informar",
+       "Tem fonte e data"
+      ],
+      [
+       "💰 Ganhar dinheiro",
+       "Título exagerado para você clicar"
+      ],
+      [
+       "🎣 Golpe",
+       "Pede dados ou dinheiro"
+      ],
+      [
+       "😂 Fazer rir",
+       "Vem de um perfil de humor"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "📷 Foto suspeita? Faça a <strong>busca reversa de imagem</strong>: pesquise a própria foto."
     }
    ],
    "termos": [
@@ -276,6 +309,16 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
      "termo": "Sátira",
      "rotulo": "<strong>Sátira</strong>",
      "def": "notícia de humor."
+    },
+    {
+     "termo": "Propósito da informação",
+     "rotulo": "<strong>Propósito da informação</strong>",
+     "def": "para que ela foi espalhada."
+    },
+    {
+     "termo": "Busca reversa de imagem",
+     "rotulo": "<strong>Busca reversa de imagem</strong>",
+     "def": "pesquisar a própria foto para ver onde ela já apareceu."
     }
    ],
    "ondeUso": {
@@ -292,7 +335,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
     "Sátira é sempre verdade."
    ],
    "resumo": {
-    "texto": "**Pare**, **pesquise** (leitura lateral) e **decida**. Sátira é humor.",
+    "texto": "**Pare**, **pesquise** (leitura lateral) e **decida**. Sátira é humor. Pergunte sempre: para que essa informação foi espalhada (o **propósito**)?",
     "chaves": [
      "leitura lateral",
      "sátira"

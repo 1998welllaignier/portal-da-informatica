@@ -89,10 +89,17 @@ O **nome** e a **nota** de um aluno são **dados pessoais**: não são publicado
 | 🧠 Habilidade | Sabe usar? | O avô não sabe usar o aplicativo |
 
 **Ajuda a diminuir:** laboratório na escola, **Wi-Fi gratuito** na praça e cursos.
+
+**E no mundo?** Em 2025, cerca de **2,2 bilhões** de pessoas ainda estavam fora da internet (UIT, a agência da ONU que mede a internet).
+| Palavra | O que quer dizer |
+| ⚖️ **Equidade** | Mais apoio a quem tem menos |
+| 👑 **Poder** | Quem controla computadores, dados e dinheiro decide mais |
 ### 📖 O que significa?
 - **Desigualdade digital**: nem todos têm o mesmo acesso à tecnologia.
 - **Acesso**: ter aparelho e internet.
 - **Wi-Fi**: internet sem fio.
+- **Equidade**: dar mais apoio a quem tem menos.
+- **Poder na tecnologia**: quem controla computadores, dados e dinheiro decide mais.
 ### 🌎 Onde eu uso isso?
 - No **laboratório da escola**.
 - Ao **ajudar alguém** a usar o celular.
@@ -101,7 +108,7 @@ O **nome** e a **nota** de um aluno são **dados pessoais**: não são publicado
 2. ( ) Wi-Fi gratuito na praça ajuda.
 3. ( ) Todo mundo tem o mesmo acesso.
 ### 🧠 Resumo da Aula
-Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gratuito e cursos ajudam.
+Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gratuito e cursos ajudam. No mundo, 2,2 bilhões de pessoas ainda estão fora da internet. **Equidade** é apoiar mais quem tem menos.
 **Palavras-chave:** desigualdade digital · acesso · Wi-Fi
 
 ## 💼 Missão 4 – Tecnologia e trabalho
@@ -114,10 +121,19 @@ Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gr
 | 🆕 Profissões novas surgem | Piloto de drone |
 
 **Muito humano:** criatividade, **empatia** (cuidar das pessoas), trabalho em equipe.
+
+**Desafio pede proposta.**
+| Desafio | Uma proposta |
+| Vagas diminuem com as máquinas | Cursos gratuitos |
+| Mais aparelhos e energia gasta | Consertar e reaproveitar |
+| Trabalhar pelo celular a qualquer hora | Combinar horários e pausas |
+
+Para propor uma **alternativa**: 1) o desafio; 2) quem é afetado; 3) uma ação possível.
 ### 📖 O que significa?
 - **Automação**: a máquina faz sozinha.
 - **Repetitiva**: que se repete sempre igual.
 - **Empatia**: se colocar no lugar do outro.
+- **Alternativa**: uma proposta, outro caminho para resolver um desafio.
 ### 🌎 Onde eu uso isso?
 - No **autoatendimento** do mercado.
 - Ao pensar na **profissão** que você quer.
@@ -126,7 +142,7 @@ Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gr
 2. ( ) Empatia é uma habilidade muito humana.
 3. ( ) A tecnologia nunca cria profissões novas.
 ### 🧠 Resumo da Aula
-A **automação** faz as tarefas **repetitivas**. **Profissões novas** surgem. Criatividade e **empatia** são muito humanas.
+A **automação** faz as tarefas **repetitivas**. **Profissões novas** surgem. Criatividade e **empatia** são muito humanas. Para cada desafio, dá para propor uma **alternativa**.
 **Palavras-chave:** automação · repetitiva · empatia
 
 ## 🤖 Missão 5 – Inteligência artificial: impactos

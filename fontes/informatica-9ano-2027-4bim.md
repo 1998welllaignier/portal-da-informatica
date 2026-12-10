@@ -106,7 +106,7 @@ O **direito de imagem** garante que **ninguém** pode publicar a sua foto, o seu
 | Áudio de um colega, publicado sem ele saber | ❌ Não |
 
 **Como pedir:** “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, **não poste**: escolhe outra foto ou corta ele (ou ela) da imagem.
-**Se a sua imagem for exposta:** o primeiro passo é guardar as provas: **não apague as provas** (guarde prints e links), **peça para retirar**, **denuncie** na plataforma e **conte para um adulto de confiança**.
+**Se a sua imagem for exposta:** o primeiro passo é guardar as provas: **não apague as provas** (guarde prints e links), **peça para retirar**, **denuncie** na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e **conte para um adulto de confiança**.
 ### 📖 O que significa?
 - **Direito de imagem**: direito de decidir se a sua foto, vídeo ou voz podem ser publicados.
 - **Autorização**: a permissão da pessoa (ou dos responsáveis, se for menor de idade).
@@ -148,6 +148,23 @@ Para checar uma informação, olhe **quem publicou**, **quando** foi publicada e
 | ✂️ **Editado** | Vídeo cortado para mudar o sentido da fala |
 | 😂 **Sátira** | Notícia de humor que alguém compartilhou como verdade (a sátira vira desinformação quando é compartilhada como se fosse verdade) |
 
+**Cada formato, um cuidado:**
+| Formato | O que conferir |
+| 📝 Texto | Autor, data e de onde veio a informação |
+| 📷 Foto | Faça a **busca reversa de imagem** (pesquisar a própria foto para ver onde e quando ela já apareceu) |
+| 🎬 Vídeo | Procure o vídeo **inteiro**, não só o pedaço |
+| 🎙️ Áudio | Desconfie de áudio sem o nome de quem fala e sem fonte |
+
+**Para que essa informação foi espalhada?** Toda informação tem um **propósito** (um objetivo). Descobrir o propósito ajuda a decidir se dá para confiar:
+| Propósito | A pista |
+| 📰 **Informar** | Tem fonte e data e mostra mais de um lado |
+| 💰 **Ganhar dinheiro** | Título exagerado, o **caça-cliques**: cada visita rende dinheiro com propaganda |
+| 📢 **Convencer** (uma opinião, um político, um produto) | Mostra só um lado e mexe com a **raiva** ou o **medo** |
+| 🎣 **Aplicar um golpe** | Promete prêmio ou pede dados, senha ou dinheiro |
+| 😂 **Fazer rir** | Vem de um site ou perfil de humor (sátira) |
+
+Assim, você avalia três coisas: a **veracidade** (é verdade?), a **credibilidade** (dá para confiar em quem publicou?) e a **relevância** (essa informação importa para o que eu preciso?).
+
 **Antes de compartilhar, faça a pausa dos 3 passos:** 1) **Pare** (não compartilhe na hora); 2) **Pesquise** (leitura lateral e fonte original); 3) **Decida** (compartilhe só se for verdade).
 ### 📖 O que significa?
 - **Leitura lateral**: checar uma informação abrindo outras fontes, em vez de ficar só no site suspeito.
@@ -155,6 +172,12 @@ Para checar uma informação, olhe **quem publicou**, **quando** foi publicada e
 - **Fora de contexto**: conteúdo verdadeiro usado em outro tempo ou lugar para enganar.
 - **Sátira**: texto de humor que imita notícia.
 - **Desinformação**: informação falsa ou enganosa que se espalha.
+- **Busca reversa de imagem**: pesquisar usando a própria foto, para ver onde e quando ela já apareceu na internet.
+- **Propósito da informação**: o objetivo de quem espalhou a informação (informar, ganhar dinheiro, convencer, aplicar golpe ou fazer rir).
+- **Caça-cliques**: título chocante feito para ganhar cliques; cada visita rende dinheiro com propaganda.
+- **Veracidade**: ser verdade.
+- **Credibilidade**: merecer confiança.
+- **Relevância**: importar para o que você precisa.
 ### 🌎 Onde eu uso isso?
 - Num **trabalho de pesquisa** da escola.
 - Ao receber uma **notícia chocante** no grupo.
@@ -171,8 +194,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Fonte original é quem deu a informação primeiro.
 5. ( ) O primeiro passo da pausa é compartilhar.
 ### 🧠 Resumo da Aula
-Técnicas dos checadores: **leitura lateral** (abrir outras abas) e **fonte original** (quem disse primeiro). Tipos de conteúdo enganoso: **falso**, **fora de contexto**, **editado** e **sátira**. A pausa dos 3 passos: **pare**, **pesquise**, **decida**.
-**Palavras-chave:** leitura lateral · fonte original · fora de contexto · sátira · desinformação
+Técnicas dos checadores: **leitura lateral** (abrir outras abas) e **fonte original** (quem disse primeiro). Tipos de conteúdo enganoso: **falso**, **fora de contexto**, **editado** e **sátira**. Cada formato tem um cuidado (na foto, a **busca reversa de imagem**). Descubra o **propósito** de quem espalhou: informar, ganhar dinheiro com o **caça-cliques**, convencer, aplicar golpe ou fazer rir. Avalie a **veracidade**, a **credibilidade** e a **relevância**. A pausa dos 3 passos: **pare**, **pesquise**, **decida**.
+**Palavras-chave:** leitura lateral · fonte original · fora de contexto · sátira · desinformação · propósito · caça-cliques · busca reversa de imagem · credibilidade
 
 ## 🎭 Missão 4 – Deepfakes e IA
 **Objetivo:** reconhecer conteúdos falsos feitos com inteligência artificial e saber como agir.
@@ -190,7 +213,7 @@ A **inteligência artificial generativa** cria textos, imagens, vozes e vídeos 
 
 **Atenção:** a tecnologia melhora a cada dia, e um deepfake pode **não ter nenhum sinal**. Por isso, o mais importante é **checar a fonte**: algum site de notícias confirma?
 **É sério:** fazer um deepfake de um colega, mesmo “de brincadeira”, desrespeita o **direito de imagem**, é **cyberbullying** e pode ser **crime**. Nas eleições, o **TSE proíbe** deepfake na propaganda.
-**Se for vítima:** não apague as provas, denuncie na plataforma e conte para um adulto de confiança.
+**Se for vítima:** não apague as provas, denuncie na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e conte para um adulto de confiança.
 **Golpe com famoso:** um vídeo de famoso “dando” celular por link costuma ser um deepfake usado em golpe. Ao receber: não clica, não compartilha e avisa quem mandou.
 ### 📖 O que significa?
 - **IA generativa**: inteligência artificial que cria textos, imagens, vozes e vídeos.

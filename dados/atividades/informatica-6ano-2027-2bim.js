@@ -254,7 +254,19 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
           { p: "Para mandar um áudio pelo celular, qual é a entrada?", opcoes: ["A sua voz, pelo microfone", "O áudio enviado", "A tela do celular"], certo: 0, why: "A voz entra pelo microfone." },
           { p: "Se faltar uma entrada (por exemplo, os ovos do bolo), o que acontece?", opcoes: ["O algoritmo pode não funcionar", "Nada muda", "O bolo fica maior"], certo: 0, why: "Sem as entradas certas, não sai o resultado." },
           { p: "Para que serve saber a saída esperada?", opcoes: ["Para conferir se o algoritmo deu certo", "Para não precisar das entradas", "Para o algoritmo ficar mais lento"], certo: 0, why: "Comparando com o esperado, dá para conferir." }],
-        explicacao: "Entrada = o que o algoritmo recebe; saída = o que ele entrega; a saída esperada serve para conferir." }
+        explicacao: "Entrada = o que o algoritmo recebe; saída = o que ele entrega; a saída esperada serve para conferir." },
+      { tipo: "classificar", titulo: "Que tipo de dado é este?",
+        enunciado: "<p>Use a tabela <strong>Tipo de dado · O que é · Exemplo</strong> do 💡 Para começar.</p>",
+        categorias: [{ id: "N", rot: "🔢 Número" }, { id: "T", rot: "🔤 Texto" }, { id: "L", rot: "✅ Lógico (sim ou não)" }],
+        itens: [{ t: "A idade: 12", c: "N" }, { t: "O preço do lanche: 5 reais", c: "N" }, { t: "O nome do aluno: Ana", c: "T" }, { t: "Uma mensagem: “Cheguei!”", c: "T" },
+          { t: "Acertou a senha?", c: "L" }, { t: "O celular está carregado?", c: "L" }],
+        explicacao: "Número dá para fazer conta; texto são letras e palavras; lógico só tem duas respostas: sim ou não." },
+      { tipo: "escolha", titulo: "Problema: dadas as entradas, qual saída?",
+        perguntas: [
+          { p: "O que é <b>definir um problema</b>?", opcoes: ["Dizer: dadas estas entradas, eu quero esta saída", "Escolher a cor da tela", "Apagar as entradas"], certo: 0, why: "Um problema é uma ligação entre entrada e saída." },
+          { p: "Problema: dadas as notas das provas, quero a média. De que tipo é a <b>saída</b>?", opcoes: ["Número", "Texto", "Lógico (sim ou não)"], certo: 0, why: "A média é um número." },
+          { p: "Problema: dado o nome do aluno, quero saber se ele está na lista. De que tipo é a <b>saída</b>?", opcoes: ["Lógico (sim ou não)", "Número", "Texto"], certo: 0, why: "Só tem duas respostas: está ou não está." }],
+        explicacao: "Definir o problema é ligar as entradas à saída que eu quero, sabendo o tipo de cada dado." }
     ],
     desafio: [
       { tipo: "completar", titulo: "Complete: entradas e saídas",

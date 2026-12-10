@@ -210,6 +210,39 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
     {
      "t": "p",
      "h": "<strong>Sinais de alerta:</strong> muitas MAIÚSCULAS e “!!!”, “compartilhe antes que apaguem”, sem autor, sem data."
+    },
+    {
+     "t": "p",
+     "h": "<strong>A fonte serve para a SUA pesquisa?</strong>"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Critério",
+      "A pergunta"
+     ],
+     "linhas": [
+      [
+       "🎯 <strong>Precisão</strong>",
+       "Os detalhes estão certos?"
+      ],
+      [
+       "📌 <strong>Relevância</strong>",
+       "Fala do meu assunto?"
+      ],
+      [
+       "👥 <strong>Adequação</strong>",
+       "Serve para o meu nível?"
+      ],
+      [
+       "🧩 <strong>Abrangência</strong>",
+       "Mostra o assunto inteiro?"
+      ],
+      [
+       "⚖️ <strong>Viés</strong>",
+       "Puxa para um lado só?"
+      ]
+     ]
     }
    ],
    "termos": [
@@ -227,6 +260,26 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
      "termo": "Autor",
      "rotulo": "<strong>Autor</strong>",
      "def": "quem escreveu."
+    },
+    {
+     "termo": "Precisão",
+     "rotulo": "<strong>Precisão</strong>",
+     "def": "detalhes certos."
+    },
+    {
+     "termo": "Relevância",
+     "rotulo": "<strong>Relevância</strong>",
+     "def": "fala do assunto que você precisa."
+    },
+    {
+     "termo": "Adequação",
+     "rotulo": "<strong>Adequação</strong>",
+     "def": "serve para o seu nível."
+    },
+    {
+     "termo": "Abrangência",
+     "rotulo": "<strong>Abrangência</strong>",
+     "def": "mostra o assunto inteiro."
     }
    ],
    "ondeUso": {
@@ -243,7 +296,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
     "“Compartilhe antes que apaguem” é sinal de alerta."
    ],
    "resumo": {
-    "texto": "Pergunte: **quem** escreveu, **quando**, e se **outras fontes** confirmam. Desconfie de “!!!” e de mensagem sem autor.",
+    "texto": "Pergunte: **quem** escreveu, **quando**, e se **outras fontes** confirmam. Desconfie de “!!!” e de mensagem sem autor. E confira se a fonte serve para você: **precisão**, **relevância**, **adequação**, **abrangência** e **viés**.",
     "chaves": [
      "fonte",
      "boato",

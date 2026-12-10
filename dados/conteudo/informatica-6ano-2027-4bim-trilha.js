@@ -411,6 +411,43 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
     {
      "t": "p",
      "h": "Antes de trocar: ele <strong>funciona</strong>? Dá para <strong>consertar</strong>? Para durar: <strong>capa</strong> e longe do <strong>calor</strong>. O calor estraga a bateria."
+    },
+    {
+     "t": "p",
+     "h": "<strong>De onde vem o celular?</strong> Ele faz uma viagem:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Etapa",
+      "O que acontece"
+     ],
+     "linhas": [
+      [
+       "⛏️ Extração",
+       "Metais saem das <strong>minas</strong>. O <strong>cobre</strong> sai de minas como a de <strong>Canaã dos Carajás</strong>, aqui perto."
+      ],
+      [
+       "🏭 Fabricação",
+       "A fábrica monta o aparelho."
+      ],
+      [
+       "🚢 Transporte",
+       "Navio, avião e caminhão levam até a loja."
+      ],
+      [
+       "📱 Uso",
+       "Você usa."
+      ],
+      [
+       "♻️ Descarte",
+       "Vai para o lugar certo."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "Fazer o celular durar é <strong>sustentabilidade</strong>: cuidar da natureza para o futuro."
     }
    ],
    "termos": [
@@ -423,6 +460,16 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
      "termo": "Consertar",
      "rotulo": "<strong>Consertar</strong>",
      "def": "arrumar o que quebrou."
+    },
+    {
+     "termo": "Extração",
+     "rotulo": "<strong>Extração</strong>",
+     "def": "tirar os metais da natureza, nas minas."
+    },
+    {
+     "termo": "Sustentabilidade",
+     "rotulo": "<strong>Sustentabilidade</strong>",
+     "def": "usar hoje sem faltar para o futuro."
     }
    ],
    "ondeUso": {
@@ -439,7 +486,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
     "O sol faz bem para a bateria."
    ],
    "resumo": {
-    "texto": "**Obsolescência**: trocar antes da hora. Antes de trocar: **consertar**? Para durar: capa e longe do calor.",
+    "texto": "**Obsolescência**: trocar antes da hora. Antes de trocar: **consertar**? Para durar: capa e longe do calor. O celular vem das **minas** (**extração**), passa pela fábrica e pelo transporte. Fazer durar é **sustentabilidade**.",
     "chaves": [
      "obsolescência",
      "consertar"

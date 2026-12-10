@@ -87,8 +87,9 @@
       ],
       perguntas: [
         { p: "A escola pode ajudar?", r: "Pode: com o laboratório, com tarefas que não dependem só da internet e com cursos." },
-        { p: "Ter internet rápida resolve tudo?", r: "Não: falta ainda a habilidade de usar com segurança." }
-      ],
+        { p: "Ter internet rápida resolve tudo?", r: "Não: falta ainda a habilidade de usar com segurança." },
+        { p: "Quantas pessoas ainda estão fora da internet no mundo?", r: "Cerca de 2,2 bilhões em 2025, segundo a UIT. Nos países ricos, 94% estão conectados; nos mais pobres, só 23%." },
+        { p: "O que são equidade e poder nesse assunto?", r: "Equidade: dar mais apoio a quem tem menos. Poder: quem controla computadores, dados e dinheiro decide mais (ex.: poucas empresas grandes controlam as redes sociais e os buscadores)." }],
       curiosidade: "Muitos serviços públicos, como pedir documentos, já podem ser feitos pelo gov.br."
     },
     m4: {
@@ -111,8 +112,9 @@
       ],
       perguntas: [
         { p: "A IA vai tirar todos os empregos?", r: "Algumas tarefas serão automatizadas, mas surgem outras, e as habilidades humanas continuam valendo." },
-        { p: "O que estudar?", r: "Usar a tecnologia, e também comunicação, criatividade e trabalho em equipe." }
-      ],
+        { p: "O que estudar?", r: "Usar a tecnologia, e também comunicação, criatividade e trabalho em equipe." },
+        { p: "Quais impactos a tecnologia tem no trabalho?", r: "Socioeconômicos (vagas e renda), socioambientais (mais aparelhos e energia), culturais (trabalhar pelo celular a qualquer hora) e políticos (leis para as profissões novas)." },
+        { p: "Como propor uma alternativa?", r: "Em 3 passos: o desafio, quem é afetado e uma ação possível. Ex.: vagas diminuem → trabalhadores → cursos gratuitos." }],
       curiosidade: "Profissões como piloto de drone e analista de dados quase não existiam há vinte anos."
     },
     m5: {

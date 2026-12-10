@@ -735,6 +735,43 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
+     "h": "<strong>De onde vem o celular?</strong> Antes de chegar à sua mão, ele faz uma longa viagem, chamada de <strong>caminho da produção</strong>:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Etapa",
+      "O que acontece"
+     ],
+     "linhas": [
+      [
+       "⛏️ 1. Extração",
+       "Metais são tirados de <strong>minas</strong>. O <strong>cobre</strong> dos fios e dos circuitos sai de minas como a do Sossego, em <strong>Canaã dos Carajás</strong>, aqui perto. O <strong>cobalto</strong> da bateria vem, na maior parte, da <strong>República Democrática do Congo</strong>, na África."
+      ],
+      [
+       "🏭 2. Fabricação",
+       "Fábricas transformam os metais em peças e montam o aparelho, gastando muita <strong>energia</strong> e <strong>água</strong>."
+      ],
+      [
+       "🚢 3. Transporte",
+       "O aparelho viaja de navio, de avião e de caminhão até a loja."
+      ],
+      [
+       "📱 4. Uso",
+       "Você usa o aparelho por alguns anos."
+      ],
+      [
+       "♻️ 5. Descarte",
+       "Quando não tem mais jeito, ele vira lixo eletrônico e precisa ir para o lugar certo."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "Cada aparelho trocado antes da hora faz <strong>todo esse caminho de novo</strong>: mais mina, mais fábrica, mais transporte. Fazer o aparelho durar é praticar a <strong>sustentabilidade</strong>: usar o que a natureza dá hoje <strong>sem faltar para as pessoas do futuro</strong>."
+    },
+    {
+     "t": "p",
      "h": "<strong>Consumo consciente</strong> é comprar pensando no <strong>bolso</strong>, no <strong>planeta</strong> e no que você <strong>precisa</strong>."
     }
    ],
@@ -765,6 +802,26 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
      "def": "plástico ou vidro fino que protege a tela."
     },
     {
+     "termo": "Caminho da produção",
+     "rotulo": "<strong>Caminho da produção</strong>",
+     "def": "a viagem do aparelho, da mina até a sua mão: extração, fabricação, transporte, uso e descarte."
+    },
+    {
+     "termo": "Extração",
+     "rotulo": "<strong>Extração</strong>",
+     "def": "tirar da natureza os materiais (como os metais das minas) para fabricar as coisas."
+    },
+    {
+     "termo": "Cobalto",
+     "rotulo": "<strong>Cobalto</strong>",
+     "def": "metal usado na bateria do celular; a maior parte vem da República Democrática do Congo, na África."
+    },
+    {
+     "termo": "Sustentabilidade",
+     "rotulo": "<strong>Sustentabilidade</strong>",
+     "def": "usar os recursos da natureza hoje sem faltar para as pessoas do futuro."
+    },
+    {
      "termo": "Necessidade",
      "rotulo": "<strong>Necessidade</strong>",
      "def": "o que você precisa de verdade."
@@ -779,6 +836,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     "itens": [
      "Quando sai um <strong>celular novo</strong> e todo mundo quer.",
      "Quando o celular da família <strong>quebra a tela</strong>.",
+     "Ao ver os caminhões das <strong>mineradoras</strong> da região de Carajás: é ali que começa o caminho de muitos aparelhos.",
      "Ao ver <strong>propagandas</strong> de aparelhos."
     ],
     "reflexao": ""
@@ -792,7 +850,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     "Consumo consciente é comprar tudo o que aparece na propaganda."
    ],
    "resumo": {
-    "texto": "**Obsolescência**: o aparelho é trocado antes da hora, pela **moda**, pela falta de **atualização** ou pela dificuldade de **conserto**. Antes de trocar: **funciona? dá para consertar? preciso ou só quero?** Para durar: capa, **película**, longe do calor, carregador adequado. **Consumo consciente**: pensar no que precisa e no planeta.",
+    "texto": "**Obsolescência**: o aparelho é trocado antes da hora, pela **moda**, pela falta de **atualização** ou pela dificuldade de **conserto**. Antes de trocar: **funciona? dá para consertar? preciso ou só quero?** Para durar: capa, **película**, longe do calor, carregador adequado. O **caminho da produção** de um aparelho: **extração** (minas) → fabricação → transporte → uso → descarte. Trocar antes da hora repete esse caminho; fazer durar é **sustentabilidade**. **Consumo consciente**: pensar no que precisa e no planeta.",
     "chaves": [
      "obsolescência",
      "consumo consciente",
@@ -800,7 +858,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
      "aplicativo",
      "película",
      "necessidade",
-     "desejo"
+     "desejo",
+     "caminho da produção",
+     "extração",
+     "sustentabilidade"
     ]
    },
    "autoavaliacao": []

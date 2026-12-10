@@ -83,10 +83,21 @@ Se a sua foto for exposta: **guarde as provas** e **conte para um adulto**.
 | ↔️ Leitura lateral | Pesquisar em **outras abas** |
 | ⏸️ Pausa | **Pare**, **pesquise**, **decida** |
 
-**Sátira** é notícia de humor, não é verdade.
+**Sátira** é notícia de humor, não é verdade. Na pausa, o primeiro passo é parar: não compartilhe na hora.
+
+**Para que foi espalhada?** Toda informação tem um **propósito**:
+| Propósito | A pista |
+| 📰 Informar | Tem fonte e data |
+| 💰 Ganhar dinheiro | Título exagerado para você clicar |
+| 🎣 Golpe | Pede dados ou dinheiro |
+| 😂 Fazer rir | Vem de um perfil de humor |
+
+📷 Foto suspeita? Faça a **busca reversa de imagem**: pesquise a própria foto.
 ### 📖 O que significa?
 - **Leitura lateral**: pesquisar em outros sites.
 - **Sátira**: notícia de humor.
+- **Propósito da informação**: para que ela foi espalhada.
+- **Busca reversa de imagem**: pesquisar a própria foto para ver onde ela já apareceu.
 ### 🌎 Onde eu uso isso?
 - Ao receber uma **notícia chocante**.
 - Num **trabalho de pesquisa**.
@@ -95,7 +106,7 @@ Se a sua foto for exposta: **guarde as provas** e **conte para um adulto**.
 2. ( ) O primeiro passo é parar.
 3. ( ) Sátira é sempre verdade.
 ### 🧠 Resumo da Aula
-**Pare**, **pesquise** (leitura lateral) e **decida**. Sátira é humor.
+**Pare**, **pesquise** (leitura lateral) e **decida**. Sátira é humor. Pergunte sempre: para que essa informação foi espalhada (o **propósito**)?
 **Palavras-chave:** leitura lateral · sátira
 
 ## 🎭 Missão 4 – Deepfakes e IA
@@ -158,7 +169,7 @@ O plano tem **tema**, **público** e **tarefas**. Cada um faz uma parte.
 | 💬 Clareza | O 6º ano entende? |
 | 📚 Créditos | Tem as fontes? |
 
-**Feedback:** algo bom + uma sugestão.
+Mostrar as fontes é bom: é respeitar quem criou. No slide, use letra grande: letra pequena a turma não lê de longe. **Feedback:** algo bom + uma sugestão.
 ### 📖 O que significa?
 - **Apresentar**: mostrar o trabalho.
 - **Feedback**: comentário que ajuda a melhorar.

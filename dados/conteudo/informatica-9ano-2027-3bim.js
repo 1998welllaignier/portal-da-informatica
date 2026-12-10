@@ -488,6 +488,43 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
        "Mais aparelhos para quem não tem"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>E no mundo?</strong> A desigualdade digital também separa os <strong>países</strong>. Em 2025, segundo a <strong>UIT</strong> (União Internacional de Telecomunicações, a agência da ONU que cuida das telecomunicações), cerca de <strong>6 bilhões</strong> de pessoas usavam a internet e <strong>2,2 bilhões</strong> ainda estavam fora dela. Nos países ricos, <strong>94%</strong> da população está conectada; nos países mais pobres, só <strong>23%</strong>. E o <strong>5G</strong> (a internet móvel mais nova e rápida) chega a <strong>84%</strong> das pessoas nos países ricos e a só <strong>4%</strong> nos mais pobres."
+    },
+    {
+     "t": "p",
+     "h": "Isso levanta três questões:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Questão",
+      "O que quer dizer",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "🔌 <strong>Acesso</strong>",
+       "Quem consegue usar a tecnologia",
+       "2,2 bilhões de pessoas no mundo ainda sem internet"
+      ],
+      [
+       "⚖️ <strong>Equidade</strong>",
+       "Dar mais apoio a quem tem menos, para todos chegarem juntos",
+       "Levar Wi-Fi gratuito primeiro aos bairros e povoados que não têm internet"
+      ],
+      [
+       "👑 <strong>Poder</strong>",
+       "Quem tem mais computadores, dados e dinheiro decide mais",
+       "Poucas empresas grandes, quase todas de fora do Brasil, controlam as redes sociais e os buscadores que bilhões de pessoas usam"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "Quem chega primeiro à tecnologia nova ganha empregos, dinheiro e voz; quem fica para trás passa a <strong>depender</strong> de quem tem."
     }
    ],
    "termos": [
@@ -520,13 +557,34 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
      "termo": "Wi-Fi",
      "rotulo": "<strong>Wi-Fi</strong>",
      "def": "rede sem fio que liga os aparelhos à internet."
+    },
+    {
+     "termo": "UIT",
+     "rotulo": "<strong>UIT</strong> (União Internacional de Telecomunicações)",
+     "def": "a agência da ONU (Organização das Nações Unidas) que cuida das telecomunicações e mede quantas pessoas usam a internet no mundo."
+    },
+    {
+     "termo": "5G",
+     "rotulo": "<strong>5G</strong>",
+     "def": "a quinta geração da internet do celular, mais rápida que o 4G."
+    },
+    {
+     "termo": "Equidade",
+     "rotulo": "<strong>Equidade</strong>",
+     "def": "dar mais apoio a quem tem menos, para que todos tenham as mesmas chances."
+    },
+    {
+     "termo": "Poder na tecnologia",
+     "rotulo": "<strong>Poder na tecnologia</strong>",
+     "def": "a força de decidir que tem quem controla os computadores, os dados e o dinheiro."
     }
    ],
    "ondeUso": {
     "itens": [
      "Quando a escola manda uma <strong>tarefa pela internet</strong> e um colega não tem como fazer.",
      "Ao ajudar alguém da família a <strong>usar um aplicativo</strong>.",
-     "No <strong>laboratório de informática</strong> da escola."
+     "No <strong>laboratório de informática</strong> da escola.",
+     "Ao ver uma notícia de que uma tecnologia nova (como o <strong>5G</strong>) chegou primeiro às cidades grandes e aos países ricos."
     ],
     "reflexao": ""
    },
@@ -539,14 +597,17 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     "A desigualdade digital só tem a ver com ter ou não ter aparelho."
    ],
    "resumo": {
-    "texto": "A **desigualdade digital** tem três partes: **acesso** (aparelho e internet), **qualidade** (boa conexão, aparelho próprio) e **habilidade** (saber usar). Ela importa porque estudar, trabalhar e pedir documentos (**gov.br**) dependem da internet. Ajudam: **laboratório** na escola, **Wi-Fi gratuito**, **cursos** e **doação** de computadores.",
+    "texto": "A **desigualdade digital** tem três partes: **acesso** (aparelho e internet), **qualidade** (boa conexão, aparelho próprio) e **habilidade** (saber usar). Ela importa porque estudar, trabalhar e pedir documentos (**gov.br**) dependem da internet. Ajudam: **laboratório** na escola, **Wi-Fi gratuito**, **cursos** e **doação** de computadores. No mundo, 2,2 bilhões de pessoas ainda estão fora da internet (UIT, 2025), e isso levanta questões de **acesso**, **equidade** (mais apoio a quem tem menos) e **poder** (quem controla computadores, dados e dinheiro decide mais).",
     "chaves": [
      "desigualdade digital",
      "acesso",
      "qualidade",
      "habilidade",
      "inclusão digital",
-     "gov.br"
+     "gov.br",
+     "equidade",
+     "poder",
+     "UIT"
     ]
    },
    "autoavaliacao": []
@@ -597,6 +658,44 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     {
      "t": "p",
      "h": "<strong>O que isso quer dizer para você:</strong> aprender a <strong>usar a tecnologia</strong> e, ao mesmo tempo, desenvolver as <strong>habilidades humanas</strong>. E continuar aprendendo a vida toda."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Toda mudança traz desafios, e desafio pede proposta.</strong> A tecnologia no trabalho tem efeitos em várias áreas da vida:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Área",
+      "O efeito no trabalho",
+      "Uma proposta para o desafio"
+     ],
+     "linhas": [
+      [
+       "💰 <strong>Socioeconômica</strong> (pessoas e dinheiro)",
+       "Tarefas repetitivas são automatizadas e algumas vagas diminuem",
+       "Cursos gratuitos para as pessoas aprenderem as novas funções"
+      ],
+      [
+       "🌱 <strong>Socioambiental</strong> (pessoas e natureza)",
+       "Mais aparelhos fabricados e mais energia gasta",
+       "Consertar, reaproveitar e descartar os aparelhos no lugar certo"
+      ],
+      [
+       "🎭 <strong>Cultural</strong> (jeito de viver)",
+       "Mais gente trabalha e vende pelo celular, a qualquer hora",
+       "Combinar horários e pausas para não trabalhar o tempo todo"
+      ],
+      [
+       "🏛️ <strong>Política</strong> (leis e decisões)",
+       "As leis precisam acompanhar as profissões novas, como o trabalho por aplicativo",
+       "Debater e criar regras que protejam quem trabalha"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>Como propor uma alternativa, em 3 passos:</strong> 1) diga qual é o <strong>desafio</strong>; 2) diga <strong>quem é afetado</strong>; 3) sugira <strong>uma ação possível</strong>."
     }
    ],
    "termos": [
@@ -629,6 +728,31 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
      "termo": "Habilidade",
      "rotulo": "<strong>Habilidade</strong>",
      "def": "algo que a pessoa sabe fazer bem."
+    },
+    {
+     "termo": "Impacto socioeconômico",
+     "rotulo": "<strong>Impacto socioeconômico</strong>",
+     "def": "efeito na vida das pessoas e no dinheiro (emprego, renda)."
+    },
+    {
+     "termo": "Impacto socioambiental",
+     "rotulo": "<strong>Impacto socioambiental</strong>",
+     "def": "efeito nas pessoas e na natureza ao mesmo tempo."
+    },
+    {
+     "termo": "Impacto cultural",
+     "rotulo": "<strong>Impacto cultural</strong>",
+     "def": "efeito no jeito de viver, de se comunicar e de trabalhar."
+    },
+    {
+     "termo": "Impacto político",
+     "rotulo": "<strong>Impacto político</strong>",
+     "def": "efeito nas leis e nas decisões que valem para todos."
+    },
+    {
+     "termo": "Alternativa",
+     "rotulo": "<strong>Alternativa</strong>",
+     "def": "uma proposta, outro caminho para resolver um desafio."
     }
    ],
    "ondeUso": {
@@ -648,14 +772,16 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     "Teletrabalho é trabalhar a distância, pela internet."
    ],
    "resumo": {
-    "texto": "A **automação** faz as tarefas **repetitivas**. Por isso, profissões **mudam**, algumas diminuem e **novas surgem** (desenvolvedor, **analista de dados**, piloto de **drone**), e o **teletrabalho** cresce. Máquinas são boas em repetir e calcular; pessoas, em **criatividade**, **empatia**, **comunicação** e **resolver problemas novos**.",
+    "texto": "A **automação** faz as tarefas **repetitivas**. Por isso, profissões **mudam**, algumas diminuem e **novas surgem** (desenvolvedor, **analista de dados**, piloto de **drone**), e o **teletrabalho** cresce. Máquinas são boas em repetir e calcular; pessoas, em **criatividade**, **empatia**, **comunicação** e **resolver problemas novos**. A tecnologia no trabalho tem impactos **socioeconômicos**, **socioambientais**, **culturais** e **políticos**. Para cada desafio, dá para propor uma **alternativa** em 3 passos: o **desafio**, **quem é afetado** e **uma ação possível**.",
     "chaves": [
      "automação",
      "tarefa repetitiva",
      "teletrabalho",
      "analista de dados",
      "drone",
-     "habilidade"
+     "habilidade",
+     "impacto",
+     "alternativa"
     ]
    },
    "autoavaliacao": []

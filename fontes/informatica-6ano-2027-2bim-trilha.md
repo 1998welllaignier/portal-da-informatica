@@ -148,10 +148,20 @@ Todo problema tem três partes:
 | O que eu quero no fim? | **Saída** | o bolo pronto |
 
 Na **calculadora**: os números que você digita são **entradas**. O resultado na tela é a **saída**.
+
+Cada **dado** (informação) tem um **tipo**:
+| Tipo | Exemplo |
+| 🔢 **Número** | a idade 12 |
+| 🔤 **Texto** | o nome “Ana” |
+| ✅ **Lógico** (sim ou não) | “acertou a senha?” |
+
+**Problema** = dadas as entradas, eu quero uma saída. Exemplo: dadas as notas, quero a média.
 ### 📖 O que significa?
 - **Entrada**: o que o algoritmo recebe para começar.
 - **Processamento**: os passos que o algoritmo faz.
 - **Saída**: o resultado que o algoritmo entrega.
+- **Tipo de dado**: número, texto ou lógico (sim ou não).
+- **Lógico**: dado que só tem duas respostas: sim ou não.
 ### 🌎 Onde eu uso isso?
 - Para **mandar um áudio**: a voz entra pelo microfone e sai o áudio enviado.
 - No **mapa** do celular: digito aonde quero ir e aparece o caminho.
@@ -160,7 +170,7 @@ Na **calculadora**: os números que você digita são **entradas**. O resultado 
 2. ( ) O resultado na tela da calculadora é uma entrada.
 3. ( ) Misturar e assar é o processamento.
 ### 🧠 Resumo da Aula
-**Entradas** são o que o algoritmo recebe. O **processamento** são os passos. A **saída** é o resultado: entradas → processamento → saída.
+**Entradas** são o que o algoritmo recebe. O **processamento** são os passos. A **saída** é o resultado: entradas → processamento → saída. Cada dado tem um **tipo**: **número**, **texto** ou **lógico** (sim ou não).
 **Palavras-chave:** entrada · processamento · saída
 
 ## 🧩 Missão 6 – Decompor: dividir para resolver

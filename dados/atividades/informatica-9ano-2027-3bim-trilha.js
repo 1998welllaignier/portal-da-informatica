@@ -71,7 +71,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         explicacao: "Acesso, Wi-Fi e desigualdade digital." },
       { tipo: "escolha", titulo: "Passo 3 · Todos iguais?",
         perguntas: [{ p: "Todo mundo tem o mesmo acesso à tecnologia?", opcoes: ["Não", "Sim"], certo: 0 }],
-        explicacao: "Não: por isso existe a desigualdade digital." }
+        explicacao: "Não: por isso existe a desigualdade digital." },
+      { tipo: "escolha", titulo: "Passo 4 · E no mundo?", enunciado: "<p>Veja o texto <strong>E no mundo?</strong>.</p>", perguntas: [{ p: "Quantas pessoas ainda estavam fora da internet em 2025?", opcoes: ["Cerca de 2,2 bilhões", "Ninguém"], certo: 0, why: "Segundo a UIT, 2,2 bilhões." }, { p: "O que é equidade?", opcoes: ["Mais apoio a quem tem menos", "Dar tudo só a quem já tem"], certo: 0, why: "Equidade é apoiar mais quem tem menos." }], explicacao: "2,2 bilhões fora da internet; equidade é apoiar mais quem tem menos." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Todo mundo tem o mesmo acesso", opcoes: ["Todo mundo tem o mesmo acesso", "Nem todos têm o mesmo acesso"], certo: "Nem todos têm o mesmo acesso" } }]
   },
@@ -94,7 +95,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         explicacao: "Piloto de drone." },
       { tipo: "escolha", titulo: "Passo 3 · Muito humano",
         perguntas: [{ p: "Uma habilidade muito humana é a:", opcoes: ["Empatia", "Conta repetida"], certo: 0 }],
-        explicacao: "Empatia." }
+        explicacao: "Empatia." },
+      { tipo: "ligar", titulo: "Passo 4 · Desafio e proposta", enunciado: "<p>Veja a tabela <strong>Desafio · Uma proposta</strong>.</p>", pares: [{ a: "Vagas diminuem com as máquinas", b: "Cursos gratuitos" }, { a: "Mais aparelhos e energia gasta", b: "Consertar e reaproveitar" }, { a: "Trabalhar pelo celular a qualquer hora", b: "Combinar horários e pausas" }], explicacao: "Cada desafio tem uma proposta possível." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "nunca cria profissões novas", opcoes: ["nunca cria profissões novas", "também cria profissões novas"], certo: "também cria profissões novas" } }]
   },

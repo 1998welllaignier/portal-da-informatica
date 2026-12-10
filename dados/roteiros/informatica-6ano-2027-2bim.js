@@ -134,7 +134,9 @@
         "No caça-palavras, SAIDA está sem acento: avise antes."
       ],
       perguntas: [
-        { p: "E se faltar uma entrada?", r: "O algoritmo pode não funcionar: sem ovos, não sai o bolo." }
+        { p: "E se faltar uma entrada?", r: "O algoritmo pode não funcionar: sem ovos, não sai o bolo." },
+        { p: "Que tipo de dado é a idade? E o nome? E “acertou a senha?”", r: "A idade é número; o nome é texto; “acertou a senha?” é lógico (sim ou não)." },
+        { p: "Como se define um problema?", r: "Dizendo: dadas estas entradas, eu quero esta saída. Ex.: dadas as notas (números), quero a média (número)." }
       ],
       curiosidade: "O aplicativo de mapa do celular recebe como entrada o lugar aonde você quer ir e entrega como saída o caminho na tela."
     },

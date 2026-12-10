@@ -229,12 +229,23 @@ No computador é igual. Na **calculadora**, as **entradas** são os números e a
 | Calcular a média da prova | as notas | a média |
 | Mandar um áudio | a voz (pelo microfone) | o áudio enviado |
 | Achar o caminho no mapa | onde estou e aonde vou | o caminho na tela |
+
+**Cada dado tem um tipo.** **Dado** é cada informação que entra ou sai do algoritmo. O computador precisa saber de que **tipo** ele é, porque cada tipo serve para uma coisa:
+| Tipo de dado | O que é | Exemplo |
+| 🔢 **Número** | dá para fazer conta com ele | a nota 8, o preço 5 reais, a idade 12 |
+| 🔤 **Texto** | letras e palavras | o nome “Ana”, uma mensagem |
+| ✅ **Lógico** (sim ou não) | só tem duas respostas | “acertou a senha?”, “o celular está carregado?” |
+
+**Problema = ligação entre entrada e saída.** Definir um problema é dizer: **dadas estas entradas, eu quero esta saída**. Exemplo: dadas as notas das provas (**números**), quero a média (**número**). Dado o nome do aluno (**texto**), quero saber se ele está na lista (**lógico**: sim ou não).
 ### 📖 O que significa?
 - **Entrada**: tudo o que o algoritmo precisa receber para começar. Exemplo: os números digitados na calculadora.
 - **Saída**: o resultado que o algoritmo entrega no fim. Exemplo: o resultado da conta na tela.
 - **Processamento**: os passos que transformam as entradas na saída.
 - **Problema**: a situação que queremos resolver com o algoritmo.
 - **Resultado esperado**: a saída que deveria aparecer se tudo der certo; serve para conferir o algoritmo.
+- **Dado**: cada informação que entra ou sai do algoritmo. Exemplo: a nota 8, o nome “Ana”.
+- **Tipo de dado**: a espécie do dado: número, texto ou lógico (sim ou não).
+- **Lógico**: tipo de dado que só tem duas respostas, sim ou não (verdadeiro ou falso). Exemplo: “acertou a senha?”.
 ### 🌎 Onde eu uso isso?
 - Na **calculadora do celular**: você digita os números (entradas) e vê o resultado (saída).
 - No **aplicativo de mapa**: você informa aonde quer ir (entrada) e recebe o caminho (saída).
@@ -251,8 +262,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Saber a saída esperada ajuda a conferir se o algoritmo deu certo.
 5. ( ) Processamento são os passos que transformam as entradas na saída.
 ### 🧠 Resumo da Aula
-Antes de resolver um problema, pergunte: **do que eu preciso** (as **entradas**) e **o que eu quero no fim** (a **saída**). O **processamento** são os passos que transformam as entradas na saída. Sem as entradas certas, o algoritmo não funciona; sabendo o **resultado esperado**, dá para conferir se ele deu certo.
-**Palavras-chave:** entrada · saída · processamento · problema · resultado esperado
+Antes de resolver um problema, pergunte: **do que eu preciso** (as **entradas**) e **o que eu quero no fim** (a **saída**). O **processamento** são os passos que transformam as entradas na saída. Sem as entradas certas, o algoritmo não funciona; sabendo o **resultado esperado**, dá para conferir se ele deu certo. Cada dado tem um **tipo**: **número**, **texto** ou **lógico** (sim ou não). Definir o problema é dizer: **dadas estas entradas, quero esta saída**.
+**Palavras-chave:** entrada · saída · processamento · problema · resultado esperado · dado · tipo de dado
 
 ## 🧩 Missão 6 – Decompor: dividir para resolver
 **Objetivo:** dividir um problema grande em partes menores e mais fáceis, resolvendo uma de cada vez.

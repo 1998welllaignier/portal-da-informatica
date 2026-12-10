@@ -332,6 +332,45 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
     {
      "t": "p",
      "h": "<strong>Resumindo:</strong> a fonte mais confiável <strong>tem fonte oficial, data e detalhes que dá para conferir</strong>."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Confiável não basta: a fonte precisa servir para a SUA pesquisa.</strong> Quem pesquisa bem confere mais 5 pontos:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Critério",
+      "A pergunta",
+      "Exemplo de quando falha"
+     ],
+     "linhas": [
+      [
+       "🎯 <strong>Precisão</strong>",
+       "Os números, os nomes e as datas estão certos?",
+       "O texto diz que a Independência do Brasil foi em 1922 (o certo é 1822)"
+      ],
+      [
+       "📌 <strong>Relevância</strong>",
+       "Fala do que eu preciso saber?",
+       "Pesquisa sobre a dengue, mas o texto é sobre a gripe"
+      ],
+      [
+       "👥 <strong>Adequação</strong>",
+       "Serve para o meu nível e o meu objetivo?",
+       "Um artigo escrito para médicos, difícil demais para um trabalho do 8º ano"
+      ],
+      [
+       "🧩 <strong>Abrangência</strong>",
+       "Mostra o assunto inteiro ou só um pedaço?",
+       "Um texto sobre o celular na escola que só mostra as vantagens e esquece as desvantagens"
+      ],
+      [
+       "⚖️ <strong>Viés</strong>",
+       "Quem escreveu puxa para um lado?",
+       "A loja que vende o produto só fala bem dele"
+      ]
+     ]
     }
    ],
    "termos": [
@@ -374,6 +413,31 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
      "termo": "Aplicativo",
      "rotulo": "<strong>Aplicativo</strong> (ou <em>app</em>)",
      "def": "programa instalado no celular ou no computador."
+    },
+    {
+     "termo": "Precisão",
+     "rotulo": "<strong>Precisão</strong>",
+     "def": "estar certo nos detalhes: números, nomes e datas."
+    },
+    {
+     "termo": "Relevância",
+     "rotulo": "<strong>Relevância</strong>",
+     "def": "falar do assunto que você precisa."
+    },
+    {
+     "termo": "Adequação",
+     "rotulo": "<strong>Adequação</strong>",
+     "def": "servir para o seu nível e o seu objetivo."
+    },
+    {
+     "termo": "Abrangência",
+     "rotulo": "<strong>Abrangência</strong>",
+     "def": "mostrar o assunto inteiro, e não só um pedaço."
+    },
+    {
+     "termo": "Viés",
+     "rotulo": "<strong>Viés</strong>",
+     "def": "uma tendência que puxa para um lado. Numa fonte, é quando quem escreveu mostra só o lado que lhe interessa."
     }
    ],
    "ondeUso": {
@@ -393,13 +457,18 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
     "Se outras fontes confirmam, a informação fica mais confiável."
    ],
    "resumo": {
-    "texto": "**Fonte** é de onde vem a informação. As 5 perguntas: **quem** escreveu, **onde** foi publicado, **quando**, tem **provas**, **outras fontes** confirmam? Sinais de alerta: MAIÚSCULAS e “!!!”, “compartilhe antes que apaguem”, sem autor e sem data.",
+    "texto": "**Fonte** é de onde vem a informação. As 5 perguntas: **quem** escreveu, **onde** foi publicado, **quando**, tem **provas**, **outras fontes** confirmam? Sinais de alerta: MAIÚSCULAS e “!!!”, “compartilhe antes que apaguem”, sem autor e sem data. E a fonte precisa servir para a sua pesquisa: **precisão** (detalhes certos), **relevância** (fala do assunto), **adequação** (serve para o seu nível), **abrangência** (mostra o assunto inteiro) e cuidado com o **viés** (puxar para um lado).",
     "chaves": [
      "fonte",
      "fonte confiável",
      "boato",
      "corrente",
-     "evidência"
+     "evidência",
+     "precisão",
+     "relevância",
+     "adequação",
+     "abrangência",
+     "viés"
     ]
    },
    "autoavaliacao": []
@@ -467,10 +536,10 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
        "Com respeito, ouvindo os argumentos"
       ]
      ]
-    }
-    ,{
+    },
+    {
      "t": "p",
-     "h": "⚠️ O contrário também acontece: <strong>bloquear</strong> todo mundo que discorda (fazer a pessoa sumir do seu feed) deixa a bolha ainda <strong>mais fechada</strong>."
+     "h": "⚠ O contrário também acontece: <strong>bloquear</strong> todo mundo que discorda (fazer a pessoa sumir do seu feed) deixa a bolha ainda <strong>mais fechada</strong>."
     }
    ],
    "termos": [

@@ -85,7 +85,7 @@ O computador guarda tudo em **bits**: 0 ou 1.
 | 🖼️ MB (megabyte) | cerca de mil KB | Uma foto |
 | 🎬 GB (gigabyte) | cerca de mil MB | Um filme |
 
-Do menor para o maior: **byte → KB → MB → GB**. Muitas fotos? Compacto num .zip.
+Do menor para o maior: **byte → KB → MB → GB**. O GB é o maior: 1 GB é cerca de mil MB. Muitas fotos? Compacto num .zip.
 ### 📖 O que significa?
 - **Bit**: 0 ou 1.
 - **Byte**: 8 bits.
@@ -96,7 +96,7 @@ Do menor para o maior: **byte → KB → MB → GB**. Muitas fotos? Compacto num
 - Para mandar **muitas fotos** de uma vez.
 ### ✅ Perguntas rápidas
 1. ( ) Um byte tem 8 bits.
-2. ( ) GB é maior que MB.
+2. ( ) GB é maior que MB: 1 GB é cerca de mil MB.
 3. ( ) Uma foto é maior que um filme.
 ### 🧠 Resumo da Aula
 **Bit** é 0 ou 1; **byte** são 8 bits. Byte → KB → MB → GB. **Compactar** faz um .zip.
@@ -110,7 +110,7 @@ Do menor para o maior: **byte → KB → MB → GB**. Muitas fotos? Compacto num
 | 📏 Tamanho | 3 MB |
 | 📅 Data de criação | 12/09/2027 |
 
-Os **metadados** são as informações do arquivo. Guarde os arquivos em **pastas**, uma para cada matéria. Bom nome: 2027-ciencias-planetas.
+Os **metadados** são as informações do arquivo. Guarde os arquivos em **pastas**, uma para cada matéria. Fotos (.jpg) vão para a pasta Fotos. Um nome como “documento1” se perde. Bom nome: 2027-ciencias-planetas.
 ### 📖 O que significa?
 - **Metadados**: informações do arquivo (data, tamanho).
 - **Pasta**: lugar que guarda arquivos, como uma gaveta.
@@ -134,9 +134,21 @@ Os **metadados** são as informações do arquivo. Guarde os arquivos em **pasta
 | 📉 Perceptiva (pela moda) | Trocar só porque saiu um novo |
 
 Antes de trocar: ele **funciona**? Dá para **consertar**? Para durar: **capa** e longe do **calor**. O calor estraga a bateria.
+
+**De onde vem o celular?** Ele faz uma viagem:
+| Etapa | O que acontece |
+| ⛏️ Extração | Metais saem das **minas**. O **cobre** sai de minas como a de **Canaã dos Carajás**, aqui perto. |
+| 🏭 Fabricação | A fábrica monta o aparelho. |
+| 🚢 Transporte | Navio, avião e caminhão levam até a loja. |
+| 📱 Uso | Você usa. |
+| ♻️ Descarte | Vai para o lugar certo. |
+
+Fazer o celular durar é **sustentabilidade**: cuidar da natureza para o futuro.
 ### 📖 O que significa?
 - **Obsolescência**: trocar o aparelho antes da hora.
 - **Consertar**: arrumar o que quebrou.
+- **Extração**: tirar os metais da natureza, nas minas.
+- **Sustentabilidade**: usar hoje sem faltar para o futuro.
 ### 🌎 Onde eu uso isso?
 - Quando sai um **celular novo**.
 - Quando a **tela quebra**.
@@ -145,7 +157,7 @@ Antes de trocar: ele **funciona**? Dá para **consertar**? Para durar: **capa** 
 2. ( ) A capa protege o celular.
 3. ( ) O sol faz bem para a bateria.
 ### 🧠 Resumo da Aula
-**Obsolescência**: trocar antes da hora. Antes de trocar: **consertar**? Para durar: capa e longe do calor.
+**Obsolescência**: trocar antes da hora. Antes de trocar: **consertar**? Para durar: capa e longe do calor. O celular vem das **minas** (**extração**), passa pela fábrica e pelo transporte. Fazer durar é **sustentabilidade**.
 **Palavras-chave:** obsolescência · consertar
 
 ## ♻️ Missão 6 – Lixo eletrônico

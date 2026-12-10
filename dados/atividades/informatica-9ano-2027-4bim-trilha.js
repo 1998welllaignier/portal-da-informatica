@@ -32,7 +32,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Leitura lateral", b: "Pesquisar em outros sites" }, { a: "Sátira", b: "Notícia de humor" }], explicacao: "Leitura lateral e sátira." },
       E("Passo 2 · Leitura lateral", "Na leitura lateral, eu pesquiso:", ["Em outras abas", "Só no site suspeito"], "Em outras abas."),
-      E("Passo 3 · Sátira", "Sátira é:", ["Notícia de humor", "Sempre verdade"], "Notícia de humor.")],
+      E("Passo 3 · Sátira", "Sátira é:", ["Notícia de humor", "Sempre verdade"], "Notícia de humor."),
+      { tipo: "classificar", titulo: "Passo 2 · Para que foi espalhada?", enunciado: "<p>Veja a tabela <strong>Propósito · A pista</strong>.</p>", categorias: [{ id: "I", rot: "📰 Informar" }, { id: "D", rot: "💰 Dinheiro" }, { id: "G", rot: "🎣 Golpe" }, { id: "R", rot: "😂 Rir" }], itens: [{ t: "Aviso da escola com data e site oficial", c: "I" }, { t: "“VOCÊ NÃO VAI ACREDITAR!!!” (clique aqui)", c: "D" }, { t: "“Ganhou um prêmio! Mande seus dados”", c: "G" }, { t: "Perfil de humor inventa recreio de 3 horas", c: "R" }], explicacao: "Informar tem fonte; dinheiro vem do clique; golpe pede dados; humor é para rir." }
+    ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Sátira é sempre verdade", opcoes: ["Sátira é sempre verdade", "Sátira é humor"], certo: "Sátira é humor" } }]
   },
   m4: {

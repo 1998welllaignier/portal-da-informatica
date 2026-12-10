@@ -50,7 +50,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Obsolescência", b: "Trocar o aparelho antes da hora" }, { a: "Consertar", b: "Arrumar o que quebrou" }], explicacao: "Obsolescência e consertar." },
       E("Passo 2 · Antes de trocar", "Antes de trocar, eu vejo se dá para:", ["Consertar", "Jogar fora"], "Consertar."),
-      E("Passo 3 · O calor", "Para a bateria durar, deixo o celular:", ["Longe do calor", "No sol"], "Longe do calor.")],
+      E("Passo 3 · O calor", "Para a bateria durar, deixo o celular:", ["Longe do calor", "No sol"], "Longe do calor."),
+      { tipo: "ordenar", titulo: "Passo 2 · A viagem do celular", enunciado: "<p>Veja a tabela <strong>Etapa · O que acontece</strong>.</p>", itens: ["⛏️ Extração (mina)", "🏭 Fabricação", "🚢 Transporte", "📱 Uso", "♻️ Descarte"], explicacao: "Mina → fábrica → transporte → uso → descarte." }
+    ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "O sol faz bem para a bateria", opcoes: ["O sol faz bem para a bateria", "O calor estraga a bateria"], certo: "O calor estraga a bateria" } }]
   },
   m6: {

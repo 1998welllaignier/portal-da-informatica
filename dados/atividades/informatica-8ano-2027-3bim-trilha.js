@@ -45,7 +45,8 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim-trilha", {
         explicacao: "De onde vem a informação." },
       { tipo: "escolha", titulo: "Passo 3 · Sinal de alerta",
         perguntas: [{ p: "Qual é sinal de alerta?", opcoes: ["Sem autor e sem data", "Ter autor e data"], certo: 0 }],
-        explicacao: "Sem autor e sem data." }
+        explicacao: "Sem autor e sem data." },
+      { tipo: "ligar", titulo: "Passo 4 · A fonte serve para mim?", enunciado: "<p>Veja a tabela <strong>Critério · A pergunta</strong>.</p>", pares: [{ a: "🎯 Precisão", b: "Os detalhes estão certos?" }, { a: "📌 Relevância", b: "Fala do meu assunto?" }, { a: "👥 Adequação", b: "Serve para o meu nível?" }, { a: "🧩 Abrangência", b: "Mostra o assunto inteiro?" }], explicacao: "Precisão, relevância, adequação e abrangência." }
     ],
     vf: [{ v: true }, { v: false, corrigir: { trecho: "A data não importa", opcoes: ["A data não importa", "A data importa"], certo: "A data importa" } }, { v: true }]
   },

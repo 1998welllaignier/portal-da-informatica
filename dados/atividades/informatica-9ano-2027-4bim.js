@@ -134,7 +134,22 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         perguntas: [
           { p: "Na leitura lateral, você:", opcoes: ["Sai do site suspeito e pesquisa em outras fontes", "Fica lendo só o site suspeito", "Compartilha para perguntar"], certo: 0 },
           { p: "A sátira vira desinformação quando:", opcoes: ["É compartilhada como se fosse verdade", "Faz rir", "Tem imagem"], certo: 0 }],
-        explicacao: "Leitura lateral = outras fontes; sátira compartilhada como verdade = desinformação." }
+        explicacao: "Leitura lateral = outras fontes; sátira compartilhada como verdade = desinformação." },
+      { tipo: "classificar", modo: "tabela", titulo: "Para que essa mensagem foi espalhada?",
+        robo: BIT("🔎 O propósito", [["Tem fonte e data? Informar. Título exagerado? Dinheiro com cliques.", "informar · ganhar dinheiro"], ["Só um lado, com raiva ou medo? Convencer. Pede dados ou dinheiro? Golpe. Humor? Fazer rir.", "convencer · golpe · fazer rir", true]]),
+        enunciado: "<p>Use a tabela <strong>Propósito · A pista</strong> do 💡 Para começar.</p>",
+        colunaItem: "A mensagem", colunaResp: "O propósito",
+        categorias: [{ id: "I", rot: "📰 Informar" }, { id: "D", rot: "💰 Ganhar dinheiro" }, { id: "C", rot: "📢 Convencer" }, { id: "G", rot: "🎣 Golpe" }, { id: "R", rot: "😂 Fazer rir" }],
+        itens: [{ t: "Prefeitura divulga o calendário de vacinação, com data e link do site oficial", c: "I" },
+          { t: "“VOCÊ NÃO VAI ACREDITAR no que aconteceu com esse cantor!!!” (clique para ver)", c: "D" },
+          { t: "Vídeo cortado que mostra só um lado e termina com “fique com raiva e compartilhe”", c: "C" },
+          { t: "“Você ganhou um celular! Mande os seus dados e pague o frete”", c: "G" },
+          { t: "Perfil de humor “publica” que a escola vai ter recreio de 3 horas", c: "R" }],
+        explicacao: "Informar tem fonte e data; dinheiro vem dos cliques; convencer mostra um lado só; golpe pede dados ou dinheiro; sátira é humor." },
+      { tipo: "ligar", titulo: "Cada formato, um cuidado",
+        pares: [{ a: "📝 Texto", b: "Conferir autor, data e de onde veio" }, { a: "📷 Foto", b: "Fazer a busca reversa de imagem" },
+          { a: "🎬 Vídeo", b: "Procurar o vídeo inteiro" }, { a: "🎙️ Áudio", b: "Desconfiar se não diz quem fala nem a fonte" }],
+        explicacao: "Cada formato tem o seu jeito de checar." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 Investigue com a leitura lateral",

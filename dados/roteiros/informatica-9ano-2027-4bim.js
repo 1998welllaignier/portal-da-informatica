@@ -58,7 +58,7 @@
       onde: { pergunta: "Qual foi o último vídeo cortado que vocês viram?", fechamento: "Vídeo editado muda o sentido da fala. Procure o vídeo completo: a fonte original.", dica: "Os quatro tipos no quadro: falso, fora de contexto, editado, sátira." },
       demonstracao: "No projetor, faça a prática: classifique os conteúdos enganosos com a turma.",
       atencao: ["Evite exemplos políticos reais.", "Sátira é legítima; o problema é compartilhar como verdade."],
-      perguntas: [{ p: "E se eu não achar nada em outras fontes?", r: "Desconfie e não compartilhe." }, { p: "Fonte original de uma pesquisa?", r: "O site da universidade ou do órgão que fez a pesquisa." }],
+      perguntas: [{ p: "E se eu não achar nada em outras fontes?", r: "Desconfie e não compartilhe." }, { p: "Fonte original de uma pesquisa?", r: "O site da universidade ou do órgão que fez a pesquisa." }, { p: "Para que essa informação foi espalhada?", r: "Informar (fonte e data), ganhar dinheiro com cliques (título exagerado), convencer (um lado só, raiva ou medo), golpe (pede dados ou dinheiro) ou fazer rir (sátira)." }, { p: "Como checar uma foto?", r: "Com a busca reversa de imagem: pesquisar a própria foto para ver onde e quando ela já apareceu." }],
       curiosidade: "Checadores profissionais costumam passar menos tempo no site suspeito e mais tempo em outras abas."
     },
     m4: {

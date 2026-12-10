@@ -153,3 +153,18 @@ def registrar(d, D, kp):
     dd("voto facultativo|facultativo", "Facultativo: opcional (aos 16 e 17 anos o voto é facultativo)", SN("🗳️", "pode votar", "não precisa"), "verde")
     dd("desinformacao|desinformação", "Desinformação: boatos, montagens e vídeos falsos que enganam", E1("🌀", "informação falsa", "vermelho"), "vermelho")
     dd("democracia", "Democracia: o povo escolhe os governantes pelo voto", E2("👥", "🗳️", "o povo escolhe", "verde"), "verde")
+
+    # ---------- BNCC 2027 (09/12/2026): lacunas completadas no 8º M2 e no 9º M3 e M4 ----------
+    dd("precisao|precisão", "Precisão: detalhes certos (números, nomes e datas)", E2("🔢", "🎯", "detalhe certo", "verde"), "verde")
+    dd("relevancia|relevância", "Relevância: fala do que você precisa", E2("❓", "📌", "é o meu assunto?", "azul"), "azul")
+    dd("adequacao|adequação", "Adequação: serve para o seu nível e o seu objetivo", E2("📚", "👥", "serve para mim?", "azul"), "azul")
+    dd("abrangencia|abrangência", "Abrangência: mostra o assunto inteiro", E2("🧩", "🖼️", "o assunto inteiro", "roxo"), "roxo")
+    dd("uit", "UIT: a agência da ONU que mede a internet no mundo", CARD(["UIT", "agência da ONU"], "🌐", "azul"), "azul")
+    dd("5g", "5G: a internet do celular mais nova e rápida", CARD(["5G", "mais rápida"], "📶", "azul"), "azul")
+    dd("equidade", "Equidade: mais apoio a quem tem menos, para todos chegarem juntos", E2("🧍", "🪜", "apoio a quem tem menos", "verde"), "verde")
+    dd("poder na tecnologia", "Poder na tecnologia: quem controla computadores, dados e dinheiro decide mais", E2("💻", "👑", "quem controla decide", "roxo"), "roxo")
+    dd("impacto socioeconomico|impacto socioeconômico", "Impacto socioeconômico: efeito no emprego e na renda", E2("💼", "💰", "emprego e renda", "amarelo"), "amarelo")
+    dd("impacto socioambiental", "Impacto socioambiental: efeito nas pessoas e na natureza", E2("👥", "🌱", "pessoas e natureza", "verde"), "verde")
+    dd("impacto cultural", "Impacto cultural: efeito no jeito de viver", E2("📱", "🎭", "jeito de viver", "roxo"), "roxo")
+    dd("impacto politico|impacto político", "Impacto político: efeito nas leis e nas decisões", E2("📜", "🏛️", "leis e decisões", "azul"), "azul")
+    dd("alternativa", "Alternativa: uma proposta, outro caminho", E2("🚧", "🛤️", "outro caminho", "verde"), "verde")

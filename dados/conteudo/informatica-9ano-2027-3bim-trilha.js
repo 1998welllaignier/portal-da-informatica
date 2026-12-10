@@ -295,6 +295,27 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     {
      "t": "p",
      "h": "<strong>Ajuda a diminuir:</strong> laboratório na escola, <strong>Wi-Fi gratuito</strong> na praça e cursos."
+    },
+    {
+     "t": "p",
+     "h": "<strong>E no mundo?</strong> Em 2025, cerca de <strong>2,2 bilhões</strong> de pessoas ainda estavam fora da internet (UIT, a agência da ONU que mede a internet)."
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Palavra",
+      "O que quer dizer"
+     ],
+     "linhas": [
+      [
+       "⚖️ <strong>Equidade</strong>",
+       "Mais apoio a quem tem menos"
+      ],
+      [
+       "👑 <strong>Poder</strong>",
+       "Quem controla computadores, dados e dinheiro decide mais"
+      ]
+     ]
     }
    ],
    "termos": [
@@ -312,6 +333,16 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
      "termo": "Wi-Fi",
      "rotulo": "<strong>Wi-Fi</strong>",
      "def": "internet sem fio."
+    },
+    {
+     "termo": "Equidade",
+     "rotulo": "<strong>Equidade</strong>",
+     "def": "dar mais apoio a quem tem menos."
+    },
+    {
+     "termo": "Poder na tecnologia",
+     "rotulo": "<strong>Poder na tecnologia</strong>",
+     "def": "quem controla computadores, dados e dinheiro decide mais."
     }
    ],
    "ondeUso": {
@@ -328,7 +359,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     "Todo mundo tem o mesmo acesso."
    ],
    "resumo": {
-    "texto": "Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gratuito e cursos ajudam.",
+    "texto": "Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gratuito e cursos ajudam. No mundo, 2,2 bilhões de pessoas ainda estão fora da internet. **Equidade** é apoiar mais quem tem menos.",
     "chaves": [
      "desigualdade digital",
      "acesso",
@@ -367,6 +398,35 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     {
      "t": "p",
      "h": "<strong>Muito humano:</strong> criatividade, <strong>empatia</strong> (cuidar das pessoas), trabalho em equipe."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Desafio pede proposta.</strong>"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Desafio",
+      "Uma proposta"
+     ],
+     "linhas": [
+      [
+       "Vagas diminuem com as máquinas",
+       "Cursos gratuitos"
+      ],
+      [
+       "Mais aparelhos e energia gasta",
+       "Consertar e reaproveitar"
+      ],
+      [
+       "Trabalhar pelo celular a qualquer hora",
+       "Combinar horários e pausas"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "Para propor uma <strong>alternativa</strong>: 1) o desafio; 2) quem é afetado; 3) uma ação possível."
     }
    ],
    "termos": [
@@ -384,6 +444,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
      "termo": "Empatia",
      "rotulo": "<strong>Empatia</strong>",
      "def": "se colocar no lugar do outro."
+    },
+    {
+     "termo": "Alternativa",
+     "rotulo": "<strong>Alternativa</strong>",
+     "def": "uma proposta, outro caminho para resolver um desafio."
     }
    ],
    "ondeUso": {
@@ -400,7 +465,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     "A tecnologia nunca cria profissões novas."
    ],
    "resumo": {
-    "texto": "A **automação** faz as tarefas **repetitivas**. **Profissões novas** surgem. Criatividade e **empatia** são muito humanas.",
+    "texto": "A **automação** faz as tarefas **repetitivas**. **Profissões novas** surgem. Criatividade e **empatia** são muito humanas. Para cada desafio, dá para propor uma **alternativa**.",
     "chaves": [
      "automação",
      "repetitiva",

@@ -480,6 +480,35 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     {
      "t": "p",
      "h": "Na <strong>calculadora</strong>: os números que você digita são <strong>entradas</strong>. O resultado na tela é a <strong>saída</strong>."
+    },
+    {
+     "t": "p",
+     "h": "Cada <strong>dado</strong> (informação) tem um <strong>tipo</strong>:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Tipo",
+      "Exemplo"
+     ],
+     "linhas": [
+      [
+       "🔢 <strong>Número</strong>",
+       "a idade 12"
+      ],
+      [
+       "🔤 <strong>Texto</strong>",
+       "o nome “Ana”"
+      ],
+      [
+       "✅ <strong>Lógico</strong> (sim ou não)",
+       "“acertou a senha?”"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>Problema</strong> = dadas as entradas, eu quero uma saída. Exemplo: dadas as notas, quero a média."
     }
    ],
    "termos": [
@@ -497,6 +526,16 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
      "termo": "Saída",
      "rotulo": "<strong>Saída</strong>",
      "def": "o resultado que o algoritmo entrega."
+    },
+    {
+     "termo": "Tipo de dado",
+     "rotulo": "<strong>Tipo de dado</strong>",
+     "def": "número, texto ou lógico (sim ou não)."
+    },
+    {
+     "termo": "Lógico",
+     "rotulo": "<strong>Lógico</strong>",
+     "def": "dado que só tem duas respostas: sim ou não."
     }
    ],
    "ondeUso": {
@@ -513,7 +552,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     "Misturar e assar é o processamento."
    ],
    "resumo": {
-    "texto": "**Entradas** são o que o algoritmo recebe. O **processamento** são os passos. A **saída** é o resultado: entradas → processamento → saída.",
+    "texto": "**Entradas** são o que o algoritmo recebe. O **processamento** são os passos. A **saída** é o resultado: entradas → processamento → saída. Cada dado tem um **tipo**: **número**, **texto** ou **lógico** (sim ou não).",
     "chaves": [
      "entrada",
      "processamento",

@@ -98,7 +98,18 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
         perguntas: [
           { p: "Fonte é:", opcoes: ["De onde vem a informação", "O tamanho da letra", "O número de curtidas"], certo: 0 },
           { p: "Uma notícia de 2019 circulando hoje como nova. Qual pergunta ajuda a perceber?", opcoes: ["Quando?", "Quem curtiu?", "De que cor é?"], certo: 0 }],
-        explicacao: "Fonte = origem; a pergunta “Quando?” revela notícia velha." }
+        explicacao: "Fonte = origem; a pergunta “Quando?” revela notícia velha." },
+      { tipo: "classificar", modo: "tabela", titulo: "Pesquisa sobre a dengue: o que falhou em cada fonte?",
+        robo: BIT("🔎 O critério", [["Detalhe errado? Precisão. Outro assunto? Relevância.", "precisão · relevância"], ["Difícil demais? Adequação. Só um pedaço? Abrangência. Puxa para um lado? Viés.", "adequação · abrangência · viés", true]]),
+        enunciado: "<p>Você vai fazer um trabalho sobre a <strong>dengue</strong>. Use a tabela <strong>Critério · A pergunta · Exemplo de quando falha</strong> do 💡 Para começar.</p>",
+        colunaItem: "A fonte encontrada", colunaResp: "O que falhou",
+        categorias: [{ id: "P", rot: "🎯 Precisão" }, { id: "R", rot: "📌 Relevância" }, { id: "A", rot: "👥 Adequação" }, { id: "B", rot: "🧩 Abrangência" }, { id: "V", rot: "⚖️ Viés" }],
+        itens: [{ t: "Um texto que diz que a dengue é transmitida pelo ar (ela é transmitida pela picada do mosquito)", c: "P" },
+          { t: "Um ótimo texto sobre a gripe, mas nada sobre a dengue", c: "R" },
+          { t: "Um artigo cheio de palavras médicas, feito para especialistas", c: "A" },
+          { t: "Um texto que fala só dos sintomas e não diz como se prevenir", c: "B" },
+          { t: "O site de uma marca de repelente dizendo que só o repelente dela protege", c: "V" }],
+        explicacao: "Precisão = detalhe certo; relevância = assunto certo; adequação = nível certo; abrangência = assunto inteiro; viés = puxa para um lado." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 Duas notícias sobre o mesmo assunto",

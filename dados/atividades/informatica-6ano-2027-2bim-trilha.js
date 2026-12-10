@@ -135,7 +135,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim-trilha", {
         explicacao: "O número digitado é entrada. O resultado na tela é saída." },
       { tipo: "memoria", titulo: "Passo 3 · Jogo da memória",
         pares: [{ a: "Entrada", b: "O que o algoritmo recebe" }, { a: "Saída", b: "O resultado" }, { a: "Processamento", b: "Os passos" }],
-        explicacao: "Entrada = recebe. Processamento = passos. Saída = resultado." }
+        explicacao: "Entrada = recebe. Processamento = passos. Saída = resultado." },
+      { tipo: "classificar", titulo: "Passo 4 · Que tipo de dado?", enunciado: "<p>Veja a tabela <strong>Tipo · Exemplo</strong>.</p>", categorias: [{ id: "N", rot: "🔢 Número" }, { id: "T", rot: "🔤 Texto" }, { id: "L", rot: "✅ Sim ou não" }], itens: [{ t: "A idade: 12", c: "N" }, { t: "O nome: Ana", c: "T" }, { t: "Acertou a senha?", c: "L" }], explicacao: "Número dá para fazer conta. Texto são palavras. Lógico é sim ou não." }
     ],
     vf: [{ v: true }, { v: false, corrigir: { trecho: "é uma entrada", opcoes: ["é uma entrada", "é uma saída"], certo: "é uma saída" } }, { v: true }]
   },

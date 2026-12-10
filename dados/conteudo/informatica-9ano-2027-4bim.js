@@ -406,6 +406,72 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
+     "h": "<strong>Cada formato, um cuidado:</strong>"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Formato",
+      "O que conferir"
+     ],
+     "linhas": [
+      [
+       "📝 Texto",
+       "Autor, data e de onde veio a informação"
+      ],
+      [
+       "📷 Foto",
+       "Faça a <strong>busca reversa de imagem</strong> (pesquisar a própria foto para ver onde e quando ela já apareceu)"
+      ],
+      [
+       "🎬 Vídeo",
+       "Procure o vídeo <strong>inteiro</strong>, não só o pedaço"
+      ],
+      [
+       "🎙️ Áudio",
+       "Desconfie de áudio sem o nome de quem fala e sem fonte"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>Para que essa informação foi espalhada?</strong> Toda informação tem um <strong>propósito</strong> (um objetivo). Descobrir o propósito ajuda a decidir se dá para confiar:"
+    },
+    {
+     "t": "tabela",
+     "cab": [
+      "Propósito",
+      "A pista"
+     ],
+     "linhas": [
+      [
+       "📰 <strong>Informar</strong>",
+       "Tem fonte e data e mostra mais de um lado"
+      ],
+      [
+       "💰 <strong>Ganhar dinheiro</strong>",
+       "Título exagerado, o <strong>caça-cliques</strong>: cada visita rende dinheiro com propaganda"
+      ],
+      [
+       "📢 <strong>Convencer</strong> (uma opinião, um político, um produto)",
+       "Mostra só um lado e mexe com a <strong>raiva</strong> ou o <strong>medo</strong>"
+      ],
+      [
+       "🎣 <strong>Aplicar um golpe</strong>",
+       "Promete prêmio ou pede dados, senha ou dinheiro"
+      ],
+      [
+       "😂 <strong>Fazer rir</strong>",
+       "Vem de um site ou perfil de humor (sátira)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "h": "Assim, você avalia três coisas: a <strong>veracidade</strong> (é verdade?), a <strong>credibilidade</strong> (dá para confiar em quem publicou?) e a <strong>relevância</strong> (essa informação importa para o que eu preciso?)."
+    },
+    {
+     "t": "p",
      "h": "<strong>Antes de compartilhar, faça a pausa dos 3 passos:</strong> 1) <strong>Pare</strong> (não compartilhe na hora); 2) <strong>Pesquise</strong> (leitura lateral e fonte original); 3) <strong>Decida</strong> (compartilhe só se for verdade)."
     }
    ],
@@ -434,6 +500,36 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
      "termo": "Desinformação",
      "rotulo": "<strong>Desinformação</strong>",
      "def": "informação falsa ou enganosa que se espalha."
+    },
+    {
+     "termo": "Busca reversa de imagem",
+     "rotulo": "<strong>Busca reversa de imagem</strong>",
+     "def": "pesquisar usando a própria foto, para ver onde e quando ela já apareceu na internet."
+    },
+    {
+     "termo": "Propósito da informação",
+     "rotulo": "<strong>Propósito da informação</strong>",
+     "def": "o objetivo de quem espalhou a informação (informar, ganhar dinheiro, convencer, aplicar golpe ou fazer rir)."
+    },
+    {
+     "termo": "Caça-cliques",
+     "rotulo": "<strong>Caça-cliques</strong>",
+     "def": "título chocante feito para ganhar cliques; cada visita rende dinheiro com propaganda."
+    },
+    {
+     "termo": "Veracidade",
+     "rotulo": "<strong>Veracidade</strong>",
+     "def": "ser verdade."
+    },
+    {
+     "termo": "Credibilidade",
+     "rotulo": "<strong>Credibilidade</strong>",
+     "def": "merecer confiança."
+    },
+    {
+     "termo": "Relevância",
+     "rotulo": "<strong>Relevância</strong>",
+     "def": "importar para o que você precisa."
     }
    ],
    "ondeUso": {
@@ -453,13 +549,17 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     "O primeiro passo da pausa é compartilhar."
    ],
    "resumo": {
-    "texto": "Técnicas dos checadores: **leitura lateral** (abrir outras abas) e **fonte original** (quem disse primeiro). Tipos de conteúdo enganoso: **falso**, **fora de contexto**, **editado** e **sátira**. A pausa dos 3 passos: **pare**, **pesquise**, **decida**.",
+    "texto": "Técnicas dos checadores: **leitura lateral** (abrir outras abas) e **fonte original** (quem disse primeiro). Tipos de conteúdo enganoso: **falso**, **fora de contexto**, **editado** e **sátira**. Cada formato tem um cuidado (na foto, a **busca reversa de imagem**). Descubra o **propósito** de quem espalhou: informar, ganhar dinheiro com o **caça-cliques**, convencer, aplicar golpe ou fazer rir. Avalie a **veracidade**, a **credibilidade** e a **relevância**. A pausa dos 3 passos: **pare**, **pesquise**, **decida**.",
     "chaves": [
      "leitura lateral",
      "fonte original",
      "fora de contexto",
      "sátira",
-     "desinformação"
+     "desinformação",
+     "propósito",
+     "caça-cliques",
+     "busca reversa de imagem",
+     "credibilidade"
     ]
    },
    "autoavaliacao": []

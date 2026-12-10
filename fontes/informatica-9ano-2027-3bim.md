@@ -104,7 +104,7 @@ O método: **observar**, **escolher** um problema, descobrir **quem sofre**, pen
 **Objetivo:** saber o que são dados abertos, onde encontrá-los e ler uma tabela de dados.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-**Dados abertos** são informações públicas que qualquer pessoa pode **ver, baixar e usar**: quantos alunos tem cada escola, quanto a prefeitura gastou, quantas pessoas moram na cidade.
+**Dados abertos** são informações públicas que qualquer pessoa pode **ver, baixar e usar**: quantos alunos tem cada escola, quanto a prefeitura gastou, quantas pessoas moram na cidade. Quem conta toda a população do país é o **Censo**, a pesquisa feita pelo IBGE.
 **Por que existem?** No Brasil, a **Lei de Acesso à Informação** (LAI, Lei nº 12.527/2011) garante a qualquer pessoa o direito de pedir e receber informações públicas. As prefeituras também publicam os gastos no **Portal da Transparência**.
 | Onde encontrar | O que tem |
 | 🏛️ **Portal da Transparência** (da prefeitura ou do governo) | Gastos, salários, contratos públicos |
@@ -163,6 +163,15 @@ Escreva **V** para verdadeiro ou **F** para falso:
 | 📶 Wi-Fi gratuito em praças e escolas | Mais gente conectada |
 | 👩‍🏫 Cursos para quem não sabe usar | Desenvolve a habilidade |
 | ♻️ Doação e conserto de computadores usados | Mais aparelhos para quem não tem |
+
+**E no mundo?** A desigualdade digital também separa os **países**. Em 2025, segundo a **UIT** (União Internacional de Telecomunicações, a agência da ONU que cuida das telecomunicações), cerca de **6 bilhões** de pessoas usavam a internet e **2,2 bilhões** ainda estavam fora dela. Nos países ricos, **94%** da população está conectada; nos países mais pobres, só **23%**. E o **5G** (a internet móvel mais nova e rápida) chega a **84%** das pessoas nos países ricos e a só **4%** nos mais pobres.
+Isso levanta três questões:
+| Questão | O que quer dizer | Exemplo |
+| 🔌 **Acesso** | Quem consegue usar a tecnologia | 2,2 bilhões de pessoas no mundo ainda sem internet |
+| ⚖️ **Equidade** | Dar mais apoio a quem tem menos, para todos chegarem juntos | Levar Wi-Fi gratuito primeiro aos bairros e povoados que não têm internet |
+| 👑 **Poder** | Quem tem mais computadores, dados e dinheiro decide mais | Poucas empresas grandes, quase todas de fora do Brasil, controlam as redes sociais e os buscadores que bilhões de pessoas usam |
+
+Quem chega primeiro à tecnologia nova ganha empregos, dinheiro e voz; quem fica para trás passa a **depender** de quem tem.
 ### 📖 O que significa?
 - **Desigualdade digital** (ou exclusão digital): diferença de acesso, qualidade e habilidade no uso da tecnologia.
 - **Acesso**: ter aparelho e internet.
@@ -170,10 +179,15 @@ Escreva **V** para verdadeiro ou **F** para falso:
 - **gov.br**: o site e o aplicativo do governo federal para pedir serviços e documentos.
 - **Pacote de dados**: a quantidade de internet do plano do celular.
 - **Wi-Fi**: rede sem fio que liga os aparelhos à internet.
+- **UIT** (União Internacional de Telecomunicações): a agência da ONU (Organização das Nações Unidas) que cuida das telecomunicações e mede quantas pessoas usam a internet no mundo.
+- **5G**: a quinta geração da internet do celular, mais rápida que o 4G.
+- **Equidade**: dar mais apoio a quem tem menos, para que todos tenham as mesmas chances.
+- **Poder na tecnologia**: a força de decidir que tem quem controla os computadores, os dados e o dinheiro.
 ### 🌎 Onde eu uso isso?
 - Quando a escola manda uma **tarefa pela internet** e um colega não tem como fazer.
 - Ao ajudar alguém da família a **usar um aplicativo**.
 - No **laboratório de informática** da escola.
+- Ao ver uma notícia de que uma tecnologia nova (como o **5G**) chegou primeiro às cidades grandes e aos países ricos.
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe acesso, qualidade e habilidade, marque o que diminui a desigualdade e responda por que ela importa.
 🟡 **Desafio** — no portal: essa ação diminui ou aumenta a desigualdade digital?
@@ -186,8 +200,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Hoje, procurar emprego e pedir documentos pode depender da internet.
 5. ( ) A desigualdade digital só tem a ver com ter ou não ter aparelho.
 ### 🧠 Resumo da Aula
-A **desigualdade digital** tem três partes: **acesso** (aparelho e internet), **qualidade** (boa conexão, aparelho próprio) e **habilidade** (saber usar). Ela importa porque estudar, trabalhar e pedir documentos (**gov.br**) dependem da internet. Ajudam: **laboratório** na escola, **Wi-Fi gratuito**, **cursos** e **doação** de computadores.
-**Palavras-chave:** desigualdade digital · acesso · qualidade · habilidade · inclusão digital · gov.br
+A **desigualdade digital** tem três partes: **acesso** (aparelho e internet), **qualidade** (boa conexão, aparelho próprio) e **habilidade** (saber usar). Ela importa porque estudar, trabalhar e pedir documentos (**gov.br**) dependem da internet. Ajudam: **laboratório** na escola, **Wi-Fi gratuito**, **cursos** e **doação** de computadores. No mundo, 2,2 bilhões de pessoas ainda estão fora da internet (UIT, 2025), e isso levanta questões de **acesso**, **equidade** (mais apoio a quem tem menos) e **poder** (quem controla computadores, dados e dinheiro decide mais).
+**Palavras-chave:** desigualdade digital · acesso · qualidade · habilidade · inclusão digital · gov.br · equidade · poder · UIT
 
 ## 💼 Missão 4 – Tecnologia e trabalho
 **Objetivo:** entender como a tecnologia muda as profissões e quais habilidades continuam importantes.
@@ -203,6 +217,15 @@ A tecnologia sempre mudou o trabalho. **Automação** é quando uma máquina ou 
 **O que as máquinas fazem bem:** tarefas **repetitivas**, contas rápidas, organizar muitos dados.
 **O que continua muito humano:** **criatividade**, **empatia** (cuidar de pessoas), **comunicação**, **trabalho em equipe** e **resolver problemas novos**.
 **O que isso quer dizer para você:** aprender a **usar a tecnologia** e, ao mesmo tempo, desenvolver as **habilidades humanas**. E continuar aprendendo a vida toda.
+
+**Toda mudança traz desafios, e desafio pede proposta.** A tecnologia no trabalho tem efeitos em várias áreas da vida:
+| Área | O efeito no trabalho | Uma proposta para o desafio |
+| 💰 **Socioeconômica** (pessoas e dinheiro) | Tarefas repetitivas são automatizadas e algumas vagas diminuem | Cursos gratuitos para as pessoas aprenderem as novas funções |
+| 🌱 **Socioambiental** (pessoas e natureza) | Mais aparelhos fabricados e mais energia gasta | Consertar, reaproveitar e descartar os aparelhos no lugar certo |
+| 🎭 **Cultural** (jeito de viver) | Mais gente trabalha e vende pelo celular, a qualquer hora | Combinar horários e pausas para não trabalhar o tempo todo |
+| 🏛️ **Política** (leis e decisões) | As leis precisam acompanhar as profissões novas, como o trabalho por aplicativo | Debater e criar regras que protejam quem trabalha |
+
+**Como propor uma alternativa, em 3 passos:** 1) diga qual é o **desafio**; 2) diga **quem é afetado**; 3) sugira **uma ação possível**.
 ### 📖 O que significa?
 - **Automação**: quando máquinas ou programas fazem sozinhos tarefas que eram de pessoas.
 - **Tarefa repetitiva**: tarefa que se repete sempre do mesmo jeito.
@@ -210,6 +233,11 @@ A tecnologia sempre mudou o trabalho. **Automação** é quando uma máquina ou 
 - **Analista de dados**: profissional que organiza e estuda dados para ajudar a tomar decisões.
 - **Drone**: pequena aeronave sem piloto a bordo, controlada a distância.
 - **Habilidade**: algo que a pessoa sabe fazer bem.
+- **Impacto socioeconômico**: efeito na vida das pessoas e no dinheiro (emprego, renda).
+- **Impacto socioambiental**: efeito nas pessoas e na natureza ao mesmo tempo.
+- **Impacto cultural**: efeito no jeito de viver, de se comunicar e de trabalhar.
+- **Impacto político**: efeito nas leis e nas decisões que valem para todos.
+- **Alternativa**: uma proposta, outro caminho para resolver um desafio.
 ### 🌎 Onde eu uso isso?
 - No **caixa de autoatendimento** do supermercado.
 - Ao pensar na **profissão** que você quer ter.
@@ -226,8 +254,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) A tecnologia nunca criou profissões novas.
 5. ( ) Teletrabalho é trabalhar a distância, pela internet.
 ### 🧠 Resumo da Aula
-A **automação** faz as tarefas **repetitivas**. Por isso, profissões **mudam**, algumas diminuem e **novas surgem** (desenvolvedor, **analista de dados**, piloto de **drone**), e o **teletrabalho** cresce. Máquinas são boas em repetir e calcular; pessoas, em **criatividade**, **empatia**, **comunicação** e **resolver problemas novos**.
-**Palavras-chave:** automação · tarefa repetitiva · teletrabalho · analista de dados · drone · habilidade
+A **automação** faz as tarefas **repetitivas**. Por isso, profissões **mudam**, algumas diminuem e **novas surgem** (desenvolvedor, **analista de dados**, piloto de **drone**), e o **teletrabalho** cresce. Máquinas são boas em repetir e calcular; pessoas, em **criatividade**, **empatia**, **comunicação** e **resolver problemas novos**. A tecnologia no trabalho tem impactos **socioeconômicos**, **socioambientais**, **culturais** e **políticos**. Para cada desafio, dá para propor uma **alternativa** em 3 passos: o **desafio**, **quem é afetado** e **uma ação possível**.
+**Palavras-chave:** automação · tarefa repetitiva · teletrabalho · analista de dados · drone · habilidade · impacto · alternativa
 
 ## 🤖 Missão 5 – Inteligência artificial: impactos
 **Objetivo:** entender como a inteligência artificial aprende com exemplos, reconhecer onde ela já está no dia a dia, avaliar os impactos bons e os cuidados, e usar a IA com responsabilidade.

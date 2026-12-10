@@ -155,7 +155,18 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         perguntas: [
           { p: "Por que a desigualdade digital é um problema?", opcoes: ["Estudar, trabalhar e pedir documentos dependem cada vez mais da internet", "Porque todo mundo precisa jogar", "Não é um problema"], certo: 0 },
           { p: "Ter celular sempre significa ter boa conexão?", opcoes: ["Não: a qualidade também conta", "Sim, sempre", "Só se for novo"], certo: 0 }],
-        explicacao: "Oportunidades dependem da internet; e ter aparelho não garante qualidade." }
+        explicacao: "Oportunidades dependem da internet; e ter aparelho não garante qualidade." },
+      { tipo: "ligar", titulo: "No mundo: cada questão e o seu exemplo",
+        enunciado: "<p>Use a tabela <strong>Questão · O que quer dizer · Exemplo</strong> do 💡 Para começar.</p>",
+        pares: [{ a: "🔌 Acesso", b: "2,2 bilhões de pessoas no mundo ainda sem internet" }, { a: "⚖️ Equidade", b: "Levar Wi-Fi gratuito primeiro a quem não tem internet" },
+          { a: "👑 Poder", b: "Poucas empresas grandes controlam as redes sociais e os buscadores" }],
+        explicacao: "Acesso = quem consegue usar; equidade = mais apoio a quem tem menos; poder = quem controla decide mais." },
+      { tipo: "escolha", titulo: "Os números da UIT (2025)",
+        perguntas: [
+          { p: "Segundo a UIT, quantas pessoas ainda estavam <b>fora da internet</b> em 2025?", opcoes: ["Cerca de 2,2 bilhões", "Ninguém", "Só 10 pessoas"], certo: 0, why: "2,2 bilhões de pessoas ainda estavam desconectadas." },
+          { p: "Nos países ricos, 94% estão conectados. E nos países mais pobres?", opcoes: ["Só 23%", "100%", "94% também"], certo: 0, why: "Só 23%: a desigualdade também separa os países." },
+          { p: "O que é <b>equidade</b>?", opcoes: ["Dar mais apoio a quem tem menos, para todos chegarem juntos", "Dar a internet só para quem já tem", "Tirar a internet de todos"], certo: 0, why: "Equidade é apoiar mais quem tem menos." }],
+        explicacao: "No mundo, a desigualdade digital levanta questões de acesso, equidade e poder." }
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Diminui ou aumenta a desigualdade?",
@@ -208,7 +219,22 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         enunciado: "<p>Marque <strong>só</strong> as habilidades que continuam muito humanas.</p>",
         opcoes: [{ t: "Criatividade", certo: true }, { t: "Empatia", certo: true }, { t: "Comunicação", certo: true }, { t: "Trabalho em equipe", certo: true },
           { t: "Fazer a mesma conta mil vezes", certo: false, why: "Tarefa repetitiva: a máquina faz bem." }],
-        explicacao: "Criatividade, empatia, comunicação e trabalho em equipe." }
+        explicacao: "Criatividade, empatia, comunicação e trabalho em equipe." },
+      { tipo: "classificar", modo: "tabela", titulo: "Cada efeito da tecnologia no trabalho: de que área?",
+        robo: BIT("🔎 A área", [["Emprego e dinheiro? Socioeconômica. Natureza? Socioambiental.", "socioeconômica · socioambiental"], ["Jeito de viver? Cultural. Leis? Política.", "cultural · política", true]]),
+        enunciado: "<p>Use a tabela <strong>Área · O efeito no trabalho · Uma proposta</strong> do 💡 Para começar.</p>",
+        colunaItem: "O efeito", colunaResp: "A área",
+        categorias: [{ id: "E", rot: "💰 Socioeconômica" }, { id: "A", rot: "🌱 Socioambiental" }, { id: "C", rot: "🎭 Cultural" }, { id: "P", rot: "🏛️ Política" }],
+        itens: [{ t: "Algumas vagas diminuem porque a máquina faz a tarefa repetitiva", c: "E" }, { t: "Mais aparelhos fabricados e mais energia gasta", c: "A" },
+          { t: "Muita gente passa a trabalhar e vender pelo celular, a qualquer hora", c: "C" }, { t: "As leis precisam acompanhar o trabalho por aplicativo", c: "P" }],
+        explicacao: "Socioeconômica = emprego e dinheiro; socioambiental = pessoas e natureza; cultural = jeito de viver; política = leis e decisões." },
+      { tipo: "ligar", titulo: "Cada desafio e uma proposta possível",
+        pares: [{ a: "Vagas diminuem com a automação", b: "Cursos gratuitos para aprender as novas funções" }, { a: "Mais aparelhos e mais energia gasta", b: "Consertar, reaproveitar e descartar no lugar certo" },
+          { a: "Trabalhar pelo celular a qualquer hora", b: "Combinar horários e pausas" }, { a: "Leis atrasadas para as profissões novas", b: "Debater e criar regras que protejam quem trabalha" }],
+        explicacao: "Para cada desafio, uma alternativa possível." },
+      { tipo: "ordenar", titulo: "Propor uma alternativa: os 3 passos em ordem",
+        itens: ["Dizer qual é o desafio", "Dizer quem é afetado", "Sugerir uma ação possível"],
+        explicacao: "Desafio → quem é afetado → ação possível." }
     ],
     desafio: [
       { tipo: "classificar", modo: "tabela", titulo: "🟡 A profissão muda, diminui ou surge?",

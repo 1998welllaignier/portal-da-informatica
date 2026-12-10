@@ -143,3 +143,13 @@ def registrar(d, D, kp):
     dd("exemplos|exemplo", "Exemplos: os casos que a IA olha para aprender", EE(["📧", "📧", "📧"], "muitos casos", "roxo"), "roxo")
     dd("conferir", "Conferir: checar se está certo em outra fonte", E2("🤖", "✅", "checar", "verde"), "verde")
     dd("slide|slides", "Slide: cada tela de uma apresentação", r(60, 40, 200, 120, "#fff", rx=6, lw=3, sombra=3) + t(160, 80, "Título", 18, K, 900) + emo(160, 124, "🖼️", 34), "azul")
+
+    # ---------- BNCC 2027 (09/12/2026): lacunas completadas no 6º 4º bim M5 e no 9º 4º bim M3 ----------
+    dd("caminho da producao|caminho da produção", "Caminho da produção: da mina até a sua mão", EE(["⛏️", "🏭", "🚢", "📱"], "mina → fábrica → loja → você", "azul"), "azul")
+    dd("extracao|extração", "Extração: tirar os metais da natureza, nas minas", E2("⛰️", "⛏️", "tirar da natureza", "amarelo"), "amarelo")
+    dd("cobalto", "Cobalto: metal da bateria do celular", E2("🪨", "🔋", "vai para a bateria", "azul"), "azul")
+    dd("sustentabilidade", "Sustentabilidade: usar hoje sem faltar para o futuro", E2("🌳", "👶", "sobra para o futuro", "verde"), "verde")
+    dd("proposito da informacao|propósito da informação", "Propósito da informação: para que a informação foi espalhada", EE(["📰", "💰", "📢", "🎣", "😂"], "para quê?", "roxo"), "roxo")
+    dd("busca reversa de imagem|busca reversa", "Busca reversa de imagem: pesquisar a própria foto", E2("🖼️", "🔍", "onde ela já apareceu?", "azul"), "azul")
+    dd("veracidade", "Veracidade: ser verdade", SN("📰", "verdade", "mentira"), "verde")
+    dd("credibilidade", "Credibilidade: merecer confiança", E2("🧑‍💼", "🤝", "dá para confiar?", "azul"), "azul")

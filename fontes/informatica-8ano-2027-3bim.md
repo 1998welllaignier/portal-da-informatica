@@ -56,6 +56,7 @@ Bem-vindo ao 3º bimestre! O tema agora é **Redes sociais**: compartilhar com r
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Compartilhar leva **um segundo**. Desfazer pode ser **impossível**: alguém pode ter tirado um **print** ou repassado antes de você apagar.
+📤 Pode ir: o que é seu e o material da aula, como o **link** (o endereço de uma página) da apostila. ✋ Não vai: o que expõe alguém e a mensagem **sem fonte** (sem dizer de onde veio a informação), que é sinal de boato.
 **Antes de compartilhar, faça 4 perguntas:**
 | Pergunta | Se a resposta for “não”… |
 | ✅ É **verdade**? | Não compartilhe: pode ser boato |
@@ -117,6 +118,14 @@ Compartilhar leva um segundo; desfazer pode ser impossível (**prints**). Antes,
 | Pesquisa de universidade | Print sem link, de origem desconhecida |
 
 **Resumindo:** a fonte mais confiável **tem fonte oficial, data e detalhes que dá para conferir**.
+
+**Confiável não basta: a fonte precisa servir para a SUA pesquisa.** Quem pesquisa bem confere mais 5 pontos:
+| Critério | A pergunta | Exemplo de quando falha |
+| 🎯 **Precisão** | Os números, os nomes e as datas estão certos? | O texto diz que a Independência do Brasil foi em 1922 (o certo é 1822) |
+| 📌 **Relevância** | Fala do que eu preciso saber? | Pesquisa sobre a dengue, mas o texto é sobre a gripe |
+| 👥 **Adequação** | Serve para o meu nível e o meu objetivo? | Um artigo escrito para médicos, difícil demais para um trabalho do 8º ano |
+| 🧩 **Abrangência** | Mostra o assunto inteiro ou só um pedaço? | Um texto sobre o celular na escola que só mostra as vantagens e esquece as desvantagens |
+| ⚖️ **Viés** | Quem escreveu puxa para um lado? | A loja que vende o produto só fala bem dele |
 ### 📖 O que significa?
 - **Fonte**: de onde vem a informação.
 - **Fonte confiável**: fonte que mostra quem escreveu, quando e com que provas, e que outras fontes confirmam.
@@ -126,6 +135,11 @@ Compartilhar leva um segundo; desfazer pode ser impossível (**prints**). Antes,
 - **Evidência** (ou prova): aquilo que mostra que algo é verdade.
 - **Link**: endereço clicável que leva a uma página.
 - **Aplicativo** (ou *app*): programa instalado no celular ou no computador.
+- **Precisão**: estar certo nos detalhes: números, nomes e datas.
+- **Relevância**: falar do assunto que você precisa.
+- **Adequação**: servir para o seu nível e o seu objetivo.
+- **Abrangência**: mostrar o assunto inteiro, e não só um pedaço.
+- **Viés**: uma tendência que puxa para um lado. Numa fonte, é quando quem escreveu mostra só o lado que lhe interessa.
 ### 🌎 Onde eu uso isso?
 - Ao fazer **pesquisa** para um trabalho da escola.
 - Ao receber uma **notícia** no grupo da família.
@@ -142,8 +156,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Sites do governo brasileiro terminam em .gov.br.
 5. ( ) Se outras fontes confirmam, a informação fica mais confiável.
 ### 🧠 Resumo da Aula
-**Fonte** é de onde vem a informação. As 5 perguntas: **quem** escreveu, **onde** foi publicado, **quando**, tem **provas**, **outras fontes** confirmam? Sinais de alerta: MAIÚSCULAS e “!!!”, “compartilhe antes que apaguem”, sem autor e sem data.
-**Palavras-chave:** fonte · fonte confiável · boato · corrente · evidência
+**Fonte** é de onde vem a informação. As 5 perguntas: **quem** escreveu, **onde** foi publicado, **quando**, tem **provas**, **outras fontes** confirmam? Sinais de alerta: MAIÚSCULAS e “!!!”, “compartilhe antes que apaguem”, sem autor e sem data. E a fonte precisa servir para a sua pesquisa: **precisão** (detalhes certos), **relevância** (fala do assunto), **adequação** (serve para o seu nível), **abrangência** (mostra o assunto inteiro) e cuidado com o **viés** (puxar para um lado).
+**Palavras-chave:** fonte · fonte confiável · boato · corrente · evidência · precisão · relevância · adequação · abrangência · viés
 
 ## 🔵 Missão 3 – Vieses e bolhas
 **Objetivo:** perceber como a gente tende a acreditar no que já pensa e como as redes podem nos fechar numa bolha.
@@ -162,6 +176,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 | 🔎 Procurar o outro lado | Pesquisar “quem discorda disso e por quê?” |
 | ⏸️ Desconfiar do que agrada demais | Se a notícia é perfeita para o que eu penso, confiro duas vezes |
 | 🗣️ Conversar com quem pensa diferente | Com respeito, ouvindo os argumentos |
+
+⚠ O contrário também acontece: **bloquear** todo mundo que discorda (fazer a pessoa sumir do seu feed) deixa a bolha ainda **mais fechada**.
 ### 📖 O que significa?
 - **Viés**: uma tendência que puxa o nosso pensamento para um lado.
 - **Viés de confirmação**: acreditar mais rápido no que combina com o que já pensamos.

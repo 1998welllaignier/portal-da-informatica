@@ -282,7 +282,18 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "Cuidados que fazem o aparelho durar." },
       { tipo: "ordenar", titulo: "Antes de trocar, as perguntas em ordem",
         itens: ["Ele ainda funciona?", "Dá para consertar?", "Eu preciso mesmo de um novo, ou só quero?"],
-        explicacao: "Funciona? → dá para consertar? → preciso ou só quero?" }
+        explicacao: "Funciona? → dá para consertar? → preciso ou só quero?" },
+      { tipo: "ordenar", titulo: "O caminho da produção do celular, em ordem",
+        robo: BIT("🗺️ A viagem", [["Primeiro tira da natureza (mina).", "extração"], ["Depois: fábrica → transporte → uso → descarte.", "fabricação · transporte · uso · descarte", true]]),
+        enunciado: "<p>Use a tabela <strong>Etapa · O que acontece</strong> do 💡 Para começar.</p>",
+        itens: ["⛏️ Extração: metais tirados das minas", "🏭 Fabricação: as peças viram o aparelho", "🚢 Transporte: navio, avião e caminhão até a loja", "📱 Uso: você usa por alguns anos", "♻️ Descarte: vai para o lugar certo"],
+        explicacao: "Extração → fabricação → transporte → uso → descarte." },
+      { tipo: "escolha", titulo: "De onde vem e para onde vai",
+        perguntas: [
+          { p: "O <b>cobre</b> dos fios e circuitos sai de minas como a do Sossego. Onde ela fica?", opcoes: ["Em Canaã dos Carajás, aqui perto", "Na Lua", "Dentro da loja de celulares"], certo: 0, why: "A mina do Sossego fica em Canaã dos Carajás, no Pará." },
+          { p: "De onde vem a maior parte do <b>cobalto</b> da bateria?", opcoes: ["Da República Democrática do Congo, na África", "Do carregador", "Da película"], certo: 0, why: "A maior parte do cobalto do mundo sai do Congo." },
+          { p: "Por que fazer o celular durar mais ajuda o planeta?", opcoes: ["Porque cada troca repete todo o caminho: mina, fábrica e transporte", "Porque o celular velho vira um novo sozinho", "Não ajuda em nada"], certo: 0, why: "Durar mais é sustentabilidade: menos extração, menos fábrica, menos transporte." }],
+        explicacao: "O caminho da produção começa na mina; fazer durar é sustentabilidade." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 O Davi quer trocar de celular",
