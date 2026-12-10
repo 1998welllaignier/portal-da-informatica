@@ -79,8 +79,15 @@ O 🖥️ Monte o PC está pronto no ramo `jogo-monte-o-pc-claude`, esperando o 
 - **Controles** (gaveta 🎲): cada jogo liga e desliga em 🎲 Mesas abertas; `crConta` (20 · ⭐ 30 · 45 s), `crQuiz` (5 · ⭐ 8 · 10 perguntas), `crTempo` (15 · ⭐ 20 · 30 s por pergunta), `crForca` (1 · ⭐ 2 · 3 palavras), `crVoto` (8 · ⭐ 12 · 20 s por votação).
 - **Código:** `js/coreto.js` (regras e desenho; modelo para o próximo jogo do coreto no topo) entra em `P.mesasGrupo` com `mesa.turma`, `simultaneo` (todos jogam ao mesmo tempo; o painel aceita a jogada de quem está na partida) e `coop` (fim com `nivel`). Em `js/juntos.js`: `esperaSala`, `gsalaEm` publicado e no relógio do servidor, `prazoMs`, `nivel`; em `js/praca.js`: `pintarCoreto`, o projetor e os títulos do fim cooperativo (`G.titulos`). **Testes:** `node ferramentas/testar_coreto.js` e `roteiro-coreto.js`.
 
+**Parte 4: 🛑 Stop no Coreto ✅ (10/12/2026).**
+- **Decisão do professor (10/12):** no Stop o aluno **digita** ("essa parte a gente pode deixar sem o anti-bagunça"). Para não virar bagunça: resposta vazia, com outra letra ou com palavrão vale 0 sozinha (o palavrão aparece 🙊, ninguém lê); na **conferência** a turma toca 👎 no que não vale (com metade ou mais dos outros, vale 0).
+- Letra sorteada (sem K, Q, W, X, Y, Z…); 5 categorias por rodada: 💻 Peça ou aparelho de Informática e 🌐 Programa, site ou aplicativo sempre, mais 3 clássicas sorteadas (fruta, animal, cidade, nome, cor, comida, objeto da escola). 🛑 STOP acende só com as 5 começando com a letra; STOP para todo mundo (3,5 s para chegar o que estava escrito). Pontos: só você 10 · repetida 5 · não vale 0 (repetida = igual sem acento e sem maiúscula).
+- A tela manda o que foi escrito a cada 2 s (só se mudou) e **não se redesenha enquanto o aluno escreve** (`G.chave`), para não perder nada.
+- **Controles:** `crStopR` (1 · ⭐ 2 · 3 rodadas), `crStopT` (60 · ⭐ 90 · 120 s para escrever), `crStopC` (20 · ⭐ 30 · 45 s de conferência). **Testes:** `testar_coreto.js` e `roteiro-stop.js`.
+- ⚠️ Lição: o quadro 📡 Mesas jogando agora (`js/espera.js`) lê `m.tab` como lista (velha e Lig 4). Jogo novo não usa `m.tab` para outra coisa (o Stop usa `m.cf`).
+
 **Falta da Etapa 4:**
-- 🛑 Stop, ✏️ desenhe e adivinhe (só figurinhas) e ✊ torneio (chave de eliminação) no 🎪 Coreto; depois 👾 chefão, 🖼️ mural, ⚔️ turma × turma e 🎁 parceiro surpresa.
+- ✏️ desenhe e adivinhe (só figurinhas) e ✊ torneio (chave de eliminação) no 🎪 Coreto; depois 👾 chefão, 🖼️ mural, ⚔️ turma × turma e 🎁 parceiro surpresa.
 
 ## Etapa 5: acabamento
 - O guia dos tutoriais: o Byte por enquanto, e o professor quando houver um desenho dele aprovado a partir da foto. Ele recusou o pixel neon e os 3 pixels novos.

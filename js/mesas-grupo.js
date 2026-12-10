@@ -188,10 +188,11 @@
       const u = m.ult; if (u && u.f === "anda" && !op.mini && m.cor) { const k = m.cor[u.de]; for (let p = Math.max(u.de0, 0); p < u.para; p++) { const q = ldCasa(k, p); if (q) o += `<circle cx="${q[0] * U + 5}" cy="${q[1] * U + 5}" r="1.6" fill="${cor(k)[2]}" opacity=".55"/>`; } }
       // peões: os da mesma casa ficam um pouco de lado
       const casas = {}; Object.keys(m.pos || {}).forEach(id => { if ((m.fora || {})[id]) return; const k = m.cor[id]; m.pos[id].forEach((p, i) => { if (p === 56) return; const q = ldCasa(k, p, i), ch = q.join(","); (casas[ch] = casas[ch] || []).push({ id, k, i, q }); }); });
-      Object.values(casas).forEach(l => l.forEach((x, j) => { const n = l.length, dx = n > 1 ? (j - (n - 1) / 2) * 3.2 : 0, cx = x.q[0] * U + 5 + dx, cy = x.q[1] * U + 5 - (n > 1 ? 1 : 0), c = cor(x.k);
+      const pecas = []; Object.values(casas).forEach(l => l.forEach((x, j) => { const n = l.length, dx = n > 1 ? (j - (n - 1) / 2) * 4.2 : 0, cx = x.q[0] * U + 5 + dx, cy = x.q[1] * U + 5 - (n > 1 ? 1 : 0), c = cor(x.k);
         const pode = op.pode && x.id === op.eu && op.pode.includes(x.i), nova = u && u.f === "anda" && u.de === x.id && u.p === x.i;
-        o += `<g class="ld-peao${pode ? " pode" : ""}${nova ? " nova" : ""}" ${pode ? `data-lp="${x.i}" tabindex="0" role="button" aria-label="mover o peão ${x.i + 1}"` : ""}>${pode ? `<circle cx="${cx}" cy="${cy}" r="7" class="ld-brilho"/>` : ""}
-          <ellipse cx="${cx}" cy="${cy + 3.4}" rx="3.6" ry="1.2" fill="#1d1d3a" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="3.7" fill="${c[1]}" stroke="#1d1d3a" stroke-width="1"/><circle cx="${cx - 1.1}" cy="${cy - 1.2}" r="1.1" fill="#fff" opacity=".8"/></g>`; }));
+        pecas.push([pode ? 1 : 0, `<g class="ld-peao${pode ? " pode" : ""}${nova ? " nova" : ""}" ${pode ? `data-lp="${x.i}" tabindex="0" role="button" aria-label="mover o peão ${x.i + 1}"` : ""}>${pode ? `<circle cx="${cx}" cy="${cy}" r="7" class="ld-brilho"/>` : ""}
+          <ellipse cx="${cx}" cy="${cy + 3.4}" rx="3.6" ry="1.2" fill="#1d1d3a" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="3.7" fill="${c[1]}" stroke="#1d1d3a" stroke-width="1"/><circle cx="${cx - 1.1}" cy="${cy - 1.2}" r="1.1" fill="#fff" opacity=".8"/></g>`]); }));
+      pecas.sort((a, b) => a[0] - b[0]).forEach(([, h]) => { o += h; });   // os peões que podem andar ficam por cima (dá para tocar mesmo com outro na mesma casa)
       // 🏁 os que chegaram ao centro
       Object.keys(m.pos || {}).forEach(id => { const k = m.cor[id], n = m.pos[id].filter(p => p === 56).length, [dx, dy] = [[-9, 0], [0, -9], [9, 0], [0, 9]][k];
         if (n) o += `<circle cx="${C + dx}" cy="${C + dy}" r="3.4" fill="${cor(k)[1]}" stroke="#1d1d3a" stroke-width="1"/><text x="${C + dx}" y="${C + dy + 1.9}" text-anchor="middle" font-size="5" font-weight="700" fill="#1d1d3a">${n}</text>`; });

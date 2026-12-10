@@ -9,7 +9,7 @@ const P = ctx.window.PORTAL, Q = P.mesasGrupo.quizt, F = P.mesasGrupo.forca, CO 
 const conf = (ok, t) => { console.log((ok ? "✅ " : "❌ ") + t); if (!ok) falhas++; };
 const semUndef = (o, cam = "") => { if (o === undefined) return cam || "raiz"; if (o && typeof o === "object") for (const k of Object.keys(o)) { const r = semUndef(o[k], cam + "." + k); if (r) return r; } return ""; };
 const nova = (J, n, cfg) => { const m = { id: "c1", js: ["A", "B", "C", "D", "E", "F"].slice(0, n), fora: {}, fim: null }, s = {}; J.novo(m, s, 0, cfg || {}); return [m, s]; };
-conf(Q.mesa.turma && Q.simultaneo && F.mesa.turma && F.simultaneo && F.coop && Q.mesa.max >= 30 && P.mesasGrupo.domino && P.mesasGrupo.ludo, "os 2 jogos entram no coreto (turma toda, ao mesmo tempo) sem tirar o dominó e o ludo");
+conf(P.mesasGrupo.stop.mesa.turma && Q.mesa.turma && Q.simultaneo && F.mesa.turma && F.simultaneo && F.coop && Q.mesa.max >= 30 && P.mesasGrupo.domino && P.mesasGrupo.ludo, "os 2 jogos entram no coreto (turma toda, ao mesmo tempo) sem tirar o dominó e o ludo");
 /* ---------- 🧠 quiz ---------- */
 { const [m, s] = nova(Q, 3); const B = P.mesasCoop.QUIZ;
   conf(m.n === 8 && new Set(m.qs).size === 8 && m.fase === "perg" && m.i === 0 && m.pz === 23000, "quiz: 8 perguntas diferentes (padrão), a 1ª com 3 s a mais");
@@ -49,13 +49,34 @@ conf(Q.mesa.turma && Q.simultaneo && F.mesa.turma && F.simultaneo && F.coop && Q
   const [m3, s3] = nova(F, 2, { crForca: "1", crVoto: 8 }); for (const l of [...new Set(s3.w.split(""))]) { F.jogar(m3, "A", "l" + l, s3); F.jogar(m3, "B", "l" + l, s3); F.tempo(m3, s3); }
   const f3 = F.tempo(m3, s3); conf(m3.n === 1 && m3.vt === 8 && f3.nivel === 2, "painel: 1 palavra e votação de 8 s; salvou todas = nível 2 (missão cumprida)");
   conf(/<svg/.test(F.robo(0)) && (F.robo(6).match(/rb-cai/g) || []).length === 6 && (F.robo(2).match(/rb-cai/g) || []).length === 2, "o robô perde uma peça por erro (desenhado em SVG)"); }
+/* ---------- 🛑 stop ---------- */
+{ const S = P.mesasGrupo.stop, [m, s] = nova(S, 3);
+  conf(m.nr === 2 && m.ts === 90 && m.tc === 30 && m.fase === "letra" && m.cats.length === 5 && m.cats[0] === "info" && m.cats[1] === "prog" && /^[A-Z]$/.test(m.letra), "stop: 2 rodadas (padrão), 5 categorias (2 de Informática + 3 clássicas), começa sorteando a letra");
+  S.tempo(m, s); conf(m.fase === "escrita", "depois da letra, todos escrevem");
+  const L = m.letra, bom = c => L + "aaa " + c;
+  conf(S.jogar(m, "A", "stop", s) === null, "STOP sem tudo preenchido não vale");
+  S.jogar(m, "A", "r" + JSON.stringify(m.cats.map(bom)), s); conf(!JSON.stringify(m).includes(bom("info")) && s.resp.A.length === 5, "as respostas ficam no segredo até a conferência");
+  S.jogar(m, "B", "r" + JSON.stringify([bom("info"), "Xyz", "", L + "<script>", L + " porra"]), s); S.jogar(m, "C", "r" + JSON.stringify(m.cats.map((c, i) => i === 0 ? bom("info") : L + "bb" + "xyzw"[i])), s);
+  let x = S.jogar(m, "A", "stop", s); conf(x && x.prazoMs && m.fase === "parando" && m.stopPor === "A", "🛑 STOP de quem preencheu tudo: todo mundo para");
+  S.jogar(m, "C", "r" + JSON.stringify(m.cats.map((c, i) => i === 0 ? bom("info") : L + "cc" + "xyzw"[i])), s); conf(s.resp.C[1] === L + "ccy", "no STOP ainda chega o que estava escrito (a rede atrasa)");
+  S.tempo(m, s); const tb = m.cf;
+  conf(m.fase === "conf" && tb.info.length === 3 && tb.prog.find(z => z.id === "B").a === "letra" && tb[m.cats[2]].find(z => z.id === "B").a === "vazio" && tb[m.cats[4]].find(z => z.id === "B").a === "feio" && tb[m.cats[4]].find(z => z.id === "B").t === "🙊" && !/</.test(JSON.stringify(tb)), "conferência: vazia, outra letra e palavrão (🙊) já valem 0; nada de código na resposta");
+  conf(S.jogar(m, "A", "x:prog|A", s) === null && S.jogar(m, "A", "x:prog|B", s) === null, "não dá para votar na própria resposta nem na que já vale 0");
+  S.jogar(m, "A", "x:" + m.cats[2] + "|C", s); S.jogar(m, "B", "x:" + m.cats[2] + "|C", s); S.jogar(m, "B", "x:" + m.cats[3] + "|C", s); S.jogar(m, "B", "x:" + m.cats[3] + "|C", s);
+  conf(Object.keys(m.ruim[m.cats[2] + "|C"]).length === 2 && !m.ruim[m.cats[3] + "|C"], "👎 liga e desliga (tocar de novo tira o voto)");
+  S.jogar(m, "A", "ok", s); S.jogar(m, "B", "ok", s); x = S.jogar(m, "C", "ok", s);
+  conf(x && m.fase === "res" && tb.info.every(z => z.p === 5) && tb.prog.find(z => z.id === "A").p === 10 && tb[m.cats[2]].find(z => z.id === "C").p === 0 && tb[m.cats[2]].find(z => z.id === "C").a === "anulada" && tb[m.cats[3]].find(z => z.id === "C").p === 10, "pontos: repetida 5, só você 10, anulada pela turma 0 (todos conferiram: conta na hora)");
+  conf(m.pl.A === m.rodPts.A && m.pl.A === 5 + 10 * 4 && m.pl.B === 15, "placar da rodada somado ao total");
+  S.tempo(m, s); conf(m.r === 1 && m.fase === "letra" && m.letra !== m.letras[0] && m.cf && !Object.keys(m.cf).length, "2ª rodada com outra letra");
+  S.tempo(m, s); S.tempo(m, s); S.tempo(m, s); S.tempo(m, s); const f = S.tempo(m, s); conf(f.fim && f.fim.join() === "A" && f.mot === "placar", "fim: vence quem somou mais");
+  const C2 = CO; conf(C2.normal("Maçã ") === "maca" && C2.feio("pqp") && C2.feio("Porra") && !C2.feio("Viaduto") && !C2.feio("Piranha") && !C2.feio("Corneta") && !C2.feio("Pastel"), "normaliza (sem acento e minúscula); o filtro pega palavrão e deixa passar viaduto, piranha, corneta, pastel"); }
 /* ---------- partidas aleatórias ---------- */
 { let ruim = 0, onde = "", fins = {};
-  for (let p = 0; p < 600; p++) { const J = p % 2 ? Q : F, n = 2 + p % 5, [m, s] = nova(J, n, { crQuiz: ["curto", "normal", "longo"][p % 3], crForca: String(1 + p % 3) }); let x, q = 0;
-    do { const ids = m.js.filter(id => !m.fora[id]); for (const id of ids) if (Math.random() < .75) { const mv = J === Q ? "a" + Math.floor(Math.random() * 4) : "l" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random() * 26)]; const y = J.jogar(m, id, mv, s, {}); if (y && !y.mantem) { x = y; break; } }
+  for (let p = 0; p < 600; p++) { const J = [Q, F, P.mesasGrupo.stop][p % 3], n = 2 + p % 5, [m, s] = nova(J, n, { crQuiz: ["curto", "normal", "longo"][p % 3], crForca: String(1 + p % 3) }); let x, q = 0;
+    do { const ids = m.js.filter(id => !m.fora[id]); for (const id of ids) if (Math.random() < .75) { const mv = J === Q ? "a" + Math.floor(Math.random() * 4) : J === F ? "l" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random() * 26)] : ["r" + JSON.stringify((m.cats || []).map(() => (m.letra || "A") + Math.random().toString(36).slice(2, 5))), "stop", "ok", "x:" + (m.cats || ["info"])[0] + "|" + ids[ids.length - 1]][Math.floor(Math.random() * 4)]; const y = J.jogar(m, id, mv, s, {}); if (y && !y.mantem) { x = y; break; } }
       if (Math.random() < .03 && ids.length > 2) J.sai(m, s, ids[0]);
       x = J.tempo(m, s, {}); const u = semUndef(m); if (u) { ruim++; onde = u; break; } } while (!("fim" in x) && ++q < 400);
     if (!x || !("fim" in x)) { ruim++; onde = onde || "não terminou"; } else fins[x.mot + (x.nivel != null ? x.nivel : "")] = (fins[x.mot + (x.nivel != null ? x.nivel : "")] || 0) + 1; }
   conf(!ruim, "600 partidas aleatórias de 2 a 6 jogadores terminam, sem nenhum campo undefined " + (onde ? "(" + onde + ") " : "") + JSON.stringify(fins)); }
-conf(!/[\u{1FA70}-\u{1FAFF}]/u.test(JSON.stringify(Q.mesa) + JSON.stringify(F.mesa) + Q.sabia + F.sabia), "nenhum emoji que o Windows 10 não mostra");
+conf(!/[\u{1FA70}-\u{1FAFF}]/u.test(JSON.stringify(Q.mesa) + JSON.stringify(F.mesa) + JSON.stringify(P.mesasGrupo.stop.mesa) + Q.sabia + F.sabia + P.mesasGrupo.stop.sabia + JSON.stringify(CO.STOP_CATS)), "nenhum emoji que o Windows 10 não mostra");
 console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); process.exit(falhas ? 1 : 0);
