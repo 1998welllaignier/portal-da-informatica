@@ -9,7 +9,7 @@
 - [ ] **❓ "Para que serve esta aba e como usar"** da(s) aba(s) afetada(s) (`AJUDA` em `js/painel.js`) explica o jeito novo.
 - [ ] **`docs/PADRAO-DE-QUALIDADE.md`**: a regra nova entra no mesmo dia.
 - [ ] **`docs/PLANO-DE-ACAO.md`**: marcar o que foi feito e anotar o que ficou pendente.
-- [ ] **Versão** em `index.html` (`PORTAL_VERSAO`: data + letra; depois do z vem za, zb…).
+- [ ] **Versão** em `index.html` (`PORTAL_VERSAO`: data + letra; depois do z vem za, zb…): rode `python3 ferramentas/subir_versao.py` depois do `git pull --rebase` (ele escolhe a próxima letra livre e troca só os `?v=` do que mudou).
 - [ ] **Uma coisa = um nome = um lugar**: não criar algo que já existe com outro nome (ver redundâncias).
 - [ ] **Turma sempre com dia e hora** (`rotuloTurma`) e **missão sempre com título** (`rotMis`) em tudo que for novo.
 - [ ] **Celular**: conferir a tela nova em 360 px (sem rolar para o lado; botões e campos fáceis de tocar).

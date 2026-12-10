@@ -152,7 +152,7 @@ Em tudo o que for criado (portal, ícones, nomes de app, vídeos, capas, materia
 | 🔑 Tarefas da turma abertas ou fechadas (regra única do aluno e do painel) | `P.trava.regraTurma` em `js/trava.js` + `tarefasTurma` em `js/painel.js` · teste `roteiro-tarefas-status.js` |
 | 📸 Foto dos dados (Panorama, Minha semana e a pergunta das aulas sem registro leem menos; `config/geral.fotoDados`) | `js/foto-dados.js` + `historicoTurma(t, { foto })` em `js/painel.js` · teste `roteiro-foto-dados.js` e `roteiro-foto-pendentes.js` |
 | Vídeos das missões (YouTube não listado, player só no painel, aba Aula) | `js/historia.js`: `P.videosMissao` (apostila → missão → id do YouTube) |
-| Versão (para os navegadores pegarem a versão nova) | `index.html`: `PORTAL_VERSAO` e todos os `?v=` |
+| Versão (para os navegadores pegarem a versão nova) | `index.html`: `PORTAL_VERSAO` e todos os `?v=` · **sozinho:** `python3 ferramentas/subir_versao.py` (depois do `git pull --rebase`, antes do commit; escolhe a próxima letra livre do dia e troca só os `?v=` dos arquivos que mudaram; `--ver` só mostra) |
 
 Apostilas (ids): `informatica-5ano-4bim`, `informatica-6ano-4bim`, `informatica-7ano-4bim`,
 `informatica-8ano-4bim`, as Trilhas Passo a Passo `informatica-6ano-4bim-trilha`, `informatica-7ano-4bim-trilha`, `informatica-8ano-4bim-trilha` e `informatica-9ano-4bim-trilha`,
