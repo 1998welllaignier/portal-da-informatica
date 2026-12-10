@@ -15,7 +15,7 @@ Pedido dele: tirar do papel as funções do portal e o material de 2027, usando 
 **📊 Retrato medido no repositório em 08/12 (não estimado):**
 | O quê | Pronto | Falta |
 |---|---|---|
-| Apostilas interativas 2027 (4 séries × 4 bimestres) | 128 de 128 missões, com 👣 Trilha, prova, recuperação e roteiro; `verificar_modelo.js`: 0 erro | revisão do professor; 53 respostas que o `verificar_autonomia.js` pede para conferir |
+| Apostilas interativas 2027 (4 séries × 4 bimestres) | 128 de 128 missões, com 👣 Trilha, prova, recuperação e roteiro; `verificar_modelo.js`: 0 erro | revisão do professor; ✅ as 53 respostas do `verificar_autonomia.js` resolvidas em 10/12 (2027 = 0) |
 | BNCC Computação | as 42 habilidades do 6º ao 9º têm missão; 128 de 128 missões com código no roteiro; ✅ **as 6 lacunas fechadas em 09/12** (6º b2 M5, 6º b4 M5, 8º b3 M2, 9º b3 M3 e M4, 9º b4 M3: apostila, trilha, atividades, roteiro e figurinhas) | ✅ código × texto oficial conferido nas 128 missões (08/12); ✅ provas com 2 questões do pedaço novo em cada uma das 6 missões (09/12) |
 | 🎬 Vídeos das missões | 5 no ar (6º 1º bim M1–M3; 7º 1º bim M1–M2) | 123. Há pasta com falas e cenas para 77 missões (1º e 2º bim inteiros e 13 do 3º), quase todas anteriores ao padrão de 30/11; 51 não têm nada |
 | 🎨 Cenas de abertura | 42 | 85 (+ 1 que fica só com a foto real); pausadas pelo professor |
@@ -25,7 +25,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 
 **🛤️ Três trilhas em paralelo, sem dividir arquivos:**
 - **A · 🎬 Vídeos (🏭 Produção 2.0, computador de casa):** os 27 que faltam do 1º bimestre, na ordem da aula. Roteiros em lote → vozes em lote → montagem um a um com o verificador. Medir tempo e limite do primeiro antes de seguir.
-- **B · 📚 Materiais (nuvem):** por bimestre, do 1º ao 4º: ~~código × texto oficial da BNCC~~ ✅ 08/12, **53 respostas (próximo)**, português, fatos; depois os 16 guias. Gabarito de prova nunca vai para o repositório público. ✅ **Fontes e `dados/conteudo` iguais nas 114 apostilas desde 09/12/2026** (as 27 correções feitas à mão foram levadas para as `fontes/`): `gerar_conteudo.py` pode rodar sem medo. Corrija sempre na fonte e gere.
+- **B · 📚 Materiais (nuvem):** por bimestre, do 1º ao 4º: ~~código × texto oficial da BNCC~~ ✅ 08/12, ~~53 respostas~~ ✅ 10/12, **português (próximo)**, fatos; depois os 16 guias. Gabarito de prova nunca vai para o repositório público. ✅ **Fontes e `dados/conteudo` iguais nas 114 apostilas desde 09/12/2026** (as 27 correções feitas à mão foram levadas para as `fontes/`): `gerar_conteudo.py` pode rodar sem medo. Corrija sempre na fonte e gere.
 - **C · 🛠️ Portal (nuvem):** a 🛠️ Fila do portal, do item 3 em diante. Uma conversa só mexe no código.
 
 ### ⏳ Esperando o professor (decisões; nada disso anda sem o sim dele)
@@ -234,3 +234,4 @@ Fazer (em ordem):
 - **09/12/2026 (noite) — 🪑🪑 Praça, Etapa 4 (parte 1): Mesa grande + Dominó** (20261210a): mesas de 2 a 4 colegas com cadeiras e ▶️ Começar; dominó com monte, carroça, bater e trancar; a mão vai cifrada com a chave de cada tela; controles de compra do monte e começo automático. Testes: `testar_mesas_grupo.js` e `roteiro-grupo.js`.
 - **10/12/2026 — 🔢 Script que sobe a versão sozinho** (`ferramentas/subir_versao.py`): próxima letra livre do dia e `?v=` só do que mudou; evita duas conversas usarem a mesma versão (aconteceu em 09/12).
 - **10/12/2026 — 🎲 Ludo e 🎪 Coreto da Praça** (20261210b, conversa 🎲 Ludo e Coreto): Ludo na 🪑🪑 Mesa grande (tabuleiro em SVG, dado sorteado pelo painel, captura, casas protegidas, tempo da partida, controles de peões, saída e tempo) e o 🎪 Coreto com sala e contagem, 🧠 Quiz da turma (todos ao mesmo tempo, sem bônus de rapidez) e 🤖 Forca do robô (votação, cooperativo); projetor em tela grande; testes `testar_mesas_grupo.js`, `testar_coreto.js`, `roteiro-ludo.js`, `roteiro-coreto.js` + regressão completa.
+- **10/12/2026 — 🔎 Autonomia 2027: as 53 respostas resolvidas** (conversa 🔎 Autonomia 2027, trilha B): em cada uma, a resposta agora está escrita na apostila (💡 Para começar, 📖 ou 🌎), corrigida na fonte e gerada com `gerar_conteudo.py`, nas 4 séries e 4 bimestres (apostila e 👣 Trilha). 48 ganharam texto novo ou ajustado; 5 são **aplicação de uma regra do texto** (senhas fortes inventadas, um título caça-cliques) e foram marcadas na atividade com `autonomia: { ok, onde }` (o `verificar_autonomia.js` conta à parte como “conferida à mão”). `verificar_autonomia.js`: 0 resposta para revisar em 2027; `verificar_modelo.js`: 0 erro nas 22 apostilas mexidas.

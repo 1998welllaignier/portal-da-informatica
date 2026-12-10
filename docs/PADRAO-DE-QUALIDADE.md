@@ -1120,3 +1120,7 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Forca sem enforcado:** o robô Bip perde uma peça por erro; a turma joga do mesmo lado (salvou todas = vitória para todos).
 - Fim de jogo cooperativo do coreto usa os títulos do próprio jogo (`G.titulos`), nunca "empate na frente".
 
+## 🔎 Resposta “conferida à mão” no verificador de autonomia (10/12/2026)
+- Quando a resposta de uma atividade é **aplicação** de uma regra escrita no texto (ex.: marcar senhas fortes **inventadas**, reconhecer um título caça-cliques novo), ela não aparece palavra por palavra na apostila, e nem deve: o aluno usa a regra. Depois de conferir que a regra está escrita (de preferência com um exemplo diferente), marque na atividade: `autonomia: { ok: ["resposta", …], onde: "onde está a regra" }`. O `ferramentas/verificar_autonomia.js` deixa de listar essas respostas e as conta à parte (“conferida(s) à mão”).
+- Não use isso para tapar buraco: se o fato não está no texto, **escreva no texto** (na fonte) e gere com `gerar_conteudo.py`.
+- Ao reescrever uma frase do texto, rode o verificador da apostila inteira: outra atividade pode depender da frase antiga (aconteceu com “Esperar o outro terminar antes de responder” e com “eu bloqueio / não clico”).
