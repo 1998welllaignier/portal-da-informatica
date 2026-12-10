@@ -860,7 +860,7 @@ O tamanho é o do **💡 Para começar** (é ele que vira a leitura guiada). Cad
 - Tipos de carta: toque no desenho · sim/não · toque na ordem · toque nas caixas até achar · conte para o colega/professor.
 - Pontos para a dupla: de primeira +40 XP, com nova tentativa +25, "contou" +40; até +200 por missão.
 - **Visto do dia pela presença** (presente em aula de missão = visto), não por terminar tarefas. O relatório mostra as vezes (de primeira, com nova tentativa, contou, descansou).
-- **Todo material novo já nasce com as cartas do Modo Helena** (js/helena.js › CARTAS, por apostila e missão). Feito: 8º ano 4º bim 2026 (M1–M4 e Revisão).
+- **Todo material novo já nasce com as cartas do Modo Helena** (js/helena.js › CARTAS, por apostila e missão). Feito: 8º ano 4º bim 2026 (M1–M4 e Revisão) e **9º ano de 2027, os 4 bimestres** (M1–M8 e Revisão, 09/12/2026; teste `roteiro-helena-9ano.js` com `HZ_AID=` de cada bimestre). **Ao mudar o conteúdo de uma missão do 9º de 2027, confira se as cartas dela continuam batendo** (em 09/12 as lacunas da BNCC entraram antes das cartas existirem).
 
 ## 🏠🔓 Reposição em casa (25/11/2026)
 - No painel, ⚙️ do aluno › 🔓 Liberar › escolhe até quando › **🏠 Reposição em casa: marcar várias missões**.

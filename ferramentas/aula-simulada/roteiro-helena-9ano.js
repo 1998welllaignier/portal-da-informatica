@@ -2,7 +2,7 @@
    Sozinha: cada missão (m1 a m8 e a Revisão) abre a "Trilha da <nome>" e todas as cartas são respondidas certo até o fim.
    Em dupla: a carta da vez aparece na etapa de tarefas. Aluno comum: nada muda. Prints em /tmp/hz9-*.png. */
 const { chromium } = require("playwright"); const T = require("./turma.js");
-const AID = "informatica-9ano-2027-1bim";
+const AID = process.env.HZ_AID || "informatica-9ano-2027-1bim";   // HZ_AID=informatica-9ano-2027-2bim (3bim, 4bim) testa os outros bimestres
 const AL = [{ id: "hz1", nome: "Helena Teste Lima", codigo: "2001" }, { id: "hz2", nome: "Isa Teste Rocha", codigo: "2002" }, { id: "hz3", nome: "Caio Teste Melo", codigo: "2003" }];
 function seed() {
   const s = {}, d = T.hoje();
@@ -64,6 +64,6 @@ async function responder(pg, mid) {
   res.comum_carta = await co.locator(".hz-carta, .hz-solo").count(); res.comum_atv = await co.locator(".atv").count();
   console.log(JSON.stringify(res, null, 1));
   const ok = Object.values(res.solo).every(r => r.tela && r.final) && res.dupla_carta > 0 && res.comum_carta === 0 && res.comum_atv > 0;
-  console.log(ok ? "✅ Modo Helena 9º 2027 1º bim ok" : "❌ falhou");
+  console.log(ok ? "✅ Modo Helena ok: " + AID : "❌ falhou");
   await b.close(); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(e); process.exit(1); });

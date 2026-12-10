@@ -163,7 +163,289 @@
   const pega9 = (mid, id) => Object.assign({}, C9b1[mid].find(c => c.id === id), { id: mid + id });
   C9b1.rv = [pega9("m1", "menor"), pega9("m2", "raiz"), pega9("m3", "tela"), pega9("m5", "travada"), pega9("m6", "tocar"), pega9("m7", "ciclo"),
     { id: "explica", tipo: "explica", pergunta: "Conte o que você mais gostou de aprender neste bimestre." }];
-  const CARTAS = { "informatica-8ano-4bim": C8, "informatica-9ano-2027-1bim": C9b1 };
+  /* 🌟 9º ano · 2º bimestre de 2027: segurança digital e criptografia (09/12/2026). */
+  const C9b2 = {
+    m1: [
+      { id: "mal", tipo: "imagem", pergunta: "Malware é um programa feito para quê?", opcoes: [{ ic: "😈", txt: "Para fazer mal" }, { ic: "🎂", txt: "Para fazer bolo" }], certo: 0,
+        festa: "Isso! Malware é programa do mal: estraga, espiona ou rouba dados." },
+      { id: "virus", tipo: "imagem", pergunta: "Qual destes passa de arquivo para arquivo, como uma gripe?", opcoes: [{ ic: "🦠", txt: "Vírus" }, { ic: "🌻", txt: "Flor" }, { ic: "📕", txt: "Livro" }], certo: 0,
+        festa: "Isso! O vírus se espalha como uma gripe, de arquivo em arquivo." },
+      { id: "loja", tipo: "imagem", pergunta: "De onde é mais seguro baixar um aplicativo?", opcoes: [{ ic: "🏪", txt: "Da loja oficial" }, { ic: "❓", txt: "De um link estranho" }], certo: 0,
+        festa: "Isso! Na loja oficial os aplicativos passam por verificação." },
+      { id: "gratis", tipo: "simnao", pergunta: "Um jogo pago aparece de graça num site estranho. Dá para confiar?", certo: false,
+        festa: "Muito bem! Grátis demais é isca: pode ter um malware escondido." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que você faz se o celular ficar cheio de propagandas." }
+    ],
+    m2: [
+      { id: "mae", tipo: "imagem", pergunta: "Chega a mensagem: “Oi, mãe, troquei de número, me manda um Pix”. O que fazer?", opcoes: [{ ic: "📞", txt: "Ligar para o número antigo" }, { ic: "💸", txt: "Mandar o Pix" }], certo: 0,
+        festa: "Isso! Primeiro a gente liga para o número que já conhece e confirma. Pode ser golpe!" },
+      { id: "senha", tipo: "simnao", pergunta: "O banco pede a sua senha por mensagem?", certo: false,
+        festa: "Muito bem! Banco sério nunca pede senha por mensagem." },
+      { id: "pressa", tipo: "imagem", pergunta: "Qual destes é sinal de golpe?", opcoes: [{ ic: "⏰", txt: "“Só hoje! Agora!”" }, { ic: "📚", txt: "“Boa aula!”" }], certo: 0,
+        festa: "Isso! Pressa demais é sinal de golpe. Calma e confira." },
+      { id: "codigo", tipo: "simnao", pergunta: "Posso passar o código que chegou no meu celular para um desconhecido?", certo: false,
+        festa: "Muito bem! O código é só seu. Nunca passe para ninguém." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que você faz quando chega uma mensagem estranha." }
+    ],
+    m3: [
+      { id: "segredo", tipo: "imagem", pergunta: "Criptografia serve para quê?", opcoes: [{ ic: "🤫", txt: "Esconder uma mensagem" }, { ic: "🔊", txt: "Deixar o som mais alto" }], certo: 0,
+        festa: "Isso! A criptografia esconde a mensagem: só quem tem a chave consegue ler." },
+      { id: "depois", tipo: "imagem", pergunta: "No alfabeto, qual letra vem depois do A?", opcoes: [{ ic: "🅱️", txt: "B" }, { ic: "🔤", txt: "Z" }], certo: 0,
+        festa: "Isso! Depois do A vem o B. Na cifra de César, cada letra anda algumas casas no alfabeto." },
+      { id: "ordem", tipo: "ordem", pergunta: "Toque nas letras na ordem do alfabeto.", itens: [{ ic: "🔠", txt: "A" }, { ic: "🔠", txt: "B" }, { ic: "🔠", txt: "C" }, { ic: "🔠", txt: "D" }],
+        festa: "Isso! A, B, C, D. Andar 3 casas a partir do A dá o D." },
+      { id: "chave", tipo: "simnao", pergunta: "Quem tem a chave consegue ler a mensagem secreta?", certo: true,
+        festa: "Sim! A chave é o segredo para esconder e revelar a mensagem." },
+      { id: "explica", tipo: "explica", pergunta: "Conte para que serve uma mensagem secreta." }
+    ],
+    m4: [
+      { id: "cadeado", tipo: "imagem", pergunta: "No endereço do site, qual desenho mostra que a conversa é protegida?", opcoes: [{ ic: "🔒", txt: "Cadeado" }, { ic: "🍕", txt: "Pizza" }], certo: 0,
+        festa: "Isso! O cadeado mostra que os dados viajam protegidos (cifrados)." },
+      { id: "https", tipo: "imagem", pergunta: "Qual endereço é o protegido?", opcoes: [{ ic: "🔒", txt: "https://" }, { ic: "🔓", txt: "http://" }], certo: 0,
+        festa: "Isso! O S do https quer dizer seguro: os dados viajam cifrados." },
+      { id: "falso", tipo: "simnao", pergunta: "Um site falso também pode ter cadeado?", certo: true,
+        festa: "Sim! Por isso a gente confere também o nome do site." },
+      { id: "caixa", tipo: "imagem", pergunta: "A mensagem vai numa caixa fechada com cadeado. Quem consegue abrir?", opcoes: [{ ic: "🗝️", txt: "Só quem tem a chave" }, { ic: "👥", txt: "Qualquer pessoa" }], certo: 0,
+        festa: "Isso! Só o dono da chave consegue abrir a caixa." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que o cadeado no navegador quer dizer." }
+    ],
+    m5: [
+      { id: "forte", tipo: "imagem", pergunta: "Qual senha é mais forte?", opcoes: [{ ic: "💪", txt: "Gato!Azul7Pula" }, { ic: "🥱", txt: "123456" }], certo: 0,
+        festa: "Isso! Senha comprida, com letras, números e símbolos, é mais forte." },
+      { id: "aniversario", tipo: "simnao", pergunta: "Usar a data do aniversário como senha é seguro?", certo: false,
+        festa: "Muito bem! Data de aniversário é fácil de descobrir. Nada pessoal na senha!" },
+      { id: "amigo", tipo: "simnao", pergunta: "Posso contar a minha senha para o melhor amigo?", certo: false,
+        festa: "Muito bem! Senha é pessoal, nem para o melhor amigo." },
+      { id: "duas", tipo: "imagem", pergunta: "Além da senha, a conta pede um código no celular. Isso deixa a conta...", opcoes: [{ ic: "🛡️", txt: "Mais protegida" }, { ic: "😟", txt: "Menos protegida" }], certo: 0,
+        festa: "Isso! É a verificação em duas etapas: senha + código no celular." },
+      { id: "explica", tipo: "explica", pergunta: "Conte como você cuida da sua senha." }
+    ],
+    m6: [
+      { id: "porta", tipo: "imagem", pergunta: "QUANDO a porta abre de noite, o alarme FAZ o quê?", opcoes: [{ ic: "🚨", txt: "Toca a sirene" }, { ic: "🎵", txt: "Toca uma música de festa" }], certo: 0,
+        festa: "Isso! QUANDO a porta abre, FAÇA tocar a sirene. É uma regra de evento." },
+      { id: "codigo", tipo: "simnao", pergunta: "Digitar o código certo desliga a sirene?", certo: true,
+        festa: "Sim! O código certo é o evento que desliga a sirene." },
+      { id: "clique", tipo: "imagem", pergunta: "QUANDO clicar em Entrar, o programa FAZ o quê?", opcoes: [{ ic: "🔑", txt: "Confere a senha" }, { ic: "🌙", txt: "Apaga a lua" }], certo: 0,
+        festa: "Isso! O clique é o evento; conferir a senha é a ação." },
+      { id: "passos", tipo: "ordem", pergunta: "Toque na ordem: como fazer o projeto.", itens: [{ ic: "📋", txt: "Listar os eventos" }, { ic: "✍️", txt: "Escrever as regras" }, { ic: "🧪", txt: "Testar" }],
+        festa: "Isso! Listar, escrever as regras e testar." },
+      { id: "explica", tipo: "explica", pergunta: "Conte uma regra QUANDO… FAÇA… da sua casa (exemplo: quando escurece, acendo a luz)." }
+    ],
+    m7: [
+      { id: "resgate", tipo: "imagem", pergunta: "O ransomware tranca os arquivos e pede o quê?", opcoes: [{ ic: "💰", txt: "Dinheiro" }, { ic: "🌷", txt: "Flores" }], certo: 0,
+        festa: "Isso! Ele pede dinheiro, o resgate. Os especialistas recomendam não pagar." },
+      { id: "copia", tipo: "imagem", pergunta: "O que salva os arquivos se o computador estragar?", opcoes: [{ ic: "💾", txt: "Uma cópia (backup)" }, { ic: "😭", txt: "Chorar" }], certo: 0,
+        festa: "Isso! Com a cópia (backup), dá para recuperar tudo." },
+      { id: "nuvem", tipo: "simnao", pergunta: "Guardar uma cópia das fotos na nuvem é uma boa ideia?", certo: true,
+        festa: "Sim! Uma cópia fora de casa, na nuvem, é uma das regras do backup." },
+      { id: "pagar", tipo: "simnao", pergunta: "Pagar o criminoso garante que os arquivos voltam?", certo: false,
+        festa: "Muito bem! Pagar não garante nada. O remédio é ter backup." },
+      { id: "explica", tipo: "explica", pergunta: "Conte onde você guardaria uma cópia das suas fotos." }
+    ],
+    m8: [
+      { id: "acrostico", tipo: "imagem", pergunta: "Primeiras letras do bilhete: S… O… L… Que palavra está escondida?", opcoes: [{ ic: "☀️", txt: "SOL" }, { ic: "🌙", txt: "LUA" }], certo: 0,
+        festa: "Isso! S + O + L = SOL. A mensagem estava escondida nas primeiras letras." },
+      { id: "escondida", tipo: "simnao", pergunta: "Dá para esconder uma mensagem dentro de um bilhete normal?", certo: true,
+        festa: "Sim! Isso se chama esteganografia: esconder a mensagem dentro de outra coisa." },
+      { id: "foto", tipo: "imagem", pergunta: "Onde mais dá para esconder uma mensagem secreta?", opcoes: [{ ic: "🖼️", txt: "Dentro de uma foto" }, { ic: "🧊", txt: "Dentro de um gelo" }], certo: 0,
+        festa: "Isso! Dá para esconder letras dentro de uma foto, sem o olho perceber." },
+      { id: "ordem", tipo: "ordem", pergunta: "Toque nas letras na ordem para formar a palavra SOL.", itens: [{ ic: "🔠", txt: "S" }, { ic: "🔠", txt: "O" }, { ic: "🔠", txt: "L" }],
+        festa: "Isso! Você revelou a palavra escondida: SOL." },
+      { id: "explica", tipo: "explica", pergunta: "Escreva com o colega um bilhete que esconda uma palavra nas primeiras letras." }
+    ]
+  };
+  const pega92 = (mid, id) => Object.assign({}, C9b2[mid].find(c => c.id === id), { id: mid + id });
+  C9b2.rv = [pega92("m1", "loja"), pega92("m2", "senha"), pega92("m3", "segredo"), pega92("m4", "cadeado"), pega92("m5", "forte"), pega92("m7", "copia"),
+    { id: "explica", tipo: "explica", pergunta: "Conte o que você mais gostou de aprender neste bimestre." }];
+  /* 🌟 9º ano · 3º bimestre de 2027: tecnologia e sociedade (09/12/2026). */
+  const C9b3 = {
+    m1: [
+      { id: "problema", tipo: "imagem", pergunta: "Qual destes é um problema da cidade?", opcoes: [{ ic: "🕳️", txt: "Rua com buraco" }, { ic: "🎂", txt: "Bolo de aniversário" }], certo: 0,
+        festa: "Isso! Rua com buraco é um problema da cidade. O primeiro passo é observar." },
+      { id: "lampada", tipo: "imagem", pergunta: "A lâmpada do poste queimou. Quem sofre com isso?", opcoes: [{ ic: "🚶", txt: "Quem anda na rua à noite" }, { ic: "🐟", txt: "Os peixes do rio" }], certo: 0,
+        festa: "Isso! Quem volta para casa à noite fica no escuro." },
+      { id: "app", tipo: "imagem", pergunta: "O que pode ajudar a avisar uma lâmpada queimada?", opcoes: [{ ic: "📲", txt: "Um aplicativo com foto" }, { ic: "🧸", txt: "Um ursinho" }], certo: 0,
+        festa: "Isso! O aplicativo manda a foto e o lugar do poste para quem conserta." },
+      { id: "conversa", tipo: "simnao", pergunta: "Às vezes uma conversa ou um cartaz resolve o problema, sem tecnologia?", certo: true,
+        festa: "Sim! A tecnologia ajuda, mas nem sempre é a resposta." },
+      { id: "explica", tipo: "explica", pergunta: "Conte um problema que você vê no seu bairro." }
+    ],
+    m2: [
+      { id: "aberto", tipo: "imagem", pergunta: "Qual informação qualquer pessoa pode ver?", opcoes: [{ ic: "🏫", txt: "Quantos alunos tem a escola" }, { ic: "🔐", txt: "A senha de um aluno" }], certo: 0,
+        festa: "Isso! O número de alunos da escola é dado aberto. A senha é segredo." },
+      { id: "pessoal", tipo: "simnao", pergunta: "O endereço de um aluno pode ser publicado para todo mundo ver?", certo: false,
+        festa: "Muito bem! Endereço é dado pessoal: não se publica." },
+      { id: "maior", tipo: "imagem", pergunta: "Qual bairro teve mais pedidos de conserto?", opcoes: [{ ic: "1️⃣5️⃣", txt: "Bairro Novo: 15" }, { ic: "6️⃣", txt: "Bairro da Serra: 6" }], certo: 0,
+        festa: "Isso! 15 é o maior número. Dá para começar o conserto por lá." },
+      { id: "ibge", tipo: "simnao", pergunta: "O IBGE conta quantas pessoas moram em cada cidade?", certo: true,
+        festa: "Sim! O IBGE faz o Censo e mostra os números de cada cidade." },
+      { id: "explica", tipo: "explica", pergunta: "Conte uma informação da sua escola que todo mundo pode saber." }
+    ],
+    m3: [
+      { id: "internet", tipo: "imagem", pergunta: "Hoje, para estudar e procurar emprego, a gente precisa de quê?", opcoes: [{ ic: "📶", txt: "Internet" }, { ic: "🪁", txt: "Pipa" }], certo: 0,
+        festa: "Isso! Muita coisa hoje acontece pela internet." },
+      { id: "semnet", tipo: "simnao", pergunta: "Todo mundo tem internet boa em casa?", certo: false,
+        festa: "Muito bem! Nem todo mundo tem. Isso é a desigualdade digital." },
+      { id: "wifi", tipo: "imagem", pergunta: "O que ajuda mais gente a ficar conectada?", opcoes: [{ ic: "📶", txt: "Wi-Fi gratuito na praça" }, { ic: "🔒", txt: "Trancar o computador" }], certo: 0,
+        festa: "Isso! Wi-Fi gratuito em praças e escolas conecta mais gente." },
+      { id: "mundo", tipo: "simnao", pergunta: "No mundo, ainda tem muita gente sem internet?", certo: true,
+        festa: "Sim! Cerca de 2,2 bilhões de pessoas ainda estavam sem internet em 2025." },
+      { id: "explica", tipo: "explica", pergunta: "Conte onde você usa a internet." }
+    ],
+    m4: [
+      { id: "caixa", tipo: "imagem", pergunta: "Qual máquina faz o trabalho que antes era do caixa do banco?", opcoes: [{ ic: "🏧", txt: "Caixa eletrônico" }, { ic: "🚲", txt: "Bicicleta" }], certo: 0,
+        festa: "Isso! O caixa eletrônico faz sozinho uma tarefa que era de uma pessoa: é automação." },
+      { id: "nova", tipo: "imagem", pergunta: "Qual destes é uma profissão nova?", opcoes: [{ ic: "🛸", txt: "Piloto de drone" }, { ic: "🦕", txt: "Domador de dinossauro" }], certo: 0,
+        festa: "Isso! Piloto de drone é uma profissão nova que a tecnologia criou." },
+      { id: "humano", tipo: "imagem", pergunta: "O que continua muito humano?", opcoes: [{ ic: "🤗", txt: "Cuidar das pessoas" }, { ic: "🔁", txt: "Repetir a mesma conta mil vezes" }], certo: 0,
+        festa: "Isso! Cuidar das pessoas (empatia) é muito humano." },
+      { id: "curso", tipo: "simnao", pergunta: "Se uma vaga muda com a tecnologia, fazer um curso ajuda?", certo: true,
+        festa: "Sim! Aprender as novas funções é uma proposta para esse desafio." },
+      { id: "explica", tipo: "explica", pergunta: "Conte qual trabalho você quer ter quando crescer." }
+    ],
+    m5: [
+      { id: "aprende", tipo: "imagem", pergunta: "Como a inteligência artificial aprende?", opcoes: [{ ic: "📚", txt: "Com muitos exemplos" }, { ic: "😴", txt: "Dormindo" }], certo: 0,
+        festa: "Isso! A IA aprende vendo muitos exemplos e achando padrões." },
+      { id: "erra", tipo: "simnao", pergunta: "A inteligência artificial também erra?", certo: true,
+        festa: "Sim! Ela erra. Por isso a gente sempre confere em outras fontes." },
+      { id: "spam", tipo: "imagem", pergunta: "Qual e-mail parece spam (propaganda que ninguém pediu)?", opcoes: [{ ic: "🎁", txt: "“Prêmio grátis! Clique já!”" }, { ic: "🏫", txt: "“Reunião de pais na sexta”" }], certo: 0,
+        festa: "Isso! “Grátis” e “clique já” aparecem muito no spam." },
+      { id: "ajuda", tipo: "imagem", pergunta: "Qual destes a IA faz para ajudar as pessoas?", opcoes: [{ ic: "💬", txt: "Legenda automática nos vídeos" }, { ic: "🌋", txt: "Fazer vulcão" }], certo: 0,
+        festa: "Isso! A legenda automática ajuda quem não ouve bem." },
+      { id: "explica", tipo: "explica", pergunta: "Conte onde você já viu a inteligência artificial." }
+    ],
+    m6: [
+      { id: "lixo", tipo: "imagem", pergunta: "Onde vai o celular velho que não funciona mais?", opcoes: [{ ic: "♻️", txt: "Ponto de coleta" }, { ic: "🗑️", txt: "Lixo comum" }], certo: 0,
+        festa: "Isso! No ponto de coleta os materiais são reaproveitados com segurança." },
+      { id: "satelite", tipo: "imagem", pergunta: "O que ajuda a vigiar o desmatamento da Amazônia?", opcoes: [{ ic: "🛰️", txt: "Satélite" }, { ic: "🎈", txt: "Balão de festa" }], certo: 0,
+        festa: "Isso! O INPE usa imagens de satélite para acompanhar a floresta." },
+      { id: "desligar", tipo: "simnao", pergunta: "Desligar o que não está usando economiza energia?", certo: true,
+        festa: "Sim! Desligar ajuda a economizar energia." },
+      { id: "consertar", tipo: "imagem", pergunta: "O celular quebrou a tela. O que fazer primeiro?", opcoes: [{ ic: "🔧", txt: "Tentar consertar" }, { ic: "🛍️", txt: "Comprar outro na hora" }], certo: 0,
+        festa: "Isso! Consertar antes de trocar dá mais vida ao aparelho." },
+      { id: "explica", tipo: "explica", pergunta: "Conte uma coisa que você faz para cuidar da natureza." }
+    ],
+    m7: [
+      { id: "leitor", tipo: "imagem", pergunta: "Qual recurso lê em voz alta o que está na tela?", opcoes: [{ ic: "🔊", txt: "Leitor de tela" }, { ic: "🖨️", txt: "Impressora" }], certo: 0,
+        festa: "Isso! O leitor de tela ajuda quem não enxerga ou enxerga pouco." },
+      { id: "legenda", tipo: "imagem", pergunta: "O que ajuda quem não ouve a entender um vídeo?", opcoes: [{ ic: "💬", txt: "Legenda" }, { ic: "🔇", txt: "Tirar o som" }], certo: 0,
+        festa: "Isso! A legenda escreve o que é falado no vídeo." },
+      { id: "libras", tipo: "simnao", pergunta: "O VLibras traduz textos para a Libras?", certo: true,
+        festa: "Sim! O VLibras mostra um avatar fazendo os sinais da Libras." },
+      { id: "todos", tipo: "simnao", pergunta: "Acessibilidade é para todas as pessoas conseguirem usar a tecnologia?", certo: true,
+        festa: "Sim! Acessibilidade é tecnologia para todo mundo." },
+      { id: "explica", tipo: "explica", pergunta: "Conte um recurso que deixa o computador mais fácil para você." }
+    ],
+    m8: [
+      { id: "urna", tipo: "imagem", pergunta: "No Brasil, o voto é registrado em quê?", opcoes: [{ ic: "🗳️", txt: "Urna eletrônica" }, { ic: "🎒", txt: "Mochila" }], certo: 0,
+        festa: "Isso! O Brasil usa a urna eletrônica desde 1996." },
+      { id: "dezesseis", tipo: "simnao", pergunta: "Com 16 anos a pessoa já pode votar, se quiser?", certo: true,
+        festa: "Sim! Aos 16 e 17 anos o voto é opcional. A partir dos 18 é obrigatório." },
+      { id: "boato", tipo: "imagem", pergunta: "Chegou um vídeo que dá muita raiva, sem fonte. O que fazer?", opcoes: [{ ic: "🔎", txt: "Conferir antes" }, { ic: "📤", txt: "Repassar para todos" }], certo: 0,
+        festa: "Isso! Boato usa a raiva para ser repassado. Primeiro a gente confere." },
+      { id: "respeito", tipo: "simnao", pergunta: "Devo respeitar quem vota diferente de mim?", certo: true,
+        festa: "Sim! Na democracia, cada pessoa escolhe o seu voto." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que você faz antes de repassar uma notícia." }
+    ]
+  };
+  const pega93 = (mid, id) => Object.assign({}, C9b3[mid].find(c => c.id === id), { id: mid + id });
+  C9b3.rv = [pega93("m1", "problema"), pega93("m2", "aberto"), pega93("m3", "semnet"), pega93("m5", "erra"), pega93("m6", "lixo"), pega93("m7", "legenda"),
+    { id: "explica", tipo: "explica", pergunta: "Conte o que você mais gostou de aprender neste bimestre." }];
+  /* 🌟 9º ano · 4º bimestre de 2027: direitos, informação e o projeto de conclusão (09/12/2026). */
+  const C9b4 = {
+    m1: [
+      { id: "autor", tipo: "imagem", pergunta: "Quem fez o desenho é o quê?", opcoes: [{ ic: "🎨", txt: "O autor" }, { ic: "🧹", txt: "O faxineiro do desenho" }], certo: 0,
+        festa: "Isso! Quem cria é o autor. É ele quem decide como a obra pode ser usada." },
+      { id: "copiar", tipo: "simnao", pergunta: "Copiar o trabalho do colega e dizer que é seu está certo?", certo: false,
+        festa: "Muito bem! Isso se chama plágio. É como colar na prova." },
+      { id: "credito", tipo: "imagem", pergunta: "Usei a foto de outra pessoa (com licença CC BY). O que eu escrevo?", opcoes: [{ ic: "✍️", txt: "O nome do autor (crédito)" }, { ic: "🙈", txt: "Nada" }], certo: 0,
+        festa: "Isso! Dar o crédito é escrever o nome de quem criou." },
+      { id: "pedir", tipo: "simnao", pergunta: "Para usar uma obra com “todos os direitos reservados”, preciso pedir autorização?", certo: true,
+        festa: "Sim! Primeiro a gente pede autorização ao autor." },
+      { id: "explica", tipo: "explica", pergunta: "Conte um desenho ou trabalho que você criou." }
+    ],
+    m2: [
+      { id: "pedir", tipo: "imagem", pergunta: "Quero postar uma foto em que o colega aparece. O que faço antes?", opcoes: [{ ic: "🙋", txt: "Pergunto se pode" }, { ic: "📤", txt: "Posto sem falar nada" }], certo: 0,
+        festa: "Isso! “Posso postar essa foto em que você aparece?”" },
+      { id: "dormindo", tipo: "simnao", pergunta: "Posso postar a foto do colega dormindo, sem ele saber?", certo: false,
+        festa: "Muito bem! Sem autorização não se posta." },
+      { id: "nao", tipo: "imagem", pergunta: "O colega disse: “não quero que poste”. E agora?", opcoes: [{ ic: "🚫", txt: "Não posto" }, { ic: "🤫", txt: "Posto escondido" }], certo: 0,
+        festa: "Isso! Se a resposta for não, a gente respeita e não posta." },
+      { id: "provas", tipo: "simnao", pergunta: "Se postarem uma foto minha sem eu deixar, devo guardar os prints como prova?", certo: true,
+        festa: "Sim! Guarde as provas, peça para tirar e conte para um adulto de confiança." },
+      { id: "explica", tipo: "explica", pergunta: "Conte como você pede para postar uma foto de alguém." }
+    ],
+    m3: [
+      { id: "quem", tipo: "imagem", pergunta: "Antes de acreditar numa notícia, o que a gente olha?", opcoes: [{ ic: "🔎", txt: "Quem publicou e quando" }, { ic: "🎨", txt: "A cor da letra" }], certo: 0,
+        festa: "Isso! Quem publicou, quando e se outras fontes confirmam." },
+      { id: "golpe", tipo: "imagem", pergunta: "“Você ganhou um celular! Mande seus dados.” Isso é...", opcoes: [{ ic: "🎣", txt: "Golpe" }, { ic: "🎁", txt: "Presente de verdade" }], certo: 0,
+        festa: "Isso! Quem pede dados ou dinheiro com prêmio fácil quer aplicar um golpe." },
+      { id: "humor", tipo: "simnao", pergunta: "Uma notícia de humor (sátira) é verdade?", certo: false,
+        festa: "Muito bem! Sátira é piada. Vira mentira quando alguém repassa como se fosse verdade." },
+      { id: "foto", tipo: "imagem", pergunta: "Como saber onde uma foto já apareceu antes?", opcoes: [{ ic: "🔍", txt: "Pesquisar a própria foto" }, { ic: "✂️", txt: "Recortar a foto" }], certo: 0,
+        festa: "Isso! Pesquisar a própria foto se chama busca reversa de imagem." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que você faz quando uma notícia parece estranha." }
+    ],
+    m4: [
+      { id: "mao", tipo: "imagem", pergunta: "Qual destes é sinal de vídeo falso feito por IA?", opcoes: [{ ic: "✋", txt: "Mão com dedos a mais" }, { ic: "😊", txt: "Pessoa sorrindo" }], certo: 0,
+        festa: "Isso! Dedos a mais e mãos esquisitas são sinais de deepfake." },
+      { id: "famoso", tipo: "simnao", pergunta: "Um famoso dá celular de graça por um link. Devo clicar?", certo: false,
+        festa: "Muito bem! Costuma ser golpe com vídeo falso. Não clica e não compartilha." },
+      { id: "colega", tipo: "simnao", pergunta: "Fazer um vídeo falso de um colega, “de brincadeira”, está certo?", certo: false,
+        festa: "Muito bem! Isso desrespeita o colega e pode ser crime." },
+      { id: "fonte", tipo: "imagem", pergunta: "O vídeo parece perfeito, sem nenhum sinal. Como saber se é verdade?", opcoes: [{ ic: "📰", txt: "Conferir em sites de notícias" }, { ic: "🎲", txt: "Tirar no dado" }], certo: 0,
+        festa: "Isso! O mais importante é checar a fonte." },
+      { id: "explica", tipo: "explica", pergunta: "Conte o que você faz se receber um vídeo estranho." }
+    ],
+    m5: [
+      { id: "publico", tipo: "imagem", pergunta: "O guia do projeto é para quem?", opcoes: [{ ic: "🧒", txt: "Para os alunos do 6º ano" }, { ic: "🐶", txt: "Para os cachorros" }], certo: 0,
+        festa: "Isso! O guia é para ajudar os alunos do 6º ano." },
+      { id: "tema", tipo: "imagem", pergunta: "Qual destes pode ser o tema do guia?", opcoes: [{ ic: "🔑", txt: "Senhas fortes" }, { ic: "🍦", txt: "Sorvete de flocos" }], certo: 0,
+        festa: "Isso! Senhas fortes é um tema que vocês estudaram." },
+      { id: "dividir", tipo: "simnao", pergunta: "Dividir o trabalho em tarefas pequenas deixa o projeto mais fácil?", certo: true,
+        festa: "Sim! Cada pessoa da equipe fica com uma tarefa." },
+      { id: "ordem", tipo: "ordem", pergunta: "Toque na ordem: como fazer o projeto.", itens: [{ ic: "🎯", txt: "Escolher o tema" }, { ic: "🧩", txt: "Dividir as tarefas" }, { ic: "🎤", txt: "Apresentar" }],
+        festa: "Isso! Tema, tarefas e, no fim, a apresentação." },
+      { id: "explica", tipo: "explica", pergunta: "Conte qual parte do projeto você quer fazer." }
+    ],
+    m6: [
+      { id: "olhar", tipo: "imagem", pergunta: "Na apresentação, para onde a gente olha?", opcoes: [{ ic: "👀", txt: "Para as pessoas" }, { ic: "🧱", txt: "Para a parede" }], certo: 0,
+        festa: "Isso! Olhar para o público prende a atenção." },
+      { id: "letra", tipo: "imagem", pergunta: "Como fica melhor a letra no slide?", opcoes: [{ ic: "🔠", txt: "Grande" }, { ic: "🔡", txt: "Bem pequena" }], certo: 0,
+        festa: "Isso! Letra grande: a turma lê de longe." },
+      { id: "todos", tipo: "simnao", pergunta: "Na equipe, todo mundo participa?", certo: true,
+        festa: "Sim! Todos participam: isso também é avaliado." },
+      { id: "creditos", tipo: "simnao", pergunta: "No fim, a gente mostra de onde vieram as informações e as imagens?", certo: true,
+        festa: "Sim! Mostrar as fontes é respeitar quem criou." },
+      { id: "explica", tipo: "explica", pergunta: "Conte para a turma uma coisa do seu guia." }
+    ],
+    m7: [
+      { id: "clique", tipo: "imagem", pergunta: "“VOCÊ NÃO VAI ACREDITAR! Clique aqui!” Quem ganha com o clique?", opcoes: [{ ic: "💰", txt: "Quem ganha dinheiro com propaganda" }, { ic: "🎓", txt: "A sua escola" }], certo: 0,
+        festa: "Isso! Cada clique pode dar dinheiro com propaganda. É um caça-cliques." },
+      { id: "corrente", tipo: "simnao", pergunta: "Às vezes a pessoa repassa uma mentira sem saber que é mentira?", certo: true,
+        festa: "Sim! Ela acreditou e repassou. Por isso a gente confere antes." },
+      { id: "humilhar", tipo: "simnao", pergunta: "Um perfil falso que humilha um colega é brincadeira sem problema?", certo: false,
+        festa: "Muito bem! Humilhar é errado. A gente não compartilha e conta para um adulto." },
+      { id: "pergunta", tipo: "imagem", pergunta: "Qual é a pergunta de ouro antes de compartilhar?", opcoes: [{ ic: "🤔", txt: "Quem ganha se eu compartilhar?" }, { ic: "🍕", txt: "O que tem para o almoço?" }], certo: 0,
+        festa: "Isso! Quem ganha se eu acreditar e compartilhar isso?" },
+      { id: "explica", tipo: "explica", pergunta: "Conte uma notícia falsa que você já viu e não repassou." }
+    ],
+    m8: [
+      { id: "melhores", tipo: "imagem", pergunta: "O portfólio guarda quais trabalhos?", opcoes: [{ ic: "⭐", txt: "Os melhores trabalhos" }, { ic: "🗑️", txt: "O lixo" }], certo: 0,
+        festa: "Isso! O portfólio mostra os seus melhores trabalhos." },
+      { id: "pasta", tipo: "imagem", pergunta: "Onde a gente organiza os trabalhos no computador?", opcoes: [{ ic: "📁", txt: "Numa pasta" }, { ic: "🧦", txt: "Numa meia" }], certo: 0,
+        festa: "Isso! Numa pasta, com nomes claros." },
+      { id: "endereco", tipo: "simnao", pergunta: "Posso colocar o meu endereço e o meu telefone no portfólio?", certo: false,
+        festa: "Muito bem! Dados pessoais não entram no portfólio." },
+      { id: "autor", tipo: "simnao", pergunta: "Você é o autor dos trabalhos que você criou?", certo: true,
+        festa: "Sim! Você é o autor e pode colocar o seu primeiro nome no trabalho." },
+      { id: "explica", tipo: "explica", pergunta: "Conte qual foi o trabalho de que você mais gostou neste ano." }
+    ]
+  };
+  const pega94 = (mid, id) => Object.assign({}, C9b4[mid].find(c => c.id === id), { id: mid + id });
+  C9b4.rv = [pega94("m1", "copiar"), pega94("m2", "pedir"), pega94("m3", "quem"), pega94("m4", "famoso"), pega94("m5", "publico"), pega94("m6", "letra"),
+    { id: "explica", tipo: "explica", pergunta: "Conte o que você mais gostou de aprender neste bimestre." }];
+  const CARTAS = { "informatica-8ano-4bim": C8, "informatica-9ano-2027-1bim": C9b1, "informatica-9ano-2027-2bim": C9b2, "informatica-9ano-2027-3bim": C9b3, "informatica-9ano-2027-4bim": C9b4 };
 
   const baseDe = aid => { const a = P.apostila(aid) || {}; return a.base || aid; };
   function cartas(aid, mid) { return ((CARTAS[baseDe(aid)] || {})[mid] || []).slice(); }
