@@ -29,6 +29,8 @@ def limpa(s):
     s = re.sub(r"<[^>]+>", "", str(s or "")); s = html.unescape(s)
     return re.sub(r"\s+", " ", s).strip()
 
+def faixa(ab): return f"{ab[0]} questão" if ab == [1, 1] else (f"{ab[0]} questões" if ab[0] == ab[1] else f"{ab[0]} a {ab[1]} questões")
+
 def e_lista(x): return x[0] if len(x) == 1 else ", ".join(x[:-1]) + " e " + x[-1]
 
 def codigos(m): return re.findall(r"EF0\dCO\d\d", m.get("datas", ""))
@@ -116,12 +118,12 @@ def guia(serie):
         "e o 📒 Diário recebe o cronograma.", "Datas: ")
     lin = []
     for i, m in enumerate(fixas, 1):
-        lin.append([f"Aula {i}", limpa(m["titulo"]), limpa(m["objetivo"]).rstrip(".").capitalize(), " · ".join(codigos(m))])
+        lin.append([f"Aula {i}", limpa(m["titulo"]), (lambda o: o[:1].upper() + o[1:])(limpa(m["objetivo"]).rstrip(".")), " · ".join(codigos(m))])
     lin.append([f"Aula {len(fixas)+1}", "🔁 Revisão para a prova", "Retomar as missões que a turma estudou (o painel escolhe pelo Diário)", "todas"])
     lin.append([f"Aula {len(fixas)+2}", "📝 Prova no portal", "Até 10 questões, só das missões que a turma estudou", "—"])
     lin.append(["Depois da prova", "📝 Atividade de recuperação", "Para quem não fechou 5,0; liberada aluno por aluno no painel", "—"])
     for m in extras:
-        lin.append(["⭐ Se sobrar aula", limpa(m["titulo"]), limpa(m["objetivo"]).rstrip(".").capitalize(), " · ".join(codigos(m))])
+        lin.append(["⭐ Se sobrar aula", limpa(m["titulo"]), (lambda o: o[:1].upper() + o[1:])(limpa(m["objetivo"]).rstrip(".")), " · ".join(codigos(m))])
     tabela(doc, ["Quando", "Missão", "O aluno aprende a…", "BNCC"], lin)
     par(doc, " entram quando a turma está adiantada ou quando o calendário dá uma semana a mais; também servem para reposição, "
         "para quem termina rápido e para o 🏠 estudo em casa. Uma extra que não for usada passa para o bimestre seguinte (cada missão é independente).", "⭐ Missões extras: ")
@@ -194,7 +196,8 @@ def guia(serie):
         "Abaixo disso, o aluno vê “🎯 Quase lá!” e a lista do que refazer. Os dois números podem ser mudados em ⚙️ Configurar › 🎛️ Ajustes da aula. "
         "A Revisão e a recuperação não entram nessa regra. O visto marcado à mão no Diário sempre vale.", "🎯 Visto com domínio: ")
     pr = json.load(open(f"{T}/prova-{B}.json", encoding="utf-8"))[serie]
-    par(doc, f" o banco tem {pr['total']} questões ({pr['por']} por missão: {pr['me']} de múltipla escolha e {pr['vf']} de verdadeiro ou falso, das Perguntas rápidas). "
+    por = f"{pr['min']} por missão" if pr['min'] == pr['max'] else f"de {pr['min']} a {pr['max']} por missão"
+    par(doc, f" o banco tem {pr['total']} questões ({por}; {pr['me']} de múltipla escolha e {pr['vf']} de verdadeiro ou falso, das Perguntas rápidas). "
         "Na aba 📝 Prova o painel marca sozinho as missões que a turma estudou (pelo cronograma do Diário) e o professor confere. "
         "Aluno 🧩 com “3 alternativas” vê só 3 opções por questão.", "Prova: ")
     par(doc, " no lugar da prova, o professor pode escolher a 📝 Aula avaliativa ou “só tarefas” em 📝 Prova › 🧭 Como avaliar este bimestre?", "Outros jeitos de avaliar: ")
@@ -207,11 +210,12 @@ def guia(serie):
         "Outro caminho, no mesmo lugar: “Liberar recuperação” abre uma 2ª tentativa da prova só para aquele aluno (vale a maior nota).")
     gabarito(doc, rc)
 
+    pr = json.load(open(f"{T}/prova-{B}.json", encoding="utf-8"))[serie]
     # 👣 / 🧩
     doc.add_heading("👣 Trilha Passo a Passo e alunos 🧩", level=1)
     par(doc, "O aluno marcado com 👣 no painel abre sozinho a Trilha Passo a Passo desta série: as mesmas missões, mais simples, quase tudo por clique, "
         "sem Desafio e Turbo, com uma pergunta só no 🔁 Lembra? e duas situações no 🌎 Onde eu uso isso?. As respostas da Trilha aparecem na Tela da aula "
-        "quando o professor abre a apostila da Trilha. Na prova, a Trilha tem, por missão, 1 questão de 3 alternativas e 3 de verdadeiro ou falso.")
+        f"quando o professor abre a apostila da Trilha. Na prova, a Trilha tem, por missão, {faixa(pr['trilha']['me'])} de {pr['trilha']['alt']} alternativas e {faixa(pr['trilha']['vf'])} de verdadeiro ou falso.")
     par(doc, "Os 📝 Apoios de cada aluno 🧩 (PEI) ficam no painel e são revistos no começo do ano, com os PEIs novos (só leitura).")
 
     out = f"{T}/Guia do Professor - Informatica - {serie}o ano - {B}o bimestre de 2027.docx"
