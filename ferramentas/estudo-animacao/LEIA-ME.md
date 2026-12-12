@@ -75,3 +75,21 @@ O teste do 6º M2 aprovou a técnica ("que salto gigantesco"). Agora: régua em 
   - **Dinheiro:** todas são grátis.
   - **Limite do Claude:** o 3D gasta bem mais que o 2D, porque exige muitas idas e vindas.
   - **Peso no computador:** renderizar vídeo 3D pesa no computador que faz o vídeo, e um jogo 3D pesa no computador do aluno.
+
+### 🎮 10 repositórios para jogos 3D (reel do @luizsantos.ia, 12/12/2026)
+Lista tirada do próprio vídeo (nomes conferidos nos quadros). Todos gratuitos no GitHub. **Nada instalado nem testado ainda.**
+
+| # | Para quê | Repositório | Serve no navegador (portal)? |
+|---|---|---|---|
+| 1 | Física (cair, bater, empurrar) | Jolt Physics | ✅ tem versão web (JoltPhysics.js) |
+| 2 | Cenários / terreno | Terrain3D | ❌ plugin do Godot |
+| 3 | Efeitos (explosão, magia) | Effekseer | ⚠️ tem versão web, mais trabalhosa |
+| 4 | Mundo de blocos (estilo Minecraft) | Voxel Tools | ❌ plugin do Godot |
+| 5 | Inimigo/personagem que anda sozinho | Recast Navigation | ✅ tem versão web (recast-navigation-js) |
+| 6 | Texturas | Material Maker | ➖ programa para criar texturas (usa-se antes, não no jogo) |
+| 7 | Animação de personagem | ozz-animation | ❌ C++ |
+| 8 | Deixar o 3D leve | meshoptimizer | ✅ tem versão web (bom para os PCs da sala) |
+| 9 | Gerar terreno e ruído | FastNoise Lite | ✅ tem versão em JavaScript |
+| 10 | Desenho na tela (motor gráfico) | bgfx | ❌ C++ |
+
+**Para o portal:** os 4 marcados ✅ combinam com o **three.js** e com a ideia da 🏙️ cidade digital em mundo aberto. Antes de adotar: confirmar licença de cada um e testar o peso nos computadores da sala.

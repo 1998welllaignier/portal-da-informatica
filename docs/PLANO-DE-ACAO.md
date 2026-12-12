@@ -57,7 +57,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 
 ## 💡 IDEIAS PARA O FUTURO (desenhar e aprovar antes de construir)
 - **🏙️ Cidade digital em mundo aberto (04/12/2026):** pixel art isométrica; os lugares da cidade guardam as missões. Inspiração: o jogo dos alunos sobre Canaã dos Carajás. Junto: um **simulador de montar a rede** (roteador, switch, cabos e Wi-Fi) para o 8º e o 9º. Detalhes e teste em `ferramentas/estudo-animacao/LEIA-ME.md`.
-- **🧊 3D para avaliar em 2027:** three.js e Blender com o Claude (consomem mais recurso; avaliar antes). Notas em `ferramentas/estudo-animacao/LEIA-ME.md`.
+- **🧊 3D para avaliar em 2027:** three.js e Blender com o Claude (consomem mais recurso; avaliar antes). Notas em `ferramentas/estudo-animacao/LEIA-ME.md` Junto: os 10 repositórios de jogos 3D do reel de 12/12/2026 (4 servem no navegador: Jolt, Recast, meshoptimizer, FastNoise), lista na mesma nota.
 - **Guardado para um dia:** a história "aventura" do 6º da aula de IA (vídeo em `ferramentas/video2d/especial-ia-6ano-guardado-aventura`; apostila em `ferramentas/aula_especial/ia-6ano-guardado-aventura`).
 - **📋 Aba "Plano" no painel do professor:** mostrar esta lista (pendências, feito e ideias) para ele acompanhar pelo celular (também na fila, item 7).
 
