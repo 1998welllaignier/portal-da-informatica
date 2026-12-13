@@ -105,7 +105,7 @@ function legenda(t) {
   let x = 960 - tot / 2; g.textBaseline = "middle"; g.textAlign = "left";
   pedaco.forEach((w, i) => { const dito = t >= w.t - .04, prox = i < pedaco.length - 1 ? pedaco[i + 1].t : w.t + .45, agora = dito && t < prox;
     g.fillStyle = agora ? YEL : dito ? "#ffffff" : "#c9d1e0";
-    if (agora) { const p = 1 + .07 * Math.sin(Math.PI * seg(t, w.t - .04, w.t + .16)); g.save(); g.translate(x + ws[i] / 2, 1010); g.scale(p, p); g.textAlign = "center"; g.fillText(w.s, 0, 2); g.restore(); }
+    if (agora) { const p = 1 + Math.min(.07, esp * 1.2 / ws[i]) * Math.sin(Math.PI * seg(t, w.t - .04, w.t + .16)); /* o pulinho nunca invade o espaço da palavra vizinha */ g.save(); g.translate(x + ws[i] / 2, 1010); g.scale(p, p); g.textAlign = "center"; g.fillText(w.s, 0, 2); g.restore(); }
     else g.fillText(w.s, x, 1012);
     x += ws[i] + esp; });
   g.restore();
