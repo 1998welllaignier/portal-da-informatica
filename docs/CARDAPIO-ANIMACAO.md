@@ -27,7 +27,7 @@ O professor nunca precisa saber de onde veio cada técnica. Se ele não estiver 
 2. **Mundo**: uma frase. Ex.: 6º M2: "dentro do computador há uma cidade; o 2 + 3 viaja de trem pelas três estações".
 3. **Tipo de cada cena** (seção 3) → **estilo** → **mapa** (seção 6) → professor aprova.
 4. **Amostra** de 20–30 s da parte mais difícil (sempre que houver estilo novo ou mundo novo).
-5. **Tempos das palavras**: `python3 ferramentas/animacao/tempos.py <pasta>` (gera `palavras.js`).
+5. **Tempos das palavras**: `python3 ferramentas/animacao/alinhar.py <pasta>` (gera `palavras.js`; cada trecho entre pausas é transcrito pelo Whisper e preso ao roteiro). O `tempos.py` (por sílabas) ficou só de reserva: no vídeo da formatura (13/12/2026) ele deixou a legenda até 6 s fora da fala nos capítulos longos, e o professor reprovou. **Conferência obrigatória antes de entregar:** sortear 8 palavras no meio dos capítulos longos e ouvir (Whisper) o que a voz diz no tempo marcado.
 6. **Cenas** em `ferramentas/animacao/videos/<nome>/cenas.js` (copiar de `ferramentas/animacao/modelo/`). **Tudo** é marcado pela palavra falada: `wt(cena, "palavra")`.
 7. **Montagem com conferências**: `bash ferramentas/animacao/montar.sh <pasta> [--de X --ate Y] [--vinheta "MISSÃO 2" "TÍTULO" "6º ANO"]`
    (verificador de legenda/selo/etapa → imagem → música e efeitos → voz → congelamentos, telas pretas, volume → folha de contato).
@@ -226,7 +226,8 @@ O rascunho sai pronto do `mapa_sugerido.py` (seção 5.7). Junto do mapa vai **u
 | `mapa_sugerido.py` | rascunho do mapa (tipo, estilo, efeitos e transição de cada cena) a partir do `falas.txt` |
 | `personagem.js` | `POSES` (13 emoções), `pose(t, partitura)`, `personagem(cfg, …)` (cabelo longo ou curto, corpo inteiro ou da cintura para cima, braços separados para ficar por cima da mesa) |
 | `isometrico.js` | `IP`, `caixaI`, `noChao`, `naParedeE`, `ilhaI`, `trilhaI`, `rotaI`, `noCaminho`, `pulsos`, `capacitor`, `engrI`, `ledsI`, `ceuDentro`, `cresce` |
-| `tempos.py` | tempo de cada palavra da voz → `palavras.js` (mesmo método do `fala_sync.py`) |
+| `alinhar.py` | tempo de cada palavra ancorado no reconhecimento da fala (padrão) |
+| `tempos.py` | tempo de cada palavra pelas sílabas (reserva; escorrega em parágrafo longo) |
 | `sons.js` + `audio.py` | lista de efeitos de cada cena + música e efeitos sintetizados (sem arquivos de terceiros) |
 | `verificar.mjs` | texto embaixo da legenda, do selo ou da etapa (❌), texto passando pela borda (⚠️), palavra marcada errada (❌), erro na página (❌) |
 | `montar.sh` | tudo em um comando, com as conferências |

@@ -9,7 +9,8 @@ R=ferramentas/animacao; V=$R/videos/<serie>-<missao>        # ex.: videos/7ano-m
 cp -r $R/modelo $V
 cp ferramentas/video2d/<pasta-do-video>/falas.txt $V/         # o texto da voz (um parágrafo por cena)
 mkdir -p $V/voz && cp <voz.mp3> $V/voz/voz.mp3 && cp <cortes.json> $V/voz/cortes.json   # a voz que passou no crivo (fora do git)
-python3 $R/tempos.py $V                                        # → palavras.js (tempo de cada palavra)
+python3 $R/alinhar.py $V                                       # → palavras.js (tempo de cada palavra, ancorado no que a voz disse)
+# (tempos.py = método antigo por sílabas; escorrega em parágrafo longo — use só se o alinhar.py falhar)
 python3 $R/mapa_sugerido.py $V                                 # → MAPA-rascunho.md: tipo, estilo, EFEITOS e transição de cada cena (régua 3 + 5.7)
 # conferir o rascunho pelo sentido → mapa (seção 6) → escrever as cenas em $V/cenas.js
 bash $R/montar.sh $V --de 0 --ate 25 --saida /tmp/amostra.mp4  # amostra (estilo novo ou mundo novo)
@@ -44,7 +45,8 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 | `mapa_sugerido.py` | rascunho do mapa a partir do `falas.txt` (o professor não escolhe efeito: o diretor confere o rascunho e segue) |
 | `personagem.js` | 13 emoções atuadas, `pose`, `personagem` (cabelo longo ou curto, com ou sem pernas, braços por cima da mesa) |
 | `isometrico.js` | projeção 2:1, caixas, ilha, trilhas, pulsos, capacitores, engrenagens, LEDs, céu |
-| `tempos.py` | `palavras.js` a partir da voz |
+| `alinhar.py` | `palavras.js` a partir da voz, **ancorado pelo Whisper** trecho a trecho (padrão desde 13/12/2026) |
+| `tempos.py` | método antigo (sílabas); em parágrafos longos a legenda escorregava até 6 s |
 | `sons.js`, `audio.py` | lista de efeitos + música e efeitos sintetizados |
 | `verificar.mjs` | conferência de legenda, selo, etapa, bordas e palavras |
 | `montar.sh` | tudo num comando, com congelamentos, telas pretas, volume e folha de contato |
