@@ -235,7 +235,7 @@ Combinado com o professor em 08/11/2026. Ao criar o material de um bimestre, ent
 6. **Cronograma**: `missoes4` (renomear para o bimestre) de cada turma no `dados/catalogo.js` + cronograma no 📒 Diário.
 7. **Atividade de recuperação** por série; **boletim em PDF** e planilha pelo Diário; lançamento no SIGE só do 6º ano.
 8. **Apoios dos alunos 🧩**: rever os PEIs novos (só leitura) e atualizar os 📝 Apoios, 👣 e "3 alternativas".
-9. **Vídeo da missão**: segue `docs/PADRAO-VIDEOS-2D.md` (voz Gemini/Charon com crivo e limite de custo, legenda sincronizada que não cobre nada, abertura, verificador) e `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe o estilo e os efeitos de cada cena). YouTube **não listado** no canal do professor, ligado em `P.videosMissao` (`js/historia.js`); o vídeo passa no projetor. *(O fluxo antigo com voz do Grok/HeyGen e `video_historia.py`, de 09/11/2026, está no histórico do git e não vale mais.)*
+9. **Vídeo da missão**: segue `docs/PADRAO-VIDEOS-2D.md` (voz oficial do **Chilito**, a IA Muse da Meta, desde 15/12/2026, com crivo; Gemini/Charon só como reserva; legenda sincronizada que não cobre nada, abertura, verificador) e `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe o estilo e os efeitos de cada cena). YouTube **não listado** no canal do professor, ligado em `P.videosMissao` (`js/historia.js`); o vídeo passa no projetor. *(O fluxo antigo com voz do Grok/HeyGen e `video_historia.py`, de 09/11/2026, está no histórico do git e não vale mais.)*
 10. **Revisão com o professor** na véspera de cada aula (assunto simples, respostas, perguntas comuns, pontos de atenção).
 11. Testar no simulador (Playwright + mock), subir a versão (`?v=`), commit em português, atualizar o `docs/PLANO-DE-ACAO.md`.
 
