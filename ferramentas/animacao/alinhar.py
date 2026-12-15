@@ -38,7 +38,7 @@ subprocess.run(f"ffmpeg -loglevel error -y -i {pasta}/voz/voz.mp3 -ac 1 -ar 1600
 w = wave.open(wav16); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768; END = len(a) / 16000
 H = 160; fr = len(a) // H; env = np.sqrt((a[:fr * H].reshape(fr, H) ** 2).mean(1)); db = 20 * np.log10(env + 1e-6)
 db = np.convolve(db, np.ones(3) / 3, "same"); topo = np.percentile(db, 95); fala = db > topo - 30
-def trechos(a0, b0, pmin=.18, tmin=.9, tmax=9.0):
+def trechos(a0, b0, pmin=float(os.environ.get("ALINHA_PMIN", .18)), tmin=float(os.environ.get("ALINHA_TMIN", .9)), tmax=9.0):
     seg, i0, ini = [], None, None
     for i in range(int(a0 * 100), min(int(b0 * 100), len(fala))):
         if fala[i]:
