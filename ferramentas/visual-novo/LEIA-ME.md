@@ -3,10 +3,12 @@
 **Ainda não está no portal.** É o estilo do "depois" da comparação antes × depois que o professor vai aprovar:
 https://claude.ai/artifact/14dvwy3PCdsNR1qWfvHPvA (lista de missões, tela da missão e sala de espera).
 
-- `depois.css`: a camada de estilo usada nas fotos (por cima do `css/portal.css`, sem mexer nele).
+- **Estudo das 3 direções (16/12/2026):** https://claude.ai/artifact/8s2K2qEzvrB72SmcbXzrr1 (com o montador de mistura).
+  `dirA.css` 🅰️ moderno suave (é o "depois" da 1ª comparação) · `dirB.css` 🅱️ jogo/cartoon (letra Nunito) · `dirC.css` 🅲 tecnológico escuro (letra Space Grotesk).
+  As fontes Nunito e Space Grotesk foram embutidas só nas fotos; aprovadas, entram como arquivo em `css/fontes/`, como a PressStart.
+  As fotos são tiradas sem o tema de Natal (`localStorage pp-tema = nenhum` no navegador de teste).
 - `fotos.js`: tira as 3 telas com a turma simulada. Uso (com o servidor de teste ligado na porta 8791):
-  `SIM_URL=http://localhost:8791 PFX=depois CSS=ferramentas/visual-novo/depois.css NODE_PATH=/opt/node-tools/node_modules node ferramentas/visual-novo/fotos.js`
-  (ajuste a pasta de saída `OUT` no topo do arquivo).
+  `SIM_URL=http://localhost:8791 PFX=dirA CSS=ferramentas/visual-novo/dirA.css OUT=/tmp/ NODE_PATH=/opt/node-tools/node_modules node ferramentas/visual-novo/fotos.js`
 
 Aprovado, o plano é virar `css/visual.css` ligado no `index.html`, em etapas (lista e missão primeiro, sala de espera depois),
 com um controle no painel para desligar, e a regressão completa a cada etapa.

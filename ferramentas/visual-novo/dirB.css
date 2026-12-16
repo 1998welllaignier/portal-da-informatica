@@ -1,0 +1,45 @@
+/* 🅱️ JOGO / CARTOON — estudo de 16/12/2026 (não está no portal) */
+:root { --cor: #ff5d8f; --raio: 18px; --tinta: #1d1d3a; }
+body { font-family: "Nunito", "Segoe UI", system-ui, sans-serif !important; font-weight: 600; color: #1d1d3a !important;
+  background: radial-gradient(#1d1d3a1a 1.5px, transparent 1.6px) 0 0/22px 22px, #fff7e6 !important; }
+h1, h2, h3, b, strong { font-weight: 900 !important; }
+.topbar { background: #ffd23f !important; color: #1d1d3a !important; border-bottom: 4px solid #1d1d3a; min-height: 66px; }
+.topbar a, .topbar .brand, .topbar .tb-nome, .topbar .tb-turma { color: #1d1d3a !important; }
+.brand-prof { color: #b8336a !important; }
+.tb-info { background: #fff !important; color: #1d1d3a !important; border: 3px solid #1d1d3a; border-radius: 14px !important; box-shadow: 3px 3px 0 #1d1d3a; }
+.tb-btn { background: #fff !important; color: #1d1d3a !important; border: 3px solid #1d1d3a !important; box-shadow: 3px 3px 0 #1d1d3a; font-weight: 900; }
+.topbar img, .topbar svg.avatar-svg { border: 3px solid #1d1d3a; border-radius: 50%; background: #4cc9f0; }
+.btn { border: 3px solid #1d1d3a !important; box-shadow: 4px 4px 0 #1d1d3a !important; border-radius: 14px; background: #ff5d8f; color: #fff; font-weight: 900; }
+.btn-sec { background: #fff !important; color: #1d1d3a !important; }
+.btn-ok { background: #06d6a0 !important; color: #1d1d3a !important; }
+.migalhas a { color: #b8336a; font-weight: 800; }
+.capa { background: #4cc9f0 !important; color: #1d1d3a !important; border: 4px solid #1d1d3a; box-shadow: 8px 8px 0 #1d1d3a; border-radius: 26px !important; }
+.capa h1 { font-weight: 900; font-size: clamp(2rem, 4vw, 2.9rem) !important; }
+.capa-esc { opacity: 1 !important; font-weight: 700; } .capa-prof { color: #b8336a !important; }
+.capa-masc { border: 4px solid #1d1d3a; box-shadow: 5px 5px 0 #1d1d3a; transform: rotate(3deg); }
+.jogos5-cta, .bol-cta { border: 4px solid #1d1d3a !important; box-shadow: 6px 6px 0 #1d1d3a !important; border-radius: 22px !important; color: #1d1d3a !important; }
+.jogos5-cta { background: #c77dff !important; } .bol-cta { background: #06d6a0 !important; }
+.jogos5-ir { border: 3px solid #1d1d3a; box-shadow: 3px 3px 0 #1d1d3a; }
+.tela:has(.grid-missoes) { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.tela:has(.grid-missoes) > * { flex: 1 1 100%; min-width: 0; }
+.tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 9px); margin: 18px 0 0 !important; }
+.grid-missoes { gap: 20px !important; margin-top: 26px !important; counter-reset: mis; }
+.card-missao { counter-increment: mis; position: relative; border: 4px solid #1d1d3a !important; box-shadow: 6px 6px 0 #1d1d3a !important; border-radius: 22px !important; transition: transform .12s, box-shadow .12s; }
+.card-missao:hover { transform: translate(-2px, -3px); box-shadow: 8px 9px 0 #1d1d3a !important; }
+.card-missao::before { content: counter(mis); position: absolute; top: -14px; right: 14px; width: 38px; height: 38px; display: grid; place-items: center; font-weight: 900; background: #ffd23f; border: 3px solid #1d1d3a; border-radius: 50%; }
+.card-missao:nth-child(4n+1) { background: #e0f7ff !important; } .card-missao:nth-child(4n+2) { background: #fff1c2 !important; }
+.card-missao:nth-child(4n+3) { background: #ffe0ec !important; } .card-missao:nth-child(4n+4) { background: #dcfbef !important; }
+.cm-obj { color: #3b3b5c !important; font-weight: 600; }
+.mini-bar { height: 12px !important; border: 2px solid #1d1d3a; background: #fff !important; } .mini-bar i { background: #06d6a0 !important; }
+.mis-nav { background: #fff !important; border: 4px solid #1d1d3a !important; box-shadow: 6px 6px 0 #1d1d3a !important; border-radius: 22px !important; }
+.mis-nav .mn-trilha a.atual { background: #ffd23f !important; color: #1d1d3a !important; border: 3px solid #1d1d3a; }
+.pag-mis { color: #b8336a !important; }
+.mis-pag h1 { font-size: 2.4rem; }
+.objetivo { background: #e0f7ff !important; border: 3px solid #1d1d3a; box-shadow: 4px 4px 0 #1d1d3a; border-radius: 16px !important; }
+.alerta { background: #fff1c2 !important; border: 3px solid #1d1d3a !important; box-shadow: 4px 4px 0 #1d1d3a; border-radius: 16px !important; }
+.nivel-info, .nivel-lembra { border: 3px solid #1d1d3a !important; border-radius: 16px !important; }
+.atv { border: 4px solid #1d1d3a !important; box-shadow: 6px 6px 0 #1d1d3a !important; border-radius: 22px !important; }
+/* sala de espera: já é o estilo "jogo"; só a fonte e cores mais vivas */
+.es-arena { background: linear-gradient(180deg, #4cc9f0 0%, #90e0ef 60%, #06d6a0 100%) !important; }
+.es-titulo { background: #ff5d8f !important; color: #fff !important; }
+.es-lobby .es-card:nth-child(1) { background: #ffb3c8 !important; }
