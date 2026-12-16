@@ -1,0 +1,85 @@
+/* 🎨 PROTÓTIPO "depois" (16/12/2026) — só para as fotos do antes × depois; NÃO está no portal */
+:root { --cor: #4f46e5; --raio: 20px; --linha: #e6e8f0;
+  --sombra: 0 1px 2px rgba(30,41,90,.05), 0 14px 34px -14px rgba(30,41,90,.22); }
+body { background: radial-gradient(1200px 600px at 10% -10%, #e0e7ff 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #ccfbf1 0%, transparent 55%), #f6f7fb !important; letter-spacing: -.005em; }
+h1, h2, h3 { letter-spacing: -.02em; }
+
+/* topo: vidro escuro, peças em "pílula" */
+.topbar { background: rgba(15,18,40,.86) !important; backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(255,255,255,.08); box-shadow: 0 8px 24px -12px rgba(15,18,40,.5); min-height: 64px; }
+.topbar::after, .topbar::before { opacity: .55; }
+.brand { font-size: 1.08rem; }
+.brand-prof { color: #a5b4fc !important; }
+.tb-nome { font-weight: 800; }
+.tb-info { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.12); border-radius: 999px !important; padding: 6px 16px !important; }
+.tb-btn { border-radius: 999px !important; border-color: rgba(255,255,255,.25) !important; padding: 7px 16px !important; }
+.topbar img, .topbar svg.avatar-svg { border-radius: 50%; box-shadow: 0 0 0 3px #818cf8; }
+
+/* botões */
+.btn { border-radius: 999px; border: 0; background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 6px 16px -6px rgba(79,70,229,.6); padding: 10px 22px; }
+.btn-sec { background: #fff; color: #1e1b4b; box-shadow: inset 0 0 0 1.5px #e0e3ee, 0 2px 6px -2px rgba(30,41,90,.12); }
+.btn-ok { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 6px 16px -6px rgba(22,163,74,.6); }
+.migalhas { font-size: .85rem; } .migalhas a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+
+/* ---------- 📚 lista de missões ---------- */
+.capa { position: relative; overflow: hidden; border-radius: 28px !important; padding: 34px 36px !important;
+  background: radial-gradient(500px 260px at 85% 20%, rgba(255,255,255,.22), transparent 60%), linear-gradient(120deg, #4338ca 0%, #7c3aed 55%, #0ea5e9 100%) !important;
+  box-shadow: 0 24px 50px -24px rgba(67,56,202,.7); }
+.capa::before { content: ""; position: absolute; width: 340px; height: 340px; left: -120px; bottom: -200px; border-radius: 50%; background: rgba(255,255,255,.10); }
+.capa-esc { font-size: .9rem; opacity: .85; }
+.capa h1 { font-size: clamp(1.9rem, 3.8vw, 2.8rem) !important; font-weight: 900; }
+.capa-prof { color: #fde68a !important; font-size: 1.05rem !important; }
+.capa-masc { width: 140px !important; border-radius: 26px !important; background: rgba(255,255,255,.16) !important; backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transform: rotate(-4deg); }
+.jogos5-cta, .bol-cta { border-radius: 22px !important; box-shadow: var(--sombra) !important; border: 0 !important; }
+.tela:has(.grid-missoes) { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.tela:has(.grid-missoes) > * { flex: 1 1 100%; min-width: 0; }
+.tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 8px); margin: 16px 0 0 !important; }
+.jogos5-ir, .bol-cta .jogos5-ir, .jogos5-cta b:last-child { white-space: nowrap; border-radius: 999px !important; }
+.grid-missoes { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; gap: 18px !important; margin-top: 26px !important; counter-reset: mis; }
+.card-missao { counter-increment: mis; position: relative; border: 1px solid rgba(30,41,90,.06) !important; border-left: 1px solid rgba(30,41,90,.06) !important; border-radius: 22px !important; padding: 20px 20px 18px !important; box-shadow: var(--sombra) !important; background: #fff !important; transition: transform .18s, box-shadow .18s; gap: 8px !important; }
+.card-missao:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(30,41,90,.06), 0 22px 40px -16px rgba(79,70,229,.35) !important; }
+.card-missao::before { content: "MISSÃO " counter(mis); position: absolute; top: 22px; right: 20px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; color: #6366f1; background: #eef2ff; padding: 4px 10px; border-radius: 999px; }
+.cm-ic { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #eef2ff, #e0f2fe); font-size: 1.9rem !important; }
+.card-missao:nth-child(4n+2) .cm-ic { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.card-missao:nth-child(4n+3) .cm-ic { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+.card-missao:nth-child(4n+4) .cm-ic { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.cm-svg { width: 40px !important; height: 40px !important; }
+.cm-tit { font-size: 1.12rem !important; line-height: 1.25; }
+.cm-tit { font-weight: 800 !important; }
+.cm-obj { color: #64748b !important; }
+.mini-bar { height: 10px !important; background: #eef0f6 !important; }
+.mini-bar i { background: linear-gradient(90deg, #22c55e, #10b981) !important; border-radius: 99px; min-width: 6px; }
+
+/* ---------- 🎯 tela da missão ---------- */
+.mis-nav { background: rgba(255,255,255,.75) !important; backdrop-filter: blur(10px); border: 1px solid rgba(30,41,90,.07) !important; border-radius: 24px !important; box-shadow: var(--sombra) !important; }
+.mn-trilha a::before { box-shadow: none !important; border-width: 2px !important; }
+.mis-nav .mn-trilha a.atual { background: linear-gradient(135deg, #eef2ff, #e0e7ff) !important; color: #3730a3 !important; box-shadow: none !important; }
+.mn-trilha a.atual::before { background: #4f46e5 !important; border-color: #c7d2fe !important; }
+.mn-trilha li.trancada .mn-tranca { background: #f4f5f9 !important; border-radius: 12px; }
+.pag-mis { color: #6366f1 !important; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
+.mis-pag h1 { font-size: 2.3rem; font-weight: 900; }
+.objetivo { position: relative; background: linear-gradient(135deg, #eef2ff, #f0f9ff) !important; border: 1px solid #e0e7ff; border-radius: 18px !important; padding: 14px 18px 14px 58px !important; }
+.objetivo::before { content: "🎯"; position: absolute; left: 16px; top: 14px; font-size: 1.5rem; }
+.alerta { background: #fffbeb !important; border: 1px solid #fde68a !important; border-radius: 18px !important; padding: 8px 18px !important; }
+.nivel-info, .nivel-lembra { border-radius: 16px !important; }
+.atv { border: 1px solid rgba(30,41,90,.06) !important; border-left: 1px solid rgba(30,41,90,.06) !important; border-radius: 24px !important; box-shadow: var(--sombra) !important; overflow: hidden; position: relative; padding: 22px 24px !important; }
+.atv::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #6366f1, #0ea5e9); }
+
+/* ---------- 🏟️ sala de espera: troca as bordas pretas grossas por cartões macios ---------- */
+.es-arena { border: 0 !important; box-shadow: 0 30px 60px -30px rgba(30,64,175,.55) !important; border-radius: 32px !important; background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #bbf7d0 100%) !important; }
+.es-titulo { border: 0 !important; box-shadow: 0 10px 24px -10px rgba(161,98,7,.6) !important; border-radius: 999px !important; padding: .3rem 1.3rem !important; background: linear-gradient(135deg, #fde047, #facc15) !important; }
+.es-nome { border: 0 !important; box-shadow: 0 10px 24px -12px rgba(15,23,42,.45) !important; border-radius: 999px !important; letter-spacing: .06em; }
+.es-lobby .es-placar, .es-bloco, .es-conq, .es-copa, .es-turma, .es-vivo { border: 0 !important; box-shadow: 0 1px 2px rgba(30,41,90,.06), 0 16px 32px -18px rgba(30,41,90,.45) !important; border-radius: 24px !important; background: rgba(255,255,255,.92) !important; backdrop-filter: blur(6px); }
+.es-lobby .es-placar { background: linear-gradient(135deg, #fffbeb, #ffffff) !important; }
+.es-lobby .es-placar i { border: 0 !important; background: #fef3c7 !important; height: 10px !important; }
+.es-lobby .es-status { border: 0 !important; background: rgba(255,255,255,.7) !important; border-radius: 999px !important; box-shadow: inset 0 0 0 2px rgba(37,99,235,.25); }
+.es-lobby .es-card { border: 0 !important; box-shadow: 0 1px 2px rgba(30,41,90,.06), 0 16px 30px -18px rgba(30,41,90,.5) !important; border-radius: 24px !important; }
+.es-lobby .es-card:hover { transform: translateY(-4px) !important; box-shadow: 0 24px 40px -18px rgba(79,70,229,.55) !important; }
+.es-lobby .es-card-ic { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.75); }
+.es-m { border: 0 !important; background: #eef0f6 !important; box-shadow: inset 0 0 0 2px #d9dcea !important; }
+.es-m.ok { background: linear-gradient(135deg, #4ade80, #22c55e) !important; color: #fff !important; box-shadow: none !important; }
+.es-m.hoje { background: linear-gradient(135deg, #fde047, #facc15) !important; outline: 0 !important; box-shadow: 0 0 0 6px rgba(250,204,21,.35), 0 10px 20px -8px rgba(161,98,7,.6) !important; }
+.es-m.hoje::after { background: #4f46e5 !important; border-radius: 999px !important; padding: 0 8px !important; }
+.es-fio.ok { background: linear-gradient(90deg, #22c55e, #4ade80) !important; }
+.es-lobby [class*="copa"] { border-color: transparent !important; }
+.es-conq, .es-copa, .copa { border: 0 !important; border-radius: 24px !important; box-shadow: 0 1px 2px rgba(30,41,90,.06), 0 16px 32px -18px rgba(30,41,90,.45) !important; }
+.es-selo { border-radius: 999px !important; }

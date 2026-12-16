@@ -52,7 +52,7 @@
 
   function carregar(aid) {
     if (P.historias[aid]) return Promise.resolve();
-    return new Promise((ok, err) => { const s = document.createElement("script"); s.src = "dados/historias/" + aid + ".js?v=" + (window.PORTAL_VERSAO || ""); s.onload = ok; s.onerror = () => err(new Error("Ainda não há história para esta apostila.")); document.head.appendChild(s); });
+    return new Promise((ok, err) => { const s = document.createElement("script"); s.src = "dados/historias/" + aid + ".js?v=" + (window.vDados ? vDados("dados/historias/" + aid + ".js") : window.PORTAL_VERSAO || ""); s.onload = ok; s.onerror = () => err(new Error("Ainda não há história para esta apostila.")); document.head.appendChild(s); });
   }
   let PROF = "", TURMAS = "";
   const EMO = { "?": "🤔", "!": "😱", ok: "😃", uau: "🤩" };

@@ -18,7 +18,7 @@
   P.registrarExplicacoes = (aid, d) => { P.explicacoesProva[aid] = d; };
   function carregarExp(aid) {
     if (P.explicacoesProva[aid]) return Promise.resolve(P.explicacoesProva[aid]);
-    return new Promise(res => { const sc = document.createElement("script"); sc.src = "dados/provas-explicacoes/" + aid + ".js?v=" + (P.versaoDados || "1");
+    return new Promise(res => { const sc = document.createElement("script"); sc.src = "dados/provas-explicacoes/" + aid + ".js?v=" + (window.vDados ? vDados("dados/provas-explicacoes/" + aid + ".js") : window.PORTAL_VERSAO || "1");  /* ⚡ 16/12: antes ficava sempre ?v=1 */
       sc.onload = () => res(P.explicacoesProva[aid] || {}); sc.onerror = () => res({}); document.head.appendChild(sc); });
   }
   function abrir(aid, qid, certa, cifra) {

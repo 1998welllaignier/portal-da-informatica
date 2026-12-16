@@ -32,7 +32,7 @@
 
   /* ---------- carregar o Blockly só quando precisa ---------- */
   let carregando = null;
-  const script = src => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src + "?v=" + V(); s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+  const script = src => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src + "?v=" + (window.vDados ? vDados(src) : V()); s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
   P.carregarBlockly = () => carregando || (carregando = script("lib/blockly/blockly_compressed.js")
     .then(() => script("lib/blockly/blocks_compressed.js"))
     .then(() => script("lib/blockly/javascript_compressed.js"))

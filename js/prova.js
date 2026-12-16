@@ -56,7 +56,7 @@
     if (P.provas[aid]) return Promise.resolve();
     return new Promise((ok, err) => {
       const sc = document.createElement("script");
-      sc.src = "dados/provas/" + aid + ".js?v=" + (window.PORTAL_VERSAO || "");
+      sc.src = "dados/provas/" + aid + ".js?v=" + (window.vDados ? vDados("dados/provas/" + aid + ".js") : window.PORTAL_VERSAO || "");
       sc.onload = ok; sc.onerror = () => err(new Error("Prova não encontrada: " + aid));
       document.head.appendChild(sc);
     });

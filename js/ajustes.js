@@ -54,7 +54,9 @@
       ["salaFora", true, "🎮 Fora da aula", [[true, "Aberta"], [false, "Fechada"]]]] },
     { id: "copia", t: "💾 Cópia de segurança", ajuda: "De quanto em quanto tempo fazer a cópia (⚙️ Configurar › 📅 Ano letivo › 💾). 🤖 Automática (quando o Google Drive estiver configurado): passou esse tempo, a cópia vai sozinha para a pasta do seu Drive no seu primeiro toque no painel, e a pasta se arruma sozinha (ficam as 4 últimas e a última de cada bimestre). Sem a automática, o 🔔 Avisos lembra todo dia até você fazer.", itens: [
       ["copiaDias", 7, "🔁 Fazer a cópia a cada", [[7, "7 dias"], [14, "14 dias"], [30, "30 dias"], [0, "Nunca (desligado)"]]],
-      ["copiaAuto", true, "🤖 Cópia automática no Drive", [[true, "Ligada"], [false, "Desligada"]]]] }];
+      ["copiaAuto", true, "🤖 Cópia automática no Drive", [[true, "Ligada"], [false, "Desligada"]]]] },
+    { id: "rapido", t: "⚡ Portal guardado nos computadores", ajuda: "Depois da 1ª vez, cada computador guarda os arquivos do portal (páginas, apostilas, figuras) e não baixa de novo o que não mudou: a sala abre mais rápido e gasta menos internet. Versão nova do portal chega na hora, como sempre. <b>Desligado</b>, cada computador apaga o que guardou e volta a baixar tudo a cada vez (use só se algum computador ficar estranho). Vale para os computadores que abrirem o portal depois da troca.", itens: [
+      ["guardarPC", true, "⚡ Guardar o portal no computador", [[true, "Ligado"], [false, "Desligado"]]]] }];
   const LAB_PT = { cheio: [10, 15, 20, 30, 50], metade: [5, 8, 10, 15, 25], zero: [0, 0, 0, 0, 0] };   // acerto com 1, 5, 10 e 20 seguidas · bônus da volta
   const ITENS = G.flatMap(g => g.itens), DEF = {}; ITENS.forEach(([k, pd, nome, ops]) => { DEF[k] = { pd, nome, ops }; });
   let atual = {}, lido = false;
@@ -62,7 +64,7 @@
   const escondidos = () => Array.isArray(atual.escondidos) ? atual.escondidos : [];
 
   /* g = o documento config/geral que alguém acabou de ler (só chamar quando a leitura deu certo) */
-  function aplicar(g) { atual = Object.assign({}, (g || {}).ajustes || {}); lido = true; return g; }
+  function aplicar(g) { atual = Object.assign({}, (g || {}).ajustes || {}); lido = true; if (P.rapido) P.rapido.aplicar(v("guardarPC")); return g; }
   /* aluno que abre a missão direto: garante os valores antes de desenhar (usa a leitura que a trava já faz, guardada por 1 min) */
   async function carregar() { if (lido || !P.trava || !P.trava.geral || !P.nuvem || !P.nuvem.pronto) return;
     try { await Promise.race([P.trava.geral(), new Promise(ok => setTimeout(ok, 4000))]); } catch (e) {} }
@@ -87,14 +89,19 @@
     const R = k => rot(k, v(k)), RES = { espera: () => `jogos ${R("jogoPt")} · avatar ${R("avatarPt").toLowerCase()}`, jogos: () => `${R("jogosDia").toLowerCase()} por dia${esp.length ? ` · 🙈 ${esp.length} escondido${esp.length > 1 ? "s" : ""}` : ""}`.replace("todos por dia", "todos, todo dia"),
       lobby: () => `toca aqui ${R("tocaPt")} · desafio ${R("relSeg")} (${R("relPt").toLowerCase()}) · medalha ${R("metaPt")} · ${R("calma").toLowerCase()}`,
       leitura: () => `quem lê ${R("lerPt")} · pergunta ${R("pergPt")}`, vinheta: () => R("vinhetas").toLowerCase(), placar: () => R("placar").replace(/ \(.*/, "").toLowerCase(), visto: () => `turma ${R("visto")} · Trilha ${R("vistoTrilha")}`, tol: () => `${v("tol")} min antes e depois`,
-      prova: () => `turma ${v("nq")} · Trilha ${v("nqTrilha")}`, lab: () => v("lab") ? `ligado · ${({ cheio: "pontos cheios", metade: "metade dos pontos", zero: "só treino" })[v("labPt")]} · ${v("labPausa") ? `pausa de ${v("labPausa")} s` : "sem pausa"}` : "desligado", sala: () => R("salaFora").toLowerCase(), copa: () => v("copa") ? `ligada · ${R("copaJan").toLowerCase()}` : "desligada", copia: () => v("copiaDias") ? `a cada ${v("copiaDias")} dias · 🤖 ${v("copiaAuto") ? "automática" : "só lembrar"}` : "desligada" };
+      prova: () => `turma ${v("nq")} · Trilha ${v("nqTrilha")}`, lab: () => v("lab") ? `ligado · ${({ cheio: "pontos cheios", metade: "metade dos pontos", zero: "só treino" })[v("labPt")]} · ${v("labPausa") ? `pausa de ${v("labPausa")} s` : "sem pausa"}` : "desligado", sala: () => R("salaFora").toLowerCase(), copa: () => v("copa") ? `ligada · ${R("copaJan").toLowerCase()}` : "desligada", rapido: () => R("guardarPC").toLowerCase(), copia: () => v("copiaDias") ? `a cada ${v("copiaDias")} dias · 🤖 ${v("copiaAuto") ? "automática" : "só lembrar"}` : "desligada" };
     box.innerHTML = `<h2>🎛️ Ajustes da aula</h2><p>Valem para <strong>todas as turmas</strong> e ficam salvos na hora. ⭐ = padrão. ${mudou ? `<b>${mudou} fora do padrão.</b>` : "Tudo no padrão agora."}</p>
-      ${G.map(g => `<details class="es-gav" data-g="${g.id}"${abertas.has(g.id) ? " open" : ""}><summary>${g.t} <small>${esc(RES[g.id]())}</small></summary><div class="es-gav-in"><p class="ajuda">${g.ajuda}</p>${g.itens.map(linha).join("")}${g.id === "jogos" ? jogos() : ""}</div></details>`).join("")}
+      ${G.map(g => `<details class="es-gav" data-g="${g.id}"${abertas.has(g.id) ? " open" : ""}><summary>${g.t} <small>${esc(RES[g.id]())}</small></summary><div class="es-gav-in"><p class="ajuda">${g.ajuda}</p>${g.itens.map(linha).join("")}${g.id === "jogos" ? jogos() : ""}${g.id === "rapido" ? `<div class="aj-rapido"><p class="ajuda" id="aj-rap-st">⚡ Este computador: conferindo…</p><button type="button" class="btn btn-sec btn-peq" id="aj-rap-limpa">🧹 Limpar o que este computador guardou</button></div>` : ""}</div></details>`).join("")}
       <div class="row-btns"><button type="button" class="btn btn-sec" id="aj-padrao" ${mudou ? "" : "disabled"}>↩️ Voltar tudo ao padrão ⭐</button></div>`;
     box.querySelectorAll(".es-gav").forEach(d => d.addEventListener("toggle", () => d.open ? abertas.add(d.dataset.g) : abertas.delete(d.dataset.g)));
     const grava = async (mud, msg) => { box.querySelectorAll("button").forEach(b => { b.disabled = true; });
       try { await salvar(mud); P.toast && P.toast(msg); } catch (e) { await P.aviso("Não deu para salvar o ajuste: " + (e.message || e)); } painel(box); };
     ligar(box, () => painel(box));
+    // ⚡ o que ESTE computador guardou (16/12/2026): só informa e deixa limpar; o liga e desliga de cima vale para todos
+    const rst = box.querySelector("#aj-rap-st");
+    const pintaRap = () => P.rapido ? P.rapido.situacao().then(r => { rst.textContent = !r.pode ? "⚡ Este navegador não consegue guardar o portal (fica como antes)."
+      : r.ligado ? `⚡ Este computador: ${r.n} arquivos guardados (uns ${r.mb} MB).` : "⚡ Este computador: ainda não está guardando (começa ao recarregar a página)."; }) : (rst.textContent = "");
+    if (rst) { pintaRap(); box.querySelector("#aj-rap-limpa").onclick = async () => { await P.rapido.limpar(); P.toast && P.toast("🧹 Pronto: na próxima abertura ele baixa tudo de novo."); pintaRap(); }; }
     box.querySelectorAll("[data-esc]").forEach(b => b.onclick = () => { const id = b.dataset.esc, tira = !esp.includes(id), j = JE.lista.find(y => y.id === id);
       if (tira && JE.liberados().length <= 1) return P.aviso("Deixe pelo menos um jogo aparecendo.");
       grava({ escondidos: tira ? esp.concat(id) : esp.filter(y => y !== id) }, tira ? `🙈 ${j.nome}: escondido` : `👁️ ${j.nome}: aparecendo de novo`); });

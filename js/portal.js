@@ -284,7 +284,7 @@
     if (loading[aid]) return loading[aid];
     const add = src => new Promise((ok, err) => {
       const s = document.createElement("script");
-      s.src = src + "?v=" + (window.PORTAL_VERSAO || ""); s.onload = ok; s.onerror = () => err(new Error(src)); document.head.appendChild(s);
+      s.src = src + "?v=" + (window.vDados ? vDados(src) : window.PORTAL_VERSAO || "");  /* ⚡ 16/12: versão de cada arquivo */ s.onload = ok; s.onerror = () => err(new Error(src)); document.head.appendChild(s);
     });
     loading[aid] = Promise.all([add("dados/conteudo/" + aid + ".js"), add("dados/atividades/" + aid + ".js"),
       add("dados/ilustracoes/" + aid + ".js").catch(() => null)]).then(() => garantirDefs(aid));

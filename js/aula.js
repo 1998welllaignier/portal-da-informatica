@@ -301,7 +301,7 @@
     if (P.roteiros[aid]) return Promise.resolve();
     return carregando[aid] = carregando[aid] || new Promise(ok => {
       const s = document.createElement("script");
-      s.src = "dados/roteiros/" + aid + ".js?v=" + (window.PORTAL_VERSAO || ""); s.onload = ok; s.onerror = () => ok();
+      s.src = "dados/roteiros/" + aid + ".js?v=" + (window.vDados ? vDados("dados/roteiros/" + aid + ".js") : window.PORTAL_VERSAO || ""); s.onload = ok; s.onerror = () => ok();
       document.head.appendChild(s);
     });
   }
