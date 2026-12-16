@@ -33,7 +33,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 2. 🖥️ **Monte o PC** (jogo cooperativo da Praça, branch `jogo-monte-o-pc-claude`): ver os prints e decidir quando fazer o teste ao vivo.
 3. 🗺️ **P31** (telas dos alunos travaram ~15h10–15h28 em 04/12): confirmar o que viu. **P2:** os agregados entraram pelo 🎒 do painel ou sozinhos?
 4. 📚 **Revisão do material de 2027** (1º ao 4º bimestre, 4 séries, 128 missões) — por bimestre, começando pelo 1º. Junto: qual editor de vídeo os PCs vão ter (7º, 4º bim, M4).
-5. 🔐 **Login dos alunos:** escolher o jeito (código OU data de nascimento; ver a seção 🔐 Login abaixo).
+5. ✅ 🔐 **Login dos alunos — decidido em 15/12/2026:** **fica o código de 4 números** no começo de 2027 (a secretaria só lança as matrículas no sistema oficial dias depois do início das aulas; até lá não há data de nascimento). O professor cadastra os alunos à mão no começo do ano. **Quando sair a lista oficial do SIGE:** pensar em pôr a data de nascimento como 2º jeito de entrar e fazer uma **varredura dos cadastros** (comparar com a lista oficial e corrigir nomes com grafia errada). O que não depende da data já pode ser feito: 👆 “toque no SEU avatar” para confirmar e 🖥️🖥️ aviso no painel quando o mesmo aluno estiver aberto em dois PCs (mostrar o desenho antes).
 6. 🎚️ **Ritmo do aluno × ritmo do professor:** as 3 decisões da proposta (seção 5, abaixo).
 7. 🎮 **Lobby:** o "pacote do lobby" (interações, jogos, categorias) e a proposta do ⌨️ treino de digitação (seção 🎮 abaixo).
 9. 👀 **Ver depois (pedido de 10/12):** os prints do 🌟 Modo Helena do 9º de 2027 e das 6 missões da BNCC; a lista está em `docs/TESTES-AO-VIVO.md`, junto com os testes ao vivo.
@@ -48,7 +48,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 4. 🔐 **Segurança** (seção 6 abaixo): limite de tentativas no login, ~~cópia de segurança semanal~~ ✅ 15/12 (💾 em ⚙️ Configurar › 📅 Ano letivo, com 🔔 lembrete), carregar mais rápido na sala, ~~script que sobe as versões `?v=` sozinho~~ ✅ 10/12 (`ferramentas/subir_versao.py`). O login novo entra depois da decisão do item 5 acima.
 5. 🗓️ **Editor de horários** em ⚙️ Configurar (os horários de 2027 mudam).
 6. ⌨️ Treino de digitação · 🃏 cartas colecionáveis · 🟨🟥 Árbitro · 🎮 Byte com a cara da JK (esperar as fotos).
-7. 🌟 Modo Helena: ✅ cartas do 9º de 2027 nos 4 bimestres (09/12); falta ele aprovar as telas e os prints · 🎬 faixa "onde estou" na leitura guiada normal · 🎒 Agregados (3 decisões) · 🎨 cores novas do portal · 📋 aba "Plano" no painel (mostrar esta lista no celular).
+7. 🌟 Modo Helena: ✅ cartas do 9º de 2027 nos 4 bimestres (09/12); falta ele aprovar as telas e os prints · 🎬 faixa "onde estou" na leitura guiada normal · 🎒 Agregados (3 decisões) · 🎨 **visual do portal mais moderno** (o professor acha o portal “muito simples”: cores, jeitos e funções; 15/12/2026 pediu prioridade; fazer “antes × depois” de 2 ou 3 telas para ele aprovar antes de mudar) · 📋 aba "Plano" no painel (mostrar esta lista no celular).
 
 ### 🎬 Fila de materiais e vídeos
 1. 🎙️ **Vídeos do 1º bimestre de 2027:** vozes e montagem, em lotes (lembretes: 18/01/2027 leva 1, 01/03/2027 leva 2; tabela na seção 🗓️ Material de 2027). Antes de cada vídeo: `docs/PADRAO-VIDEOS-2D.md` + `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe os efeitos; o professor não escolhe cena a cena).
