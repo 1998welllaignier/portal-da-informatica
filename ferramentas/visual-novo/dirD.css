@@ -2,21 +2,21 @@
 /* Ideia: fundo claro (monitores fracos), cores que se completam (verde-água × coral, com lilás de ponte),
    cartões de vidro fosco, letra escura forte, movimentos suaves que "respiram". */
 :root { --vd: #0f766e; --vd2: #14b8a6; --cr: #f0604d; --li: #8b7cf6; --tinta: #0f1b33; --suave: #3d4a66;
-  --vidro: rgba(255,255,255,.62); --vidro-borda: rgba(255,255,255,.9); --mola: cubic-bezier(.34,1.56,.64,1); --macio: cubic-bezier(.22,1,.36,1);
-  --sombra: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 30px -12px rgba(15,27,51,.25), 0 2px 6px -2px rgba(15,27,51,.12); }
+  --vidro: rgba(255,255,255,.86); --vidro-borda: rgba(15,27,51,.16); --mola: cubic-bezier(.34,1.56,.64,1); --macio: cubic-bezier(.22,1,.36,1);
+  --sombra: 0 1px 0 #fff inset, 0 12px 28px -14px rgba(15,27,51,.38), 0 2px 5px -1px rgba(15,27,51,.16); }
 body { color: var(--tinta) !important; font-family: "Nunito", "Segoe UI", system-ui, sans-serif !important; font-weight: 600;
-  background: radial-gradient(700px 480px at 92% -5%, rgba(20,184,166,.30), transparent 62%),
+  background: radial-gradient(700px 480px at 92% -5%, rgba(20,184,166,.34), transparent 62%),
     radial-gradient(620px 420px at -5% 18%, rgba(240,96,77,.22), transparent 60%),
-    radial-gradient(700px 500px at 55% 110%, rgba(139,124,246,.22), transparent 62%), #eef3f8 !important;
+    radial-gradient(700px 500px at 55% 110%, rgba(139,124,246,.22), transparent 62%), #dfe7f1 !important;
   background-attachment: fixed !important; }
 h1, h2, h3, .cm-tit, .capa h1, .brand, .es-titulo, .es-nome { font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif !important; letter-spacing: -.01em; }
 /* vidro */
 .topbar, .painel, .card-missao, .atv, .mis-nav, .jogos5-cta, .bol-cta, .es-lobby .es-placar, .es-bloco, .es-conq, .es-copa, .copa, .es-turma, .es-vivo, .es-lobby .es-card {
   background: var(--vidro) !important; -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid var(--vidro-borda) !important; box-shadow: var(--sombra) !important; color: var(--tinta) !important; }
-.topbar { background: rgba(255,255,255,.7) !important; border-width: 0 0 1px !important; box-shadow: 0 6px 24px -16px rgba(15,27,51,.35) !important; }
+  border: 1.5px solid var(--vidro-borda) !important; box-shadow: var(--sombra) !important; color: var(--tinta) !important; }
+.topbar { background: rgba(255,255,255,.92) !important; border-width: 0 0 1.5px !important; box-shadow: 0 6px 24px -16px rgba(15,27,51,.35) !important; }
 .brand { color: var(--tinta) !important; } .brand-prof { color: var(--vd) !important; }
-.tb-info { background: rgba(255,255,255,.75) !important; border: 1px solid rgba(15,27,51,.08); border-radius: 12px !important; }
+.tb-info { background: #f3f6fa !important; border: 1.5px solid rgba(15,27,51,.16); border-radius: 12px !important; }
 .tb-btn { border-color: var(--vd) !important; color: var(--vd) !important; border-radius: 999px !important; transition: all .25s var(--macio); }
 .tb-btn:hover { background: var(--vd) !important; color: #fff !important; }
 .topbar img, .topbar svg.avatar-svg { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--vd2); border-radius: 50%; }
@@ -30,7 +30,7 @@ h1, h2, h3, .cm-tit, .capa h1, .brand, .es-titulo, .es-nome { font-family: "Spac
 a, .migalhas a { color: var(--vd); } .migalhas { color: var(--suave) !important; }
 /* capa */
 .capa { background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.25)), linear-gradient(120deg, #c9f3ec 0%, #e3dcff 55%, #ffd9d2 100%) !important;
-  border: 1px solid #fff; border-radius: 26px !important; color: var(--tinta) !important; box-shadow: var(--sombra), 0 30px 60px -36px rgba(15,118,110,.6) !important; }
+  border: 1.5px solid rgba(15,118,110,.35); border-radius: 26px !important; color: var(--tinta) !important; box-shadow: var(--sombra), 0 30px 60px -36px rgba(15,118,110,.6) !important; }
 .capa h1 { font-weight: 700; color: var(--tinta) !important; } .capa-prof { color: var(--vd) !important; } .capa-esc { color: var(--suave) !important; opacity: 1 !important; }
 .capa-masc { background: rgba(255,255,255,.7) !important; border: 1px solid #fff; box-shadow: var(--sombra); animation: respira 4s ease-in-out infinite; }
 @keyframes respira { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.02); } }
@@ -43,7 +43,7 @@ a, .migalhas a { color: var(--vd); } .migalhas { color: var(--suave) !important;
 @media (min-width: 760px) { .tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 8px); margin: 16px 0 0 !important; } }
 /* cartões de missão: entram de leve, sobem no mouse, o ícone dá um pulinho */
 .grid-missoes { counter-reset: mis; gap: 18px !important; }
-.card-missao { counter-increment: mis; position: relative; border-radius: 22px !important; border-left: 1px solid var(--vidro-borda) !important;
+.card-missao { counter-increment: mis; position: relative; border-radius: 22px !important; border-left: 1.5px solid var(--vidro-borda) !important;
   transition: transform .35s var(--mola), box-shadow .35s var(--macio); animation: entra .6s var(--macio) both; }
 .card-missao:nth-child(2) { animation-delay: .06s } .card-missao:nth-child(3) { animation-delay: .12s } .card-missao:nth-child(4) { animation-delay: .18s }
 .card-missao:nth-child(5) { animation-delay: .24s } .card-missao:nth-child(n+6) { animation-delay: .3s }
@@ -56,7 +56,7 @@ a, .migalhas a { color: var(--vd); } .migalhas { color: var(--suave) !important;
   box-shadow: 0 6px 14px -8px rgba(15,27,51,.35); transition: transform .4s var(--mola); }
 .card-missao:hover .cm-ic { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
 .cm-tit { color: var(--tinta) !important; } .cm-obj, .cm-prog { color: var(--suave) !important; }
-.mini-bar { background: rgba(15,27,51,.1) !important; border-radius: 999px; overflow: hidden; }
+.mini-bar { background: rgba(15,27,51,.16) !important; border-radius: 999px; overflow: hidden; }
 .mini-bar i { background: linear-gradient(90deg, var(--vd2), #22c55e, var(--vd2)) !important; background-size: 200% 100% !important; animation: brilho 3s linear infinite; border-radius: 999px; }
 @keyframes brilho { to { background-position: -200% 0; } }
 /* missão */
@@ -64,43 +64,43 @@ a, .migalhas a { color: var(--vd); } .migalhas { color: var(--suave) !important;
 .mis-nav .mn-trilha a { color: var(--tinta) !important; border-radius: 12px; transition: background .25s var(--macio), transform .3s var(--mola); }
 .mis-nav .mn-trilha a:hover { background: rgba(20,184,166,.1); transform: translateX(3px); }
 .mis-nav .mn-trilha a.atual { background: rgba(20,184,166,.16) !important; color: var(--vd) !important; }
-.mn-trilha a::before { background: #fff !important; border-color: rgba(15,27,51,.2) !important; color: var(--suave) !important; box-shadow: none !important; }
+.mn-trilha a::before { background: #fff !important; border-color: rgba(15,27,51,.32) !important; color: var(--suave) !important; box-shadow: none !important; }
 .mn-trilha a.atual::before { background: var(--vd) !important; color: #fff !important; border-color: var(--vd) !important; animation: pulso 2.4s ease-in-out infinite; }
 @keyframes pulso { 0%,100% { box-shadow: 0 0 0 0 rgba(20,184,166,.5); } 50% { box-shadow: 0 0 0 7px rgba(20,184,166,0); } }
 .mn-trilha li.trancada .mn-tranca { background: rgba(15,27,51,.05) !important; color: #6b7690 !important; }
 .mn-tit, .mn-xp, .mn-status, .mn-consulta { color: var(--tinta) !important; }
-.mn-tit { background: transparent !important; border-color: rgba(15,27,51,.1) !important; }
+.mn-tit { background: transparent !important; border-color: rgba(15,27,51,.22) !important; }
 .pag-mis { color: var(--cr) !important; }
 .atv { border-radius: 22px !important; animation: entra .6s var(--macio) both; }
-.objetivo { background: rgba(20,184,166,.1) !important; border: 1px solid rgba(20,184,166,.35); color: var(--tinta); border-radius: 14px; }
-.alerta { background: rgba(250,204,21,.16) !important; border: 1px solid rgba(202,138,4,.4) !important; color: #3f2d05; border-radius: 14px; }
+.objetivo { background: #e3f6f3 !important; border: 1.5px solid rgba(15,118,110,.45); color: var(--tinta); border-radius: 14px; }
+.alerta { background: #fdf3d0 !important; border: 1.5px solid rgba(202,138,4,.6) !important; color: #3f2d05; border-radius: 14px; }
 .nivel-info, .nivel-lembra { background: rgba(255,255,255,.6) !important; color: var(--tinta) !important; }
 .atv-cab h2, .atv-enun { color: var(--tinta) !important; } .atv-corr, .atv-status { color: var(--suave) !important; }
 .rodape { color: var(--suave); border-color: rgba(15,27,51,.1); }
 .termo-link { color: var(--tinta) !important; }
 /* sala de espera: céu claro de manhã */
 .es-arena { background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.9), transparent 60%),
-  linear-gradient(160deg, #bdeee6 0%, #d9d4ff 55%, #ffd6cc 100%) !important; border: 1px solid #fff !important;
+  linear-gradient(160deg, #bdeee6 0%, #d9d4ff 55%, #ffd6cc 100%) !important; border: 1.5px solid rgba(15,27,51,.16) !important;
   box-shadow: var(--sombra), 0 40px 70px -40px rgba(15,27,51,.45) !important; border-radius: 30px !important; color: var(--tinta); }
-.es-titulo { background: rgba(255,255,255,.75) !important; color: var(--vd) !important; border: 1px solid #fff !important; box-shadow: var(--sombra) !important;
+.es-titulo { background: rgba(255,255,255,.92) !important; color: var(--vd) !important; border: 1.5px solid rgba(15,27,51,.16) !important; box-shadow: var(--sombra) !important;
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .es-lobby .es-sub { color: var(--tinta); }
-.es-nome { background: rgba(255,255,255,.75) !important; color: var(--tinta) !important; border: 1px solid #fff !important; box-shadow: var(--sombra) !important; }
+.es-nome { background: rgba(255,255,255,.92) !important; color: var(--tinta) !important; border: 1.5px solid rgba(15,27,51,.16) !important; box-shadow: var(--sombra) !important; }
 .es-lobby .es-placar, .es-bloco, .es-conq, .es-copa, .copa, .es-turma, .es-vivo { border-radius: 20px !important; }
 .es-lobby .es-pts { color: #c2410c !important; } .es-placar-n small { color: #9a3412 !important; } .es-placar-tx { color: var(--tinta); }
 .es-lobby .es-placar i { border: 0 !important; background: rgba(15,27,51,.1) !important; }
 .es-lobby .es-status { background: rgba(255,255,255,.6) !important; border: 1px dashed var(--vd) !important; color: var(--vd) !important; }
-.es-m { background: #fff !important; border: 2px solid rgba(15,27,51,.18) !important; color: var(--suave) !important; }
+.es-m { background: #fff !important; border: 2px solid rgba(15,27,51,.3) !important; color: var(--suave) !important; }
 .es-m.ok { background: var(--vd) !important; color: #fff !important; border-color: var(--vd) !important; }
 .es-m.hoje { background: #facc15 !important; color: var(--tinta) !important; outline: 0 !important; animation: hoje 2.2s ease-in-out infinite; }
 @keyframes hoje { 0%,100% { box-shadow: 0 0 0 0 rgba(250,204,21,.6); transform: scale(1); } 50% { box-shadow: 0 0 0 9px rgba(250,204,21,0); transform: scale(1.06); } }
-.es-fio { background: rgba(15,27,51,.14) !important; } .es-fio.ok { background: var(--vd2) !important; }
+.es-fio { background: rgba(15,27,51,.22) !important; } .es-fio.ok { background: var(--vd2) !important; }
 .es-lobby .es-card { border-radius: 18px !important; transition: transform .35s var(--mola), box-shadow .35s var(--macio) !important; }
 .es-lobby .es-card small { color: var(--suave) !important; }
 .es-lobby .es-card:hover { transform: translateY(-5px) !important; box-shadow: 0 22px 40px -18px rgba(15,118,110,.45), 0 0 0 2px rgba(20,184,166,.5) !important; }
 .es-lobby .es-card:active { transform: scale(.97) !important; }
 .copa *, .es-copa * { color: inherit; }
-.copa-r, .copa li, .es-copa li { background: rgba(255,255,255,.7) !important; color: var(--tinta) !important; border-color: rgba(15,27,51,.08) !important; }
+.copa-r, .copa li, .es-copa li { background: #eef2f7 !important; color: var(--tinta) !important; border: 1px solid rgba(15,27,51,.12) !important; }
 .copa .eu, .copa-r.eu { background: rgba(20,184,166,.16) !important; color: var(--vd) !important; border-color: var(--vd2) !important; }
 .copa .sem, .copa-r .sem { color: var(--suave) !important; } .copa li.sem { opacity: 1 !important; }
 .copa li.eu { outline: 2px solid var(--vd2) !important; }
@@ -113,3 +113,21 @@ a, .migalhas a { color: var(--vd); } .migalhas { color: var(--suave) !important;
 @media (max-width: 600px) { .cx-bt { top: auto !important; bottom: 14px; left: 12px !important; transform: none !important; width: 52px !important; height: 52px; padding: 0 !important; border-radius: 50% !important; justify-content: center; box-shadow: 0 8px 20px -6px rgba(194,65,12,.6) !important; }
   .cx-bt small, .cx-bt i { display: none !important; } .cx-bt span { font-size: 1.6rem !important; } }
 @media (max-width: 600px) { .capa h1 { font-size: 1.7rem !important; } .capa { padding: 22px 20px !important; } .capa-masc { width: 90px !important; } }
+/* PROFUNDIDADE (pedido de 16/12, 23h40): 3 níveis bem diferentes, mesmo tudo claro
+   nível 0 = fundo (mais escuro) · nível 1 = cartões brancos que flutuam · nível "fundo" = partes afundadas dentro deles */
+body { background-color: #d9e2ee !important; }
+.topbar { background: #ffffff !important; box-shadow: 0 1px 0 rgba(15,27,51,.14), 0 8px 22px -8px rgba(15,27,51,.32) !important; }
+.painel, .card-missao, .atv, .mis-nav, .jogos5-cta, .bol-cta, .es-lobby .es-placar, .es-bloco, .es-conq, .es-copa, .copa, .es-turma, .es-vivo, .es-lobby .es-card {
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+/* afundados: caixa do ícone, nome da apostila, barras, xp */
+.cm-ic, .tb-info, .mini-bar, .mn-tit, .copa li, .es-lobby .es-placar i {
+  background-color: #e8eef6 !important; box-shadow: inset 0 2px 4px rgba(15,27,51,.16), inset 0 0 0 1px rgba(15,27,51,.08) !important; border-color: transparent !important; }
+.cm-ic { background-image: none !important; }
+.copa li.eu { background: #d6f3ee !important; }
+.capa-masc { box-shadow: inset 0 2px 5px rgba(15,27,51,.14), 0 0 0 1px rgba(15,27,51,.1) !important; background: #f6f8fb !important; }
+/* botão "Jogar ▶" / "Ver →" numa linha só (antes virava uma bola) */
+.jogos5-ir { white-space: nowrap; display: inline-flex !important; align-items: center; gap: 6px; padding: 10px 18px !important; border-radius: 12px !important; flex: 0 0 auto; }
+.jogos5-ir br { display: none; }
+.copa p.copa-r { background: transparent !important; border: 0 !important; color: var(--suave) !important; }
+.es-skin .es-vale { color: #1d1d3a !important; }
