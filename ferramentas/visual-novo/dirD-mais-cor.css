@@ -1,0 +1,25 @@
+/* 🅳+ MAIS COR (média): fundo mais colorido, cada missão com a sua cor, faixa colorida no topo */
+:root { --c1: #0d9488; --c2: #e8553f; --c3: #7c5cf0; --c4: #d97706; --c5: #0284c7; --c6: #db2777; }
+body { background: radial-gradient(760px 520px at 95% -8%, rgba(20,184,166,.5), transparent 62%), radial-gradient(640px 460px at -6% 20%, rgba(240,96,77,.38), transparent 60%),
+  radial-gradient(760px 540px at 55% 112%, rgba(124,92,240,.4), transparent 62%), #d3deec !important; background-attachment: fixed !important; }
+.topbar { border-bottom: 4px solid transparent !important; border-image: linear-gradient(90deg, #0d9488, #7c5cf0, #e8553f) 1 !important; }
+.capa { background: linear-gradient(120deg, #8fe3d6 0%, #c3b4ff 55%, #ffb3a5 100%) !important; border-color: rgba(15,27,51,.18) !important; }
+.capa-prof { color: #0b5e57 !important; } .capa-esc { color: #24304a !important; }
+.card-missao:nth-child(6n+1) { --mc: var(--c1); } .card-missao:nth-child(6n+2) { --mc: var(--c2); } .card-missao:nth-child(6n+3) { --mc: var(--c3); }
+.card-missao:nth-child(6n+4) { --mc: var(--c4); } .card-missao:nth-child(6n+5) { --mc: var(--c5); } .card-missao:nth-child(6n+6) { --mc: var(--c6); }
+.card-missao { box-shadow: inset 0 6px 0 var(--mc), 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.card-missao:hover { box-shadow: inset 0 6px 0 var(--mc), 0 22px 40px -18px rgba(15,27,51,.45), 0 0 0 2.5px var(--mc) !important; }
+.card-missao::before { background: var(--mc) !important; color: #fff !important; }
+.card-missao .cm-ic { background-color: color-mix(in srgb, var(--mc) 18%, #fff) !important; box-shadow: inset 0 2px 4px rgba(15,27,51,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--mc) 40%, transparent) !important; }
+.card-missao .mini-bar i { background: var(--mc) !important; animation: none; }
+.jogos5-cta { background: #fff4f1 !important; box-shadow: inset 5px 0 0 var(--c2), 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.bol-cta { background: #effbf3 !important; box-shadow: inset 5px 0 0 #16a34a, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.bol-cta .jogos5-ir { background: #16a34a !important; box-shadow: 0 6px 16px -6px rgba(22,163,74,.6); }
+.pag-mis { color: var(--c2) !important; }
+.objetivo { background: #d9f4ef !important; border-color: #0d9488 !important; }
+.mis-nav { box-shadow: inset 0 6px 0 var(--c3), 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.es-arena { background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.7), transparent 60%), linear-gradient(160deg, #93e2d6 0%, #bdb1ff 55%, #ffb8a8 100%) !important; }
+.es-lobby .es-card:nth-of-type(1) { box-shadow: inset 0 5px 0 var(--c2), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.es-lobby .es-card:nth-of-type(2) { box-shadow: inset 0 5px 0 var(--c5), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.es-lobby .es-card:nth-of-type(3) { box-shadow: inset 0 5px 0 var(--c4), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+.es-lobby .es-card:nth-of-type(4) { box-shadow: inset 0 5px 0 var(--c3), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
