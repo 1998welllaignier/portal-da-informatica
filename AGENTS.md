@@ -153,7 +153,7 @@ Em tudo o que for criado (portal, ícones, nomes de app, vídeos, capas, materia
 | ⏰ Relógio único da aula (horário gravado num computador e comparado em outro) | `js/relogio.js` (`P.relogio.agora()`) · teste `roteiro-relogio.js` |
 | 🔑 Tarefas da turma abertas ou fechadas (regra única do aluno e do painel) | `P.trava.regraTurma` em `js/trava.js` + `tarefasTurma` em `js/painel.js` · teste `roteiro-tarefas-status.js` |
 | 📸 Foto dos dados (Panorama, Minha semana e a pergunta das aulas sem registro leem menos; `config/geral.fotoDados`) | `js/foto-dados.js` + `historicoTurma(t, { foto })` em `js/painel.js` · teste `roteiro-foto-dados.js` e `roteiro-foto-pendentes.js` |
-| 💾 Cópia de segurança (um botão baixa tudo: arquivo completo .json + planilha .xlsx com Notas, Aulas (SIGE) e frequência por turma; data em `prof/copia`; 🔔 lembrete pelos 🎛️ Ajustes, `copiaDias`) | `js/copia.js` (leitura, planilha e zip) + `caixaCopia` em `js/painel.js` (⚙️ Configurar › 📅 Ano letivo) e o modo `telaDiario(u, tid, null, { dados })` (as contas do 📒 Diário sem ler de novo nem gravar) · teste `ferramentas/aula-simulada/roteiro-copia.js` |
+| 💾 Cópia de segurança (arquivo completo + planilha .xlsx com Notas, Aulas (SIGE) e frequência por turma; ☁️ salva direto numa pasta do Drive do professor e a pasta se arruma sozinha: 4 últimas + 1 por bimestre; 🤖 automática no 1º toque no painel quando vencida; ⬇️ ou baixa no computador; data em `prof/copia`; controles `copiaDias` e `copiaAuto` nos 🎛️ Ajustes; configuração do Google em `docs/CONFIGURAR-DRIVE-COPIA.md`) | `js/copia.js` (leitura, planilha e zip) + `caixaCopia` em `js/painel.js` (⚙️ Configurar › 📅 Ano letivo) e o modo `telaDiario(u, tid, null, { dados })` (as contas do 📒 Diário sem ler de novo nem gravar) · testes `roteiro-copia.js` (baixar) e `roteiro-copia-drive.js` (Google e Drive simulados) |
 | Vídeos das missões (YouTube não listado, player só no painel, aba Aula) | `js/historia.js`: `P.videosMissao` (apostila → missão → id do YouTube) |
 | Versão (para os navegadores pegarem a versão nova) | `index.html`: `PORTAL_VERSAO` e todos os `?v=` · **sozinho:** `python3 ferramentas/subir_versao.py` (depois do `git pull --rebase`, antes do commit; escolhe a próxima letra livre do dia e troca só os `?v=` dos arquivos que mudaram; `--ver` só mostra) |
 
@@ -274,7 +274,7 @@ Combinado com o professor em 08/11/2026. Ao criar o material de um bimestre, ent
 
 ## 6. O que fica fora deste repositório
 - O **Diário de Classe** hoje fica **dentro do painel** (aba 📒 Diário, dados no Firebase; ver a seção 3). O diário antigo, que era uma página na conta do Claude, não é mais usado.
-- 💾 As cópias de segurança (baixadas pelo painel): ficam só no Google Drive do professor, nunca no repositório (têm nomes e notas de alunos).
+- 💾 As cópias de segurança: ficam só no Google Drive do professor (pasta “Cópias do Portal da Informática”, criada pelo painel), nunca no repositório (têm nomes e notas de alunos).
 - Gabaritos das provas (só a impressão digital fica no repositório), vozes e arquivos de trabalho dos vídeos, chaves de API (só em `~/.segredos/` no computador de casa).
 - Cadastro de alunos (Escola JK e Santos Dumont): pelo painel, guardado no Firebase.
 

@@ -64,7 +64,7 @@ const fs = require("fs"), os = require("os"), path = require("path"), { execFile
   R.aviso7 = await pr.evaluate(() => [...document.querySelectorAll("dialog[open]")].map(d => d.innerText).join(" | "));
   // a gaveta 💾 nos Ajustes
   await T.fecharJanelas(pr); await pr.goto(T.BASE + "/#/painel/ajustes"); await pr.waitForTimeout(3000); await T.fecharJanelas(pr);
-  R.gaveta = /Lembrete da cópia de segurança/.test(await pr.locator("#aj-box").innerText());
+  R.gaveta = /💾 Cópia de segurança/.test(await pr.locator("#aj-box").innerText());
   const erros2 = pr.erros.slice();
   console.log(JSON.stringify(R, null, 1).slice(0, 4000));
   const ana = R.linhaAna || [];

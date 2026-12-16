@@ -13,7 +13,9 @@
       contas do 📒 Diário (o painel passa a função resumoTurma).
    - Só LÊ o Firebase (cada documento uma vez). A única gravação é a data da cópia: prof/copia.
    - Lembrete: aviso 🔔 do painel quando passa de N dias sem cópia (🎛️ Ajustes › 💾, padrão 7 dias).
-   - Teste: ferramentas/aula-simulada/roteiro-copia.js
+   - ☁️ Drive (15/12/2026): salva direto numa pasta do Drive do professor e apaga as antigas; 🤖 automática no 1º toque
+     no painel quando a cópia está vencida (veja o bloco GOOGLE DRIVE abaixo).
+   - Testes: ferramentas/aula-simulada/roteiro-copia.js e roteiro-copia-drive.js
    ============================================================ */
 (function () {
   "use strict";
@@ -135,9 +137,79 @@
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
+  // 🗜️ o arquivo completo vai compactado para o Drive (.json.gz, umas 10 vezes menor)
+  const gz = async texto => typeof CompressionStream === "function" ? await new Response(new Blob([texto]).stream().pipeThrough(new CompressionStream("gzip"))).blob() : null;
 
-  /* op: { db, turmas: [{ id, nome }], resumoTurma: async (tid, dados) => R | null (usa os dados já lidos, sem ler de novo), bim, aoAndar(texto) }
-     devolve { arquivos: [nomes], contagem, falhas } e grava prof/copia */
+  /* ---------- ☁️ GOOGLE DRIVE (15/12/2026, pedido do professor: "vamos automatizar") ----------
+     - Permissão "drive.file": o portal só vê e apaga os arquivos que ELE criou (a pasta "Cópias do Portal da Informática"
+       e as cópias dentro dela). O resto do Drive do professor fica fora do alcance.
+     - O ID do cliente Google (público por natureza, como a chave do Firebase) vem de CLIENTE_GOOGLE ou de
+       config/geral.copiaDrive.cliente. Sem ele, a cópia continua só no "Baixar no computador".
+     - O navegador só deixa pedir a permissão do Google num CLIQUE da pessoa: pedirToken() precisa ser chamado
+       logo no começo do clique, antes de qualquer await. A permissão vale ~1 hora (guardada só nesta aba).
+     - 🧹 Faxina: ficam as 4 cópias mais recentes + a mais recente de cada bimestre (a "foto" do fim do bimestre);
+       as outras vão para a lixeira do Drive (o Drive apaga de vez em 30 dias). */
+  const CLIENTE_GOOGLE = "";   // ⚙️ preencher depois da configuração do Google feita com o professor
+  const ESCOPO = "https://www.googleapis.com/auth/drive.file", API = "https://www.googleapis.com";
+  const PASTA_NOME = "Cópias do Portal da Informática", MANTER = 4;
+  let cliente = CLIENTE_GOOGLE, tokCli = null, gsi = null;
+  const configurar = cfg => { const c = ((cfg || {}).copiaDrive || {}).cliente; if (c) cliente = String(c); };
+  const driveOk = () => !!cliente;
+  function prepararDrive() {   // carrega o "Entrar com o Google" (só quando for usar) e deixa o pedido de permissão pronto
+    if (!driveOk()) return Promise.resolve(false);
+    if (!gsi) gsi = new Promise(ok => {
+      const pronto = () => { try { tokCli = window.google.accounts.oauth2.initTokenClient({ client_id: cliente, scope: ESCOPO, callback: () => {} }); ok(true); } catch (e) { ok(false); } };
+      if (window.google && window.google.accounts && window.google.accounts.oauth2) return pronto();
+      const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+      sc.onload = pronto; sc.onerror = () => { gsi = null; ok(false); }; document.head.appendChild(sc);
+    });
+    return gsi;
+  }
+  const tokGuardado = () => { try { const t = JSON.parse(sessionStorage.getItem("painel:driveTok") || "null"); return t && t.ate > Date.now() + 60e3 ? t.tok : null; } catch (e) { return null; } };
+  function pedirToken() {   // ⚠️ chamar no começo do clique (sem await antes)
+    const ja = tokGuardado(); if (ja) return Promise.resolve(ja);
+    if (!tokCli) return Promise.reject(new Error("o acesso ao Google Drive ainda não carregou; tente de novo em alguns segundos"));
+    return new Promise((ok, nao) => {
+      tokCli.callback = r => { if (r && r.access_token) { try { sessionStorage.setItem("painel:driveTok", JSON.stringify({ tok: r.access_token, ate: Date.now() + (+r.expires_in || 3600) * 1000 })); } catch (e) {} ok(r.access_token); }
+        else nao(new Error((r && (r.error_description || r.error)) || "o Google não deu a permissão")); };
+      tokCli.error_callback = e => nao(new Error(e && e.type === "popup_closed" ? "a janela do Google foi fechada antes de terminar" : e && e.type === "popup_failed_to_open" ? "o navegador bloqueou a janela do Google" : "o Google não deu a permissão"));
+      try { tokCli.requestAccessToken({ prompt: "" }); } catch (e) { nao(e); }
+    });
+  }
+  async function api(tok, metodo, url, corpo, tipo) {
+    const r = await fetch(API + url, { method: metodo, headers: Object.assign({ Authorization: "Bearer " + tok }, tipo ? { "Content-Type": tipo } : {}), body: corpo });
+    if (r.status === 401) { try { sessionStorage.removeItem("painel:driveTok"); } catch (e) {} }
+    if (!r.ok) throw new Error("Google Drive respondeu " + r.status + (r.status === 401 ? " (a permissão venceu: toque de novo)" : ""));
+    return r.status === 204 ? null : r.json();
+  }
+  async function pasta(tok, id) {
+    if (id) { try { const f = await api(tok, "GET", `/drive/v3/files/${encodeURIComponent(id)}?fields=id,trashed`); if (f && !f.trashed) return id; } catch (e) {} }
+    const f = await api(tok, "POST", "/drive/v3/files?fields=id", JSON.stringify({ name: PASTA_NOME, mimeType: "application/vnd.google-apps.folder", appProperties: { portal: "pasta-copias" } }), "application/json");
+    return f.id;
+  }
+  async function enviar(tok, pastaId, nome, blob, props) {
+    const b = "copia" + Math.random().toString(36).slice(2), meta = { name: nome, parents: [pastaId], appProperties: props };
+    const corpo = new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${blob.type || "application/octet-stream"}\r\n\r\n`, blob, `\r\n--${b}--`]);
+    return api(tok, "POST", "/upload/drive/v3/files?uploadType=multipart&fields=id,name,size", corpo, "multipart/related; boundary=" + b);
+  }
+  // 🧹 quais conjuntos ficam: os MANTER mais recentes + o mais recente de cada bimestre
+  function escolherFicar(conjuntos) {
+    const ord = conjuntos.slice().sort((a, b) => b.em < a.em ? -1 : 1), fica = new Set(ord.slice(0, MANTER).map(c => c.id)), visto = new Set();
+    ord.forEach(c => { const p = c.periodo || "?"; if (!visto.has(p)) { visto.add(p); fica.add(c.id); } });
+    return fica;
+  }
+  async function faxina(tok, pastaId) {
+    const q = encodeURIComponent(`'${pastaId}' in parents and trashed = false and appProperties has { key='portal' and value='copia' }`);
+    const r = await api(tok, "GET", `/drive/v3/files?q=${q}&fields=files(id,name,appProperties)&pageSize=1000`);
+    const por = {}; (r.files || []).forEach(f => { const a = f.appProperties || {}, id = a.copia || f.id; (por[id] = por[id] || { id, em: a.em || "", periodo: a.periodo || "", arquivos: [] }).arquivos.push(f.id); });
+    const conj = Object.values(por), fica = escolherFicar(conj); let apagados = 0;
+    for (const c of conj) if (!fica.has(c.id)) for (const fid of c.arquivos) { await api(tok, "PATCH", `/drive/v3/files/${encodeURIComponent(fid)}`, JSON.stringify({ trashed: true }), "application/json"); apagados++; }
+    return { ficaram: fica.size, apagados };
+  }
+
+  /* op: { db, turmas: [{ id, nome }], resumoTurma: async (tid, dados) => R | null (usa os dados já lidos, sem ler de novo), bim, periodo,
+         aoAndar(texto), drive: Promise<token> (salvar no Drive) ou nada (baixar no computador), auto: true (cópia automática) }
+     devolve { arquivos: [nomes], contagem, total, turmas, falhas, pastaLink?, faxina? } e grava prof/copia */
   async function gerar(op) {
     const agora = new Date(), carimbo = agora.toISOString().slice(0, 10) + "_" + String(agora.getHours()).padStart(2, "0") + "h" + String(agora.getMinutes()).padStart(2, "0");
     const andar = t => op.aoAndar && op.aoAndar(t);
@@ -149,16 +221,31 @@
     for (const t of op.turmas) { try { const r = await op.resumoTurma(t.id, dados); if (r && r.linhas.length) R.push(Object.assign({ nome: t.nome }, r)); } catch (e) { falhas.push("notas de " + t.nome + ": " + (e.message || e)); } }
     const quando = agora.toLocaleString("pt-BR");
     const completo = { portal: "Portal da Informática", professor: "Prof. Welington Laignier", formato: 1, geradoEm: agora.toISOString(), bimestre: op.bim || "", contagem, falhas, colecoes: dados };
-    const nJson = `Copia-Portal-${carimbo}-completo.json`, nXlsx = `Copia-Portal-${carimbo}-planilha.xlsx`;
     andar("📦 Montando os arquivos…");
-    baixar(nJson, new Blob([JSON.stringify(completo)], { type: "application/json" }));
-    baixar(nXlsx, planilha(abasDaPlanilha(R, { quando, bim: op.bim || "", contagem, falhas })));
-    const total = Object.values(contagem).reduce((s, x) => s + x, 0);
-    try { await op.db.collection("prof").doc("copia").set({ ultimaEm: Date.now(), total, turmas: R.length, falhas: falhas.length }, { merge: true }); } catch (e) { falhas.push("data da cópia: " + (e.message || e)); }
-    return { arquivos: [nJson, nXlsx], contagem, total, turmas: R.length, falhas };
+    const texto = JSON.stringify(completo), xlsx = planilha(abasDaPlanilha(R, { quando, bim: op.bim || "", contagem, falhas }));
+    const total = Object.values(contagem).reduce((s, x) => s + x, 0), reg = { ultimaEm: Date.now(), total, turmas: R.length, falhas: falhas.length };
+    let arquivos, extra = {};
+    if (op.drive) {
+      const tok = await op.drive, ant = await ultima(op.db);
+      andar("☁️ Enviando para o seu Google Drive…");
+      const pid = await pasta(tok, ant.pastaId), z = await gz(texto), props = { portal: "copia", copia: carimbo, em: agora.toISOString(), periodo: op.periodo || "" };
+      const nJson = `Copia-Portal-${carimbo}-completo.json${z ? ".gz" : ""}`, nXlsx = `Copia-Portal-${carimbo}-planilha.xlsx`;
+      await enviar(tok, pid, nJson, z || new Blob([texto], { type: "application/json" }), Object.assign({ tipo: "completo" }, props));
+      await enviar(tok, pid, nXlsx, xlsx, Object.assign({ tipo: "planilha" }, props));
+      andar("🧹 Arrumando a pasta (apagando as cópias antigas)…");
+      try { extra.faxina = await faxina(tok, pid); } catch (e) { falhas.push("faxina da pasta: " + (e.message || e)); }
+      arquivos = [nJson, nXlsx]; extra.pastaLink = "https://drive.google.com/drive/folders/" + pid;
+      Object.assign(reg, { destino: "drive", pastaId: pid, auto: !!op.auto });
+    } else {
+      const nJson = `Copia-Portal-${carimbo}-completo.json`, nXlsx = `Copia-Portal-${carimbo}-planilha.xlsx`;
+      baixar(nJson, new Blob([texto], { type: "application/json" })); baixar(nXlsx, xlsx);
+      arquivos = [nJson, nXlsx]; reg.destino = "baixou";
+    }
+    try { await op.db.collection("prof").doc("copia").set(reg, { merge: true }); } catch (e) { falhas.push("data da cópia: " + (e.message || e)); }
+    return Object.assign({ arquivos, contagem, total, turmas: R.length, falhas }, extra);
   }
 
   async function ultima(db) { try { const sn = await db.collection("prof").doc("copia").get(); return sn.exists ? sn.data() : {}; } catch (e) { return {}; } }
 
-  P.copia = { gerar, ultima, planilha, lerTudo, _zip: zip, _crc32: crc32 };
+  P.copia = { gerar, ultima, planilha, lerTudo, configurar, driveOk, prepararDrive, pedirToken, tokGuardado, escolherFicar, PASTA_NOME, _zip: zip, _crc32: crc32 };
 })();
