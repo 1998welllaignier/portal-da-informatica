@@ -1,0 +1,20 @@
+// grava um vídeo curto mostrando os movimentos da direção D (mouse passando e clicando)
+const { chromium } = require("playwright"); const T = require("../aula-simulada/turma.js");
+const fs = require("fs"); const CSS = fs.readFileSync(process.env.CSS, "utf8"); const OUT = process.env.OUT || "/tmp/video-visual/";
+const AP = "informatica-9ano-4bim"; const VP = { width: 1280, height: 720 };
+(async () => { const b = await chromium.launch(); fs.rmSync(OUT, { recursive: true, force: true });
+  await T.semear({ "config/hoje_9A": null, "config/geral": { modoAula: false, salaEspera: false } });
+  const nc = b.newContext.bind(b); b.newContext = o => nc({ ...o, recordVideo: { dir: OUT, size: VP } });
+  const a = await T.aluno(b, 1, VP); const ctx = a.context(); await a.evaluate(() => localStorage.setItem("pp-tema", "nenhum")); await a.addInitScript(css => { document.addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }); }, CSS);
+  const ok = async () => { await a.evaluate(() => { [...document.querySelectorAll("button")].filter(b => /OK, entendi/.test(b.textContent)).forEach(b => b.click()); document.querySelectorAll(".tema-neve,.neve,[class*=floco]").forEach(e => e.remove()); }); };
+  const vai = async (sel, i = 0, passos = 25) => { const els = []; for (const e of await a.$$(sel)) if (await e.isVisible()) els.push(e); const el = els[i]; if (!el) return console.log("sem", sel, i); const bx = await el.boundingBox(); await a.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2, { steps: passos }); await a.waitForTimeout(700); };
+  const clica = async () => { await a.mouse.down(); await a.waitForTimeout(260); await a.mouse.up(); await a.waitForTimeout(500); };
+  await a.goto(T.BASE + "/#/apostila/" + AP); await a.waitForTimeout(1200); await ok(); await a.reload(); await a.waitForTimeout(400); await ok(); await a.waitForTimeout(1800);
+  await a.mouse.move(640, 690); await vai(".jogos5-cta", 0); await vai(".bol-cta", 0); await a.mouse.move(640, 700, { steps: 20 }); await a.waitForTimeout(300);
+  await a.mouse.wheel(0, 380); await a.waitForTimeout(700);
+  for (let i = 0; i < 4; i++) await vai(".card-missao", i);
+  await vai(".card-missao", 2); await clica(); await a.waitForTimeout(1500); await ok(); await a.waitForTimeout(600);
+  for (let i = 0; i < 3; i++) await vai(".mn-trilha a", i, 12); await a.mouse.move(800, 400, { steps: 20 }); await a.waitForTimeout(1500);
+  await T.semear(); await a.goto(T.BASE + "/#/espera"); await a.waitForTimeout(3500); await ok(); await a.waitForTimeout(500);
+  for (let i = 0; i < 4; i++) await vai(".es-lobby .es-card", i, 18); await a.mouse.move(1000, 470, { steps: 20 }); await a.waitForTimeout(2500);
+  await ctx.close(); await b.close(); const f = fs.readdirSync(OUT).find(x => x.endsWith(".webm")); console.log(OUT + f); })();
