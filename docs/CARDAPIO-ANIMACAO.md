@@ -134,6 +134,7 @@ Tiradas do `DIRECTOR.md` do lemo-opuscar, do `ANIMATION_GUIDE.md` do ClaudeAnima
 - **Movimento rápido, sentido devagar:** o gesto pode ser rápido se tiver antecipação, mas o resultado fica na tela o tempo de ser entendido.
 - Texto que entra fica pelo menos **1,5 s + letras ÷ 15**. Palavra-conceito amarela: pelo menos 1,2 s.
 - No momento importante, o assunto ocupa **pelo menos ⅓ da altura** da tela, sem nada disputando a atenção.
+- **Texto nunca encosta em ícone, emoji ou círculo (regra do professor, 16/12/2026).** Entre o fim de um ícone (círculo com emoji, bolinha, selo de personagem) e a primeira letra do texto ao lado fica um respiro de **pelo menos 12 px** na tela final. Texto centrado num cabeçalho que também tem ícone **não** se centra na largura toda: começa depois do ícone (alinhado à esquerda, a partir da borda do círculo + respiro) ou encolhe para caber. Caso real: no 7º M3, o "F" de "Ficha: Dragão" ficou grudado no círculo do 🐉 e mal dava para ler, em todas as fichas do vídeo.
 
 ### 5.2 Ritmo
 - Alternar rápido e devagar; pelo menos **um respiro** por vídeo (uma pausa segurada antes da virada).
@@ -223,6 +224,7 @@ O rascunho sai pronto do `mapa_sugerido.py` (seção 5.7). Junto do mapa vai **u
 |---|---|
 | `nucleo.js` | tempo das cenas e palavras (`wt`), legenda de uma linha na palavra exata, selo, etiqueta da etapa, `palavra`, `balao`, `etiqueta`, `marca`, `confete`, câmera (`camAt`, `aplicaCam`, `naTela`), transições (`clarao`, `cortinaDiagonal`, `iris`), adesivos (`adesivo`, `cartaoAdesivo`, `telaGrandeFundo`, `setaTracejada`, `bilhete`), `termoIngles`, registro de textos para o verificador e `iniciarVideo(CENAS)` |
 | `efeitos.js` | ✨ os 12 efeitos de acabamento (seção 5.7): `EASE`/`mover`, `comRastro`/`riscosVelocidade`, `pullback`, `camCamada`, `matchCut`, `letraJanela`, `wipe`, `glitch`, `palavraMascara`, `textoNaFala`, `grao`, `brilho`/`holofote` |
+| `blocos-editor.js` | 🧩 blocos do editor do portal redesenhados (16/12/2026, 7º M3): `bloco(x, y, partes, k, t, o)` com encaixe e peças de número/texto/variável/bloco dentro, `janelaEditor`, `botaoRodar`, `telaSaida`. Use os **nomes reais** dos blocos de `js/blocos.js`. |
 | `mapa_sugerido.py` | rascunho do mapa (tipo, estilo, efeitos e transição de cada cena) a partir do `falas.txt` |
 | `personagem.js` | `POSES` (13 emoções), `pose(t, partitura)`, `personagem(cfg, …)` (cabelo longo ou curto, corpo inteiro ou da cintura para cima, braços separados para ficar por cima da mesa) |
 | `isometrico.js` | `IP`, `caixaI`, `noChao`, `naParedeE`, `ilhaI`, `trilhaI`, `rotaI`, `noCaminho`, `pulsos`, `capacitor`, `engrI`, `ledsI`, `ceuDentro`, `cresce` |
@@ -249,6 +251,7 @@ Renderizador: `mg-styles-15/harness/render.mjs` (o `montar.sh` baixa sozinho se 
 2. **Quadros-chave em tamanho real** (`render.mjs --stills t1,t2,…`): cada troca de emoção (rosto e sobrancelha), cada adesivo colando, cada transição (início e fim), os avisos ⚠️ do verificador.
 3. **Tira de 0,2 em 0,2 s** nas ações principais (susto, mergulho, carimbo): tem antecipação e acomodação? Algo pula ou "estala"?
 4. Conferir texto de tela com a **ortografia** e os **fatos** (Regras de ouro 1 e 2).
+5. **Primeira e última letra de cada texto** em tamanho real: nenhuma encosta ou fica embaixo de ícone, emoji, círculo, borda de cartão ou outro texto (regra 5.1, 16/12/2026). Olhe **cada tipo de cartão/cabeçalho** do vídeo pelo menos uma vez com o título mais comprido que ele recebe.
 
 ### 8.3 Júri independente (vídeos novos de estilo ou mundo, e qualquer vídeo que o professor vá comparar)
 Um agente separado, que **não fez** o vídeo, olha a folha de contato e os quadros e dá nota de 1 a 10 em: fidelidade ao estilo, ideia e gancho, movimento, composição e letras, acabamento, som e sincronia, parte técnica. Também lista de 5 a 10 consertos por ordem de impacto (base: `mg-styles-15/rubric.md`). O Claude faz **uma rodada de consertos**, confere de novo e entrega dizendo o que mudou.
@@ -256,6 +259,7 @@ Um agente separado, que **não fez** o vídeo, olha a folha de contato e os quad
 ---
 
 ## 9. Histórico
+- **16/12/2026 (noite):** 7º M3 (Registros), primeiro vídeo com a voz do Chilito na nuvem e com a peça nova `blocos-editor.js` (blocos do editor redesenhados): aprovado pelo professor ("tá ótimo"). Observação dele para os próximos: o título das fichas ("Ficha: Dragão") ficou grudado no círculo do emoji e o "F" quase não se lia → regra nova na 5.1 e item 5 na conferência 8.2.
 - **06/12/2026 (noite):** vídeo "Os 12 efeitos" (para o professor, voz do Chilito) aprovado pelo professor: **"O vídeo ficou ótimo."** Referência de cada efeito em uso: `ferramentas/animacao/videos/efeitos-demo/` (roleta freando = easing, trem = motion blur, avatar → Arena Céu = pullback, bolinha da roleta → botão LARGADA = match cut, MISSÃO = track matte, golpe no celular = glitch, LARGADA! = mask reveal, pódio = glow + holofote).
 - **06/12/2026:** os 12 termos de motion viram a **camada de acabamento** (seção 5.7): peças em `efeitos.js`, escolha automática pelas regras e pelo `mapa_sugerido.py`, som `glitch` no `audio.py`, granulado pelo `VIDEO.grao`. Complementam os estilos; nada do que estava aprovado mudou. O vídeo do 6º M2 não usa os efeitos novos (fica igual).
 - **03/12/2026 (noite):** vídeo completo do 6º M2 pela régua (15 cenas): 0 congelamentos (o atual tinha 49), verificador sem ❌. Aprendido: (1) rótulos e nomes de peça somem com suavidade perto do selo, da etapa e da legenda (`zonaLivre`), em vez de ficar embaixo; (2) na tela grande, as peças precisam de escala ~1,3–1,5 (antes ficaram pequenas demais); (3) o que fica atrás de um túnel/portal vai sumindo junto (não só coberto), senão o verificador acusa. Júri independente (notas 6–7, "melhor que o antigo, e com folga") → consertos aplicados: tarja da legenda **opaca** (`#141a2e`) e palavras ainda não ditas em `#c9d1e0`; nada de texto menor que ~20 px na tela (o painel de progresso virou 3 pílulas legíveis); placa de sigla fica na tela até a explicação acabar (≥ 4 s); objeto que está sendo falado fica acima da legenda; título que sai some esmaecendo (não encolhe até virar um ponto); confete atrás do texto; limitador do som em −1,4 dB. Ponto que não dava para consertar sem refazer a voz: o termo em inglês dito na fala (regra 4.5.1, já valendo para os próximos).

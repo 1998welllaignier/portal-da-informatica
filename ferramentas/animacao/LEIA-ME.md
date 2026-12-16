@@ -55,6 +55,9 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 
 O renderizador é o `harness/render.mjs` do `mg-styles-15` (`/home/claude/mg-styles-15`; o `montar.sh` baixa e instala sozinho se faltar).
 
+## 🧩 `blocos-editor.js` (16/12/2026, vídeo 7º M3 · Registros)
+Blocos do editor de programação do portal, redesenhados no estilo dos vídeos: `bloco(x, y, partes, k, t, o)` (partes = textos ou `{s, tipo: "num"|"txt"|"var"|"blk", partes, cor, brilho}`; `o` = `{cor, valor, brilho, saida}`), `COR_BLOCO`, `BL_H`, `blocoLargura`, `janelaEditor`, `botaoRodar`, `telaSaida`. Carregar depois do `efeitos.js`. Escreva os blocos com os nomes reais de `js/blocos.js` (ex.: "nova ficha", "na ficha %1 o campo %2 vale %3").
+
 ## 📺 `mundo-tv.js` (08/12/2026, vídeo "Novela ou série?")
 Peças reaproveitáveis, carregadas depois do `efeitos.js`: sala de casa (`salaTV`), televisão antiga com qualquer cena dentro (`televisao`), sofá com alguém sentado (`noSofa`), controle remoto, estúdio (`estudio`), claquete, sala de informática (`salaAula`, `mesaPC`), robô narrador (`robo`), **fichas com carimbo** (`abreFicha`, `carimbada`, `sonsCarimbada`: a regra do jogo pronta), relógio da aula em fatias (`relogioFatias`), `pilula`, `visto`, `pers`, `maoDe` (onde está a mão do personagem).
 `personagem.js` ganhou `barba`, `cracha` (o professor) e os ganchos `corpo(t, P)` e `cabeca(t, P)` (chapéu, touca, boia). Sons novos no `audio.py`: `carimbo`, `tique`, `rasga`, `estatica`.
