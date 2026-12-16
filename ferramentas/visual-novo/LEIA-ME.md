@@ -8,7 +8,8 @@ https://claude.ai/artifact/14dvwy3PCdsNR1qWfvHPvA (lista de missões, tela da mi
   As fontes Nunito e Space Grotesk foram embutidas só nas fotos; aprovadas, entram como arquivo em `css/fontes/`, como a PressStart.
   As fotos são tiradas sem o tema de Natal (`localStorage pp-tema = nenhum` no navegador de teste).
 - `movimento.js`: grava um vídeo (webm) do mouse passando e clicando, para mostrar os movimentos. Mesmo uso do `fotos.js` (`CSS=…`, `OUT=pasta/`).
-- **Cuidados da 🅳:** o vidro (`backdrop-filter`) pesa em PC fraco, então no portal entra com um controle no painel para trocar por branco liso; as animações somem com `prefers-reduced-motion`; letra quase preta (#0f1b33) e texto secundário nunca mais claro que #3d4a66, por causa dos monitores fracos.
+- **PCs da escola (o professor contou em 16/12):** Intel Core i5, 8 GB de RAM, vídeo do próprio processador ou uma GeForce G210 antiga. Teste com `medir.js` (CPU 4× mais lenta, `--disable-gpu`), rolando a lista de missões: hoje 51 quadros/s; 🅳 com vidro em todos os cartões 27 (engasga); 🅳 com vidro só no topo 55. Por isso o `backdrop-filter` fica só no topo e no título da sala de espera, e os cartões são brancos lisos.
+- **Cuidados da 🅳:** mesmo assim, no portal entra um controle no painel para tirar o vidro do topo; as animações somem com `prefers-reduced-motion`; letra quase preta (#0f1b33) e texto secundário nunca mais claro que #3d4a66, por causa dos monitores fracos.
 - `cel.js`: o mesmo para o celular (390 px: lista e missão).
 - `fotos.js`: tira as 3 telas com a turma simulada. Uso (com o servidor de teste ligado na porta 8791):
   `SIM_URL=http://localhost:8791 PFX=dirA CSS=ferramentas/visual-novo/dirA.css OUT=/tmp/ NODE_PATH=/opt/node-tools/node_modules node ferramentas/visual-novo/fotos.js`

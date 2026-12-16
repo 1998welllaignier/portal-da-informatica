@@ -131,3 +131,10 @@ body { background-color: #d9e2ee !important; }
 .jogos5-ir br { display: none; }
 .copa p.copa-r { background: transparent !important; border: 0 !important; color: var(--suave) !important; }
 .es-skin .es-vale { color: #1d1d3a !important; }
+/* PCs da escola (16/12): Core i5, 8 GB, vídeo do processador ou GeForce G210 antiga.
+   Vidro de verdade (blur) só onde aparece: o topo (o conteúdo passa por baixo ao rolar) e o título da sala de espera.
+   Os cartões ficam brancos lisos, mesma cara, sem custo para a placa de vídeo. */
+.painel, .card-missao, .atv, .mis-nav, .jogos5-cta, .bol-cta, .es-lobby .es-placar, .es-bloco, .es-conq, .es-copa, .copa, .es-turma, .es-vivo, .es-lobby .es-card {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: #fff !important; }
+.es-lobby .es-card.es-skin { background-color: transparent !important; }
+.topbar { background: rgba(255,255,255,.86) !important; -webkit-backdrop-filter: blur(12px) saturate(160%) !important; backdrop-filter: blur(12px) saturate(160%) !important; }
