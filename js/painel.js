@@ -748,8 +748,9 @@
       "<b>📝 Atividade de recuperação</b> (📝 Prova › coluna Atividade de recuperação): libere por aluno; ele faz a missão 📝 Recuperação no portal (só das missões que a turma estudou, sem dica) e a nota de 0 a 10 entra sozinha no Boletim.",
       "<b>⏹️ Encerrar</b> ao fim da aula. As notas vão sozinhas para o 🧮 Boletim do Diário."]],
     config: ["Configurações: importar alunos, ano letivo, “Iniciar a aula”, 🎛️ ajustes da aula e o 🎨 tema do portal.", [
-      "<b>🎛️ Ajustes da aula</b>: os valores que valem em todas as turmas, em gavetas. 🚦 Pontos da sala de espera · 🌳 jogos por dia e 🙈 esconder um jogo · 🎮 lobby vivo: pontos, tempo do desafio e 🛡️ anti-bagunça (os mesmos botões da gaveta 🎮 da Sala de espera) · 📖 pontos da leitura e das perguntas · 🎬 vinhetas ligadas ou desligadas · 🏆 peso das tarefas no placar · 🎯 mínimo de acertos para o visto (apostilas de 2027) · 🔒 tolerância do horário · 📝 questões da prova · ♾️ laboratório (ligado, pontos e pausa) · 🎮 Sala de jogos fora da aula. Abra a gaveta, toque na opção e pronto: já fica salvo. ⭐ é o padrão, e ↩️ volta tudo a ele.",
+      "<b>🎛️ Ajustes da aula</b>: os valores que valem em todas as turmas, em gavetas. 🚦 Pontos da sala de espera · 🌳 jogos por dia e 🙈 esconder um jogo · 🎮 lobby vivo: pontos, tempo do desafio e 🛡️ anti-bagunça (os mesmos botões da gaveta 🎮 da Sala de espera) · 📖 pontos da leitura e das perguntas · 🎬 vinhetas ligadas ou desligadas · 🏆 peso das tarefas no placar · 🎯 mínimo de acertos para o visto (apostilas de 2027) · 🔒 tolerância do horário · 📝 questões da prova · ♾️ laboratório (ligado, pontos e pausa) · 🎮 Sala de jogos fora da aula · 💾 lembrete da cópia de segurança. Abra a gaveta, toque na opção e pronto: já fica salvo. ⭐ é o padrão, e ↩️ volta tudo a ele.",
       "<b>📥 Importar alunos</b>: cole a lista da turma (um nome por linha). Cada aluno ganha um código de 4 números.",
+      "<b>💾 Cópia de segurança</b> (em 📅 Ano letivo): baixa todos os dados do portal em dois arquivos para guardar no Drive; o 🔔 lembra toda semana.",
       "<b>📅 Ano letivo e aulas</b>: 🗓️ escolhe o <b>bimestre em uso</b> (o que os alunos veem e o que o painel usa; os outros ficam guardados), liga/desliga o ▶️ “tarefas só depois de Iniciar a aula” e começa um ano novo.",
       "<b>🎨 Tema</b>: decoração do portal por época do ano. Lá dentro, a caixinha <b>📚 Leitura obrigatória</b> liga ou desliga o relógio de 1 min 30 s e o desafio da janela de curiosidades; desmarcada, libera na hora quem está com a janela aberta."]],
     importar: ["Colocar as listas de alunos no portal.", [
@@ -757,7 +758,8 @@
       "Imprima os cartões com os códigos para entregar aos alunos."]],
     ano: ["Configurações gerais.", [
       "<b>▶️ Tarefas só depois de Iniciar a aula</b>: ligado, as tarefas de cada turma abrem quando você inicia a aula e fecham no 🏁 Finalizar aula. Desligado, ficam sempre abertas.",
-      "<b>Começar novo ano</b>: só no início do ano letivo. Desativa todos os alunos (o histórico fica guardado)."]]
+      "<b>💾 Cópia de segurança</b>: um toque baixa o arquivo completo (.json, tudo o que está na nuvem) e a planilha (.xlsx: notas, aulas com presentes e faltas para o SIGE, frequência por turma). Guarde os dois no seu Drive. O 🔔 lembra quando passar de 7 dias sem cópia (muda em 🎛️ Ajustes).",
+      "<b>Começar novo ano</b>: só no início do ano letivo. Desativa todos os alunos (o histórico fica guardado). Antes, faça uma 💾 cópia."]]
   };
   const ajudaAba = k => { const a = AJUDA[k]; return a ? `<details class="pp-ajuda"><summary class="btn btn-peq pp-ic" title="❓ Para que serve esta aba e como usar" aria-label="Ajuda desta aba">❓</summary><div class="pp-ajuda-c"><p><b>❓ Para que serve esta aba e como usar</b></p><p>${a[0]}</p><ul>${a[1].map(x => `<li>${x}</li>`).join("")}</ul></div></details>` : ""; };
   /* 🗓️ quadro de horários (igual ao da página inicial): a aula que está acontecendo pisca; fora do horário, avisa que não há aula */
@@ -3203,6 +3205,9 @@
       lista.push(n === 0 ? { id: "hoje-" + d + "-" + nome, ic: "📅", txt: `<b>Hoje é ${nome}</b> (${TIPO[tipo]}).` }
         : { id: "prox-" + d + "-" + nome + "-" + hoje, ic: "🗓️", txt: `<b>${n === 1 ? "Amanhã" : "Daqui a " + n + " dias"} (${dataBR(d)}, ${semana(d)}):</b> ${nome} (${TIPO[tipo]}).` }); });
     if (P.temaCalendario) P.temaCalendario(ano).forEach(x => { const [dd, mm] = x.ini.split("/"); if (`${ano}-${mm}-${dd}` === hoje) lista.push({ id: "tema-" + hoje, ic: "🎨", txt: `<b>Hoje o portal entrou no tema ${x.nome}</b> (sozinho, pela data, até ${x.fim}). Para mudar: botão 🎨 Tema.` }); });
+    // 💾 lembrete da cópia de segurança (15/12/2026): volta todo dia (a chave leva a data) até a cópia ser feita
+    try { const lim = +P.ajustes.v("copiaDias") || 0; if (lim && P.copia) { const cp = await P.copia.ultima(db()), n = diasDesde(cp.ultimaEm);
+      if (n == null || n >= lim) lista.push({ id: "copia-" + hoje, ic: "💾", txt: `<b>Cópia de segurança:</b> ${n == null ? "você ainda não fez nenhuma" : "a última foi " + quandoTxt(cp.ultimaEm)}. Faça em ⚙️ Configurar › 📅 Ano letivo › 💾 Cópia de segurança (um toque, baixa dois arquivos para guardar no Drive).` }); } } catch (e) { console.warn("cópia", e); }
     if (d0.getDay() === 5) lista.push({ id: "sige-" + hoje, ic: "🏛️", txt: "<b>Sexta-feira: dia de registrar no SIGE</b> as aulas da semana, para não acumular (a frequência é você quem lança)." });
     PRAZOS.forEach(([de, ate, id, txt]) => { if (hoje >= de && hoje <= ate) lista.push({ id, ic: "⏰", txt }); });
     // recados das turmas que têm aula hoje
@@ -3268,9 +3273,11 @@
     return P.prova.notaDe(ac, d.nq || qs.length);
   }
   async function telaDiario(u, tid, aba, soCalcular) {   // soCalcular: só faz as contas (para publicar o 📒 Boletim), sem abrir a tela
+    // 💾 soCalcular = { dados } (cópia de segurança, 15/12/2026): só as contas, com os dados que a cópia já leu; não publica nem grava nada
+    const soDados = soCalcular && soCalcular.dados ? soCalcular.dados : null;
     const turmas = turmasDeAula();
-    tid = escolherTurma(tid, turmas);
-    try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
+    if (!soDados) tid = escolherTurma(tid, turmas);
+    if (!soDados) try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
     const t = turmas.find(x => x.id === tid) || turmas[0];
     aba = aba || "chamada";
     const ABAS = [["chamada", "✅ Chamada"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];
@@ -3281,7 +3288,12 @@
       el.querySelector("#sel").onchange = e => { location.hash = "#/painel/diario/" + e.target.value + "/" + aba; }; }
     const hoje = N.hoje();
     const tRef = db().collection(DIARIO).doc(t.id), aulasCol = db().collection(DIARIO + "/" + t.id + "/aulas");
-    const [tSnap, aulasSnap, alunosTodos, progTodos, provasSnap] = await Promise.all([tRef.get(), aulasCol.get(), alunosDaTurma(t.id), progressoDaTurma(t.id), db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }))]);
+    const fotoSnap = (o, f) => ({ docs: Object.entries(o || {}).filter(([, x]) => !f || f(x)).map(([id, x]) => ({ id, data: () => x })) });   // 💾 os dados da cópia no formato da leitura
+    const [tSnap, aulasSnap, alunosTodos, progTodos, provasSnap] = soDados
+      ? [{ exists: !!(soDados[DIARIO] || {})[t.id], data: () => (soDados[DIARIO] || {})[t.id] }, fotoSnap(soDados[DIARIO + "/" + t.id + "/aulas"]),
+        Object.entries(soDados.alunos || {}).filter(([, a]) => a.turma === t.id).map(([id, a]) => ({ id, ...a })).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")),
+        Object.entries(soDados.progresso || {}).filter(([, p]) => p.turma === t.id).map(([id, p]) => ({ id, ...p })), fotoSnap(soDados.provas, x => x.turma === t.id)]
+      : await Promise.all([tRef.get(), aulasCol.get(), alunosDaTurma(t.id), progressoDaTurma(t.id), db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }))]);
     const T = tSnap.exists ? tSnap.data() : {};
     const aulas = aulasDoBim(aulasSnap);   // 📒 só as aulas deste bimestre
     const alunos = alunosTodos.filter(a => a.ativo !== false && !a.teste);
@@ -3321,7 +3333,7 @@
           }
           if (r) { const b5 = Math.round(r.n10 * 5) / 10; if (avPortal[al.id] == null || b5 > avPortal[al.id]) { avPortal[al.id] = b5; avInfo[al.id] = { ...r, dia: d, titulo: av.titulo || "" }; } }
         });
-        if (d < hoje && Object.keys(novas).length) db().collection(DIARIO + "/" + t.id + "/aulas").doc(d).set({ avaliativa: { notas: { ...(congelado || {}), ...novas } } }, { merge: true }).catch(() => {});
+        if (!soDados && d < hoje && Object.keys(novas).length) db().collection(DIARIO + "/" + t.id + "/aulas").doc(d).set({ avaliativa: { notas: { ...(congelado || {}), ...novas } } }, { merge: true }).catch(() => {});
       }
     }
     // ⚡ automático do portal
@@ -3390,6 +3402,10 @@
     };
     // 📒 publica o Boletim de cada aluno (só muda o que mudou); a prova só aparece para o aluno a partir de liberaEm
     const provaInfo = {}; provasBim.forEach(x => { const d = x.data(); if (d.tentativa === 1 || !provaInfo[d.alunoId]) provaInfo[d.alunoId] = { acertos: d.acertos, nq: d.nq || 10, dia: d.dia || "", aid: d.aid }; });
+    if (soDados) {   // 💾 cópia de segurança: notas, frequência e aulas do bimestre em uso
+      const nomeBim = ((cat().periodos || []).find(x => x.id === P.periodoAtual()) || {}).nome || "";
+      return { bim: nomeBim, linhas: alunos.map(a => ({ a, b: boletim(a.id), fr: freq(a.id) })), dias: diasComChamada(), pres: (d, id) => pres(d, id).v, encontro: encontroDe, registro: d => (aulas[d] || {}).registro || "" };
+    }
     const pub = publicarBoletins(t, alunos, boletim, provaInfo, cron);
     if (soCalcular) return pub;
     // dia da chamada: hoje se for dia de aula; senão, a última aula
@@ -4157,6 +4173,31 @@
     ligarSair(el); P.ajustes.painel(el.querySelector("#aj-box"));
   }
 
+  /* -------- 💾 Cópia de segurança (15/12/2026; js/copia.js): baixa o arquivo completo (.json) e a planilha (.xlsx) -------- */
+  const diasDesde = ms => ms ? Math.floor((Date.now() - ms) / 864e5) : null;
+  const quandoTxt = ms => { const n = diasDesde(ms); return n == null ? "" : n === 0 ? "hoje" : n === 1 ? "ontem" : "há " + n + " dias"; };
+  async function caixaCopia(u, box) {
+    if (!box || !P.copia) return;
+    const cp = await P.copia.ultima(db()), lim = +P.ajustes.v("copiaDias") || 0, n = diasDesde(cp.ultimaEm);
+    const st = !cp.ultimaEm ? `<span class="pp-prova-st off">⚠️ Nenhuma cópia feita ainda</span>`
+      : `<span class="pp-prova-st ${lim && n >= lim ? "off" : "on"}">${lim && n >= lim ? "⚠️" : "✅"} Última cópia: ${quandoTxt(cp.ultimaEm)} (${esc(new Date(cp.ultimaEm).toLocaleString("pt-BR"))})</span>`;
+    box.innerHTML = `<h2>💾 Cópia de segurança</h2><p>${st}</p>
+      <p>Um toque baixa <strong>dois arquivos</strong> com os dados de <strong>todas as turmas</strong>: o <strong>arquivo completo</strong> (.json, tudo o que está na nuvem: alunos, 📒 Diário, notas, provas e o que cada aluno fez; serve para recuperar se algo se perder) e a <strong>planilha</strong> (.xlsx, abre no Excel e no Google Planilhas: 🧮 notas, 🗓️ aulas com conteúdo, presentes e faltas para o SIGE e a frequência de cada turma, do bimestre em uso).</p>
+      <div class="row-btns"><button type="button" class="btn" id="cp-fazer">💾 Fazer a cópia agora</button></div><p class="pp-cp-and ajuda" hidden></p>
+      <p class="ajuda">Guarde os dois arquivos juntos numa pasta do seu Google Drive (ex.: “Cópias do portal”). ⚠️ Eles têm nomes e notas dos alunos: nunca no GitHub nem em grupo. ${lim ? `🔔 O painel lembra quando passar de ${lim} dias sem cópia` : "🔔 O lembrete está desligado"} (muda em 🎛️ Ajustes da aula › 💾).</p>`;
+    const b = box.querySelector("#cp-fazer"), and = box.querySelector(".pp-cp-and");
+    b.onclick = async () => {
+      b.disabled = true; and.hidden = false;
+      try {
+        const turmas = turmasDeAula().map(t => ({ id: t.id, nome: nomeTurma(t.id) }));
+        const r = await P.copia.gerar({ db: db(), turmas, bim: ((cat().periodos || []).find(x => x.id === P.periodoAtual()) || {}).nome || "",
+          resumoTurma: (tid, dados) => telaDiario(u, tid, null, { dados }), aoAndar: t => { and.textContent = t; } });
+        await P.aviso(`💾 Cópia feita! ${r.total} documentos de ${r.turmas} turma${r.turmas === 1 ? "" : "s"}.\n\nO navegador baixou:\n• ${r.arquivos.join("\n• ")}\n\nGuarde os dois na pasta de cópias do seu Drive.` + (r.falhas.length ? `\n\n⚠️ Não consegui ler: ${r.falhas.join("; ")}` : ""));
+      } catch (e) { await P.aviso("Não foi possível fazer a cópia: " + (e.message || e)); }
+      caixaCopia(u, box);
+    };
+  }
+
   /* -------- Ano letivo: virada de ano -------- */
   async function telaAno(u) {
     const cfg = await config();
@@ -4167,6 +4208,7 @@
       <li>Importe as listas novas em <a href="#/painel/importar">⚙️ Configurações › 📥 Importar alunos</a>.</li><li>Imprima os cartões com os códigos novos.</li></ol>
       <div class="row-btns"><button class="btn" id="novo" type="button">📅 Começar o ano ${esc(cfg.ano + 1)}</button></div></details>
       <p class="ajuda">👣 Quem usava a Trilha Passo a Passo e 🧩 os alunos atípicos voltam já marcados quando você importa as listas do ano novo (o 9º ano sai da escola e fica fora do relatório; quem repetir volta marcado igual). Confira no relatório abaixo.</p></div>
+      <div class="painel" id="copia"><h2>💾 Cópia de segurança</h2><p class="ajuda">Carregando…</p></div>
       <div class="painel" id="heranca"><h2>👣🧩 Marcações do ano passado</h2><p class="ajuda">Carregando…</p></div>
       <div class="painel"><h2>🗓️ Bimestre em uso</h2>
         <p>O bimestre escolhido aqui é o que os alunos veem no portal e o que o painel usa (aula, missões, Panorama, Prova). <strong>Cada bimestre tem o seu Diário, Boletim e Prova</strong>: as aulas (pelas datas do bimestre), as notas e a configuração da prova ficam separadas. Os outros bimestres ficam guardados; dá para voltar a qualquer um e consultar.</p>
@@ -4183,6 +4225,7 @@
         <div class="row-btns"><button class="btn" id="foto-dados" type="button">${cfg.fotoDados !== false ? "⚪ Desligar" : "📸 Ligar"}</button></div></div>
 `);
     ligarSair(el);
+    caixaCopia(u, el.querySelector("#copia"));
     relatorioHeranca(el.querySelector("#heranca"), cfg).catch(e => { el.querySelector("#heranca").innerHTML = `<h2>👣🧩 Marcações do ano passado</h2><p class="ajuda">Não consegui carregar: ${esc(e.message || e)}</p>`; });
     el.querySelectorAll("[data-per]").forEach(b => b.onclick = async () => {
       const id = b.dataset.per, pr = (cat().periodos || []).find(x => x.id === id); if (id === P.periodoAtual()) return;
@@ -4205,6 +4248,8 @@
       toast(cfg.travaHorario ? "Trava desligada." : "Trava ligada."); telaAno(u);
     };
     el.querySelector("#novo").onclick = async () => {
+      const cp = P.copia ? await P.copia.ultima(db()) : {};   // 💾 15/12/2026: a virada é o pior momento para estar sem cópia
+      if (!(cp.ultimaEm && Date.now() - cp.ultimaEm < 864e5) && !await P.confirmar("💾 Você não fez uma cópia de segurança hoje. O ideal é fazer antes de virar o ano (botão logo acima, em 💾 Cópia de segurança). Virar o ano mesmo assim?")) return;
       if (!await P.confirmar(`Começar o ano letivo ${cfg.ano + 1}? Todos os alunos ativos de ${cfg.ano} serão desativados.`)) return;
       if (await P.perguntar(`Para confirmar, digite ${cfg.ano + 1}:`) !== String(cfg.ano + 1)) return await P.aviso("Cancelado.");
       const b = el.querySelector("#novo"); b.disabled = true; b.textContent = "Desativando…";

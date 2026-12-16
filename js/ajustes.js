@@ -51,7 +51,9 @@
       ["labPt", "cheio", "⚡ Pontos", [["cheio", "10 · 15 · 20 · 30 (volta +50)"], ["metade", "5 · 8 · 10 · 15 (volta +25)"], ["zero", "Só treino (0)"]]],
       ["labPausa", 5, "⏸️ Pausa contra o chute", [[0, "Sem pausa"], [5, "5 s"], [10, "10 s"]]]] },
     { id: "sala", t: "🎮 Sala de jogos fora da aula", ajuda: "Em casa ou fora do horário. Fechada, ela só abre para quem termina o 🟢 Básico de uma missão (ou a prova, no modo 🎮 Pode ficar), como já é na hora da aula. Os 🎒 Agregados continuam com ela sempre aberta.", itens: [
-      ["salaFora", true, "🎮 Fora da aula", [[true, "Aberta"], [false, "Fechada"]]]] }];
+      ["salaFora", true, "🎮 Fora da aula", [[true, "Aberta"], [false, "Fechada"]]]] },
+    { id: "copia", t: "💾 Lembrete da cópia de segurança", ajuda: "Quando passar este tempo sem cópia, o 🔔 Avisos do painel lembra todo dia, até você fazer (⚙️ Configurar › 📅 Ano letivo › 💾 Cópia de segurança). A cópia baixa dois arquivos com os dados de todas as turmas para guardar no seu Drive.", itens: [
+      ["copiaDias", 7, "🔔 Lembrar depois de", [[7, "7 dias"], [14, "14 dias"], [30, "30 dias"], [0, "Nunca (desligado)"]]]] }];
   const LAB_PT = { cheio: [10, 15, 20, 30, 50], metade: [5, 8, 10, 15, 25], zero: [0, 0, 0, 0, 0] };   // acerto com 1, 5, 10 e 20 seguidas · bônus da volta
   const ITENS = G.flatMap(g => g.itens), DEF = {}; ITENS.forEach(([k, pd, nome, ops]) => { DEF[k] = { pd, nome, ops }; });
   let atual = {}, lido = false;
@@ -84,7 +86,7 @@
     const R = k => rot(k, v(k)), RES = { espera: () => `jogos ${R("jogoPt")} · avatar ${R("avatarPt").toLowerCase()}`, jogos: () => `${R("jogosDia").toLowerCase()} por dia${esp.length ? ` · 🙈 ${esp.length} escondido${esp.length > 1 ? "s" : ""}` : ""}`.replace("todos por dia", "todos, todo dia"),
       lobby: () => `toca aqui ${R("tocaPt")} · desafio ${R("relSeg")} (${R("relPt").toLowerCase()}) · medalha ${R("metaPt")} · ${R("calma").toLowerCase()}`,
       leitura: () => `quem lê ${R("lerPt")} · pergunta ${R("pergPt")}`, vinheta: () => R("vinhetas").toLowerCase(), placar: () => R("placar").replace(/ \(.*/, "").toLowerCase(), visto: () => `turma ${R("visto")} · Trilha ${R("vistoTrilha")}`, tol: () => `${v("tol")} min antes e depois`,
-      prova: () => `turma ${v("nq")} · Trilha ${v("nqTrilha")}`, lab: () => v("lab") ? `ligado · ${({ cheio: "pontos cheios", metade: "metade dos pontos", zero: "só treino" })[v("labPt")]} · ${v("labPausa") ? `pausa de ${v("labPausa")} s` : "sem pausa"}` : "desligado", sala: () => R("salaFora").toLowerCase(), copa: () => v("copa") ? `ligada · ${R("copaJan").toLowerCase()}` : "desligada" };
+      prova: () => `turma ${v("nq")} · Trilha ${v("nqTrilha")}`, lab: () => v("lab") ? `ligado · ${({ cheio: "pontos cheios", metade: "metade dos pontos", zero: "só treino" })[v("labPt")]} · ${v("labPausa") ? `pausa de ${v("labPausa")} s` : "sem pausa"}` : "desligado", sala: () => R("salaFora").toLowerCase(), copa: () => v("copa") ? `ligada · ${R("copaJan").toLowerCase()}` : "desligada", copia: () => v("copiaDias") ? `lembrar depois de ${v("copiaDias")} dias` : "desligado" };
     box.innerHTML = `<h2>🎛️ Ajustes da aula</h2><p>Valem para <strong>todas as turmas</strong> e ficam salvos na hora. ⭐ = padrão. ${mudou ? `<b>${mudou} fora do padrão.</b>` : "Tudo no padrão agora."}</p>
       ${G.map(g => `<details class="es-gav" data-g="${g.id}"${abertas.has(g.id) ? " open" : ""}><summary>${g.t} <small>${esc(RES[g.id]())}</small></summary><div class="es-gav-in"><p class="ajuda">${g.ajuda}</p>${g.itens.map(linha).join("")}${g.id === "jogos" ? jogos() : ""}</div></details>`).join("")}
       <div class="row-btns"><button type="button" class="btn btn-sec" id="aj-padrao" ${mudou ? "" : "disabled"}>↩️ Voltar tudo ao padrão ⭐</button></div>`;

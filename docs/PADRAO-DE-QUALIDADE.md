@@ -1139,3 +1139,11 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Frase que é resposta:** antes de reescrever uma frase do texto, procure-a nas atividades e nas provas (`grep`): muitas são o “trecho” de uma pergunta (corrigir, ligar, “Ver onde está explicado”). Depois rode `verificar_autonomia.js` e `verificar_modelo.js` na apostila inteira.
 - **Prova:** pode corrigir o texto (`"p"`) de uma questão em `dados/provas/` sem regerar: o hash da resposta depende só da apostila, da questão e da resposta. Avise quem cuida dos gabaritos no Drive, para o texto novo não se perder se a prova for regerada.
 
+## 💾 Cópia de segurança (15/12/2026, aprovada pelo professor)
+- **Onde:** ⚙️ Configurar › 📅 Ano letivo › 💾 Cópia de segurança. Um toque baixa **dois arquivos** de **todas as turmas**: o **arquivo completo** (.json, tudo o que o professor lê no Firebase; serve para recuperar) e a **planilha** (.xlsx, abre no Excel e no Google Planilhas).
+- **Planilha:** aba Leia-me · **Notas** (as MESMAS contas do 📒 Diário, pelo modo `telaDiario(u, tid, null, { dados })`; nunca refazer a conta à parte) · **Aulas (SIGE)** (data, conteúdo, registro, presentes, faltas e quem faltou: o que o SIGE pede, para o Claude do bate-papo preencher o SIGE a partir dela) · **Freq. <turma>** (aluno × dia, P/F/J). Notas e frequência = bimestre em uso.
+- **Só lê**, cada documento uma vez (a cópia lê primeiro e as contas usam o que já foi lido). A única gravação é `prof/copia` (data e contagem). O modo `{ dados }` do Diário não publica boletim, não congela nota de aula avaliativa e não muda a turma lembrada.
+- **🔔 Lembrete:** aviso do painel quando passa de `copiaDias` dias sem cópia (🎛️ Ajustes › 💾; padrão ⭐ 7 dias; 14, 30 ou Nunca). Volta todo dia até a cópia ser feita. A 📅 virada de ano pede a cópia antes, se não houve uma no dia.
+- **Os arquivos têm nomes e notas de alunos:** só no Drive do professor, nunca no repositório nem em grupo.
+- **Restaurar não existe** (grava no Firebase): só será feito junto com o professor, se um dia for preciso.
+
