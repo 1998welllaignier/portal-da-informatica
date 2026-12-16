@@ -1,0 +1,12 @@
+const { chromium } = require("playwright"); const T = require("../aula-simulada/turma.js");
+const fs = require("fs"); const CSS = process.env.CSS ? fs.readFileSync(process.env.CSS, "utf8") : ""; const PFX = process.env.PFX || "antes";
+const OUT = process.env.OUT || "/tmp/"; const AP = "informatica-9ano-4bim";
+(async () => { const b = await chromium.launch(); const VP = { width: 390, height: 844 };
+  const css = async a => { await a.evaluate(() => [...document.querySelectorAll("button")].filter(b => /OK, entendi/.test(b.textContent)).forEach(b => b.click())); if (CSS) await a.addStyleTag({ content: CSS }); await a.waitForTimeout(700); };
+  await T.semear({ "config/hoje_9A": null, "config/geral": { modoAula: false, salaEspera: false } });
+  const a = await T.aluno(b, 1, VP); await a.evaluate(() => localStorage.setItem("pp-tema", "nenhum")); await a.reload(); await a.waitForTimeout(2000);
+  await a.goto(T.BASE + "/#/apostila/" + AP); await a.waitForTimeout(3500); await css(a);
+  await a.screenshot({ path: OUT + PFX + "-cel-lista.png", clip: { x: 0, y: 0, width: 390, height: 1400 }, fullPage: true });
+  await a.goto(T.BASE + "/#/missao/" + AP + "/m3"); await a.waitForTimeout(4000); await css(a);
+  await a.screenshot({ path: OUT + PFX + "-cel-missao.png", clip: { x: 0, y: 0, width: 390, height: 1400 }, fullPage: true });
+  const larg = await a.evaluate(() => document.documentElement.scrollWidth); console.log(PFX, "largura", larg, "erros", a.erros); await b.close(); })();

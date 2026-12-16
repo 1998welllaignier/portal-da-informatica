@@ -22,7 +22,7 @@ h1, h2, h3, b, strong { font-weight: 900 !important; }
 .jogos5-ir { border: 3px solid #1d1d3a; box-shadow: 3px 3px 0 #1d1d3a; }
 .tela:has(.grid-missoes) { display: flex; flex-wrap: wrap; column-gap: 18px; }
 .tela:has(.grid-missoes) > * { flex: 1 1 100%; min-width: 0; }
-.tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 9px); margin: 18px 0 0 !important; }
+@media (min-width: 760px) { .tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 9px); margin: 18px 0 0 !important; } }
 .grid-missoes { gap: 20px !important; margin-top: 26px !important; counter-reset: mis; }
 .card-missao { counter-increment: mis; position: relative; border: 4px solid #1d1d3a !important; box-shadow: 6px 6px 0 #1d1d3a !important; border-radius: 22px !important; transition: transform .12s, box-shadow .12s; }
 .card-missao:hover { transform: translate(-2px, -3px); box-shadow: 8px 9px 0 #1d1d3a !important; }
@@ -43,3 +43,5 @@ h1, h2, h3, b, strong { font-weight: 900 !important; }
 .es-arena { background: linear-gradient(180deg, #4cc9f0 0%, #90e0ef 60%, #06d6a0 100%) !important; }
 .es-titulo { background: #ff5d8f !important; color: #fff !important; }
 .es-lobby .es-card:nth-child(1) { background: #ffb3c8 !important; }
+
+@media (max-width: 600px) { .capa h1 { font-size: 1.7rem !important; } .capa { padding: 22px 20px !important; } .capa-masc { width: 90px !important; } }

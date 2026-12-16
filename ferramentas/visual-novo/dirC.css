@@ -21,7 +21,7 @@ a, .migalhas a { color: #5eead4; } .migalhas { color: #9aa6c2 !important; }
 .jogos5-ir { background: #2dd4bf !important; color: #062a26 !important; }
 .tela:has(.grid-missoes) { display: flex; flex-wrap: wrap; column-gap: 16px; }
 .tela:has(.grid-missoes) > * { flex: 1 1 100%; min-width: 0; }
-.tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 8px); margin: 16px 0 0 !important; }
+@media (min-width: 760px) { .tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { flex: 1 1 calc(50% - 8px); margin: 16px 0 0 !important; } }
 .grid-missoes { counter-reset: mis; gap: 16px !important; }
 .card-missao { counter-increment: mis; position: relative; border-left: 1px solid #26304a !important; transition: border-color .15s, transform .15s; }
 .card-missao:hover { border-color: #2dd4bf !important; transform: translateY(-3px); }
@@ -64,3 +64,5 @@ a, .migalhas a { color: #5eead4; } .migalhas { color: #9aa6c2 !important; }
 .copa-r, .copa li, .es-copa li, .copa-t + * > * { background: #0d1220 !important; color: #c9d2e8 !important; border-color: #26304a !important; }
 .copa .eu, .copa-r.eu { background: #0f2f3a !important; color: #5eead4 !important; border-color: #2dd4bf !important; }
 .copa .sem, .copa-r .sem { color: #9aa6c2 !important; }
+
+@media (max-width: 600px) { .capa h1 { font-size: 1.7rem !important; } .capa { padding: 22px 20px !important; } .capa-masc { width: 90px !important; } }

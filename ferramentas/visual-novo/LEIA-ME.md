@@ -7,6 +7,7 @@ https://claude.ai/artifact/14dvwy3PCdsNR1qWfvHPvA (lista de missões, tela da mi
   `dirA.css` 🅰️ moderno suave (é o "depois" da 1ª comparação) · `dirB.css` 🅱️ jogo/cartoon (letra Nunito) · `dirC.css` 🅲 tecnológico escuro (letra Space Grotesk).
   As fontes Nunito e Space Grotesk foram embutidas só nas fotos; aprovadas, entram como arquivo em `css/fontes/`, como a PressStart.
   As fotos são tiradas sem o tema de Natal (`localStorage pp-tema = nenhum` no navegador de teste).
+- `cel.js`: o mesmo para o celular (390 px: lista e missão).
 - `fotos.js`: tira as 3 telas com a turma simulada. Uso (com o servidor de teste ligado na porta 8791):
   `SIM_URL=http://localhost:8791 PFX=dirA CSS=ferramentas/visual-novo/dirA.css OUT=/tmp/ NODE_PATH=/opt/node-tools/node_modules node ferramentas/visual-novo/fotos.js`
 
