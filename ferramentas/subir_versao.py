@@ -59,6 +59,7 @@ s = open(idx, encoding="utf-8").read()
 atual = re.search(r'PORTAL_VERSAO = "([0-9a-z]+)"', s).group(1)
 nova = proxima(atual, datetime.date.today().strftime("%Y%m%d"))
 mudou = set(l[3:].strip() for l in git("status", "--porcelain").splitlines()) | set(git("diff", "--name-only", "HEAD").split())
+mudou |= set(git("diff", "--name-only", "origin/main", "HEAD").split())   # ⚡ 16/12: também o que já está em commit e ainda não subiu (ramo)
 mudou = sorted(f for f in mudou if re.match(r"^(js|css|dados)/.*\.(js|css)$", f) and f != "dados/versoes.js")
 trocados, novos = [], []
 for f in mudou:
