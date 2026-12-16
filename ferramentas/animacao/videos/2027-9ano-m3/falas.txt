@@ -1,0 +1,31 @@
+Árvores de decisão: sim ou não?
+
+No intervalo, a Júlia desafiou a turma: pensei num objeto da sala de informática, e vocês só podem fazer perguntas de sim ou não! O Rafa começou chutando: é o mouse? Não. É a impressora? Não. Desse jeito, ia acabar o recreio!
+
+O jeito esperto é usar uma árvore de decisão. Uma árvore é um desenho de cabeça para baixo: começa na raiz, em cima, e os galhos descem até as folhas. Na árvore de decisão, cada vértice é uma pergunta, cada galho é uma resposta, sim ou não, e cada folha é uma decisão final.
+
+A pergunta de sim ou não tem nome: condição. E a decisão final, na folha, também é chamada de classificação.
+
+Vamos montar a árvore da Júlia como uma máquina de bolinhas. A primeira pergunta, a raiz, é: é eletrônico? Se sim, a bolinha desce para um lado. Se não, para o outro.
+
+Pelo lado do sim, a próxima pergunta é: tem tela? Sim: é o monitor. Não: é o teclado.
+
+Pelo lado do não: serve para escrever? Sim: é o lápis. Não: é a cadeira.
+
+Para usar a árvore, comece na raiz, responda e siga o galho da resposta até chegar a uma folha. O Rafa testou: é eletrônico? Sim. Tem tela? Não. A bolinha caiu na folha: teclado! Acertou com duas perguntas.
+
+Agora, as contas da árvore. Quantas decisões, ou folhas? Quatro. E quantas perguntas, no máximo, até decidir? Duas. Esse número máximo de perguntas da raiz até uma folha é a profundidade.
+
+E aqui vem a surpresa: com perguntas de sim ou não, cada nível a mais dobra as folhas. Uma pergunta separa duas opções. Duas perguntas separam quatro. Três perguntas, oito!
+
+Mas cuidado com as perguntas. Uma boa pergunta tem resposta clara, sim ou não, e divide as possibilidades. Ele é legal? é uma pergunta ruim: cada pessoa responde de um jeito, e a bolinha fica perdida.
+
+No editor de blocos, a árvore vira se, senão dentro de se, senão. Se for eletrônico: se tiver tela, mostrar Monitor; senão, mostrar Teclado. Senão: se servir para escrever, mostrar Lápis; senão, mostrar Cadeira. Com eletrônico verdadeiro e tela falso, rode o programa e aparece: Teclado.
+
+E as árvores de decisão estão até na IA. Em inglês, Artificial Intelligence: inteligência artificial. São programas que aprendem a decidir, e muitos usam árvores de decisão montadas a partir de exemplos.
+
+Na rodada seguinte, o Rafa usou a árvore: duas perguntas, e acertou o objeto da Júlia na hora. A turma inteira aplaudiu. Missão cumprida!
+
+Onde eu uso isso? No atendimento automático do telefone, o digite um para isto, dois para aquilo é uma árvore de decisão. Na triagem do posto de saúde: tem febre? Há quantos dias? Cada resposta leva a uma cor de prioridade. E nos filtros das lojas, que separam os produtos por preço, tamanho e cor.
+
+Agora é com vocês: abram a Missão 3 no portal e montem as suas árvores!

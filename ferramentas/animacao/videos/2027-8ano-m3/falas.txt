@@ -1,0 +1,31 @@
+Busca sequencial: procurar um por um!
+
+O Léo perdeu a chave de casa. Ele sabe que deixou numa das dez gavetas do armário da sala, mas não lembra em qual. E agora, por onde começar?
+
+O jeito mais simples é abrir a primeira gaveta, depois a segunda, depois a terceira, até encontrar. Isso se chama busca sequencial, ou busca linear: olhar os itens um por um, em sequência, do primeiro ao último.
+
+Busca, ou pesquisa, é procurar um item numa lista. E a busca sequencial segue um algoritmo de cinco passos. Um: comece na posição um. Dois: compare o item com o que você procura.
+
+Três: é igual? Achou! Diga a posição e pare. Quatro: não é? Vá para a próxima posição e volte ao passo dois. E cinco: acabou a lista sem achar? Então o item não está na lista.
+
+Vamos entrar no computador e ver a busca acontecendo. Lá dentro, a lista é um corredor de armários fechados, com cinco, oito, dois, nove e quatro. E o Léo procura o nove.
+
+Cada vez que ele olha um item é uma comparação. Primeira comparação, posição um: cinco. Não é. Segunda, posição dois: oito. Não é. Terceira, posição três: dois. Também não.
+
+Quarta comparação, posição quatro: nove! Achou! O nove está na posição quatro, e foram quatro comparações.
+
+Mas e se o nove estivesse logo no primeiro armário? Uma comparação só! Esse é o melhor caso: a situação em que o algoritmo termina mais rápido.
+
+E se o item fosse o último, ou nem estivesse na lista? O Léo teria que abrir todos os armários. Esse é o pior caso: a situação em que o algoritmo demora mais.
+
+Agora imagine um corredor com mil armários. No melhor caso, uma comparação. No pior caso, mil comparações! Quanto mais comparações, mais lenta fica a busca.
+
+E quanto trabalho um algoritmo precisa para resolver um problema tem nome: eficiência. A busca sequencial funciona em qualquer lista, ordenada ou não. Mas, em listas grandes, ela pode ficar lenta.
+
+No editor de blocos, a lista é cinco, oito, dois, nove e quatro, e a variável pos começa em um. Dentro do para cada, se o item for igual a nove, mostrar Achei na posição, junto com pos. Depois, alterar pos por um. Rode o programa e aparece: Achei na posição quatro.
+
+E a chave do Léo? Ele abriu gaveta por gaveta, contando as comparações. Na sétima gaveta, lá estava ela! Sete comparações. Missão cumprida!
+
+Onde eu uso isso? Procurar uma foto rolando a galeria do celular, uma por uma, é busca sequencial. Procurar o seu nome numa lista de aprovados fora de ordem também. E o Control F do navegador, o programa que abre os sites da internet, procura a palavra olhando o texto do começo ao fim.
+
+Agora é com vocês: abram a Missão 3 no portal e procurem um por um!
