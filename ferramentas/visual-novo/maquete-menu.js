@@ -24,6 +24,7 @@
         bal.textContent = b.getAttribute("aria-label"); bal.style.left = (t.getBoundingClientRect().right + 12) + "px"; bal.style.top = (r.top + r.height / 2 - 17) + "px"; bal.classList.add("on"); };
       b.addEventListener("mouseleave", () => bal.classList.remove("on"));
       b.onclick = () => { sel = b; vai(b); bal.classList.remove("on"); const P = window.PORTAL; P.caixa.abrir(); setTimeout(() => { const a = document.querySelector(`.cx-abas [data-a="${b.dataset.k}"]`); a && a.click(); }, 60); }; });
+    t.querySelector(".tr-cab").onclick = () => { if (innerWidth <= 600) window.PORTAL.caixa.abrir(); };
     t.querySelector(".tr-seta").onclick = () => { t.classList.toggle("aberto"); bal.classList.remove("on"); setTimeout(() => vai(sel, true), 470); }; }
   /* botão que desliza nos Ajustes */
   const antes = {};

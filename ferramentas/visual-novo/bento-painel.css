@@ -1,0 +1,20 @@
+/* MAQUETE 17/12: o resumo da aula do painel vira bento (cartões com número grande) */
+.pp-st-sinais.bento-p { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px !important; margin-top: 8px; }
+.bento-p .pp-st-s { display: flex !important; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; position: relative; min-height: 96px; padding: 12px 14px !important;
+  border-radius: 18px !important; border: 1.5px solid rgba(15,27,51,.14) !important; background: #fff !important; color: #0f1b33 !important; font-size: .9rem !important;
+  box-shadow: 0 1px 2px rgba(15,27,51,.16), 0 10px 22px -12px rgba(15,27,51,.4); transition: transform .35s cubic-bezier(.34,1.4,.64,1), box-shadow .3s; }
+.bento-p .pp-st-s:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -14px rgba(15,27,51,.45); }
+.bento-p .pp-st-s:active { transform: scale(.97); }
+.bento-p .pp-st-s i { position: absolute; right: 10px; top: 8px; font-style: normal; font-size: 1.4rem; }
+.bento-p .pp-st-s small { font: 800 .7rem "Nunito", system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; opacity: .8; padding-right: 28px; }
+.bento-p .pp-st-s b { font: 700 1.25rem/1.15 "Space Grotesk", system-ui, sans-serif; margin-top: auto; }
+.bento-p .pp-st-s.on { background: #8ad9a8 !important; } .bento-p .pp-st-s.nota, .bento-p .pp-st-s.aviso { background: #f6c453 !important; }
+.bento-p .pp-st-s.prova { background: #f5a08e !important; } .bento-p .pp-st-s.info { background: #b9cdfb !important; }
+.bento-p .pp-st-s.grande { grid-column: span 2; grid-row: span 2; flex-direction: row; align-items: center; gap: 16px; background: #fff !important; box-shadow: inset 0 6px 0 #0d9488, 0 1px 2px rgba(15,27,51,.16), 0 12px 26px -12px rgba(15,27,51,.45); }
+.bento-p .pp-st-s.grande .tx { display: flex; flex-direction: column; gap: 4px; }
+.bento-p .pp-st-s.grande b { font-size: 2.6rem; line-height: 1; } .bento-p .pp-st-s.grande em { font: 700 .9rem "Nunito", sans-serif; font-style: normal; color: #3d4a66; }
+.bento-p .anel { width: 110px; height: 110px; } .bento-p .anel circle { stroke-width: 12; } .bento-p .anel .cheio { stroke: #0d9488; }
+.bento-p .anel .meio b { font-size: 1.5rem; margin: 0; }
+@media (max-width: 900px) { .pp-st-sinais.bento-p { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pp-st-sinais.bento-p { grid-auto-flow: dense; }
+.bento-p .pp-st-s.longo { grid-column: span 2; } .bento-p .pp-st-s.longo b { font-size: 1.05rem; }

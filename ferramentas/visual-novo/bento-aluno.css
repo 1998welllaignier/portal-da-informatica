@@ -1,0 +1,48 @@
+/* MAQUETE 17/12: bento no topo da lista de missões (inspirado no painel de casa inteligente) */
+:root { --mola: cubic-bezier(.34,1.4,.64,1); --tinta: #0f1b33; }
+.tela:has(.grid-missoes) > .jogos5-cta, .tela:has(.grid-missoes) > .bol-cta { display: none !important; }
+.bento { flex: 1 1 100% !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px; margin: 18px 0 22px; }
+.bt { position: relative; border-radius: 24px; padding: 18px 20px; color: var(--tinta); text-decoration: none; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45);
+  transition: transform .35s var(--mola), box-shadow .35s; display: flex; flex-direction: column; gap: 4px; animation: bt-entra .6s cubic-bezier(.22,1,.36,1) both; }
+.bt:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 22px 40px -18px rgba(15,27,51,.5); }
+.bt:active { transform: translateY(-1px) scale(.98); transition-duration: .1s; }
+@keyframes bt-entra { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.bt:nth-child(2) { animation-delay: .06s } .bt:nth-child(3) { animation-delay: .12s } .bt:nth-child(4) { animation-delay: .18s } .bt:nth-child(5) { animation-delay: .24s }
+.bt small { font: 800 .78rem "Nunito", system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.bt .num { font: 700 2.6rem/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; margin-top: 6px; }
+.bt .num sup { font-size: 1rem; vertical-align: top; margin-left: 2px; }
+.bt .leg { font: 700 .95rem "Nunito", system-ui, sans-serif; }
+.bt .ic { position: absolute; right: 16px; top: 14px; font-size: 1.9rem; transition: transform .4s var(--mola); }
+.bt:hover .ic { transform: translateY(-3px) rotate(-8deg) scale(1.1); }
+.bt-pts { background: #7fd9cb; } .bt-copa { background: #f6c453; } .bt-jogos { background: #f5a08e; } .bt-bol { background: #8ad9a8; }
+.bt .ir { margin-top: auto; align-self: flex-start; padding: 7px 14px; border-radius: 12px; background: rgba(255,255,255,.75); font: 800 .95rem "Nunito", system-ui, sans-serif;
+  box-shadow: 0 2px 6px -2px rgba(15,27,51,.3); transition: transform .3s var(--mola); }
+.bt:hover .ir { transform: translateX(3px); }
+/* o cartão grande */
+.bt-hoje { grid-column: span 2; grid-row: span 2; background: #fff; border: 1.5px solid rgba(15,27,51,.14); flex-direction: row; align-items: center; gap: 22px; padding: 24px 26px;
+  box-shadow: inset 0 6px 0 #7c5cf0, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45); }
+.bt-hoje .txt { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.bt-hoje small { color: #5b45d6; opacity: 1; }
+.bt-hoje .mic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; font-size: 2.1rem; background: #ece7ff;
+  box-shadow: inset 0 2px 4px rgba(15,27,51,.14), inset 0 0 0 1.5px rgba(124,92,240,.35); }
+.bt-hoje b { font: 700 1.45rem/1.2 "Space Grotesk", system-ui, sans-serif; }
+.bt-hoje .det { color: #3d4a66; font: 700 .95rem "Nunito", system-ui, sans-serif; }
+.bt-hoje .ir { background: #e8553f; color: #fff; padding: 11px 20px; font-size: 1.05rem; box-shadow: 0 8px 18px -8px rgba(232,85,63,.8); }
+.anel { flex: 0 0 auto; position: relative; width: 150px; height: 150px; }
+.anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anel circle { fill: none; stroke-width: 14; }
+.anel .fundo { stroke: #e8eef6; } .anel .cheio { stroke: #7c5cf0; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1); }
+.anel .meio { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.anel .meio b { font: 700 2.3rem/1 "Space Grotesk", system-ui, sans-serif; } .anel .meio i { font: 700 .85rem "Nunito", sans-serif; font-style: normal; color: #3d4a66; }
+/* anel pequeno nos cartões de missão (no lugar da barrinha fina) */
+.card-missao .mini-bar { display: none !important; }
+.card-missao .cm-prog { display: flex; align-items: center; gap: 10px; }
+.anel-p { flex: 0 0 auto; width: 46px; height: 46px; position: relative; }
+.anel-p svg { width: 100%; height: 100%; transform: rotate(-90deg); } .anel-p circle { fill: none; stroke-width: 6; }
+.anel-p .fundo { stroke: #e8eef6; } .anel-p .cheio { stroke: var(--mc, #0d9488); stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1); }
+.anel-p span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 .72rem "Nunito", sans-serif; color: var(--tinta); }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bt-hoje { grid-column: span 2; grid-row: auto; } }
+@media (max-width: 600px) { .bt-hoje { flex-direction: column; align-items: stretch; } .anel { width: 120px; height: 120px; align-self: center; } }
+.bt small { padding-right: 38px; }
+@media (max-width: 600px) { .bt { padding: 14px 14px; } .bt .ic { font-size: 1.5rem; right: 10px; top: 10px; } .bt small { padding-right: 28px; font-size: .7rem; } .bt .num { font-size: 2.1rem; } .bt .leg { font-size: .88rem; } }

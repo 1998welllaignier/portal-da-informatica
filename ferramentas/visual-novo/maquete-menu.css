@@ -45,3 +45,6 @@
 @media (prefers-reduced-motion: reduce) { .pilula, .trilho, .seg-polegar, .tr-balao { transition: none !important; } }
 .mn-trilha li.trancada .mn-tranca, .mis-nav .mn-trilha a.atual, .mis-nav .mn-trilha a { background: transparent !important; box-shadow: none !important; outline: 0 !important; border-color: transparent !important; }
 .mn-trilha li.trancada .mn-tranca { position: relative; z-index: 1; border-radius: 12px; }
+/* no celular, a barrinha vira uma bolinha no canto de baixo; o toque abre a caixa */
+@media (max-width: 600px) { .trilho { top: auto; bottom: 14px; transform: none; width: 56px !important; height: 56px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+  .trilho .tr-lista, .trilho .tr-seta, .trilho hr, .trilho .tr-cab span { display: none !important; } .trilho .tr-cab { height: auto; padding: 0; } }
