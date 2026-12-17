@@ -74,12 +74,13 @@
     if (h.dia === d && h.iniciadaDia === d) return h.espera && !h.largadaEm ? h : null;
     // ainda não iniciada: só na janela da aula da turma (de 40 min antes até o fim do horário) e se a aula não foi finalizada hoje
     if (h.finalizadaEm && new Date(h.finalizadaEm).toLocaleDateString("sv-SE") === d) return null;
+    if (P.horarios && !P.horarios.lido()) await P.horarios.carregar();   // 🗓️ 17/12/2026: o horário guardado (com data de início) já lido
     const t0 = P.turma && P.turma(tid); if (!t0 || !t0.aula || !t0.aula.ini) return null;
     if (P.remarcar) await P.remarcar.carregar();
     const t = P.remarcar ? P.remarcar.naData(t0, Date.now()) : t0;   // 📆 aula remarcada (30/11/2026): sala de espera no dia e na hora novos
-    const agora = new Date(); if (agora.getDay() !== t.aula.dia) return null;
+    const agora = new Date(); if (!t.aula || !t.aula.ini || agora.getDay() !== t.aula.dia) return null;
     const [H, M] = t.aula.ini.split(":").map(Number), ini = new Date(agora); ini.setHours(H, M, 0, 0);
-    const dur = ((P.catalogo && P.catalogo.duracaoAula) || 75) * 60000;
+    const dur = P.horarios ? P.horarios.durMs(t) : ((P.catalogo && P.catalogo.duracaoAula) || 75) * 60000;   // 🗓️ o fim de cada aula vem do horário
     return agora >= ini.getTime() - 40 * 60000 && agora <= ini.getTime() + dur ? Object.assign({ antes: true }, h) : null;
   }
   const valendo = h => { const d = hoje(); return !!(h && h.dia === d && h.iniciadaDia === d && h.espera && !h.largadaEm); };

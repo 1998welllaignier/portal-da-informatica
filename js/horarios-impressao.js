@@ -14,7 +14,8 @@
   const fhm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
 
   // turmas: [{ id, nome, aula: { dia, ini }, serie: { id, nome } }] (o painel manda todasTurmas())
-  function html(turmas, modo) {
+  // 🗓️ 17/12/2026: desde = "AAAA-MM-DD" quando a folha é do horário novo (a partir de uma data); o fim de cada aula vem do horário
+  function html(turmas, modo, desde) {
     const cat = P.catalogo || {}, mono = modo === "mono";
     const H = turmas.filter(t => t.aula && t.aula.ini && !t.livre && !t.arquivada && !t.teste).map(t => ({ t, dia: t.aula.dia, i: hm(t.aula.ini) }));
     const dias = [...new Set(H.map(x => x.dia))].sort((a, b) => a - b);
@@ -25,7 +26,7 @@
     // 26/11/2026 (2ª versão, pedido do professor: "não dá para diferenciar manhã, tarde, 1º e 2º horário"):
     // um bloco para cada turno, com faixa de título própria, e cada linha com o nome do horário (1º, 2º…) e a hora de início
     const turnos = [["manha", "☀️", "Manhã", inis.filter(i => i < 720)], ["tarde", "🌇", "Tarde", inis.filter(i => i >= 720)]].filter(x => x[3].length);
-    const chip = x => `<span class="turma" style="--c:${COR[x.t.serie.id] || "#334155"};--f:${FUNDO[x.t.serie.id] || "#f1f5f9"}">${esc(x.t.nome)}</span>`;
+    const chip = x => `<span class="turma" style="--c:${COR[x.t.serie.id] || "#334155"};--f:${FUNDO[x.t.serie.id] || "#f1f5f9"}">${esc(x.t.nome)}${x.t.aula.fim ? `<small class="ate">até ${fhm(hm(x.t.aula.fim))}</small>` : ""}</span>`;
     const blocos = turnos.map(([k, ic, nome, hs]) => `<section class="turno t-${k}">
       <h3 class="turno-tit"><span class="ic">${ic}</span> ${nome.toUpperCase()}</h3>
       <table><thead><tr><th class="hora">Horário</th>${dias.map(d => `<th>${DIAS[d]}</th>`).join("")}</tr></thead>
@@ -64,6 +65,7 @@
   th.hora .hh { display: block; font-size: 17pt; font-weight: 900; line-height: 1.1; }
   tbody tr.par td { ${mono ? "background: repeating-linear-gradient(135deg, #fff 0 2.2mm, #eee 2.2mm 2.6mm);" : "background: #f8fafc;"} }
   .turma { display: block; font-weight: 800; font-size: 20pt; border-radius: 2.5mm; padding: 3.8mm 0; background: #fff;
+  .turma .ate { display: block; font-size: 9.5pt; font-weight: 600; margin-top: 0.6mm; }
     ${mono ? "border: 0.6mm solid #000;" : "background: var(--f); color: var(--c); border: 0.5mm solid var(--c);"} }
   td.vazio { color: ${mono ? "#000" : "#94a3b8"}; font-size: 12pt; }
   .legenda { display: flex; flex-wrap: wrap; gap: 2mm 4mm; justify-content: center; margin: 3mm 0 0; font-size: 10pt; }
@@ -84,7 +86,7 @@
     <h1>Aulas de Informática</h1>
     <p class="prof">${esc(cat.professor || "Professor Welington Laignier")}</p>
     <p class="esc">EMEF Juscelino Kubitschek · Curionópolis – PA · <b>professorwell.com.br</b></p></div></header>
-  <h2>🗓️ Horários das aulas na Sala de Informática</h2>
+  <h2>🗓️ Horários das aulas na Sala de Informática${desde ? ` · a partir de ${desde.split("-").reverse().join("/")}` : ""}</h2>
   ${blocos}
   ${mono ? "" : `<div class="legenda">${series.map(s => `<span style="--c:${COR[s.id] || "#334155"}"><i></i>${esc(s.nome)}</span>`).join("")}</div>`}
   <div class="caixas">
@@ -102,10 +104,10 @@
   }
 
   // abre a folha numa janela nova e chama a impressão
-  function abrir(turmas, modo) {
+  function abrir(turmas, modo, desde) {
     const w = window.open("", "_blank");
     if (!w) { (P.aviso || alert)("O navegador bloqueou a janela. Permita janelas (pop-ups) para este site e tente de novo."); return; }
-    w.document.open(); w.document.write(html(turmas, modo)); w.document.close();
+    w.document.open(); w.document.write(html(turmas, modo, desde)); w.document.close();
     setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 600);
   }
   P.horariosImpressao = { html, abrir };

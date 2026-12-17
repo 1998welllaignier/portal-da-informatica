@@ -1097,7 +1097,7 @@
       const s = sess.get(), t = s && turma(s.turma), a = t && t.aula;
       if (!a || !a.ini) { el.hidden = true; return; }
       const d = new Date(Date.now() + (new Date().getTimezoneOffset() - 180) * 60000);
-      const [hh, mm] = a.ini.split(":").map(Number), ini = hh * 3600 + mm * 60, fim = ini + (cat().duracaoAula || 75) * 60, agora = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+      const [hh, mm] = a.ini.split(":").map(Number), ini = hh * 3600 + mm * 60, fim = ini + (P.horarios ? P.horarios.dur(t) : (cat().duracaoAula || 75)) * 60, agora = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
       if (d.getDay() !== a.dia || agora < ini || agora >= fim) { el.hidden = true; return; }
       const r = fim - agora, mi = Math.floor(r / 60), se = r % 60, hf = `${Math.floor(fim / 3600)}h${String(Math.floor(fim % 3600 / 60)).padStart(2, "0")}`;
       el.hidden = false;
@@ -1277,7 +1277,7 @@
       <h1>${esc(s.nome)} — entrar no portal</h1>
       <form class="painel form-id" id="fcod" novalidate>
         <fieldset><legend>1. Turma</legend>
-          <div class="opcoes-turma">${s.turmas.filter(t => !t.arquivada).map((t, _i, tv) => `<label class="opt-turma"><input type="radio" name="turma" value="${t.id}" ${tv.length === 1 ? "checked" : ""}><span>${esc(t.nome)}${t.aula && t.aula.ini ? `<small class="opt-hora">${["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][t.aula.dia]} ${t.aula.ini}</small>` : ""}</span></label>`).join("")}</div>
+          <div class="opcoes-turma">${s.turmas.filter(t => !t.arquivada && !t.tirada).map((t, _i, tv) => `<label class="opt-turma"><input type="radio" name="turma" value="${t.id}" ${tv.length === 1 ? "checked" : ""}><span>${esc(t.nome)}${t.aula && t.aula.ini ? `<small class="opt-hora">${["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][t.aula.dia]} ${t.aula.ini}</small>` : ""}</span></label>`).join("")}</div>
         </fieldset>
         <fieldset><legend>2. Vai fazer sozinho ou em dupla?</legend>
           <div class="opcoes-turma">

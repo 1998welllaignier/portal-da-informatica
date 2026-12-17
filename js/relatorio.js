@@ -72,9 +72,9 @@
     Object.keys(entrada.dias || {}).forEach(d => dias.add(d));
     tarefas.forEach(x => dias.add(x.d)); vezes.forEach(x => dias.add(x.d));
     Object.keys(casa.sessoes || {}).forEach(d => dias.add(d));
-    if (t && t.aula && per !== "ano" && !/^\d{4}-/.test(per)) {
+    if (t && (t.aula || t.tirada) && per !== "ano" && !/^\d{4}-/.test(per)) {
       const info = P.periodoInfo ? P.periodoInfo() : {};
-      if (info.inicio) for (let x = new Date(info.inicio + "T12:00:00"); dia(x.getTime()) <= hoje && (!info.fim || dia(x.getTime()) <= info.fim); x.setDate(x.getDate() + 1)) if (x.getDay() === t.aula.dia) dias.add(dia(x.getTime()));
+      if (info.inicio) for (let x = new Date(info.inicio + "T12:00:00"); dia(x.getTime()) <= hoje && (!info.fim || dia(x.getTime()) <= info.fim); x.setDate(x.getDate() + 1)) { const tx = P.horarios ? P.horarios.turmaNaData(t, x) : t; if (tx.aula && x.getDay() === tx.aula.dia) dias.add(dia(x.getTime())); }   // 🗓️ o horário que valia naquele dia
     }
     const lista = [...dias].filter(noPer).sort();
 
@@ -120,11 +120,11 @@
       const fimMin = fim != null ? new Date(fim).getHours() * 60 + new Date(fim).getMinutes() : null;
       const cIni = (casa.sessoes || {})[r.d] || null, cLim = (P.catalogo.casaMinutos || 120) * 60000;
       // 🏫 quem frequenta a aula de outra turma: vale o horário da aula que estava acontecendo (18/11/2026)
-      const aulasDia = [t, a.outraTurma && P.turma(a.outraTurma)].filter(x => x && x.aula && x.aula.ini && fim != null && new Date(fim).getDay() === x.aula.dia);
+      const aulasDia = [t, a.outraTurma && P.turma(a.outraTurma)].map(x => x && fim != null && P.horarios ? P.horarios.turmaNaData(x, fim) : x).filter(x => x && x.aula && x.aula.ini && fim != null && new Date(fim).getDay() === x.aula.dia);
       const ref0 = r.ent.length ? r.ent[0] : (r.tf.length ? r.tf[0].st.quando : null), refMin = ref0 != null ? new Date(ref0).getHours() * 60 + new Date(ref0).getMinutes() : null;
       const tAulaDia = aulasDia.sort((x, y) => Math.abs(minutos(x.aula.ini) - refMin) - Math.abs(minutos(y.aula.ini) - refMin))[0];
       const iniDia = tAulaDia ? minutos(tAulaDia.aula.ini) : null;
-      const sobra = !cIni && iniDia != null && fimMin != null ? iniDia + AULA_MIN - fimMin : null;
+      const sobra = !cIni && iniDia != null && fimMin != null ? iniDia + (P.horarios ? P.horarios.dur(tAulaDia) : AULA_MIN) - fimMin : null;
       let ant = r.ent.length ? r.ent[0] : null;
       const linhas = r.tf.filter(x => !x.leitura).map(x => {
         const s = x.st, inicio = s.ini && s.ini <= s.quando ? s.ini : null, base = inicio || ant;

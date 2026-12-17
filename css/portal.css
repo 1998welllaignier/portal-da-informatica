@@ -4139,3 +4139,40 @@ button.dz-casa{cursor:pointer}button.dz-casa:hover,button.dz-casa:focus-visible{
 .cr-p-torneio .tr-lad{font-size:1.05rem}.cr-p-torneio .tr-col{min-width:180px}.cr-p-torneio .tr-col-t{font-size:1rem}.cr-p-torneio .tr-taca{font-size:3.4rem}.cr-p-torneio .tr-taca b{font-size:1.2rem}.cr-p-torneio .tr-esc{font-size:1.4rem}
 @media (max-width:760px){.tr-bt span{font-size:2.4rem}.tr-rev span{font-size:2.6rem}.tr-col{min-width:130px}}
 @media (max-width:760px){.cr-stop{grid-template-columns:1fr}.cr-stop .cr-lado{grid-column:1;grid-row:auto}.st-lin{grid-template-columns:1fr 24px}.st-lin span{grid-column:1/-1}.st-letra{width:58px;height:58px;font-size:2.3rem}}
+
+/* 🗓️ Editor de horários (⚙️ Configurar › 🗓️ Horários, 17/12/2026; desenho aprovado) */
+.pp-hr-faixa { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-radius: 12px; padding: 10px 14px; margin: 0 0 10px; }
+.pp-hr-vale { background: var(--aviso-bg); }
+.pp-hr-dias { background: #eaf1ff; }
+.pp-hr-dias label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--linha); background: #fff; font-weight: 700; cursor: pointer; min-height: 40px; }
+.pp-hr-dias label.on { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.pp-hr-dias input { width: 18px; height: 18px; }
+.pp-hr-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; margin-top: 14px; }
+@media (max-width: 980px) { .pp-hr-cols { grid-template-columns: 1fr; } }
+.pp-hr-tab { overflow-x: auto; }
+.pp-hr table { width: 100%; border-collapse: collapse; }
+.pp-hr th, .pp-hr td { padding: 5px 6px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: middle; }
+.pp-hr th { font-size: 13px; color: #5b6275; }
+.pp-hr select, .pp-hr input[type=time], .pp-hr input[type=date] { font: inherit; padding: 5px 7px; border-radius: 8px; border: 1.5px solid var(--linha); min-height: 40px; background: #fff; color: var(--tinta); }
+.pp-hr input[type=time] { width: 7.4em; }
+.pp-hr tr.bate td { background: var(--erro-bg); }
+.pp-hr-dur { display: block; font-size: 12px; color: #5b6275; }
+.pp-hr-nt { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #f3f5fa; border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+.pp-hr-grade { display: grid; gap: 4px; font-size: 13px; }
+.pp-hr-grade .h { font-weight: 800; text-align: center; padding: 4px 0; color: #5b6275; }
+.pp-hr-grade .hr { color: #5b6275; font-weight: 700; padding-top: 6px; }
+.pp-hr-grade .c { min-height: 44px; border-radius: 8px; background: #fff; border: 1px dashed var(--linha); display: flex; flex-direction: column; gap: 3px; padding: 3px; }
+.pp-hr-grade .chip { border-radius: 7px; padding: 4px 6px; color: #fff; font-weight: 800; line-height: 1.15; }
+.pp-hr-grade .chip small { display: block; font-weight: 400; opacity: .92; }
+.pp-hr-grade .chip.x { outline: 3px solid #dc2626; }
+.pp-hr-av { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; font-weight: 700; }
+.pp-hr-av.ruim { background: var(--erro-bg); color: var(--erro); }
+.pp-hr-av.bom { background: var(--ok-bg); color: #166534; }
+.pp-hr-av.info { background: var(--aviso-bg); color: #7c4a03; }
+.pp-hr-cols > div { min-width: 0; }
+@media (max-width: 520px) {
+  .pp-hr th, .pp-hr td { padding: 4px 2px; }
+  .pp-hr input[type=time] { width: 5.6em; padding: 4px 3px; font-size: 15px; }
+  .pp-hr select { padding: 4px 3px; font-size: 15px; max-width: 6.6em; }
+  .pp-hr td:first-child { white-space: nowrap; font-size: 15px; }
+}

@@ -19,7 +19,9 @@ PORTAL.catalogo = {
 
   /* missoes4 (reorganizado em 14/11/2026: última aula antes da prova = 🔁 Revisão "rv"; M4 só onde sobra aula): em que dia a turma estudou cada missão no 4º bimestre (vem do Diário de Classe);
      o painel usa para marcar sozinho as missões da prova.
-     aula: dia da semana (1 = segunda … 4 = quinta) e hora de início; cada aula dura 1h15 */
+     aula: dia da semana (1 = segunda … 4 = quinta) e hora de início; cada aula dura 1h15.
+     🗓️ 17/12/2026: este é o "horário de antes". O professor muda os horários no painel (⚙️ Configurar › 🗓️ Horários), valendo
+     a partir de uma data (config/horarios, js/horarios.js). NÃO mude o horário aqui: o Diário de 2026 depende dele. */
   /* 📆 Calendário Escolar 2026 da rede (SEMED Curionópolis): a prova de cada turma cai no dia dela dentro da
      semana de Avaliação Bimestral, não importa quantas aulas tenham sido dadas. O painel reorganiza o resto sozinho.
      semAula = feriados/recessos em dias de aula (seg a qui). */

@@ -1157,3 +1157,8 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Controle:** ⚙️ Configurar › 🎛️ Ajustes › ⚡ Portal guardado nos computadores (`guardarPC`, ⭐ ligado; desligado, cada computador apaga o que guardou e para de guardar). Na mesma gaveta: quantos arquivos este computador guardou e 🧹 limpar. 🚨 Sem o painel: publicar o `sw.js` com `LIGADO = false` desliga em todos.
 - **Testes automáticos:** o guarda-arquivos fica desligado quando o navegador é robô (`navigator.webdriver`), para não atrapalhar os `ctx.route` dos roteiros; o `roteiro-rapido.js` liga com `localStorage["sw-teste"] = "1"`.
 
+
+## 🗓️ Horários com data de início (17/12/2026, desenho aprovado pelo professor)
+- **Onde:** ⚙️ Configurar › 🗓️ Horários. Guardado em `config/horarios` (`versoes: [{ desde, dias, turmas: { id: { dia, ini, fim } } }]`, `anterior` para o ⭐ voltar). O `aula` do `dados/catalogo.js` é o "horário de antes": **não mude mais o horário no código** (o Diário de 2026 depende dele).
+- **Regra:** o horário novo vale a partir da data escolhida (hoje ou depois); antes dela, nada muda. Seg a sex; uma aula por turma; o professor preenche o fim (o começo empurra o fim junto). Turma tirada: alunos, notas e Diário ficam; some do login e do 📥 Importar a partir da data. Turma nova: entra no catálogo ao salvar (para importar alunos), com aula só a partir da data. 🧪 Teste, 🎒 Agregados e arquivadas ficam fora.
+- **Para quem programa:** "agora" pode ler `turma.aula` (o catálogo é ajustado para o horário de hoje); **um dia do passado ou do futuro usa `P.horarios.turmaNaData(t, dia)`** (ou `P.remarcar.naData`, que já passa por ele). Duração: `P.horarios.dur(t)` (no painel, `durT(t)`), nunca `duracaoAula || 75` direto. Teste: `roteiro-horarios.js`.

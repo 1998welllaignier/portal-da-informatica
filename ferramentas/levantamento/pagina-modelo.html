@@ -1,0 +1,120 @@
+<title>Levantamento das telas</title>
+<meta name="claude:search" content="Levantamento de todas as telas do Portal da Informatica, com a foto de hoje no computador e no celular, uma sugestao de melhoria no estilo visual novo e a prioridade de cada uma. O professor marca a caixinha das telas que quer melhorar e escreve uma observacao; as marcas ficam guardadas. Parece um catalogo de capturas de tela com filtros por grupo e prioridade.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f8,#0d1626);--card:light-dark(#fff,#142036);--ink:light-dark(#0f1b33,#e6ecf7);--sub:light-dark(#3d4a66,#a9b6cf);--ln:light-dark(#d5dde9,#26344f);--vd:#0d9488;--cr:#e8553f;--li:#7c5cf0;--am:#d97706}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{background:linear-gradient(120deg,#8fe3d6 0%,#c3b4ff 55%,#ffb3a5 100%);color:#0f1b33;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{max-width:72ch;margin:12px 0 0;font-size:17px;color:#24304a}
+.resumo{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.resumo div{background:rgba(255,255,255,.82);border-radius:18px;padding:12px 18px;box-shadow:0 12px 26px -16px rgba(15,27,51,.5)}
+.resumo b{display:block;font:700 30px "Space Grotesk",sans-serif}
+.resumo span{font-size:14px;color:#3d4a66}
+.filtros{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding-block:10px}
+.filtros .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filtros button,.filtros label{font:700 15px "Nunito",sans-serif;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filtros .sep{flex-basis:100%;height:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:18px}
+.tela{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.14),0 14px 30px -16px rgba(15,27,51,.4);display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--pc)}
+.tela.on{outline:3px solid var(--vd)}
+.tela[data-pri=alta]{--pc:var(--cr)}.tela[data-pri=media]{--pc:var(--am)}.tela[data-pri=baixa]{--pc:var(--li)}
+.topo{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.topo h3{font-size:20px}.topo small{display:block;color:var(--sub);font-size:13px;margin-top:3px}
+.pri{flex:none;font:800 13px "Nunito",sans-serif;color:#fff;background:var(--pc);border-radius:999px;padding:4px 10px}
+.fotos{display:grid;grid-template-columns:minmax(0,1fr) 22%;gap:10px;align-items:start}
+.fotos button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--ln)}
+.fotos img{display:block;width:100%;height:auto}
+.fotos figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:3px}
+.fotos figure{margin:0}
+.falta{font-size:13px;color:var(--sub);padding:20px 6px;text-align:center;border:1.5px dashed var(--ln);border-radius:10px}
+.sug{background:light-dark(#e6f7f4,#10302c);border-radius:14px;padding:10px 14px}
+.sug b{color:light-dark(#0b5e57,#7fe0d2)}
+.marca{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.marca label{display:inline-flex;align-items:center;gap:8px;font-weight:800;min-height:44px;cursor:pointer;padding:6px 14px;border-radius:12px;border:2px solid var(--vd);color:light-dark(#0b5e57,#7fe0d2)}
+.marca input[type=checkbox]{width:22px;height:22px;accent-color:var(--vd)}
+.tela.on .marca label{background:var(--vd);color:#fff}
+.marca textarea{flex:1 1 220px;font:16px "Nunito",sans-serif;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);padding:8px 10px;min-height:44px;resize:vertical}
+.guarda{font-size:13px;color:var(--sub)}
+h2.grupo{font-size:clamp(24px,3vw,32px);margin:26px 0 12px}
+dialog{border:0;border-radius:16px;padding:0;max-width:96vw;max-height:94vh;background:var(--card)}
+dialog img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto}
+dialog form{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;gap:10px}
+dialog button{font:700 15px "Nunito",sans-serif;min-height:44px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);padding:6px 16px}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.vazio{padding:30px;text-align:center;color:var(--sub)}
+@media(max-width:600px){.fotos{grid-template-columns:minmax(0,1fr) 30%}}
+</style>
+<header class="band"><div class="in">
+  <h1>📸 Levantamento das telas</h1>
+  <p>Todas as telas do portal como estão <b>hoje</b> (17/12/2026), no computador e no celular, com uma sugestão no estilo 🅳+ e a prioridade. <b>Marque a caixinha ✅ das telas que o senhor quer melhorar</b> e, se quiser, escreva um recado. As marcas ficam guardadas. Nada do visual do portal mudou: isto é só para escolher.</p>
+  <div class="resumo"><div><b id="n-telas">0</b><span>telas fotografadas</span></div><div><b id="n-alta">0</b><span>🔴 prioridade alta</span></div><div><b id="n-marc">0</b><span>✅ marcadas pelo senhor</span></div></div>
+  <p class="guarda" id="guarda">Carregando as marcas…</p>
+</div></header>
+<nav class="filtros band" aria-label="Filtros"><div class="in" id="fil"></div></nav>
+<main class="band"><div class="in" id="lista"></div></main>
+<dialog id="zoom"><form method="dialog"><span id="zoom-t"></span><button>✕ Fechar</button></form><img id="zoom-i" alt=""></dialog>
+<script>
+{
+const T = /*DADOS*/[];
+const PRI = { alta: "🔴 Alta", media: "🟠 Média", baixa: "🟣 Baixa" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const grupos = [...new Set(T.map(t => t.g))];
+let M = {}, fg = "todas", fp = "todas", soMarc = false, db = null;
+try { M = JSON.parse(localStorage.getItem("lev-marcas") || "{}"); } catch (e) {}
+const $ = id => document.getElementById(id);
+$("n-telas").textContent = T.length; $("n-alta").textContent = T.filter(t => t.pri === "alta").length;
+const conta = () => { $("n-marc").textContent = T.filter(t => M[t.id] && M[t.id].quero).length; };
+function filtros() {
+  const b = (k, v, r, on) => `<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(r)}</button>`;
+  $("fil").innerHTML = b("g", "todas", "Todas", fg === "todas") + grupos.map(g => b("g", g, g, fg === g)).join("") + '<span class="sep"></span>'
+    + b("p", "todas", "Toda prioridade", fp === "todas") + Object.entries(PRI).map(([k, r]) => b("p", k, r, fp === k)).join("")
+    + `<button type="button" id="so" aria-pressed="${soMarc}">✅ Só as marcadas</button>`;
+}
+function card(t) {
+  const m = M[t.id] || {}, foto = (k, r) => t.f[k] ? `<figure><button type="button" data-z="${esc(t.f[k])}" data-zt="${esc(t.n + " · " + r)}" aria-label="Ampliar a foto ${esc(r)}"><img src="${esc(t.f[k])}" alt="${esc(t.n)} no ${esc(r)}" loading="lazy"></button><figcaption>${r === "computador" ? "💻" : "📱"} ${r}</figcaption></figure>` : `<div class="falta">sem foto no ${r}</div>`;
+  return `<article class="tela ${m.quero ? "on" : ""}" data-pri="${t.pri}" id="t-${esc(t.id)}">
+    <div class="topo"><div><h3>${esc(t.n)}</h3><small>${esc(t.g)}</small></div><span class="pri">${PRI[t.pri]}</span></div>
+    <div class="fotos">${foto("pc", "computador")}${foto("cel", "celular")}</div>
+    <p class="sug"><b>🅳+ Sugestão:</b> ${esc(t.sug)}</p>
+    <div class="marca"><label><input type="checkbox" data-q="${esc(t.id)}" ${m.quero ? "checked" : ""}> Quero melhorar esta</label>
+      <textarea data-n="${esc(t.id)}" rows="1" placeholder="Recado (opcional): o que mudar aqui?" aria-label="Recado sobre ${esc(t.n)}">${esc(m.nota || "")}</textarea></div></article>`;
+}
+function desenhar() {
+  const xs = T.filter(t => (fg === "todas" || t.g === fg) && (fp === "todas" || t.pri === fp) && (!soMarc || (M[t.id] && M[t.id].quero)));
+  const gs = [...new Set(xs.map(t => t.g))];
+  $("lista").innerHTML = xs.length ? gs.map(g => `<h2 class="grupo">${esc(g)}</h2><div class="grade">${xs.filter(t => t.g === g).map(card).join("")}</div>`).join("") : '<p class="vazio">Nenhuma tela com esse filtro.</p>';
+  conta();
+}
+$("fil").addEventListener("click", e => { const x = e.target.closest("button"); if (!x) return;
+  if (x.dataset.g) fg = x.dataset.g; else if (x.dataset.p) fp = x.dataset.p; else if (x.id === "so") soMarc = !soMarc; filtros(); desenhar(); });
+async function guardar(id) { const m = M[id] || {};
+  try { localStorage.setItem("lev-marcas", JSON.stringify(M)); } catch (e) {}
+  if (db) { try { await db.collection("marcas").doc(id).set({ quero: !!m.quero, nota: String(m.nota || "").slice(0, 2000), em: Date.now() }); $("guarda").textContent = "✅ Marcas guardadas."; }
+    catch (e) { $("guarda").textContent = "⚠️ Não deu para guardar agora (" + (e && e.code || "erro") + "). A marca fica neste navegador."; } } }
+$("lista").addEventListener("change", e => { const q = e.target.dataset.q; if (!q) return; M[q] = Object.assign({}, M[q], { quero: e.target.checked });
+  e.target.closest(".tela").classList.toggle("on", e.target.checked); conta(); guardar(q); });
+$("lista").addEventListener("focusout", e => { const n = e.target.dataset.n; if (!n) return; const v = e.target.value.trim();
+  if ((M[n] || {}).nota === v || (!v && !(M[n] || {}).nota)) return; M[n] = Object.assign({}, M[n], { nota: v }); guardar(n); });
+$("lista").addEventListener("click", e => { const z = e.target.closest("[data-z]"); if (!z) return; $("zoom-i").src = z.dataset.z; $("zoom-t").textContent = z.dataset.zt; $("zoom").showModal(); });
+filtros(); desenhar();
+(async () => {
+  const tm = setTimeout(() => { if (!db) $("guarda").textContent = "As marcas ficam guardadas neste navegador."; }, 10000);
+  try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+  clearTimeout(tm);
+  if (!db) { $("guarda").textContent = "As marcas ficam guardadas neste navegador."; return; }
+  $("guarda").textContent = "As marcas ficam guardadas: o Claude também consegue ler o que o senhor marcou.";
+  db.collection("marcas").onSnapshot(sn => { let mudou = false;
+    sn.docs.forEach(d => { const v = d.data(), atual = M[d.id] || {}; if (atual.quero !== !!v.quero || (atual.nota || "") !== (v.nota || "")) { M[d.id] = { quero: !!v.quero, nota: v.nota || "" }; mudou = true; } });
+    if (mudou && !document.activeElement?.dataset?.n) desenhar(); conta(); }, () => {});
+})();
+}
+</script>

@@ -43,18 +43,21 @@
   function visita(s, tAula, d) { (s.alunoIds || []).forEach((id, i) => { const k = id + tAula + d; if (visitou[k]) return; visitou[k] = 1;
     try { N().app(i).db.collection("progresso").doc(id + "_visita").set({ alunoId: id, turma: s.turma, tipo: "visita", dia: d, aulaTurma: tAula, em: Date.now() }, { merge: true }).catch(() => { visitou[k] = 0; }); } catch (e) {} }); }
   const tol = () => P.ajustes.tolMs();   // 🎛️ ⚙️ Configurar › Ajustes da aula (08/12/2026)
-  const dur = () => (P.catalogo.duracaoAula || 75) * 60000;
+  const dur = t => P.horarios ? P.horarios.durMs(t) : (P.catalogo.duracaoAula || 75) * 60000;   // 🗓️ 17/12/2026: o fim de cada aula vem do horário
   function noHorario(t, ms) {
+    if (t && (t.semHorario || t.tirada) && !t.aula) return false;   // 🗓️ turma tirada dos horários (ou nova, antes da data): sem horário = fechada
     if (!t || !t.aula) return true;
     if (P.remarcar) t = P.remarcar.naData(t, ms);   // 📆 aula remarcada (30/11/2026): vale o dia e o horário novos
+    else if (P.horarios) t = P.horarios.turmaNaData(t, ms);
+    if (!t.aula || !t.aula.ini) return false;
     const d = new Date(ms); if (d.getDay() !== t.aula.dia) return false;
     const [H, M] = t.aula.ini.split(":").map(Number); const ini = new Date(d); ini.setHours(H, M, 0, 0);
-    return ms >= ini.getTime() - tol() && ms <= ini.getTime() + dur() + tol();
+    return ms >= ini.getTime() - tol() && ms <= ini.getTime() + dur(t) + tol();
   }
   const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   function horarioTxt(t) {
-    if (!t || !t.aula) return "";
-    const [H, M] = t.aula.ini.split(":").map(Number), fim = new Date(2000, 0, 1, H, M + (P.catalogo.duracaoAula || 75));
+    if (!t || !t.aula || !t.aula.ini) return "";
+    const [H, M] = t.aula.ini.split(":").map(Number), fim = new Date(2000, 0, 1, H, M + dur(t) / 60000);
     const hm = (h, m) => h + "h" + (m ? String(m).padStart(2, "0") : "");
     return `${DIAS[t.aula.dia]}, das ${hm(H, M)} às ${hm(fim.getHours(), fim.getMinutes())}`;
   }
@@ -163,12 +166,13 @@
       if (h.espera && !h.largadaEm) return { aberta: false, espera: true };
       // ⏰ fim automático (14/11/2026): sem o 🏁 Finalizar, as tarefas fecham sozinhas no fim do horário da aula
       //    (+ tolerância). Aula iniciada fora do horário (reposição) dura o tempo de uma aula a partir do início.
-      const t0 = P.turma(turma), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.catalogo.duracaoAula || 75) * 60000, tl = tol();
+      const t0 = P.turma(turma), t = t0 && P.remarcar ? P.remarcar.naData(t0, h.iniciadaEm || ms) : t0, dur = (P.horarios ? P.horarios.durMs(t) : (P.catalogo.duracaoAula || 75) * 60000), tl = tol();
       let fim = (h.iniciadaEm || ms) + dur + tl;
       if (t && t.aula && t.aula.ini && noHorario(t, h.iniciadaEm || ms)) { const d = new Date(h.iniciadaEm || ms), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M, 0, 0); fim = d.getTime() + dur + tl; }
       return ms > fim ? { aberta: false, encerrada: true } : { aberta: true, fim };
     },
     async estadoAula(s, mid) {
+      if (P.horarios && !P.horarios.lido()) await P.horarios.carregar();   // 🗓️ 17/12/2026: o horário guardado já lido
       let [g, lib, h] = await Promise.all([cfg("geral"), cfg("liberar_" + s.turma), this.hoje(s)]);
       // 🏫 aluno que frequenta a aula de outra turma (🏫 no painel, config/liberar_<turma>.outra): vale a aula iniciada
       //    mais recentemente hoje (a dele ou a da outra turma) — início, missão, trava e fim (18/11/2026; ajustado em 25/11/2026)

@@ -36,9 +36,10 @@
     de(turma, d) { return R.itens().find(x => x.turma === turma && x.de === d && x.para !== d) || null; },
     /* a turma como ela é no dia (ms, Date ou "AAAA-MM-DD"): ver o comentário do topo */
     naData(t, quando) {
+      if (t && P.horarios) t = P.horarios.turmaNaData(t, quando == null ? Date.now() : quando);   // 🗓️ 17/12/2026: o horário que vale naquele dia
       if (!t || !t.aula || !t.aula.ini) return t;
       const d = diaISO(quando == null ? Date.now() : quando), novo = R.para(t.id, d);
-      if (novo) return Object.assign({}, t, { aula: Object.assign({}, t.aula, { dia: semana(d), ini: novo.ini || t.aula.ini }), remarcada: novo });
+      if (novo) return Object.assign({}, t, { aula: Object.assign({}, t.aula, { dia: semana(d), ini: novo.ini || t.aula.ini }, novo.ini && t.aula.fim ? { fim: P.horarios.hm(P.horarios.min(novo.ini) + P.horarios.dur(t)) } : {}), remarcada: novo });
       if (R.de(t.id, d)) return Object.assign({}, t, { aula: Object.assign({}, t.aula, { dia: -1 }), remarcadaSaiu: R.de(t.id, d) });
       return t;
     },
