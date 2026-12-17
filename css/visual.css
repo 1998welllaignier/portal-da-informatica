@@ -1,0 +1,203 @@
+/* ============================================================
+   ✨ VISUAL NOVO 🅳+ "Mais cor" (aprovado pelo professor em 17/12/2026: "Quero melhorar todos! Pode começar.")
+   Etapa 1: cores, letras, botões, cartões, lista de missões, missão e sala de espera.
+   Só vale com a classe html.vn (js/visual.js), que o professor liga e desliga em ⚙️ Configurar › 🎨 Tema do portal.
+   Desligado, o portal fica exatamente como era. Fonte do estilo: ferramentas/visual-novo/dirD.css + dirD-mais-cor.css
+   (gerado com escopo html.vn; as animações têm nome vn-*). Vidro (blur) só no topo e no título da sala de espera (PCs fracos).
+   ============================================================ */
+@font-face { font-family: "Nunito"; src: url(fontes/nunito-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(fontes/nunito-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(fontes/nunito-latin-800-normal.woff2) format("woff2"); font-weight: 800 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url(fontes/space-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url(fontes/space-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+html.vn {--vd: #0f766e; --vd2: #14b8a6; --cr: #f0604d; --li: #8b7cf6; --tinta: #0f1b33; --suave: #3d4a66;
+  --vidro: rgba(255,255,255,.86); --vidro-borda: rgba(15,27,51,.16); --mola: cubic-bezier(.34,1.56,.64,1); --macio: cubic-bezier(.22,1,.36,1);
+  --sombra: 0 1px 0 #fff inset, 0 12px 28px -14px rgba(15,27,51,.38), 0 2px 5px -1px rgba(15,27,51,.16); }
+html.vn body {color: var(--tinta) !important; font-family: "Nunito", "Segoe UI", system-ui, sans-serif !important; font-weight: 600;
+  background: radial-gradient(700px 480px at 92% -5%, rgba(20,184,166,.34), transparent 62%),
+    radial-gradient(620px 420px at -5% 18%, rgba(240,96,77,.22), transparent 60%),
+    radial-gradient(700px 500px at 55% 110%, rgba(139,124,246,.22), transparent 62%), #dfe7f1 !important;
+  background-attachment: fixed !important; }
+html.vn :is(h1, h2, h3):not(.inicio-jogo *), html.vn .cm-tit, html.vn .capa h1, html.vn .brand, html.vn .es-titulo, html.vn .es-nome {font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif !important; letter-spacing: -.01em; }
+html.vn .topbar, html.vn .painel, html.vn .card-missao, html.vn .atv, html.vn .mis-nav, html.vn .jogos5-cta, html.vn .bol-cta, html.vn .es-lobby .es-placar, html.vn .es-bloco, html.vn .es-conq, html.vn .es-copa, html.vn .copa, html.vn .es-turma, html.vn .es-vivo, html.vn .es-lobby .es-card {background: var(--vidro) !important; -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  border: 1.5px solid var(--vidro-borda) !important; box-shadow: var(--sombra) !important; color: var(--tinta) !important; }
+html.vn .topbar {background: rgba(255,255,255,.92) !important; border-width: 0 0 1.5px !important; box-shadow: 0 6px 24px -16px rgba(15,27,51,.35) !important; }
+html.vn .brand {color: var(--tinta) !important; }
+html.vn .brand-prof {color: var(--vd) !important; }
+html.vn .tb-info {background: #f3f6fa !important; border: 1.5px solid rgba(15,27,51,.16); border-radius: 12px !important; }
+html.vn .tb-btn {border-color: var(--vd) !important; color: var(--vd) !important; border-radius: 999px !important; transition: all .25s var(--macio); }
+html.vn .tb-btn:hover {background: var(--vd) !important; color: #fff !important; }
+html.vn .topbar img, html.vn .topbar svg.avatar-svg {box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--vd2); border-radius: 50%; }
+html.vn body:not(:has(.painel-prof)) .btn {background: linear-gradient(180deg, #14a294, var(--vd)); border-color: transparent; color: #fff; border-radius: 12px;
+  box-shadow: 0 6px 16px -6px rgba(15,118,110,.6); transition: transform .3s var(--mola), box-shadow .3s var(--macio), filter .2s; }
+html.vn body:not(:has(.painel-prof)) .btn:hover {transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(15,118,110,.7); filter: brightness(1.05); }
+html.vn body:not(:has(.painel-prof)) .btn:active {transform: translateY(0) scale(.96); transition-duration: .08s; }
+html.vn body:not(:has(.painel-prof)) .btn-sec {background: rgba(255,255,255,.7) !important; color: var(--tinta) !important; border: 1px solid rgba(15,27,51,.18) !important; box-shadow: none !important; }
+html.vn body:not(:has(.painel-prof)) .btn-ok {background: linear-gradient(180deg, #22c55e, #15803d) !important; border-color: transparent !important; color: #fff !important; }
+html.vn a, html.vn .migalhas a {color: var(--vd); }
+html.vn .migalhas {color: var(--suave) !important; }
+html.vn .capa {background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.25)), linear-gradient(120deg, #c9f3ec 0%, #e3dcff 55%, #ffd9d2 100%) !important;
+  border: 1.5px solid rgba(15,118,110,.35); border-radius: 26px !important; color: var(--tinta) !important; box-shadow: var(--sombra), 0 30px 60px -36px rgba(15,118,110,.6) !important; }
+html.vn .capa h1 {font-weight: 700; color: var(--tinta) !important; }
+html.vn .capa-prof {color: var(--vd) !important; }
+html.vn .capa-esc {color: var(--suave) !important; opacity: 1 !important; }
+html.vn .capa-masc {background: rgba(255,255,255,.7) !important; border: 1px solid #fff; box-shadow: var(--sombra); animation: vn-respira 4s ease-in-out infinite; }
+@keyframes vn-respira {0%,100%{transform: translateY(0) scale(1); }
+50%{transform: translateY(-5px) scale(1.02); }
+ }
+html.vn .jogos5-cta, html.vn .bol-cta {border-radius: 20px !important; }
+html.vn .jogos5-cta {box-shadow: var(--sombra), inset 4px 0 0 var(--cr) !important; }
+html.vn .bol-cta {box-shadow: var(--sombra), inset 4px 0 0 #22c55e !important; }
+html.vn .jogos5-ir {background: var(--cr) !important; color: #fff !important; border-radius: 14px !important; box-shadow: 0 6px 16px -6px rgba(240,96,77,.6); transition: transform .3s var(--mola); }
+html.vn .jogos5-cta:hover .jogos5-ir, html.vn .bol-cta:hover .jogos5-ir {transform: translateY(-2px) scale(1.04); }
+html.vn .tela:has(.grid-missoes) {display: flex; flex-wrap: wrap; column-gap: 16px; }
+html.vn .tela:has(.grid-missoes) > * {flex: 1 1 100%; min-width: 0; }
+@media (min-width: 760px) {
+html.vn .tela:has(.grid-missoes) > .jogos5-cta, html.vn .tela:has(.grid-missoes) > .bol-cta {flex: 1 1 calc(50% - 8px); margin: 16px 0 0 !important; }
+ }
+html.vn .grid-missoes {counter-reset: mis; gap: 18px !important; }
+html.vn .card-missao {counter-increment: mis; position: relative; border-radius: 22px !important; border-left: 1.5px solid var(--vidro-borda) !important;
+  transition: transform .35s var(--mola), box-shadow .35s var(--macio); animation: vn-entra .6s var(--macio) both; }
+html.vn .card-missao:nth-child(2) {animation-delay: .06s }
+html.vn .card-missao:nth-child(3) {animation-delay: .12s }
+html.vn .card-missao:nth-child(4) {animation-delay: .18s }
+html.vn .card-missao:nth-child(5) {animation-delay: .24s }
+html.vn .card-missao:nth-child(n+6) {animation-delay: .3s }
+@keyframes vn-entra {from{opacity: 0; transform: translateY(14px); }
+ }
+html.vn .card-missao:hover {transform: translateY(-5px); box-shadow: 0 1px 0 #fff inset, 0 22px 40px -18px rgba(15,118,110,.45), 0 0 0 2px rgba(20,184,166,.55) !important; }
+html.vn .card-missao:active {transform: translateY(-1px) scale(.985); transition-duration: .1s; }
+html.vn .card-missao::before {content: "M" counter(mis); position: absolute; top: 18px; right: 18px; font: 700 .8rem "Space Grotesk", sans-serif; color: var(--vd);
+  background: rgba(20,184,166,.12); padding: 3px 9px; border-radius: 999px; }
+html.vn .cm-ic {width: 58px; height: 58px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #d5f5ef, #ece7ff); border: 1px solid #fff;
+  box-shadow: 0 6px 14px -8px rgba(15,27,51,.35); transition: transform .4s var(--mola); }
+html.vn .card-missao:hover .cm-ic {transform: translateY(-4px) rotate(-6deg) scale(1.06); }
+html.vn .cm-tit {color: var(--tinta) !important; }
+html.vn .cm-obj, html.vn .cm-prog {color: var(--suave) !important; }
+html.vn .mini-bar {background: rgba(15,27,51,.16) !important; border-radius: 999px; overflow: hidden; }
+html.vn .mini-bar i {background: linear-gradient(90deg, var(--vd2), #22c55e, var(--vd2)) !important; background-size: 200% 100% !important; animation: vn-brilho 3s linear infinite; border-radius: 999px; }
+@keyframes vn-brilho {to{background-position: -200% 0; }
+ }
+html.vn .mis-nav {border-radius: 22px !important; }
+html.vn .mis-nav .mn-trilha a {color: var(--tinta) !important; border-radius: 12px; transition: background .25s var(--macio), transform .3s var(--mola); }
+html.vn .mis-nav .mn-trilha a:hover {background: rgba(20,184,166,.1); transform: translateX(3px); }
+html.vn .mis-nav .mn-trilha a.atual {background: rgba(20,184,166,.16) !important; color: var(--vd) !important; }
+html.vn .mn-trilha a::before {background: #fff !important; border-color: rgba(15,27,51,.32) !important; color: var(--suave) !important; box-shadow: none !important; }
+html.vn .mn-trilha a.atual::before {background: var(--vd) !important; color: #fff !important; border-color: var(--vd) !important; animation: vn-pulso 2.4s ease-in-out infinite; }
+@keyframes vn-pulso {0%,100%{box-shadow: 0 0 0 0 rgba(20,184,166,.5); }
+50%{box-shadow: 0 0 0 7px rgba(20,184,166,0); }
+ }
+html.vn .mn-trilha li.trancada .mn-tranca {background: rgba(15,27,51,.05) !important; color: #6b7690 !important; }
+html.vn .mn-tit, html.vn .mn-xp, html.vn .mn-status, html.vn .mn-consulta {color: var(--tinta) !important; }
+html.vn .mn-tit {background: transparent !important; border-color: rgba(15,27,51,.22) !important; }
+html.vn .pag-mis {color: var(--cr) !important; }
+html.vn .atv {border-radius: 22px !important; animation: vn-entra .6s var(--macio) both; }
+html.vn .objetivo {background: #e3f6f3 !important; border: 1.5px solid rgba(15,118,110,.45); color: var(--tinta); border-radius: 14px; }
+html.vn .alerta {background: #fdf3d0 !important; border: 1.5px solid rgba(202,138,4,.6) !important; color: #3f2d05; border-radius: 14px; }
+html.vn .nivel-info, html.vn .nivel-lembra {background: rgba(255,255,255,.6) !important; color: var(--tinta) !important; }
+html.vn .atv-cab h2, html.vn .atv-enun {color: var(--tinta) !important; }
+html.vn .atv-corr, html.vn .atv-status {color: var(--suave) !important; }
+html.vn .rodape {color: var(--suave); border-color: rgba(15,27,51,.1); }
+html.vn .termo-link {color: var(--tinta) !important; }
+html.vn .es-arena {background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.9), transparent 60%),
+  linear-gradient(160deg, #bdeee6 0%, #d9d4ff 55%, #ffd6cc 100%) !important; border: 1.5px solid rgba(15,27,51,.16) !important;
+  box-shadow: var(--sombra), 0 40px 70px -40px rgba(15,27,51,.45) !important; border-radius: 30px !important; color: var(--tinta); }
+html.vn .es-titulo {background: rgba(255,255,255,.92) !important; color: var(--vd) !important; border: 1.5px solid rgba(15,27,51,.16) !important; box-shadow: var(--sombra) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html.vn .es-lobby .es-sub {color: var(--tinta); }
+html.vn .es-nome {background: rgba(255,255,255,.92) !important; color: var(--tinta) !important; border: 1.5px solid rgba(15,27,51,.16) !important; box-shadow: var(--sombra) !important; }
+html.vn .es-lobby .es-placar, html.vn .es-bloco, html.vn .es-conq, html.vn .es-copa, html.vn .copa, html.vn .es-turma, html.vn .es-vivo {border-radius: 20px !important; }
+html.vn .es-lobby .es-pts {color: #c2410c !important; }
+html.vn .es-placar-n small {color: #9a3412 !important; }
+html.vn .es-placar-tx {color: var(--tinta); }
+html.vn .es-lobby .es-placar i {border: 0 !important; background: rgba(15,27,51,.1) !important; }
+html.vn .es-lobby .es-status {background: rgba(255,255,255,.6) !important; border: 1px dashed var(--vd) !important; color: var(--vd) !important; }
+html.vn .es-m {background: #fff !important; border: 2px solid rgba(15,27,51,.3) !important; color: var(--suave) !important; }
+html.vn .es-m.ok {background: var(--vd) !important; color: #fff !important; border-color: var(--vd) !important; }
+html.vn .es-m.vn-hoje {background: #facc15 !important; color: var(--tinta) !important; outline: 0 !important; animation: vn-hoje 2.2s ease-in-out infinite; }
+@keyframes vn-hoje {0%,100%{box-shadow: 0 0 0 0 rgba(250,204,21,.6); transform: scale(1); }
+50%{box-shadow: 0 0 0 9px rgba(250,204,21,0); transform: scale(1.06); }
+ }
+html.vn .es-fio {background: rgba(15,27,51,.22) !important; }
+html.vn .es-fio.ok {background: var(--vd2) !important; }
+html.vn .es-lobby .es-card {border-radius: 18px !important; transition: transform .35s var(--mola), box-shadow .35s var(--macio) !important; }
+html.vn .es-lobby .es-card small {color: var(--suave) !important; }
+html.vn .es-lobby .es-card:hover {transform: translateY(-5px) !important; box-shadow: 0 22px 40px -18px rgba(15,118,110,.45), 0 0 0 2px rgba(20,184,166,.5) !important; }
+html.vn .es-lobby .es-card:active {transform: scale(.97) !important; }
+html.vn .copa *, html.vn .es-copa * {color: inherit; }
+html.vn .copa-r, html.vn .copa li, html.vn .es-copa li {background: #eef2f7 !important; color: var(--tinta) !important; border: 1px solid rgba(15,27,51,.12) !important; }
+html.vn .copa .eu, html.vn .copa-r.eu {background: rgba(20,184,166,.16) !important; color: var(--vd) !important; border-color: var(--vd2) !important; }
+html.vn .copa .sem, html.vn .copa-r .sem {color: var(--suave) !important; }
+html.vn .copa li.sem {opacity: 1 !important; }
+html.vn .copa li.eu {outline: 2px solid var(--vd2) !important; }
+html.vn .es-lobby .es-card.es-skin {background: linear-gradient(135deg, rgba(240,96,77,.92), rgba(251,146,60,.92)) !important; border-color: rgba(255,255,255,.7) !important; }
+html.vn .es-skin b {color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.25) !important; }
+html.vn .es-lobby .es-card.es-skin small {color: #fff !important; }
+@media (prefers-reduced-motion: reduce) {
+html.vn *, html.vn *::before {animation: none !important; transition: none !important; }
+ }
+html.vn .cx-bt {transition: width .3s var(--mola), transform .3s var(--mola) !important; }
+@media (max-width: 600px) {
+html.vn .cx-bt {top: auto !important; bottom: 14px; left: 12px !important; transform: none !important; width: 52px !important; height: 52px; padding: 0 !important; border-radius: 50% !important; justify-content: center; box-shadow: 0 8px 20px -6px rgba(194,65,12,.6) !important; }
+html.vn .cx-bt small, html.vn .cx-bt i {display: none !important; }
+html.vn .cx-bt span {font-size: 1.6rem !important; }
+ }
+@media (max-width: 600px) {
+html.vn .capa h1 {font-size: 1.7rem !important; }
+html.vn .capa {padding: 22px 20px !important; }
+html.vn .capa-masc {width: 90px !important; }
+ }
+html.vn body {background-color: #d9e2ee !important; }
+html.vn .topbar {background: #ffffff !important; box-shadow: 0 1px 0 rgba(15,27,51,.14), 0 8px 22px -8px rgba(15,27,51,.32) !important; }
+html.vn .painel, html.vn .card-missao, html.vn .atv, html.vn .mis-nav, html.vn .jogos5-cta, html.vn .bol-cta, html.vn .es-lobby .es-placar, html.vn .es-bloco, html.vn .es-conq, html.vn .es-copa, html.vn .copa, html.vn .es-turma, html.vn .es-vivo, html.vn .es-lobby .es-card {background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .cm-ic, html.vn .tb-info, html.vn .mini-bar, html.vn .mn-tit, html.vn .copa li, html.vn .es-lobby .es-placar i {background-color: #e8eef6 !important; box-shadow: inset 0 2px 4px rgba(15,27,51,.16), inset 0 0 0 1px rgba(15,27,51,.08) !important; border-color: transparent !important; }
+html.vn .cm-ic {background-image: none !important; }
+html.vn .copa li.eu {background: #d6f3ee !important; }
+html.vn .capa-masc {box-shadow: inset 0 2px 5px rgba(15,27,51,.14), 0 0 0 1px rgba(15,27,51,.1) !important; background: #f6f8fb !important; }
+html.vn .jogos5-ir {white-space: nowrap; display: inline-flex !important; align-items: center; gap: 6px; padding: 10px 18px !important; border-radius: 12px !important; flex: 0 0 auto; }
+html.vn .jogos5-ir br {display: none; }
+html.vn .copa p.copa-r {background: transparent !important; border: 0 !important; color: var(--suave) !important; }
+html.vn .es-skin .es-vale {color: #1d1d3a !important; }
+html.vn .painel, html.vn .card-missao, html.vn .atv, html.vn .mis-nav, html.vn .jogos5-cta, html.vn .bol-cta, html.vn .es-lobby .es-placar, html.vn .es-bloco, html.vn .es-conq, html.vn .es-copa, html.vn .copa, html.vn .es-turma, html.vn .es-vivo, html.vn .es-lobby .es-card {-webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: #fff !important; }
+html.vn .es-lobby .es-card.es-skin {background-color: transparent !important; }
+html.vn .topbar {background: rgba(255,255,255,.86) !important; -webkit-backdrop-filter: blur(12px) saturate(160%) !important; backdrop-filter: blur(12px) saturate(160%) !important; }
+html.vn {--c1: #0d9488; --c2: #e8553f; --c3: #7c5cf0; --c4: #d97706; --c5: #0284c7; --c6: #db2777; }
+html.vn body {background: radial-gradient(760px 520px at 95% -8%, rgba(20,184,166,.5), transparent 62%), radial-gradient(640px 460px at -6% 20%, rgba(240,96,77,.38), transparent 60%),
+  radial-gradient(760px 540px at 55% 112%, rgba(124,92,240,.4), transparent 62%), #d3deec !important; background-attachment: fixed !important; }
+html.vn .topbar {border-bottom: 4px solid transparent !important; border-image: linear-gradient(90deg, #0d9488, #7c5cf0, #e8553f) 1 !important; }
+html.vn .capa {background: linear-gradient(120deg, #8fe3d6 0%, #c3b4ff 55%, #ffb3a5 100%) !important; border-color: rgba(15,27,51,.18) !important; }
+html.vn .capa-prof {color: #0b5e57 !important; }
+html.vn .capa-esc {color: #24304a !important; }
+html.vn .card-missao:nth-child(6n+1) {--mc: var(--c1); }
+html.vn .card-missao:nth-child(6n+2) {--mc: var(--c2); }
+html.vn .card-missao:nth-child(6n+3) {--mc: var(--c3); }
+html.vn .card-missao:nth-child(6n+4) {--mc: var(--c4); }
+html.vn .card-missao:nth-child(6n+5) {--mc: var(--c5); }
+html.vn .card-missao:nth-child(6n+6) {--mc: var(--c6); }
+html.vn .card-missao {box-shadow: inset 0 6px 0 var(--mc), 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .card-missao:hover {box-shadow: inset 0 6px 0 var(--mc), 0 22px 40px -18px rgba(15,27,51,.45), 0 0 0 2.5px var(--mc) !important; }
+html.vn .card-missao::before {background: var(--mc) !important; color: #fff !important; }
+html.vn .card-missao .cm-ic {background-color: color-mix(in srgb, var(--mc) 18%, #fff) !important; box-shadow: inset 0 2px 4px rgba(15,27,51,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--mc) 40%, transparent) !important; }
+html.vn .card-missao .mini-bar i {background: var(--mc) !important; animation: none; }
+html.vn .jogos5-cta {background: #fff4f1 !important; box-shadow: inset 5px 0 0 var(--c2), 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .bol-cta {background: #effbf3 !important; box-shadow: inset 5px 0 0 #16a34a, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .bol-cta .jogos5-ir {background: #16a34a !important; box-shadow: 0 6px 16px -6px rgba(22,163,74,.6); }
+html.vn .pag-mis {color: var(--c2) !important; }
+html.vn .objetivo {background: #d9f4ef !important; border-color: #0d9488 !important; }
+html.vn .mis-nav {box-shadow: inset 0 6px 0 var(--c3), 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .es-arena {background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.7), transparent 60%), linear-gradient(160deg, #93e2d6 0%, #bdb1ff 55%, #ffb8a8 100%) !important; }
+html.vn .es-lobby .es-card:nth-of-type(1) {box-shadow: inset 0 5px 0 var(--c2), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .es-lobby .es-card:nth-of-type(2) {box-shadow: inset 0 5px 0 var(--c5), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .es-lobby .es-card:nth-of-type(3) {box-shadow: inset 0 5px 0 var(--c4), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+html.vn .es-lobby .es-card:nth-of-type(4) {box-shadow: inset 0 5px 0 var(--c3), 0 14px 30px -14px rgba(15,27,51,.45) !important; }
+
+
+/* ---- o que presta fica como está (17/12/2026) ---- */
+/* página inicial 8 bits: a letra de videogame continua */
+/* topo do professor: os botões "Página inicial" e "Painel do professor" continuam visíveis */
+html.vn .topbar .tb-btn { background: #fff !important; color: var(--vd) !important; border: 1.5px solid var(--vd) !important; }
+html.vn .topbar .tb-btn:hover { background: var(--vd) !important; color: #fff !important; }
+html.vn #topbar .tb-home { color: var(--vd) !important; border-color: var(--vd) !important; background: #fff; }
+html.vn #topbar .tb-home:hover { background: var(--vd) !important; color: #fff !important; }
+html.vn #topbar .tb-painel { color: #b45309 !important; border-color: #d97706 !important; background: #fffbeb; }

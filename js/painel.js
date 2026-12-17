@@ -1496,13 +1496,14 @@
   // 🎨 tema do portal: automático pela data, ou ligado/desligado à mão (vale para todos os computadores)
   async function abrirTema() {
     if (document.querySelector(".pp-tema-dlg")) return;
-    let atual = "auto", livre = false; try { const sn = await db().collection("config").doc("tema").get(); if (sn.exists) { atual = sn.data().modo || "auto"; livre = sn.data().leituraLivre === true; } } catch (e) {}
+    let atual = "auto", livre = false, visual = true; try { const sn = await db().collection("config").doc("tema").get(); if (sn.exists) { atual = sn.data().modo || "auto"; livre = sn.data().leituraLivre === true; visual = sn.data().visual !== false; } } catch (e) {}
     const cal = P.temaCalendario ? P.temaCalendario() : [], hojeT = P.temaPelaData ? P.temaPelaData(new Date()) : null, nomeHoje = (cal.find(x => x.id === hojeT) || {}).nome;
     const ops = [["auto", "📅 Automático pela data (recomendado)", `Entra e sai sozinho no calendário abaixo. Hoje: ${nomeHoje || "sem tema"}.`]]
       .concat([["byte", "🎮 Byte 8 bits (videogame antigo)", "Tema manual, sem data: o portal inteiro no estilo da página inicial, com o robozinho Byte. Fica até você trocar."]])
       .concat(cal.map(x => [x.id, x.nome + " agora", `No automático: de ${x.ini} a ${x.fim}`])).concat([["nenhum", "⚪ Sem tema", "Portal normal, mesmo nas datas comemorativas"]]);
     const dlg = h(`<dialog class="pp-dlg pp-tema-dlg"><form method="dialog"><h2>🎨 Tema do portal</h2>
       <p class="ajuda">Vale para todos os computadores (alunos, placar e o seu), a partir da próxima vez que a página abrir.</p>
+      <label class="pp-auto pp-tema-livre"><input type="checkbox" id="tm-vn" ${visual ? "checked" : ""}> ✨ <b>Visual novo 🅳+</b> (cores, letras e cartões novos; aprovado em 17/12/2026) <small>· desmarcado: o portal volta ao visual de antes, em todos os computadores</small></label>
       <label class="pp-auto pp-tema-livre"><input type="checkbox" id="tm-obr" ${livre ? "" : "checked"}> 📚 <b>Leitura obrigatória</b> da janela de curiosidades do tema (1 min 30 s + desafio na primeira entrada) <small>· desmarcado: libera na hora quem está com a janela aberta e não abre mais sozinha</small></label>
       <div class="pp-tema-ops pp-tema-rolar">${ops.map(([v, r, d]) => `<label class="pp-tema-op"><input type="radio" name="tm" value="${v}" ${v === atual ? "checked" : ""}><span><b>${r}</b><small>${d}</small></span></label>`).join("")}</div>
       <p class="erro" id="tm-e" hidden></p>
@@ -1512,6 +1513,10 @@
         <div class="row-btns"><label>Turma <select id="tm-rt">${turmasDeAula().map(x => `<option value="${x.id}" ${x.id === escolherTurma(null, turmasDeAula()) ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
         <button type="button" class="btn btn-sec" id="tm-reset">🔄 Refazer para esta turma</button></div></details></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => dlg.remove());
+    // ✨ 17/12/2026: liga/desliga o visual novo (config/tema.visual; js/visual.js)
+    dlg.querySelector("#tm-vn").onchange = async ev => { const on = ev.target.checked;
+      try { await db().collection("config").doc("tema").set({ visual: on }, { merge: true }); if (P.visual) P.visual.aplicar(on); toast(on ? "✨ Visual novo ligado: os alunos veem ao abrir ou recarregar a página." : "↩️ Visual de antes: os alunos veem ao abrir ou recarregar a página."); }
+      catch (err) { ev.target.checked = !on; toast("Não foi possível: " + (err.message || err)); } };
     dlg.querySelector("#tm-obr").onchange = async ev => { const obr = ev.target.checked;
       try { await db().collection("config").doc("tema").set({ leituraLivre: !obr }, { merge: true }); toast(obr ? "📚 Leitura do tema obrigatória de novo (relógio + desafio na primeira entrada)." : "🔓 Leitura do tema liberada: quem está com a janela aberta já pode fechar, e ela não abre mais sozinha."); }
       catch (err) { ev.target.checked = !obr; toast("Não foi possível: " + (err.message || err)); } };
@@ -1521,7 +1526,7 @@
         await Promise.all(ds.map(d => d.ref.delete())); toast(`🔄 Pronto: ${ds.length} aluno(s) do ${nomeTurma(tid)} vão ver a janela do tema de novo ao entrar.`); }
       catch (err) { await P.aviso("Não foi possível refazer: " + (err.message || err)); } };
     dlg.querySelector("#tm-ok").onclick = async () => { const v = dlg.querySelector('input[name="tm"]:checked').value;
-      try { await db().collection("config").doc("tema").set({ modo: v, em: Date.now() }); P.aplicarTemaGlobal && P.aplicarTemaGlobal(v); dlg.close(); toast("🎨 Tema salvo! Os alunos veem ao abrir ou recarregar a página."); }
+      try { await db().collection("config").doc("tema").set({ modo: v, em: Date.now() }, { merge: true }); P.aplicarTemaGlobal && P.aplicarTemaGlobal(v); dlg.close(); toast("🎨 Tema salvo! Os alunos veem ao abrir ou recarregar a página."); }
       catch (err) { const e = dlg.querySelector("#tm-e"); e.textContent = "Não foi possível salvar: " + (err.message || err); e.hidden = false; } };
   }
   // 👥 aula dupla: ao finalizar uma turma iniciada junto com outra(s), pergunta se finaliza as outras também (17/11/2026)
