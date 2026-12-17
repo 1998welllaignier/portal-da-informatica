@@ -1,0 +1,47 @@
+/* MAQUETE 17/12: inspirada no vídeo do menu de vidro (pílula que desliza, barrinha que abre, botão que desliza) */
+:root { --mola: cubic-bezier(.34,1.4,.64,1); }
+/* ── 1) pílula que desliza na trilha da missão ── */
+.mis-nav { position: relative !important; }
+.mis-nav .mn-trilha a, .mis-nav .mn-trilha a.atual, .mis-nav .mn-trilha a:hover { background: transparent !important; transform: none !important; position: relative; z-index: 1; }
+.mis-nav .mn-trilha a.atual { font-weight: 800; }
+.pilula { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(236,246,245,.95)); border: 1.5px solid rgba(13,148,136,.45);
+  box-shadow: 0 1px 0 #fff inset, 0 6px 14px -6px rgba(15,27,51,.35);
+  transition: transform .45s var(--mola), width .45s var(--mola), height .45s var(--mola), opacity .2s; }
+.pilula::before { content: ""; position: absolute; left: -9px; top: 22%; bottom: 22%; width: 4px; border-radius: 4px; background: #e8553f; }
+/* ── 2) a 🧰 vira uma barrinha de vidro que abre ── */
+.cx-bt { display: none !important; }
+.trilho { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 2900; width: 60px; padding: 8px; border-radius: 22px;
+  background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  border: 1.5px solid rgba(15,27,51,.16); box-shadow: 0 1px 0 #fff inset, 0 16px 34px -14px rgba(15,27,51,.5);
+  transition: width .45s var(--mola); overflow: visible; font-family: "Nunito", system-ui, sans-serif; }
+.trilho.aberto { width: 196px; }
+.trilho .tr-cab { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px; }
+.trilho .tr-cab b { font-size: 1.6rem; line-height: 1; }
+.trilho .tr-cab span { font-weight: 800; color: #0f1b33; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.trilho.aberto .tr-cab span { opacity: 1; transition-delay: .12s; }
+.trilho .tr-seta { position: absolute; right: -13px; top: 18px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(15,27,51,.2); background: #fff; cursor: pointer;
+  box-shadow: 0 4px 10px -4px rgba(15,27,51,.45); font: 800 14px system-ui; color: #0f1b33; display: grid; place-items: center; transition: transform .45s var(--mola); }
+.trilho.aberto .tr-seta { transform: rotate(180deg); }
+.trilho hr { border: 0; height: 1.5px; background: rgba(15,27,51,.12); margin: 6px 4px; }
+.trilho .tr-lista { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.trilho button.tr-it { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 9px; border: 0; background: transparent; cursor: pointer;
+  font: 700 15px "Nunito", system-ui, sans-serif; color: #0f1b33; border-radius: 14px; text-align: left; white-space: nowrap; overflow: hidden; }
+.trilho button.tr-it i { font-style: normal; font-size: 1.35rem; width: 26px; text-align: center; flex: 0 0 auto; transition: transform .35s var(--mola); }
+.trilho button.tr-it:hover i { transform: scale(1.18) rotate(-6deg); }
+.trilho button.tr-it:active { transform: scale(.95); }
+.trilho button.tr-it span { opacity: 0; transition: opacity .2s; } .trilho.aberto button.tr-it span { opacity: 1; transition-delay: .12s; }
+.trilho .pilula::before { left: -7px; }
+.tr-balao { position: fixed; z-index: 3000; pointer-events: none; padding: 7px 12px; border-radius: 12px; font: 800 14px "Nunito", system-ui, sans-serif; color: #fff;
+  background: rgba(15,27,51,.88); box-shadow: 0 8px 18px -8px rgba(15,27,51,.6); opacity: 0; transform: translateX(-6px) scale(.96); transition: opacity .18s, transform .3s var(--mola); white-space: nowrap; }
+.tr-balao.on { opacity: 1; transform: none; }
+.tr-balao::before { content: ""; position: absolute; left: -5px; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left: 0; border-right-color: rgba(15,27,51,.88); }
+/* ── 3) botão Ligado/Desligado que desliza (painel › Ajustes) ── */
+.seg { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 14px; background: #e8eef6; box-shadow: inset 0 2px 4px rgba(15,27,51,.16), inset 0 0 0 1px rgba(15,27,51,.08); }
+.seg .es-pc-op { position: relative; z-index: 1; border: 0 !important; background: transparent !important; color: #24304a !important; border-radius: 10px; padding: 6px 14px; transition: color .3s; }
+.seg .es-pc-op.on { color: #fff !important; }
+.seg-polegar { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 10px; background: linear-gradient(180deg, #14a294, #0f766e);
+  box-shadow: 0 4px 10px -4px rgba(15,118,110,.7), 0 1px 0 rgba(255,255,255,.35) inset; transition: transform .45s var(--mola), width .45s var(--mola); }
+@media (prefers-reduced-motion: reduce) { .pilula, .trilho, .seg-polegar, .tr-balao { transition: none !important; } }
+.mn-trilha li.trancada .mn-tranca, .mis-nav .mn-trilha a.atual, .mis-nav .mn-trilha a { background: transparent !important; box-shadow: none !important; outline: 0 !important; border-color: transparent !important; }
+.mn-trilha li.trancada .mn-tranca { position: relative; z-index: 1; border-radius: 12px; }
