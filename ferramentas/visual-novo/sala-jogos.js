@@ -27,5 +27,19 @@
     const pr = (window.PORTAL.jogosEspera.proximos || (() => []))()[0];
     if (pr) { const d = Math.max(1, Math.ceil((new Date(pr.estreia) - new Date()) / 864e5)); const [a, m, dd] = pr.estreia.split("-");
       const e = document.createElement("div"); e.className = "jg-breve"; e.innerHTML = `<span class="jg-ic">${pr.ic}</span><span class="cad">🔒</span><b>${pr.nome}</b><small>⏳ Em breve: ${dd}/${m} · faltam ${d} dias</small>`; menu.appendChild(e); } }
-  setInterval(monta, 150);
+  /* MINIATURAS: o próprio jogo desenhado (a mesma animação do “Veja como se joga”): parada no cartão, anda no mouse; no destaque, anda sempre */
+  const vivos = new Set(); let laco = false;
+  function quadro(cv, j, t) { const c = cv.getContext("2d"); c.clearRect(0, 0, 360, 220); try { j.demo(c, t % (j.demoDur || 4), 360, 220, window.PORTAL.jogosEspera.D); } catch (e) {} }
+  function anda() { const t = performance.now() / 1000; vivos.forEach(x => { if (!x.cv.isConnected) return vivos.delete(x); quadro(x.cv, x.j, t - x.t0); }); if (vivos.size) requestAnimationFrame(anda); else laco = false; }
+  const liga = x => { vivos.add(x); if (!laco) { laco = true; requestAnimationFrame(anda); } };
+  function minis() { const J = (window.PORTAL.jogosEspera || {}).lista || []; const acha = id => J.find(j => j.id === id);
+    document.querySelectorAll(".jg-menu .jg-card:not([data-mini])").forEach(c => { const j = acha(c.dataset.j); if (!j || !j.demo) return; c.dataset.mini = 1;
+      const ic = c.querySelector(".jg-ic"), em = ic.textContent; ic.innerHTML = `<canvas width="360" height="220"></canvas><span class="jg-emo">${em}</span>`; ic.classList.add("tem-mini");
+      const cv = ic.querySelector("canvas"), x = { cv, j, t0: 0 }; const pausa = (j.demoDur || 4) * .55; quadro(cv, j, pausa);
+      c.addEventListener("mouseenter", () => { x.t0 = performance.now() / 1000; liga(x); }); c.addEventListener("mouseleave", () => { vivos.delete(x); quadro(cv, j, pausa); }); });
+    const h = document.querySelector(".jg-hero .capa:not([data-mini])"); if (h) { const nv = document.querySelector(".jg-menu .jg-card .jg-novo"); const card = nv ? nv.closest(".jg-card") : document.querySelector(".jg-menu .jg-card");
+      const j = card && acha(card.dataset.j); if (j && j.demo) { h.dataset.mini = 1; h.innerHTML = `<canvas width="360" height="220"></canvas>`; h.classList.add("tem-mini"); liga({ cv: h.querySelector("canvas"), j, t0: performance.now() / 1000 }); } }
+    const br = document.querySelector(".jg-breve .jg-ic:not([data-mini])"), pr = ((window.PORTAL.jogosEspera.proximos || (() => []))() || [])[0];
+    if (br && pr && pr.demo) { br.dataset.mini = 1; br.innerHTML = `<canvas width="360" height="220"></canvas>`; quadro(br.querySelector("canvas"), pr, (pr.demoDur || 4) * .55); } }
+  setInterval(() => { monta(); minis(); }, 150);
 })();
