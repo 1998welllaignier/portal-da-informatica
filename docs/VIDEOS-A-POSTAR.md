@@ -38,7 +38,7 @@ _(nenhum: todos os áudios combinados chegaram)_
 - 7º ano · 4º bim. 2026 · Curiosidade da M1 (cabo de rede): `CU1eC_bPv-w`.
 - ⭐ Aula especial · Meu papel de parede: `Owm5cWrejQU` (missão `ae` das 4 apostilas de papel de parede, nas 4 playlists).
 
-- 2027 · 7º ano · 1º bim.: M1 `-Y5vRictuKA`, M2 `4Uu1LKUF-YY` (não listados desde 18/11/2026), M3 · Registros `1UI9b72y38w` (https://youtu.be/1UI9b72y38w, 4:17 com vinheta, não listado em 18/12/2026, voz do Chilito, animação em código; ⏳ ligar em `P.videosMissao`, recado no RECADOS).
+- 2027 · 7º ano · 1º bim.: M1 `-Y5vRictuKA`, M2 `4Uu1LKUF-YY` (não listados desde 18/11/2026), M3 · Registros `1UI9b72y38w` (https://youtu.be/1UI9b72y38w, 4:17 com vinheta, não listado em 18/12/2026, voz do Chilito, animação em código; ✅ ligado em `P.videosMissao` em 18/12/2026).
 
 ## ⏳ Prontos, ainda não postados
 - ⚔️ **8º ano · 2º bim. 2027 · Curiosidade (Velocidade da internet): O duelo das redes, 2,4 GHz × 5 GHz** (18/11/2026, narração Murilo, ~3 min): `ferramentas/video2d/2027-8ano-duelo-redes/`. Esperando a revisão do professor; depois sobe como privado/não listado na playlist "8º ano · 2º bimestre 2027" e entra na apostila quando o 2º bimestre de 2027 for produzido (missões F1 "Como a internet funciona" e E2 "Velocidade da internet").
