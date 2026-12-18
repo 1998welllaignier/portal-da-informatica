@@ -20,6 +20,19 @@ Motivo: estava uma bagunça. O 🎬 vídeo ficava pronto na nuvem e não chegava
 4. O professor diz à 🏭 Produção 2.0 "posta" (ou "📬 recados"). Ela pega o arquivo no Downloads, posta pelo passo a passo `docs/COMO-POSTAR-NO-YOUTUBE.md`, liga no portal, atualiza o `VIDEOS-A-POSTAR.md` e conta o link ao professor.
 5. A 🏭 Produção 2.0 deixa recado ✅ para a 🎬 com o id do vídeo.
 
+## 🔄 Conversa velha pesou? Abra uma nova (regra do professor, 18/12/2026)
+Conversa longa fica lenta e esquece coisas. **Nenhuma conversa é insubstituível:** tudo o que ela sabe precisa estar escrito aqui no repositório (Quadro, Recados, Plano, padrões), nunca só "na cabeça" dela. Assim, a qualquer momento, o professor fecha a velha e abre uma nova, que continua do ponto certo.
+
+**Toda conversa, ao terminar cada etapa,** deixa na sua linha do `docs/QUADRO.md` o que fez, o que falta e o próximo passo, escrito para uma conversa nova entender sozinha.
+
+**Frase para colar na conversa nova** (troque só o nome da função):
+```
+Você é a conversa "<função da tabela acima>" do Portal da Informática. Clone ou atualize o repositório 1998welllaignier/portal-da-informatica, leia AGENTS.md, docs/MAPA-DAS-CONVERSAS.md, a sua linha em docs/QUADRO.md e os recados para você em docs/RECADOS.md. Continue de onde a conversa anterior parou e me diga em poucas linhas o que vai fazer agora.
+```
+- 🏭 Produção 2.0 nova: abrir no **bate-papo** e ligar ao **PC de casa** (pasta Downloads), para ter o Downloads e o navegador do app.
+- 🎬 e 💻 novas: abrir no **Claude Code** (nuvem).
+- A conversa nova assume a **mesma linha** do Quadro (não cria outra). A velha não mexe em mais nada.
+
 ## Regras que valem para todas
 - Começo de trabalho: `git pull`, `AGENTS.md`, `docs/QUADRO.md`, `docs/RECADOS.md` e **este mapa**.
 - Uma conversa não faz o trabalho da outra. Se precisar, recado.
