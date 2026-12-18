@@ -29,7 +29,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 - **C · 🛠️ Portal (nuvem):** a 🛠️ Fila do portal, do item 3 em diante. Uma conversa só mexe no código.
 
 ### ⏳ Esperando o professor (decisões; nada disso anda sem o sim dele)
-1. 🎬 **6º 2027 M2 refeito em animação de código:** comparar o antes × depois (Downloads › "VER 03-12 - Antes x Depois COMPLETO 6o ano M2") e dizer se troca (aí a 🎨 Estudo de Animação sobe no YouTube e liga no portal).
+1. ✅ ~~6º 2027 M2 refeito~~ **decidido em 18/12/2026:** o professor quer trocar. Foi para a 🎬 Fila de materiais e vídeos (item 0).
 2. 🖥️ **Monte o PC** (jogo cooperativo da Praça, branch `jogo-monte-o-pc-claude`): ver os prints e decidir quando fazer o teste ao vivo.
 3. 🗺️ **P31** (telas dos alunos travaram ~15h10–15h28 em 04/12): confirmar o que viu. **P2:** os agregados entraram pelo 🎒 do painel ou sozinhos?
 4. 📚 **Revisão do material de 2027** (1º ao 4º bimestre, 4 séries, 128 missões) — por bimestre, começando pelo 1º. Junto: qual editor de vídeo os PCs vão ter (7º, 4º bim, M4).
@@ -52,6 +52,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 7. 🌟 Modo Helena: ✅ cartas do 9º de 2027 nos 4 bimestres (09/12); falta ele aprovar as telas e os prints · 🎬 faixa "onde estou" na leitura guiada normal · 🎒 Agregados (3 decisões) · 🎨 **visual do portal mais moderno** (o professor acha o portal “muito simples”: cores, jeitos e funções; 15/12/2026 pediu prioridade; fazer “antes × depois” de 2 ou 3 telas para ele aprovar antes de mudar) · 📋 aba "Plano" no painel (mostrar esta lista no celular).
 
 ### 🎬 Fila de materiais e vídeos
+0. 🔁 **Refazer no modelo novo (animação em código) os 5 vídeos antigos do 1º bim. de 2027: 6º M1, M2 e M3 e 7º M1 e M2** (decisão do professor, 18/12/2026: "vou querer trocar"). Tentar **reaproveitar** primeiro (roteiro e voz antigos: `voz-2027-6ano-m1…m3.mp3` e `voz-2027-7ano-m1…m2.mp3` no Downloads do PC de casa; o 6º M2 já refeito está em "VER 03-12 - Antes x Depois COMPLETO 6o ano M2"); se não der (voz fora do padrão, texto da apostila mudou), **faz de novo** com voz nova do Chilito. Quem faz: 🎬 Claude Code · Materiais e vídeos; quem posta e troca o id em `P.videosMissao`: 🏭 Produção 2.0 (os antigos ficam no YouTube e podem ficar como versão anterior).
 1. 🎙️ **Vídeos do 1º bimestre de 2027:** vozes e montagem, em lotes (lembretes: 18/01/2027 leva 1, 01/03/2027 leva 2; tabela na seção 🗓️ Material de 2027). Antes de cada vídeo: `docs/PADRAO-VIDEOS-2D.md` + `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe os efeitos; o professor não escolhe cena a cena).
 2. ⚔️ Vídeo do duelo das redes (8º, 2027): espera a revisão do professor.
 3. 🎨 Cenas de abertura de 2027 (conversa 🎨 Ilustrações): **pausadas** por decisão do professor (30/11); retomar com calma (`ferramentas/ilustracoes_2027/CENAS-2027-PLANO.md`).
