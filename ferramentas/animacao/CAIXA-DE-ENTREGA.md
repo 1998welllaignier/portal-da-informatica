@@ -5,10 +5,11 @@ Criada em 16/12/2026 a pedido do professor. A conversa da **nuvem** (roteiro, cr
 Testado em 16/12/2026: arquivo de 30 MB subiu em 5 s e baixou inteiro. O conector do Google Drive não serve (aceita só até ~7 MB), e o artefato do Claude não deixa baixar arquivo.
 
 ## Como funciona
+> **Voz nunca vai para a caixa nem para o repositório (público). Decisão do professor, 18/12/2026.** A nuvem baixa a voz direto da pasta “Áudios do Chilito” do Drive pelo conector do Google Drive (`download_file_content` salva o MP3 inteiro num arquivo; testado em 18/12 com o 7º M3: 3,96 MB, 4 min 07 s).
+
 | Pasta no ramo | Quem põe | Quem tira | O quê |
 |---|---|---|---|
 | `videos/` | nuvem | PC de casa | MP4 pronto para ver (`VER dd-mm - …`) ou subir (`SUBIR dd-mm - …`) |
-| `vozes/` | PC de casa | nuvem | áudios do Chilito (`voz-<pasta>-v1.mp3`), copiados da pasta “Áudios do Chilito” do Drive |
 | `ENTREGAS.md` | quem pôs | — | uma linha por arquivo: o que é, destino, título e playlist do YouTube |
 
 **Depois de usar, esvazia.** Quem tirou o último arquivo deixa o ramo só com o `LEIA-ME.txt` (comando abaixo). Assim não fica vídeo guardado à toa.
