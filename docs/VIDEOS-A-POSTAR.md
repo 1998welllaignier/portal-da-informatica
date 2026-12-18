@@ -8,7 +8,6 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 📤 **Como postar (passo a passo):** `docs/COMO-POSTAR-NO-YOUTUBE.md`.
 
 ## 🎬 Prontos, esperando postar
-- **2027 · 7º ano · M3 · Registros (16/12/2026):** montado em animação de código com a voz do Chilito (`ferramentas/animacao/videos/2027-7ano-m3/`); ✅ aprovado em 16/12, esperando o professor subir. Depois: subir Não listado e ligar em `P.videosMissao`.
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
 _(nenhum: em 18/11/2026 o professor revisou e aprovou todos; os privados viraram "Não listado")_
 
@@ -39,7 +38,7 @@ _(nenhum: todos os áudios combinados chegaram)_
 - 7º ano · 4º bim. 2026 · Curiosidade da M1 (cabo de rede): `CU1eC_bPv-w`.
 - ⭐ Aula especial · Meu papel de parede: `Owm5cWrejQU` (missão `ae` das 4 apostilas de papel de parede, nas 4 playlists).
 
-- 2027 · 7º ano · 1º bim.: M1 `-Y5vRictuKA`, M2 `4Uu1LKUF-YY` (não listados desde 18/11/2026).
+- 2027 · 7º ano · 1º bim.: M1 `-Y5vRictuKA`, M2 `4Uu1LKUF-YY` (não listados desde 18/11/2026), M3 · Registros `1UI9b72y38w` (https://youtu.be/1UI9b72y38w, 4:17 com vinheta, não listado em 18/12/2026, voz do Chilito, animação em código; ⏳ ligar em `P.videosMissao`, recado no RECADOS).
 
 ## ⏳ Prontos, ainda não postados
 - ⚔️ **8º ano · 2º bim. 2027 · Curiosidade (Velocidade da internet): O duelo das redes, 2,4 GHz × 5 GHz** (18/11/2026, narração Murilo, ~3 min): `ferramentas/video2d/2027-8ano-duelo-redes/`. Esperando a revisão do professor; depois sobe como privado/não listado na playlist "8º ano · 2º bimestre 2027" e entra na apostila quando o 2º bimestre de 2027 for produzido (missões F1 "Como a internet funciona" e E2 "Velocidade da internet").
