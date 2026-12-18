@@ -204,8 +204,8 @@ html.vn #topbar .tb-painel { color: #b45309 !important; border-color: #d97706 !i
 
 /* ============ ✨ ETAPA 2 (18/12/2026): bento (aluno e painel), menu (pílula, 🧰 barrinha, botão que desliza) e Sala de jogos com miniaturas. As peças são postas pelo js/visual-pecas.js (só com html.vn). ============ */
 html.vn {--mola: cubic-bezier(.34,1.4,.64,1); --tinta: #0f1b33; }
-html.vn .tela:has(.grid-missoes) > .jogos5-cta, html.vn .tela:has(.grid-missoes) > .bol-cta {display: none !important; }
-html.vn .bento {flex: 1 1 100% !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 16px; margin: 18px 0 22px; }
+/* os botões originais da Sala de jogos e do boletim ficam como estão (têm o estado de aula: fechado/aberto) */
+html.vn .bento {flex: 1 1 100% !important; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin: 18px 0 22px; }
 html.vn .bt {position: relative; border-radius: 24px; padding: 18px 20px; color: var(--tinta); text-decoration: none; overflow: hidden;
   box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45);
   transition: transform .35s var(--mola), box-shadow .35s; display: flex; flex-direction: column; gap: 4px; animation: vn-bt-entra .6s cubic-bezier(.22,1,.36,1) both; }
@@ -229,7 +229,7 @@ html.vn .bt-bol {background: #8ad9a8; }
 html.vn .bt .ir {margin-top: auto; align-self: flex-start; padding: 7px 14px; border-radius: 12px; background: rgba(255,255,255,.75); font: 800 .95rem "Nunito", system-ui, sans-serif;
   box-shadow: 0 2px 6px -2px rgba(15,27,51,.3); transition: transform .3s var(--mola); }
 html.vn .bt:hover .ir {transform: translateX(3px); }
-html.vn .bt-hoje {grid-column: span 2; grid-row: span 2; background: #fff; border: 1.5px solid rgba(15,27,51,.14); flex-direction: row; align-items: center; gap: 22px; padding: 24px 26px;
+html.vn .bt-hoje { background: #fff; border: 1.5px solid rgba(15,27,51,.14); flex-direction: row; align-items: center; gap: 22px; padding: 24px 26px;
   box-shadow: inset 0 6px 0 #7c5cf0, 0 1px 2px rgba(15,27,51,.18), 0 14px 30px -14px rgba(15,27,51,.45); }
 html.vn .bt-hoje .txt {display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
 html.vn .bt-hoje small {color: #5b45d6; opacity: 1; }
@@ -255,8 +255,7 @@ html.vn .anel-p .fundo {stroke: #e8eef6; }
 html.vn .anel-p .cheio {stroke: var(--mc, #0d9488); stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1); }
 html.vn .anel-p span {position: absolute; inset: 0; display: grid; place-items: center; font: 800 .72rem "Nunito", sans-serif; color: var(--tinta); }
 @media (max-width: 900px) {
-html.vn .bento {grid-template-columns: repeat(2, minmax(0, 1fr)); }
-html.vn .bt-hoje {grid-column: span 2; grid-row: auto; }
+html.vn .bento {grid-template-columns: minmax(0, 1fr); }
  }
 @media (max-width: 600px) {
 html.vn .bt-hoje {flex-direction: column; align-items: stretch; }
@@ -293,7 +292,10 @@ html.vn .pilula {position: absolute; left: 0; top: 0; z-index: 0; pointer-events
   box-shadow: 0 1px 0 #fff inset, 0 6px 14px -6px rgba(15,27,51,.35);
   transition: transform .45s var(--mola), width .45s var(--mola), height .45s var(--mola), opacity .2s; }
 html.vn .pilula::before {content: ""; position: absolute; left: -9px; top: 22%; bottom: 22%; width: 4px; border-radius: 4px; background: #e8553f; }
-html.vn body.vn-trilho .cx-bt {display: none !important; }
+/* a 🧰 original continua (aviso do dia e testes dependem dela); a barrinha só dá atalhos para as abas */
+html.vn .trilho .tr-cab, html.vn .trilho hr {display: none !important; }
+html.vn .trilho .tr-seta {top: 14px; }
+html.vn body.vn-trilho .trilho {top: auto; bottom: 78px; transform: none; max-height: calc(100vh - 160px); }
 html.vn .trilho {position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 2900; width: 60px; padding: 8px; border-radius: 22px;
   background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
   border: 1.5px solid rgba(15,27,51,.16); box-shadow: 0 1px 0 #fff inset, 0 16px 34px -14px rgba(15,27,51,.5);
@@ -331,6 +333,7 @@ html.vn .pilula, html.vn .trilho, html.vn .seg-polegar, html.vn .tr-balao {trans
 html.vn .mn-trilha li.trancada .mn-tranca, html.vn .mis-nav .mn-trilha a.atual, html.vn .mis-nav .mn-trilha a {background: transparent !important; box-shadow: none !important; outline: 0 !important; border-color: transparent !important; }
 html.vn .mn-trilha li.trancada .mn-tranca {position: relative; z-index: 1; border-radius: 12px; }
 @media (max-width: 600px) {
+html.vn .trilho, html.vn .tr-balao {display: none !important; }
 html.vn .trilho {top: auto; bottom: 14px; transform: none; width: 56px !important; height: 56px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
 html.vn .trilho .tr-lista, html.vn .trilho .tr-seta, html.vn .trilho hr, html.vn .trilho .tr-cab span {display: none !important; }
 html.vn .trilho .tr-cab {height: auto; padding: 0; }

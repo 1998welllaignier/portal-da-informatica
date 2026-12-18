@@ -35,14 +35,11 @@
     const pct = prox.classList.contains("ok") ? 100 : total ? Math.round(feitas / total * 100) : 0, todasOk = normais.every(c => c.classList.contains("ok"));
     const nOk = normais.filter(c => c.classList.contains("ok")).length;
     const tit = (prox.querySelector(".cm-tit") || {}).textContent || "", ic = (prox.querySelector(".cm-ic") || {}).innerHTML || "🎯";
-    const jogos = document.querySelector("#cta-jogos"), bol = document.querySelector(".bol-cta");
     const b = document.createElement("div"); b.className = "bento";
     b.innerHTML = `<a class="bt bt-hoje" href="${esc(prox.getAttribute("href"))}"><span class="txt"><small>${todasOk ? "🏆 Todas as missões feitas" : "🎯 Sua próxima missão"}</small><span class="mic">${ic}</span>
         <b>${esc(tit)}</b><span class="det">${total ? `${feitas} de ${total} atividades feitas${total > feitas ? ` · faltam ${total - feitas}` : ""}` : "Abra para começar"}</span><span class="ir">${feitas ? "Continuar ▶" : "Começar ▶"}</span></span>
         <span class="anel">${anel(pct, 60)}<span class="meio"><b>${pct}%</b><i>feito</i></span></span></a>
-      <div class="bt bt-feitas"><small>Missões concluídas</small><span class="ic" aria-hidden="true">🏅</span><span class="num">${nOk}<sup>de ${normais.length}</sup></span><span class="leg">com o 🟢 Básico feito</span></div>
-      ${jogos ? `<a class="bt bt-jogos" href="${esc(jogos.getAttribute("href"))}"><small>Sala de jogos</small><span class="ic" aria-hidden="true">🎮</span><span class="leg">Todos os jogos do portal</span><span class="ir">Jogar ▶</span></a>` : ""}
-      ${bol ? `<a class="bt bt-bol" href="${esc(bol.getAttribute("href"))}"><small>Meu boletim</small><span class="ic" aria-hidden="true">📒</span><span class="leg">Notas e correção da prova</span><span class="ir">Ver →</span></a>` : ""}`;
+      <div class="bt bt-feitas"><small>Missões concluídas</small><span class="ic" aria-hidden="true">🏅</span><span class="num">${nOk}<sup>de ${normais.length}</sup></span><span class="leg">com o 🟢 Básico feito</span></div>`;
     g.parentNode.insertBefore(b, g); enche(b); enche(g);
   }
 
