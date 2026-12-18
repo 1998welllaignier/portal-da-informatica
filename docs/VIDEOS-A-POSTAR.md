@@ -5,6 +5,8 @@ Quando ele estiver no computador, sobem todos de uma vez (canal @professorwellla
 playlist da série e do bimestre, ex.: "7º ano · 4º bimestre 2026") e o Claude liga cada um no portal (`P.videosMissao` em `js/historia.js`
 e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o vídeo passa para "✅ No ar".
 
+📤 **Como postar (passo a passo):** `docs/COMO-POSTAR-NO-YOUTUBE.md`.
+
 ## 🎬 Prontos, esperando postar
 - **2027 · 7º ano · M3 · Registros (16/12/2026):** montado em animação de código com a voz do Chilito (`ferramentas/animacao/videos/2027-7ano-m3/`); ✅ aprovado em 16/12, esperando o professor subir. Depois: subir Não listado e ligar em `P.videosMissao`.
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).

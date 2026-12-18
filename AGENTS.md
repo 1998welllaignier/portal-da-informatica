@@ -22,7 +22,7 @@
 | Terminei uma tarefa da fila | tire da fila e ponha **uma linha** em ✅ Feito no fim do plano |
 | Problema ou defeito do painel | `docs/PROBLEMAS-DO-PAINEL.md` (número novo; nunca apagar, só marcar ✅) |
 | Algo para conferir na sala com os alunos | `docs/TESTES-AO-VIVO.md` |
-| Vídeo pronto que falta subir | `docs/VIDEOS-A-POSTAR.md` |
+| Vídeo pronto que falta subir | `docs/VIDEOS-A-POSTAR.md` (como postar e ligar no portal: `docs/COMO-POSTAR-NO-YOUTUBE.md`) |
 | Ideia solta do professor, ainda sem plano | caixa de ideias (doc do Claude; link no plano) |
 | Fato sobre o professor, a escola ou a vida dele (não sobre o código) | memória do Claude (nunca dado de aluno no repositório) |
 
