@@ -4,7 +4,8 @@ Passo a passo para **qualquer IA** (Claude Code, conversas do Claude). Escrito e
 Junto com este arquivo valem: `docs/VIDEOS-A-POSTAR.md` (o que falta subir e o que está no ar) e `docs/PADRAO-VIDEOS-2D.md`.
 
 ## 0. Antes de começar
-- **Onde:** no **computador de casa** do professor (fica ligado 24 h), no **Chrome dele**, que já está logado na conta do canal. Use a extensão **Claude in Chrome** (no Claude Code: `claude --chrome`, ou `/chrome` dentro da sessão).
+- **Quem posta:** a 🏭 **Produção 2.0** (mapa em `docs/MAPA-DAS-CONVERSAS.md`). As sessões do Claude Code na nuvem **não postam**: deixam a pasta `SUBIR` no Downloads e um recado.
+- **Onde:** no **computador de casa** do professor (fica ligado 24 h), pelo **navegador do app Claude** (o login no YouTube, se pedir, o professor faz uma vez). Também serve o Chrome dele com a extensão Claude in Chrome, numa conversa que tenha essas ferramentas.
 - **Canal:** "Prof. Welington Laignier" (@professorwelllaignier). Confira no canto superior direito do Studio que é esse canal antes de enviar.
 - **O arquivo:** fica numa pasta `SUBIR dd-mm - …` no Downloads do professor (pasta `VER …` = ainda não aprovado).
 - **Nunca** digite senha nem código de verificação: se o Google pedir login, pare e peça ao professor. **Nunca** mexa nas configurações do canal, **nunca** apague vídeo antigo (nem versões anteriores).

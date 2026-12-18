@@ -5,7 +5,7 @@
 
 # 🚀 COMECE POR AQUI (toda conversa nova, nesta ordem — faxina de 08/12/2026)
 1. `git pull`. Leia **este arquivo** (as regras em ▶ logo abaixo e as seções 1 a 5; a 3 é "onde fica cada coisa" no código, consulte pelo que for mexer).
-2. `docs/QUADRO.md` (quem está fazendo o quê **agora**; não mexa no que outra conversa declarou que está mexendo) e `docs/RECADOS.md` (o que é para você).
+2. `docs/MAPA-DAS-CONVERSAS.md` (qual conversa faz o quê; desde 18/12/2026), `docs/QUADRO.md` (quem está fazendo o quê **agora**; não mexa no que outra conversa declarou que está mexendo) e `docs/RECADOS.md` (o que é para você).
 3. A **"📋 Lista única de pendências"** no topo de `docs/PLANO-DE-ACAO.md` e a caixa de ideias (link no plano).
 4. A **Parte A** de `docs/PADRAO-DE-QUALIDADE.md` (as regras, ~180 linhas). A Parte B é consulta: procure só o assunto em que vai mexer.
 5. Só se o trabalho pedir: vídeo → `docs/PADRAO-VIDEOS-2D.md` + `docs/CARDAPIO-ANIMACAO.md`; atividade → `docs/PADRAO-ATIVIDADES.md`; painel → `docs/MAPA-DO-PAINEL.md` + `docs/PROBLEMAS-DO-PAINEL.md`; controles → `docs/VARREDURA-CONTROLES.md`.
