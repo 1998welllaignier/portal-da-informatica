@@ -295,7 +295,9 @@ html.vn .pilula::before {content: ""; position: absolute; left: -9px; top: 22%; 
 /* a 🧰 original continua (aviso do dia e testes dependem dela); a barrinha só dá atalhos para as abas */
 html.vn .trilho .tr-cab, html.vn .trilho hr {display: none !important; }
 html.vn .trilho .tr-seta {top: 14px; }
-html.vn body.vn-trilho .trilho {top: auto; bottom: 78px; transform: none; max-height: calc(100vh - 160px); }
+html.vn body.vn-trilho .trilho {top: auto; bottom: 14px; transform: none; }
+/* tela baixa: a barrinha encostaria na aba 🧰 do meio; fica só a aba */
+@media (max-height: 700px) { html.vn .trilho, html.vn .tr-balao {display: none !important; } }
 html.vn .trilho {position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 2900; width: 60px; padding: 8px; border-radius: 22px;
   background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
   border: 1.5px solid rgba(15,27,51,.16); box-shadow: 0 1px 0 #fff inset, 0 16px 34px -14px rgba(15,27,51,.5);
