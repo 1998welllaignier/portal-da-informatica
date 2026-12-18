@@ -19,8 +19,16 @@ Vídeos pessoais ou de equipe (ex.: formatura, família) **não vão para o YouT
 
 ## 2. Enviar (YouTube Studio)
 1. Abra `https://studio.youtube.com` → botão **Criar** (canto superior direito) → **Enviar vídeos** → **Selecionar arquivos**. Envie o arquivo com a ferramenta de upload de arquivo da extensão (caminho completo do MP4 na pasta `SUBIR`). Use a **versão completa**, não a "versão leve WhatsApp".
+   - **No navegador do app Claude (PC de casa), visto em 18/12/2026:** a janela "Abrir" que aparece ao clicar em **Selecionar arquivos** é do próprio app do Claude e o Claude **não consegue clicar nela**: peça ao professor para escolher o arquivo (Downloads › pasta `SUBIR …`) e clicar em **Abrir**. Se o painel do navegador estiver escondido, o menu **Criar** pode não abrir pelo clique: vá direto para `https://studio.youtube.com/channel/<id do canal>/videos/upload?d=ud`, que já abre a janela de envio. A verificação de direitos autorais levou uns 8 min.
 2. **Detalhes**
-   - **Título:** siga o padrão dos vídeos que já estão na playlist da série (abra um deles e copie o jeito). Sem erro de português.
+   - **Título (padrão fixo, registrado a pedido do professor em 18/12/2026):**
+     `<série> · <bimestre abreviado> <ano> · Missão <N>: <título da missão> | Prof. Welington Laignier`
+     - Exemplos que estão no ar: "7º ano · 1º bim. 2027 · Missão 1: Programar com blocos | Prof. Welington Laignier", "7º ano · 1º bim. 2027 · Missão 2: Listas no programa | Prof. Welington Laignier", "7º ano · 1º bim. 2027 · Missão 3: Registros, a ficha de cada personagem! | Prof. Welington Laignier".
+     - Separadores: ponto do meio com espaço (` · `) entre série, bimestre e missão; dois-pontos depois de "Missão N"; barra vertical (` | `) antes do nome do professor.
+     - Bimestre sempre abreviado: "1º bim. 2027". Série com o ordinal: "7º ano".
+     - Se o título da missão já tiver dois-pontos (ex.: "Registros: a ficha…"), troque o segundo por vírgula ("Registros, a ficha…"), para não ficar com dois-pontos duas vezes.
+     - Extras e revisão seguem o mesmo molde trocando "Missão N" (ex.: "Missão 1 extra", "Revisão M2"); na dúvida, abra um vídeo do mesmo tipo na playlist e copie.
+     - Limite do YouTube: 100 caracteres (o do 7º M3 tem 99). Se passar, encurte o título da missão, nunca tire o nome do professor. Sem erro de português.
    - **Descrição:** 2 ou 3 linhas sobre o assunto + "Vídeo do Prof. Welington Laignier — Portal da Informática". Nada de nome, código ou nota de aluno.
    - **Playlist:** a da série e do bimestre, ex.: "7º ano · 4º bimestre 2026" (se não existir, crie com esse nome).
    - **Público:** **"Sim, é conteúdo para crianças"**.
