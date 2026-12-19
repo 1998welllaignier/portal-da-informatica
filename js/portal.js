@@ -1943,10 +1943,10 @@
     else { const b = h(`<button type="button" class="btn atv-ler-ok">👌 OK</button>`); b.onclick = libera; tag.appendChild(b); }
   }
   /* 🤔 três erros rápidos seguidos: a tarefa pausa uns segundos e mostra onde reler a explicação */
-  function pausaChute(el, aid, mid) {
+  function pausaChute(el, aid, mid, blocos) {
     if (el.querySelector(".atv-pausa")) return;
     const seg = 8, ov = h(`<div class="atv-pausa" role="alert"><div><p class="atv-pausa-t">🤔 Parece que você está chutando…</p>
-      <p>Leia de novo com calma 😉 Chutar não dá pontos: só vale ponto inteiro quem acerta de primeira.</p>
+      <p>${blocos ? "Você rodou várias vezes bem rápido. Rodar sem pensar conta como chute, e o professor fica sabendo. Leia a mensagem do erro, mude um bloco de cada vez e tente de novo 😉" : "Leia de novo com calma 😉 Chutar não dá pontos: só vale ponto inteiro quem acerta de primeira."}</p>
       <p><a class="btn btn-sec" href="#/missao/${aid}/${mid}/comecar">📖 Reler a explicação da missão</a></p><p class="atv-pausa-s">Volte a responder em <b>${seg}</b>s</p></div></div>`);
     el.appendChild(ov); let r = seg; const iv = setInterval(() => { r--; const b = ov.querySelector("b"); if (b) b.textContent = r; if (r <= 0 || !el.isConnected) { clearInterval(iv); ov.remove(); } }, 1000);
   }
@@ -2015,14 +2015,22 @@
         onChange && onChange();
       },
       errou(msg) {
-        st.tentativas++;
+        // 🧱 19/12/2026 (pedido do professor): nos blocos, ▶️ Rodar e testar de novo faz parte de programar; o erro não conta como tentativa
+        //    (só dica e resolução pesam). Fica anotado em st.rodadas: erro rápido continua contando como chute, e muitos erros avisam o professor no 🔴 Ao vivo.
+        const ehBlocos = at.tipo === "blocos";
+        if (ehBlocos) st.rodadas = (st.rodadas || 0) + 1; else st.tentativas++;
         // 🤔 detector de chute (20/11/2026): erro em menos de 4 s desde a última ação conta como "chute"; 3 seguidos = pausa
         const ag = Date.now(), rapido = ag - (ctx._ult || ag - 99999) < 4000; ctx._ult = ag;
         if (rapido && !emRec && !(s && s.prof)) { st.chutes = (st.chutes || 0) + 1; ctx._seguidos = (ctx._seguidos || 0) + 1; } else ctx._seguidos = 0;
         salvar();
-        if (ctx._seguidos >= 3) { ctx._seguidos = 0; pausaChute(el, aid, mid); }
+        // 🧱 a partir do 5º erro nos blocos, o professor vê no 🔴 Ao vivo (a tarefa sem acerto não vai para a nuvem; por isso um documento próprio, como o da tela cheia)
+        if (ehBlocos && st.rodadas >= 5 && !emRec && !(s && s.prof)) try { const ss = sess.get(), hj = P.nuvem.hoje();
+          if (ss && ss.nuvem) (ss.alunoIds || []).forEach((id, i) => P.nuvem.app(i).db.collection("progresso").doc(id + "_blocos").set({ alunoId: id, turma: ss.turma, tipo: "blocos", erros: { [hj]: { [at.id]: st.rodadas } }, atualizado: Date.now() }, { merge: true }).catch(() => {})); } catch (e) {}
+        if (ctx._seguidos >= 3) { ctx._seguidos = 0; pausaChute(el, aid, mid, ehBlocos); }
         const ondeBt = !emRec && ehEspiral(aid, mid) && !["lab"].includes(at.tipo) ? ` <button type="button" class="btn btn-sec ver-onde">📖 Ver onde isso está explicado</button>` : "";
-        feedback("erro", msg + (!emRec && st.tentativas >= 2 && (dicas.length || ctx.resolver) ? " <br><small>Se quiser, peça uma dica ou veja a resolução comentada.</small>" : " <br><small>Sua resposta foi mantida: ajuste e tente de novo.</small>") + ondeBt);
+        const avisoBl = !ehBlocos || emRec ? "" : st.rodadas >= 5 ? ` <br><small>⚠️ <b>Muitos erros seguidos: o professor foi avisado e pode vir te ajudar.</b> Leia a mensagem do erro com calma, mude um bloco de cada vez e rode de novo.</small>`
+          : ` <br><small>🧱 Testar e corrigir faz parte de programar: rodar de novo não tira ponto. Só não vale rodar no chute: o professor acompanha quem erra muitas vezes seguidas.</small>`;
+        feedback("erro", msg + avisoBl + (!emRec && (st.tentativas || st.rodadas || 0) >= 2 && (dicas.length || ctx.resolver) ? " <br><small>Se quiser, peça uma dica ou veja a resolução comentada.</small>" : " <br><small>Sua resposta foi mantida: ajuste e tente de novo.</small>") + ondeBt);
         const vo = fb.querySelector(".ver-onde"); if (vo) vo.onclick = () => { const f = ctx.foco; const txt = f ? [f.p, (f.opcoes || [])[f.certo], f.why, f.t].join(" ") : [at.titulo, at.enunciado, at.explicacao, JSON.stringify(at.itens || at.pares || at.perguntas || "")].join(" ");
           P.verOndeExplica(aid, (f && f.de) || at.de || mid, txt); };
         atualizarAjuda();

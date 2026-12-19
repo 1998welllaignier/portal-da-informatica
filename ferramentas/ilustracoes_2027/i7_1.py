@@ -87,7 +87,7 @@ c = []
 c.append(t(20, 82, "frutas =", 16, "roxo", 800, "start", fonte=MONO))
 c.append(lista_fila(150, 52, ["maçã", "uva", "caju", "açaí"], destaque=3))
 c.append(etiqueta(80, 30, "posição →", "roxo", 11))
-c.append(bloco(150, 140, "em lista frutas obter # 3", "lista", 230))
+c.append(bloco(150, 140, "na lista frutas obter nº 3", "lista", 230))
 c.append(seta(266, 140, 368, 104, "amarelo", 3))
 c.append(t(470, 166, "→ caju", 16, "amarelo", 800, "start"))
 c.append(f'<path d="M150 214 v10 h408 v-10" fill="none" stroke="{COR["verde"]}" stroke-width="3"/>')
