@@ -4053,6 +4053,8 @@
       bts.querySelectorAll("[data-gav]").forEach(b => { b.classList.toggle("on", b.dataset.gav === aberta); b.setAttribute("aria-expanded", b.dataset.gav === aberta); });
       const it = T.find(x => x[1] === aberta); cxPain.querySelector(".pp-cx-cab b").textContent = it ? it[2] : "";
       if (!aberta) cxPain.querySelectorAll("iframe").forEach(f => { const s = f.src; f.src = "about:blank"; f.src = s; });   // fechou a gaveta: o vídeo para de tocar
+      // 19/12/2026: em tela de 1366×768 a gaveta passava da borda de baixo (a barra fica presa embaixo do quadro de status) e o "▶️ Passar para a turma" ficava inalcançável; agora ela cabe no que sobra da tela e rola por dentro
+      if (aberta && getComputedStyle(cxPain).position === "absolute") { cxPain.style.maxHeight = ""; const sobra = innerHeight - cxPain.getBoundingClientRect().top - 12; if (sobra > 0) cxPain.style.maxHeight = Math.max(160, Math.min(sobra, innerHeight * .72)) + "px"; }
     };
     const FH_K = { "🎤 Aula ao vivo": "aovivo", "🎬 Vídeo": "video", "📖 Leitura guiada": "leitura", "🎡 Roleta": "roleta" };   // 🚦 botões fora da hora (04/12/2026)
     bts.innerHTML = ""; T.forEach(([tipo, x, rot, dica]) => { const b = document.createElement("button"); b.type = "button"; b.className = "pp-cx-b" + (tipo === "gav" ? " gav" : ""); b.title = dica; if (FH_K[rot]) { b.dataset.fh = FH_K[rot]; b.dataset.fhTit = dica; if ((rot === "🎬 Vídeo" || rot === "📖 Leitura guiada") && SA.cfg.atalhos !== true) b.hidden = true; }
