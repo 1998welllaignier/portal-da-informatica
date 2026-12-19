@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1e2a4a;--txt:#33415c;--mut:#6b7a99;--ok:#16a34a;--okb:#dcfce7;--and:#d97706;--andb:#fef3c7;--faz:#94a3b8;--fazb:#eef2f7;--roxo:#7c3aed;--azul:#2563eb;--rosa:#e11d48}
+body{font-family:Nunito,sans-serif;color:var(--txt);background:linear-gradient(160deg,#eef4ff 0%,#f6f0ff 45%,#fff5ec 100%);width:1240px;padding:44px 48px 40px}
+h1,h2,h3{font-family:Fredoka,sans-serif;color:var(--navy)}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.topo .tag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:6px 14px;border-radius:99px;margin-bottom:12px}
+.topo h1{font-size:42px;line-height:1.05}
+.topo h1 span{background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;color:transparent}
+.topo p{font-size:17px;color:var(--mut);margin-top:8px;font-weight:700}
+.data{text-align:right;font-weight:800;color:var(--mut);font-size:14px}
+.data b{display:block;font-family:Fredoka;font-size:26px;color:var(--navy)}
+.selo{background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 6px 18px rgba(30,42,74,.08);text-align:left;min-width:300px}
+.selo .num{font-family:Fredoka;font-size:15px;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb);display:inline-block;padding:3px 12px;border-radius:99px;margin-bottom:6px}
+.selo .lin{font-size:14px;font-weight:800;color:var(--navy);margin-top:3px}
+.selo .lin small{color:var(--mut);font-weight:700}
+.card{background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 10px 30px rgba(30,42,74,.08),0 2px 6px rgba(30,42,74,.05);padding:24px 26px;margin-bottom:20px}
+.card h2{font-size:23px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px}
+/* esteira */
+.esteira{display:flex;gap:8px;align-items:stretch}
+.passo{flex:1;border-radius:16px;padding:12px 10px 12px;text-align:center;background:var(--fazb);position:relative}
+.passo .ic{font-size:26px}
+.passo b{display:block;font-family:Fredoka;font-size:15px;color:var(--navy);margin-top:4px;line-height:1.15}
+.passo small{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px;line-height:1.25}
+.passo.eu{background:#ede9fe}.passo.chi{background:#e0f2fe}.passo.prod{background:#ffedd5}
+.seta{align-self:center;color:#a5b4cc;font-weight:900;font-size:18px}
+.legq{display:flex;gap:18px;margin-top:12px;font-size:13px;font-weight:800;color:var(--mut)}
+.legq i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+/* tabela */
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{font-family:Fredoka;font-weight:600;font-size:13.5px;color:var(--mut);text-align:center;padding:0 4px 2px;line-height:1.15}
+th:first-child{text-align:left}
+td{background:#f8faff;padding:11px 6px;text-align:center;vertical-align:middle}
+td:first-child{border-radius:14px 0 0 14px;text-align:left;padding-left:14px;width:300px}
+td:last-child{border-radius:0 14px 14px 0}
+.vid b{font-family:Fredoka;font-size:16px;color:var(--navy);display:block}
+.vid span{font-size:12.5px;color:var(--mut);font-weight:700}
+.vid .ano{color:#fff;font-size:11px;font-weight:900}
+.ano{display:inline-block;font-size:11px;font-weight:900;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.a8{background:var(--azul)}.a9{background:var(--roxo)}.a7{background:#0d9488}.a6{background:#ea580c}
+.s{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;line-height:1.15}
+.s i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900}
+.ok i{background:var(--okb);color:var(--ok)} .ok{color:var(--ok)}
+.and i{background:var(--andb);color:var(--and);box-shadow:0 0 0 3px #fde68a} .and{color:var(--and)}
+.faz i{background:var(--fazb);color:var(--faz)} .faz{color:var(--faz)}
+.prog{height:8px;border-radius:9px;background:#e8edf6;margin-top:7px;overflow:hidden;width:200px}
+.prog div{height:100%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#16a34a)}
+/* grid */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duas .card{margin-bottom:0}
+ul.lista{list-style:none}
+ul.lista li{padding:9px 0 9px 34px;position:relative;font-size:15px;font-weight:700;line-height:1.35;border-bottom:1px dashed #e2e8f0}
+ul.lista li:last-child{border:0}
+ul.lista li::before{content:attr(data-i);position:absolute;left:0;top:8px;font-size:18px}
+ul.lista li small{display:block;font-weight:600;color:var(--mut);font-size:13px;margin-top:2px}
+.prox{counter-reset:p}
+.prox li{padding-left:44px!important}
+.prox li::before{counter-increment:p;content:counter(p)!important;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;font-family:Fredoka;font-size:15px!important;display:grid;place-items:center;top:9px!important}
+.prox li.agora::before{background:var(--and)}
+.destaque{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a}
+.caso{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.caso div{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.caso div b{display:block;font-family:Fredoka;color:var(--navy);font-size:15px;margin-bottom:4px}
+.regras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.regras div{background:#f8faff;border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--navy);display:flex;gap:9px;align-items:flex-start;line-height:1.3}
+.regras div span{font-size:19px;line-height:1}
+.rod{text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;margin-top:6px}
+.big{display:flex;gap:14px;margin-bottom:16px}
+.big div{flex:1;border-radius:16px;padding:12px 16px;background:#f8faff}
+.big b{font-family:Fredoka;font-size:30px;display:block;line-height:1}
+.big span{font-size:13px;font-weight:800;color:var(--mut)}
+@media print{body{width:auto}.card{break-inside:avoid}}
+</style></head><body>
+
+<div class="topo">
+  <div>
+    <div class="tag">🎬 MATERIAIS E VÍDEOS · PANORAMA</div>
+    <h1>Vídeos de missão · <span>1º bimestre 2027</span></h1>
+    <p>Leva 1: 8º e 9º ano, Missões 1 a 3. O que já foi feito, o que está andando e o que falta.</p>
+  </div>
+  <div class="selo"><div class="num">RELATÓRIO Nº {{NUM}}</div>
+    <div class="lin"><small>Entregue em</small> {{DATA}} às {{HORA}}</div>
+    <div class="lin"><small>Anterior:</small> {{ANTERIOR}}</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--navy)">↻</span>Como cada vídeo é feito</h2>
+  <div class="esteira">
+    <div class="passo eu"><div class="ic">📝</div><b>Roteiro</b><small>Claudinho escreve o texto e o mapa das cenas</small></div><div class="seta">›</div>
+    <div class="passo chi"><div class="ic">🎙️</div><b>Voz</b><small>Chilito grava o texto, um roteiro por vez</small></div><div class="seta">›</div>
+    <div class="passo eu"><div class="ic">🔎</div><b>Conferir a voz</b><small>Compara o áudio com o roteiro, palavra por palavra</small></div><div class="seta">›</div>
+    <div class="passo eu"><div class="ic">🎞️</div><b>Montar</b><small>Animação em código, sincronizada com a voz</small></div><div class="seta">›</div>
+    <div class="passo eu"><div class="ic">👀</div><b>Conferir o vídeo</b><small>Verificador automático e quadro a quadro</small></div><div class="seta">›</div>
+    <div class="passo eu"><div class="ic">📦</div><b>Entregar</b><small>MP4 e POSTAR.txt aqui na conversa</small></div><div class="seta">›</div>
+    <div class="passo prod"><div class="ic">▶️</div><b>YouTube e portal</b><small>Produção 2.0 posta e liga na missão</small></div>
+  </div>
+  <div class="legq"><span><i style="background:#ede9fe"></i>🎬 esta conversa</span><span><i style="background:#e0f2fe"></i>🎙️ Chilito (você leva e traz)</span><span><i style="background:#ffedd5"></i>🏭 Produção 2.0</span></div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--azul)">1</span>Onde está cada vídeo</h2>
+  <div class="big">
+    <div><b style="color:var(--ok)">6 de 6</b><span>roteiros escritos e conferidos</span></div>
+    <div><b style="color:var(--ok)">6 de 6</b><span>vozes aprovadas na conferência</span></div>
+    <div><b style="color:var(--and)">1 de 6</b><span>vídeo montado (8º M1, refazendo uma cena)</span></div>
+    <div><b style="color:var(--faz)">0 de 6</b><span>no YouTube</span></div>
+  </div>
+  <table>
+    <tr><th>Vídeo</th><th>Roteiro</th><th>Voz</th><th>Conferir<br>a voz</th><th>Montar</th><th>Conferir<br>o vídeo</th><th>Entregar</th><th>YouTube<br>e portal</th></tr>
+    <tr><td class="vid"><b><span class="ano a8">8º</span>M1 · Listas</b><span>dados em fila · parque de diversões</span><div class="prog"><div style="width:62%"></div></div></td>
+      <td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i></span></td>
+      <td><span class="s and"><i>⏳</i>gravando<br>de novo</span></td><td><span class="s and"><i>⏳</i>1 cena<br>corrigida</span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td></tr>
+    <tr><td class="vid"><b><span class="ano a8">8º</span>M2 · Mexendo na lista</b><span>inserir, remover e contar · fila do show</span><div class="prog"><div style="width:43%"></div></div></td>
+      <td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i>regravada</span></td><td><span class="s ok"><i>✓</i></span></td>
+      <td><span class="s faz"><i>·</i>próximo</span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td></tr>
+    <tr><td class="vid"><b><span class="ano a8">8º</span>M3 · Busca sequencial</b><span>procurar um por um · corredor dos armários</span><div class="prog"><div style="width:43%"></div></div></td>
+      <td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i>regravada</span></td><td><span class="s ok"><i>✓</i></span></td>
+      <td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td></tr>
+    <tr><td class="vid"><b><span class="ano a9">9º</span>M1 · Grafos</b><span>o melhor caminho · corrida até a escola</span><div class="prog"><div style="width:43%"></div></div></td>
+      <td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i>regravada</span></td><td><span class="s ok"><i>✓</i></span></td>
+      <td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td></tr>
+    <tr><td class="vid"><b><span class="ano a9">9º</span>M2 · Árvores</b><span>a raiz fica em cima · árvore de cabeça para baixo</span><div class="prog"><div style="width:43%"></div></div></td>
+      <td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i>regravada</span></td><td><span class="s ok"><i>✓</i></span></td>
+      <td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td></tr>
+    <tr><td class="vid"><b><span class="ano a9">9º</span>M3 · Árvores de decisão</b><span>sim ou não? · máquina do sim ou não</span><div class="prog"><div style="width:43%"></div></div></td>
+      <td><span class="s ok"><i>✓</i></span></td><td><span class="s ok"><i>✓</i>1ª já certa</span></td><td><span class="s ok"><i>✓</i></span></td>
+      <td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td><td><span class="s faz"><i>·</i></span></td></tr>
+  </table>
+  <div class="legq"><span><span class="s ok" style="flex-direction:row;gap:6px"><i style="width:20px;height:20px;font-size:11px">✓</i>pronto</span></span><span><span class="s and" style="flex-direction:row;gap:6px"><i style="width:20px;height:20px;font-size:11px">⏳</i>andando agora</span></span><span><span class="s faz" style="flex-direction:row;gap:6px"><i style="width:20px;height:20px;font-size:11px">·</i>a fazer</span></span></div>
+</div>
+
+<div class="duas">
+  <div class="card">
+    <h2><span class="n" style="background:var(--ok)">✓</span>Já feito</h2>
+    <ul class="lista">
+      <li data-i="▶️">7º M3 · Registros no YouTube e ligado no portal<small>Último vídeo da leva anterior, fechado em 18/12.</small></li>
+      <li data-i="📝">Os 6 roteiros do 8º e 9º ano<small>Texto da voz e mapa das cenas de cada vídeo, conferidos com a página de roteiros.</small></li>
+      <li data-i="🎙️">As 6 vozes aprovadas na conferência<small>4 regravadas pelo Chilito em 19/12 (8º M2, 8º M3, 9º M1, 9º M2), todas batendo com o roteiro.</small></li>
+      <li data-i="🎞️">8º M1 montado e conferido<small>Verificador sem erro, sem congelar, sem tela preta, volume certo. Uma cena corrigida e regravada.</small></li>
+      <li data-i="🛡️">Regras novas para o Chilito<small>Um roteiro por vez, confirmação antes de gravar e “não invente: peça ao professor”.</small></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="n" style="background:var(--and)">→</span>Próximos passos, em ordem</h2>
+    <ul class="lista prox">
+      <li class="agora">Terminar a nova gravação do 8º M1<small>Conferir de novo e te mandar o MP4 e o POSTAR.txt aqui.</small></li>
+      <li>Recado para a Produção 2.0 postar o 8º M1<small>Ela posta no YouTube e liga na missão do portal.</small></li>
+      <li>Montar os outros 5, um de cada vez<small>8º M2 → 8º M3 → 9º M1 → 9º M2 → 9º M3. Cada um passa por montar, conferir e entregar.</small></li>
+      <li>Leva 2: refazer 5 vídeos antigos no modelo novo<small>6º M1, M2 e M3 e 7º M1 e M2. Antes: ver se o 6º M2 refeito em 03/12 ainda vale.</small></li>
+    </ul>
+  </div>
+</div>
+
+<div class="card destaque" style="margin-top:20px">
+  <h2><span class="n" style="background:var(--rosa)">!</span>O que aconteceu com as vozes, e como evitamos</h2>
+  <div class="caso">
+    <div><b>O problema</b>Em 4 missões (8º M2, 8º M3, 9º M1, 9º M2), o Chilito gravou textos que ele mesmo inventou, no lugar dos roteiros.</div>
+    <div><b>Como foi pego</b>A conferência comparou cada áudio com o roteiro: só 3% a 21% das palavras batiam. Nenhum vídeo foi montado com voz errada.</div>
+    <div><b>O que mudou</b>Um roteiro por vez, colado inteiro. Antes de gravar, ele diz o nome do arquivo, a 1ª frase e quantos parágrafos. Se faltar texto, pede.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--roxo)">🔒</span>Regras que seguimos sempre</h2>
+  <div class="regras">
+    <div><span>🎙️</span>A voz não vai para o repositório: ele é público.</div>
+    <div><span>📦</span>O MP4 chega só aqui na conversa, nem repositório nem Drive.</div>
+    <div><span>♻️</span>Vídeo sem ano, bimestre, turma ou data dentro: serve em outros anos.</div>
+    <div><span>🙈</span>Nada de nome, código ou nota de aluno.</div>
+    <div><span>✋</span>Trocar um vídeo que já está no ar, só com o seu “sim”.</div>
+    <div><span>🗣️</span>Voz nova só quando você pedir.</div>
+  </div>
+</div>
+
+<div class="rod">Portal da Informática · panorama feito pela conversa 🎬 Materiais e vídeos</div>
+</body></html>

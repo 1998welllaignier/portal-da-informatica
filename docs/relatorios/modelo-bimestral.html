@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1e2a4a;--txt:#33415c;--mut:#6b7a99;--ok:#16a34a;--okb:#dcfce7;--and:#d97706;--andb:#fef3c7;--faz:#94a3b8;--fazb:#eef2f7;--roxo:#7c3aed;--azul:#2563eb;--rosa:#e11d48}
+body{font-family:Nunito,sans-serif;color:var(--txt);background:linear-gradient(160deg,#eef4ff 0%,#f6f0ff 45%,#fff5ec 100%);width:1240px;padding:44px 48px 40px}
+h1,h2,h3{font-family:Fredoka,sans-serif;color:var(--navy)}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.topo .tag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:6px 14px;border-radius:99px;margin-bottom:12px}
+.topo h1{font-size:42px;line-height:1.05}
+.topo h1 span{background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;color:transparent}
+.topo p{font-size:17px;color:var(--mut);margin-top:8px;font-weight:700}
+.data{text-align:right;font-weight:800;color:var(--mut);font-size:14px}
+.data b{display:block;font-family:Fredoka;font-size:26px;color:var(--navy)}
+.selo{background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 6px 18px rgba(30,42,74,.08);text-align:left;min-width:300px}
+.selo .num{font-family:Fredoka;font-size:15px;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb);display:inline-block;padding:3px 12px;border-radius:99px;margin-bottom:6px}
+.selo .lin{font-size:14px;font-weight:800;color:var(--navy);margin-top:3px}
+.selo .lin small{color:var(--mut);font-weight:700}
+.card{background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 10px 30px rgba(30,42,74,.08),0 2px 6px rgba(30,42,74,.05);padding:24px 26px;margin-bottom:20px}
+.card h2{font-size:23px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px}
+/* esteira */
+.esteira{display:flex;gap:8px;align-items:stretch}
+.passo{flex:1;border-radius:16px;padding:12px 10px 12px;text-align:center;background:var(--fazb);position:relative}
+.passo .ic{font-size:26px}
+.passo b{display:block;font-family:Fredoka;font-size:15px;color:var(--navy);margin-top:4px;line-height:1.15}
+.passo small{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px;line-height:1.25}
+.passo.eu{background:#ede9fe}.passo.chi{background:#e0f2fe}.passo.prod{background:#ffedd5}
+.seta{align-self:center;color:#a5b4cc;font-weight:900;font-size:18px}
+.legq{display:flex;gap:18px;margin-top:12px;font-size:13px;font-weight:800;color:var(--mut)}
+.legq i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+/* tabela */
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{font-family:Fredoka;font-weight:600;font-size:13.5px;color:var(--mut);text-align:center;padding:0 4px 2px;line-height:1.15}
+th:first-child{text-align:left}
+td{background:#f8faff;padding:11px 6px;text-align:center;vertical-align:middle}
+td:first-child{border-radius:14px 0 0 14px;text-align:left;padding-left:14px;width:300px}
+td:last-child{border-radius:0 14px 14px 0}
+.vid b{font-family:Fredoka;font-size:16px;color:var(--navy);display:block}
+.vid span{font-size:12.5px;color:var(--mut);font-weight:700}
+.vid .ano{color:#fff;font-size:11px;font-weight:900}
+.ano{display:inline-block;font-size:11px;font-weight:900;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.a8{background:var(--azul)}.a9{background:var(--roxo)}.a7{background:#0d9488}.a6{background:#ea580c}
+.s{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;line-height:1.15}
+.s i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900}
+.ok i{background:var(--okb);color:var(--ok)} .ok{color:var(--ok)}
+.and i{background:var(--andb);color:var(--and);box-shadow:0 0 0 3px #fde68a} .and{color:var(--and)}
+.faz i{background:var(--fazb);color:var(--faz)} .faz{color:var(--faz)}
+.prog{height:8px;border-radius:9px;background:#e8edf6;margin-top:7px;overflow:hidden;width:200px}
+.prog div{height:100%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#16a34a)}
+/* grid */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duas .card{margin-bottom:0}
+ul.lista{list-style:none}
+ul.lista li{padding:9px 0 9px 34px;position:relative;font-size:15px;font-weight:700;line-height:1.35;border-bottom:1px dashed #e2e8f0}
+ul.lista li:last-child{border:0}
+ul.lista li::before{content:attr(data-i);position:absolute;left:0;top:8px;font-size:18px}
+ul.lista li small{display:block;font-weight:600;color:var(--mut);font-size:13px;margin-top:2px}
+.prox{counter-reset:p}
+.prox li{padding-left:44px!important}
+.prox li::before{counter-increment:p;content:counter(p)!important;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;font-family:Fredoka;font-size:15px!important;display:grid;place-items:center;top:9px!important}
+.prox li.agora::before{background:var(--and)}
+.destaque{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a}
+.caso{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.caso div{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.caso div b{display:block;font-family:Fredoka;color:var(--navy);font-size:15px;margin-bottom:4px}
+.regras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.regras div{background:#f8faff;border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--navy);display:flex;gap:9px;align-items:flex-start;line-height:1.3}
+.regras div span{font-size:19px;line-height:1}
+.rod{text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;margin-top:6px}
+.big{display:flex;gap:14px;margin-bottom:16px}
+.big div{flex:1;border-radius:16px;padding:12px 16px;background:#f8faff}
+.big b{font-family:Fredoka;font-size:30px;display:block;line-height:1}
+.big span{font-size:13px;font-weight:800;color:var(--mut)}
+@media print{body{width:auto}.card{break-inside:avoid}}
+
+.bim{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bcard{border-radius:18px;padding:16px 16px 14px;background:#f8faff;display:flex;flex-direction:column;gap:10px}
+.bcard h3{font-size:21px;display:flex;justify-content:space-between;align-items:center}
+.bcard h3 em{font-style:normal;font-size:12px;font-family:Nunito;font-weight:900;padding:3px 9px;border-radius:99px}
+.temas{font-size:13px;font-weight:700;line-height:1.45}
+.temas b{font-weight:900;display:inline-block;width:26px}
+.barra{height:16px;border-radius:9px;background:#e8edf6;display:flex;overflow:hidden}
+.barra i{display:block;height:100%}
+.c-novo{background:#16a34a}.c-ant{background:#86efac}.c-prod{background:#f59e0b}.c-rasc{background:#93c5fd}.c-nada{background:#e2e8f0}
+.mini{font-size:12.5px;font-weight:800;color:var(--mut);line-height:1.5}
+.mini b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--okb);color:#166534}
+.chip.p{background:var(--andb);color:#92400e}
+.datas{font-size:12.5px;font-weight:700;line-height:1.55;border-top:1px dashed #dbe3ef;padding-top:8px}
+.datas b{font-weight:900;color:var(--navy)}
+.leg2{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;font-weight:800;color:var(--mut)}
+.leg2 i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.frentes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fr{background:#f8faff;border-radius:18px;padding:16px 18px}
+.fr h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.fr h3 span{font-size:14px;font-family:Nunito;font-weight:900}
+.fr .prog{width:100%;height:10px;margin:4px 0 10px}
+.fr .col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr h4{font-family:Fredoka;font-size:14px;margin-bottom:4px}
+.fr ul{list-style:none;font-size:13px;font-weight:700;line-height:1.4}
+.fr ul li{padding:3px 0 3px 18px;position:relative}
+.fr ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+.fr ul.fz li::before{content:"○";position:absolute;left:0;color:var(--and);font-weight:900}
+.tl{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;position:relative;margin-top:6px}
+.tl div{background:#f8faff;border-radius:14px;padding:10px 8px;font-size:12px;font-weight:700;line-height:1.3;text-align:center}
+.tl div b{display:block;font-family:Fredoka;font-size:15px;color:var(--navy);margin-bottom:4px}
+.tl div.v{background:#ede9fe}.tl div.p{background:#ffedd5}
+.esp{columns:2;column-gap:24px}
+.esp li{break-inside:avoid}
+</style></head><body>
+<div class="topo">
+  <div>
+    <div class="tag">📅 RELATÓRIO BIMESTRAL · ANO LETIVO 2027</div>
+    <h1>2027 · <span>bimestre por bimestre</span></h1>
+    <p>Material das apostilas e vídeos das missões, do 1º ao 4º bimestre, nas 4 séries.</p>
+  </div>
+  <div class="selo"><div class="num">BIMESTRAL Nº {{NUM}}</div>
+    <div class="lin"><small>Entregue em</small> {{DATA}} às {{HORA}}</div>
+    <div class="lin"><small>Anterior:</small> {{ANTERIOR}}</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--navy)">Σ</span>O ano em números</h2>
+  <div class="big" style="margin-bottom:6px">
+    <div><b style="color:var(--ok)">128 de 128</b><span>missões com apostila, trilha, atividades e prova</span></div>
+    <div><b style="color:var(--ok)">16 de 16</b><span>guias do professor (4 séries × 4 bimestres)</span></div>
+    <div><b style="color:var(--and)">0 de 16</b><span>apostilas revisadas por você</span></div>
+    <div><b style="color:var(--azul)">6 de 128</b><span>vídeos de missão no ar (5 a refazer)</span></div>
+  </div>
+  <div class="mini">Cada série tem, por bimestre, <b>8 missões</b> (6 fixas + 2 extras) e a 🔁 Revisão. Por isso são <b>32 vídeos por bimestre</b>, 128 no ano.</div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--azul)">1</span>Os 4 bimestres lado a lado</h2>
+  <div class="bim">
+
+    <div class="bcard">
+      <h3>1º bimestre <em style="background:var(--andb);color:#92400e">em produção</em></h3>
+      <div class="temas"><b>6º</b>Primeiros passos no computador<br><b>7º</b>Programação em blocos<br><b>8º</b>Listas, busca e ordenação<br><b>9º</b>Grafos, árvores e autômatos</div>
+      <div class="chips"><span class="chip">✓ apostilas</span><span class="chip">✓ trilhas</span><span class="chip">✓ provas</span><span class="chip">✓ recuperação</span><span class="chip">✓ guias</span><span class="chip">✓ desenhos</span><span class="chip p">○ sua revisão</span></div>
+      <div><div class="barra"><i class="c-novo" style="width:3.1%"></i><i class="c-ant" style="width:15.6%"></i><i class="c-prod" style="width:18.8%"></i><i class="c-rasc" style="width:62.5%"></i></div>
+      <div class="mini" style="margin-top:6px"><b>Vídeos (32):</b> 1 no ar no modelo novo (7º M3) · 5 no ar no modelo antigo, a refazer · <b>6 em produção</b> (8º e 9º M1–M3) · 20 com roteiro antigo (M4–M8)</div></div>
+      <div class="datas">🎬 Leva 1 (M1–M3): <b>18/01</b><br>🎬 Leva 2 (M4–M8): <b>01/03</b><br>🏁 Fim do bimestre: <b>05/04</b><br><span style="color:var(--mut)">prova, recuperação, boletim, SIGE</span></div>
+    </div>
+
+    <div class="bcard">
+      <h3>2º bimestre <em style="background:var(--fazb);color:#475569">material pronto</em></h3>
+      <div class="temas"><b>6º</b>Algoritmos<br><b>7º</b>Grafos e estruturas<br><b>8º</b>Internet por dentro<br><b>9º</b>Segurança</div>
+      <div class="chips"><span class="chip">✓ apostilas</span><span class="chip">✓ trilhas</span><span class="chip">✓ provas</span><span class="chip">✓ recuperação</span><span class="chip">✓ guias</span><span class="chip">✓ desenhos</span><span class="chip p">○ sua revisão</span></div>
+      <div><div class="barra"><i class="c-rasc" style="width:100%"></i></div>
+      <div class="mini" style="margin-top:6px"><b>Vídeos (32):</b> 0 no ar · 32 com roteiro antigo, a passar para o modelo novo · ⚔️ curiosidade “Duelo das redes” (8º) pronta, <b>esperando sua revisão</b></div></div>
+      <div class="datas">🎬 Leva 1: <b>05/04</b><br>🎬 Leva 2: <b>24/05</b><br>🏁 Fim do bimestre: <b>05/07</b></div>
+    </div>
+
+    <div class="bcard">
+      <h3>3º bimestre <em style="background:var(--fazb);color:#475569">material pronto</em></h3>
+      <div class="temas"><b>6º</b>Programação em blocos<br><b>7º</b>Rede segura<br><b>8º</b>Redes sociais<br><b>9º</b>Tecnologia e sociedade</div>
+      <div class="chips"><span class="chip">✓ apostilas</span><span class="chip">✓ trilhas</span><span class="chip">✓ provas</span><span class="chip">✓ recuperação</span><span class="chip">✓ guias</span><span class="chip">✓ desenhos</span><span class="chip p">○ sua revisão</span></div>
+      <div><div class="barra"><i class="c-rasc" style="width:40.6%"></i><i class="c-nada" style="width:59.4%"></i></div>
+      <div class="mini" style="margin-top:6px"><b>Vídeos (32):</b> 0 no ar · 13 com roteiro antigo (M1–M3 e 6º M4) · 19 sem nada ainda</div></div>
+      <div class="datas">🎬 Leva 1: <b>05/07</b><br>🎬 Leva 2: <b>23/08</b><br>🏁 Fim do bimestre: <b>13/09</b><br><span style="color:var(--mut)">junto com a formatura do 9º</span></div>
+    </div>
+
+    <div class="bcard">
+      <h3>4º bimestre <em style="background:var(--fazb);color:#475569">material pronto</em></h3>
+      <div class="temas"><b>6º</b>Rede, arquivos e planeta<br><b>7º</b>Criar e cuidar<br><b>8º</b>Privacidade<br><b>9º</b>Autoria e verdade</div>
+      <div class="chips"><span class="chip">✓ apostilas</span><span class="chip">✓ trilhas</span><span class="chip">✓ provas</span><span class="chip">✓ recuperação</span><span class="chip">✓ guias</span><span class="chip">✓ desenhos</span><span class="chip p">○ sua revisão</span></div>
+      <div><div class="barra"><i class="c-nada" style="width:100%"></i></div>
+      <div class="mini" style="margin-top:6px"><b>Vídeos (32):</b> 0 no ar · 32 sem nada ainda · 7º M4 precisa de um editor de vídeo nos PCs: <b>conferir qual temos</b></div></div>
+      <div class="datas">🎬 Leva 1: <b>13/09</b><br>🎬 Leva 2: <b>01/11</b><br>🏁 Fim do ano: <b>prazos de novembro e dezembro</b></div>
+    </div>
+
+  </div>
+  <div class="leg2"><span><i class="c-novo"></i>no ar, modelo novo</span><span><i class="c-ant"></i>no ar, modelo antigo (refazer)</span><span><i class="c-prod"></i>em produção agora</span><span><i class="c-rasc"></i>roteiro antigo, falta passar para o modelo novo</span><span><i class="c-nada"></i>nada ainda</span></div>
+  <div class="mini" style="margin-top:8px">📌 As datas são estimadas e os lembretes já estão agendados. Quando sair o calendário da SEMED de 2027, ajustamos.</div>
+</div>
+
+<div class="duas">
+  <div class="card">
+    <h2><span class="n" style="background:var(--ok)">✓</span>Já feito no material de 2027</h2>
+    <ul class="lista">
+      <li data-i="📚">16 apostilas e 16 👣 Trilhas<small>As 128 missões, com atividades de correção automática, explicações, roteiro, prova e recuperação.</small></li>
+      <li data-i="📐">BNCC Computação completa<small>As 42 habilidades do 6º ao 9º têm missão; código conferido com o texto oficial.</small></li>
+      <li data-i="📝">Português e fatos conferidos<small>As 32 apostilas lidas; leis, números e datas checados em fonte oficial.</small></li>
+      <li data-i="📘">16 guias do professor<small>Gerados da apostila, com cronograma, gabarito e tempo de cada parte da aula.</small></li>
+      <li data-i="🌟">Modo Helena no 9º<small>Cartas de um toque nos 4 bimestres.</small></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2><span class="n" style="background:var(--and)">→</span>O que falta, bimestre a bimestre</h2>
+    <ul class="lista prox">
+      <li class="agora">1º bim · terminar os 6 vídeos da leva 1<small>8º e 9º M1–M3 (vozes prontas) e refazer 6º M1–M3 e 7º M1–M2 no modelo novo.</small></li>
+      <li>1º bim · leva 2: 20 vídeos (M4–M8)<small>Roteiro para o modelo novo, vozes do Chilito, montagem um por um.</small></li>
+      <li>Revisão do material com você<small>Por bimestre, começando pelo 1º. Junto: tema × eixo da BNCC em 59 missões.</small></li>
+      <li>2º bim · 32 vídeos + o Duelo das redes<small>Roteiros antigos servem de ponto de partida.</small></li>
+      <li>3º e 4º bim · 64 vídeos<small>13 têm roteiro antigo; 51 começam do zero.</small></li>
+    </ul>
+  </div>
+</div>
+
+<div class="rod" style="margin-top:20px">Portal da Informática · relatório bimestral feito pela conversa 🎬 Materiais e vídeos</div>
+</body></html>

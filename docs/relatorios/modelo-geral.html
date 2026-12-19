@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1e2a4a;--txt:#33415c;--mut:#6b7a99;--ok:#16a34a;--okb:#dcfce7;--and:#d97706;--andb:#fef3c7;--faz:#94a3b8;--fazb:#eef2f7;--roxo:#7c3aed;--azul:#2563eb;--rosa:#e11d48}
+body{font-family:Nunito,sans-serif;color:var(--txt);background:linear-gradient(160deg,#eef4ff 0%,#f6f0ff 45%,#fff5ec 100%);width:1240px;padding:44px 48px 40px}
+h1,h2,h3{font-family:Fredoka,sans-serif;color:var(--navy)}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.topo .tag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:6px 14px;border-radius:99px;margin-bottom:12px}
+.topo h1{font-size:42px;line-height:1.05}
+.topo h1 span{background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;color:transparent}
+.topo p{font-size:17px;color:var(--mut);margin-top:8px;font-weight:700}
+.data{text-align:right;font-weight:800;color:var(--mut);font-size:14px}
+.data b{display:block;font-family:Fredoka;font-size:26px;color:var(--navy)}
+.selo{background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 6px 18px rgba(30,42,74,.08);text-align:left;min-width:300px}
+.selo .num{font-family:Fredoka;font-size:15px;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb);display:inline-block;padding:3px 12px;border-radius:99px;margin-bottom:6px}
+.selo .lin{font-size:14px;font-weight:800;color:var(--navy);margin-top:3px}
+.selo .lin small{color:var(--mut);font-weight:700}
+.card{background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 10px 30px rgba(30,42,74,.08),0 2px 6px rgba(30,42,74,.05);padding:24px 26px;margin-bottom:20px}
+.card h2{font-size:23px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:17px}
+/* esteira */
+.esteira{display:flex;gap:8px;align-items:stretch}
+.passo{flex:1;border-radius:16px;padding:12px 10px 12px;text-align:center;background:var(--fazb);position:relative}
+.passo .ic{font-size:26px}
+.passo b{display:block;font-family:Fredoka;font-size:15px;color:var(--navy);margin-top:4px;line-height:1.15}
+.passo small{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:4px;line-height:1.25}
+.passo.eu{background:#ede9fe}.passo.chi{background:#e0f2fe}.passo.prod{background:#ffedd5}
+.seta{align-self:center;color:#a5b4cc;font-weight:900;font-size:18px}
+.legq{display:flex;gap:18px;margin-top:12px;font-size:13px;font-weight:800;color:var(--mut)}
+.legq i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+/* tabela */
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{font-family:Fredoka;font-weight:600;font-size:13.5px;color:var(--mut);text-align:center;padding:0 4px 2px;line-height:1.15}
+th:first-child{text-align:left}
+td{background:#f8faff;padding:11px 6px;text-align:center;vertical-align:middle}
+td:first-child{border-radius:14px 0 0 14px;text-align:left;padding-left:14px;width:300px}
+td:last-child{border-radius:0 14px 14px 0}
+.vid b{font-family:Fredoka;font-size:16px;color:var(--navy);display:block}
+.vid span{font-size:12.5px;color:var(--mut);font-weight:700}
+.vid .ano{color:#fff;font-size:11px;font-weight:900}
+.ano{display:inline-block;font-size:11px;font-weight:900;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.a8{background:var(--azul)}.a9{background:var(--roxo)}.a7{background:#0d9488}.a6{background:#ea580c}
+.s{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;line-height:1.15}
+.s i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900}
+.ok i{background:var(--okb);color:var(--ok)} .ok{color:var(--ok)}
+.and i{background:var(--andb);color:var(--and);box-shadow:0 0 0 3px #fde68a} .and{color:var(--and)}
+.faz i{background:var(--fazb);color:var(--faz)} .faz{color:var(--faz)}
+.prog{height:8px;border-radius:9px;background:#e8edf6;margin-top:7px;overflow:hidden;width:200px}
+.prog div{height:100%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#16a34a)}
+/* grid */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duas .card{margin-bottom:0}
+ul.lista{list-style:none}
+ul.lista li{padding:9px 0 9px 34px;position:relative;font-size:15px;font-weight:700;line-height:1.35;border-bottom:1px dashed #e2e8f0}
+ul.lista li:last-child{border:0}
+ul.lista li::before{content:attr(data-i);position:absolute;left:0;top:8px;font-size:18px}
+ul.lista li small{display:block;font-weight:600;color:var(--mut);font-size:13px;margin-top:2px}
+.prox{counter-reset:p}
+.prox li{padding-left:44px!important}
+.prox li::before{counter-increment:p;content:counter(p)!important;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;font-family:Fredoka;font-size:15px!important;display:grid;place-items:center;top:9px!important}
+.prox li.agora::before{background:var(--and)}
+.destaque{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a}
+.caso{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.caso div{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.caso div b{display:block;font-family:Fredoka;color:var(--navy);font-size:15px;margin-bottom:4px}
+.regras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.regras div{background:#f8faff;border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--navy);display:flex;gap:9px;align-items:flex-start;line-height:1.3}
+.regras div span{font-size:19px;line-height:1}
+.rod{text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;margin-top:6px}
+.big{display:flex;gap:14px;margin-bottom:16px}
+.big div{flex:1;border-radius:16px;padding:12px 16px;background:#f8faff}
+.big b{font-family:Fredoka;font-size:30px;display:block;line-height:1}
+.big span{font-size:13px;font-weight:800;color:var(--mut)}
+@media print{body{width:auto}.card{break-inside:avoid}}
+
+.bim{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bcard{border-radius:18px;padding:16px 16px 14px;background:#f8faff;display:flex;flex-direction:column;gap:10px}
+.bcard h3{font-size:21px;display:flex;justify-content:space-between;align-items:center}
+.bcard h3 em{font-style:normal;font-size:12px;font-family:Nunito;font-weight:900;padding:3px 9px;border-radius:99px}
+.temas{font-size:13px;font-weight:700;line-height:1.45}
+.temas b{font-weight:900;display:inline-block;width:26px}
+.barra{height:16px;border-radius:9px;background:#e8edf6;display:flex;overflow:hidden}
+.barra i{display:block;height:100%}
+.c-novo{background:#16a34a}.c-ant{background:#86efac}.c-prod{background:#f59e0b}.c-rasc{background:#93c5fd}.c-nada{background:#e2e8f0}
+.mini{font-size:12.5px;font-weight:800;color:var(--mut);line-height:1.5}
+.mini b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--okb);color:#166534}
+.chip.p{background:var(--andb);color:#92400e}
+.datas{font-size:12.5px;font-weight:700;line-height:1.55;border-top:1px dashed #dbe3ef;padding-top:8px}
+.datas b{font-weight:900;color:var(--navy)}
+.leg2{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;font-weight:800;color:var(--mut)}
+.leg2 i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.frentes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fr{background:#f8faff;border-radius:18px;padding:16px 18px}
+.fr h3{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.fr h3 span{font-size:14px;font-family:Nunito;font-weight:900}
+.fr .prog{width:100%;height:10px;margin:4px 0 10px}
+.fr .col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr h4{font-family:Fredoka;font-size:14px;margin-bottom:4px}
+.fr ul{list-style:none;font-size:13px;font-weight:700;line-height:1.4}
+.fr ul li{padding:3px 0 3px 18px;position:relative}
+.fr ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+.fr ul.fz li::before{content:"○";position:absolute;left:0;color:var(--and);font-weight:900}
+.tl{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;position:relative;margin-top:6px}
+.tl div{background:#f8faff;border-radius:14px;padding:10px 8px;font-size:12px;font-weight:700;line-height:1.3;text-align:center}
+.tl div b{display:block;font-family:Fredoka;font-size:15px;color:var(--navy);margin-bottom:4px}
+.tl div.v{background:#ede9fe}.tl div.p{background:#ffedd5}
+.esp{columns:2;column-gap:24px}
+.esp li{break-inside:avoid}
+</style></head><body>
+<div class="topo">
+  <div>
+    <div class="tag">🧭 RELATÓRIO GERAL · ANO LETIVO 2027</div>
+    <h1>Portal da Informática · <span>o ano de 2027</span></h1>
+    <p>Todas as frentes: material, vídeos, portal, preparação do ano e SIGE. O que já foi feito e o que falta.</p>
+  </div>
+  <div class="selo"><div class="num">GERAL Nº {{NUM}}</div>
+    <div class="lin"><small>Entregue em</small> {{DATA}} às {{HORA}}</div>
+    <div class="lin"><small>Anterior:</small> {{ANTERIOR}}</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--navy)">Σ</span>Retrato de hoje</h2>
+  <div class="big" style="margin-bottom:0">
+    <div><b style="color:var(--ok)">100%</b><span>do material das 128 missões pronto</span></div>
+    <div><b style="color:var(--ok)">42 de 42</b><span>habilidades da BNCC Computação com missão</span></div>
+    <div><b style="color:var(--azul)">6 de 128</b><span>vídeos de missão no ar</span></div>
+    <div><b style="color:var(--and)">42 de 127</b><span>cenas de abertura (pausadas por você)</span></div>
+    <div><b style="color:var(--roxo)">2 de 4</b><span>etapas do visual novo no ar</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--azul)">1</span>As frentes de trabalho</h2>
+  <div class="frentes">
+
+    <div class="fr">
+      <h3>📚 Material das apostilas <span style="color:var(--ok)">pronto · falta sua revisão</span></h3>
+      
+      <div class="col">
+        <div><h4>Feito</h4><ul class="ok"><li>16 apostilas + 16 👣 Trilhas</li><li>Atividades, provas e recuperação</li><li>16 guias do professor</li><li>Português e fatos conferidos</li><li>Modo Helena no 9º</li></ul></div>
+        <div><h4>Falta</h4><ul class="fz"><li>Sua revisão, bimestre por bimestre</li><li>Decidir tema × eixo da BNCC (59 missões)</li><li>Qual editor de vídeo os PCs terão (7º, 4º bim)</li></ul></div>
+      </div>
+    </div>
+
+    <div class="fr">
+      <h3>🎬 Vídeos das missões <span style="color:var(--azul)">6 de 128</span></h3>
+      <div class="prog"><div style="width:5%;background:linear-gradient(90deg,#3b82f6,#2563eb)"></div></div>
+      <div class="col">
+        <div><h4>Feito</h4><ul class="ok"><li>Modelo novo: animação em código com a voz do Chilito</li><li>7º M3 no ar e ligado</li><li>8º e 9º M1–M3: 6 roteiros e 6 vozes aprovadas</li><li>8º M1 montado e conferido</li></ul></div>
+        <div><h4>Falta</h4><ul class="fz"><li>Terminar 8º e 9º M1–M3</li><li>Refazer 5 antigos (6º M1–M3, 7º M1–M2)</li><li>Mais 116 vídeos, em levas por bimestre</li><li>Cenas de abertura: retomar quando quiser</li></ul></div>
+      </div>
+    </div>
+
+    <div class="fr">
+      <h3>🛠️ Funções do portal <span style="color:var(--roxo)">em andamento</span></h3>
+      
+      <div class="col">
+        <div><h4>Feito</h4><ul class="ok"><li>Lobby multijogador completo</li><li>Editor de horários</li><li>Cópia de segurança (e automática no Drive)</li><li>Carregar mais rápido na sala</li><li>Visual novo, etapas 1 e 2</li><li>Diário, boletim e prova por bimestre</li></ul></div>
+        <div><h4>Falta</h4><ul class="fz"><li>Visual novo, etapas 3 e 4</li><li>Limite de tentativas no login</li><li>Treino de digitação, cartas, Árbitro</li><li>Monte o PC: teste ao vivo</li><li>Ritmo do aluno × do professor</li></ul></div>
+      </div>
+    </div>
+
+    <div class="fr">
+      <h3>🗓️ Preparar o ano <span style="color:var(--and)">começa em janeiro</span></h3>
+      
+      <div class="col">
+        <div><h4>Feito</h4><ul class="ok"><li>Chave de bimestre no painel</li><li>Lembretes do ano agendados</li><li>Login: fica o código de 4 números</li></ul></div>
+        <div><h4>Falta</h4><ul class="fz"><li>Calendário da SEMED e datas</li><li>Turmas, alunos e códigos de 2027</li><li>Horários e PEIs novos</li><li>Virar o portal para 2027</li><li>Kit de diagnóstico do 6º</li><li>Testes ao vivo pendentes</li></ul></div>
+      </div>
+    </div>
+
+    <div class="fr">
+      <h3>🏛️ SIGE <span style="color:var(--and)">espera a reabertura</span></h3>
+      <div class="col">
+        <div><h4>Combinado</h4><ul class="ok"><li>O portal é a verdade da sala; o SIGE é à parte</li><li>A frequência você lança; o Claude prepara o resto</li></ul></div>
+        <div><h4>Falta</h4><ul class="fz"><li>Registrar 2026 inteiro quando reabrir</li><li>Em 2027: registrar dentro de cada bimestre</li></ul></div>
+      </div>
+    </div>
+
+    <div class="fr">
+      <h3>🔐 Contas e segurança <span style="color:var(--and)">com você</span></h3>
+      <div class="col">
+        <div><h4>Feito</h4><ul class="ok"><li>Ver e testar apostilas só com login do painel</li><li>Painel que lê menos do Firebase</li></ul></div>
+        <div><h4>Falta</h4><ul class="fz"><li>Verificação em 2 etapas da conta Google</li><li>Alerta de uso do Firebase</li><li>Configurar o Drive da cópia (10 min)</li></ul></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n" style="background:var(--roxo)">2</span>Linha do tempo de 2027</h2>
+  <div class="tl">
+    <div class="p"><b>11/01</b>Preparar o ano: calendário, horários, alunos, PEIs</div>
+    <div class="v"><b>18/01</b>🎬 1º bim · leva 1</div>
+    <div class="p"><b>01/02</b>Virar o portal: novo ano, alunos, cronograma</div>
+    <div class="v"><b>01/03</b>🎬 1º bim · leva 2</div>
+    <div class="v"><b>05/04</b>🎬 2º bim · leva 1 + fim do 1º bim</div>
+    <div class="v"><b>24/05</b>🎬 2º bim · leva 2</div>
+    <div class="v"><b>05/07</b>🎬 3º bim · leva 1 + fim do 2º bim</div>
+    <div class="v"><b>23/08</b>🎬 3º bim · leva 2</div>
+    <div class="v"><b>13/09</b>🎬 4º bim · leva 1 + fim do 3º + formatura</div>
+    <div class="v"><b>01/11</b>🎬 4º bim · leva 2 + fim do ano</div>
+  </div>
+  <div class="mini" style="margin-top:10px">📌 Datas estimadas: ajustamos quando sair o calendário da SEMED de 2027.</div>
+</div>
+
+<div class="card destaque">
+  <h2><span class="n" style="background:var(--rosa)">!</span>Esperando você (nada disso anda sem o seu sim)</h2>
+  <ul class="lista esp">
+    <li data-i="📚">Revisar o material de 2027<small>Por bimestre, começando pelo 1º.</small></li>
+    <li data-i="📘">Ler os guias e decidir o tema × eixo da BNCC</li>
+    <li data-i="⚔️">Assistir ao “Duelo das redes” (8º, 2º bim)</li>
+    <li data-i="🎞️">6º M2 refeito em 03/12: ainda vale ou refazemos?</li>
+    <li data-i="🖥️">Monte o PC: quando fazer o teste ao vivo</li>
+    <li data-i="🎚️">Ritmo do aluno × do professor: 3 decisões</li>
+    <li data-i="🎮">Pacote do lobby e treino de digitação</li>
+    <li data-i="👀">Prints do Modo Helena e das missões da BNCC</li>
+    <li data-i="🗺️">Painel: P31 (telas travadas) e P2 (agregados)</li>
+    <li data-i="☁️">Drive da cópia, 2 etapas e alerta do Firebase</li>
+  </ul>
+</div>
+
+<div class="rod">Portal da Informática · relatório geral feito pela conversa 🎬 Materiais e vídeos, a partir do plano de ação e do quadro das conversas</div>
+</body></html>
