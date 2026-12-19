@@ -18,7 +18,7 @@ Neste bimestre você vai **programar**, montando blocos aqui no portal. São **6
 | Parte | Para que serve |
 | 🗄️ Gavetas (à esquerda) | Guardam os blocos. Clique numa gaveta e arraste o bloco para a área branca |
 | 🧱 Área branca | Onde você monta o programa, encaixando um bloco embaixo do outro |
-| ▶️ Rodar o programa | O computador faz os blocos, de cima para baixo |
+| ▶️ Rodar o programa | O computador faz os blocos de cima para baixo |
 | 📺 Tela do programa | Mostra o que o programa escreveu. O portal confere se está certo |
 
 **Como funciona a Trilha Passo a Passo:**
@@ -82,7 +82,7 @@ Cada item tem uma **posição**, contada a partir do **1**:
 
 Com a lista, o programa consegue:
 | Bloco | O que faz | Com a lista frutas |
-| em lista … obter # | Pega o item de uma posição | item nº 3 → **caju** |
+| na lista … obter nº | Pega o item de uma posição | item nº 3 → **caju** |
 | tamanho de | Conta quantos itens a lista tem | tamanho de frutas → **4** |
 | 👉 para cada item … na lista | Repete os blocos **uma vez para cada item** | mostra maçã, uva, caju, açaí |
 ### 📖 O que significa?
@@ -111,7 +111,7 @@ Para guardar **várias informações diferentes sobre uma coisa só**, como nome
 | Ficha (registro) do aluno | |
 | campo **nome** | Ana |
 | campo **idade** | 12 |
-| campo **turma** | 7º A |
+| campo **turma** | 7A |
 
 Cada campo tem um **nome** (idade) e um **valor** (12).
 **Lista × registro:**
@@ -146,6 +146,7 @@ Os erros mais comuns:
 | 🔃 Ordem trocada | Os passos saem fora de ordem | mostrar “fim” antes do repita |
 | 📦 Bloco no lugar errado | Dentro em vez de fora | “fim” dentro do repita aparece 3 vezes |
 | 🔢 Número errado | Repete demais ou de menos | repita 4 em vez de 3 |
+| ⚖️ Condição trocada | Escolhe o caminho errado | se temperatura < 30, mostrar “Beba bastante água!” |
 
 **O método do detetive 🕵️ (4 passos):**
 | Passo | O que fazer |

@@ -22,6 +22,13 @@ Neste bimestre você vai aprender como o computador **guarda, procura e arruma**
 - ⏸️ Cansou? Pode parar e descansar um pouco. Tudo fica salvo.
 - 🎉 No fim do Básico aparece a faixa **✅ Básico concluído**. Tudo fica registrado sozinho para o professor.
 
+**Algumas atividades usam o editor de blocos:**
+| Parte | Para que serve |
+| 🗄️ Gavetas (à esquerda) | Guardam os blocos. Clique numa gaveta e arraste o bloco para a área branca |
+| 🧱 Área branca | Onde você monta o programa, encaixando um bloco embaixo do outro |
+| ▶️ Rodar o programa | O computador executa os blocos, de cima para baixo |
+| 📺 Tela do programa | Mostra o que o programa escreveu. O portal confere se está certo |
+
 🔎 **Todas as respostas estão aqui na apostila.** Errou? Leia de novo com calma e tente outra vez. Você consegue!
 **Regra importante:** quem conclui o Básico (aparece a faixa verde **✅ Básico concluído**) já pode ficar com os jogos livres no final da aula. 🎮
 
@@ -152,7 +159,7 @@ Só **2** comparações. A busca sequencial precisaria de **6**.
 - **Descartar**: jogar fora a parte em que o item com certeza não está.
 ### 🌎 Onde eu uso isso?
 - Procurar uma palavra no **dicionário**: abrimos no meio.
-- Os **contatos do celular**, em ordem alfabética.
+- Os **contatos do celular** ficam em ordem alfabética: dá para pular direto para perto do nome.
 - O jogo de **adivinhar o número**.
 ### ✅ Perguntas rápidas
 1. ( ) A busca binária funciona em qualquer lista, mesmo fora de ordem.
@@ -172,14 +179,15 @@ Um jeito simples de ordenar é o **método da bolha**:
 | 2 | O da esquerda é **maior**? **Troque** os dois de lugar. Não é? **Mantenha** |
 | 3 | Ande uma casa e compare o próximo par de vizinhos |
 | 4 | Chegou ao fim? Essa foi uma **passada**: o **maior** número já está no **final** |
-| 5 | Faça outra passada, até uma passada inteira **sem nenhuma troca** |
+| 5 | Faça outra passada. Com N itens, bastam **N − 1 passadas**; e, se uma passada inteira não fizer **nenhuma troca**, a lista já está ordenada e dá para parar antes |
 
 **Exemplo:** ordenar 6, 3, 9, 1 (crescente).
 | Passada | Comparações e trocas | Lista no fim da passada |
 | 1ª | 6>3 troca · 6<9 mantém · 9>1 troca | 3, 6, 1, **9** |
-| 2ª | 3<6 mantém · 6>1 troca | 3, 1, **6, 9** |
-| 3ª | 3>1 troca | **1, 3, 6, 9** |
+| 2ª | 3<6 mantém · 6>1 troca · 6<9 mantém | 3, 1, **6, 9** |
+| 3ª | 3>1 troca · 3<6 mantém · 6<9 mantém | **1, 3, 6, 9** |
 
+Com 4 itens, bastaram **3 passadas** (N − 1).
 O maior número **“sobe” para o final**, como uma **bolha** subindo na água.
 ### 📖 O que significa?
 - **Ordenar**: colocar a lista em ordem.
@@ -196,7 +204,7 @@ O maior número **“sobe” para o final**, como uma **bolha** subindo na água
 2. ( ) No fim da 1ª passada, o maior número está no final da lista.
 3. ( ) 9, 6, 3, 1 está em ordem crescente.
 ### 🧠 Resumo da Aula
-O **método da bolha** compara **vizinhos** e **troca** quando o da esquerda é maior. Uma volta inteira é uma **passada**; o maior sobe para o final. Termina quando uma passada não faz nenhuma troca.
+O **método da bolha** compara **vizinhos** e **troca** quando o da esquerda é maior. Uma volta inteira é uma **passada**; o maior sobe para o final. Para quando uma passada não faz nenhuma troca, ou depois de N − 1 passadas.
 **Palavras-chave:** ordenar · método da bolha · vizinhos · troca · passada
 
 ## 🎎 Missão 6 – Recursão: o problema dentro do problema

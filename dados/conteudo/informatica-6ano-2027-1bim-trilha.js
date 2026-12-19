@@ -469,7 +469,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
     {
      "termo": "Sistema operacional",
      "rotulo": "<strong>Sistema operacional</strong>",
-     "def": "o programa principal, que liga primeiro e comanda tudo. Exemplos: Windows e Linux (computador), Android e iOS (celular)."
+     "def": "o programa principal, o primeiro programa que você vê funcionar quando liga o computador; ele comanda tudo. Exemplos: Windows e Linux (computador), Android e iOS (celular)."
     },
     {
      "termo": "Navegador",
@@ -813,7 +813,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Dados pessoais</strong> (nome completo, endereço, telefone, escola) não se passam para quem você não conhece. Se um desconhecido pedir foto, endereço ou <strong>segredo</strong>, é <strong>perigo</strong>: <strong>pare a conversa e conte para um adulto de confiança</strong>."
+     "h": "<strong>Dados pessoais</strong> (nome completo, endereço, telefone, escola) não se passam para quem você não conhece. Se um desconhecido pedir foto, endereço ou para você <strong>guardar segredo dos adultos</strong>, é <strong>perigo</strong>: <strong>pare a conversa e conte para um adulto de confiança</strong>."
     },
     {
      "t": "p",
@@ -863,10 +863,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
    "vf": [
     "Escrever tudo em maiúsculas parece grito.",
     "Posso contar a minha senha para o meu melhor amigo.",
-    "Se um desconhecido pedir segredo, conto para um adulto de confiança."
+    "Se um desconhecido pedir para eu guardar segredo dos adultos, conto para um adulto de confiança."
    ],
    "resumo": {
-    "texto": "A **netiqueta** é a boa educação na internet: falar com respeito, não escrever tudo em maiúsculas e pedir permissão para postar foto de alguém. **Senha** e **dados pessoais** não se passam. Desconhecido pedindo foto, endereço ou segredo é **perigo**: pare e conte a um **adulto de confiança**.",
+    "texto": "A **netiqueta** é a boa educação na internet: falar com respeito, não escrever tudo em maiúsculas e pedir permissão para postar foto de alguém. A **senha** não se passa para ninguém. Os **dados pessoais** não se passam para desconhecidos. Desconhecido pedindo foto, endereço ou segredo dos adultos é **perigo**: pare e conte a um **adulto de confiança**.",
     "chaves": [
      "netiqueta",
      "postar",
@@ -935,8 +935,18 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
        "a vogal"
       ],
       [
+       "ê (como em você)",
+       "Shift + a tecla do til (fica ^ )",
+       "a vogal"
+      ],
+      [
        "ç",
        "a tecla Ç (ao lado do L)",
+       "—"
+      ],
+      [
+       "?",
+       "Shift + a tecla da barra ( / )",
        "—"
       ]
      ]
@@ -1046,6 +1056,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
     },
     {
      "t": "p",
+     "h": "⚠️ No <strong>Word em português</strong>, alguns atalhos mudam: salvar é <strong>Ctrl + B</strong> e selecionar tudo é <strong>Ctrl + T</strong> (lá, Ctrl + S sublinha). No Bloco de Notas e no navegador, vale a tabela acima."
+    },
+    {
+     "t": "p",
      "h": "<strong>Copiar × recortar:</strong> copiar deixa o original no lugar e faz uma cópia; recortar (<strong>Ctrl + X</strong>) tira do lugar. Depois, <strong>Ctrl + V</strong> cola."
     }
    ],
@@ -1084,7 +1098,9 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
     ],
     "reflexao": ""
    },
-   "alertas": [],
+   "alertas": [
+    "No <strong>Word em português</strong>, alguns atalhos mudam: salvar é <strong>Ctrl + B</strong> e selecionar tudo é <strong>Ctrl + T</strong> (lá, Ctrl + S sublinha). No Bloco de Notas e no navegador, vale a tabela acima."
+   ],
    "vf": [
     "Ctrl + C copia e Ctrl + V cola.",
     "Ctrl + Z desfaz o último passo.",

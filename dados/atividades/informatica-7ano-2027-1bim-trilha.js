@@ -80,15 +80,15 @@
         inicio: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")], ["mostrar", ["item", v("frutas"), 1]]],
         esperado: ["caju"],
         solucao: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")], ["mostrar", ["item", v("frutas"), 3]]],
-        dicas: ["Clique no número 1 do bloco “em lista frutas obter #” e digite 3."],
-        explicacao: "“em lista frutas obter # 3” pega o item da posição 3: <strong>caju</strong>." },
+        dicas: ["Clique no número 1 do bloco “na lista frutas obter nº” e digite 3."],
+        explicacao: "“na lista frutas obter nº 3” pega o item da posição 3: <strong>caju</strong>." },
 
       { tipo: "ligar", titulo: "Passo 3 · Cada bloco e o que faz",
         pares: [
-          { a: "em lista … obter #", b: "Pega o item de uma posição" },
+          { a: "na lista … obter nº", b: "Pega o item de uma posição" },
           { a: "tamanho de", b: "Conta quantos itens tem" },
           { a: "para cada", b: "Passa por todos os itens" }],
-        explicacao: "obter # pega um item, tamanho conta, para cada passa por todos." },
+        explicacao: "obter nº pega um item, tamanho conta, para cada passa por todos." },
 
       { tipo: "escolha", titulo: "Passo 4 · No dia a dia",
         perguntas: [
@@ -239,7 +239,7 @@
         enunciado: "<p>Leia cada fala e clique na resposta.</p>",
         itens: [
           { de: "Navegador", t: "Acho que esse bloco vai dentro do repita.", c: "R" },
-          { de: "Piloto", t: "Você é burro, sai daqui!", c: "N", why: "O erro é da dupla, não de um só. Fale com respeito." },
+          { de: "Piloto", t: "Isso tá tudo errado, deixa que eu faço!", c: "N", why: "Desrespeita o colega e tira a vez dele. Fale com respeito: o erro é da dupla." },
           { de: "Navegador", t: "Vamos rodar para testar?", c: "R" }],
         okMsg: "Dupla boa fala com respeito! 👥",
         explicacao: "Sugerir e testar juntos é respeito. Ofender não ajuda: o erro é da dupla." }

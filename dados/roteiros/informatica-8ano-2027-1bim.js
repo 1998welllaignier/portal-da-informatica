@@ -33,10 +33,10 @@
         fechamento: "Mensagens, contatos, playlist, histórico: todas são listas que o programa percorre.",
         dica: "Mostre a classificação de um campeonato: é uma lista ordenada."
       },
-      demonstracao: "No projetor, abra o editor de blocos e mostre “em lista … obter #” e “tamanho de” (primeira vez da turma com blocos: mostre arrastar e encaixar).",
+      demonstracao: "No projetor, abra o editor de blocos e mostre “na lista … obter nº” e “tamanho de” (primeira vez da turma com blocos: mostre arrastar e encaixar).",
       atencao: ["Primeira vez com o editor de blocos para esta turma: mostre devagar.", "A posição aqui começa no 1."],
       perguntas: [{ p: "Por que não começa no 0?", r: "Neste editor começa no 1. Muitas linguagens de programação começam no 0; vocês vão ver isso mais para a frente." }],
-      curiosidade: "O WhatsApp guarda cada conversa como uma lista de mensagens, que pode ter dezenas de milhares de itens."
+      curiosidade: "Uma conversa de grupo pode ter dezenas de milhares de mensagens, mostradas em ordem, como uma lista."
     },
     m2: {
       datas: "BNCC EF08CO02 · datas pelo calendário da SEMED 2027",
@@ -130,7 +130,7 @@
       demonstracao: "No projetor, rode o bloco contar (que chama a si mesmo) e depois tire o caso base para mostrar o aviso.",
       atencao: ["Recursão é abstrata: use sempre a fila e a matrioska como apoio.", "O aviso “chamou a si mesmo sem parar” é esperado no Desafio."],
       perguntas: [{ p: "Recursão é o mesmo que repetição?", r: "Parecido, mas a recursão resolve com uma versão MENOR do mesmo problema e precisa de um caso base." }],
-      curiosidade: "O sistema do computador conta os arquivos de uma pasta usando recursão: pasta dentro de pasta dentro de pasta."
+      curiosidade: "Para contar os arquivos de uma pasta, o computador pode usar recursão: pasta dentro de pasta dentro de pasta."
     },
     m7: {
       datas: "⭐ Extra (só onde sobrar aula) · BNCC EF08CO03",

@@ -108,7 +108,7 @@ A **árvore** tem a **raiz** em cima, os galhos descendo e as **folhas** (sem fi
 **Objetivo:** seguir perguntas de sim ou não até a resposta final.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma **árvore de decisão**: cada vértice é uma **pergunta**, cada galho é uma **resposta** (sim ou não) e cada **folha** é a **decisão** final.
+Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma **árvore de decisão**: cada vértice de dentro é uma **pergunta**, cada galho é uma **resposta** (sim ou não) e cada **folha** é a **decisão** final.
 | Pergunta 1 | Pergunta 2 | Folha (resposta) |
 | É eletrônico? **sim** → | Tem tela? **sim** → | 🖥️ Monitor |
 | | Tem tela? **não** → | ⌨️ Teclado |
@@ -130,7 +130,7 @@ Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma 
 2. ( ) “Ele é legal?” é uma boa pergunta para uma árvore de decisão.
 3. ( ) O atendimento automático do telefone usa uma árvore de decisão.
 ### 🧠 Resumo da Aula
-Na **árvore de decisão**, cada vértice é uma **pergunta** de sim ou não, cada galho é uma resposta e cada **folha** é uma **decisão**. Boas perguntas têm resposta clara.
+Na **árvore de decisão**, cada vértice de dentro é uma **pergunta** de sim ou não, cada galho é uma resposta e cada **folha** é uma **decisão**. Boas perguntas têm resposta clara.
 **Palavras-chave:** árvore de decisão · decisão · condição
 
 ## 🧱 Missão 4 – Programar com grafos e árvores
@@ -153,6 +153,8 @@ E a **árvore de decisão** vira **se … senão dentro de se … senão**: a pr
 - **Lista de vizinhos**: para cada lugar, a lista dos lugares ligados a ele.
 - **Vizinho**: lugar ligado diretamente a outro por uma aresta.
 - **Grau**: quantos vizinhos um lugar tem.
+- **Variável**: um espaço com nome que guarda um valor, que pode mudar (exemplo: **tela** guarda verdadeiro ou falso).
+- **Ficha**: um conjunto de dados com nome, dividido em **campos**. Na ficha **rede**, cada campo tem o nome de uma pessoa e guarda a lista de amigos dela.
 ### 🌎 Onde eu uso isso?
 - A **rede social** guarda a lista de amigos de cada pessoa e conta quantos você tem.
 - O **jogo** guarda, de cada sala, para onde dá para ir.

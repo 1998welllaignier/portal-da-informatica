@@ -24,11 +24,11 @@
     ],
     basico: [
       { tipo: "blocos", titulo: "Meu primeiro programa",
-        enunciado: "<p>Monte um programa que mostre na tela, nesta ordem:</p><p><strong>Olá, 7º ano!</strong><br><strong>Eu sei programar!</strong></p><p>Abra a gaveta <strong>📺 Mostrar</strong>, arraste o bloco para a área branca, clique no texto e escreva. Encaixe o segundo bloco embaixo do primeiro.</p>",
+        enunciado: "<p>Monte um programa que mostre na tela, nesta ordem:</p><p><strong>Olá, sétimo ano!</strong><br><strong>Eu sei programar!</strong></p><p>Abra a gaveta <strong>📺 Mostrar</strong>, arraste o bloco para a área branca, clique no texto e escreva. Encaixe o segundo bloco embaixo do primeiro.</p>",
         caixa: ["mostrar", "texto"],
-        esperado: ["Olá, 7º ano!", "Eu sei programar!"],
-        solucao: [["mostrar", "Olá, 7º ano!"], ["mostrar", "Eu sei programar!"]],
-        dicas: ["Os blocos precisam estar encaixados (grudados) um embaixo do outro.", "O computador executa de cima para baixo: o primeiro bloco é o “Olá, 7º ano!”."],
+        esperado: ["Olá, sétimo ano!", "Eu sei programar!"],
+        solucao: [["mostrar", "Olá, sétimo ano!"], ["mostrar", "Eu sei programar!"]],
+        dicas: ["Os blocos precisam estar encaixados (grudados) um embaixo do outro.", "O computador executa de cima para baixo: o primeiro bloco é o “Olá, sétimo ano!”."],
         explicacao: "<strong>Sequência</strong>: dois blocos “mostrar na tela”, um embaixo do outro. O computador executa de cima para baixo." },
 
       { tipo: "blocos", titulo: "Encurte com o repita",
@@ -104,7 +104,7 @@
         inicio: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")], ["mostrar", ["item", v("frutas"), 1]]],
         esperado: ["açaí"],
         solucao: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")], ["mostrar", ["item", v("frutas"), 4]]],
-        dicas: ["No bloco “em lista frutas obter #”, troque o número 1 por 4."],
+        dicas: ["No bloco “na lista frutas obter nº”, troque o número 1 por 4."],
         explicacao: "As posições começam no 1: maçã (1), uva (2), caju (3), açaí (4)." }
     ],
     basico: [
@@ -125,8 +125,8 @@
         inicio: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")]],
         esperado: ["caju", "4"], exige: ["lista"],
         solucao: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")], ["mostrar", ["item", v("frutas"), 3]], ["mostrar", ["tamanho", v("frutas")]]],
-        dicas: ["Gaveta 📝 Listas: “em lista … obter # …” pega um item; “tamanho de …” conta os itens.", "Dentro deles, coloque a variável frutas (gaveta 📦 Variáveis)."],
-        explicacao: "“em lista frutas obter # 3” → caju. “tamanho de frutas” → 4." },
+        dicas: ["Gaveta 📝 Listas: “na lista … obter nº …” pega um item; “tamanho de …” conta os itens.", "Dentro deles, coloque a variável frutas (gaveta 📦 Variáveis)."],
+        explicacao: "“na lista frutas obter nº 3” → caju. “tamanho de frutas” → 4." },
 
       { tipo: "blocos", titulo: "Percorra a lista com o para cada",
         enunciado: "<p>Mostre todas as frutas, uma por linha, usando o bloco <strong>👉 para cada item … na lista</strong> (só um bloco “mostrar”!).</p>",
@@ -134,13 +134,13 @@
         inicio: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")]],
         esperado: ["maçã", "uva", "caju", "açaí"], exige: ["paracada"],
         solucao: [["definir", "frutas", L("maçã", "uva", "caju", "açaí")], ["paracada", "f", v("frutas"), [["mostrar", v("f")]]]],
-        dicas: ["No “para cada item j na lista …”, coloque a variável frutas.", "Dentro dele: mostrar na tela a variável do item (o j)."],
-        explicacao: "O para cada repete uma vez para cada item: na 1ª volta j = maçã, na 2ª j = uva, e assim por diante." },
+        dicas: ["No “para cada item i na lista …”, coloque a variável frutas.", "Dentro dele: mostrar na tela a variável do item (o i)."],
+        explicacao: "O para cada repete uma vez para cada item: na 1ª volta i = maçã, na 2ª i = uva, e assim por diante." },
 
       { tipo: "escolha", titulo: "Lista: confira",
         perguntas: [
           { p: "Por que usar uma lista em vez de 19 variáveis?", opcoes: ["Uma variável só guarda todos os itens, em ordem", "Porque lista é mais bonita", "Porque o computador não aceita variáveis"], certo: 0, why: "A lista junta vários itens numa variável só." },
-          { p: "Lista com 4 itens. Pedir o item da posição 5:", opcoes: ["Dá problema: a posição não existe", "Mostra o item 1", "Cria um item novo"], certo: 0, why: "Só existem as posições 1 a 4." },
+          { p: "Lista com 4 itens. Pedir o item da posição 5:", opcoes: ["Dá problema: a posição não existe", "Mostra o item 1", "Cria um item novo"], certo: 0, why: "Só existem as posições 1 a 4. A tela mostra undefined (“indefinido”, em inglês)." },
           { p: "O para cada é bom porque:", opcoes: ["Percorre a lista toda sem eu precisar saber quantos itens ela tem", "Apaga a lista", "Só mostra o primeiro item"], certo: 0, why: "Se a lista crescer, ele percorre os novos itens também." }],
         explicacao: "Lista = vários itens numa variável. Posição que não existe dá problema. O para cada percorre todos, do primeiro ao último." }
     ],
@@ -198,23 +198,23 @@
         explicacao: "Lista: vários itens parecidos, achados pela posição. Registro: várias informações diferentes de uma coisa, achadas pelo nome do campo." },
 
       { tipo: "tabela", titulo: "Campos e valores do contato", robo: {"paineis": ["🗂️ Outra ficha: um livro"], "passos": [{"fala": "Olha uma ficha <b>diferente</b>. Cada linha tem um <b>campo</b> (o nome da informação) e um <b>valor</b> (o que está guardado):", "painel": 0, "linha": "título = Receitas da Vovó"}, {"fala": "", "painel": 0, "linha": "páginas = 40", "espera": 700}, {"fala": "", "painel": 0, "linha": "ano = 2025", "espera": 900}, {"fala": "O valor do campo páginas é <b>40</b>. E a ficha tem <b>3 campos</b>: título, páginas e ano.", "painel": 0, "linha": "páginas → 40 · 3 campos", "marca": true, "espera": 2600}], "fim": "Agora é a sua vez: leia a ficha do contato! 💪"},
-        enunciado: "<p>Ficha do contato: <strong>nome</strong> = Davi · <strong>telefone</strong> = 94 98888-1234 · <strong>aniversário</strong> = 10/05</p>",
+        enunciado: "<p>Ficha do contato: <strong>nome</strong> = Davi · <strong>telefone</strong> = (94) 0000-0000 · <strong>aniversário</strong> = 10/05</p>",
         colunas: ["Pergunta", "Resposta"],
         linhas: [
           ["Qual é o valor do campo nome?", { r: "Davi" }],
           ["Qual campo tem o valor 10/05?", { r: ["aniversário", "aniversario"] }],
           ["Quantos campos tem essa ficha?", { r: "3", tipo: "num" }]],
-        explicacao: "Cada campo tem nome (à esquerda) e valor (à direita): nome = Davi, telefone = 94 98888-1234, aniversário = 10/05. São 3 campos." },
+        explicacao: "Cada campo tem nome (à esquerda) e valor (à direita): nome = Davi, telefone = (94) 0000-0000, aniversário = 10/05. São 3 campos." },
 
       { tipo: "blocos", titulo: "Complete a ficha do aluno",
-        enunciado: "<p>A ficha <strong>aluno</strong> já tem nome e idade. Acrescente o campo <strong>turma</strong> com o valor <strong>7º A</strong> e mostre os três campos, um por linha:</p><p><strong>Ana</strong><br><strong>12</strong><br><strong>7º A</strong></p>",
+        enunciado: "<p>A ficha <strong>aluno</strong> já tem nome e idade. Acrescente o campo <strong>turma</strong> com o valor <strong>7A</strong> e mostre os três campos, um por linha:</p><p><strong>Ana</strong><br><strong>12</strong><br><strong>7A</strong></p>",
         caixa: ["mostrar", "ficha", "variavel", "texto", "numero"],
         inicio: [["definir", "aluno", ["ficha"]], ["ficha_por", "aluno", "nome", "Ana"], ["ficha_por", "aluno", "idade", 12]],
-        esperado: ["Ana", "12", "7º A"], exige: ["ficha"],
-        solucao: [["definir", "aluno", ["ficha"]], ["ficha_por", "aluno", "nome", "Ana"], ["ficha_por", "aluno", "idade", 12], ["ficha_por", "aluno", "turma", "7º A"],
+        esperado: ["Ana", "12", "7A"], exige: ["ficha"],
+        solucao: [["definir", "aluno", ["ficha"]], ["ficha_por", "aluno", "nome", "Ana"], ["ficha_por", "aluno", "idade", 12], ["ficha_por", "aluno", "turma", "7A"],
           ["mostrar", ["campo", v("aluno"), "nome"]], ["mostrar", ["campo", v("aluno"), "idade"]], ["mostrar", ["campo", v("aluno"), "turma"]]],
         dicas: ["Use “na ficha aluno o campo … vale …” e escreva turma no lugar do nome do campo.", "Para mostrar um campo: “mostrar na tela” + “campo … da ficha” + a variável aluno."],
-        explicacao: "Escrever: na ficha aluno o campo turma vale “7º A”. Ler: campo nome da ficha aluno → Ana (e o mesmo para idade e turma)." },
+        explicacao: "Escrever: na ficha aluno o campo turma vale “7A”. Ler: campo nome da ficha aluno → Ana (e o mesmo para idade e turma)." },
 
       { tipo: "escolha", titulo: "Registro: confira",
         perguntas: [
@@ -232,7 +232,7 @@
         solucao: [["definir", "heroi", ["ficha"]], ["ficha_por", "heroi", "nome", "Raio"], ["ficha_por", "heroi", "vida", 3],
           ["ficha_por", "heroi", "vida", ["-", ["campo", v("heroi"), "vida"], 1]],
           ["mostrar", ["juntar", ["campo", v("heroi"), "nome"], " tem ", ["campo", v("heroi"), "vida"], " vidas"]]],
-        dicas: ["Nova vida = campo vida da ficha heroi − 1 (gaveta ➕ Contas).", "Para a frase, use “criar texto com” com 4 pedaços: o nome, “ tem ”, a vida e “ vidas”."],
+        dicas: ["Nova vida = campo vida da ficha heroi − 1 (gaveta ➕ Contas).", "Para a frase, use “criar texto com” com 4 pedaços (use a ⚙️ engrenagem para ter 4 pedaços): o nome, “ tem ”, a vida e “ vidas”."],
         explicacao: "na ficha heroi o campo vida vale (campo vida da ficha heroi − 1) → 3 − 1 = 2. Os jogos guardam assim a vida de cada personagem." }
     ],
     turbo: [
@@ -363,7 +363,7 @@
           { p: "Criar blocos próprios ajuda o trabalho em equipe porque:", opcoes: ["Cada colega pode criar um bloco", "Ninguém precisa trabalhar", "O computador faz sozinho"], certo: 0, why: "Decompor permite dividir o trabalho." }],
         explicacao: "Bloco próprio: escrito uma vez, chamado quando precisar, consertado num lugar só, e permite dividir o trabalho." },
 
-      { tipo: "blocos", titulo: "Crie o bloco e chame duas vezes",
+      { tipo: "blocos", titulo: "Chame o bloco refrão duas vezes",
         enunciado: "<p>O bloco <strong>refrão</strong> já existe, mas ninguém o chama. Complete para mostrar:</p><p><strong>verso 1 · la la la · verso 2 · la la la</strong> (um por linha)</p><p>Na gaveta 🧩 Meus blocos aparece o bloco <strong>refrão</strong> para chamar.</p>",
         caixa: ["mostrar", "texto", "funcao"],
         inicio: [["funcao", "refrão", [["mostrar", "la la la"]]], ["mostrar", "verso 1"], ["mostrar", "verso 2"]],
@@ -506,13 +506,13 @@
     ],
     turbo: [
       { tipo: "blocos", titulo: "Três bugs: o contador de aprovados",
-        enunciado: "<p>Notas: 8, 4 e 6. Devia mostrar <strong>Aprovados: 2</strong> (uma linha só). Tem <strong>três</strong> erros!</p>",
+        enunciado: "<p>Notas: 8, 4, 6 e 9. Devia mostrar <strong>Aprovados: 3</strong> (uma linha só). Tem <strong>três</strong> erros!</p>",
         caixa: ["mostrar", "texto", "numero", "variavel", "lista", "paracada", "se", "comparar"],
-        inicio: [["definir", "notas", L(8, 4, 6)], ["definir", "aprovados", 1], ["paracada", "n", v("notas"), [["se", ["<", v("n"), 5], [["mudar", "aprovados", 1]]], ["mostrar", ["juntar", "Aprovados: ", v("aprovados")]]]]],
-        esperado: ["Aprovados: 2"],
-        solucao: [["definir", "notas", L(8, 4, 6)], ["definir", "aprovados", 0], ["paracada", "n", v("notas"), [["se", [">=", v("n"), 5], [["mudar", "aprovados", 1]]]]], ["mostrar", ["juntar", "Aprovados: ", v("aprovados")]]],
-        dicas: ["Erro 1: um contador começa em 0.", "Erro 2: aprovado é nota ≥ 5, não < 5.", "Erro 3: o mostrar está dentro do para cada; tire para baixo dele."],
-        explicacao: "Valor inicial errado (1 → 0), condição trocada (< 5 → ≥ 5) e bloco no lugar errado (mostrar fora do para cada)." }
+        inicio: [["definir", "notas", L(8, 4, 6, 9)], ["definir", "aprovados", 1], ["paracada", "n", v("notas"), [["se", ["<", v("n"), 5], [["mudar", "aprovados", 1]]], ["mostrar", ["juntar", "Aprovados: ", v("aprovados")]]]]],
+        esperado: ["Aprovados: 3"],
+        solucao: [["definir", "notas", L(8, 4, 6, 9)], ["definir", "aprovados", 0], ["paracada", "n", v("notas"), [["se", [">=", v("n"), 5], [["mudar", "aprovados", 1]]]]], ["mostrar", ["juntar", "Aprovados: ", v("aprovados")]]],
+        dicas: ["Erro 1: o total começa em 0, como na soma dos preços da Missão 2.", "Erro 2: aprovado é nota ≥ 5, não < 5.", "Erro 3: o mostrar está dentro do para cada; tire para baixo dele."],
+        explicacao: "Valor inicial errado (1 → 0), condição trocada (< 5 → ≥ 5) e bloco no lugar errado (o mostrar estava dentro do para cada; o certo é embaixo, fora dele)." }
     ],
     vf: [
       { v: true, why: "Item errado = posição errada." },
@@ -557,7 +557,7 @@
         esperado: ["3"], exige: ["repita", "se"],
         solucao: [["definir", "gabarito", L("B", "A", "D", "C")], ["definir", "respostas", L("B", "C", "D", "C")], ["definir", "acertos", 0], ["definir", "i", 1],
           ["repita", 4, [["se", ["=", ["item", v("gabarito"), v("i")], ["item", v("respostas"), v("i")]], [["mudar", "acertos", 1]]], ["mudar", "i", 1]]], ["mostrar", v("acertos")]],
-        dicas: ["No “em lista … obter #”, coloque a variável i no lugar do número.", "O “alterar i por 1” fica dentro do repita, mas fora do se (a posição avança sempre).", "O mostrar fica no fim, fora do repita."],
+        dicas: ["No “na lista … obter nº”, coloque a variável i no lugar do número.", "O “alterar i por 1” fica dentro do repita, mas fora do se (a posição avança sempre).", "O mostrar fica no fim, fora do repita."],
         explicacao: "Repetição + seleção + contador: a cada volta compara a posição i das duas listas; se forem iguais, soma 1 em acertos; depois i avança." }
     ],
     desafio: [
@@ -677,8 +677,8 @@
     { tipo: "escolha", de: "m2", titulo: "M2 · Listas no programa", perguntas: [{"p": "Lista frutas = maçã, uva, caju, açaí. O tamanho é:", "opcoes": ["4", "3", "5"], "certo": 0}, {"p": "Qual bloco passa por todos os itens da lista, um de cada vez?", "opcoes": ["tamanho de", "para cada item … na lista", "mostrar na tela"], "certo": 1}, {"p": "Pedir o item nº 5 de uma lista com 4 itens:", "opcoes": ["Mostra o 1º item", "Mostra o tamanho", "Dá problema: a posição não existe"], "certo": 2}],
       explicacao: "Lista frutas = maçã, uva, caju, açaí. O tamanho é: → <strong>4</strong> · Qual bloco passa por todos os itens da lista, um de cada vez? → <strong>para cada item … na lista</strong> · Pedir o item nº 5 de uma lista com 4 itens: → <strong>Dá problema: a posição não existe</strong>" },
     pega("m2"),
-    { tipo: "escolha", de: "m3", titulo: "M3 · Registros", perguntas: [{"p": "Os dados de um aluno (nome, idade, turma) ficam melhor num:", "opcoes": ["Registro (ficha)", "Repita", "Número só"], "certo": 0}, {"p": "No campo turma = 7º A, o nome do campo é:", "opcoes": ["7º A", "turma", "ficha"], "certo": 1}, {"p": "Uma lista de fichas funciona como:", "opcoes": ["Um bloco repita", "Uma imagem", "Uma tabela"], "certo": 2}],
-      explicacao: "Os dados de um aluno (nome, idade, turma) ficam melhor num: → <strong>Registro (ficha)</strong> · No campo turma = 7º A, o nome do campo é: → <strong>turma</strong> · Uma lista de fichas funciona como: → <strong>Uma tabela</strong>" },
+    { tipo: "escolha", de: "m3", titulo: "M3 · Registros", perguntas: [{"p": "Os dados de um aluno (nome, idade, turma) ficam melhor num:", "opcoes": ["Registro (ficha)", "Repita", "Número só"], "certo": 0}, {"p": "No campo turma = 7A, o nome do campo é:", "opcoes": ["7A", "turma", "ficha"], "certo": 1}, {"p": "Uma lista de fichas funciona como:", "opcoes": ["Um bloco repita", "Uma imagem", "Uma tabela"], "certo": 2}],
+      explicacao: "Os dados de um aluno (nome, idade, turma) ficam melhor num: → <strong>Registro (ficha)</strong> · No campo turma = 7A, o nome do campo é: → <strong>turma</strong> · Uma lista de fichas funciona como: → <strong>Uma tabela</strong>" },
     pega("m3"),
     { tipo: "escolha", de: "m4", titulo: "M4 · Depurar", perguntas: [{"p": "Bug é:", "opcoes": ["Um erro no programa", "Um bloco de repetição", "Um tipo de lista"], "certo": 0}, {"p": "“fim” apareceu 3 vezes, mas devia aparecer 1. O erro provável é:", "opcoes": ["Falta de luz", "O bloco está dentro do repita", "A lista está vazia"], "certo": 1}, {"p": "No método do detetive, depois de rodar eu:", "opcoes": ["Apago tudo", "Desligo o computador", "Comparo com o que devia aparecer"], "certo": 2}],
       explicacao: "Bug é: → <strong>Um erro no programa</strong> · “fim” apareceu 3 vezes, mas devia aparecer 1. O erro provável é: → <strong>O bloco está dentro do repita</strong> · No método do detetive, depois de rodar eu: → <strong>Comparo com o que devia aparecer</strong>" },
@@ -778,7 +778,7 @@
   ];
   mais("m2", "desafio",
     { tipo: "blocos", titulo: "🚌 A fila do ônibus da excursão",
-      enunciado: "<p>A fila do ônibus é uma lista: <b>Ana, Caio, Duda, Léo</b>. A tela deve mostrar:</p><p><b>Primeiro: Ana</b><br><b>Último: Léo</b><br><b>Pessoas na fila: 4</b></p><p>Use <b>em lista … obter #</b> e <b>tamanho de</b>, cada um dentro de um “criar texto com”.</p>",
+      enunciado: "<p>A fila do ônibus é uma lista: <b>Ana, Caio, Duda, Léo</b>. A tela deve mostrar:</p><p><b>Primeiro: Ana</b><br><b>Último: Léo</b><br><b>Pessoas na fila: 4</b></p><p>Use <b>na lista … obter nº</b> e <b>tamanho de</b>, cada um dentro de um “criar texto com”.</p>",
       caixa: ["mostrar", "texto", "numero", "variavel", "lista"],
       inicio: [["definir", "fila", L("Ana", "Caio", "Duda", "Léo")]],
       esperado: ["Primeiro: Ana", "Último: Léo", "Pessoas na fila: 4"], exige: ["lista"],
@@ -866,11 +866,11 @@
     { tipo: "blocos", titulo: "📢 Três bugs no aviso da escola",
       enunciado: "<p>O aviso da escola devia aparecer assim:</p><p><b>Olá, turma!</b><br><b>Amanhã tem Informática</b><br><b>Amanhã tem Informática</b><br><b>Tchau!</b></p><p>Mas o programa tem <b>3 bugs</b>: um de ordem, um de valor e um de número. Ache um de cada vez, conserte e rode de novo depois de cada conserto.</p>",
       caixa: ["mostrar", "texto", "numero", "repita"],
-      inicio: [["mostrar", "Tchau!"], ["mostrar", "Óla, turma!"], ["repita", 3, [["mostrar", "Amanhã tem Informática"]]]],
+      inicio: [["mostrar", "Tchau!"], ["mostrar", "Olá, trma!"], ["repita", 3, [["mostrar", "Amanhã tem Informática"]]]],
       esperado: ["Olá, turma!", "Amanhã tem Informática", "Amanhã tem Informática", "Tchau!"], exige: ["repita"],
       solucao: [["mostrar", "Olá, turma!"], ["repita", 2, [["mostrar", "Amanhã tem Informática"]]], ["mostrar", "Tchau!"]],
-      dicas: ["Bug de ordem: o “Tchau!” tem que ser o último bloco.", "Bug de valor: confira a escrita do “Olá” (o acento fica no a).", "Bug de número: quantas vezes o aviso deve aparecer?"],
-      explicacao: "Ordem trocada (Tchau! no começo), valor errado (Óla) e número errado (repita 3). Consertando um de cada vez e testando, você sabe exatamente o que cada mudança resolveu." });
+      dicas: ["Bug de ordem: o “Tchau!” tem que ser o último bloco.", "Bug de valor: confira letra por letra a palavra “turma”.", "Bug de número: quantas vezes o aviso deve aparecer?"],
+      explicacao: "Ordem trocada (Tchau! no começo), valor errado (trma) e número errado (repita 3). Consertando um de cada vez e testando, você sabe exatamente o que cada mudança resolveu." });
 
   /* ---------- M5 · decompor e reaproveitar ---------- */
   A.m5.gancho = { html: "<p>🎉 A professora disse: “A turma vai organizar a festa de fim de ano. Organizem tudo!”. Todo mundo ficou perdido, falando ao mesmo tempo.</p><p>🤔 Por onde começar um problema tão grande? E se uma tarefa (como arrumar as cadeiras) se repete várias vezes, é preciso explicar tudo de novo toda vez?</p>" };
@@ -880,14 +880,14 @@
       caixa: ["mostrar", "texto", "funcao"],
       esperado: ["corrida", "braços para cima", "toca o pé", "polichinelos", "braços para cima", "toca o pé"], exige: ["funcao"],
       solucao: [["funcao", "alongar", [["mostrar", "braços para cima"], ["mostrar", "toca o pé"]]], ["mostrar", "corrida"], ["chamar", "alongar"], ["mostrar", "polichinelos"], ["chamar", "alongar"]],
-      dicas: ["Pegue o “para fazer algo” na gaveta 🧩 Meus blocos e troque o nome para alongar.", "Coloque os dois “mostrar” do alongamento dentro dele. Depois o bloco “alongar” aparece na gaveta para ser chamado."],
+      dicas: ["Pegue o “para faça algo” (o bloco roxo da gaveta 🧩 Meus blocos) e troque o nome para alongar.", "Coloque os dois “mostrar” do alongamento dentro dele. Depois o bloco “alongar” aparece na gaveta para ser chamado."],
       explicacao: "O alongamento foi escrito <b>uma vez só</b> e <b>chamado</b> duas vezes. Se o professor mudar o alongamento, muda num lugar só." },
     { tipo: "escolha", titulo: "🛠️ E na vida real, o que você faria?",
       enunciado: "<p>Use o que você aprendeu hoje para responder.</p>",
       perguntas: [
         { p: "No trabalho em grupo, um faz a introdução, outro a pesquisa e outro o cartaz. Isso é…", opcoes: ["Decompor o problema em partes", "Cada um fazer tudo sozinho", "Depurar o trabalho"], certo: 0, why: "Dividir um problema grande em partes menores é <b>decompor</b>." },
         { p: "A música tem o bloco próprio <b>refrão</b>, chamado 3 vezes. O refrão mudou. Onde você conserta?", opcoes: ["Só dentro do bloco refrão, uma vez", "Nos 3 lugares, um por um", "Precisa montar o programa de novo"], certo: 0, why: "Mudou no bloco, <b>vale em todos os lugares</b> onde ele é chamado." },
-        { p: "O botão “compartilhar” aparece igualzinho em muitos aplicativos. Ele é um exemplo de…", opcoes: ["Reaproveitar um bloco pronto", "Repetição sem fim", "Condição trocada"], certo: 0, why: "É um bloco pronto que todo aplicativo <b>reaproveita</b>, sem escrever de novo." }
+        { p: "O botão “compartilhar” aparece igualzinho em muitos aplicativos. Ele é um exemplo de…", opcoes: ["Reaproveitar um bloco pronto", "Repetição sem fim", "Condição trocada"], certo: 0, why: "É um bloco pronto que muitos aplicativos <b>reaproveitam</b>, sem escrever de novo." }
       ] }
   ];
   mais("m5", "desafio",
@@ -896,7 +896,7 @@
       caixa: ["mostrar", "texto", "numero", "repita", "funcao"],
       esperado: ["varre o chão", "varre o chão", "guarda os livros"], exige: ["funcao", "repita"],
       solucao: [["funcao", "varrer", [["mostrar", "varre o chão"]]], ["funcao", "guardar", [["mostrar", "guarda os livros"]]], ["repita", 2, [["chamar", "varrer"]]], ["chamar", "guardar"]],
-      dicas: ["Crie os dois blocos roxos “para fazer algo”, um chamado varrer e outro guardar.", "O programa principal: repita 2 vezes (chamar varrer) e, embaixo, chamar guardar."],
+      dicas: ["Crie os dois blocos roxos “para faça algo”, um chamado varrer e outro guardar.", "O programa principal: repita 2 vezes (chamar varrer) e, embaixo, chamar guardar."],
       explicacao: "Cada parte da faxina virou um bloco com nome: o programa principal fica curto e fácil de ler, quase como uma lista de tarefas." });
   mais("m5", "turbo",
     { tipo: "blocos", titulo: "🎶 A música da festa: refrão dentro do repita",
@@ -932,7 +932,7 @@
       enunciado: "<p>Leia cada frase dita na dupla. Ela segue os combinados ou não?</p>",
       itens: [
         { de: "", t: "Acho que esse bloco vai dentro do repita. Vamos testar?", c: "S", why: "Sugestão com respeito, e testa para conferir." },
-        { de: "", t: "Você é burro, isso tá tudo errado!", c: "N", why: "Ofende o colega. O combinado é falar com respeito." },
+        { de: "", t: "Isso tá tudo errado, deixa que eu faço!", c: "N", why: "Desrespeita o colega e tira a vez dele. O combinado é falar com respeito." },
         { de: "", t: "Testa a sua ideia primeiro, depois a gente testa a minha.", c: "S", why: "Ouve a ideia do outro antes de testar a sua." },
         { de: "", t: "Deu erro por sua culpa.", c: "N", why: "O erro é da dupla, não de um só." },
         { de: "", t: "Deu erro. Vamos rodar de novo e comparar juntos?", c: "S", why: "A dupla procura o erro junta." },
@@ -996,7 +996,7 @@
       esperado: ["Acertos: 2"], exige: ["repita", "se"],
       solucao: [["definir", "gabarito", L("V", "F", "V")], ["definir", "respostas", L("V", "V", "V")], ["definir", "acertos", 0], ["definir", "i", 1],
         ["repita", 3, [["se", ["=", ["item", v("gabarito"), v("i")], ["item", v("respostas"), v("i")]], [["mudar", "acertos", 1]]], ["mudar", "i", 1]]], ["mostrar", ["juntar", "Acertos: ", v("acertos")]]],
-      dicas: ["No “em lista … obter #”, coloque a variável i no lugar do número da posição.", "O “alterar i por 1” fica dentro do repita, mas fora do se.", "O mostrar fica embaixo do repita."],
+      dicas: ["No “na lista … obter nº”, coloque a variável i no lugar do número da posição.", "O “alterar i por 1” fica dentro do repita, mas fora do se.", "O mostrar fica embaixo do repita."],
       explicacao: "Posição 1: V = V ✅; posição 2: F ≠ V ❌; posição 3: V = V ✅. O <b>contador</b> acertos terminou em 2." },
     { tipo: "escolha", titulo: "🛠️ E na vida real, o que você faria?",
       enunciado: "<p>Use o que você aprendeu hoje para responder.</p>",
@@ -1008,16 +1008,16 @@
   ];
   mais("m8", "desafio",
     { tipo: "blocos", titulo: "🎉 O placar dá parabéns",
-      enunciado: "<p>O programa do quiz já conta os acertos (gabarito <b>B, A, D, C</b> e respostas <b>B, C, D, C</b>). Acrescente no fim: <b>se acertos ≥ 3</b>, mostrar <b>Parabéns!</b>; senão, mostrar <b>Estude mais um pouco</b>. A tela deve mostrar:</p><p><b>Acertos: 3</b><br><b>Parabéns!</b></p>",
+      enunciado: "<p>O programa do quiz já conta os acertos (gabarito <b>B, A, D, C</b> e respostas <b>B, C, D, C</b>). Acrescente no fim: <b>se acertos ≥ 3</b>, mostrar <b>Muito bem!</b>; senão, mostrar <b>Estude mais um pouco</b>. A tela deve mostrar:</p><p><b>Acertos: 3</b><br><b>Muito bem!</b></p>",
       caixa: ["mostrar", "texto", "numero", "variavel", "lista", "repita", "se", "comparar"],
       inicio: [["definir", "gabarito", L("B", "A", "D", "C")], ["definir", "respostas", L("B", "C", "D", "C")], ["definir", "acertos", 0], ["definir", "i", 1],
         ["repita", 4, [["se", ["=", ["item", v("gabarito"), v("i")], ["item", v("respostas"), v("i")]], [["mudar", "acertos", 1]]], ["mudar", "i", 1]]], ["mostrar", ["juntar", "Acertos: ", v("acertos")]]],
-      esperado: ["Acertos: 3", "Parabéns!"], exige: ["se"],
+      esperado: ["Acertos: 3", "Muito bem!"], exige: ["se"],
       solucao: [["definir", "gabarito", L("B", "A", "D", "C")], ["definir", "respostas", L("B", "C", "D", "C")], ["definir", "acertos", 0], ["definir", "i", 1],
         ["repita", 4, [["se", ["=", ["item", v("gabarito"), v("i")], ["item", v("respostas"), v("i")]], [["mudar", "acertos", 1]]], ["mudar", "i", 1]]], ["mostrar", ["juntar", "Acertos: ", v("acertos")]],
-        ["se", [">=", v("acertos"), 3], [["mostrar", "Parabéns!"]], [["mostrar", "Estude mais um pouco"]]]],
-      dicas: ["O novo se … senão vai no fim, embaixo do mostrar (fora do repita).", "Use a engrenagem do “se” para ganhar o senão."],
-      explicacao: "Depois de contar, o programa <b>decide</b> a mensagem com uma seleção. É assim que o jogo escolhe entre “Parabéns!” e “Tente de novo”." });
+        ["se", [">=", v("acertos"), 3], [["mostrar", "Muito bem!"]], [["mostrar", "Estude mais um pouco"]]]],
+      dicas: ["O novo se … senão vai no fim, embaixo do mostrar (fora do repita).", "Pegue o segundo bloco da gaveta 🔀 Se (o que já tem senão)."],
+      explicacao: "Depois de contar, o programa <b>decide</b> a mensagem com uma seleção. É assim que o jogo escolhe entre “Muito bem!” e “Estude mais um pouco”." });
   mais("m8", "turbo",
     { tipo: "blocos", titulo: "💯 Cada acerto vale 10 pontos",
       enunciado: "<p>No quiz da gincana, cada acerto vale <b>10 pontos</b>. Gabarito <b>A, B, B, D</b> e respostas <b>A, B, C, D</b>. A tela deve mostrar:</p><p><b>Pontos: 30</b></p><p>Monte o programa inteiro: as duas listas, a variável <b>pontos</b> (começa em 0), a variável <b>i</b> (começa em 1) e o repita que confere posição por posição.</p>",

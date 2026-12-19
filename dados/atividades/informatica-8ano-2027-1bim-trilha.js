@@ -161,7 +161,7 @@
     basico: [
       { tipo: "bolha", titulo: "Passo 1 · Trocar ou manter? Ordene 6, 3, 9, 1", lista: [6, 3, 9, 1],
         enunciado: "<p>Olhe os dois vizinhos destacados: se o da esquerda for <strong>maior</strong>, <strong>troque</strong>; senão, <strong>mantenha</strong>.</p>",
-        explicacao: "1ª passada: 3, 6, 1, 9 · 2ª: 3, 1, 6, 9 · 3ª: 1, 3, 6, 9." },
+        explicacao: "1ª passada: 3, 6, 1, 9 · 2ª: 3, 1, 6, 9 · 3ª: 1, 3, 6, 9. Com 4 itens, bastam 3 passadas." },
 
       { tipo: "escolha", titulo: "Passo 2 · Troca ou mantém?",
         perguntas: [
@@ -188,11 +188,12 @@
   m6: {
     pratica: [
       { tipo: "blocos", titulo: "Rode a contagem recursiva",
-        enunciado: "<p>O bloco <strong>contar</strong> chama a si mesmo. Aperte <strong>▶️ Rodar o programa</strong>.</p>",
+        enunciado: "<p>O bloco <strong>contar</strong> chama a si mesmo. Aperte <strong>▶️ Rodar o programa</strong> e veja: 3, 2, 1, Fogo! Depois mude o “definir n para 3” para <strong>4</strong> e rode de novo.</p>",
         caixa: ["mostrar", "texto", "numero", "variavel", "se", "comparar", "funcao"],
         inicio: [["funcao", "contar", [["se", ["=", v("n"), 0], [["mostrar", "Fogo!"]], [["mostrar", v("n")], ["mudar", "n", -1], ["chamar", "contar"]]]]], ["definir", "n", 3], ["chamar", "contar"]],
-        esperado: ["3", "2", "1", "Fogo!"],
-        solucao: [["funcao", "contar", [["se", ["=", v("n"), 0], [["mostrar", "Fogo!"]], [["mostrar", v("n")], ["mudar", "n", -1], ["chamar", "contar"]]]]], ["definir", "n", 3], ["chamar", "contar"]],
+        esperado: ["4", "3", "2", "1", "Fogo!"],
+        solucao: [["funcao", "contar", [["se", ["=", v("n"), 0], [["mostrar", "Fogo!"]], [["mostrar", v("n")], ["mudar", "n", -1], ["chamar", "contar"]]]]], ["definir", "n", 4], ["chamar", "contar"]],
+        dicas: ["Só troque o 3 por 4 no bloco “definir n para”."],
         explicacao: "Caso base: n = 0 → “Fogo!”. Passo recursivo: mostra n, diminui 1 e chama contar de novo." }
     ],
     basico: [
@@ -361,7 +362,7 @@
   const A = PORTAL.atividades["informatica-8ano-2027-1bim-trilha"]; if (!A) return;
   const v = n => ({ v: n });
   /* ❓ o mesmo gancho da apostila da turma */
-  const GANCHO = {"m1":{"html":"<p>📲 No grupo da turma já são <b>200 mensagens</b>. Elas aparecem uma embaixo da outra: a mais antiga em cima, a mais nova embaixo.</p><p>🤔 Como o aplicativo guarda tantas mensagens <b>em ordem</b>? Será que ele cria 200 variáveis diferentes?</p>"},"m2":{"html":"<p>🛒 A Júlia colocou 5 produtos no carrinho da loja on-line, apagou um e depois apertou <b>“tocar a seguir”</b> numa música da playlist.</p><p>🤔 O que acontece com os <b>outros itens</b> quando um sai da lista ou entra no meio dela? Quem muda de lugar?</p>"},"m3":{"html":"<p>📷 O Teo quer mostrar para a avó a foto do gol que ele fez. A galeria do celular tem <b>500 fotos</b>, fora de ordem.</p><p>🤔 Como ele pode procurar? Quantas fotos ele vai precisar olhar se a do gol for a <b>última</b>?</p>"},"m4":{"html":"<p>🎯 No jogo “adivinhe o número de 1 a 100”, a Bia chuta 1, 2, 3, 4… e já gastou 30 chutes. O Leo ganha sempre com no máximo <b>7 chutes</b>.</p><p>🤔 Qual é o truque do Leo? E por que o truque <b>só funciona</b> se os números estiverem em ordem?</p>"},"m5":{"html":"<p>📸 Na foto da turma, o fotógrafo pediu: “do mais baixo para o mais alto!”. Ninguém sabia por onde começar, e virou uma bagunça.</p><p>🤔 Existe um jeito simples, com regras, para arrumar a fila só trocando <b>vizinhos</b> de lugar?</p>"},"m6":{"html":"<p>🎎 A vó da Duda trouxe uma <b>matrioska</b> de presente. A Duda abriu a boneca e… tinha outra igual dentro, menor. Abriu de novo, e de novo…</p><p>🤔 Quando ela vai parar de abrir? E o que essa boneca tem a ver com o jeito de o computador contar as pastas dentro de pastas?</p>"},"m7":{"html":"<p>⚽ No recreio, os capitães escolhem os times: primeiro o melhor jogador, depois o melhor <b>do que sobrou</b>, e assim por diante.</p><p>🤔 Dá para ordenar uma lista de números do mesmo jeito? Quantas <b>trocas</b> isso precisa, comparado com a bolha?</p>"},"m8":{"html":"<p>🥦 No almoço, o Gui reparou: cada pedacinho do brócolis parece um <b>brócolis pequeno</b>. E cada folhinha da samambaia do quintal parece uma <b>samambaia</b> inteira.</p><p>🤔 Por que a natureza repete a mesma forma em tamanhos menores? E como os jogos usam isso para desenhar montanhas e árvores?</p>"}};
+  const GANCHO = {"m1":{"html":"<p>📲 No grupo da turma já são <b>200 mensagens</b>. Elas aparecem uma embaixo da outra: a mais antiga em cima, a mais nova embaixo.</p><p>🤔 Como o aplicativo guarda tantas mensagens <b>em ordem</b>? Será que ele cria 200 variáveis diferentes?</p>"},"m2":{"html":"<p>🛒 A Júlia colocou 5 produtos no carrinho da loja on-line, apagou um e depois apertou <b>“tocar a seguir”</b> numa música da playlist.</p><p>🤔 O que acontece com os <b>outros itens</b> quando um sai da lista? Quem muda de lugar?</p>"},"m3":{"html":"<p>📷 O Téo quer mostrar para a avó a foto do gol que ele fez. A galeria do celular tem <b>500 fotos</b>, fora de ordem.</p><p>🤔 Como ele pode procurar? Quantas fotos ele vai precisar olhar se a do gol for a <b>última</b>?</p>"},"m4":{"html":"<p>🎯 No jogo “adivinhe o número de 1 a 100”, a Bia chuta 1, 2, 3, 4… e já gastou 30 chutes. O Léo ganha sempre com no máximo <b>7 chutes</b>.</p><p>🤔 Qual é o truque do Léo? E por que o truque <b>só funciona</b> se os números estiverem em ordem?</p>"},"m5":{"html":"<p>📸 Na foto da turma, o fotógrafo pediu: “do mais baixo para o mais alto!”. Ninguém sabia por onde começar, e virou uma bagunça.</p><p>🤔 Existe um jeito simples, com regras, para arrumar a fila só trocando <b>vizinhos</b> de lugar?</p>"},"m6":{"html":"<p>🎎 A vó da Duda trouxe uma <b>matrioska</b> de presente. A Duda abriu a boneca e… tinha outra igual dentro, menor. Abriu de novo, e de novo…</p><p>🤔 Quando ela vai parar de abrir? E o que essa boneca tem a ver com o jeito de o computador contar as pastas dentro de pastas?</p>"},"m7":{"html":"<p>⚽ No recreio, os capitães escolhem os times: primeiro o melhor jogador, depois o melhor <b>do que sobrou</b>, e assim por diante.</p><p>🤔 Dá para ordenar uma lista de números do mesmo jeito? Quantas <b>trocas</b> isso precisa, comparado com a bolha?</p>"},"m8":{"html":"<p>🥦 No almoço, o Gui reparou: cada pedacinho do brócolis parece um <b>brócolis pequeno</b>. E cada folhinha da samambaia do quintal parece uma <b>samambaia</b> inteira.</p><p>🤔 Por que a natureza repete a mesma forma em tamanhos menores? E como os jogos usam isso para desenhar montanhas e árvores?</p>"}};
   Object.keys(GANCHO).forEach(m => { A[m].gancho = GANCHO[m]; });
   const perg = (titulo, ...ps) => ({ tipo: "escolha", titulo, enunciado: "<p>Use o que você aprendeu hoje. Leia com calma. 😉</p>", perguntas: ps.map(x => ({ p: x[0], opcoes: x[1], certo: 0, why: x[2] })) });
   const VIDA = (...ps) => perg("🛠️ E na vida real?", ...ps);
@@ -439,8 +440,8 @@
       ["Escolher os times (o melhor, depois o melhor do que sobrou) lembra…", ["A seleção", "A bolha"], "É a mesma ideia da <b>seleção</b>."])
   ];
   A.m8.aplicar = [
-    { tipo: "blocos", titulo: "🛠️ Na vida real: as montanhas fractais do jogo",
-      enunciado: "<p>O jogo desenha montanhas com o triângulo de Sierpinski: a cada nível, os triângulos <b>multiplicam por 3</b>. O programa está mostrando só 2 níveis: troque o número do <b>repita</b> para <b>4</b> e rode. A tela deve mostrar:</p><p><b>Nível 1: 3</b><br><b>Nível 2: 9</b><br><b>Nível 3: 27</b><br><b>Nível 4: 81</b></p>",
+    { tipo: "blocos", titulo: "🛠️ Na vida real: o triângulo de Sierpinski no computador",
+      enunciado: "<p>O programa desenha o triângulo de Sierpinski: a cada nível, os triângulos <b>multiplicam por 3</b>. O programa está mostrando só 2 níveis: troque o número do <b>repita</b> para <b>4</b> e rode. A tela deve mostrar:</p><p><b>Nível 1: 3</b><br><b>Nível 2: 9</b><br><b>Nível 3: 27</b><br><b>Nível 4: 81</b></p>",
       caixa: ["mostrar", "texto", "numero", "conta", "variavel", "repita"],
       inicio: [["definir", "t", 1], ["definir", "nivel", 1], ["repita", 2, [["definir", "t", ["*", v("t"), 3]], ["mostrar", ["juntar", "Nível ", v("nivel"), ": ", v("t")]], ["mudar", "nivel", 1]]]],
       esperado: ["Nível 1: 3", "Nível 2: 9", "Nível 3: 27", "Nível 4: 81"],

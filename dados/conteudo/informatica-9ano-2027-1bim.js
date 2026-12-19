@@ -382,11 +382,15 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
       ],
       [
        "<strong>Não tem voltas</strong> (ciclos)",
-       "Não dá para sair de um vértice e voltar a ele sem repetir caminho"
+       "Não dá para sair de um vértice e voltar a ele sem passar de novo pela mesma aresta"
       ],
       [
        "De um vértice a outro existe <strong>um único caminho</strong>",
        "Da raiz até mapa.png só existe um caminho: Documentos › Escola › mapa.png"
+      ],
+      [
+       "Arestas = vértices − 1",
+       "Cada vértice, menos a raiz, tem <strong>uma</strong> aresta que o liga ao pai: 6 vértices → 5 arestas"
       ]
      ]
     },
@@ -424,7 +428,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
     {
      "termo": "Ciclo",
      "rotulo": "<strong>Ciclo</strong>",
-     "def": "caminho que sai de um vértice e volta a ele. Árvores não têm ciclos."
+     "def": "caminho que sai de um vértice e volta a ele <strong>sem passar duas vezes pela mesma aresta</strong>. Árvores não têm ciclos."
     },
     {
      "termo": "Hierarquia",
@@ -476,7 +480,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Já jogou <strong>“adivinhe o objeto”</strong> com perguntas de sim ou não? Isso é uma <strong>árvore de decisão</strong>: cada <strong>vértice</strong> é uma <strong>pergunta</strong>, cada <strong>galho</strong> é uma <strong>resposta</strong> (sim ou não) e cada <strong>folha</strong> é uma <strong>decisão</strong> final."
+     "h": "Já jogou <strong>“adivinhe o objeto”</strong> com perguntas de sim ou não? Isso é uma <strong>árvore de decisão</strong>: cada <strong>vértice</strong> de dentro é uma <strong>pergunta</strong>, cada <strong>galho</strong> é uma <strong>resposta</strong> (sim ou não) e cada <strong>folha</strong> é uma <strong>decisão</strong> final."
     },
     {
      "t": "p",
@@ -536,8 +540,8 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
        "2"
       ],
       [
-       "Com perguntas de sim/não, cada nível a mais <strong>dobra</strong> as folhas",
-       "1 pergunta → 2 folhas; 2 → 4; 3 → 8"
+       "Com perguntas de sim ou não, cada nível a mais pode, <strong>no máximo</strong>, dobrar as folhas",
+       "1 pergunta → até 2 folhas; 2 → até 4; 3 → até 8"
       ]
      ]
     },
@@ -550,7 +554,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
     {
      "termo": "Árvore de decisão",
      "rotulo": "<strong>Árvore de decisão</strong>",
-     "def": "árvore em que cada vértice é uma pergunta, cada galho é uma resposta e cada folha é uma decisão."
+     "def": "árvore em que cada vértice de dentro é uma pergunta, cada galho é uma resposta e cada folha é uma decisão."
     },
     {
      "termo": "Decisão",
@@ -564,13 +568,13 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
     },
     {
      "termo": "Profundidade",
-     "rotulo": "<strong>Profundidade</strong>",
-     "def": "o número máximo de perguntas da raiz até uma folha."
+     "rotulo": "<strong>Profundidade</strong> (da árvore)",
+     "def": "o maior nível de uma folha, ou seja, o número máximo de perguntas da raiz até uma folha."
     },
     {
      "termo": "IA",
      "rotulo": "<strong>IA</strong> (Inteligência Artificial)",
-     "def": "programas que aprendem a decidir; muitos usam árvores de decisão montadas a partir de exemplos."
+     "def": "programas que aprendem a decidir; alguns usam árvores de decisão montadas a partir de exemplos."
     }
    ],
    "ondeUso": {
@@ -590,7 +594,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
     "O atendimento automático do telefone usa uma árvore de decisão."
    ],
    "resumo": {
-    "texto": "Na **árvore de decisão**, cada vértice é uma **pergunta** de sim ou não (condição), cada galho é uma **resposta** e cada **folha** é uma **decisão**. Começamos na raiz e seguimos os galhos. A **profundidade** é o máximo de perguntas até decidir; com sim/não, cada pergunta a mais **dobra** as opções (1 → 2, 2 → 4, 3 → 8). Boas perguntas têm resposta clara. Usos: atendimento automático, triagem, IA.",
+    "texto": "Na **árvore de decisão**, cada vértice de dentro é uma **pergunta** de sim ou não (condição), cada galho é uma **resposta** e cada **folha** é uma **decisão**. Começamos na raiz e seguimos os galhos. A **profundidade** é o máximo de perguntas até decidir; com sim/não, cada pergunta a mais pode, no máximo, dobrar as opções (1 → 2, 2 → 4, 3 → 8). Boas perguntas têm resposta clara. Usos: atendimento automático, triagem, IA.",
     "chaves": [
      "árvore de decisão",
      "decisão",
@@ -707,6 +711,26 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim", {
      "termo": "Se aninhado",
      "rotulo": "<strong>Se aninhado</strong>",
      "def": "um bloco se colocado dentro de outro se, como os galhos de uma árvore."
+    },
+    {
+     "termo": "Variável",
+     "rotulo": "<strong>Variável</strong>",
+     "def": "um espaço com nome na memória do computador que guarda um valor, e esse valor pode mudar. Exemplo: a variável <strong>tela</strong> guarda verdadeiro ou falso."
+    },
+    {
+     "termo": "Ficha",
+     "rotulo": "<strong>Ficha</strong>",
+     "def": "um conjunto de dados com nome, dividido em <strong>campos</strong> (como uma ficha de cadastro: nome, idade…). Aqui, cada campo da ficha vizinhos tem o nome de um lugar."
+    },
+    {
+     "termo": "Lista",
+     "rotulo": "<strong>Lista</strong>",
+     "def": "vários itens guardados em ordem, com um nome só."
+    },
+    {
+     "termo": "Verdadeiro / falso",
+     "rotulo": "<strong>Verdadeiro / falso</strong>",
+     "def": "as duas respostas possíveis de uma pergunta de sim ou não no programa."
     }
    ],
    "ondeUso": {

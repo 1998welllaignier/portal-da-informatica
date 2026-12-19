@@ -49,17 +49,17 @@
           { p: "Guardar o nome de 19 alunos fica melhor em:", opcoes: ["Uma lista com 19 itens", "19 variáveis separadas", "Uma variável com um nome só"], certo: 0, why: "Com lista, percorremos com uma repetição e inserimos novos alunos." },
           { p: "Percorrer a lista é:", opcoes: ["Passar por todos os itens, do primeiro ao último", "Olhar só o primeiro item", "Apagar a lista"], certo: 0 },
           { p: "Outro nome para a posição de um item é:", opcoes: ["Índice", "Tamanho", "Item"], certo: 0 },
-          { p: "Lista, vetor e array são:", opcoes: ["Nomes para a mesma estrutura de dados", "Três tipos de computador", "Programas diferentes"], certo: 0, why: "Array (inglês) = fileira arrumada." }],
+          { p: "Lista, vetor e array são:", opcoes: ["Nomes para a mesma estrutura de dados", "Três tipos de computador", "Programas diferentes"], certo: 0, why: "Array (do inglês, “arranjo”): itens arrumados em fileira." }],
         explicacao: "Lista (vetor, array) guarda vários itens com um nome só; posição = índice; percorrer = passar por todos." },
 
       { tipo: "blocos", titulo: "No editor: mostre itens da lista",
-        enunciado: "<p>A lista <strong>notas</strong> (7, 9, 4, 10, 6, 8) já está criada. Mostre na tela:</p><p><strong>9</strong> (o item da posição 2)<br><strong>6</strong> (o tamanho da lista)</p><p>Gaveta 📝 Listas: “em lista … obter #” e “tamanho de”. Dentro deles, a variável notas (gaveta 📦 Variáveis).</p>",
+        enunciado: "<p>A lista <strong>notas</strong> (7, 9, 4, 10, 6, 8) já está criada. Mostre na tela:</p><p><strong>9</strong> (o item da posição 2)<br><strong>6</strong> (o tamanho da lista)</p><p>Gaveta 📝 Listas: “na lista … obter nº” e “tamanho de”. Dentro deles, a variável notas (gaveta 📦 Variáveis).</p>",
         caixa: ["mostrar", "numero", "variavel", "lista"],
         inicio: [["definir", "notas", L(7, 9, 4, 10, 6, 8)]],
         esperado: ["9", "6"], exige: ["lista"],
         solucao: [["definir", "notas", L(7, 9, 4, 10, 6, 8)], ["mostrar", ["item", v("notas"), 2]], ["mostrar", ["tamanho", v("notas")]]],
-        dicas: ["Encaixe dois blocos “mostrar na tela”, um embaixo do outro.", "No “em lista … obter #”, troque o número para 2."],
-        explicacao: "“em lista notas obter # 2” → 9. “tamanho de notas” → 6." }
+        dicas: ["Encaixe dois blocos “mostrar na tela”, um embaixo do outro.", "No “na lista … obter nº”, troque o número para 2."],
+        explicacao: "“na lista notas obter nº 2” → 9. “tamanho de notas” → 6." }
     ],
     desafio: [
       { tipo: "classificar", modo: "tabela", titulo: "Lista ordenada ou tanto faz?",
@@ -113,7 +113,7 @@
           { tipo: "pergunta", instr: "Quantos itens o carrinho tem?", r: "3", num: true }],
         explicacao: "Ao remover a capinha (posição 2), o carregador andou para a posição 2. O número no ícone do carrinho é o tamanho: 3." },
 
-      { tipo: "tabela", titulo: "Inserir no meio: todo mundo anda", robo: {"paineis": ["🚶 Outra fila: Léo · Mia"], "passos": [{"fala": "Olha o que acontece quando o Rui entra na <b>posição 1</b> de outra fila:", "painel": 0, "titulo": "Antes: 1 Léo · 2 Mia"}, {"fala": "O Rui ocupa a posição 1, e <b>todo mundo dali para trás anda uma posição</b>:", "painel": 0, "linha": "1 Rui", "marca": true}, {"fala": "", "painel": 0, "linha": "2 Léo", "espera": 700}, {"fala": "", "painel": 0, "linha": "3 Mia", "espera": 2400}], "fim": "Agora é a sua vez: faça a Gabi entrar na fila da tarefa! 💪"},
+      { tipo: "tabela", titulo: "Inserir no começo: todo mundo anda", robo: {"paineis": ["🚶 Outra fila: Léo · Mia"], "passos": [{"fala": "Olha o que acontece quando o Rui entra na <b>posição 1</b> de outra fila:", "painel": 0, "titulo": "Antes: 1 Léo · 2 Mia"}, {"fala": "O Rui ocupa a posição 1, e <b>todo mundo dali para trás anda uma posição</b>:", "painel": 0, "linha": "1 Rui", "marca": true}, {"fala": "", "painel": 0, "linha": "2 Léo", "espera": 700}, {"fala": "", "painel": 0, "linha": "3 Mia", "espera": 2400}], "fim": "Agora é a sua vez: faça a Gabi entrar na fila da tarefa! 💪"},
         enunciado: "<p>FILA = Ana · Caio · Duda. <strong>Gabi</strong> entra na <strong>posição 1</strong>.</p>",
         colunas: ["Pergunta", "Resposta"],
         linhas: [
@@ -251,7 +251,7 @@
     pratica: [
       { tipo: "sim_adivinhe", titulo: "Mão na massa: adivinhe o número de 1 a 100", max: 100, meta: 7,
         enunciado: "<p>O computador pensou num número de 1 a 100. Chute sempre o <strong>meio</strong> do que sobrou: 50, depois 25 ou 75… Consegue em até 7 chutes?</p>",
-        explicacao: "Chutar o meio corta as opções pela metade: 100 → 50 → 25 → 13 → 7 → 4 → 2 → 1. No máximo 7 chutes." }
+        explicacao: "Chutar o meio corta as opções pela metade: 100 → 50 → 25 → 12 → 6 → 3 → 1: são 7 números, no máximo 7 chutes." }
     ],
     basico: [
       { tipo: "busca_binaria", titulo: "Procure o 31 pelo meio",
@@ -282,7 +282,7 @@
         explicacao: "A sequencial pode olhar todos; a binária corta pela metade: 8 → 4, 100 → 7, 1.000 → 10." }
     ],
     desafio: [
-      { tipo: "tabela", titulo: "Escreva os meios", robo: {"paineis": ["🎯 Outra lista: 1 · 3 · 5 · 7 · 9 · 11 · 13 (7 itens), procurando o 11"], "passos": [{"fala": "1ª tentativa: o meio de 1 a 7 é a posição 4:", "painel": 0, "linha": "Posições 1 a 7 → meio = 7"}, {"fala": "11 é maior que 7, então jogo fora a metade da esquerda. Sobram as posições 5 a 7:", "painel": 0, "linha": "Posições 5 a 7 → meio = 11", "marca": true}, {"fala": "Achei o 11 na 2ª tentativa!", "painel": null, "espera": 2400}], "fim": "Agora é a sua vez: ache os meios procurando o 89! 💪"},
+      { tipo: "tabela", titulo: "Escreva os meios", robo: {"paineis": ["🎯 Outra lista: 1 · 3 · 5 · 7 · 9 · 11 · 13 (7 itens), procurando o 11"], "passos": [{"fala": "1ª tentativa: o meio de 1 a 7 é a posição 4:", "painel": 0, "linha": "Posições 1 a 7 → meio = posição 4 → 7"}, {"fala": "11 é maior que 7, então jogo fora a metade da esquerda. Sobram as posições 5 a 7:", "painel": 0, "linha": "Posições 5 a 7 → meio = posição 6 → 11", "marca": true}, {"fala": "Achei o 11 na 2ª tentativa!", "painel": null, "espera": 2400}], "fim": "Agora é a sua vez: ache os meios procurando o 89! 💪"},
         enunciado: "<p>LISTA = 2 · 5 · 8 · 13 · 21 · 34 · 55 · 89 · 144 (9 itens). Procurando o <strong>89</strong> com busca binária. Meio = posição do meio da parte que sobrou (com número par de itens, a da esquerda).</p>",
         colunas: ["Tentativa", "Parte que sobrou (posições)", "Item do meio"],
         linhas: [
@@ -293,10 +293,10 @@
     ],
     turbo: [
       { tipo: "tabela", titulo: "Listas enormes", robo: {"paineis": ["✂️ Outro tamanho: 8 itens"], "passos": [{"fala": "A cada comparação a lista cai pela metade. Escrevo a corrente até sobrar 1:", "painel": 0, "linha": "8 → 4 → 2 → 1"}, {"fala": "Conto os números da corrente: são <b>4 olhadas</b> no pior caso.", "painel": 0, "linha": "8 itens → 4 comparações", "marca": true, "espera": 2400}], "fim": "Agora é a sua vez: faça a corrente de 16, 32… e conte! 💪"},
-        enunciado: "<p>A cada comparação, a lista cai pela metade. Conte quantas vezes dá para dividir por 2 até sobrar 1 item.</p>",
+        enunciado: "<p>A cada comparação, a lista cai pela metade. Escreva a corrente dividindo por 2 até sobrar 1 (ex.: 8 → 4 → 2 → 1) e conte quantos números ela tem: cada número é uma olhada.</p>",
         colunas: ["Itens", "Comparações no pior caso (binária)"],
         linhas: [
-          ["16", { r: "5", tipo: "num", dica: "16 → 8 → 4 → 2 → 1: são 5 olhadas (contando a última)." }],
+          ["16", { r: "5", tipo: "num", dica: "16 → 8 → 4 → 2 → 1: são 5 números, 5 olhadas." }],
           ["32", { r: "6", tipo: "num" }],
           ["1.000.000", { r: "20", tipo: "num", dica: "Veja a última linha da tabela do 💡 Para começar." }]],
         explicacao: "Dobrar o tamanho da lista acrescenta só 1 comparação: 16 → 5, 32 → 6. Um milhão → 20. Por isso a busca binária é tão usada." }
@@ -305,8 +305,8 @@
       { v: false, corrigir: { trecho: "funciona em qualquer lista, mesmo fora de ordem", opcoes: ["funciona em qualquer lista, mesmo fora de ordem", "só funciona em lista ordenada"], certo: "só funciona em lista ordenada" }, why: "Precisa da ordem para descartar uma metade." },
       { v: true, why: "Sempre pelo meio." },
       { v: true, why: "Corta pela metade." },
-      { v: true, why: "100 → 50 → 25 → 13 → 7 → 4 → 2 → 1." },
-      { v: false, corrigir: { trecho: "a busca sequencial é mais rápida que a binária", opcoes: ["a busca sequencial é mais rápida que a binária", "a busca binária é mais rápida que a sequencial"], certo: "a busca binária é mais rápida que a sequencial" }, why: "1.000 itens: 10 × 1.000 comparações." }
+      { v: true, why: "100 → 50 → 25 → 12 → 6 → 3 → 1: são 7 números, no máximo 7 comparações." },
+      { v: false, corrigir: { trecho: "a busca sequencial é mais rápida que a binária", opcoes: ["a busca sequencial é mais rápida que a binária", "a busca binária é mais rápida que a sequencial"], certo: "a busca binária é mais rápida que a sequencial" }, why: "1.000 itens: 10 contra 1.000 comparações." }
     ]
   },
 
@@ -321,7 +321,7 @@
     basico: [
       { tipo: "bolha", titulo: "Trocar ou manter? Ordene 6, 3, 9, 1", lista: [6, 3, 9, 1],
         enunciado: "<p>Compare os vizinhos destacados: se o da esquerda for <strong>maior</strong>, <strong>troque</strong>; senão, <strong>mantenha</strong>.</p>",
-        explicacao: "1ª passada: 3, 6, 1, 9 · 2ª: 3, 1, 6, 9 · 3ª: 1, 3, 6, 9. O maior que falta sobe para o fim a cada passada." },
+        explicacao: "1ª passada: 3, 6, 1, 9 · 2ª: 3, 1, 6, 9 · 3ª: 1, 3, 6, 9. O maior que falta sobe para o fim a cada passada. Com 4 itens, bastam 3 passadas (N − 1)." },
 
       { tipo: "bolha", titulo: "Ordene 5, 2, 8, 1, 4", lista: [5, 2, 8, 1, 4],
         explicacao: "1ª passada: 2, 5, 1, 4, 8 · 2ª: 2, 1, 4, 5, 8 · 3ª: 1, 2, 4, 5, 8 · 4ª: sem trocas, terminou." },
@@ -331,7 +331,7 @@
         colunas: ["Etapa", "Lista"],
         linhas: [["Original", "4, 3, 2, 1"], ["Passada 1", { r: "3, 2, 1, 4", tipo: "letras", ph: "_, _, _, _" }], ["Passada 2", { r: "2, 1, 3, 4", tipo: "letras", ph: "_, _, _, _" }], ["Passada 3", { r: "1, 2, 3, 4", tipo: "letras", ph: "_, _, _, _" }]],
         dicas: ["Na 1ª passada o 4 vai trocando até o fim."],
-        explicacao: "Cada passada leva o maior que falta para o fim: 3, 2, 1, 4 → 2, 1, 3, 4 → 1, 2, 3, 4." },
+        explicacao: "Cada passada leva o maior que falta para o fim: 3, 2, 1, 4 → 2, 1, 3, 4 → 1, 2, 3, 4. Com 4 itens, bastam 3 passadas (N − 1)." },
 
       { tipo: "escolha", titulo: "Entendeu a bolha?",
         perguntas: [
@@ -351,7 +351,7 @@
       { tipo: "escolha", titulo: "Quando a bolha termina cedo?",
         perguntas: [
           { p: "A lista 1, 2, 3, 4 já está em ordem. Quantas passadas o método faz?", opcoes: ["1 passada, sem nenhuma troca, e termina", "4 passadas", "Nenhuma"], certo: 0, why: "Uma passada sem trocas mostra que já está ordenada." },
-          { p: "Qual lista dá mais trabalho (mais trocas) para ordenar em crescente?", opcoes: ["4, 3, 2, 1 (ao contrário)", "1, 2, 3, 4", "1, 2, 4, 3"], certo: 0, why: "Tudo fora de ordem: todo par troca." },
+          { p: "Qual lista dá mais trabalho (mais trocas) para ordenar em crescente?", opcoes: ["4, 3, 2, 1 (ao contrário)", "1, 2, 3, 4", "1, 2, 4, 3"], certo: 0, why: "Tudo fora de ordem: é a que tem o maior número de trocas." },
           { p: "Por que o método da bolha é lento em listas enormes?", opcoes: ["Compara vizinhos muitas vezes, passada por passada", "Porque não compara nada", "Porque só funciona com letras"], certo: 0 }],
         explicacao: "A bolha termina numa passada sem trocas: lista já ordenada = 1 passada; lista ao contrário = o pior caso." }
     ],
@@ -397,7 +397,7 @@
       { tipo: "escolha", titulo: "Recursão: confira",
         perguntas: [
           { p: "Recursão é:", opcoes: ["Resolver um problema usando uma versão menor dele mesmo", "Repetir sem parar", "Ordenar uma lista"], certo: 0 },
-          { p: "Dois espelhos frente a frente mostram imagens sem fim porque:", opcoes: ["Não há caso base: nada faz parar", "Os espelhos estão quebrados", "Têm caso base"], certo: 0 },
+          { p: "Uma recursão sem caso base é parecida com:", opcoes: ["Dois espelhos frente a frente: imagem dentro de imagem, que parece não acabar", "Uma lista ordenada", "Um contador"], certo: 0 },
           { p: "Por que pastas dentro de pastas são recursivas?", opcoes: ["Cada pasta pode ter pastas dentro, do mesmo jeito", "Porque são amarelas", "Porque não têm arquivos"], certo: 0 }],
         explicacao: "Recursão = o problema dentro do problema, com caso base. Sem caso base, não para (espelhos)." },
 
@@ -533,7 +533,7 @@
     ],
     turbo: [
       { tipo: "blocos", titulo: "A árvore fractal com recursão",
-        enunciado: "<p>O bloco <strong>crescer</strong> chama a si mesmo. Complete o <strong>passo recursivo</strong> para mostrar:</p><p>Nível 1: 2 galhos<br>Nível 2: 4 galhos<br>Nível 3: 8 galhos<br>Nível 4: 16 galhos</p><p>Dentro do se (enquanto nivel &lt; 4): alterar nivel por 1, definir galhos para galhos × 2, mostrar o texto e chamar crescer.</p>",
+        enunciado: "<p>O bloco <strong>crescer</strong> chama a si mesmo. Complete o <strong>passo recursivo</strong> para mostrar:</p><p>Nível 1: 2 galhos<br>Nível 2: 4 galhos<br>Nível 3: 8 galhos<br>Nível 4: 16 galhos</p><p>Dentro do “se nivel &lt; 4”: alterar nivel por 1, definir galhos para galhos × 2, mostrar o texto e chamar crescer.</p>",
         caixa: ["mostrar", "texto", "numero", "conta", "variavel", "se", "comparar", "funcao"],
         inicio: [["funcao", "crescer", [["se", ["<", v("nivel"), 4], [["mudar", "nivel", 1]]]]], ["definir", "nivel", 0], ["definir", "galhos", 1], ["chamar", "crescer"]],
         esperado: ["Nível 1: 2 galhos", "Nível 2: 4 galhos", "Nível 3: 8 galhos", "Nível 4: 16 galhos"], exige: ["funcao", "conta"],
@@ -594,7 +594,7 @@
       { tipo: "escolha", de: "m1", titulo: "Turbo · Simulado M1", perguntas: [{ p: "Outro nome para a posição:", opcoes: ["Índice", "Contador", "Mínimo"], certo: 0 }, { p: "50, 31, 7, 2 está em ordem:", opcoes: ["Decrescente", "Crescente", "Alfabética"], certo: 0 }], explicacao: "Posição = índice. Do maior para o menor = decrescente." },
       { tipo: "escolha", de: "m2", titulo: "Turbo · Simulado M2", perguntas: [{ p: "O contador começa em:", opcoes: ["0", "1", "10"], certo: 0 }], explicacao: "Contador começa em 0." },
       { tipo: "escolha", de: "m3", titulo: "Turbo · Simulado M3", perguntas: [{ p: "Busca sequencial é:", opcoes: ["Olhar um por um", "Olhar pelo meio", "Olhar só o último"], certo: 0 }], explicacao: "Um por um, do primeiro ao último." },
-      { tipo: "escolha", de: "m4", titulo: "Turbo · Simulado M4", perguntas: [{ p: "Até 100 itens ordenados, a busca binária precisa de no máximo:", opcoes: ["7 comparações", "100 comparações", "50 comparações"], certo: 0 }], explicacao: "100 → 50 → 25 → 13 → 7 → 4 → 2 → 1." },
+      { tipo: "escolha", de: "m4", titulo: "Turbo · Simulado M4", perguntas: [{ p: "Até 100 itens ordenados, a busca binária precisa de no máximo:", opcoes: ["7 comparações", "100 comparações", "50 comparações"], certo: 0 }], explicacao: "100 → 50 → 25 → 12 → 6 → 3 → 1: são 7 números, no máximo 7 comparações." },
       { tipo: "escolha", de: "m5", titulo: "Turbo · Simulado M5", perguntas: [{ p: "Bubble sort é o:", opcoes: ["Método da bolha", "Busca binária", "Fractal"], certo: 0 }], explicacao: "Ordenação por bolha." },
       { tipo: "escolha", de: "m6", titulo: "Turbo · Simulado M6", perguntas: [{ p: "A parte que faz a recursão parar é o:", opcoes: ["Caso base", "Passo recursivo", "Contador"], certo: 0 }], explicacao: "Caso base = condição de parada." },
       { tipo: "escolha", de: "m7", titulo: "Turbo · Simulado M7", perguntas: [{ p: "Na seleção, a cada rodada procuramos o:", opcoes: ["Menor do que sobrou", "Maior vizinho", "Meio"], certo: 0 }], explicacao: "O mínimo vai para a próxima posição." },
@@ -692,7 +692,7 @@
       inicial: ["Bom dia, turma!", "Amanhã tem prova", "Quem tem o livro?"],
       passos: [
         { tipo: "pergunta", instr: "Qual é a mensagem mais antiga? (MENSAGENS[1])", r: "Bom dia, turma!" },
-        { tipo: "inserir", instr: "Chegou a mensagem nova: insira Eu tenho! no fim.", esperado: ["Bom dia, turma!", "Amanhã tem prova", "Quem tem o livro?", "Eu tenho!"], dica: "Digite Eu tenho! e clique em Inserir no fim." },
+        { tipo: "inserir", instr: "Chegou a mensagem nova: insira “Eu tenho!” no fim.", esperado: ["Bom dia, turma!", "Amanhã tem prova", "Quem tem o livro?", "Eu tenho!"], dica: "Digite Eu tenho! e clique em Inserir no fim." },
         { tipo: "pergunta", instr: "Qual é o tamanho da lista agora?", r: "4", num: true },
         { tipo: "pergunta", instr: "Em que posição ficou a mensagem nova?", r: "4", num: true, why: "4: entrou no fim, e a última posição é igual ao tamanho." }],
       explicacao: "A mensagem nova entra no fim: o tamanho passa de 3 para 4, e ela fica na última posição." });
@@ -719,7 +719,7 @@
       enunciado: "<p>A playlist da festa da turma vai mudando. Faça as operações e responda.</p>",
       inicial: ["forró", "samba", "funk", "pop", "rap"],
       passos: [
-        { tipo: "remover", instr: "Ninguém quis ouvir funk: remova funk.", esperado: ["forró", "samba", "pop", "rap"] },
+        { tipo: "remover", instr: "O funk já tocou: remova funk.", esperado: ["forró", "samba", "pop", "rap"] },
         { tipo: "pergunta", instr: "Em que posição o rap está agora?", r: "4", num: true },
         { tipo: "inserir", instr: "Pediram brega: insira brega no fim.", esperado: ["forró", "samba", "pop", "rap", "brega"] },
         { tipo: "remover", instr: "Remova samba.", esperado: ["forró", "pop", "rap", "brega"] },
@@ -739,7 +739,7 @@
       explicacao: "Contar é percorrer a lista com uma variável contadora. Depois das mudanças: 8, 6, 3, 9, 7, 5 → 5 notas azuis em 6." });
 
   /* ---------- M3 · busca sequencial ---------- */
-  A.m3.gancho = { html: "<p>📷 O Teo quer mostrar para a avó a foto do gol que ele fez. A galeria do celular tem <b>500 fotos</b>, fora de ordem.</p><p>🤔 Como ele pode procurar? Quantas fotos ele vai precisar olhar se a do gol for a <b>última</b>?</p>" };
+  A.m3.gancho = { html: "<p>📷 O Téo quer mostrar para a avó a foto do gol que ele fez. A galeria do celular tem <b>500 fotos</b>, fora de ordem.</p><p>🤔 Como ele pode procurar? Quantas fotos ele vai precisar olhar se a do gol for a <b>última</b>?</p>" };
   A.m3.aplicar = [
     { tipo: "sequencial", titulo: "🛠️ Na vida real: ache a foto do gol na galeria",
       lista: ["🏖️", "🎂", "🐶", "🍕", "🎄", "⚽", "🌻"], alvo: "⚽",
@@ -762,7 +762,7 @@
       explicacao: "O 50 era o último: 12 comparações, o pior caso. Numa lista de 1.000 itens, seriam 1.000. Por isso a busca sequencial fica lenta em listas grandes." });
 
   /* ---------- M4 · busca binária ---------- */
-  A.m4.gancho = { html: "<p>🎯 No jogo “adivinhe o número de 1 a 100”, a Bia chuta 1, 2, 3, 4… e já gastou 30 chutes. O Leo ganha sempre com no máximo <b>7 chutes</b>.</p><p>🤔 Qual é o truque do Leo? E por que o truque <b>só funciona</b> se os números estiverem em ordem?</p>" };
+  A.m4.gancho = { html: "<p>🎯 No jogo “adivinhe o número de 1 a 100”, a Bia chuta 1, 2, 3, 4… e já gastou 30 chutes. O Léo ganha sempre com no máximo <b>7 chutes</b>.</p><p>🤔 Qual é o truque do Léo? E por que o truque <b>só funciona</b> se os números estiverem em ordem?</p>" };
   A.m4.aplicar = [
     { tipo: "busca_binaria", titulo: "🛠️ Na vida real: ache a casa nº 47 na rua",
       lista: [3, 11, 18, 25, 32, 40, 47, 55, 61, 70, 78, 86, 93, 99, 105], alvo: 47,
@@ -781,7 +781,7 @@
   mais("m4", "turbo",
     { tipo: "sim_adivinhe", titulo: "🧠 Adivinhe o número de 1 a 1.000", max: 1000, meta: 10,
       enunciado: "<p>Agora o computador pensou num número de <b>1 a 1.000</b>. Chute sempre o <b>meio</b> do que sobrou. Consegue em até <b>10 chutes</b>?</p>",
-      explicacao: "Cada chute no meio corta as opções pela metade: 1.000 → 500 → 250 → 125 → 63 → 32 → 16 → 8 → 4 → 2 → 1. No máximo 10 chutes." });
+      explicacao: "Cada chute no meio corta as opções pela metade: 1.000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1: são 10 números, no máximo 10 chutes." });
 
   /* ---------- M5 · método da bolha ---------- */
   A.m5.gancho = { html: "<p>📸 Na foto da turma, o fotógrafo pediu: “do mais baixo para o mais alto!”. Ninguém sabia por onde começar, e virou uma bagunça.</p><p>🤔 Existe um jeito simples, com regras, para arrumar a fila só trocando <b>vizinhos</b> de lugar?</p>" };
@@ -798,7 +798,7 @@
   mais("m5", "desafio",
     { tipo: "bolha", titulo: "😵 A lista ao contrário: 4, 3, 2, 1", lista: [4, 3, 2, 1],
       enunciado: "<p>Esta é a lista que dá <b>mais trabalho</b> para a bolha. Compare os vizinhos: se o da esquerda for <b>maior</b>, <b>troque</b>; senão, <b>mantenha</b>.</p>",
-      explicacao: "1ª passada: 3, 2, 1, 4 · 2ª: 2, 1, 3, 4 · 3ª: 1, 2, 3, 4. Todo par de vizinhos trocou: é o pior caso da bolha." });
+      explicacao: "1ª passada: 3, 2, 1, 4 · 2ª: 2, 1, 3, 4 · 3ª: 1, 2, 3, 4 (com 4 itens, bastam 3 passadas). É o pior caso da bolha: o maior número de trocas (6)." });
   mais("m5", "turbo",
     { tipo: "bolha", titulo: "🔥 Bolha com 5 números: 9, 4, 7, 1, 3", lista: [9, 4, 7, 1, 3],
       enunciado: "<p>Ordene em ordem <b>crescente</b>, passada por passada. Atenção: o maior que falta sobe para o fim a cada passada.</p>",
@@ -816,7 +816,7 @@
       dicas: ["Dentro do bloco roxo “para abrir”, coloque um “se … faça … senão”.", "Senão: mostrar (criar texto com “abri a boneca ” e n), alterar n por -1 e, por último, chamar abrir."],
       explicacao: "Passo recursivo: abrir a boneca e repetir com a de dentro (n − 1). Caso base: a bonequinha que não abre (n = 1). Sem caso base, ela nunca pararia." },
     VIDA(
-      ["Para contar os arquivos de uma pasta que tem pastas dentro, que têm pastas dentro…, o computador usa…", ["Recursão", "Busca binária", "Método da bolha"], "Uma pasta dentro de pasta é o mesmo problema, menor: o computador usa <b>recursão</b>."],
+      ["Para contar os arquivos de uma pasta que tem pastas dentro, que têm pastas dentro…, o computador pode usar…", ["Recursão", "Busca binária", "Método da bolha"], "Uma pasta dentro de pasta é o mesmo problema, menor: o computador pode usar <b>recursão</b>."],
       ["Na fila do cinema, quem responde “sou o 1” sem perguntar para ninguém é o…", ["Caso base", "Passo recursivo", "Contador"], "O primeiro da fila responde direto: é o <b>caso base</b>, que faz a recursão parar."],
       ["O que acontece com uma recursão <b>sem caso base</b>?", ["Nunca para", "Para na hora", "Fica mais rápida"], "Sem caso base, a recursão <b>nunca para</b>, como dois espelhos frente a frente."])
   ];
@@ -868,14 +868,14 @@
   /* ---------- M8 · fractais ---------- */
   A.m8.gancho = { html: "<p>🥦 No almoço, o Gui reparou: cada pedacinho do brócolis parece um <b>brócolis pequeno</b>. E cada folhinha da samambaia do quintal parece uma <b>samambaia</b> inteira.</p><p>🤔 Por que a natureza repete a mesma forma em tamanhos menores? E como os jogos usam isso para desenhar montanhas e árvores?</p>" };
   A.m8.aplicar = [
-    { tipo: "blocos", titulo: "🛠️ Na vida real: as montanhas fractais do jogo",
-      enunciado: "<p>Um jogo desenha montanhas com o triângulo de Sierpinski. O programador quer saber quantos triângulos vai desenhar em cada nível. A variável <b>t</b> começa em 1 (nível 0). Use o <b>repita 4 vezes</b>: <b>definir t para t × 3</b> (gaveta ➗ Contas), mostrar “Nível ”, nível, “: ” e t, e <b>alterar nivel por 1</b>. A tela deve mostrar:</p><p><b>Nível 1: 3</b><br><b>Nível 2: 9</b><br><b>Nível 3: 27</b><br><b>Nível 4: 81</b></p>",
+    { tipo: "blocos", titulo: "🛠️ Na vida real: o triângulo de Sierpinski no computador",
+      enunciado: "<p>Um programa desenha o triângulo de Sierpinski e quer saber quantos triângulos vai pintar em cada nível. A variável <b>t</b> começa em 1 (nível 0). Use o <b>repita 4 vezes</b>: <b>definir t para t × 3</b> (gaveta ➕ Contas), mostrar “Nível ”, nível, “: ” e t, e <b>alterar nivel por 1</b>. A tela deve mostrar:</p><p><b>Nível 1: 3</b><br><b>Nível 2: 9</b><br><b>Nível 3: 27</b><br><b>Nível 4: 81</b></p>",
       caixa: ["mostrar", "texto", "numero", "conta", "variavel", "repita"],
       inicio: [["definir", "t", 1], ["definir", "nivel", 1]],
       esperado: ["Nível 1: 3", "Nível 2: 9", "Nível 3: 27", "Nível 4: 81"], exige: ["repita", "conta"],
       solucao: [["definir", "t", 1], ["definir", "nivel", 1], ["repita", 4, [["definir", "t", ["*", v("t"), 3]], ["mostrar", ["juntar", "Nível ", v("nivel"), ": ", v("t")]], ["mudar", "nivel", 1]]]],
       dicas: ["“definir t para” recebe uma conta: t × 3.", "No “criar texto com”, use a engrenagem para ter 4 pedaços: “Nível ”, nivel, “: ” e t."],
-      explicacao: "A cada nível, o número de triângulos multiplica por 3: 3, 9, 27, 81. O jogo para num nível (o caso base), porque a tela não mostra triângulos menores que um ponto." },
+      explicacao: "A cada nível, o número de triângulos multiplica por 3: 3, 9, 27, 81. O programa para num nível (o caso base), porque a tela não mostra triângulos menores que um ponto." },
     VIDA(
       ["Cada folhinha da samambaia parece uma samambaia inteira, menor. Isso é…", ["Um fractal", "Uma lista ordenada", "Uma busca"], "Figura em que uma parte é parecida com o todo é um <b>fractal</b>."],
       ["No triângulo de Sierpinski, a cada nível o número de triângulos…", ["Multiplica por 3", "Soma 3", "Dobra"], "Cada triângulo vira 3 menores: o número <b>multiplica por 3</b> (1, 3, 9, 27, 81)."],
@@ -888,11 +888,11 @@
       porRodada: 3,
       explicacao: "Sierpinski multiplica por 3 (1, 3, 9, 27, 81); a árvore dobra (2, 4, 8, 16). Nos dois, uma parte é parecida com o todo." });
   mais("m8", "turbo",
-    { tipo: "blocos", titulo: "🌲 A árvore fractal do jogo: dobra a cada nível",
-      enunciado: "<p>No mesmo jogo, as árvores são fractais: o tronco se divide em 2 galhos, cada galho em 2… A variável <b>g</b> começa em 1. Monte o <b>repita 4 vezes</b> com <b>definir g para g × 2</b> e mostre os galhos novos de cada nível:</p><p><b>Nível 1: 2</b><br><b>Nível 2: 4</b><br><b>Nível 3: 8</b><br><b>Nível 4: 16</b></p>",
+    { tipo: "blocos", titulo: "🌲 A árvore fractal: dobra a cada nível",
+      enunciado: "<p>Agora, a árvore fractal: o tronco se divide em 2 galhos, cada galho em 2… A variável <b>g</b> começa em 1. Monte o <b>repita 4 vezes</b> com <b>definir g para g × 2</b> e mostre os galhos novos de cada nível:</p><p><b>Nível 1: 2</b><br><b>Nível 2: 4</b><br><b>Nível 3: 8</b><br><b>Nível 4: 16</b></p>",
       caixa: ["mostrar", "texto", "numero", "conta", "variavel", "repita"],
       esperado: ["Nível 1: 2", "Nível 2: 4", "Nível 3: 8", "Nível 4: 16"], exige: ["repita", "conta"],
       solucao: [["definir", "g", 1], ["definir", "nivel", 1], ["repita", 4, [["definir", "g", ["*", v("g"), 2]], ["mostrar", ["juntar", "Nível ", v("nivel"), ": ", v("g")]], ["mudar", "nivel", 1]]]],
-      dicas: ["Crie as variáveis g (1) e nivel (1) antes do repita.", "É o mesmo programa das montanhas, só que multiplica por 2."],
+      dicas: ["Crie as variáveis g (1) e nivel (1) antes do repita.", "É o mesmo programa do Sierpinski, só que multiplica por 2."],
       explicacao: "A árvore dobra a cada nível: 2, 4, 8, 16. O jeito de programar é o mesmo do Sierpinski; só muda a regra (× 2 em vez de × 3)." });
 })();

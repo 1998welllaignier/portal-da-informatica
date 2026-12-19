@@ -107,6 +107,26 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     [
      "📺 Tela do programa",
      "Mostra o que o programa escreveu. O portal confere se está certo"
+    ],
+    [
+     "👉 Para cada",
+     "Repete os blocos de dentro uma vez para cada item da lista"
+    ],
+    [
+     "🔀 Se … senão",
+     "Faz uma coisa se a condição for verdadeira; senão, outra"
+    ],
+    [
+     "📦 alterar … por",
+     "Soma um número à variável (o contador usa: alterar azuis por 1)"
+    ],
+    [
+     "🔤 criar texto com",
+     "Junta pedaços de texto e números numa frase só"
+    ],
+    [
+     "🧩 Meus blocos",
+     "Cria um bloco com nome, que pode chamar a si mesmo"
     ]
    ]
   },
@@ -128,7 +148,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "O computador guarda muitos dados do mesmo tipo em <strong>listas</strong>: vários itens, um depois do outro, <strong>em ordem</strong>, todos com o mesmo nome. É como a fila da merenda: cada pessoa tem o seu lugar."
+     "h": "O computador guarda muitos dados do mesmo tipo em <strong>listas</strong>: vários itens, um depois do outro, <strong>em ordem</strong>, guardados sob um nome só. É como a fila da merenda: cada pessoa tem o seu lugar."
     },
     {
      "t": "tabela",
@@ -187,13 +207,17 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     {
      "t": "p",
      "h": "Uma lista pode estar <strong>ordenada</strong> (em ordem crescente, decrescente ou alfabética) ou <strong>desordenada</strong>. Nas próximas missões você vai ver que lista ordenada é muito mais fácil de procurar."
+    },
+    {
+     "t": "p",
+     "h": "Atenção: estar na ordem de chegada (como a fila) não é estar <strong>ordenada</strong>; ordenada é arrumada pelo valor (número ou letra)."
     }
    ],
    "termos": [
     {
      "termo": "Lista",
      "rotulo": "<strong>Lista</strong>",
-     "def": "estrutura que guarda vários itens em ordem, com um nome só. Também chamada de <strong>vetor</strong> ou <strong>array</strong> (em inglês, “fileira arrumada”)."
+     "def": "estrutura que guarda vários itens em ordem, com um nome só. Também chamada de <strong>vetor</strong> ou <strong>array</strong> (do inglês <em>array</em>, “arranjo”: itens arrumados em fileira)."
     },
     {
      "termo": "Item",
@@ -297,7 +321,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
       ],
       [
        "➕ Inserir numa posição",
-       "Coloca o item no meio",
+       "Coloca o item numa posição do começo ou do meio",
        "Quem estava dali para trás <strong>anda uma posição para trás</strong>"
       ],
       [
@@ -338,7 +362,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Contar</strong> é percorrer a lista com uma <strong>variável contadora</strong>: ela começa em <strong>0</strong> e soma <strong>1</strong> cada vez que o item passa no teste. Exemplo: quantas notas são maiores ou iguais a 5 na lista 8, 4, 6, 3, 9? Contador: 0 → 1 (8) → 1 → 2 (6) → 2 → 3 (9). Resposta: <strong>3</strong>."
+     "h": "<strong>Contar</strong> é percorrer a lista com uma <strong>variável contadora</strong>: ela começa em <strong>0</strong> e soma <strong>1</strong> cada vez que o item passa no teste. Exemplo: quantas notas são maiores ou iguais a 5 (nota azul = 5 ou mais; abaixo disso, vermelha) na lista 8, 4, 6, 3, 9? Contador: 0 → 1 (8) → 1 → 2 (6) → 2 → 3 (9). Resposta: <strong>3</strong>."
     }
    ],
    "termos": [
@@ -605,11 +629,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
       ],
       [
        "3",
-       "O procurado é <strong>maior</strong>? Jogue fora a metade da <strong>esquerda</strong>"
+       "O procurado é <strong>maior</strong>? Jogue fora o meio e tudo o que está à <strong>esquerda</strong> dele"
       ],
       [
        "4",
-       "O procurado é <strong>menor</strong>? Jogue fora a metade da <strong>direita</strong>"
+       "O procurado é <strong>menor</strong>? Jogue fora o meio e tudo o que está à <strong>direita</strong> dele"
       ],
       [
        "5",
@@ -692,7 +716,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     {
      "termo": "Meio",
      "rotulo": "<strong>Meio</strong>",
-     "def": "o item do centro da parte que sobrou. Com número par de itens, usamos o do meio da esquerda."
+     "def": "o item do centro da parte que sobrou. Com número par de itens, usamos o do meio da esquerda. Meio = (primeira + última posição) ÷ 2, desprezando a vírgula."
     },
     {
      "termo": "Descartar",
@@ -709,7 +733,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     "itens": [
      "Procurar uma palavra no <strong>dicionário</strong> de papel: abrimos no meio e vamos para a frente ou para trás.",
      "Os <strong>contatos do celular</strong> ficam em ordem alfabética: dá para achar um nome sem olhar um por um, pulando direto para perto dele, como na busca binária.",
-     "Os sites de <strong>busca</strong> e os <strong>bancos de dados</strong> usam dados guardados em ordem (os <strong>índices</strong>) para responder em milésimos de segundo."
+     "Os sites de <strong>busca</strong> e os <strong>bancos de dados</strong> guardam os dados em ordem para responder em milésimos de segundo."
     ],
     "reflexao": "Pense e escreva: por que a lista precisa estar ordenada para a busca binária funcionar?"
    },
@@ -768,7 +792,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
       ],
       [
        "5",
-       "Faça outra passada, até uma passada inteira <strong>sem nenhuma troca</strong>"
+       "Faça outra passada. Com N itens, bastam <strong>N − 1 passadas</strong>; e, se uma passada inteira não fizer <strong>nenhuma troca</strong>, a lista já está ordenada e dá para parar antes"
       ]
      ]
     },
@@ -791,15 +815,19 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
       ],
       [
        "2ª",
-       "3&lt;6 mantém · 6&gt;1 troca",
+       "3&lt;6 mantém · 6&gt;1 troca · 6&lt;9 mantém",
        "3, 1, <strong>6, 9</strong>"
       ],
       [
        "3ª",
-       "3&gt;1 troca",
+       "3&gt;1 troca · 3&lt;6 mantém · 6&lt;9 mantém",
        "<strong>1, 3, 6, 9</strong>"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "Com 4 itens, bastaram <strong>3 passadas</strong> (N − 1)."
     },
     {
      "t": "p",
@@ -807,7 +835,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "Uma lista <strong>já ordenada</strong> (1, 2, 3, 4) termina em <strong>1 passada sem nenhuma troca</strong>. A lista <strong>ao contrário</strong> (4, 3, 2, 1) é a que dá <strong>mais trabalho</strong>: todo par de vizinhos troca."
+     "h": "Uma lista <strong>já ordenada</strong> (1, 2, 3, 4) termina em <strong>1 passada sem nenhuma troca</strong>. A lista <strong>ao contrário</strong> (4, 3, 2, 1) é a que dá <strong>mais trabalho</strong>: o maior número de trocas."
     },
     {
      "t": "p",
@@ -863,7 +891,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     "9, 6, 3, 1 está em ordem crescente."
    ],
    "resumo": {
-    "texto": "**Ordenar** é pôr a lista em ordem. O **método da bolha** compara **vizinhos** e **troca** os que estão fora de ordem (para crescente: troca quando o da esquerda é maior). Uma volta do começo ao fim é uma **passada**; a cada passada, o maior que falta “sobe” para o final, como uma bolha. Termina quando uma passada não faz nenhuma troca.",
+    "texto": "**Ordenar** é pôr a lista em ordem. O **método da bolha** compara **vizinhos** e **troca** os que estão fora de ordem (para crescente: troca quando o da esquerda é maior). Uma volta do começo ao fim é uma **passada**; a cada passada, o maior que falta “sobe” para o final, como uma bolha. Para quando uma passada não faz nenhuma troca, ou depois de N − 1 passadas.",
     "chaves": [
      "ordenar",
      "método da bolha",
@@ -912,7 +940,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Sem caso base, a recursão nunca para</strong>, como dois espelhos frente a frente, com imagens dentro de imagens para sempre."
+     "h": "<strong>Sem caso base, a recursão nunca para</strong>, como dois espelhos frente a frente, com imagens dentro de imagens que parecem não ter fim."
     },
     {
      "t": "p",
@@ -982,7 +1010,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
    ],
    "ondeUso": {
     "itens": [
-     "As <strong>pastas do computador</strong>: uma pasta tem pastas dentro, que têm pastas dentro… Para contar todos os arquivos, o computador usa recursão.",
+     "As <strong>pastas do computador</strong>: uma pasta tem pastas dentro, que têm pastas dentro… Para contar todos os arquivos, o computador pode usar recursão.",
      "A <strong>matrioska</strong> e as <strong>imagens de espelhos</strong> frente a frente.",
      "Os <strong>fractais</strong> (Missão 8), como a samambaia, cujo galho é uma samambaia menor."
     ],
@@ -1178,7 +1206,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>O triângulo de Sierpinski</strong> (criado pelo matemático polonês Wacław Sierpiński):"
+     "h": "<strong>O triângulo de Sierpinski</strong> (descrito em 1915 pelo matemático polonês Wacław Sierpiński):"
     },
     {
      "t": "tabela",

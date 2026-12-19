@@ -148,7 +148,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "➖ Minimizar esconde na barra de tarefas; ☐ Maximizar ocupa a tela toda (e vira ❐ Restaurar); ❌ Fechar fecha." }
     ],
     turbo: [
-      {"tipo": "ordenar", "titulo": "🔴 Turbo: ajude a Bia a terminar o trabalho", "enunciado": "<p>A Bia minimizou o trabalho sem querer. Coloque em ordem o que ela faz para continuar e terminar.</p>", "itens": ["Olhar a barra de tarefas, lá embaixo da tela", "Clicar no ícone do trabalho na barra de tarefas", "Clicar em ⬜ Maximizar para a janela ocupar a tela toda", "Terminar de digitar o trabalho", "Clicar em ❌ Fechar quando acabar"], "dicas": ["A janela minimizada continua aberta: ela fica escondida na barra de tarefas."], "explicacao": "Minimizar só esconde a janela na barra de tarefas. Clicando no ícone, ela volta; Maximizar deixa grande; Fechar é só no fim."},
+      {"tipo": "ordenar", "titulo": "🔴 Turbo: ajude a Bia a terminar o trabalho", "enunciado": "<p>A Bia minimizou o trabalho sem querer. Coloque em ordem o que ela faz para continuar e terminar.</p>", "itens": ["Olhar a barra de tarefas, lá embaixo da tela", "Clicar no ícone do trabalho na barra de tarefas", "Clicar em ⬜ Maximizar para a janela ocupar a tela toda", "Terminar de digitar o trabalho", "Salvar o trabalho e só então clicar em ❌ Fechar"], "dicas": ["A janela minimizada continua aberta: ela fica escondida na barra de tarefas."], "explicacao": "Minimizar só esconde a janela na barra de tarefas. Clicando no ícone, ela volta; Maximizar deixa grande; Fechar é só no fim."},
       { tipo: "sim_pc", titulo: "🔴 Turbo no computador: socorro, a janela sumiu!",
         enunciado: "<p>Desafio de verdade: agora o <strong>Bit</strong> dá menos pistas. Lembre-se do que você treinou: duplo clique abre, o tracinho esconde, a barra de tarefas traz de volta.</p>",
         area: [{ nome: "Lixeira", app: "lixeira" }, { nome: "Jogos", tipo: "pasta" }, { nome: "Trabalhos", tipo: "pasta" }],
@@ -173,7 +173,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         okMsg: "Isso! Ligar → área de trabalho → pasta → jogo.",
         explicacao: "Primeiro o computador liga e mostra a área de trabalho; depois abrimos pastas e programas com duplo clique." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "ordenar", titulo: "Arrume a janela, passo a passo",
-        enunciado: "<p>Coloque em ordem o que fazer para deixar a janela grande e depois escondê-la.</p>",
+        enunciado: "<p>Coloque em ordem: abrir a pasta, deixar a janela grande, voltar ao tamanho de antes, escondê-la e trazê-la de volta.</p>",
         itens: ["Abrir a pasta com duplo clique", "Clicar em Maximizar (☐)", "Clicar em Restaurar (❐)", "Clicar em Minimizar (—)", "Trazer de volta pela barra de tarefas"],
         dicas: ["Primeiro a janela precisa estar aberta."],
         explicacao: "Abrir → Maximizar → Restaurar → Minimizar → voltar pela barra de tarefas." }
@@ -190,7 +190,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
   /* ============ MISSÃO 2 — Entrada, processamento e saída ============ */
   m2: {
     /* 🌀 piloto do modelo em espiral (20/11/2026): gancho e "Onde eu uso isso?" prático */
-    gancho: {"html": "<p>🛒 No caixa do mercado, a moça passa o pacote de arroz no <b>leitor de código de barras</b>, ouve um “bip” e o preço aparece na tela.</p><p>🤔 O que aconteceu <b>dentro</b> do computador do caixa entre o “bip” e o preço aparecer? Quem <b>recebeu</b>, quem <b>pensou</b> e quem <b>mostrou</b>?</p>"},
+    gancho: {"html": "<p>🛒 No caixa do mercado, a pessoa do caixa passa o pacote de arroz no <b>leitor de código de barras</b>, ouve um “bip” e o preço aparece na tela.</p><p>🤔 O que aconteceu <b>dentro</b> do computador do caixa entre o “bip” e o preço aparecer? Quem <b>recebeu</b>, quem <b>pensou</b> e quem <b>mostrou</b>?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: você é o caixa do mercado", "enunciado": "<p>Lembra do caixa do mercado? Agora o caixa é <b>você</b>! Use a Calculadora e observe as três etapas: <b>entrada</b> (você digita), <b>processamento</b> (o processador faz a conta) e <b>saída</b> (o resultado aparece).</p>", "area": [{"nome": "Lixeira", "app": "lixeira"}, {"nome": "Calculadora", "app": "calc"}], "passos": [{"faca": "Abra a <b>Calculadora</b> do caixa (duplo clique no ícone 🧮).", "ok": "duplo:ic:Calculadora", "onde": "ic:Calculadora"}, {"faca": "O cliente levou <b>arroz (R$ 7)</b> e <b>feijão (R$ 8)</b>. Digite <b>7 + 8</b> (entrada) e aperte <b>=</b> (processamento). O total aparece na tela (saída).", "ok": {"estado": "calc", "resultado": "15"}, "onde": "calc:7", "demo": [["clique", "calc:7"], ["clique", "calc:+"], ["clique", "calc:8"], ["clique", "calc:="]], "dica": "Clique: 7, +, 8, =."}, {"faca": "Ele pagou com <b>R$ 20</b>. Calcule o <b>troco</b>: aperte <b>C</b> para limpar e faça <b>20 − 15 =</b>.", "ok": {"estado": "calc", "resultado": "5"}, "onde": "calc:C", "demo": [["clique", "calc:C"], ["clique", "calc:2"], ["clique", "calc:0"], ["clique", "calc:−"], ["clique", "calc:1"], ["clique", "calc:5"], ["clique", "calc:="]], "dica": "O sinal de menos é o −. Clique: C, 2, 0, −, 1, 5, =."}, {"faca": "Cliente atendido! Feche a Calculadora no <b>X</b>.", "ok": "fechar:jan:calc", "onde": "jan:calc:fechar"}], "fimMsg": "Você foi o caixa: digitou os preços (entrada), o processador fez a conta (processamento) e o total e o troco apareceram na tela (saída)!", "explicacao": "No caixa do mercado é igual: o leitor e o teclado são a entrada, o processador faz a conta e a tela mostra o resultado (saída)."},
       {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Na calculadora do celular, você digita <b>7 + 8</b>. Essa parte é…", "opcoes": ["Entrada", "Processamento", "Saída"], "certo": 0, "why": "Digitar é dar informação ao aparelho: é a <b>entrada</b>."}, {"p": "Você fala “Ok, Google” e a resposta aparece na tela. Quem <b>entende</b> o pedido?", "opcoes": ["O processador (processamento)", "O microfone (entrada)", "A tela (saída)"], "certo": 0, "why": "Quem entende e faz as contas é o <b>processador</b>: é o processamento."}, {"p": "Você quer levar o trabalho da escola para imprimir em casa. Onde ele pode ir guardado?", "opcoes": ["No pen drive (armazenamento)", "Na caixa de som (saída)", "No mouse (entrada)"], "certo": 0, "why": "O <b>pen drive</b> guarda arquivos para depois: é armazenamento."}]}],
@@ -270,14 +270,14 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "Em todo aparelho: a informação entra (microfone, teclado), é processada (entender, conferir) e sai (tela)." },
       {tipo:  "classificar", titulo:  "Aparelhos da casa: entrada, processamento ou saída?", categorias:  [{id:  "E", rot:  "⌨️ Entrada (o que recebe)"}, {id:  "P", rot:  "⚙️ Processamento (o que faz por dentro)"}, {id:  "S", rot:  "📺 Saída (o que mostra ou entrega)"}], itens:  [{t:  "Micro-ondas: aperto os botões do tempo", c:  "E"}, {t:  "Micro-ondas: o chip conta o tempo", c:  "P"}, {t:  "Micro-ondas: o visor mostra o tempo e o apito toca", c:  "S"}, {t:  "Celular: toco na tela", c:  "E"}, {t:  "Celular: o processador abre o jogo", c:  "P"}, {t:  "Celular: o alto-falante toca a música", c:  "S"}], explicacao:  "Todo aparelho digital <b>recebe</b> (entrada), <b>processa</b> e <b>entrega</b> (saída)."},
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "rota", titulo: "Da câmera à foto na tela",
-        enunciado: "<p>Você tira uma foto com o celular. Clique nas etapas <strong>na ordem</strong>.</p>",
+        enunciado: "<p>Você tira uma foto e, mais tarde, abre a galeria para ver. Clique nas etapas <strong>na ordem</strong>.</p>",
         etapas: [
           { ic: "📷", t: "A câmera capta a imagem (entrada)", dica: "A informação entra pela câmera." },
           { ic: "🧠", t: "O processador monta a foto (processamento)", dica: "O processador trabalha a imagem." },
-          { ic: "💾", t: "A foto é guardada na memória do celular (armazenamento)", dica: "Guardar para ver depois." },
-          { ic: "📱", t: "A foto aparece na tela (saída)", dica: "A tela mostra o resultado." }],
+          { ic: "💾", t: "A foto é guardada no armazenamento do celular", dica: "Guardar para ver depois." },
+          { ic: "📱", t: "Depois, abro a galeria e a foto aparece na tela (saída)", dica: "A tela mostra o resultado." }],
         okMsg: "Isso! Entrada → processamento → armazenamento → saída.",
-        explicacao: "A câmera é entrada, o processador processa, a memória do celular armazena e a tela mostra (saída)." },
+        explicacao: "A câmera é entrada, o processador processa, o armazenamento do celular guarda a foto e, quando você abre a galeria, a tela mostra (saída)." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "mensagens", titulo: "Entra, sai ou guarda?", app: "🔌 Que peça é essa?",
         botoes: [{ id: "E", rot: "⌨️ Entrada" }, { id: "S", rot: "🖥️ Saída" }, { id: "A", rot: "💾 Armazenamento" }],
         enunciado: "<p>Para cada peça, escolha: ela faz a informação <strong>entrar</strong>, <strong>sair</strong> ou <strong>guarda</strong>?</p>",
@@ -335,7 +335,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     gancho: {"html": "<p>📱 O celular do Davi está com dois problemas: o <b>jogo fecha sozinho</b> toda hora, e a <b>tela está rachada</b>.</p><p>🤔 Um desses problemas é de <b>hardware</b> e o outro é de <b>software</b>. Qual é qual? E quem resolve cada um?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: o jogo travou e a tela rachou", "enunciado": "<p>Lembra do celular do Davi? O <b>jogo fecha sozinho</b> e a <b>tela está rachada</b>. Resolva cada problema do jeito certo: o que é de <b>software</b> e o que é de <b>hardware</b>.</p>", "abertas": ["web", "jogo"], "inicioWeb": "lojadeapps.app/corrida", "web": {"lojadeapps.app/corrida": {"titulo": "Loja de Aplicativos: Corrida Maluca", "html": "<p>🏎️ <b>Corrida Maluca</b> · versão 1.0</p><p>⚠️ Esta versão tem um erro que faz o jogo fechar sozinho. <b>Já existe uma versão nova que conserta o erro.</b></p><button data-ev='atualizar' data-k='pg:atualizar' class='pri'>⬆️ Atualizar o jogo</button><hr><p>📱 Tela quebrada, bateria estufada ou botão que não funciona?</p><button data-ev='assistencia' data-k='pg:assistencia' data-ir='lojadeapps.app/assistencia'>🔧 Procurar assistência técnica</button>"}, "lojadeapps.app/assistencia": {"titulo": "Assistência técnica", "html": "<p>🔧 <b>Assistência técnica</b></p><p>Peças quebradas (hardware) precisam de conserto ou troca feitos por um técnico. Nenhum programa conserta uma tela rachada!</p>"}}, "passos": [{"faca": "O jogo travou de novo! Programa com problema é <b>software</b>. Primeiro, <b>feche</b> o jogo no <b>X</b>.", "ok": "fechar:jan:jogo", "onde": "jan:jogo:fechar"}, {"faca": "Na loja de aplicativos, conserte o software: clique em <b>⬆️ Atualizar o jogo</b>.", "ok": "pagina:atualizar", "onde": "pg:atualizar", "dica": "Software se conserta com atualização: a versão nova corrige o erro."}, {"faca": "E a <b>tela rachada</b>? Tela é uma peça (<b>hardware</b>): atualização não conserta. Clique em <b>🔧 Procurar assistência técnica</b>.", "ok": "pagina:assistencia", "onde": "pg:assistencia"}], "fimMsg": "Problema de software (o jogo travando) se resolve com atualização; problema de hardware (a tela rachada) precisa de conserto da peça. Você resolveu os dois!", "explicacao": "Software é programa: conserta com atualização. Hardware é peça: conserta com técnico ou troca da peça."},
-      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "O aplicativo de mensagens travou e fechou sozinho. Esse problema é de…", "opcoes": ["Software", "Hardware", "Os dois ao mesmo tempo"], "certo": 0, "why": "O aplicativo é um programa: é <b>software</b>."}, {"p": "O cabo do carregador rompeu. Esse problema é de…", "opcoes": ["Hardware", "Software", "Sistema operacional"], "certo": 0, "why": "O cabo é uma peça física, dá para tocar: é <b>hardware</b>."}, {"p": "Você abriu o computador e apareceu a área de trabalho com as janelas. Quem comanda isso?", "opcoes": ["O sistema operacional (como o Windows)", "O mouse", "O navegador"], "certo": 0, "why": "O <b>sistema operacional</b> é o primeiro a ligar e comanda o resto."}]}],
+      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "O aplicativo de mensagens travou e fechou sozinho. Esse problema é de…", "opcoes": ["Software", "Hardware", "Os dois ao mesmo tempo"], "certo": 0, "why": "O aplicativo é um programa: é <b>software</b>."}, {"p": "O cabo do carregador rompeu. Esse problema é de…", "opcoes": ["Hardware", "Software", "Sistema operacional"], "certo": 0, "why": "O cabo é uma peça física, dá para tocar: é <b>hardware</b>."}, {"p": "Você ligou o computador e apareceu a área de trabalho com as janelas. Quem comanda isso?", "opcoes": ["O sistema operacional (como o Windows)", "O mouse", "O navegador"], "certo": 0, "why": "O <b>sistema operacional</b> é o primeiro programa que você vê funcionar quando liga o computador e comanda o resto."}]}],
     pratica: [
       { tipo: "mensagens", titulo: "Hardware ou software?", app: "🧐 O que é isso?",
         botoes: [{ id: "H", rot: "🔧 Hardware" }, { id: "S", rot: "💿 Software" }],
@@ -395,7 +395,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
       { tipo: "escolha", titulo: "Um precisa do outro",
         perguntas: [
           { p: "O computador sem nenhum software:", opcoes: ["Não faz nada", "Funciona normalmente", "Fica mais rápido"], certo: 0, why: "O hardware precisa dos programas para saber o que fazer." },
-          { p: "Qual é o primeiro programa a ligar e comanda o resto?", opcoes: ["O sistema operacional", "O navegador", "O jogo"], certo: 0, why: "O sistema operacional liga primeiro." },
+          { p: "Qual é o primeiro programa que você vê funcionar quando liga o computador e que comanda o resto?", opcoes: ["O sistema operacional", "O navegador", "O jogo"], certo: 0, why: "O sistema operacional é o primeiro programa que você vê funcionar quando liga o computador." },
           { p: "O aviso “atualizar agora” no celular serve para:", opcoes: ["Melhorar o software, corrigir erros e aumentar a segurança", "Trocar a tela", "Apagar as fotos"], certo: 0, why: "Atualização melhora o software." }],
         explicacao: "Hardware e software trabalham juntos. O sistema operacional comanda tudo. Atualizações melhoram e protegem o software." }
     ],
@@ -428,12 +428,12 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         enunciado: "<p>Clique nas etapas <strong>na ordem</strong>, do botão de ligar até o portal aberto.</p>",
         etapas: [
           { ic: "🔘", t: "Aperto o botão de ligar (hardware)", dica: "Tudo começa na peça." },
-          { ic: "⚙️", t: "O sistema operacional liga primeiro", dica: "Ele é o primeiro software a ligar e comanda o resto." },
+          { ic: "⚙️", t: "O sistema operacional começa a funcionar", dica: "Ele é o primeiro programa que você vê funcionar quando liga o computador e comanda o resto." },
           { ic: "🔲", t: "Aparece a área de trabalho", dica: "Quem mostra a área de trabalho é o sistema operacional." },
           { ic: "🌐", t: "Abro o navegador (aplicativo)", dica: "O navegador é o aplicativo que abre sites." },
           { ic: "💻", t: "Abro o site do portal", dica: "O site abre dentro do navegador." }],
         okMsg: "Isso! Hardware → sistema operacional → área de trabalho → aplicativo → site.",
-        explicacao: "O hardware liga; o sistema operacional é o primeiro software a funcionar e mostra a área de trabalho; depois abrimos aplicativos, como o navegador, que abre os sites." }
+        explicacao: "O hardware liga; o sistema operacional é o primeiro programa que você vê funcionar quando liga o computador e mostra a área de trabalho; depois abrimos aplicativos, como o navegador, que abre os sites." }
     ],
     turbo: [
       { tipo: "sim_pc", titulo: "🖥️ Investigue o computador de treino",
@@ -474,7 +474,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     vf: [
       { v: true, why: "O mouse é uma peça física." },
       { v: false, corrigir: { trecho: "hardware", opcoes: ["hardware", "software"], certo: "software" }, why: "Navegador é programa (aplicativo)." },
-      { v: true, why: "Ele liga primeiro e comanda tudo." },
+      { v: true, why: "É o primeiro programa que você vê funcionar quando liga o computador e comanda tudo." },
       { v: true, why: "Android (celular) e Windows (computador)." },
       { v: false, corrigir: { trecho: "funciona sozinho, sem nenhum software", opcoes: ["funciona sozinho, sem nenhum software", "precisa de software para funcionar"], certo: "precisa de software para funcionar" }, why: "Sem software o hardware não faz nada." }
     ]
@@ -614,10 +614,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         okMsg: "Isso! Pasta certa, nome claro, trabalho guardado.",
         explicacao: "Para organizar: abra o lugar, botão direito › Novo › Pasta, dê um nome claro e guarde os arquivos dentro." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "ordenar", titulo: "O caminho até a foto",
-        enunciado: "<p>Monte o <strong>caminho</strong> de pastas até a foto, da pasta maior para a menor.</p>",
+        enunciado: "<p>Monte o <strong>caminho</strong> de pastas até a foto, da pasta de fora para a de dentro.</p>",
         itens: ["Documentos", "Escola", "Ciências", "foto-maquete.jpg"],
         dicas: ["Comece pela pasta que guarda todas as outras."],
-        explicacao: "O caminho vai da pasta maior até o arquivo: Documentos › Escola › Ciências › foto-maquete.jpg." },
+        explicacao: "O caminho vai da pasta de fora até o arquivo: Documentos › Escola › Ciências › foto-maquete.jpg." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "sinais", titulo: "Marque os nomes de arquivo BEM dados",
         enunciado: "<p>Marque os nomes que dizem claramente o que tem dentro do arquivo.</p>",
         opcoes: [
@@ -807,7 +807,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { de: "Jogador123", t: "Boa partida! Quer jogar de novo?", c: "OK", why: "Mensagem educada sobre o jogo." },
           { de: "Desconhecido", t: "Me manda uma foto sua? É segredo nosso, não conta pra ninguém.", c: "PE", why: "Desconhecido pedindo foto e segredo é perigo." },
           { de: "Desconhecido", t: "Em que escola você estuda? Onde você mora?", c: "PE", why: "Escola e endereço são dados pessoais." },
-          { de: "Amiga_da_turma", t: "Vamos fazer o trabalho juntas amanhã na escola?", c: "OK", why: "Colega conhecida falando da escola." }],
+          { de: "Colega da sala (você conhece)", t: "Vamos fazer o trabalho juntas amanhã na escola?", c: "OK", why: "Colega conhecida falando da escola." }],
         okMsg: "Você reconheceu os sinais de perigo!",
         explicacao: "Mensagem educada de colega ou sobre o jogo: pode responder. Desconhecido pedindo foto, segredo, escola ou endereço: perigo, parar e contar a um adulto de confiança." },
       { id: "m6-sim-mensagens", tipo: "sim_pc", titulo: "💬 No computador: mensagens boas e mensagens perigosas",
@@ -862,7 +862,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     desafio: [
       {"tipo": "escolha", "titulo": "🟡 Desafio: o que está errado nesta mensagem?", "enunciado": "<p>Leia cada situação e descubra qual regra da netiqueta foi quebrada.</p>", "perguntas": [{"p": "No grupo da turma: <b>“OI GENTE, ALGUÉM TEM A LIÇÃO???”</b>", "opcoes": ["Está tudo em maiúsculas: parece grito", "Faltou pedir permissão para postar", "Passou um dado pessoal"], "certo": 0, "why": "Na internet, maiúsculas parecem <b>grito</b>."}, {"p": "O Davi postou uma foto do grupo de amigos sem falar com ninguém.", "opcoes": ["Faltou pedir permissão a quem aparece na foto", "Ele escreveu tudo em maiúsculas", "Ele passou a senha"], "certo": 0, "why": "A imagem é da pessoa: <b>peça permissão</b> antes de postar."}, {"p": "Alguém escreveu no chat do jogo: “manda o seu endereço que eu te mando um presente”.", "opcoes": ["Pede dado pessoal: não responda e conte a um adulto de confiança", "Pode responder, porque é um presente", "Responda só com o nome da rua"], "certo": 0, "why": "Endereço é <b>dado pessoal</b>: nunca passe para desconhecidos."}]},
-      {tipo:  "escolha", titulo:  "Escolha a versão respeitosa de cada mensagem", perguntas:  [{p:  "“QUE TRABALHO RUIM, VOCÊ NÃO SABE NADA”", opcoes:  ["“Acho que o trabalho pode melhorar. Quer ajuda?”", "“TRABALHO RUIM!!!”", "“Ninguém liga para o seu trabalho.”"], certo:  0, why:  "Mantém a ideia (dá para melhorar) sem gritar e oferece ajuda."}, {p:  "“Sai do grupo, ninguém te chamou”", opcoes:  ["“Vamos combinar juntos quem participa do grupo?”", "“Sai logo daqui.”", "“Ninguém quer você aqui.”"], certo:  0, why:  "Combinar as regras juntos resolve sem excluir ninguém."}, {p:  "“kkkk olha a foto dele, que feio”", opcoes:  ["“Melhor não postar a foto sem ele deixar.”", "“kkkk que foto feia”", "“Manda para todo mundo!”"], certo:  0, why:  "Foto de alguém só com a permissão da pessoa."}], explicacao:  "Dá para dizer a mesma coisa <b>sem ofender</b> e <b>sem gritar</b> (tudo em maiúsculas parece grito)."},
+      {tipo:  "escolha", titulo:  "Escolha a versão respeitosa de cada mensagem", perguntas:  [{p:  "“QUE TRABALHO RUIM, VOCÊ NÃO SABE NADA”", opcoes:  ["“Acho que o trabalho pode melhorar. Quer ajuda?”", "“TRABALHO RUIM!!!”", "“Ninguém liga para o seu trabalho.”"], certo:  0, why:  "Mantém a ideia (dá para melhorar) sem gritar e oferece ajuda."}, {p:  "“Sai do grupo, ninguém te chamou”", opcoes:  ["“Vamos combinar juntos as regras do grupo?”", "“Sai logo daqui.”", "“Ninguém quer você aqui.”"], certo:  0, why:  "Combinar as regras juntos resolve sem excluir ninguém."}, {p:  "“kkkk olha a foto dele, que feio”", opcoes:  ["“Melhor não postar a foto sem ele deixar.”", "“kkkk que foto feia”", "“Manda para todo mundo!”"], certo:  0, why:  "Foto de alguém só com a permissão da pessoa."}], explicacao:  "Dá para dizer a mesma coisa <b>sem ofender</b> e <b>sem gritar</b> (tudo em maiúsculas parece grito)."},
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "mensagens", titulo: "O que eu faço com essa mensagem?", app: "💬 Celular",
         botoes: [{ id: "R", rot: "💬 Responder com educação" }, { id: "A", rot: "🛑 Parar a conversa e contar a um adulto" }],
         enunciado: "<p>Chegaram várias mensagens. Escolha a <strong>melhor atitude</strong> para cada uma.</p>",
@@ -1087,7 +1087,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "Copiar deixa o original; recortar tira do lugar. O que foi copiado ou recortado fica na área de transferência até colar." }
     ],
     desafio: [
-      { tipo: "ordenar", titulo: "Mudar um texto de lugar só com atalhos",
+      { tipo: "ordenar", titulo: "Mudar um texto de lugar usando atalhos",
         itens: ["Selecionar o texto (arrastar o mouse)", "Apertar Ctrl + X (recortar)", "Clicar no lugar novo", "Apertar Ctrl + V (colar)", "Apertar Ctrl + S (salvar)"],
         explicacao: "Selecionar → recortar → clicar no lugar novo → colar → salvar." },
       { tipo: "tabela", titulo: "Treine de verdade", robo: {"paineis": ["🖱️ Copiar e colar (outra palavra)"], "passos": [{"fala": "Olha como eu copio e colo <b>outra</b> palavra, ESCOLA. 1º: <b>duplo clique</b> na palavra, para selecionar:", "painel": 0, "linha": "Duplo clique em ESCOLA (ela fica azul)"}, {"fala": "2º: aperto <b>Ctrl + C</b> para copiar (parece que nada acontece, mas ela foi guardada).", "painel": 0, "linha": "Ctrl + C", "marca": true}, {"fala": "3º: clico dentro da caixa.", "painel": 0, "linha": "Clique na caixa"}, {"fala": "4º: aperto <b>Ctrl + V</b> para colar:", "painel": 0, "linha": "Ctrl + V → ESCOLA apareceu!", "marca": true, "espera": 2600}], "fim": "Agora é a sua vez: copie e cole a palavra INFORMÁTICA! 💪"},
@@ -1126,7 +1126,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "Clique triplo = parágrafo; Ctrl + rodinha = zoom; Shift + clique = seleciona um intervalo; no celular, tocar e segurar mostra Copiar e Colar." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "ordenar", titulo: "Mudar um parágrafo de lugar",
         enunciado: "<p>Coloque em ordem os passos para <strong>mover</strong> (não copiar) um parágrafo.</p>",
-        itens: ["Selecionar o parágrafo", "Apertar Ctrl + X (recortar)", "Clicar no lugar novo", "Apertar Ctrl + V (colar)", "Apertar Ctrl + S (salvar)"],
+        itens: ["Selecionar o parágrafo com clique triplo", "Apertar Ctrl + X (recortar)", "Clicar no lugar novo", "Apertar Ctrl + V (colar)", "Apertar Ctrl + S (salvar)"],
         dicas: ["Mover = recortar e colar."],
         explicacao: "Mover: selecionar → Ctrl + X → clicar no lugar novo → Ctrl + V. No fim, Ctrl + S salva." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "sinais", titulo: "Marque os atalhos que EXISTEM de verdade",
@@ -1230,7 +1230,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         perguntas: [{ p: "A tela touchscreen é:", opcoes: ["Entrada e saída", "Só saída", "Só armazenamento"], certo: 0 }, { p: "CPU significa:", opcoes: ["Unidade Central de Processamento", "Computador Pessoal Útil", "Cabo de Ponta Única"], certo: 0 }],
         explicacao: "Resposta: Entrada e saída · Unidade Central de Processamento. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m3", titulo: "Turbo · Simulado M3",
-        perguntas: [{ p: "O programa principal, que liga primeiro, é o:", opcoes: ["Sistema operacional", "Aplicativo", "Navegador"], certo: 0 }, { p: "A tela trincou. O problema é de:", opcoes: ["Hardware", "Software", "Atualização"], certo: 0 }],
+        perguntas: [{ p: "O programa principal, o primeiro que você vê funcionar quando liga o computador, é o:", opcoes: ["Sistema operacional", "Aplicativo", "Navegador"], certo: 0 }, { p: "A tela trincou. O problema é de:", opcoes: ["Hardware", "Software", "Atualização"], certo: 0 }],
         explicacao: "Resposta: Sistema operacional · Hardware. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m4", titulo: "Turbo · Simulado M4",
         perguntas: [{ p: "O final .pdf é a:", opcoes: ["Extensão", "Pasta", "Senha"], certo: 0 }, { p: "Qual é o melhor nome?", opcoes: ["trabalho-historia.docx", "sem título 7.docx", "xxx.docx"], certo: 0 }],

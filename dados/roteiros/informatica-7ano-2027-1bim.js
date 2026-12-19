@@ -102,7 +102,7 @@
       tempo: T,
       abertura: [
         { fala: "Todo programador erra. O que diferencia os bons é saber achar o erro: depurar." },
-        { fala: "Em 1947, uma mariposa presa num computador causou uma falha. Desde então, erro de programa se chama bug, inseto." },
+        { fala: "Em 1947, os técnicos acharam uma mariposa presa num computador e anotaram no caderno: ‘primeiro caso real de bug encontrado’. A palavra bug já era usada para defeito; essa história deixou o nome famoso." },
         { acao: "No projetor: mostre um programa com “fim” dentro do repita e use o método do detetive em voz alta." }
       ],
       siglas: "Leia o “O que significa?” e a tabela dos erros comuns.",
@@ -128,7 +128,7 @@
         { fala: "Problema grande assusta. O segredo é dividir: decompor." },
         { acao: "Escreva “festa da turma” no quadro e decomponha com eles em 4 partes." },
         { fala: "No programa, quando uma parte se repete, a gente cria um bloco nosso, com nome, e chama quando precisar." },
-        { acao: "No projetor: crie o bloco refrão (gaveta 🧩 Meus blocos → “para fazer algo”, renomeie) e chame duas vezes." }
+        { acao: "No projetor: crie o bloco refrão (gaveta 🧩 Meus blocos → “para faça algo”, renomeie) e chame duas vezes." }
       ],
       siglas: "Leia o “O que significa?”. Bloco próprio = função ou procedimento.",
       onde: {
@@ -138,7 +138,7 @@
       },
       demonstracao: "Mostre que, depois de criado, o bloco aparece na gaveta 🧩 Meus blocos para ser chamado.",
       atencao: [
-        "Para renomear o bloco, clique em “fazer algo” e digite o nome.",
+        "Para renomear o bloco, clique em “faça algo” e digite o nome.",
         "No Turbo, o desafio é mudar SÓ dentro do bloco, sem mexer no programa principal."
       ],
       perguntas: [
@@ -190,7 +190,7 @@
         dica: "Premie no placar quem consertar sem pedir dica."
       },
       demonstracao: "Resolva o primeiro programa com a turma, falando a hipótese em voz alta.",
-      atencao: ["No Turbo são 3 erros: incentive a consertar e testar um de cada vez."],
+      atencao: ["Nos Turbos são 2 ou 3 erros: incentive a consertar e testar um de cada vez."],
       perguntas: [{ p: "Como sei que acabaram os erros?", r: "Quando o portal diz “Programa certo!”: o resultado obtido ficou igual ao esperado." }],
       curiosidade: "O maior desafio dos programadores não é escrever o programa, é achar os erros escondidos nele."
     },
@@ -208,7 +208,7 @@
         fechamento: "Passos, moedas, vidas, curtidas: tudo começa em 0 e soma 1.",
         dica: "Mostre a prova do portal: ela faz exatamente isso."
       },
-      demonstracao: "Mostre o “em lista … obter #” com a variável i no lugar do número.",
+      demonstracao: "Mostre o “na lista … obter nº” com a variável i no lugar do número.",
       atencao: ["O “alterar i por 1” fica dentro do repita mas fora do se: é a dúvida mais comum."],
       perguntas: [{ p: "Por que o i começa em 1?", r: "Porque é a posição que estamos conferindo, e as posições começam no 1." }],
       curiosidade: "Todo placar eletrônico, do futebol ao videogame, é um contador que soma pontos."

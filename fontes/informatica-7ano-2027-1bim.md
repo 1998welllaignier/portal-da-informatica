@@ -45,7 +45,7 @@ Neste bimestre você vai **programar de verdade**, montando blocos no próprio p
 | Parte | Para que serve |
 | 🗄️ Gavetas (à esquerda) | Guardam os blocos. Clique numa gaveta e arraste o bloco para a área branca |
 | 🧱 Área branca | Onde você monta o programa, encaixando um bloco embaixo do outro |
-| ▶️ Rodar o programa | O computador executa os blocos, de cima para baixo |
+| ▶️ Rodar o programa | O computador executa os blocos de cima para baixo |
 | 📺 Tela do programa | Mostra o que o programa escreveu. O portal confere se está certo |
 | 🗑️ Lixeira | Arraste para lá o bloco que não quer mais |
 
@@ -72,6 +72,7 @@ São as mesmas três ideias dos algoritmos:
 **Atenção à ordem:** se o “mostrar ‘fim’” ficar **dentro** do repita, ele aparece 3 vezes; se ficar **embaixo** do repita (fora dele), aparece só 1 vez, no final. A posição do bloco muda o resultado!
 Uma **variável** é uma caixinha com nome que guarda um valor: **definir nota para 7** guarda 7 na caixinha “nota”. Depois, o programa pode usar a nota numa conta ou numa condição.
 Para **mudar** o valor guardado, use o bloco **alterar … por** (gaveta 📦 Variáveis): **alterar vidas por -1** tira 1 da caixinha “vidas” (3 vira 2); **alterar pontos por 10** soma 10 aos pontos. É assim que os jogos contam vidas, pontos e tempo.
+**Como criar uma variável:** abra a gaveta 📦 Variáveis, clique em **Criar variável…**, digite o nome (ex.: n) e confirme; aparecem os blocos definir, alterar e o bloco com o nome dela. **Juntar textos:** o bloco **criar texto com** (gaveta 🔤 Texto) junta pedaços, como “Nota: ” e a variável nota. **Mais pedaços:** clique na ⚙️ engrenagem do bloco e arraste mais um “item” para dentro. Vale também para o **criar lista com**.
 ### 📖 O que significa?
 - **Programa**: algoritmo escrito numa linguagem que o computador entende. Onde eu vejo: todo aplicativo e todo jogo é um programa.
 - **Programar**: criar programas, dizendo ao computador o que fazer, passo a passo.
@@ -116,13 +117,13 @@ Cada item tem uma **posição**, contada a partir do **1**:
 Com a lista, o programa consegue:
 | Bloco | O que faz | Com a lista frutas |
 | 📝 criar lista com | Cria a lista com os itens | frutas = maçã, uva, caju, açaí |
-| em lista … obter # | Pega o item de uma posição | item nº 3 → **caju** |
+| na lista … obter nº | Pega o item de uma posição | item nº 3 → **caju** |
 | tamanho de | Conta quantos itens a lista tem | tamanho de frutas → **4** |
 | na lista … adicionar no fim | Coloca um item novo no final | adicionar “banana” → agora são 5 |
 | 👉 para cada item … na lista | Repete os blocos de dentro **uma vez para cada item** | mostra maçã, uva, caju, açaí (um por linha) |
 
 O **para cada** é uma repetição esperta: você não precisa saber quantos itens tem. Se a lista crescer, ele percorre os novos itens também.
-**Cuidado:** pedir o item nº 5 de uma lista com 4 itens dá problema: a posição **não existe**.
+**Cuidado:** pedir o item nº 5 de uma lista com 4 itens dá problema: a posição **não existe**, e a tela mostra **undefined** (“indefinido”, em inglês).
 ### 📖 O que significa?
 - **Lista**: variável que guarda vários itens em ordem, como a lista de chamada.
 - **Item** (ou **elemento**): cada valor guardado na lista.
@@ -152,7 +153,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) O para cada repete os blocos uma vez para cada item da lista.
 5. ( ) Numa lista de 4 itens, existe o item da posição 5.
 ### 🧠 Resumo da Aula
-A **lista** guarda vários **itens** em ordem numa variável só. Cada item tem uma **posição** (aqui começa no 1). Com a lista, o programa pega um item pela posição, descobre o **tamanho** (quantos itens tem), **adiciona** itens no fim e **percorre** todos com o **para cada**, que repete os blocos uma vez para cada item. Posição que não existe dá erro.
+A **lista** guarda vários **itens** em ordem numa variável só. Cada item tem uma **posição** (aqui começa no 1). Com a lista, o programa pega um item pela posição, descobre o **tamanho** (quantos itens tem), **adiciona** itens no fim e **percorre** todos com o **para cada**, que repete os blocos uma vez para cada item. Posição que não existe mostra undefined.
 **Palavras-chave:** lista · item · posição · tamanho · percorrer · para cada · adicionar
 
 ## 🗂️ Missão 3 – Registros: a ficha de cada coisa
@@ -163,9 +164,9 @@ Uma lista guarda vários itens **do mesmo tipo** (vários nomes, várias notas).
 | Ficha (registro) do aluno | |
 | campo **nome** | Ana |
 | campo **idade** | 12 |
-| campo **turma** | 7º A |
+| campo **turma** | 7A |
 
-Cada campo tem um **nome** (nome, idade, turma) e um **valor** (Ana, 12, 7º A). No editor:
+Cada campo tem um **nome** (nome, idade, turma) e um **valor** (Ana, 12, 7A). No editor:
 | Bloco | O que faz |
 | 🗂️ nova ficha | Cria uma ficha vazia (guarde numa variável, ex.: **aluno**) |
 | na ficha … o campo … vale … | Escreve um valor num campo da ficha |
@@ -218,8 +219,10 @@ Os erros mais comuns em blocos:
 | 📦 Bloco no lugar errado | Dentro em vez de fora (ou o contrário) | “fim” dentro do repita aparece 3 vezes |
 | 🔢 Número errado | Repete demais ou de menos | repita 4 em vez de 3 |
 | ⚖️ Condição trocada | Escolhe o caminho errado | se nota < 5, mostrar “passou” |
-| ✏️ Valor errado | Texto ou conta errada | mostrar “Óla” em vez de “Olá” |
-| ♾️ Repetição sem fim | O programa não para | enquanto verdadeiro, sem nunca mudar |
+| ✏️ Valor errado | Texto ou conta errada | mostrar “Tachu” em vez de “Tchau” |
+| ♾️ Repetição sem fim | O programa não para | repita enquanto n ≤ 3, sem nunca mudar o n |
+
+O bloco **repita enquanto** (gaveta 🔄 Enquanto) repete os blocos de dentro **enquanto a condição for verdadeira**. Se nada lá dentro muda a condição, ela nunca fica falsa e o programa não para: é a repetição sem fim.
 
 **O método do detetive 🕵️ (4 passos):**
 | Passo | O que fazer |
@@ -276,7 +279,7 @@ No programa é igual. E quando uma parte **se repete** em vários lugares, criam
 | Sem bloco próprio | Com o bloco **refrão** |
 | verso 1 · la la la · la la la · verso 2 · la la la · la la la | criar o bloco **refrão** (la la la · la la la) uma vez só; programa: verso 1 · **refrão** · verso 2 · **refrão** |
 
-Vantagens de criar o seu bloco (na gaveta 🧩 **Meus blocos**, com “para fazer algo” e dando um nome):
+Vantagens de criar o seu bloco (na gaveta 🧩 **Meus blocos**, com o bloco roxo “para faça algo” e dando um nome):
 | Vantagem | Por quê |
 | ✂️ Programa mais curto | A parte repetida é escrita uma vez só |
 | 🛠️ Conserta num lugar só | Mudou o refrão? Muda no bloco e vale em todos os lugares |
@@ -292,13 +295,13 @@ Vantagens de criar o seu bloco (na gaveta 🧩 **Meus blocos**, com “para faze
 ### 🌎 Onde eu uso isso?
 - Num **trabalho em grupo**, cada um faz uma parte (introdução, pesquisa, cartaz): decomposição.
 - Na **fábrica de carros**, cada setor monta uma parte (motor, porta, pintura).
-- O botão **“compartilhar”** é um bloco pronto que todo aplicativo reaproveita.
+- O botão **“compartilhar”** é um bloco pronto que muitos aplicativos reaproveitam, sem escrever de novo.
 | ✍️ Pense e escreva: decomponha uma tarefa de casa (arrumar o quarto, fazer o almoço) em pelo menos 3 partes. |
 |  |
 |  |
 
 ### 🎯 Missão
-🟢 **Básico** — no portal: decomponha problemas em partes; no editor, crie o bloco **refrão** e chame-o duas vezes.
+🟢 **Básico** — no portal: decomponha problemas em partes; no editor, chame o bloco **refrão** duas vezes.
 🟡 **Desafio** — no editor: um bloco próprio usado dentro de uma repetição.
 🔴 **Turbo** — no editor: conserte o refrão num lugar só e veja mudar em todos.
 ### ✅ Perguntas rápidas
@@ -329,7 +332,7 @@ Programadores de verdade trabalham muito em **dupla**. Um computador, duas cabe�
 | 3. ▶️ Testar | Rodar depois de cada parte, não só no final |
 | 4. 🔄 Trocar | Trocar de papel e seguir para a próxima parte |
 
-**Combinados da dupla:** falar com respeito (“acho que esse bloco vai dentro do repita”, e não “você é burro”); ouvir a ideia do outro antes de testar a sua; o erro é **da dupla**, não de um só.
+**Combinados da dupla:** falar com respeito (“acho que esse bloco vai dentro do repita”, e não “Isso tá tudo errado, deixa que eu faço!”); ouvir a ideia do outro antes de testar a sua; o erro é **da dupla**, não de um só.
 ### 📖 O que significa?
 - **Programação em dupla**: duas pessoas programando juntas no mesmo computador, com papéis diferentes.
 - **Piloto**: quem controla o mouse e o teclado e monta os blocos.
@@ -347,7 +350,7 @@ Programadores de verdade trabalham muito em **dupla**. Um computador, duas cabe�
 ### 🎯 Missão
 🟢 **Básico** — no portal: diga se cada atitude é do piloto ou do navegador e coloque o jeito de trabalhar em ordem; no editor, a dupla monta o programa do cardápio da cantina.
 🟡 **Desafio** — no editor: a dupla completa o programa com seleção.
-🔴 **Turbo** — no portal: a dupla escreve o plano do seu próprio programa.
+🔴 **Turbo** — no portal: a dupla coloca em ordem o plano do programa “Placar do jogo” e depois monta esse programa no editor.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O piloto fica com o mouse e monta os blocos.
@@ -419,14 +422,14 @@ Para contar os acertos usamos uma **variável contadora**, que começa em **0** 
 | Passo | Bloco |
 | 1 | definir **acertos** para 0 |
 | 2 | definir **i** para 1 (a posição que estamos conferindo) |
-| 3 | repita 4 vezes: **se** item **i** do gabarito = item **i** das respostas, **então** alterar **acertos** por 1; depois alterar **i** por 1 |
+| 3 | repita 4 vezes: **se** item **i** do gabarito = item **i** das respostas, **faça** alterar **acertos** por 1; depois alterar **i** por 1 |
 | 4 | mostrar na tela acertos → **3** |
 
 O bloco **alterar … por 1** (gaveta 📦 Variáveis) soma 1 ao valor da variável.
 ### 📖 O que significa?
 - **Quiz**: jogo de perguntas e respostas.
 - **Gabarito**: a lista das respostas certas.
-- **Contador**: variável que começa em 0 e aumenta de 1 em 1 para contar alguma coisa (acertos, vidas, moedas).
+- **Contador**: variável que começa em 0 e aumenta de 1 em 1 para contar alguma coisa (acertos, passos, moedas).
 - **Alterar … por 1**: bloco que soma 1 ao valor de uma variável.
 - **Comparar**: verificar se dois valores são iguais (=) ou diferentes, ou qual é maior.
 ### 🌎 Onde eu uso isso?

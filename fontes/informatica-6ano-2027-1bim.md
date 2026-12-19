@@ -69,21 +69,23 @@ Para conversar com o computador usamos principalmente o **mouse** e o **teclado*
 | Enter | Confirma ou pula para a linha de baixo |
 | Barra de espaço | Coloca um espaço entre as palavras |
 | Backspace (⟵) | Apaga a letra que está antes do cursor |
+| Delete (Del) | Apaga a letra que está depois do cursor |
 | Shift (⇧) | Segurando, faz uma letra maiúscula |
 | Caps Lock | Liga e desliga as maiúsculas para todas as letras |
+| AltGr | Segurando, faz o desenho do cantinho da tecla (como ° e ²) |
 | Setas (⬆️⬇️⬅️➡️) | Movem o cursor ou a seleção |
 
 **A janela** tem sempre os mesmos botões, no canto de cima, à direita:
 | Botão | Nome | O que faz |
 | ➖ | Minimizar | Esconde a janela na barra de tarefas (o programa continua aberto) |
-| ⬜ | Maximizar | Faz a janela ocupar a tela toda |
+| ⬜ | Maximizar | Faz a janela ocupar a tela toda. Depois, o mesmo botão vira ❐ **Restaurar**, que volta a janela ao tamanho de antes |
 | ❌ | Fechar | Fecha a janela e o programa |
 
 Lá embaixo fica a **barra de tarefas**, com o botão **Iniciar** e os programas abertos. Para voltar a uma janela minimizada, é só clicar no ícone dela na barra de tarefas. Fechar (❌) não apaga o programa: só deixa o computador mais livre, porque com muita coisa aberta o computador fica lento. O fundo da tela, com os **ícones**, é a **área de trabalho**.
 **Combinados da sala:** não comer nem beber perto do computador · não mexer nos cabos nem na mesa · não mexer nos arquivos dos colegas · avisar o professor quando algo der errado.
 ### 📖 O que significa?
 - **Mouse** (em inglês, “rato”, pelo formato com fio parecendo um rabinho): aparelho que move a seta na tela e aperta os botões. Onde eu vejo: ao lado do teclado, em todos os computadores da sala.
-- **Ponteiro**: a setinha que anda na tela quando você mexe o mouse. Às vezes vira uma mãozinha (em links) ou uma barrinha (onde dá para escrever).
+- **Ponteiro**: a setinha que anda na tela quando você mexe o mouse. Às vezes vira uma mãozinha (em links) ou um I (onde dá para escrever).
 - **Cursor**: a barrinha que pisca no lugar onde a letra vai aparecer quando você digitar.
 - **Ícone**: desenho pequeno que representa um programa, uma pasta ou um arquivo. Onde eu vejo: na área de trabalho e na tela do celular.
 - **Janela**: o retângulo onde um programa aparece aberto. Para que serve: cada programa trabalha dentro da sua janela, e podemos ter várias abertas.
@@ -101,9 +103,9 @@ Lá embaixo fica a **barra de tarefas**, com o botão **Iniciar** e os programas
 |  |
 
 ### 🎯 Missão
-🟢 **Básico** — no portal: treine as ações do mouse, ligue cada tecla ao que ela faz, descubra o botão certo da janela e mostre o que você já sabe no diagnóstico.
-🟡 **Desafio** — no portal: digite uma frase com letra maiúscula, espaço e acento, e resolva situações de janela que “sumiu”.
-🔴 **Turbo** — no portal: compare o mouse com o toque na tela do celular.
+🟢 **Básico** — no portal: use Enter, espaço, Backspace e Shift no Bloco de Notas, cace os símbolos do teclado, treine as teclas especiais e o mouse.
+🟡 **Desafio** — no portal: escolha a ação do mouse certa, copie frases com maiúscula, acento e símbolo e cuide da janela das Fotos.
+🔴 **Turbo** — no portal: socorro, a janela sumiu! Traga de volta e organize os passos.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -129,7 +131,7 @@ Todo computador, do celular ao caixa do mercado, trabalha em **etapas**:
 
 **Exemplo na calculadora:** você digita **2 + 3** (entrada), o processador faz a conta (processamento) e aparece **5** na tela (saída).
 Algumas peças são de **entrada e saída ao mesmo tempo**: a **tela sensível ao toque** (*touchscreen*) recebe o toque do dedo (entrada) e mostra as imagens (saída); o **fone com microfone** recebe a sua voz (entrada) e toca o som (saída).
-A **memória RAM** é diferente do armazenamento: ela guarda só o que está sendo usado **agora** e se apaga quando o computador desliga. Por isso, quem não **salva** o trabalho pode perdê-lo: **salvar sempre (Ctrl + S)** é o jeito de não perder.
+A **memória RAM** é diferente do armazenamento: ela guarda só o que está sendo usado **agora** e só funciona enquanto tem energia: quando o computador desliga ou a luz acaba, ela se apaga. Por isso, quem não **salva** o trabalho pode perdê-lo: **salvar sempre (Ctrl + S)** é o jeito de não perder.
 ### 📖 O que significa?
 - **Entrada**: tudo o que leva informação **para dentro** do computador. Onde eu vejo: quando digito no teclado ou falo no microfone.
 - **Processamento**: o trabalho que o computador faz com a informação: contas, comparações e instruções.
@@ -174,8 +176,8 @@ Todo computador é feito de duas partes que trabalham juntas:
 | 🔧 Hardware | As peças físicas, que dá para tocar | Teclado, mouse, monitor, processador, cabo, pen drive |
 | 💿 Software | Os programas, que não dá para pegar com a mão | Navegador, jogos, editor de texto, aplicativos do celular |
 
-Um jeito fácil de lembrar: **hardware é o que você chuta; software é o que você xinga** quando trava. 😅 Brincadeira à parte: o hardware sem software não faz nada, e o software precisa do hardware para funcionar.
-Existe um software especial, o **sistema operacional**, que é o primeiro a ligar e que comanda todo o resto: ele mostra a área de trabalho, abre as janelas e conversa com as peças.
+Um jeito fácil de lembrar: **hardware é o que você pega; software é o que você clica**. 😅 Brincadeira à parte: o hardware sem software não faz nada, e o software precisa do hardware para funcionar.
+Existe um software especial, o **sistema operacional**, que é o primeiro programa que você vê funcionar quando liga o computador e que comanda todo o resto: ele mostra a área de trabalho, abre as janelas e conversa com as peças.
 | Tipo de software | Para que serve | Exemplos |
 | ⚙️ Sistema operacional | Comanda o computador e os outros programas | Windows, Linux, Android, iOS |
 | 📱 Aplicativo (programa) | Faz uma tarefa para o usuário | Navegador (abrir sites), editor de texto (escrever trabalhos), calculadora (fazer contas), tocador de música (ouvir músicas), jogo |
@@ -186,13 +188,13 @@ O **navegador** é o aplicativo que abre os sites da internet, como este portal.
 - **Software**: palavra em inglês (*soft* = macio) para os programas. Não se traduz: dizemos software mesmo. Onde eu vejo: tudo o que aparece na tela.
 - **Programa**: conjunto de instruções que o computador segue para fazer uma tarefa, como escrever um texto ou tocar uma música.
 - **Aplicativo** (ou **app**): programa feito para uma tarefa do usuário. No celular, cada ícone da tela é um aplicativo.
-- **Sistema operacional**: o programa principal, que liga primeiro e comanda as peças e os outros programas. Exemplos: Windows (computador), Android e iOS (celular).
+- **Sistema operacional**: o programa principal, o primeiro programa que você vê funcionar quando liga o computador; ele comanda as peças e os outros programas. Exemplos: Windows (computador), Android e iOS (celular).
 - **Navegador**: aplicativo para abrir sites da internet. Exemplos: Chrome, Edge, Firefox.
 - **Atualização**: quando o fabricante melhora o software, corrige erros ou aumenta a segurança. Onde eu vejo: o aviso “atualizar agora” no celular.
 ### 🌎 Onde eu uso isso?
 - Quando o celular **trava**, o problema costuma ser de **software** (um app); quando a tela **quebra**, é de **hardware**.
 - Quando você **instala um jogo**, está colocando um **software** novo no aparelho.
-- Na **oficina de celular**, o técnico troca peças (hardware) ou formata e atualiza o sistema (software).
+- Na **oficina de celular**, o técnico troca peças (hardware) ou apaga tudo e reinstala o sistema (software).
 | ✍️ Pense e escreva: conte um problema que você já teve com um celular ou computador e diga se era de hardware ou de software. |
 |  |
 |  |
@@ -209,7 +211,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Android e Windows são sistemas operacionais.
 5. ( ) O hardware funciona sozinho, sem nenhum software.
 ### 🧠 Resumo da Aula
-O computador tem **hardware** (as peças físicas, que dá para tocar) e **software** (os programas). Um precisa do outro. O **sistema operacional** (Windows, Linux, Android, iOS) é o software principal: liga primeiro e comanda as peças e os **aplicativos**. Os aplicativos fazem tarefas para nós, como o **navegador**, que abre os sites. Problema de peça quebrada é de hardware; programa que trava é de software.
+O computador tem **hardware** (as peças físicas, que dá para tocar) e **software** (os programas). Um precisa do outro. O **sistema operacional** (Windows, Linux, Android, iOS) é o software principal: é o primeiro programa que você vê funcionar quando liga o computador e comanda as peças e os **aplicativos**. Os aplicativos fazem tarefas para nós, como o **navegador**, que abre os sites. Problema de peça quebrada é de hardware; programa que trava é de software.
 **Palavras-chave:** hardware · software · programa · aplicativo · sistema operacional · navegador · atualização
 
 ## 📁 Missão 4 – Pastas e arquivos
@@ -230,7 +232,7 @@ Todo arquivo tem um **nome** e uma **extensão**, o final depois do ponto, que m
 🆕 **Novidade: o .jxl.** O **JPEG XL** é um formato de imagem novo, que os navegadores Chrome e Firefox só passaram a abrir sozinhos em 2026 (o Safari, dos aparelhos da Apple, já abria antes). Ele deixa a foto **menor** com a mesma qualidade, aceita **fundo transparente** (como o .png), tem **mais cores** e pode ser **animado** (como o .gif). Mas o **.jpg continua sendo o mais usado**: o celular, a câmera e o WhatsApp ainda salvam em .jpg, e muitos programas ainda **não abrem** .jxl sem instalar nada (no Windows, por exemplo, só com uma extensão, e só no Windows 11). Formato novo demora para chegar a todo lugar.
 
 O lugar onde o arquivo está guardado é o **caminho**, como um endereço: **Documentos › Escola › Informática › trabalho.docx** quer dizer que o arquivo está na pasta Informática, que fica dentro de Escola, que fica dentro de Documentos.
-Para **salvar** um trabalho: **Arquivo → Salvar como**, escolha **onde** guardar, dê um **nome** e clique em **Salvar** (atalho: **Ctrl + S**). Depois, para achar, abra o **Explorador de Arquivos** (ícone de pasta amarela) e siga o caminho.
+Para **salvar** um trabalho: **Arquivo → Salvar como**, escolha **onde** guardar, dê um **nome** e clique em **Salvar** (atalho: **Ctrl + S**; na primeira vez, ele abre o Salvar como). Depois, para achar, abra o **Explorador de Arquivos** (ícone de pasta amarela) e siga o caminho.
 **Nomes bons** ajudam a achar: um nome bom **diz o que tem dentro** do arquivo (o assunto e, se ajudar, a turma ou o ano, como numa foto da festa de 2027). “redacao-meio-ambiente” é melhor que “sem título 3”, e “passeio-turma-2027.jpg” é melhor que “IMG_0001.jpg”. Nome ruim não diz nada: nomes genéricos, como “novo arquivo (2)”, ou letras soltas, como “qwerty”, fazem você perder tempo procurando depois.
 ### 📖 O que significa?
 - **Arquivo**: qualquer trabalho ou informação guardada no computador com um nome. Onde eu vejo: fotos da galeria, músicas, documentos.
@@ -274,7 +276,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 Tudo o que o computador guarda é **dado**. Mas os dados não são todos iguais: cada **tipo** serve para uma coisa e o computador trata cada um de um jeito.
 | Tipo de dado | Exemplo | O computador consegue… |
 | 🔤 Texto | “Maria”, “Rua das Flores” | Juntar, procurar letras, pôr em ordem alfabética |
-| 🔢 Número | 12, 3,5, 150 | Fazer contas (somar, tirar a média) |
+| 🔢 Número | 12 · 3,5 · 150 | Fazer contas (somar, tirar a média) |
 | 📅 Data | 10/05/2027 | Contar quantos dias faltam, ver o que vem antes |
 | ✅ Lógico (verdadeiro ou falso) | sim / não | Decidir: “se veio à aula, marca presença” |
 | 🖼️ Imagem | foto, desenho | Mostrar, recortar, mudar o tamanho |
@@ -357,8 +359,8 @@ Se alguém for ofendido na rede, o que fazer: **não compartilhar** a ofensa, **
 
 ### 🎯 Missão
 🟢 **Básico** — no portal: diga se cada atitude é netiqueta ou não, separe o que pode e o que não pode compartilhar e escolha o que fazer em situações de perigo.
-🟡 **Desafio** — no portal: reescreva mensagens grosseiras de um jeito respeitoso.
-🔴 **Turbo** — no portal: crie as regras de convivência do grupo da sua turma.
+🟡 **Desafio** — no portal: descubra a regra quebrada e escolha a versão respeitosa de cada mensagem.
+🔴 **Turbo** — no portal: decida o que pode ir para um desconhecido e marque as boas regras do grupo, os sinais de perigo e as senhas fortes.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na internet, escrever tudo em maiúsculas parece que a pessoa está gritando.
@@ -367,7 +369,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Se um desconhecido pedir para eu guardar segredo dos adultos, devo parar a conversa e contar para um adulto de confiança.
 5. ( ) Compartilhar uma ofensa contra um colega ajuda a resolver o problema.
 ### 🧠 Resumo da Aula
-Na internet também há pessoas de verdade, por isso usamos a **netiqueta**: falar com respeito, não escrever tudo em maiúsculas (parece grito), pensar antes de postar e pedir permissão para postar fotos de alguém. **Senha** e **dados pessoais** (endereço, telefone, escola) não se passam para ninguém. Desconhecido pedindo foto, endereço ou segredo é **perigo**: parar, não responder e contar a um **adulto de confiança**. Viu alguém sendo ofendido? Não compartilhe: **apoie**, guarde o **print** e **denuncie**.
+Na internet também há pessoas de verdade, por isso usamos a **netiqueta**: falar com respeito, não escrever tudo em maiúsculas (parece grito), pensar antes de postar e pedir permissão para postar fotos de alguém. A **senha** não se passa para ninguém, e os **dados pessoais** (endereço, telefone, escola) não se passam para quem você não conhece. Desconhecido pedindo foto, endereço ou segredo é **perigo**: parar, não responder e contar a um **adulto de confiança**. Viu alguém sendo ofendido? Não compartilhe: **apoie**, guarde o **print** e **denuncie**.
 **Palavras-chave:** netiqueta · postar · dados pessoais · senha · print · denunciar · adulto de confiança
 
 ## ⌨️ Missão 7 – Extra: Digitação sem medo
@@ -402,7 +404,7 @@ No teclado brasileiro (**ABNT2**), os acentos se fazem em **dois toques**: prime
 ### 🌎 Onde eu uso isso?
 - Em **trabalhos e provas** no computador, quem digita bem termina mais rápido e erra menos.
 - Para **preencher cadastros** (inscrições, vagas de emprego), o nome precisa estar escrito certo, com acento e maiúscula.
-- Em muitas **profissões** (secretária, atendente, programador, jornalista), digitar bem é exigido.
+- Em muitas **profissões** (secretária ou secretário, atendente, programadora ou programador, jornalista), digitar bem é exigido.
 | ✍️ Pense e escreva: em que situação da sua vida você vai precisar digitar rápido e sem erros? |
 |  |
 |  |
@@ -437,6 +439,8 @@ Um **atalho** é um jeito rápido de fazer algo apertando teclas juntas, sem pre
 | Alt + Tab | Troca de janela | *Tab* = tabulação, pula de uma para outra |
 | Windows + E | Abre o Explorador de Arquivos | E de *explorer* (explorador) |
 
+⚠️ No **Word em português**, alguns atalhos mudam: salvar é **Ctrl + B** e selecionar tudo é **Ctrl + T** (lá, Ctrl + S sublinha). No Bloco de Notas e no navegador, vale a tabela acima.
+
 **Atalhos do mouse:**
 | Atalho | O que faz |
 | Duplo clique numa palavra | Seleciona a palavra |
@@ -464,7 +468,7 @@ Um **atalho** é um jeito rápido de fazer algo apertando teclas juntas, sem pre
 
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada atalho ao que ele faz, escolha o atalho certo para cada situação e diferencie copiar de recortar.
-🟡 **Desafio** — no portal: coloque em ordem os passos para mover um texto de lugar usando só atalhos.
+🟡 **Desafio** — no portal: coloque em ordem os passos para mover um texto de lugar usando atalhos.
 🔴 **Turbo** — no portal: descubra atalhos escondidos e o que eles fazem.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:

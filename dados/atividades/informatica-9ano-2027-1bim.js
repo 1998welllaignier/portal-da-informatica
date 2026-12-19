@@ -110,7 +110,7 @@
           { p: "Quem é o pai de praia.jpg?", r: ["Fotos"], tipo: "letras" }],
         dicas: ["Escreva o caminho assim: Documentos > Escola > Informática > grafo.png", "Conte os passos a partir da raiz."],
         explicacao: "Caminho: Documentos > Escola > Informática > grafo.png. Escola = nível 1; grafo.png = nível 3. O pai de praia.jpg é Fotos." },
-      { tipo: "classificar", modo: "tabela", titulo: "Raiz, pai, filho ou folha?",
+      { tipo: "classificar", modo: "tabela", titulo: "Raiz, do meio ou folha?",
         enunciado: "<p>Na árvore genealógica: <strong>Vovó Rita</strong> → filhos <strong>Ana</strong> e <strong>Beto</strong> → Ana tem a filha <strong>Clara</strong>; Beto não tem filhos.</p>",
         colunaItem: "Pessoa", colunaResp: "Na árvore é…",
         categorias: [{ id: "R", rot: "🌱 Raiz" }, { id: "M", rot: "👨‍👧 Pai/mãe e filho ao mesmo tempo" }, { id: "F", rot: "🍃 Folha" }],
@@ -124,7 +124,7 @@
         perguntas: [
           { p: "Um grafo em que dá para sair de A, passar por B e C e voltar a A:", opcoes: ["Não é árvore: tem ciclo", "É árvore", "É uma folha"], certo: 0, why: "Árvores não têm voltas." },
           { p: "Numa árvore, entre dois vértices existe:", opcoes: ["Um único caminho", "Vários caminhos", "Nenhum caminho"], certo: 0 },
-          { p: "Por que as pastas do computador são uma árvore?", opcoes: ["Cada pasta tem uma só pasta-mãe e não há voltas", "Porque são verdes", "Porque têm ciclos"], certo: 0 },
+          { p: "Por que as pastas do computador são uma árvore?", opcoes: ["Cada pasta está dentro de uma só pasta (o pai) e não há voltas", "Porque são verdes", "Porque têm ciclos"], certo: 0 },
           { p: "O mata-mata da Copa é uma árvore em que o campeão fica:", opcoes: ["Na raiz", "Nas folhas", "Fora da árvore"], certo: 0, why: "As folhas são os times do começo." }],
         explicacao: "Árvore: sem ciclos, um único caminho entre dois vértices, cada vértice com um só pai." }
     ],
@@ -186,6 +186,7 @@
     ],
     desafio: [
       { tipo: "arvore", titulo: "A árvore da triagem", modo: "decisao",
+        enunciado: "<p>Um exemplo inventado, bem mais simples que a triagem de verdade do posto. Siga as respostas.</p>",
         raiz: { t: "❓ Tem dificuldade para respirar?", filhos: [
           { r: "Sim", t: "🔴 Atendimento imediato" },
           { r: "Não", t: "❓ Tem febre há mais de 3 dias?", filhos: [{ r: "Sim", t: "🟡 Atendimento em breve" }, { r: "Não", t: "🟢 Pode aguardar" }] }] },
@@ -199,7 +200,7 @@
       { tipo: "tabela", titulo: "Quantas perguntas?", enunciado: "<p>Agora é o contrário: quantas perguntas de sim ou não, <strong>no mínimo</strong>, para achar 1 opção entre todas? Lembre: cada pergunta dobra (2, 4, 8, 16, 32…). Procure o primeiro número da sequência que chega ao total de opções.</p>", robo: {"paineis": ["❓ Outro exemplo: 8 opções"], "passos": [{"fala": "A cada pergunta, as opções caem pela <b>metade</b>. Escrevo até sobrar 1:", "painel": 0, "linha": "8 → 4 → 2 → 1"}, {"fala": "Conto as setas: são as perguntas.", "painel": 0, "linha": "8 opções → 3 perguntas", "marca": true, "espera": 2600}], "fim": "Agora é a sua vez: faça com 16, 32 e 1.000! 💪"},
         colunas: ["Opções", "Perguntas de sim ou não, no mínimo"],
         linhas: [["16 animais", { r: "4", tipo: "num" }], ["32 objetos", { r: "5", tipo: "num" }], ["1.000 palavras", { r: "10", tipo: "num", dica: "2 elevado a 10 = 1.024." }]],
-        explicacao: "Cada pergunta dobra: 4 perguntas → 16; 5 → 32; 10 → 1.024. É a mesma ideia da busca binária." }
+        explicacao: "Cada pergunta dobra: 4 perguntas → 16; 5 → 32; 10 → 1.024. Cada pergunta corta as opções pela metade." }
     ],
     vf: [
       { v: true, why: "Folhas = decisões." },
@@ -219,7 +220,7 @@
         linhas: [
           ["Portão", { r: "Pátio", tipo: "letras" }],
           ["Cantina", { r: "Pátio", tipo: "letras" }],
-          ["Biblioteca", { r: ["Pátio, Informática", "Informática, Pátio"], tipo: "letras" }]],
+          ["Biblioteca", { r: ["Pátio, Informática", "Informática, Pátio", "Pátio e Informática", "Informática e Pátio", "Pátio, Sala de Informática", "Sala de Informática, Pátio"], tipo: "letras" }]],
         explicacao: "Os vizinhos de um vértice são os ligados diretamente a ele: Portão → Pátio; Cantina → Pátio; Biblioteca → Pátio e Informática." }
     ],
     basico: [
@@ -640,8 +641,8 @@
       dicas: ["Compare: Escola → Ponte direto (6) ou Escola → Posto → Ponte (3 + 2)?", "Some todos os caminhos até a Cachoeira antes de escolher."],
       explicacao: "Escola → Posto → Ponte → Trilha → Cachoeira = 3 + 2 + 2 + 4 = 11 min. Pelo Sítio: 3 + 7 + 2 = 12." });
   mais("m1", "turbo",
-    Object.assign({ tipo: "grafo", titulo: "🚑 A ambulância: da Cantina até a Biblioteca", de: "Ca", para: "Bi", unidade: "minutos", descricao: "Grafo da escola" }, escola,
-      { enunciado: "<p>Um aluno passou mal na Biblioteca e a enfermeira está na Cantina. Clique nos vértices, um depois do outro, começando pela <b>Cantina</b>, pelo caminho mais curto.</p>", explicacao: "Cantina → Pátio → Biblioteca = 1 + 2 = 3 minutos. Pela Sala de Informática seriam 1 + 2 + 1 = 4." }));
+    Object.assign({ tipo: "grafo", titulo: "🩺 Socorro rápido: da Cantina até a Biblioteca", de: "Ca", para: "Bi", unidade: "minutos", descricao: "Grafo da escola" }, escola,
+      { enunciado: "<p>Um aluno passou mal na Biblioteca e quem vai socorrer está na Cantina. Clique nos vértices, um depois do outro, começando pela <b>Cantina</b>, pelo caminho mais curto.</p>", explicacao: "Cantina → Pátio → Biblioteca = 1 + 2 = 3 minutos. Pela Sala de Informática seriam 1 + 2 + 1 = 4." }));
 
   /* ---------- M2 · árvores ---------- */
   A.m2.gancho = { html: "<p>🏆 No mata-mata da Copa, muitos times começam e só <b>um</b> fica campeão. No celular, a pasta <b>Fotos</b> tem pastas dentro, que têm arquivos dentro.</p><p>🤔 O que o chaveamento da Copa e as pastas do celular têm em comum? Por que os dois são uma “árvore de cabeça para baixo”?</p>" };
@@ -664,7 +665,7 @@
   mais("m2", "desafio",
     { tipo: "arvore", titulo: "👵 A árvore genealógica", modo: "pastas",
       raiz: { t: "👵 Vó Rosa", filhos: [{ t: "👩 Tia Lu", filhos: [{ t: "👧 Bia" }] }, { t: "👨 Pai Zé", filhos: [{ t: "🧒 Caio" }, { t: "👦 Davi" }] }] },
-      enunciado: "<p>A família da Bia em árvore: a vó em cima, os filhos dela embaixo, e os netos no fim.</p>",
+      enunciado: "<p>A família do Caio em árvore: a vó em cima, os filhos dela embaixo e os netos no fim.</p>",
       perguntas: [
         { p: "Quem é a raiz?", r: ["Vó Rosa", "Rosa"], tipo: "letras" },
         { p: "Quem é o pai do Caio na árvore?", r: ["Pai Zé", "Zé"], tipo: "letras" },
@@ -691,7 +692,7 @@
         { r: "Não", t: "❓ É de plástico?", filhos: [
           { r: "Sim", t: "🔴 Lixeira vermelha" },
           { r: "Não", t: "❓ É de vidro?", filhos: [{ r: "Sim", t: "🟢 Lixeira verde" }, { r: "Não", t: "🟡 Lixeira amarela (metal)" }] }] }] },
-      enunciado: "<p>Na coleta seletiva da escola, cada material tem a sua lixeira. Siga a árvore de decisão, da raiz até a folha.</p>",
+      enunciado: "<p>Na coleta seletiva da escola, cada material tem a sua lixeira. Esta árvore separa só papel, plástico, vidro e metal. Siga a árvore de decisão, da raiz até a folha.</p>",
       perguntas: [
         { p: "Uma garrafa de <b>vidro</b> vai para qual lixeira?", r: ["verde", "Lixeira verde"], tipo: "letras" },
         { p: "Quantas decisões (folhas) a árvore tem?", r: "4", num: true },
@@ -903,7 +904,7 @@
       dicas: ["Some cada caminho: pela Escada e pelos Jogos, e pelos Lanches e pela Livraria."],
       explicacao: "Entrada → Lanches → Livraria → Cinema = 2 + 4 + 1 = 7 min. Pela Escada e pelos Jogos: 1 + 5 + 2 = 8." });
   mais("m8", "turbo",
-    Object.assign({ tipo: "grafo", titulo: "🚪 Rota de fuga da Cantina, com o corredor em reforma", de: "Ca", para: "In", unidade: "minutos", descricao: "Grafo da escola sem o corredor Pátio–Informática (em reforma)" }, escolaReforma,
+    Object.assign({ tipo: "grafo", titulo: "🧭 Da Cantina à Sala de Informática, com o corredor em reforma", de: "Ca", para: "In", unidade: "minutos", descricao: "Grafo da escola sem o corredor Pátio–Informática (em reforma)" }, escolaReforma,
       { enunciado: "<p>Ainda com o corredor <b>Pátio–Sala de Informática</b> em reforma, a professora precisa ir da <b>Cantina</b> até a <b>Sala de Informática</b>. Trace o caminho mais curto.</p>",
         explicacao: "Cantina → Pátio → Biblioteca → Sala de Informática = 1 + 2 + 1 = 4 minutos. Sem a reforma, seria 1 + 2 = 3." }));
 })();

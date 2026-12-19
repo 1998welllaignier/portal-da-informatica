@@ -373,8 +373,8 @@
     { tipo: "escolha", de: "m5", titulo: "M5 · Autômatos", perguntas: [{"p": "Catraca liberada + empurrar:", "opcoes": ["Gira e fica travada", "Fica liberada"], "certo": 0}, {"p": "Travada e liberada são:", "opcoes": ["Entradas", "Estados"], "certo": 1}],
       explicacao: "Catraca liberada + empurrar: → <strong>Gira e fica travada</strong> · Travada e liberada são: → <strong>Estados</strong>" },
     pega("m5"),
-    { tipo: "escolha", de: "m6", titulo: "M6 · Eventos", perguntas: [{"p": "O botão foi apertado 3 vezes. O tratador roda:", "opcoes": ["Toda vez que o evento acontece", "Uma vez só"], "certo": 0}, {"p": "A porta automática abre quando o sensor:", "opcoes": ["Desliga", "Percebe alguém"], "certo": 1}],
-      explicacao: "O botão foi apertado 3 vezes. O tratador roda: → <strong>Toda vez que o evento acontece</strong> · A porta automática abre quando o sensor: → <strong>Percebe alguém</strong>" },
+    { tipo: "escolha", de: "m6", titulo: "M6 · Eventos", perguntas: [{"p": "O botão foi apertado 3 vezes. O tratador roda quantas vezes?", "opcoes": ["3 vezes", "1 vez só"], "certo": 0}, {"p": "A porta automática abre quando o sensor:", "opcoes": ["Desliga", "Percebe alguém"], "certo": 1}],
+      explicacao: "O botão foi apertado 3 vezes. O tratador roda quantas vezes? → <strong>3 vezes</strong> · A porta automática abre quando o sensor: → <strong>Percebe alguém</strong>" },
     pega("m6"),
     { tipo: "escolha", de: "m7", titulo: "M7 · O semáforo", perguntas: [{"p": "Está verde. Tique. Fica:", "opcoes": ["Amarelo", "Vermelho"], "certo": 0}, {"p": "Está vermelho e o pedestre aperta o botão. Fica:", "opcoes": ["Verde", "Vermelho"], "certo": 1}],
       explicacao: "Está verde. Tique. Fica: → <strong>Amarelo</strong> · Está vermelho e o pedestre aperta o botão. Fica: → <strong>Vermelho</strong>" },
@@ -433,7 +433,7 @@
   ];
   A.m3.aplicar = [
     { tipo: "arvore", titulo: "🛠️ Na vida real: em que lixeira vai?", modo: "decisao",
-      raiz: { t: "❓ É de papel?", filhos: [{ r: "Sim", t: "🔵 Lixeira azul" }, { r: "Não", t: "❓ É de plástico?", filhos: [{ r: "Sim", t: "🔴 Lixeira vermelha" }, { r: "Não", t: "🟢 Outra lixeira" }] }] },
+      raiz: { t: "❓ É de papel?", filhos: [{ r: "Sim", t: "🔵 Lixeira azul" }, { r: "Não", t: "❓ É de plástico?", filhos: [{ r: "Sim", t: "🔴 Lixeira vermelha" }, { r: "Não", t: "⚪ Outra lixeira (vidro ou metal)" }] }] },
       enunciado: "<p>Siga a árvore de decisão da coleta seletiva, da raiz até a folha.</p>",
       perguntas: [{ p: "Uma garrafa de <b>plástico</b> vai para qual lixeira?", r: ["vermelha", "Lixeira vermelha"], tipo: "letras" }, { p: "Quantas folhas (decisões) a árvore tem?", r: "3", num: true }],
       dicas: ["Plástico: é de papel? não → é de plástico? sim."],
@@ -491,6 +491,6 @@
       { enunciado: "<p>O corredor entre o Pátio e a Sala de Informática está em reforma (ele sumiu do grafo). Começando pela <b>Sala de Informática</b>, clique nos vértices até o <b>Portão</b>.</p>",
         explicacao: "Sala de Informática → Biblioteca → Pátio → Portão = 1 + 2 + 1 = 4 minutos." }),
     VIDA(["O lugar mais conectado é o de maior…", ["Grau", "Peso"], "Mais arestas = maior <b>grau</b>."],
-      ["Quando um corredor fecha, o caminho mais curto…", ["Pode mudar", "Nunca muda"], "Sem a aresta, é preciso procurar de novo: o caminho <b>muda</b>."])
+      ["Quando um corredor fecha, o caminho mais curto…", ["Pode mudar", "Nunca muda"], "Sem a aresta, é preciso procurar de novo: o caminho <b>pode mudar</b>."])
   ];
 })();

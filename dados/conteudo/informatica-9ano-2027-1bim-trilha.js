@@ -383,7 +383,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "Já jogou <strong>“adivinhe o objeto”</strong> com perguntas de sim ou não? Isso é uma <strong>árvore de decisão</strong>: cada vértice é uma <strong>pergunta</strong>, cada galho é uma <strong>resposta</strong> (sim ou não) e cada <strong>folha</strong> é a <strong>decisão</strong> final."
+     "h": "Já jogou <strong>“adivinhe o objeto”</strong> com perguntas de sim ou não? Isso é uma <strong>árvore de decisão</strong>: cada vértice de dentro é uma <strong>pergunta</strong>, cada galho é uma <strong>resposta</strong> (sim ou não) e cada <strong>folha</strong> é a <strong>decisão</strong> final."
     },
     {
      "t": "tabela",
@@ -456,7 +456,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim-trilha", {
     "O atendimento automático do telefone usa uma árvore de decisão."
    ],
    "resumo": {
-    "texto": "Na **árvore de decisão**, cada vértice é uma **pergunta** de sim ou não, cada galho é uma resposta e cada **folha** é uma **decisão**. Boas perguntas têm resposta clara.",
+    "texto": "Na **árvore de decisão**, cada vértice de dentro é uma **pergunta** de sim ou não, cada galho é uma resposta e cada **folha** é uma **decisão**. Boas perguntas têm resposta clara.",
     "chaves": [
      "árvore de decisão",
      "decisão",
@@ -541,6 +541,16 @@ PORTAL.registrarConteudo("informatica-9ano-2027-1bim-trilha", {
      "termo": "Grau",
      "rotulo": "<strong>Grau</strong>",
      "def": "quantos vizinhos um lugar tem."
+    },
+    {
+     "termo": "Variável",
+     "rotulo": "<strong>Variável</strong>",
+     "def": "um espaço com nome que guarda um valor, que pode mudar (exemplo: <strong>tela</strong> guarda verdadeiro ou falso)."
+    },
+    {
+     "termo": "Ficha",
+     "rotulo": "<strong>Ficha</strong>",
+     "def": "um conjunto de dados com nome, dividido em <strong>campos</strong>. Na ficha <strong>rede</strong>, cada campo tem o nome de uma pessoa e guarda a lista de amigos dela."
     }
    ],
    "ondeUso": {

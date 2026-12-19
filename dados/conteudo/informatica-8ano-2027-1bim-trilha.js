@@ -88,6 +88,35 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
   },
   {
    "t": "p",
+   "h": "<strong>Algumas atividades usam o editor de blocos:</strong>"
+  },
+  {
+   "t": "tabela",
+   "cab": [
+    "Parte",
+    "Para que serve"
+   ],
+   "linhas": [
+    [
+     "🗄️ Gavetas (à esquerda)",
+     "Guardam os blocos. Clique numa gaveta e arraste o bloco para a área branca"
+    ],
+    [
+     "🧱 Área branca",
+     "Onde você monta o programa, encaixando um bloco embaixo do outro"
+    ],
+    [
+     "▶️ Rodar o programa",
+     "O computador executa os blocos, de cima para baixo"
+    ],
+    [
+     "📺 Tela do programa",
+     "Mostra o que o programa escreveu. O portal confere se está certo"
+    ]
+   ]
+  },
+  {
+   "t": "p",
    "h": "🔎 <strong>Todas as respostas estão aqui na apostila.</strong> Errou? Leia de novo com calma e tente outra vez. Você consegue!"
   },
   {
@@ -551,7 +580,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
    "ondeUso": {
     "itens": [
      "Procurar uma palavra no <strong>dicionário</strong>: abrimos no meio.",
-     "Os <strong>contatos do celular</strong>, em ordem alfabética.",
+     "Os <strong>contatos do celular</strong> ficam em ordem alfabética: dá para pular direto para perto do nome.",
      "O jogo de <strong>adivinhar o número</strong>."
     ],
     "reflexao": ""
@@ -608,7 +637,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
       ],
       [
        "5",
-       "Faça outra passada, até uma passada inteira <strong>sem nenhuma troca</strong>"
+       "Faça outra passada. Com N itens, bastam <strong>N − 1 passadas</strong>; e, se uma passada inteira não fizer <strong>nenhuma troca</strong>, a lista já está ordenada e dá para parar antes"
       ]
      ]
     },
@@ -631,15 +660,19 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
       ],
       [
        "2ª",
-       "3&lt;6 mantém · 6&gt;1 troca",
+       "3&lt;6 mantém · 6&gt;1 troca · 6&lt;9 mantém",
        "3, 1, <strong>6, 9</strong>"
       ],
       [
        "3ª",
-       "3&gt;1 troca",
+       "3&gt;1 troca · 3&lt;6 mantém · 6&lt;9 mantém",
        "<strong>1, 3, 6, 9</strong>"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "Com 4 itens, bastaram <strong>3 passadas</strong> (N − 1)."
     },
     {
      "t": "p",
@@ -688,7 +721,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-1bim-trilha", {
     "9, 6, 3, 1 está em ordem crescente."
    ],
    "resumo": {
-    "texto": "O **método da bolha** compara **vizinhos** e **troca** quando o da esquerda é maior. Uma volta inteira é uma **passada**; o maior sobe para o final. Termina quando uma passada não faz nenhuma troca.",
+    "texto": "O **método da bolha** compara **vizinhos** e **troca** quando o da esquerda é maior. Uma volta inteira é uma **passada**; o maior sobe para o final. Para quando uma passada não faz nenhuma troca, ou depois de N − 1 passadas.",
     "chaves": [
      "ordenar",
      "método da bolha",

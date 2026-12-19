@@ -198,12 +198,20 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
        "Apaga a letra que está antes do cursor"
       ],
       [
+       "Delete (Del)",
+       "Apaga a letra que está depois do cursor"
+      ],
+      [
        "Shift (⇧)",
        "Segurando, faz uma letra maiúscula"
       ],
       [
        "Caps Lock",
        "Liga e desliga as maiúsculas para todas as letras"
+      ],
+      [
+       "AltGr",
+       "Segurando, faz o desenho do cantinho da tecla (como ° e ²)"
       ],
       [
        "Setas (⬆️⬇️⬅️➡️)",
@@ -231,7 +239,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
       [
        "⬜",
        "Maximizar",
-       "Faz a janela ocupar a tela toda"
+       "Faz a janela ocupar a tela toda. Depois, o mesmo botão vira ❐ <strong>Restaurar</strong>, que volta a janela ao tamanho de antes"
       ],
       [
        "❌",
@@ -258,7 +266,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     {
      "termo": "Ponteiro",
      "rotulo": "<strong>Ponteiro</strong>",
-     "def": "a setinha que anda na tela quando você mexe o mouse. Às vezes vira uma mãozinha (em links) ou uma barrinha (onde dá para escrever)."
+     "def": "a setinha que anda na tela quando você mexe o mouse. Às vezes vira uma mãozinha (em links) ou um I (onde dá para escrever)."
     },
     {
      "termo": "Cursor",
@@ -389,7 +397,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "A <strong>memória RAM</strong> é diferente do armazenamento: ela guarda só o que está sendo usado <strong>agora</strong> e se apaga quando o computador desliga. Por isso, quem não <strong>salva</strong> o trabalho pode perdê-lo: <strong>salvar sempre (Ctrl + S)</strong> é o jeito de não perder."
+     "h": "A <strong>memória RAM</strong> é diferente do armazenamento: ela guarda só o que está sendo usado <strong>agora</strong> e só funciona enquanto tem energia: quando o computador desliga ou a luz acaba, ela se apaga. Por isso, quem não <strong>salva</strong> o trabalho pode perdê-lo: <strong>salvar sempre (Ctrl + S)</strong> é o jeito de não perder."
     }
    ],
    "termos": [
@@ -514,11 +522,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "Um jeito fácil de lembrar: <strong>hardware é o que você chuta; software é o que você xinga</strong> quando trava. 😅 Brincadeira à parte: o hardware sem software não faz nada, e o software precisa do hardware para funcionar."
+     "h": "Um jeito fácil de lembrar: <strong>hardware é o que você pega; software é o que você clica</strong>. 😅 Brincadeira à parte: o hardware sem software não faz nada, e o software precisa do hardware para funcionar."
     },
     {
      "t": "p",
-     "h": "Existe um software especial, o <strong>sistema operacional</strong>, que é o primeiro a ligar e que comanda todo o resto: ele mostra a área de trabalho, abre as janelas e conversa com as peças."
+     "h": "Existe um software especial, o <strong>sistema operacional</strong>, que é o primeiro programa que você vê funcionar quando liga o computador e que comanda todo o resto: ele mostra a área de trabalho, abre as janelas e conversa com as peças."
     },
     {
      "t": "tabela",
@@ -569,7 +577,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     {
      "termo": "Sistema operacional",
      "rotulo": "<strong>Sistema operacional</strong>",
-     "def": "o programa principal, que liga primeiro e comanda as peças e os outros programas. Exemplos: Windows (computador), Android e iOS (celular)."
+     "def": "o programa principal, o primeiro programa que você vê funcionar quando liga o computador; ele comanda as peças e os outros programas. Exemplos: Windows (computador), Android e iOS (celular)."
     },
     {
      "termo": "Navegador",
@@ -586,7 +594,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     "itens": [
      "Quando o celular <strong>trava</strong>, o problema costuma ser de <strong>software</strong> (um app); quando a tela <strong>quebra</strong>, é de <strong>hardware</strong>.",
      "Quando você <strong>instala um jogo</strong>, está colocando um <strong>software</strong> novo no aparelho.",
-     "Na <strong>oficina de celular</strong>, o técnico troca peças (hardware) ou formata e atualiza o sistema (software)."
+     "Na <strong>oficina de celular</strong>, o técnico troca peças (hardware) ou apaga tudo e reinstala o sistema (software)."
     ],
     "reflexao": "Pense e escreva: conte um problema que você já teve com um celular ou computador e diga se era de hardware ou de software."
    },
@@ -599,7 +607,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     "O hardware funciona sozinho, sem nenhum software."
    ],
    "resumo": {
-    "texto": "O computador tem **hardware** (as peças físicas, que dá para tocar) e **software** (os programas). Um precisa do outro. O **sistema operacional** (Windows, Linux, Android, iOS) é o software principal: liga primeiro e comanda as peças e os **aplicativos**. Os aplicativos fazem tarefas para nós, como o **navegador**, que abre os sites. Problema de peça quebrada é de hardware; programa que trava é de software.",
+    "texto": "O computador tem **hardware** (as peças físicas, que dá para tocar) e **software** (os programas). Um precisa do outro. O **sistema operacional** (Windows, Linux, Android, iOS) é o software principal: é o primeiro programa que você vê funcionar quando liga o computador e comanda as peças e os **aplicativos**. Os aplicativos fazem tarefas para nós, como o **navegador**, que abre os sites. Problema de peça quebrada é de hardware; programa que trava é de software.",
     "chaves": [
      "hardware",
      "software",
@@ -681,7 +689,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "Para <strong>salvar</strong> um trabalho: <strong>Arquivo → Salvar como</strong>, escolha <strong>onde</strong> guardar, dê um <strong>nome</strong> e clique em <strong>Salvar</strong> (atalho: <strong>Ctrl + S</strong>). Depois, para achar, abra o <strong>Explorador de Arquivos</strong> (ícone de pasta amarela) e siga o caminho."
+     "h": "Para <strong>salvar</strong> um trabalho: <strong>Arquivo → Salvar como</strong>, escolha <strong>onde</strong> guardar, dê um <strong>nome</strong> e clique em <strong>Salvar</strong> (atalho: <strong>Ctrl + S</strong>; na primeira vez, ele abre o Salvar como). Depois, para achar, abra o <strong>Explorador de Arquivos</strong> (ícone de pasta amarela) e siga o caminho."
     },
     {
      "t": "p",
@@ -799,7 +807,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
       ],
       [
        "🔢 Número",
-       "12, 3,5, 150",
+       "12 · 3,5 · 150",
        "Fazer contas (somar, tirar a média)"
       ],
       [
@@ -1058,7 +1066,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     "Compartilhar uma ofensa contra um colega ajuda a resolver o problema."
    ],
    "resumo": {
-    "texto": "Na internet também há pessoas de verdade, por isso usamos a **netiqueta**: falar com respeito, não escrever tudo em maiúsculas (parece grito), pensar antes de postar e pedir permissão para postar fotos de alguém. **Senha** e **dados pessoais** (endereço, telefone, escola) não se passam para ninguém. Desconhecido pedindo foto, endereço ou segredo é **perigo**: parar, não responder e contar a um **adulto de confiança**. Viu alguém sendo ofendido? Não compartilhe: **apoie**, guarde o **print** e **denuncie**.",
+    "texto": "Na internet também há pessoas de verdade, por isso usamos a **netiqueta**: falar com respeito, não escrever tudo em maiúsculas (parece grito), pensar antes de postar e pedir permissão para postar fotos de alguém. A **senha** não se passa para ninguém, e os **dados pessoais** (endereço, telefone, escola) não se passam para quem você não conhece. Desconhecido pedindo foto, endereço ou segredo é **perigo**: parar, não responder e contar a um **adulto de confiança**. Viu alguém sendo ofendido? Não compartilhe: **apoie**, guarde o **print** e **denuncie**.",
     "chaves": [
      "netiqueta",
      "postar",
@@ -1197,7 +1205,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     "itens": [
      "Em <strong>trabalhos e provas</strong> no computador, quem digita bem termina mais rápido e erra menos.",
      "Para <strong>preencher cadastros</strong> (inscrições, vagas de emprego), o nome precisa estar escrito certo, com acento e maiúscula.",
-     "Em muitas <strong>profissões</strong> (secretária, atendente, programador, jornalista), digitar bem é exigido."
+     "Em muitas <strong>profissões</strong> (secretária ou secretário, atendente, programadora ou programador, jornalista), digitar bem é exigido."
     ],
     "reflexao": "Pense e escreva: em que situação da sua vida você vai precisar digitar rápido e sem erros?"
    },
@@ -1286,6 +1294,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     },
     {
      "t": "p",
+     "h": "⚠️ No <strong>Word em português</strong>, alguns atalhos mudam: salvar é <strong>Ctrl + B</strong> e selecionar tudo é <strong>Ctrl + T</strong> (lá, Ctrl + S sublinha). No Bloco de Notas e no navegador, vale a tabela acima."
+    },
+    {
+     "t": "p",
      "h": "<strong>Atalhos do mouse:</strong>"
     },
     {
@@ -1368,7 +1380,9 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     ],
     "reflexao": "Pense e escreva: qual atalho você acha que vai usar mais? Para quê?"
    },
-   "alertas": [],
+   "alertas": [
+    "No <strong>Word em português</strong>, alguns atalhos mudam: salvar é <strong>Ctrl + B</strong> e selecionar tudo é <strong>Ctrl + T</strong> (lá, Ctrl + S sublinha). No Bloco de Notas e no navegador, vale a tabela acima."
+   ],
    "vf": [
     "Ctrl + C copia e Ctrl + V cola.",
     "Ctrl + Z desfaz o último passo.",

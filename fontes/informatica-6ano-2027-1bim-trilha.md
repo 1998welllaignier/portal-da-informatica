@@ -125,7 +125,7 @@ O **navegador** é o aplicativo que abre os sites, como este portal.
 - **Hardware**: palavra em inglês para as **peças** do computador, que dá para tocar. Dizemos hardware mesmo.
 - **Software**: palavra em inglês para os **programas**. Dizemos software mesmo. É tudo o que aparece na tela.
 - **Aplicativo** (ou **app**): programa que faz uma tarefa para você. No celular, cada ícone é um aplicativo.
-- **Sistema operacional**: o programa principal, que liga primeiro e comanda tudo. Exemplos: Windows e Linux (computador), Android e iOS (celular).
+- **Sistema operacional**: o programa principal, o primeiro programa que você vê funcionar quando liga o computador; ele comanda tudo. Exemplos: Windows e Linux (computador), Android e iOS (celular).
 - **Navegador**: aplicativo que abre os sites da internet, como o Chrome.
 ### 🌎 Onde eu uso isso?
 - Quando a tela do celular **quebra**, o problema é de **hardware**.
@@ -226,7 +226,7 @@ Na internet tem **gente de verdade** do outro lado da tela. As regras de boa edu
 | 🔑 Não passe a senha | A senha é como a chave de casa: é só sua |
 | 🙋 Algo ruim? Conte para um adulto de confiança | Você não precisa resolver sozinho |
 
-**Dados pessoais** (nome completo, endereço, telefone, escola) não se passam para quem você não conhece. Se um desconhecido pedir foto, endereço ou **segredo**, é **perigo**: **pare a conversa e conte para um adulto de confiança**.
+**Dados pessoais** (nome completo, endereço, telefone, escola) não se passam para quem você não conhece. Se um desconhecido pedir foto, endereço ou para você **guardar segredo dos adultos**, é **perigo**: **pare a conversa e conte para um adulto de confiança**.
 🔐 **Senha forte** é comprida e mistura letras, números e símbolos. Nunca use o seu nome nem 123456.
 🎣 **Golpe**: mensagem de prêmio fácil ou pedindo a senha. **Não clique, não responda e conte a um adulto.**
 ### 📖 O que significa?
@@ -242,9 +242,9 @@ Na internet tem **gente de verdade** do outro lado da tela. As regras de boa edu
 ### ✅ Perguntas rápidas
 1. ( ) Escrever tudo em maiúsculas parece grito.
 2. ( ) Posso contar a minha senha para o meu melhor amigo.
-3. ( ) Se um desconhecido pedir segredo, conto para um adulto de confiança.
+3. ( ) Se um desconhecido pedir para eu guardar segredo dos adultos, conto para um adulto de confiança.
 ### 🧠 Resumo da Aula
-A **netiqueta** é a boa educação na internet: falar com respeito, não escrever tudo em maiúsculas e pedir permissão para postar foto de alguém. **Senha** e **dados pessoais** não se passam. Desconhecido pedindo foto, endereço ou segredo é **perigo**: pare e conte a um **adulto de confiança**.
+A **netiqueta** é a boa educação na internet: falar com respeito, não escrever tudo em maiúsculas e pedir permissão para postar foto de alguém. A **senha** não se passa para ninguém. Os **dados pessoais** não se passam para desconhecidos. Desconhecido pedindo foto, endereço ou segredo dos adultos é **perigo**: pare e conte a um **adulto de confiança**.
 **Palavras-chave:** netiqueta · postar · dados pessoais · senha · adulto de confiança
 
 ## ⌨️ Missão 7 – Extra: Digitação sem medo
@@ -262,7 +262,9 @@ No teclado brasileiro, o acento vem **antes** da letra:
 | Quero escrever | Aperto | Depois |
 | á, é, ó | a tecla do acento ( ´ ) | a vogal |
 | ã, õ | a tecla do til ( ~ ) | a vogal |
+| ê (como em você) | Shift + a tecla do til (fica ^ ) | a vogal |
 | ç | a tecla Ç (ao lado do L) | — |
+| ? | Shift + a tecla da barra ( / ) | — |
 
 **Letra maiúscula:** segure **Shift** e aperte a letra.
 ### 📖 O que significa?
@@ -294,6 +296,8 @@ Um **atalho** é um jeito rápido de fazer algo apertando duas teclas juntas. Se
 | Ctrl + V | Cola | V fica ao lado do C |
 | Ctrl + Z | Desfaz o último passo | “Ops, volta!” |
 | Ctrl + S | Salva | S de *save* (salvar, em inglês) |
+
+⚠️ No **Word em português**, alguns atalhos mudam: salvar é **Ctrl + B** e selecionar tudo é **Ctrl + T** (lá, Ctrl + S sublinha). No Bloco de Notas e no navegador, vale a tabela acima.
 
 **Copiar × recortar:** copiar deixa o original no lugar e faz uma cópia; recortar (**Ctrl + X**) tira do lugar. Depois, **Ctrl + V** cola.
 ### 📖 O que significa?

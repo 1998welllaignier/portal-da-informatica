@@ -54,8 +54,8 @@
       },
       demonstracao: "Desenhe um grafo com uma volta e pergunte: isto é árvore? Por quê?",
       atencao: ["O nível da raiz é 0, não 1."],
-      perguntas: [{ p: "Uma pasta pode estar dentro de duas pastas ao mesmo tempo?", r: "Não: cada pasta tem uma só pasta-mãe. Por isso é árvore." }],
-      curiosidade: "Os sites de busca organizam bilhões de páginas usando árvores para achar tudo rapidinho."
+      perguntas: [{ p: "Uma pasta pode estar dentro de duas pastas ao mesmo tempo?", r: "Não: cada pasta está dentro de uma só pasta (o pai). Por isso é árvore." }],
+      curiosidade: "O Windows organiza todas as pastas e arquivos do disco numa árvore, a partir da raiz C:."
     },
     m3: {
       datas: "BNCC EF09CO01 · datas pelo calendário da SEMED 2027",
@@ -69,12 +69,12 @@
       onde: {
         pergunta: "Onde vocês já responderam perguntas que levavam a um resultado?",
         fechamento: "Atendimento do telefone, triagem do posto, testes de personalidade, filtros de loja.",
-        dica: "Mostre que a árvore de decisão é parecida com a busca binária: cada pergunta corta as opções."
+        dica: "Mostre que, numa boa árvore de decisão, cada pergunta corta as opções pela metade."
       },
       demonstracao: "No projetor, siga a árvore dos objetos com respostas diferentes.",
       atencao: ["Reforce: pergunta boa tem resposta clara; opinião não serve."],
       perguntas: [{ p: "A árvore precisa ter todos os galhos do mesmo tamanho?", r: "Não: na triagem, o caso grave decide logo na 1ª pergunta." }],
-      curiosidade: "Muitos programas de IA aprendem a montar árvores de decisão sozinhos, a partir de milhares de exemplos."
+      curiosidade: "Alguns programas de IA aprendem a montar árvores de decisão sozinhos, a partir de milhares de exemplos."
     },
     m4: {
       datas: "BNCC EF09CO01 · datas pelo calendário da SEMED 2027",

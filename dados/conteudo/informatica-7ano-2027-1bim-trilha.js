@@ -73,7 +73,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
     ],
     [
      "▶️ Rodar o programa",
-     "O computador faz os blocos, de cima para baixo"
+     "O computador faz os blocos de cima para baixo"
     ],
     [
      "📺 Tela do programa",
@@ -312,7 +312,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
      ],
      "linhas": [
       [
-       "em lista … obter #",
+       "na lista … obter nº",
        "Pega o item de uma posição",
        "item nº 3 → <strong>caju</strong>"
       ],
@@ -409,7 +409,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
       ],
       [
        "campo <strong>turma</strong>",
-       "7º A"
+       "7A"
       ]
      ]
     },
@@ -531,6 +531,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
        "🔢 Número errado",
        "Repete demais ou de menos",
        "repita 4 em vez de 3"
+      ],
+      [
+       "⚖️ Condição trocada",
+       "Escolhe o caminho errado",
+       "se temperatura &lt; 30, mostrar “Beba bastante água!”"
       ]
      ]
     },

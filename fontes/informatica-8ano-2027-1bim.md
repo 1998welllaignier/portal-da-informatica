@@ -47,6 +47,11 @@ Neste bimestre você vai descobrir como o computador **guarda, procura e organiz
 | 🧱 Área branca | Onde você monta o programa, encaixando um bloco embaixo do outro |
 | ▶️ Rodar o programa | O computador executa os blocos, de cima para baixo |
 | 📺 Tela do programa | Mostra o que o programa escreveu. O portal confere se está certo |
+| 👉 Para cada | Repete os blocos de dentro uma vez para cada item da lista |
+| 🔀 Se … senão | Faz uma coisa se a condição for verdadeira; senão, outra |
+| 📦 alterar … por | Soma um número à variável (o contador usa: alterar azuis por 1) |
+| 🔤 criar texto com | Junta pedaços de texto e números numa frase só |
+| 🧩 Meus blocos | Cria um bloco com nome, que pode chamar a si mesmo |
 
 🔎 **Todas as respostas estão na apostila:** leia o **💡 Para começar** e o **📖 O que significa?**. Errou? Leia de novo com calma, peça uma **💡 Dica** ou veja a **📘 resolução comentada**. Você consegue fazer tudo sozinho!
 **Regra de ouro:** quem conclui o Básico (aparece a faixa verde **✅ Básico concluído**) já pode seguir para o Desafio ou ficar com os jogos livres no final da aula. 🎮 Tudo fica registrado sozinho para o professor.
@@ -55,7 +60,7 @@ Neste bimestre você vai descobrir como o computador **guarda, procura e organiz
 **Objetivo:** entender o que é uma lista, como cada item tem uma posição e para que o computador usa listas.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-O computador guarda muitos dados do mesmo tipo em **listas**: vários itens, um depois do outro, **em ordem**, todos com o mesmo nome. É como a fila da merenda: cada pessoa tem o seu lugar.
+O computador guarda muitos dados do mesmo tipo em **listas**: vários itens, um depois do outro, **em ordem**, guardados sob um nome só. É como a fila da merenda: cada pessoa tem o seu lugar.
 | Posição | 1 | 2 | 3 | 4 | 5 |
 | Lista **CHAMADA** | Ana | Bruno | Carla | Davi | Elisa |
 
@@ -68,8 +73,9 @@ O número de itens é o **tamanho** da lista: CHAMADA tem tamanho **5**. A últi
 | Entrou aluno novo? Criar outra variável | Entrou aluno novo? **Inserir** na lista |
 
 Uma lista pode estar **ordenada** (em ordem crescente, decrescente ou alfabética) ou **desordenada**. Nas próximas missões você vai ver que lista ordenada é muito mais fácil de procurar.
+Atenção: estar na ordem de chegada (como a fila) não é estar **ordenada**; ordenada é arrumada pelo valor (número ou letra).
 ### 📖 O que significa?
-- **Lista**: estrutura que guarda vários itens em ordem, com um nome só. Também chamada de **vetor** ou **array** (em inglês, “fileira arrumada”).
+- **Lista**: estrutura que guarda vários itens em ordem, com um nome só. Também chamada de **vetor** ou **array** (do inglês *array*, “arranjo”: itens arrumados em fileira).
 - **Item** (ou **elemento**): cada valor guardado na lista.
 - **Posição** (ou **índice**): o número do lugar do item. Aqui começa no 1.
 - **Tamanho**: quantos itens a lista tem.
@@ -89,7 +95,7 @@ Uma lista pode estar **ordenada** (em ordem crescente, decrescente ou alfabétic
 
 ### 🎯 Missão
 🟢 **Básico** — no portal: leia posições e tamanho, ache o item de cada posição e diga se as listas estão ordenadas; no editor de blocos, mostre itens de uma lista.
-🟡 **Desafio** — no portal: escolha a melhor estrutura para cada situação.
+🟡 **Desafio** — no portal: decida quando a lista precisa estar ordenada.
 🔴 **Turbo** — no editor: percorra a lista e mostre cada item com a posição.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -109,7 +115,7 @@ A **lista** guarda vários **itens** em ordem, com um nome só. Cada item tem um
 Uma lista muda o tempo todo: entra aluno novo, sai produto do carrinho. As três operações básicas são:
 | Operação | O que faz | O que acontece com as posições |
 | ➕ Inserir no fim | Coloca um item novo depois do último | Ninguém muda de lugar; o tamanho aumenta 1 |
-| ➕ Inserir numa posição | Coloca o item no meio | Quem estava dali para trás **anda uma posição para trás** |
+| ➕ Inserir numa posição | Coloca o item numa posição do começo ou do meio | Quem estava dali para trás **anda uma posição para trás** |
 | ➖ Remover | Tira um item | Quem estava atrás **anda uma posição para a frente**; o tamanho diminui 1 |
 
 **Exemplo:** FILA = Ana, Bia, Caio, Duda.
@@ -118,7 +124,7 @@ Uma lista muda o tempo todo: entra aluno novo, sai produto do carrinho. As três
 | Remover Bia | Ana, Caio, Duda, Enzo | 4 (Caio passou da posição 3 para a 2) |
 | Inserir Gabi na posição 1 | **Gabi**, Ana, Caio, Duda, Enzo | 5 (todo mundo andou uma posição para trás) |
 
-**Contar** é percorrer a lista com uma **variável contadora**: ela começa em **0** e soma **1** cada vez que o item passa no teste. Exemplo: quantas notas são maiores ou iguais a 5 na lista 8, 4, 6, 3, 9? Contador: 0 → 1 (8) → 1 → 2 (6) → 2 → 3 (9). Resposta: **3**.
+**Contar** é percorrer a lista com uma **variável contadora**: ela começa em **0** e soma **1** cada vez que o item passa no teste. Exemplo: quantas notas são maiores ou iguais a 5 (nota azul = 5 ou mais; abaixo disso, vermelha) na lista 8, 4, 6, 3, 9? Contador: 0 → 1 (8) → 1 → 2 (6) → 2 → 3 (9). Resposta: **3**.
 ### 📖 O que significa?
 - **Inserir**: colocar um item novo na lista.
 - **Remover**: tirar um item da lista.
@@ -215,8 +221,8 @@ No jogo **“adivinhe o número de 1 a 100”**, ninguém chuta 1, 2, 3… O esp
 | Passo | O que fazer |
 | 1 | Olhe o item do **meio** da parte que sobrou |
 | 2 | É o procurado? **Achou!** |
-| 3 | O procurado é **maior**? Jogue fora a metade da **esquerda** |
-| 4 | O procurado é **menor**? Jogue fora a metade da **direita** |
+| 3 | O procurado é **maior**? Jogue fora o meio e tudo o que está à **esquerda** dele |
+| 4 | O procurado é **menor**? Jogue fora o meio e tudo o que está à **direita** dele |
 | 5 | Repita com a parte que sobrou |
 
 **Exemplo:** procurar o **31** em 3, 7, 12, 18, 25, 31, 40, 52 (8 itens).
@@ -234,13 +240,13 @@ Só **2** comparações. A busca sequencial precisaria de **6**.
 
 ### 📖 O que significa?
 - **Busca binária**: procurar sempre pelo meio de uma lista ordenada, jogando fora metade a cada comparação. **Binária** = em duas partes.
-- **Meio**: o item do centro da parte que sobrou. Com número par de itens, usamos o do meio da esquerda.
+- **Meio**: o item do centro da parte que sobrou. Com número par de itens, usamos o do meio da esquerda. Meio = (primeira + última posição) ÷ 2, desprezando a vírgula.
 - **Descartar**: jogar fora a parte em que o item com certeza não está.
 - **Dividir para conquistar**: estratégia de resolver um problema grande cortando-o em pedaços menores, como a busca binária faz.
 ### 🌎 Onde eu uso isso?
 - Procurar uma palavra no **dicionário** de papel: abrimos no meio e vamos para a frente ou para trás.
 - Os **contatos do celular** ficam em ordem alfabética: dá para achar um nome sem olhar um por um, pulando direto para perto dele, como na busca binária.
-- Os sites de **busca** e os **bancos de dados** usam dados guardados em ordem (os **índices**) para responder em milésimos de segundo.
+- Os sites de **busca** e os **bancos de dados** guardam os dados em ordem para responder em milésimos de segundo.
 | ✍️ Pense e escreva: por que a lista precisa estar ordenada para a busca binária funcionar? |
 |  |
 |  |
@@ -270,16 +276,17 @@ Para usar a busca binária a lista precisa estar **ordenada**. Mas como o comput
 | 2 | O da esquerda é **maior**? **Troque** os dois de lugar. Não é? **Mantenha** |
 | 3 | Ande uma casa e compare o próximo par de vizinhos |
 | 4 | Chegou ao fim? Essa foi uma **passada**: o **maior** número já está no **final** |
-| 5 | Faça outra passada, até uma passada inteira **sem nenhuma troca** |
+| 5 | Faça outra passada. Com N itens, bastam **N − 1 passadas**; e, se uma passada inteira não fizer **nenhuma troca**, a lista já está ordenada e dá para parar antes |
 
 **Exemplo:** ordenar 6, 3, 9, 1 (crescente).
 | Passada | Comparações e trocas | Lista no fim da passada |
 | 1ª | 6>3 troca · 6<9 mantém · 9>1 troca | 3, 6, 1, **9** |
-| 2ª | 3<6 mantém · 6>1 troca | 3, 1, **6, 9** |
-| 3ª | 3>1 troca | **1, 3, 6, 9** |
+| 2ª | 3<6 mantém · 6>1 troca · 6<9 mantém | 3, 1, **6, 9** |
+| 3ª | 3>1 troca · 3<6 mantém · 6<9 mantém | **1, 3, 6, 9** |
 
+Com 4 itens, bastaram **3 passadas** (N − 1).
 A cada passada, o maior número que ainda falta **“sobe” para o final**, como uma **bolha** subindo na água. Por isso o nome.
-Uma lista **já ordenada** (1, 2, 3, 4) termina em **1 passada sem nenhuma troca**. A lista **ao contrário** (4, 3, 2, 1) é a que dá **mais trabalho**: todo par de vizinhos troca.
+Uma lista **já ordenada** (1, 2, 3, 4) termina em **1 passada sem nenhuma troca**. A lista **ao contrário** (4, 3, 2, 1) é a que dá **mais trabalho**: o maior número de trocas.
 O método da bolha é fácil de entender, mas compara vizinhos muitas vezes, passada por passada, por isso fica lento em listas grandes; existem métodos que trocam menos (veja a Missão 7).
 ### 📖 O que significa?
 - **Ordenar**: colocar a lista em ordem (crescente, decrescente ou alfabética).
@@ -308,7 +315,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) O método termina quando uma passada inteira não faz nenhuma troca.
 5. ( ) 9, 6, 3, 1 está em ordem crescente.
 ### 🧠 Resumo da Aula
-**Ordenar** é pôr a lista em ordem. O **método da bolha** compara **vizinhos** e **troca** os que estão fora de ordem (para crescente: troca quando o da esquerda é maior). Uma volta do começo ao fim é uma **passada**; a cada passada, o maior que falta “sobe” para o final, como uma bolha. Termina quando uma passada não faz nenhuma troca.
+**Ordenar** é pôr a lista em ordem. O **método da bolha** compara **vizinhos** e **troca** os que estão fora de ordem (para crescente: troca quando o da esquerda é maior). Uma volta do começo ao fim é uma **passada**; a cada passada, o maior que falta “sobe” para o final, como uma bolha. Para quando uma passada não faz nenhuma troca, ou depois de N − 1 passadas.
 **Palavras-chave:** ordenar · método da bolha · vizinhos · troca · passada · crescente · decrescente
 
 ## 🎎 Missão 6 – Recursão: o problema dentro do problema
@@ -321,7 +328,7 @@ Toda recursão tem **duas partes**:
 | 🔁 Passo recursivo | Resolver usando o mesmo problema, menor | Abrir a boneca e repetir com a de dentro |
 | 🛑 Caso base (condição de parada) | O caso pequeno que se resolve direto, sem repetir | A bonequinha que não abre: acabou |
 
-**Sem caso base, a recursão nunca para**, como dois espelhos frente a frente, com imagens dentro de imagens para sempre.
+**Sem caso base, a recursão nunca para**, como dois espelhos frente a frente, com imagens dentro de imagens que parecem não ter fim.
 **Exemplo: a fila do cinema.** Você quer saber em que posição está, mas a fila é enorme. Pergunta para quem está na frente: “qual é a sua posição?”. Essa pessoa faz a **mesma pergunta** para a da frente dela… até o **primeiro da fila**, que responde “sou o 1” (**caso base**). Cada um soma 1 e devolve a resposta para trás.
 **Exemplo: contagem regressiva recursiva.** Para contar a partir de **n**:
 | Se… | Então… |
@@ -337,7 +344,7 @@ No editor, um **bloco próprio** (gaveta 🧩 Meus blocos) que **chama a si mesm
 - **Função** (bloco próprio): conjunto de blocos com nome que pode ser chamado, inclusive por ele mesmo.
 - **Pasta**: lugar do computador onde guardamos e organizamos arquivos, como uma gaveta. Uma pasta pode ter outras pastas dentro dela.
 ### 🌎 Onde eu uso isso?
-- As **pastas do computador**: uma pasta tem pastas dentro, que têm pastas dentro… Para contar todos os arquivos, o computador usa recursão.
+- As **pastas do computador**: uma pasta tem pastas dentro, que têm pastas dentro… Para contar todos os arquivos, o computador pode usar recursão.
 - A **matrioska** e as **imagens de espelhos** frente a frente.
 - Os **fractais** (Missão 8), como a samambaia, cujo galho é uma samambaia menor.
 | ✍️ Pense e escreva: dê um exemplo de “coisa dentro de coisa igual” que você conhece. Qual seria o caso base? |
@@ -417,7 +424,7 @@ Na **ordenação por seleção**, a cada **rodada** procuramos o **menor** item 
 ### 💡 Para começar
 Olhe um **galho de samambaia**: cada folhinha parece uma samambaia inteira, só que menor. Um **brócolis** também: cada pedacinho parece um brócolis pequeno. Essas formas são **fractais**: figuras em que **uma parte é parecida com o todo**.
 Os fractais são feitos com **recursão**: a mesma regra repetida dentro de si mesma, em tamanhos menores.
-**O triângulo de Sierpinski** (criado pelo matemático polonês Wacław Sierpiński):
+**O triângulo de Sierpinski** (descrito em 1915 pelo matemático polonês Wacław Sierpiński):
 | Nível | Regra | Triângulos pintados |
 | 0 | Um triângulo | 1 |
 | 1 | Cada triângulo vira 3 menores (tira o do meio) | 3 |

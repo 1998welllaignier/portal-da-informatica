@@ -102,7 +102,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     ],
     [
      "▶️ Rodar o programa",
-     "O computador executa os blocos, de cima para baixo"
+     "O computador executa os blocos de cima para baixo"
     ],
     [
      "📺 Tela do programa",
@@ -203,6 +203,10 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     {
      "t": "p",
      "h": "Para <strong>mudar</strong> o valor guardado, use o bloco <strong>alterar … por</strong> (gaveta 📦 Variáveis): <strong>alterar vidas por -1</strong> tira 1 da caixinha “vidas” (3 vira 2); <strong>alterar pontos por 10</strong> soma 10 aos pontos. É assim que os jogos contam vidas, pontos e tempo."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Como criar uma variável:</strong> abra a gaveta 📦 Variáveis, clique em <strong>Criar variável…</strong>, digite o nome (ex.: n) e confirme; aparecem os blocos definir, alterar e o bloco com o nome dela. <strong>Juntar textos:</strong> o bloco <strong>criar texto com</strong> (gaveta 🔤 Texto) junta pedaços, como “Nota: ” e a variável nota. <strong>Mais pedaços:</strong> clique na ⚙️ engrenagem do bloco e arraste mais um “item” para dentro. Vale também para o <strong>criar lista com</strong>."
     }
    ],
    "termos": [
@@ -329,7 +333,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
        "frutas = maçã, uva, caju, açaí"
       ],
       [
-       "em lista … obter #",
+       "na lista … obter nº",
        "Pega o item de uma posição",
        "item nº 3 → <strong>caju</strong>"
       ],
@@ -356,7 +360,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Cuidado:</strong> pedir o item nº 5 de uma lista com 4 itens dá problema: a posição <strong>não existe</strong>."
+     "h": "<strong>Cuidado:</strong> pedir o item nº 5 de uma lista com 4 itens dá problema: a posição <strong>não existe</strong>, e a tela mostra <strong>undefined</strong> (“indefinido”, em inglês)."
     }
    ],
    "termos": [
@@ -418,7 +422,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     "Numa lista de 4 itens, existe o item da posição 5."
    ],
    "resumo": {
-    "texto": "A **lista** guarda vários **itens** em ordem numa variável só. Cada item tem uma **posição** (aqui começa no 1). Com a lista, o programa pega um item pela posição, descobre o **tamanho** (quantos itens tem), **adiciona** itens no fim e **percorre** todos com o **para cada**, que repete os blocos uma vez para cada item. Posição que não existe dá erro.",
+    "texto": "A **lista** guarda vários **itens** em ordem numa variável só. Cada item tem uma **posição** (aqui começa no 1). Com a lista, o programa pega um item pela posição, descobre o **tamanho** (quantos itens tem), **adiciona** itens no fim e **percorre** todos com o **para cada**, que repete os blocos uma vez para cada item. Posição que não existe mostra undefined.",
     "chaves": [
      "lista",
      "item",
@@ -458,13 +462,13 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
       ],
       [
        "campo <strong>turma</strong>",
-       "7º A"
+       "7A"
       ]
      ]
     },
     {
      "t": "p",
-     "h": "Cada campo tem um <strong>nome</strong> (nome, idade, turma) e um <strong>valor</strong> (Ana, 12, 7º A). No editor:"
+     "h": "Cada campo tem um <strong>nome</strong> (nome, idade, turma) e um <strong>valor</strong> (Ana, 12, 7A). No editor:"
     },
     {
      "t": "tabela",
@@ -622,14 +626,18 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
       [
        "✏️ Valor errado",
        "Texto ou conta errada",
-       "mostrar “Óla” em vez de “Olá”"
+       "mostrar “Tachu” em vez de “Tchau”"
       ],
       [
        "♾️ Repetição sem fim",
        "O programa não para",
-       "enquanto verdadeiro, sem nunca mudar"
+       "repita enquanto n ≤ 3, sem nunca mudar o n"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "O bloco <strong>repita enquanto</strong> (gaveta 🔄 Enquanto) repete os blocos de dentro <strong>enquanto a condição for verdadeira</strong>. Se nada lá dentro muda a condição, ela nunca fica falsa e o programa não para: é a repetição sem fim."
     },
     {
      "t": "p",
@@ -788,7 +796,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "Vantagens de criar o seu bloco (na gaveta 🧩 <strong>Meus blocos</strong>, com “para fazer algo” e dando um nome):"
+     "h": "Vantagens de criar o seu bloco (na gaveta 🧩 <strong>Meus blocos</strong>, com o bloco roxo “para faça algo” e dando um nome):"
     },
     {
      "t": "tabela",
@@ -847,7 +855,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     "itens": [
      "Num <strong>trabalho em grupo</strong>, cada um faz uma parte (introdução, pesquisa, cartaz): decomposição.",
      "Na <strong>fábrica de carros</strong>, cada setor monta uma parte (motor, porta, pintura).",
-     "O botão <strong>“compartilhar”</strong> é um bloco pronto que todo aplicativo reaproveita."
+     "O botão <strong>“compartilhar”</strong> é um bloco pronto que muitos aplicativos reaproveitam, sem escrever de novo."
     ],
     "reflexao": "Pense e escreva: decomponha uma tarefa de casa (arrumar o quarto, fazer o almoço) em pelo menos 3 partes."
    },
@@ -937,7 +945,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Combinados da dupla:</strong> falar com respeito (“acho que esse bloco vai dentro do repita”, e não “você é burro”); ouvir a ideia do outro antes de testar a sua; o erro é <strong>da dupla</strong>, não de um só."
+     "h": "<strong>Combinados da dupla:</strong> falar com respeito (“acho que esse bloco vai dentro do repita”, e não “Isso tá tudo errado, deixa que eu faço!”); ouvir a ideia do outro antes de testar a sua; o erro é <strong>da dupla</strong>, não de um só."
     }
    ],
    "termos": [
@@ -1174,7 +1182,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
       ],
       [
        "3",
-       "repita 4 vezes: <strong>se</strong> item <strong>i</strong> do gabarito = item <strong>i</strong> das respostas, <strong>então</strong> alterar <strong>acertos</strong> por 1; depois alterar <strong>i</strong> por 1"
+       "repita 4 vezes: <strong>se</strong> item <strong>i</strong> do gabarito = item <strong>i</strong> das respostas, <strong>faça</strong> alterar <strong>acertos</strong> por 1; depois alterar <strong>i</strong> por 1"
       ],
       [
        "4",
@@ -1201,7 +1209,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
     {
      "termo": "Contador",
      "rotulo": "<strong>Contador</strong>",
-     "def": "variável que começa em 0 e aumenta de 1 em 1 para contar alguma coisa (acertos, vidas, moedas)."
+     "def": "variável que começa em 0 e aumenta de 1 em 1 para contar alguma coisa (acertos, passos, moedas)."
     },
     {
      "termo": "Alterar … por 1",

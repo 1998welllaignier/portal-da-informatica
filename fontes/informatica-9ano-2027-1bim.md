@@ -129,8 +129,9 @@ Uma **árvore**, na computação, é um grafo especial, desenhado **de cabeça p
 **O que faz um grafo ser árvore:**
 | Regra | Por quê |
 | Tem uma raiz | Tudo começa num lugar só |
-| **Não tem voltas** (ciclos) | Não dá para sair de um vértice e voltar a ele sem repetir caminho |
+| **Não tem voltas** (ciclos) | Não dá para sair de um vértice e voltar a ele sem passar de novo pela mesma aresta |
 | De um vértice a outro existe **um único caminho** | Da raiz até mapa.png só existe um caminho: Documentos › Escola › mapa.png |
+| Arestas = vértices − 1 | Cada vértice, menos a raiz, tem **uma** aresta que o liga ao pai: 6 vértices → 5 arestas |
 
 Árvores servem para organizar coisas **em hierarquia** (do mais geral para o mais específico): pastas, árvore genealógica, campeonato mata-mata, organograma da escola.
 ### 📖 O que significa?
@@ -139,7 +140,7 @@ Uma **árvore**, na computação, é um grafo especial, desenhado **de cabeça p
 - **Pai** e **filho**: o vértice logo acima é o pai; os logo abaixo são os filhos.
 - **Folha**: vértice que não tem filhos.
 - **Nível** (ou profundidade): quantos passos da raiz até o vértice (a raiz está no nível 0).
-- **Ciclo**: caminho que sai de um vértice e volta a ele. Árvores não têm ciclos.
+- **Ciclo**: caminho que sai de um vértice e volta a ele **sem passar duas vezes pela mesma aresta**. Árvores não têm ciclos.
 - **Hierarquia**: organização em níveis, do mais geral para o mais específico.
 - **Pasta**: lugar do computador onde guardamos e organizamos arquivos, como uma gaveta. Uma pasta pode ter outras pastas dentro dela.
 ### 🌎 Onde eu uso isso?
@@ -169,7 +170,7 @@ A **árvore** é um grafo sem **ciclos**, desenhado de cabeça para baixo: a **r
 **Objetivo:** usar árvores de perguntas de sim ou não para tomar decisões e classificar coisas, e contar quantas perguntas são necessárias.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma **árvore de decisão**: cada **vértice** é uma **pergunta**, cada **galho** é uma **resposta** (sim ou não) e cada **folha** é uma **decisão** final.
+Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma **árvore de decisão**: cada **vértice** de dentro é uma **pergunta**, cada **galho** é uma **resposta** (sim ou não) e cada **folha** é uma **decisão** final.
 **Exemplo: adivinhe o objeto da sala**
 | Pergunta 1 | Pergunta 2 | Folha (resposta) |
 | É eletrônico? **sim** → | Tem tela? **sim** → | 🖥️ Monitor |
@@ -182,15 +183,15 @@ Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma 
 | Pergunta | Nesta árvore |
 | Quantas decisões (folhas)? | 4 |
 | Quantas perguntas, no máximo, até decidir (profundidade)? | 2 |
-| Com perguntas de sim/não, cada nível a mais **dobra** as folhas | 1 pergunta → 2 folhas; 2 → 4; 3 → 8 |
+| Com perguntas de sim ou não, cada nível a mais pode, **no máximo**, dobrar as folhas | 1 pergunta → até 2 folhas; 2 → até 4; 3 → até 8 |
 
 **Boa árvore de decisão:** cada pergunta tem **resposta clara** (sim ou não) e **divide** as possibilidades. “Ele é legal?” é uma pergunta ruim: cada pessoa responde de um jeito.
 ### 📖 O que significa?
-- **Árvore de decisão**: árvore em que cada vértice é uma pergunta, cada galho é uma resposta e cada folha é uma decisão.
+- **Árvore de decisão**: árvore em que cada vértice de dentro é uma pergunta, cada galho é uma resposta e cada folha é uma decisão.
 - **Decisão** (ou classificação): a resposta final, na folha.
 - **Condição**: pergunta de sim ou não, como “é eletrônico?”.
-- **Profundidade**: o número máximo de perguntas da raiz até uma folha.
-- **IA** (Inteligência Artificial): programas que aprendem a decidir; muitos usam árvores de decisão montadas a partir de exemplos.
+- **Profundidade** (da árvore): o maior nível de uma folha, ou seja, o número máximo de perguntas da raiz até uma folha.
+- **IA** (Inteligência Artificial): programas que aprendem a decidir; alguns usam árvores de decisão montadas a partir de exemplos.
 ### 🌎 Onde eu uso isso?
 - No **atendimento automático** do telefone: “digite 1 para… 2 para…” é uma árvore de decisão.
 - Na **triagem do posto de saúde**: tem febre? Há quantos dias? Cada resposta leva a uma cor de prioridade.
@@ -200,7 +201,7 @@ Já jogou **“adivinhe o objeto”** com perguntas de sim ou não? Isso é uma 
 |  |
 
 ### 🎯 Missão
-🟢 **Básico** — no portal: siga a árvore até a folha, conte folhas e perguntas e separe perguntas boas e ruins; no editor, monte a árvore com **se … senão** dentro de **se … senão**.
+🟢 **Básico** — no portal: siga a árvore até a folha, conte folhas e perguntas, separe perguntas boas e ruins e complete quantas opções cabem com 1, 2, 3 e 4 perguntas.
 🟡 **Desafio** — no portal: a árvore da triagem.
 🔴 **Turbo** — no portal: quantas perguntas para 16 e para 32 opções?
 ### ✅ Perguntas rápidas
@@ -211,7 +212,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Com 3 perguntas de sim ou não, dá para separar até 8 opções.
 5. ( ) O atendimento automático do telefone usa uma árvore de decisão.
 ### 🧠 Resumo da Aula
-Na **árvore de decisão**, cada vértice é uma **pergunta** de sim ou não (condição), cada galho é uma **resposta** e cada **folha** é uma **decisão**. Começamos na raiz e seguimos os galhos. A **profundidade** é o máximo de perguntas até decidir; com sim/não, cada pergunta a mais **dobra** as opções (1 → 2, 2 → 4, 3 → 8). Boas perguntas têm resposta clara. Usos: atendimento automático, triagem, IA.
+Na **árvore de decisão**, cada vértice de dentro é uma **pergunta** de sim ou não (condição), cada galho é uma **resposta** e cada **folha** é uma **decisão**. Começamos na raiz e seguimos os galhos. A **profundidade** é o máximo de perguntas até decidir; com sim/não, cada pergunta a mais pode, no máximo, dobrar as opções (1 → 2, 2 → 4, 3 → 8). Boas perguntas têm resposta clara. Usos: atendimento automático, triagem, IA.
 **Palavras-chave:** árvore de decisão · decisão · condição · profundidade · IA
 
 ## 🧱 Missão 4 – Programar com grafos e árvores
@@ -242,6 +243,10 @@ E a **árvore de decisão** vira **se … senão dentro de se … senão**: a pe
 - **Vizinho**: vértice ligado diretamente a outro. Dois vértices são vizinhos quando estão ligados por uma aresta.
 - **Representar**: guardar uma coisa do mundo (um mapa, uma árvore) num formato que o computador entende.
 - **Se aninhado**: um bloco se colocado dentro de outro se, como os galhos de uma árvore.
+- **Variável**: um espaço com nome na memória do computador que guarda um valor, e esse valor pode mudar. Exemplo: a variável **tela** guarda verdadeiro ou falso.
+- **Ficha**: um conjunto de dados com nome, dividido em **campos** (como uma ficha de cadastro: nome, idade…). Aqui, cada campo da ficha vizinhos tem o nome de um lugar.
+- **Lista**: vários itens guardados em ordem, com um nome só.
+- **Verdadeiro / falso**: as duas respostas possíveis de uma pergunta de sim ou não no programa.
 ### 🌎 Onde eu uso isso?
 - O aplicativo da **rede social** guarda, para cada pessoa, a lista de amigos (vizinhos) e conta quantos você tem (grau).
 - O **jogo** guarda o mapa de salas como lista de vizinhos: de cada sala, para onde dá para ir.
@@ -349,7 +354,7 @@ Ao apertar ▶️ Rodar, o portal **faz os eventos acontecerem** na ordem mostra
 |  |
 
 ### 🎯 Missão
-🟢 **Básico** — no portal: ligue eventos aos tratadores; no editor, monte o contador de cliques e o botão que fala.
+🟢 **Básico** — no portal: ligue eventos aos tratadores e responda sobre eventos e sensores; no editor, monte o botão que fala.
 🟡 **Desafio** — no editor: a catraca programada com eventos e estados.
 🔴 **Turbo** — no editor: o placar de dois botões.
 ### ✅ Perguntas rápidas
@@ -395,7 +400,7 @@ O ciclo se repete para sempre: verde → amarelo → vermelho → verde…
 |  |
 
 ### 🎯 Missão
-🟢 **Básico** — no portal: complete a tabela do semáforo e siga sequências de tiques; no editor, programe o semáforo com o evento tique.
+🟢 **Básico** — no portal: siga sequências de tiques; no editor, programe o semáforo com o evento tique.
 🟡 **Desafio** — no editor: acrescente o botão de pedestre.
 🔴 **Turbo** — no portal: o semáforo de 4 estados.
 ### ✅ Perguntas rápidas
@@ -443,7 +448,7 @@ Quando uma aresta **some** (rua interditada, corredor em reforma), o caminho mai
 |  |
 
 ### 🎯 Missão
-🟢 **Básico** — no portal: monte o grafo da escola, ache graus e caminhos curtos.
+🟢 **Básico** — no portal: trace o caminho mais curto do Portão até a Sala de Informática e responda sobre o lugar mais conectado, graus e caminhos curtos.
 🟡 **Desafio** — no portal: o corredor em reforma.
 🔴 **Turbo** — no portal: a rota de fuga de cada sala.
 ### ✅ Perguntas rápidas

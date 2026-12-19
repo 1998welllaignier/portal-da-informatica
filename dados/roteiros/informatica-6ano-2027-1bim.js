@@ -82,16 +82,16 @@
         { p: "A tela do celular é entrada ou saída?", r: "As duas: recebe o toque (entrada) e mostra a imagem (saída)." },
         { p: "Por que o trabalho sumiu quando faltou luz?", r: "Estava só na RAM, que apaga ao desligar. Salvando (Ctrl + S), ele vai para o armazenamento." }
       ],
-      curiosidade: "O primeiro computador eletrônico, o ENIAC (1946), ocupava uma sala inteira e pesava cerca de 27 toneladas."
+      curiosidade: "O primeiro computador eletrônico de uso geral, o ENIAC (1946), ocupava uma sala inteira e pesava cerca de 27 toneladas."
     },
     m3: {
       datas: "BNCC EF06CO05 · datas pelo calendário da SEMED 2027",
       tempo: T,
       abertura: [
-        { fala: "Uma brincadeira para lembrar: hardware é o que você chuta; software é o que você xinga quando trava." },
+        { fala: "Uma brincadeira para lembrar: hardware é o que você pega; software é o que você clica." },
         { fala: "Hardware são as peças que dá para tocar. Software são os programas." },
         { acao: "Segure o mouse e pergunte: hardware ou software? Depois aponte o navegador na tela." },
-        { fala: "E qual é o programa que liga primeiro e manda em todos os outros?" }
+        { fala: "E qual é o primeiro programa que vocês veem funcionar quando ligam o computador, e que manda em todos os outros?" }
       ],
       siglas: "Leia o “O que significa?”. Hardware e software não se traduzem: explique o sentido (hard = duro, soft = macio).",
       onde: {
@@ -181,7 +181,7 @@
       demonstracao: "Mostre no projetor onde ficam os botões de bloquear e denunciar num aplicativo de mensagens (em geral, nos três pontinhos).",
       atencao: [
         "Assunto sensível: se algum aluno contar uma situação de perigo ou de ofensa, acolha e encaminhe à coordenação.",
-        "O Desafio tem detector de palavras ofensivas: o aluno precisa reescrever com respeito.",
+        "No Desafio o aluno escolhe a versão respeitosa de cada mensagem; aproveite para discutir em voz alta por que as outras ofendem.",
         "Reforce: desconhecido pedindo foto, endereço ou segredo = parar e contar a um adulto de confiança."
       ],
       perguntas: [
@@ -201,7 +201,7 @@
       siglas: "Explique ABNT2: é o modelo de teclado brasileiro, com Ç. ABNT = Associação Brasileira de Normas Técnicas.",
       onde: {
         pergunta: "Em que profissões é preciso digitar bem?",
-        fechamento: "Secretária, atendente, programador, jornalista… e em todo cadastro de emprego.",
+        fechamento: "Secretária ou secretário, atendente, programadora ou programador, jornalista… e em todo cadastro de emprego.",
         dica: "Faça uma disputa amigável: quem digita a frase do Desafio primeiro, sem erro."
       },
       demonstracao: "Digite no projetor “você” e “maçã” devagar, falando cada toque.",
