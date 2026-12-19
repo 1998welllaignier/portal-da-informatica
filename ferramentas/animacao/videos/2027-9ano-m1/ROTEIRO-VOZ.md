@@ -1,9 +1,11 @@
 # 🎙️ Roteiro de voz: 9º ano · Missão 1 · "Grafos e o melhor caminho!"
 
+⚠️ IMPORTANTE: grave SÓ este texto, colado aqui. Se algum roteiro não chegar até você, não invente: peça ao professor.
+
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
-Nome do arquivo: voz-2027-9ano-m1-v1.mp3
-(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-9ano-m1-v1-parte1.mp3, voz-2027-9ano-m1-v1-parte2.mp3 e assim por diante.)
+Nome do arquivo: voz-2027-9ano-m1-v2.mp3
+(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-9ano-m1-v2-parte1.mp3, voz-2027-9ano-m1-v2-parte2.mp3 e assim por diante.)
 
 COMO NARRAR
 Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativo e divertido para alunos de 14 anos. Voz humana, calorosa e animada na medida: sorriso na voz, pequenas pausas antes das palavras importantes, surpresa e suspense nos momentos certos. Nada de tom de desenho animado, de cantar as frases ou de voz robótica. Use a mesma voz do começo ao fim.
