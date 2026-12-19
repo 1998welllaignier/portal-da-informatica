@@ -322,10 +322,10 @@ CENAS[11] = { chip: "A SURPRESA",
     const tSu = wt(11, "surpresa"), tD = wt(11, "direta"), tN = wt(11, "nove"), tNem = wt(11, "nem"), tM = wt(11, "menor");
     const cam = camAt(t, [[INI[11], 960, 540, 1.05], [FIMC[11], 960, 540, 1]]);
     fundoGrafo(t, cam); tela();
-    cartaoBranco(560, 480, 640, 520, seg(t, tD - .1, tD + .4), -.02, () => { txt("rua direta", 0, -200, 40, 900, NAVY); g.save(); g.translate(0, -10); miniG(t, ["C", "E"]); g.restore();
+    cartaoBranco(560, 480 + Math.sin(t * 1.6) * 8, 640, 520, seg(t, tD - .1, tD + .4), -.02 + Math.sin(t * 1.3) * .012, () => { txt("rua direta", 0, -200, 40, 900, NAVY); g.save(); g.translate(0, -10); miniG(t, ["C", "E"]); g.restore();
       txt("1 aresta só", 0, 160, 32, 800, "#475569"); txt("soma 9", 0, 210, 44, 900, "#dc2626"); });
     visto(820, 260, 46, seg(t, tN, tN + .3), true);
-    cartaoBranco(1360, 480, 640, 520, seg(t, tNem - .1, tNem + .4), .02, () => { txt("pela padaria", 0, -200, 40, 900, NAVY); g.save(); g.translate(0, -10); miniG(t, ["C", "P", "E"]); g.restore();
+    cartaoBranco(1360, 480 + Math.sin(t * 1.6 + 1.5) * 8, 640, 520, seg(t, tNem - .1, tNem + .4), .02 + Math.sin(t * 1.3 + 1) * .012, () => { txt("pela padaria", 0, -200, 40, 900, NAVY); g.save(); g.translate(0, -10); miniG(t, ["C", "P", "E"]); g.restore();
       txt("2 arestas", 0, 160, 32, 800, "#475569"); txt("soma 5", 0, 210, 44, 900, "#15803d"); });
     visto(1620, 260, 46, seg(t, tM, tM + .3));
     palavra("SURPRESA!", 960, 180, seg(t, tSu - .1, tSu + .4) * (1 - seg(t, tD - .2, tD + .1)), 80);
