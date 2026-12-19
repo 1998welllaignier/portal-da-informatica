@@ -156,7 +156,7 @@ Também dá para repetir **um grupo** de passos: “Repita 4 vezes: ande 1 casa,
 - **Laço infinito**: repetição que nunca termina, porque não tem quando parar. Ela trava o programa.
 - **Padrão**: algo que se repete sempre do mesmo jeito. Achar o padrão ajuda a usar a repetição.
 ### 🌎 Onde eu uso isso?
-- O **despertador** toca de novo a cada 5 minutos se você apertar “soneca”: ele repete o alarme.
+- O **despertador** toca de novo alguns minutos depois se você apertar “soneca”: ele repete o alarme.
 - A **música** no modo “repetir” toca de novo e de novo.
 - O **semáforo** repete sempre: verde, amarelo, vermelho, verde…
 - No **exercício físico**: “faça 10 polichinelos” é uma repetição.
@@ -317,7 +317,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Até os melhores programadores erram. Um erro num programa se chama **bug** (em inglês, “inseto”). Achar e corrigir o erro se chama **depurar** (em inglês, *debug*, “tirar o inseto”).
-**Por que “inseto”?** Em 1947, a equipe da cientista Grace Hopper achou uma mariposa presa dentro de um computador enorme, que estava dando defeito. Eles colaram a mariposa no caderno com a anotação “primeiro caso de bug encontrado”. A palavra já era usada para defeitos, e a história ficou famosa.
+**Por que “inseto”?** Em 1947, a equipe em que trabalhava a cientista Grace Hopper achou uma mariposa presa dentro de um computador enorme (o Mark II, na Universidade Harvard), que estava dando defeito. Eles colaram a mariposa no caderno com a anotação “primeiro caso real de bug encontrado”. A palavra já era usada para defeitos, e a história ficou famosa.
 **Como caçar o erro, passo a passo:**
 | Passo | O que fazer |
 | 1. Testar | Execute o algoritmo e veja o que acontece |
@@ -332,7 +332,7 @@ Até os melhores programadores erram. Um erro num programa se chama **bug** (em 
 - **Depurar**: achar e corrigir o erro. Em inglês, *debug* (“tirar o inseto”).
 - **Testar**: executar o algoritmo para ver se o resultado é o esperado.
 - **Corrigir**: mudar o passo errado para o algoritmo funcionar.
-- **Grace Hopper**: cientista da computação americana (1906–1992), pioneira da programação; a história da mariposa aconteceu na equipe dela.
+- **Grace Hopper**: cientista da computação americana (1906–1992), pioneira da programação; a história da mariposa aconteceu na equipe em que ela trabalhava.
 ### 🌎 Onde eu uso isso?
 - Quando o **aplicativo** pede para **atualizar**, muitas vezes é para corrigir bugs.
 - Quando a **receita** não dá certo, você confere passo a passo onde errou.
@@ -358,19 +358,19 @@ Um **bug** é um erro no algoritmo. **Depurar** é achar e corrigir o erro: **te
 ### 💡 Para começar
 Nos anos 1960, o pesquisador Seymour Papert e a sua equipe criaram a linguagem **Logo**, feita para crianças aprenderem a programar. Nela, uma **tartaruga** 🐢 anda pela tela e deixa um **rastro**, como um lápis. Mandando a tartaruga andar, o rastro vira **desenho**.
 Hoje vamos desenhar no quadriculado: cada seta anda **uma casa**, e o caminho da tartaruga vira o desenho. Os pontos ⚪ mostram por onde ela precisa passar; quando ela passa, o ponto fica 🟩.
-**Desenhar um quadrado:** um quadrado tem **4 lados iguais**. Para desenhar um quadrado de 2 casas de lado:
+**Desenhar um quadrado:** um quadrado tem **4 lados iguais** e **4 cantos retos**. No portal, a tartaruga começa num canto e termina na estrela ⭐, que fica logo abaixo do começo: por isso o último lado tem uma seta só.
 | Sem repetição | Com repetição |
-| ➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ ⬆️ (8 comandos) | repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · repita 2× ⬆️ (4 blocos) |
+| ➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ (7 comandos) | repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · ⬆️ (4 blocos) |
 
-**O segredo do desenho:** ache o **padrão**. Um quadrado é “ande um lado, vire” repetido 4 vezes. Um retângulo tem 2 lados compridos e 2 curtos. Uma **linha reta** é repetir várias vezes a mesma seta, e uma **escada** é o degrau ➡️ ⬇️ repetido: ➡️ ⬇️ ➡️ ⬇️ ➡️ ⬇️. Por isso, a repetição **ajuda a desenhar figuras**.
+**O segredo do desenho:** ache o **padrão**. Um quadrado é “ande um lado, vire” repetido 4 vezes. O retângulo do nosso desenho tem 2 lados compridos e 2 curtos. Uma **linha reta** é repetir várias vezes a mesma seta, e uma **escada** é o degrau ➡️ ⬇️ repetido: ➡️ ⬇️ ➡️ ⬇️ ➡️ ⬇️. Por isso, a repetição **ajuda a desenhar figuras**.
 ### 📖 O que significa?
 - **Tartaruga** (do Logo): o “lápis” que anda pela tela e deixa um rastro, formando o desenho.
 - **Logo**: linguagem de programação criada para crianças nos anos 1960; ficou famosa pela tartaruga.
 - **Rastro**: o caminho que a tartaruga deixa por onde passa; é o desenho.
-- **Quadrado**: figura com 4 lados iguais.
-- **Retângulo**: figura com 4 lados: 2 compridos e 2 curtos.
+- **Quadrado**: figura com 4 lados iguais e 4 cantos retos (como o canto de uma folha de caderno).
+- **Retângulo**: figura com 4 lados e 4 cantos retos. Nos desenhos desta missão, ele tem 2 lados compridos e 2 curtos.
 ### 🌎 Onde eu uso isso?
-- As **máquinas de corte** e as **impressoras 3D** seguem algoritmos de “ande até aqui, vire”, como a tartaruga.
+- As **máquinas de corte** e as **impressoras 3D** seguem algoritmos de “vá até este ponto”, como a tartaruga.
 - O **robô aspirador** anda pela casa seguindo um caminho programado.
 - Nos **jogos**, os personagens andam por caminhos calculados por algoritmos.
 ### 🎯 Missão
@@ -382,7 +382,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na linguagem Logo, a tartaruga deixa um rastro que vira desenho.
 2. ( ) Um quadrado tem 4 lados iguais.
 3. ( ) A repetição não ajuda a desenhar figuras.
-4. ( ) Um retângulo tem 2 lados compridos e 2 curtos.
+4. ( ) O retângulo desenhado na missão tem 2 lados compridos e 2 curtos.
 5. ( ) A linguagem Logo foi criada para crianças aprenderem a programar.
 ### 🧠 Resumo da Aula
 Na linguagem **Logo**, a **tartaruga** anda e deixa um **rastro**: o caminho vira desenho. Juntando **sequência** e **repetição**, desenhamos figuras: o **quadrado** (4 lados iguais) é “ande um lado, vire” repetido 4 vezes. Achar o **padrão** deixa o algoritmo curto.

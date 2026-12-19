@@ -93,7 +93,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim-trilha", {
         pares: [{ a: "Pessoa", b: "Ponto do grafo" }, { a: "Amizade", b: "Linha do grafo" }, { a: "Grau", b: "Quantos amigos" }],
         explicacao: "Pessoa = ponto. Amizade = linha. Grau = quantos amigos." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "A Eva tem mais amigos que a Ana", opcoes: ["A Eva tem mais amigos que a Ana", "A Ana tem mais amigos que a Eva"], certo: "A Ana tem mais amigos que a Eva" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "a Eva tem mais amigos que a Ana", opcoes: ["a Eva tem mais amigos que a Ana", "a Ana tem mais amigos que a Eva"], certo: "a Ana tem mais amigos que a Eva" } }, { v: true }]
   },
 
   m4: {
@@ -231,7 +231,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim-trilha", {
 /* ===== 📝 ATIVIDADE DE RECUPERAÇÃO (rc) — sem dica; nota de 0 a 10 no Boletim ===== */
 (function () {
   const A = PORTAL.atividades["informatica-7ano-2027-2bim-trilha"]; if (!A) return;
-  const OK = ["classificar", "ligar", "ordenar", "tabela", "sinais", "rota", "memoria", "grafo"];
+  const OK = ["classificar", "ligar", "ordenar", "tabela", "sinais", "rota", "memoria", "grafo_montar"];
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
@@ -318,9 +318,9 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim-trilha", {
     { tipo: "sim_grafo", titulo: "🛠️ Na vida real: da Escola à Rodoviária",
       enunciado: "<p>Saindo da <b>Escola</b>, clique nos lugares até a <b>Rodoviária</b>, pela <b>menor soma</b> (tempos de mentirinha).</p>",
       vertices: { escola: { nome: "Escola", ic: "🏫", x: 45, y: 120 }, praca: { nome: "Praça", ic: "🌳", x: 200, y: 45 }, feira: { nome: "Feira", ic: "🧺", x: 200, y: 195 }, rodo: { nome: "Rodoviária", ic: "🚌", x: 360, y: 120 } },
-      arestas: [["escola", "praca", 6], ["escola", "feira", 9], ["feira", "rodo", 5], ["praca", "rodo", 10]],
+      arestas: [["escola", "praca", 6], ["escola", "feira", 9], ["feira", "rodo", 5], ["praca", "feira", 4]],
       inicio: "escola", fim: "rodo", menor: 14, solucao: ["escola", "feira", "rodo"], unidade: "min",
-      dicas: ["Some: pela Feira (9 + 5) e pela Praça (6 + 10)."], explicacao: "Escola → Feira → Rodoviária = 9 + 5 = 14 minutos." },
+      dicas: ["Some: pela Feira (9 + 5) e pela Praça e a Feira (6 + 4 + 5)."], explicacao: "Escola → Feira → Rodoviária = 9 + 5 = 14 minutos." },
     VIDA(["Cada lugar da cidade, no grafo, é um…", ["Ponto (vértice)", "Peso"], "Cada lugar vira um <b>ponto</b>."], ["Escola → Feira → Rodoviária leva…", ["9 + 5 = 14 minutos", "6 minutos"], "Somando os pesos: 9 + 5 = <b>14</b>."])
   ];
   A.m8.aplicar = [

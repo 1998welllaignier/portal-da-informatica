@@ -159,6 +159,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
      "def": "o número escrito na linha."
     },
     {
+     "termo": "Grau",
+     "rotulo": "<strong>Grau</strong>",
+     "def": "quantas linhas chegam a um ponto."
+    },
+    {
      "termo": "Aplicativo",
      "rotulo": "<strong>Aplicativo</strong>",
      "def": "programa do celular ou do computador."
@@ -257,7 +262,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
    "vf": [
     "Para saber o total do caminho, somamos os números.",
     "O caminho mais curto é o de maior soma.",
-    "Casa → Padaria → Escola leva 5 minutos."
+    "Casa → Padaria → Escola (3 + 2) leva 5 minutos."
    ],
    "resumo": {
     "texto": "Some os números de cada caminho. O **caminho mais curto** é o de **menor soma**.",
@@ -340,7 +345,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
    "alertas": [],
    "vf": [
     "Num grafo de amizades, cada pessoa é um ponto.",
-    "A Eva tem mais amigos que a Ana.",
+    "A Eva tem 1 amigo e a Ana tem 3. Então a Eva tem mais amigos que a Ana.",
     "Só devo aceitar quem eu conheço de verdade."
    ],
    "resumo": {
@@ -543,7 +548,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "Hoje a equipe <strong>constrói</strong> o guia. Depois de construir, eu <strong>testo</strong> junto com a equipe e nós <strong>melhoramos</strong> o que estava errado."
+     "h": "Hoje a equipe <strong>constrói</strong> o guia. Depois de construir, a equipe <strong>testa</strong> e <strong>melhora</strong> o que estava errado."
     },
     {
      "t": "tabela",
@@ -640,6 +645,10 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
       [
        "Feira – Rodoviária",
        "5"
+      ],
+      [
+       "Praça – Feira",
+       "4"
       ]
      ]
     },
@@ -676,7 +685,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
    "vf": [
     "Cada lugar da cidade vira um ponto do grafo.",
     "Cada rua vira uma linha.",
-    "Escola → Feira → Rodoviária leva 20 minutos."
+    "Escola → Feira → Rodoviária (9 + 5) leva 20 minutos."
    ],
    "resumo": {
     "texto": "Lugar = ponto. Rua = linha. Tempo = número. Assim a cidade vira um grafo.",

@@ -338,7 +338,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
    ],
    "ondeUso": {
     "itens": [
-     "O <strong>vídeo de outro país</strong> passa por um cabo no mar.",
+     "O <strong>vídeo guardado em outro país</strong> passa por um cabo no mar.",
      "As <strong>fotos guardadas</strong> no aplicativo ficam num data center."
     ],
     "reflexao": ""
@@ -350,7 +350,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
     "Os computadores do data center desligam toda noite."
    ],
    "resumo": {
-    "texto": "Os **cabos submarinos** levam a internet pelo fundo do mar, como **luz**. No Brasil, chegam a **Fortaleza**. Os vídeos ficam em **data centers**.",
+    "texto": "Os **cabos submarinos** levam a internet pelo fundo do mar, como **luz**. No Brasil, a maioria chega a **Fortaleza**. Os vídeos ficam em **data centers**.",
     "chaves": [
      "cabo submarino",
      "fibra óptica",
@@ -378,7 +378,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
      "linhas": [
       [
        "Celular quebrou: o arquivo some",
-       "Celular quebrou: o arquivo (e as fotos) continuam lá"
+       "Celular quebrou: o arquivo (e as fotos) continua lá"
       ],
       [
        "Não precisa de internet",
@@ -488,7 +488,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
    ],
    "ondeUso": {
     "itens": [
-     "Num <strong>jogo</strong>, uma parte do processador cuida da imagem e outra do som.",
+     "Num <strong>jogo</strong>, uma parte do processador cuida dos movimentos dos personagens e outra do som.",
      "Na <strong>fila da impressora</strong> da escola."
     ],
     "reflexao": ""
@@ -729,6 +729,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
      "termo": "Mbps",
      "rotulo": "<strong>Mbps</strong>",
      "def": "a velocidade da internet."
+    },
+    {
+     "termo": "MB",
+     "rotulo": "<strong>MB</strong> (megabyte)",
+     "def": "medida do tamanho de um arquivo."
     }
    ],
    "ondeUso": {

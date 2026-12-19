@@ -115,7 +115,7 @@ A **repetição** faz o mesmo passo várias vezes. O **repita** diz quantas veze
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Às vezes o computador precisa **escolher**. Ele faz uma pergunta de **sim ou não**, a **condição**.
-| Se… (condição) | então… (quando é verdade) | senão… (quando é mentira) |
+| Se… (condição) | então… (quando é verdade) | senão… (quando é falso) |
 | estiver chovendo | levo o guarda-chuva | vou sem guarda-chuva |
 | o sinal estiver verde | atravesso | espero |
 
@@ -207,7 +207,7 @@ Cada parte se chama **subproblema**. Quando todas ficam prontas, o problema gran
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Um erro no algoritmo se chama **bug** (em inglês, “inseto”). Achar e consertar o erro é **depurar**.
-Em 1947, a equipe da cientista Grace Hopper achou uma mariposa presa dentro de um computador. A história do “inseto” ficou famosa.
+Em 1947, a equipe em que trabalhava a cientista Grace Hopper achou uma mariposa presa dentro de um computador. A história do “inseto” ficou famosa.
 | Passo | O que fazer |
 | 1. Testar | Execute e veja o que acontece |
 | 2. Comparar | Deu o resultado certo? |
@@ -238,16 +238,17 @@ Achei o passo errado? **Mudo só esse passo e testo** de novo. Não precisa apag
 Na linguagem **Logo**, uma **tartaruga** 🐢 anda pela tela e deixa um **rastro**. O rastro vira **desenho**!
 No portal, a tartaruga passa pelos pontos ⚪, que viram 🟩.
 | Sem repetição | Com repetição |
-| ➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ ⬆️ (8 comandos) | repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · repita 2× ⬆️ (4 blocos) |
+| ➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ (7 comandos) | repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · ⬆️ (4 blocos) |
 
-Um **quadrado** tem **4 lados iguais**. Um **retângulo** tem 2 lados compridos e 2 curtos.
+A estrela ⭐ fica logo abaixo do começo: por isso o último lado tem uma seta só.
+Um **quadrado** tem **4 lados iguais** e **4 cantos retos**. O **retângulo** do nosso desenho tem 4 cantos retos, 2 lados compridos e 2 curtos.
 ### 📖 O que significa?
 - **Tartaruga**: o “lápis” que anda e deixa o rastro.
 - **Rastro**: o caminho que vira desenho.
-- **Quadrado**: figura com 4 lados iguais.
+- **Quadrado**: figura com 4 lados iguais e 4 cantos retos.
 ### 🌎 Onde eu uso isso?
 - O **robô aspirador** anda por um caminho programado.
-- A **impressora 3D** segue setas para desenhar e montar peças.
+- A **impressora 3D** segue instruções de “vá até este ponto” para montar peças, camada por camada.
 ### ✅ Perguntas rápidas
 1. ( ) A tartaruga deixa um rastro que vira desenho.
 2. ( ) O quadrado tem 4 lados iguais.

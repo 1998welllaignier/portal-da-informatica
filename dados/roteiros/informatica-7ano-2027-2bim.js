@@ -18,6 +18,13 @@
     { min: 5, icone: "📋", t: "Perguntas rápidas e Resumo" },
     { min: 10, icone: "🎮", t: "Recreação (quem concluiu o Básico)" }
   ];
+  const TP6 = [
+    { min: 5, icone: "🎬", t: "Abertura: retomar equipes e papéis" },
+    { min: 45, icone: "💻", t: "Missão no portal, em equipe" },
+    { min: 10, icone: "🎤", t: "Apresentações (2 ou 3 equipes)" },
+    { min: 5, icone: "📋", t: "Perguntas rápidas e Resumo" },
+    { min: 10, icone: "🎮", t: "Recreação (quem concluiu o Básico)" }
+  ];
   PORTAL.registrarRoteiro("informatica-7ano-2027-2bim", {
     antes: [
       "🔊 Caixinha de som",
@@ -49,14 +56,14 @@
         { p: "Nó e vértice são a mesma coisa?", r: "Sim: são dois nomes para o ponto do grafo." },
         { p: "Toda aresta precisa ter peso?", r: "Não: no grafo de amizades, por exemplo, só importa quem está ligado a quem." }
       ],
-      curiosidade: "Em 1736, Leonhard Euler estudou as 7 pontes de Königsberg e provou que não dava para atravessar cada uma uma vez só: foi o primeiro grafo da história da Matemática."
+      curiosidade: "Em 1736, Leonhard Euler provou que não dava para atravessar as 7 pontes de Königsberg (que ligavam 2 margens e 2 ilhas) passando por cada uma uma vez só: esse estudo é considerado o começo da teoria dos grafos."
     },
     m2: {
       datas: "BNCC EF07CO04 · datas pelo calendário da SEMED 2027",
       tempo: T,
       abertura: [
         { fala: "Para ir da Casa à Escola tem a rua direta, que leva 9 minutos, e o caminho pela Padaria: 3 + 2. Qual é mais rápido?" },
-        { acao: "Escreva as contas no quadro: 9 × 5 × 8. Destaque o 5." },
+        { acao: "Escreva os totais no quadro: 9, 5 e 8. Destaque o 5." },
         { fala: "O caminho mais curto é o de menor soma, não o de menos paradas. É exatamente isso que o aplicativo de mapa calcula." }
       ],
       onde: {
@@ -145,7 +152,7 @@
     },
     m6: {
       datas: "BNCC EF07CO03 · datas pelo calendário da SEMED 2027 · 2ª aula do projeto",
-      tempo: TP,
+      tempo: TP6,
       abertura: [
         { fala: "Hoje a equipe constrói, testa e apresenta o Guia de Rotas da Escola." },
         { fala: "Projeto bom passa por um ciclo: construir, testar, ouvir e melhorar. Cada volta é uma versão nova, como as atualizações do celular." },
@@ -200,7 +207,7 @@
       onde: {
         pergunta: "Em que jogos vocês já viram labirintos?",
         fechamento: "Jogos de aventura, de terror, de corrida: os inimigos acham o caminho até você usando grafos.",
-        dica: "Conte a lenda do fio de Ariadne, que marcou o caminho no labirinto: é a estratégia de marcar o caminho."
+        dica: "Conte a lenda do novelo que Ariadne deu a Teseu para ele marcar o caminho no labirinto: é a estratégia de marcar o caminho."
       },
       demonstracao: "No projetor, faça o robô entrar num beco de propósito e mostre o “voltar e tentar outro corredor”.",
       atencao: [

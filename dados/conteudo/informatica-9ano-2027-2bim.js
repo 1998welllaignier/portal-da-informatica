@@ -354,7 +354,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     {
      "termo": "Phishing",
      "rotulo": "<strong>Phishing</strong> (do inglês, parecido com <em>fishing</em>, “pescaria”)",
-     "def": "golpe com mensagem ou site falso que serve de isca."
+     "def": "um tipo de engenharia social: golpe com mensagem ou site falso que serve de isca."
     },
     {
      "termo": "Força bruta",
@@ -370,6 +370,16 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
      "termo": "Combinação",
      "rotulo": "<strong>Combinação</strong>",
      "def": "cada senha possível que dá para formar."
+    },
+    {
+     "termo": "PIN",
+     "rotulo": "<strong>PIN</strong> (do inglês <em>Personal Identification Number</em>, “número de identificação pessoal”)",
+     "def": "senha curta, só de números, como a do celular ou do cartão."
+    },
+    {
+     "termo": "SMS",
+     "rotulo": "<strong>SMS</strong> (do inglês <em>Short Message Service</em>, “serviço de mensagens curtas”)",
+     "def": "a mensagem de texto comum do celular, que chega pelo número de telefone."
     },
     {
      "termo": "Golpe",
@@ -515,7 +525,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     "itens": [
      "<strong>Mensagens secretas</strong> entre amigos, em brincadeiras e jogos de enigma.",
      "Os <strong>aplicativos de mensagens</strong> usam criptografia (muito mais forte que a de César) para proteger as conversas.",
-     "<strong>Escape rooms</strong> e caças ao tesouro costumam usar a cifra de César."
+     "<strong>Escape rooms</strong> (salas de fuga: jogos em que o grupo resolve enigmas para “sair” de uma sala) e caças ao tesouro costumam usar a cifra de César."
     ],
     "reflexao": ""
    },
@@ -548,7 +558,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Hoje, toda vez que você entra num site com <strong>senha</strong>, os dados viajam <strong>cifrados</strong>. Quem interceptar no caminho só vê uma bagunça de letras."
+     "h": "Hoje, quase todo site que pede <strong>senha</strong> usa <strong>HTTPS</strong>: os dados viajam <strong>cifrados</strong>. Quem interceptar no caminho só vê uma bagunça de letras. Se o endereço começar só com <strong>http://</strong>, sem o S, nada é cifrado: não digite a senha."
     },
     {
      "t": "p",
@@ -624,6 +634,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
      "termo": "Chave privada",
      "rotulo": "<strong>Chave privada</strong>",
      "def": "chave secreta, só do dono; serve para <strong>abrir</strong> (decifrar)."
+    },
+    {
+     "termo": "HTTP",
+     "rotulo": "<strong>HTTP</strong> (do inglês <em>HyperText Transfer Protocol</em>, “protocolo de transferência de hipertexto”)",
+     "def": "o jeito antigo, sem criptografia, de os sites conversarem com o navegador. <strong>Protocolo</strong> é um conjunto de regras de comunicação; <strong>hipertexto</strong> é texto com links."
     },
     {
      "termo": "Interceptar",
@@ -849,7 +864,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
       ],
       [
        "3",
-       "O código é errado 3 vezes",
+       "Alguém erra o código 3 vezes",
        "Mandar aviso ao celular do professor"
       ]
      ]
@@ -857,6 +872,10 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     {
      "t": "p",
      "h": "<strong>Como fazer o projeto:</strong> 1) listar os eventos; 2) decidir a ação de cada um; 3) escrever as regras “quando… faça…”; 4) testar cada regra; 5) apresentar."
+    },
+    {
+     "t": "p",
+     "h": "<strong>No editor de blocos (gaveta ⚡ Eventos):</strong> o bloco <strong>⚡ quando acontecer … faça …</strong> é a regra: escolha o evento na setinha e coloque dentro a ação (por exemplo, <strong>mostrar na tela</strong>). Os blocos de dentro rodam <strong>toda vez</strong> que o evento acontece. Para <strong>contar</strong> quantas vezes algo aconteceu, use uma <strong>variável</strong> (uma caixinha com nome que guarda um número): <strong>alterar erros por 1</strong> soma 1 na caixinha <strong>erros</strong>. O bloco <strong>se</strong> só faz a ação quando a condição é verdadeira, como <strong>se erros = 3</strong>."
     }
    ],
    "termos": [
@@ -884,6 +903,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
      "termo": "Regra",
      "rotulo": "<strong>Regra</strong>",
      "def": "a combinação “quando acontecer isso, faça aquilo”."
+    },
+    {
+     "termo": "Variável",
+     "rotulo": "<strong>Variável</strong>",
+     "def": "caixinha com nome que guarda um valor, como o número de erros."
     },
     {
      "termo": "Testar",
@@ -937,6 +961,10 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     {
      "t": "p",
      "h": "<strong>O backup é o remédio:</strong> quem tem cópia dos arquivos apaga o computador infectado e <strong>recupera tudo da cópia</strong>."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Se o ataque acontecer</strong>, faça nesta ordem: 1) <strong>tire o computador da rede</strong> (desligue o cabo e o Wi-Fi), para o ransomware não passar para os outros; 2) <strong>avise o responsável</strong>; 3) <strong>apague o sistema infectado</strong>; 4) <strong>recupere os arquivos do backup</strong>; 5) <strong>confira se tudo voltou</strong>."
     },
     {
      "t": "p",
@@ -1002,6 +1030,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
      "termo": "Pen drive",
      "rotulo": "<strong>Pen drive</strong>",
      "def": "pequeno dispositivo de memória que se liga à entrada USB."
+    },
+    {
+     "termo": "USB",
+     "rotulo": "<strong>USB</strong> (do inglês <em>Universal Serial Bus</em>)",
+     "def": "a entrada padrão do computador para ligar pen drive, HD externo, mouse e teclado."
     },
     {
      "termo": "Nuvem",

@@ -120,7 +120,7 @@ O DNS funciona como a **agenda de contatos** do celular: você toca no nome “M
 | 4 | O navegador pede a página ao computador daquele IP |
 | 5 | A página chega e aparece na tela |
 
-**As partes de um nome de site:** em **portal.professorwell.com.br**, lendo da direita para a esquerda: **.br** é o país (Brasil), **.com** é o tipo (comercial), **professorwell** é o nome escolhido e **portal** é uma parte do site. No Brasil, os nomes que terminam em **.br** são registrados no **Registro.br**.
+**As partes de um nome de site:** em **portal.professorwell.com.br**, lendo da direita para a esquerda: **.br** é o país (Brasil), **.com** é o tipo (comercial), **professorwell** é o nome escolhido e **portal** é uma parte do site. No Brasil, os nomes que terminam em **.br** são registrados no **Registro.br**. Depois do nome pode vir uma barra (/) com uma página do mesmo site, como em **portal.professorwell.com.br/missao**: continua sendo o site verdadeiro. Mas, se logo depois do **.br** vier mais alguma coisa sem a barra, como **portal.professorwell.com.br-premio.net**, já é outro site, de outra pessoa.
 Se o DNS parou de funcionar, a internet parece “fora do ar”, mesmo com o Wi-Fi ligado: o navegador não consegue achar o IP pelo nome.
 ### 📖 O que significa?
 - **DNS** (do inglês *Domain Name System*, “Sistema de Nomes de Domínio”): o serviço que traduz o nome de um site no endereço IP.
@@ -129,6 +129,7 @@ Se o DNS parou de funcionar, a internet parece “fora do ar”, mesmo com o Wi-
 - **Navegador**: o programa que abre os sites, como Chrome, Edge e Firefox.
 - **Servidor**: computador que fica ligado o tempo todo para guardar e entregar sites, arquivos ou serviços.
 - **.br**: final dos domínios do Brasil. Cada país tem o seu (.pt é Portugal, .ar é Argentina).
+- **Endereço IP**: número que identifica cada aparelho ligado à internet.
 ### 🌎 Onde eu uso isso?
 - Toda vez que você **digita o nome de um site**, o DNS trabalha antes de a página aparecer.
 - Quando você **clica num link** no aplicativo de mensagens, o DNS acha o computador do site.
@@ -154,7 +155,7 @@ O **DNS** é a agenda da internet: traduz o **domínio** (nome do site) no **end
 ### 💡 Para começar
 Muita gente acha que a internet vem do **satélite**. Na verdade, a **maior parte** dos dados que viajam entre os continentes passa por **cabos submarinos**: cabos de **fibra óptica** deitados no fundo do mar, com milhares de quilômetros.
 | Parte | O que é | Detalhe |
-| 🌊 Cabo submarino | Cabo de fibra óptica no fundo do oceano | Liga continentes: Brasil, América do Norte, Europa, África |
+| 🌊 Cabo submarino | Cabo de fibra óptica no fundo do oceano | Liga continentes: América do Sul (Brasil), América do Norte, Europa e África |
 | 💡 Fibra óptica | Fio de vidro fino como um fio de cabelo | Leva os dados como **pulsos de luz**, muito rápido |
 | 🏖️ Estação de chegada | Lugar na praia onde o cabo sai do mar | No Brasil, o principal ponto é **Fortaleza (CE)**, na Praia do Futuro |
 
@@ -174,8 +175,10 @@ Muita gente acha que a internet vem do **satélite**. Na verdade, a **maior part
 - **Servidor**: computador que fica ligado o tempo todo para guardar e entregar dados.
 - **Refrigeração**: sistema que esfria o ambiente para os servidores não superaquecerem.
 - **Satélite**: aparelho que gira em volta da Terra; pode levar internet a lugares sem cabo, mas com menos velocidade que a fibra.
+- **Provedor**: empresa que liga a sua casa ou a escola à internet.
+- **Roteador**: aparelho que recebe os pacotes e escolhe por onde mandá-los.
 ### 🌎 Onde eu uso isso?
-- O **vídeo de outro país** que você assiste atravessa o oceano por um cabo submarino.
+- Um **vídeo guardado num data center de outro país** atravessa o oceano por um cabo submarino até chegar a você.
 - As **fotos que você guarda no aplicativo** ficam em servidores de um data center.
 - Quando um navio corta um cabo por acidente, a internet de uma região inteira pode ficar **mais lenta**.
 ### 🎯 Missão
@@ -217,7 +220,9 @@ A **maior parte** dos dados entre continentes viaja por **cabos submarinos** de 
 - **Sincronizar**: deixar o mesmo arquivo igual em todos os aparelhos ligados à mesma conta.
 - **Backup** (em português, “cópia de segurança”): cópia dos arquivos para não perdê-los se o aparelho quebrar ou sumir.
 - **Compartilhar**: dar acesso a um arquivo para outra pessoa ver ou editar.
-- **Verificação em duas etapas**: além da senha, a conta pede um código enviado ao celular; mesmo quem descobre a senha não consegue entrar.
+- **Verificação em duas etapas**: além da senha, a conta pede um código enviado ao celular; quem descobre só a senha não consegue entrar. **Nunca passe esse código para ninguém.**
+- **Servidor**: computador que fica ligado o tempo todo para guardar e entregar dados.
+- **Data center** (em inglês, “centro de dados”): prédio com muitos servidores.
 ### 🌎 Onde eu uso isso?
 - As **fotos do celular** que aparecem também no computador estão sincronizadas pela nuvem.
 - Um **trabalho em grupo** num arquivo compartilhado deixa todos escreverem no mesmo documento.
@@ -247,7 +252,7 @@ O processador do computador faz o mesmo: ele tem vários **núcleos**, e cada n�
 | 4 tarefas de 10 minutos | 40 minutos | 10 minutos |
 | 8 tarefas de 10 minutos | 80 minutos | 20 minutos |
 
-**Nem tudo dá para dividir.** Se uma tarefa **depende** da outra, ela precisa esperar. Para fazer um bolo, dá para separar os ingredientes, untar a forma e ligar o forno para esquentar ao mesmo tempo, mas **assar** só depois de **misturar**, e a calda só depois de assar.
+**Nem tudo dá para dividir.** Se uma tarefa **depende** da outra, ela precisa esperar. Para fazer um bolo, dá para separar os ingredientes, untar a forma e ligar o forno para esquentar ao mesmo tempo, mas **assar** só depois de **misturar**, e **cobrir com a calda** só depois de assar.
 **Concorrência** é quando várias tarefas querem usar **a mesma coisa** ao mesmo tempo. Exemplo: 19 alunos mandam imprimir ao mesmo tempo, mas a escola tem **uma** impressora. Ela não imprime tudo junto: forma uma **fila** e atende um pedido de cada vez.
 | Situação | É… |
 | 4 colegas varrem partes diferentes da sala ao mesmo tempo | Paralelismo |
@@ -262,7 +267,7 @@ O processador do computador faz o mesmo: ele tem vários **núcleos**, e cada n�
 - **Fila**: organização em que o primeiro que chega é o primeiro a ser atendido.
 - **Dependência**: quando uma tarefa só pode começar depois que outra termina.
 ### 🌎 Onde eu uso isso?
-- Num **jogo**, um núcleo cuida da imagem enquanto outro cuida do som, ao mesmo tempo.
+- Num **jogo**, um núcleo cuida dos movimentos dos personagens enquanto outro cuida do som, ao mesmo tempo.
 - A **fila de impressão** da escola organiza os pedidos que disputam a mesma impressora.
 - Ao **baixar vários arquivos** ao mesmo tempo, eles dividem a mesma internet e cada um vai mais devagar.
 ### 🎯 Missão
@@ -295,7 +300,7 @@ Antes de criar um aplicativo, o programador decide **como guardar os dados**. Es
 | Parte do aplicativo | Estrutura escolhida | Por quê |
 | Chamada da turma | Lista | Vários nomes, em ordem |
 | Pedidos de impressão | Fila | Imprime por ordem de chegada |
-| Boletim (nome, notas e faltas) | Tabela | Cada aluno tem várias informações |
+| Boletim (nome, turma, notas e faltas) | Tabela | Cada aluno tem várias informações |
 | Rotas dos ônibus escolares | Grafo | Paradas ligadas pelas ruas |
 
 **Como fazer um projeto:** 1) entender o problema; 2) listar os dados; 3) escolher a estrutura; 4) testar com um exemplo; 5) apresentar.
@@ -372,6 +377,8 @@ O plano de internet diz “**100 mega**”. Isso quer dizer **100 Mbps**: **100 
 | Internet de 40 Mbps | 40 ÷ 8 = **5 MB por segundo** |
 | Internet de 16 Mbps | 16 ÷ 8 = **2 MB por segundo** |
 
+Essa conta mostra o **máximo** do plano: na prática, costuma chegar um pouco menos.
+
 **Quanto tempo demora o download?** Tempo = tamanho do arquivo (MB) ÷ MB por segundo.
 | Arquivo | Internet | Conta | Tempo |
 | Vídeo de 50 MB | 80 Mbps (10 MB/s) | 50 ÷ 10 | 5 segundos |
@@ -388,6 +395,7 @@ O plano de internet diz “**100 mega**”. Isso quer dizer **100 Mbps**: **100 
 - **Upload** (em português, “enviar”): mandar dados para a internet.
 - **Latência** (ou **ping**): tempo de ida e volta de um pacote, em milissegundos; quanto menor, melhor.
 - **Lag** (em português, “atraso”): quando o jogo ou a chamada demora para responder, por causa de latência alta.
+- **Pacote**: cada pedacinho em que os dados são cortados para viajar pela rede.
 ### 🌎 Onde eu uso isso?
 - Para **escolher um plano de internet**, compare os Mbps de download e de upload.
 - Antes de **baixar um jogo**, dá para calcular quanto tempo vai demorar.

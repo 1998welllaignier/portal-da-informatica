@@ -161,7 +161,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
       [
        "🔗 Grau",
        "Quantas arestas chegam a um vértice",
-       "A praça tem grau 3: liga-se a 3 lugares"
+       "Uma praça ligada a 3 lugares tem grau 3"
       ]
      ]
     },
@@ -196,7 +196,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Onde nasceu a ideia:</strong> em 1736, o matemático Leonhard Euler estudou as <strong>7 pontes</strong> da cidade de Königsberg. Ele desenhou as margens do rio como pontos e as pontes como linhas, e provou que <strong>não dava</strong> para passear atravessando cada ponte uma vez só. Foi o primeiro grafo da história da Matemática."
+     "h": "<strong>Onde nasceu a ideia:</strong> em 1736, o matemático Leonhard Euler resolveu o problema das <strong>7 pontes</strong> da cidade de Königsberg. A cidade tinha <strong>4 pedaços de terra</strong> (as duas margens do rio e duas ilhas) ligados por 7 pontes. Euler percebeu que só importava <strong>o que estava ligado a quê</strong> e provou que <strong>não dava</strong> para passear atravessando cada ponte uma vez só. Esse estudo é considerado o começo dos grafos: hoje desenhamos o problema com cada pedaço de terra como um ponto e cada ponte como uma linha."
     }
    ],
    "termos": [
@@ -262,7 +262,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     "O peso de uma aresta só pode ser a distância em metros.",
     "O grau de um vértice é o número de arestas que chegam até ele.",
     "Num mapa em forma de grafo, as ruas são os vértices.",
-    "Leonhard Euler usou um grafo para estudar as 7 pontes de Königsberg."
+    "O estudo de Leonhard Euler sobre as 7 pontes de Königsberg é considerado o começo dos grafos."
    ],
    "resumo": {
     "texto": "Um **grafo** mostra o que está ligado a quê. Os **vértices** são os pontos (lugares, pessoas, computadores) e as **arestas** são as linhas que os ligam. O **peso** é o número da aresta (distância, tempo ou preço) e o **grau** é quantas arestas chegam a um vértice. A ideia nasceu com Euler e as pontes de Königsberg, em 1736.",
@@ -402,7 +402,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
    "vf": [
     "Para saber quanto um caminho custa, somamos os pesos das arestas dele.",
     "O caminho com menos paradas é sempre o mais curto.",
-    "No bairro do exemplo, Casa → Padaria → Escola leva 5 minutos.",
+    "Casa–Padaria leva 3 minutos e Padaria–Escola leva 2 minutos; então Casa → Padaria → Escola leva 5 minutos.",
     "Quando uma rua é interditada, o caminho mais curto pode mudar.",
     "O algoritmo de Dijkstra acha o caminho mais curto."
    ],
@@ -501,6 +501,10 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     {
      "t": "p",
      "h": "<strong>Cuidado:</strong> a sugestão da rede social <strong>não quer dizer</strong> que a pessoa é de confiança. Só aceitar quem eu conheço de verdade: essa é a regra."
+    },
+    {
+     "t": "p",
+     "h": "A maioria das redes sociais só permite criar conta a partir dos <strong>13 anos</strong>."
     }
    ],
    "termos": [
@@ -544,7 +548,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     "Quem tem o menor grau é quem tem mais amigos.",
     "As redes sociais sugerem amigos procurando os amigos dos seus amigos.",
     "Se a rede social sugeriu alguém, essa pessoa é sempre de confiança.",
-    "No exemplo, a Eva e a Ana têm o Davi como amigo em comum."
+    "Se a Eva e a Ana são amigas do Davi, o Davi é um amigo em comum das duas."
    ],
    "resumo": {
     "texto": "Num **grafo de amizades**, as pessoas são vértices e as amizades são arestas. O **grau** mostra quantos amigos cada um tem. Duas pessoas com um **amigo em comum** estão a 2 passos de distância, e é assim que as **redes sociais** sugerem amigos. Sugestão não é garantia de confiança: aceite só quem você conhece.",
@@ -718,7 +722,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
       [
        "3. Dados",
        "De que informações precisamos?",
-       "Os lugares e o tempo entre eles"
+       "O pesquisador junta hoje os lugares e o tempo entre eles"
       ],
       [
        "4. Tarefas",
@@ -1065,7 +1069,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
    "vf": [
     "Num grafo da cidade, cada lugar vira um vértice.",
     "O grafo é um modelo simplificado do mapa.",
-    "No exemplo, o caminho mais curto da Escola até a Rodoviária leva 15 minutos.",
+    "Escola → Praça → Feira → Rodoviária leva 15 minutos e Escola → Feira → Rodoviária leva 14 minutos; então o mais curto é o de 15 minutos.",
     "Cada rua entre dois lugares vira uma aresta.",
     "O peso pode ser o tempo de caminhada entre dois lugares."
    ],
@@ -1239,7 +1243,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "Terminou o Básico de todas as missões? Siga para o 🟡 <strong>Desafio</strong> e o 🔴 <strong>Turbo</strong>: eles misturam as missões, como na prova."
+     "h": "Terminou o Básico de todas as missões? Siga para o 🟡 <strong>Desafio</strong> (um caminho mais curto, como na prova) e o 🔴 <strong>Turbo</strong> (caça-palavras do bimestre)."
     },
     {
      "t": "p",

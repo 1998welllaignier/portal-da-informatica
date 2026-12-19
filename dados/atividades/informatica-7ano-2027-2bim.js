@@ -69,14 +69,15 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
         explicacao: "Grafo = pontos e linhas · nó = vértice · vizinho = ligado direto · Euler e as pontes, em 1736." }
     ],
     desafio: [
-      Object.assign({ tipo: "grafo_montar", titulo: "🟡 Monte o grafo da escola pelas pistas",
-        enunciado: `<p>Leia as pistas e monte o grafo (os pesos são minutos):</p><ul>
+      { tipo: "tabela", titulo: "🟡 Pelas pistas: qual é o grau de cada lugar da escola?",
+        enunciado: `<p>Leia as pistas e conte quantas arestas chegam a cada lugar:</p><ul>
           <li>Do <strong>Portão</strong> só se chega ao <strong>Pátio</strong>: 1 minuto.</li>
           <li>Do <strong>Pátio</strong> se vai à <strong>Cantina</strong> (1), à <strong>Sala de Informática</strong> (2) e à <strong>Biblioteca</strong> (2).</li>
           <li>A <strong>Sala de Informática</strong> e a <strong>Biblioteca</strong> são vizinhas: 1 minuto.</li></ul>`,
-        descricao: "Grafo da escola para montar",
-        dicas: ["São 5 arestas.", "O Pátio é o lugar de maior grau: liga-se a 4 lugares."],
-        explicacao: "Portão–Pátio, Pátio–Cantina, Pátio–Informática, Pátio–Biblioteca e Informática–Biblioteca." }, ESCOLA)
+        colunas: ["Lugar", "Grau"],
+        linhas: [["Portão", { op: ["1", "2", "4"], r: "1" }], ["Pátio", { op: ["1", "2", "4"], r: "4" }], ["Cantina", { op: ["1", "2", "4"], r: "1" }], ["Sala de Informática", { op: ["1", "2", "4"], r: "2" }], ["Biblioteca", { op: ["1", "2", "4"], r: "2" }]],
+        dicas: ["Cada ligação entre dois lugares é uma aresta. São 5 arestas ao todo.", "Conte com quantos lugares cada um se liga."],
+        explicacao: "Portão 1 (Pátio); Pátio 4 (Portão, Cantina, Informática, Biblioteca); Cantina 1; Sala de Informática 2 (Pátio, Biblioteca); Biblioteca 2 (Pátio, Informática)." }
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do grafo",
@@ -89,7 +90,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
       { v: false, corrigir: { trecho: "só pode ser a distância em metros", opcoes: ["só pode ser a distância em metros", "pode ser distância, tempo ou preço"], certo: "pode ser distância, tempo ou preço" }, why: "Pode ser minutos, metros ou reais." },
       { v: true, why: "É a definição de grau." },
       { v: false, corrigir: { trecho: "as ruas são os vértices", opcoes: ["as ruas são os vértices", "as ruas são as arestas"], certo: "as ruas são as arestas" }, why: "Os lugares são vértices; as ruas, arestas." },
-      { v: true, why: "Em 1736, com as margens como pontos e as pontes como linhas." }
+      { v: true, why: "Em 1736, Euler estudou as 7 pontes, que ligavam 4 pedaços de terra (2 margens e 2 ilhas): foi o começo dos grafos." }
     ]
   },
 
@@ -216,7 +217,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
       { tipo: "classificar", modo: "tabela", titulo: "🟡 O aplicativo da escola: qual estrutura em cada parte?",
         colunaItem: "Parte do aplicativo", colunaResp: "Estrutura",
         categorias: [{ id: "L", rot: "Lista" }, { id: "T", rot: "Tabela" }, { id: "G", rot: "Grafo" }],
-        itens: [{ t: "Os avisos do dia, do mais novo ao mais antigo", c: "L", why: "Itens em ordem." },
+        itens: [{ t: "Só o texto dos avisos do dia, um embaixo do outro, do mais novo ao mais antigo", c: "L", why: "Itens em ordem." },
           { t: "A ficha de cada aluno: nome, turma, código", c: "T", why: "Várias informações por aluno." },
           { t: "O mapa dos corredores da escola", c: "G", why: "Importa o que liga a quê." },
           { t: "O horário: dia, aula, turma e sala", c: "T", why: "Várias informações em cada linha." }],
@@ -300,7 +301,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
         explicacao: "Construir, testar, ouvir e melhorar: cada volta gera uma versão melhor." },
       { tipo: "classificar", titulo: "Construir ou testar?",
         categorias: [{ id: "C", rot: "🛠️ Construir" }, { id: "T", rot: "🧪 Testar" }],
-        itens: [{ t: "Ligar as arestas no portal", c: "C" }, { t: "Conferir se o caminho mais curto está certo", c: "T" }, { t: "Escrever os pesos", c: "C" }, { t: "Pedir a um colega para usar o guia", c: "T" }],
+        itens: [{ t: "Ligar as arestas no portal", c: "C" }, { t: "Conferir se o caminho mais curto está certo", c: "T" }, { t: "Escrever os pesos", c: "C" }, { t: "Traçar o caminho do Portão até a Biblioteca para conferir", c: "T" }],
         explicacao: "Construir é montar; testar é conferir se funciona." }
     ],
     desafio: [
@@ -355,7 +356,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
     vf: [
       { v: true, why: "Lugar = vértice." },
       { v: true, why: "O grafo simplifica o mapa." },
-      { v: false, corrigir: { trecho: "leva 15 minutos", opcoes: ["leva 15 minutos", "leva 14 minutos"], certo: "leva 14 minutos" }, why: "Escola → Feira → Rodoviária = 14." },
+      { v: false, corrigir: { trecho: "o mais curto é o de 15 minutos", opcoes: ["o mais curto é o de 15 minutos", "o mais curto é o de 14 minutos"], certo: "o mais curto é o de 14 minutos" }, why: "Escola → Feira → Rodoviária = 9 + 5 = 14." },
       { v: true, why: "Rua = aresta." },
       { v: true, why: "O peso pode ser tempo." }
     ]
@@ -387,7 +388,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
         enunciado: "<p>Este tem mais becos sem saída. Planeje antes de clicar!</p>",
         grade: ["R..#..", "#.##.#", "#....#", "##.#.#", "...#..", ".#...*"],
         solucao: [["R", 1], ["D", 1], ["D", 1], ["R", 1], ["R", 1], ["R", 1], ["D", 1], ["D", 1], ["R", 1], ["D", 1]],
-        dicas: ["Vá para B1 e desça até B3.", "Siga para a direita até E3 e desça pela coluna E."],
+        dicas: ["Vá para B1 e desça até B3.", "Siga para a direita até E3, desça pela coluna E e, no fim, vá para a direita até a estrela."],
         explicacao: "Um caminho certo: ➡️ ⬇️ ⬇️ ➡️ ➡️ ➡️ ⬇️ ⬇️ ➡️ ⬇️." }
     ],
     turbo: [
@@ -427,8 +428,12 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
       { tipo: "escolha", de: "m8", titulo: "M8 · Labirintos", perguntas: [{ p: "O beco sem saída é um vértice de grau:", opcoes: ["1", "3"], certo: 0 }], explicacao: "Só um corredor chega ao beco." }
     ],
     desafio: [
-      Object.assign({ tipo: "grafo", titulo: "🟡 Simulado: o caminho mais curto da Farmácia até a Igreja", de: "F", para: "I", unidade: "minutos", descricao: "Grafo da cidade",
-        explicacao: "Farmácia → Banco → Igreja = 2 + 4 = 6 minutos." }, CIDADE)
+      { tipo: "sim_grafo", de: "m2", titulo: "🟡 Simulado: o caminho mais curto da Farmácia até a Igreja",
+        enunciado: "<p>Cada número é o tempo em <b>minutos</b>. Saindo da <b>Farmácia</b>, clique nos lugares até a <b>Igreja</b>, pela <b>menor soma</b>.</p>",
+        vertices: { mercado: { nome: "Mercado", ic: "🛒", x: 45, y: 130 }, banco: { nome: "Banco", ic: "🏦", x: 150, y: 40 }, farmacia: { nome: "Farmácia", ic: "💊", x: 150, y: 215 }, igreja: { nome: "Igreja", ic: "⛪", x: 260, y: 40 }, posto: { nome: "Posto", ic: "⛽", x: 260, y: 215 }, hospital: { nome: "Hospital", ic: "🏥", x: 360, y: 130 } },
+        arestas: [["mercado", "banco", 3], ["mercado", "farmacia", 6], ["banco", "farmacia", 2], ["banco", "igreja", 4], ["farmacia", "posto", 3], ["igreja", "hospital", 3], ["posto", "hospital", 2], ["farmacia", "hospital", 7]],
+        inicio: "farmacia", fim: "igreja", menor: 6, solucao: ["farmacia", "banco", "igreja"], unidade: "min",
+        explicacao: "Farmácia → Banco → Igreja = 2 + 4 = 6 minutos." }
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do bimestre",
@@ -442,7 +447,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
 /* ===== 📝 ATIVIDADE DE RECUPERAÇÃO (rc) ===== */
 (function () {
   const A = PORTAL.atividades["informatica-7ano-2027-2bim"]; if (!A) return;
-  const OK = ["classificar", "ligar", "ordenar", "tabela", "sinais", "rota", "memoria", "grafo", "grafo_montar"];
+  const OK = ["classificar", "ligar", "ordenar", "tabela", "sinais", "rota", "memoria", "grafo_montar"];
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
@@ -600,7 +605,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
   mais("m4", "turbo",
     msg("🔴 Mais difícil: qual estrutura?", "🧠 O programador escolhe", [["L", "📝 Lista"], ["T", "🗂️ Tabela"], ["G", "🕸️ Grafo"]],
       "Agora as situações são mais escondidas. Pense nas três perguntas.",
-      [["Os cabos que ligam os computadores da escola uns aos outros", "G", "O que importa é o que está ligado a quê."], ["Os pedidos da lanchonete, na ordem em que chegaram", "L", "A ordem importa e cada pedido é uma informação."],
+      [["Os cabos que ligam os computadores da escola uns aos outros", "G", "O que importa é o que está ligado a quê."], ["Os números das senhas da lanchonete, na ordem em que foram chamados", "L", "A ordem importa e cada senha é uma informação só."],
         ["Os dados dos alunos do passeio: nome, turma e telefone do responsável", "T", "Várias informações por aluno."], ["As linhas de ônibus e as paradas entre elas", "G", "Paradas ligadas por trechos."],
         ["A ordem de chegada da corrida", "L", "Sequência de nomes."]],
       "Mandou bem! 🧠", "Pense: importa a ordem? Tem várias informações? Importa o que está ligado?"));
@@ -689,7 +694,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
       enunciado: "<p>Leve o Gui 🧒 até a saída ⭐ do labirinto de milho. Se cair num beco sem saída, <b>volte</b> até o último cruzamento e tente outro caminho (tentar e voltar).</p>",
       grade: ["R.#..", ".##.#", "....#", "#.#..", "#.#.*"],
       solucao: passos("D D R R R D R D"),
-      dicas: ["Desça pela coluna A até a linha 3.", "Na linha 3, vá para a direita até a coluna D e desça."],
+      dicas: ["Desça pela coluna A até a linha 3.", "Na linha 3, vá para a direita até a coluna D, desça até a linha 5 e dê um passo para a direita."],
       explicacao: "Um caminho certo: ⬇️ ⬇️ ➡️ ➡️ ➡️ ⬇️ ➡️ ⬇️. Os outros corredores (como B4–B5 e D1–E1) são becos sem saída." },
     VIDA(
       ["No grafo do labirinto, um <b>beco sem saída</b> é um vértice com grau…", ["1", "3 ou mais", "0"], "Beco sem saída: só uma aresta chega nele, <b>grau 1</b>."],

@@ -120,7 +120,7 @@
       tempo: T,
       abertura: [
         { fala: "Quanto tempo uma pessoa leva para arrumar a sala sozinha? E quatro pessoas, cada uma com uma parte?" },
-        { acao: "Peça a 4 voluntários para arrumarem 4 fileiras de cadeiras ao mesmo tempo e cronometre. Depois, um só arruma 2 fileiras e compare." },
+        { acao: "Peça a 4 voluntários para arrumarem 4 fileiras de cadeiras ao mesmo tempo e cronometre. Depois, um só arruma 2 fileiras e compare: sozinho, as 4 fileiras levariam o dobro desse tempo." },
         { fala: "Isso é paralelismo: o processador tem vários núcleos que trabalham ao mesmo tempo." }
       ],
       onde: {
@@ -219,7 +219,7 @@
       ],
       onde: {
         pergunta: "Qual missão vocês acham mais difícil? Comecem a revisão por ela.",
-        dica: "Abra o 🔴 Ao vivo: quem estiver parado num bloco, mande reler o 📚 Relembre daquela missão."
+        dica: "Abra o 🔴 Ao vivo: quem estiver parado numa atividade, mande reler o 📚 Relembre daquela missão."
       },
       atencao: [
         "No fim da aula, lembre a data da prova da turma (aparece no 🗺️ Panorama).",

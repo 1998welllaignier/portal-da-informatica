@@ -58,7 +58,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
       { tipo: "caca", titulo: "Caça-palavras do algoritmo",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>",
         palavras: ["ALGORITMO", "PASSO", "ORDEM", "PROGRAMA", "PRECISO"],
-        pistas: ["Sequência de passos para resolver um problema", "Cada parte de um algoritmo", "A posição de cada passo: 1º, 2º, 3º…", "Algoritmo escrito para o computador", "Que diz exatamente o que fazer"], tam: 10,
+        pistas: ["Sequência de passos para resolver um problema", "Cada parte de um algoritmo", "Os passos de um algoritmo vêm em ___ (1º, 2º, 3º…)", "Algoritmo escrito para o computador", "Que diz exatamente o que fazer"], tam: 10,
         explicacao: "Você achou as palavras principais da Missão 1!" }
     ],
     vf: [
@@ -102,7 +102,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
       { tipo: "robo", titulo: "🟡 O labirinto grande",
         robo: BIT("🗺️ Outro labirinto: subir e descer", [["Às vezes o caminho precisa <b>subir</b> ⬆️ antes de chegar.", "⬆️ também vale!"], ["Eu sigo o corredor livre, casa por casa.", "casa por casa", true]]),
         enunciado: "<p>Agora o labirinto tem 6 colunas. Planeje antes de clicar!</p>",
-        grade: ["R.#...", ".##.#.", "....#.", "#.#...", "..#.#.", "#...#*"],
+        grade: ["R.#...", ".##.#.", "....#.", "#.##..", "..#.#.", "#...#*"],
         solucao: [["D", 1], ["D", 1], ["R", 1], ["R", 1], ["R", 1], ["U", 1], ["U", 1], ["R", 1], ["R", 1], ["D", 1], ["D", 1], ["D", 1], ["D", 1], ["D", 1]],
         dicas: ["Desça até A3 e vá para a direita até D3.", "De D3 suba até D1 e vá para a direita até F1.", "Pela coluna F dá para descer até a estrela."],
         explicacao: "Um caminho certo: ⬇️ ⬇️ ➡️ ➡️ ➡️ ⬆️ ⬆️ ➡️ ➡️ ⬇️ ⬇️ ⬇️ ⬇️ ⬇️ (14 passos)." }
@@ -741,7 +741,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
       [["P", "🧍 Personagens"], ["C", "🏞️ Cenário"], ["N", "🏆 Pontos"], ["S", "🔊 Sons"]],
       "Um jogo foi dividido em partes, e cada equipe cuida de uma. Para qual equipe vai cada tarefa?",
       [["Desenhar o herói e o vilão", "P", "Quem aparece no jogo: personagens."], ["Fazer a floresta e o castelo", "C", "Onde a história acontece: cenário."],
-        ["Contar 10 a cada moeda", "N", "Placar: pontos."], ["Criar a musiquinha e o barulho do pulo", "S", "Sons."], ["Fazer o herói piscar e pular", "P", "Movimento do personagem."]],
+        ["Somar 10 pontos a cada moeda", "N", "Placar: pontos."], ["Criar a musiquinha e o barulho do pulo", "S", "Sons."], ["Fazer o herói piscar e pular", "P", "Movimento do personagem."]],
       "Jogo pronto para lançar! 🎮", "Cada parte é um subproblema; com equipes cuidando de cada uma, o jogo grande fica pronto."));
 
   /* ---------- M7 · caça ao erro ---------- */
@@ -750,7 +750,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
     { tipo: "robo", titulo: "🛠️ Na vida real: o robô entregador de pizza", icone: "🍕",
       enunciado: "<p>O robô entregador já tem um programa, mas ele bate na parede. Clique em <b>▶ Executar</b> para testar, compare, ache o primeiro passo errado e corrija só ele (você pode apagar e montar de novo).</p>",
       grade: ["R..#", "#.##", "#..*"],
-      inicial: passos("R R D D R"),
+      inicial: passos("R R D D R R"),
       solucao: passos("R D D R R"),
       dicas: ["Teste: o robô bate na parede logo ao descer.", "Ele precisa descer pela coluna B, então vai só uma casa para a direita antes de descer."],
       explicacao: "O primeiro passo errado era o 2º ➡️ (um passo a mais antes de descer). Programa certo: ➡️ ⬇️ ⬇️ ➡️ ➡️." },
@@ -761,7 +761,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
   ];
   mais("m7", "desafio",
     { tipo: "robo", titulo: "🔍 Bug: falta um passo",
-      enunciado: "<p>Este programa tem um <b>passo faltando</b>. Teste, ache onde ele se perde e corrija.</p>",
+      enunciado: "<p>Este programa tem um <b>passo faltando</b>. Teste, ache onde ele se perde e corrija (o ✕ apaga uma seta, e cada seta nova entra no fim do programa: apague do passo errado até o fim e monte de novo essa parte).</p>",
       grade: ["R...", "###.", "*..."],
       inicial: passos("R R R D L L L"),
       solucao: passos("R R R D D L L L"),
@@ -770,7 +770,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
   mais("m7", "turbo",
     { tipo: "robo", titulo: "🕵️ Bug: passo fora de ordem",
       icone: "🐭",
-      enunciado: "<p>O ratinho tem um programa quase certo, mas um passo está <b>fora de ordem</b>. Teste, ache o primeiro passo errado e corrija.</p>",
+      enunciado: "<p>O ratinho tem um programa quase certo, mas um passo está <b>fora de ordem</b>. Teste, ache o primeiro passo errado e corrija (o ✕ apaga uma seta, e cada seta nova entra no fim do programa: apague do passo errado até o fim e monte de novo essa parte).</p>",
       grade: ["R.#..", ".##.#", "...#.", "#.#..", "#...*"],
       inicial: passos("D D D R D R R R"),
       solucao: passos("D D R D D R R R"),
@@ -778,7 +778,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
       explicacao: "O ➡️ estava depois do 3º ⬇️. Trocando a ordem (⬇️ ⬇️ ➡️ ⬇️ ⬇️ ➡️ ➡️ ➡️), o ratinho chega ao queijo." });
 
   /* ---------- M8 · desenho com a tartaruga ---------- */
-  A.m8.gancho = { html: "<p>🖨️ Na feira de ciências, uma <b>impressora 3D</b> desenhou sozinha um quadrado perfeitinho, andando e virando.</p><p>🤔 Como a máquina sabe para onde andar e quando virar? Alguém precisou escrever o caminho para ela?</p>" };
+  A.m8.gancho = { html: "<p>🖨️ Na feira de ciências, uma <b>impressora 3D</b> fez sozinha um quadrado perfeitinho, indo de ponto em ponto.</p><p>🤔 Como a máquina sabe para onde ir e quando mudar de direção? Alguém precisou escrever o caminho para ela?</p>" };
   A.m8.aplicar = [
     { tipo: "robo", titulo: "🛠️ Na vida real: a máquina de corte desenha a placa", icone: "🐢", compacto: 4,
       enunciado: "<p>A máquina de corte vai recortar a placa retangular da sala. Faça a tartaruga passar por <b>todos os pontos ⚪</b> e terminar na estrela, com <b>no máximo 4 blocos</b> (use o repita).</p>",
@@ -792,12 +792,12 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
       ["A escada ➡️ ⬇️ ➡️ ⬇️ ➡️ ⬇️ é o degrau ➡️ ⬇️…", ["Repetido 3 vezes", "Feito uma vez só", "Ao contrário"], "O segredo é achar o <b>padrão</b>: o degrau repetido."])
   ];
   mais("m8", "desafio",
-    { tipo: "robo", titulo: "🐢 A escada", icone: "🐢",
+    { tipo: "robo", titulo: "🐢 A escada que sobe", icone: "🐢",
       enunciado: "<p>Desenhe uma <b>escada</b>: passe por todos os pontos ⚪ e termine na estrela.</p>",
-      grade: ["Ro..", ".oo.", "..oo", "...*"],
-      solucao: passos("R D R D R D"),
-      dicas: ["O degrau é: ➡️ e depois ⬇️."],
-      explicacao: "O degrau ➡️ ⬇️ repetido 3 vezes: ➡️ ⬇️ ➡️ ⬇️ ➡️ ⬇️." });
+      grade: ["...*", "..oo", ".oo.", "Ro.."],
+      solucao: passos("R U R U R U"),
+      dicas: ["O degrau é: ➡️ e depois ⬆️."],
+      explicacao: "O degrau ➡️ ⬆️ repetido 3 vezes: ➡️ ⬆️ ➡️ ⬆️ ➡️ ⬆️." });
   mais("m8", "turbo",
     { tipo: "robo", titulo: "🐢 O quadrado grande em 4 blocos", icone: "🐢", compacto: 4,
       enunciado: "<p>Desenhe um <b>quadrado de 3 casas de lado</b>: passe por todos os pontos ⚪ e termine na estrela, com <b>no máximo 4 blocos</b>.</p>",

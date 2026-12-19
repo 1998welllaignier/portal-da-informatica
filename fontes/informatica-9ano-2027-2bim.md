@@ -119,17 +119,19 @@ Nem todo ataque usa um programa. Às vezes o criminoso **engana a pessoa**.
 **Se cair num golpe**, faça nesta ordem: 1) pare de responder ao golpista; 2) troque a senha da conta; 3) ative a **verificação em duas etapas** (além da senha, a conta passa a pedir um código no celular); 4) avise um adulto ou o responsável; 5) avise os seus contatos para não caírem também.
 ### 📖 O que significa?
 - **Engenharia social**: enganar uma pessoa para ela entregar dados, senhas ou dinheiro.
-- **Phishing** (do inglês, parecido com *fishing*, “pescaria”): golpe com mensagem ou site falso que serve de isca.
+- **Phishing** (do inglês, parecido com *fishing*, “pescaria”): um tipo de engenharia social: golpe com mensagem ou site falso que serve de isca.
 - **Força bruta**: tentar todas as senhas possíveis, uma por uma, até acertar.
 - **DDoS** (do inglês *Distributed Denial of Service*, “negação de serviço distribuída”): ataque em que milhares de computadores acessam um site ao mesmo tempo para derrubá-lo.
 - **Combinação**: cada senha possível que dá para formar.
+- **PIN** (do inglês *Personal Identification Number*, “número de identificação pessoal”): senha curta, só de números, como a do celular ou do cartão.
+- **SMS** (do inglês *Short Message Service*, “serviço de mensagens curtas”): a mensagem de texto comum do celular, que chega pelo número de telefone.
 - **Golpe**: crime em que alguém engana outra pessoa para tirar vantagem.
 ### 🌎 Onde eu uso isso?
 - A mensagem do **“parente com número novo”** pedindo dinheiro é engenharia social.
 - O **bloqueio do celular** depois de várias senhas erradas protege contra a força bruta.
 - Quando um **site cai** num dia de muito acesso, pode ser excesso de visitas ou um ataque DDoS.
 ### 🎯 Missão
-🟢 **Básico** — no portal: descubra o ataque de cada caso, marque os sinais de golpe e calcule as combinações de senha.
+🟢 **Básico** — no portal: marque os sinais de golpe, calcule as combinações de senha e ligue cada termo ao seu significado.
 🟡 **Desafio** — no portal: caixa de entrada suspeita: golpe ou mensagem normal?
 🔴 **Turbo** — no portal: coloque em ordem o que fazer quando cair num golpe.
 ### ✅ Perguntas rápidas
@@ -169,9 +171,9 @@ A mensagem normal se chama **texto claro**; a mensagem depois de cifrada se cham
 ### 🌎 Onde eu uso isso?
 - **Mensagens secretas** entre amigos, em brincadeiras e jogos de enigma.
 - Os **aplicativos de mensagens** usam criptografia (muito mais forte que a de César) para proteger as conversas.
-- **Escape rooms** e caças ao tesouro costumam usar a cifra de César.
+- **Escape rooms** (salas de fuga: jogos em que o grupo resolve enigmas para “sair” de uma sala) e caças ao tesouro costumam usar a cifra de César.
 ### 🎯 Missão
-🟢 **Básico** — no portal: cifre e decifre com a tira da chave 3, complete a tabela de letras e responda às perguntas.
+🟢 **Básico** — no portal: complete a tabela de letras da chave 3, decifre a mensagem do colega e responda às perguntas.
 🟡 **Desafio** — no portal: descubra a chave por força bruta.
 🔴 **Turbo** — no portal: cifre a sua própria frase.
 ### ✅ Perguntas rápidas
@@ -189,7 +191,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 **Objetivo:** entender como a criptografia protege os dados na internet hoje, com chaves e o cadeado do HTTPS.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Hoje, toda vez que você entra num site com **senha**, os dados viajam **cifrados**. Quem interceptar no caminho só vê uma bagunça de letras.
+Hoje, quase todo site que pede **senha** usa **HTTPS**: os dados viajam **cifrados**. Quem interceptar no caminho só vê uma bagunça de letras. Se o endereço começar só com **http://**, sem o S, nada é cifrado: não digite a senha.
 **A ideia do cadeado aberto (chave pública e chave privada):**
 | Passo | O que acontece |
 | 1 | O site distribui **cadeados abertos** para todo mundo: é a **chave pública** |
@@ -208,6 +210,7 @@ Qualquer pessoa pode **fechar** o cadeado, mas só o dono da chave privada conse
 - **HTTPS** (do inglês *HyperText Transfer Protocol Secure*, “protocolo seguro de transferência de hipertexto”): o jeito seguro, com criptografia, de os sites conversarem com o navegador.
 - **Chave pública**: chave que todos podem ter; serve para **fechar** (cifrar).
 - **Chave privada**: chave secreta, só do dono; serve para **abrir** (decifrar).
+- **HTTP** (do inglês *HyperText Transfer Protocol*, “protocolo de transferência de hipertexto”): o jeito antigo, sem criptografia, de os sites conversarem com o navegador. **Protocolo** é um conjunto de regras de comunicação; **hipertexto** é texto com links.
 - **Interceptar**: pegar uma mensagem no meio do caminho.
 - **Criptografia de ponta a ponta**: só quem manda e quem recebe conseguem ler; nem a empresa do aplicativo lê.
 ### 🌎 Onde eu uso isso?
@@ -215,7 +218,7 @@ Qualquer pessoa pode **fechar** o cadeado, mas só o dono da chave privada conse
 - Os **aplicativos de mensagens** com criptografia de ponta a ponta protegem as conversas.
 - No **portal da escola**, o endereço começa com https.
 ### 🎯 Missão
-🟢 **Básico** — no portal: coloque em ordem os passos do cadeado aberto, separe o que é chave pública e chave privada e decida: seguro ou não?
+🟢 **Básico** — no portal: separe o que é chave pública e chave privada, decida se cada endereço é seguro e responda às perguntas.
 🟡 **Desafio** — no portal: o cadeado garante que o site é honesto?
 🔴 **Turbo** — no portal: complete o texto da criptografia de hoje.
 ### ✅ Perguntas rápidas
@@ -287,15 +290,17 @@ Muitos programas **esperam** alguma coisa acontecer para agir. Essa coisa é um 
 | Regra | Evento (QUANDO…) | Ação (FAÇA…) |
 | 1 | A porta abre depois das 18h | Tocar a sirene |
 | 2 | Alguém digita o código certo no teclado da porta | Desligar a sirene |
-| 3 | O código é errado 3 vezes | Mandar aviso ao celular do professor |
+| 3 | Alguém erra o código 3 vezes | Mandar aviso ao celular do professor |
 
 **Como fazer o projeto:** 1) listar os eventos; 2) decidir a ação de cada um; 3) escrever as regras “quando… faça…”; 4) testar cada regra; 5) apresentar.
+**No editor de blocos (gaveta ⚡ Eventos):** o bloco **⚡ quando acontecer … faça …** é a regra: escolha o evento na setinha e coloque dentro a ação (por exemplo, **mostrar na tela**). Os blocos de dentro rodam **toda vez** que o evento acontece. Para **contar** quantas vezes algo aconteceu, use uma **variável** (uma caixinha com nome que guarda um número): **alterar erros por 1** soma 1 na caixinha **erros**. O bloco **se** só faz a ação quando a condição é verdadeira, como **se erros = 3**.
 ### 📖 O que significa?
 - **Evento**: algo que acontece e que o programa percebe: clique, tecla, sensor, hora.
 - **Ação**: o que o programa faz quando o evento acontece.
 - **Programa por eventos**: programa que fica esperando eventos e responde a cada um com uma ação.
 - **Sensor**: peça que percebe algo do ambiente: movimento, luz, temperatura.
 - **Regra**: a combinação “quando acontecer isso, faça aquilo”.
+- **Variável**: caixinha com nome que guarda um valor, como o número de erros.
 - **Testar**: conferir se cada regra faz o que deveria.
 ### 🌎 Onde eu uso isso?
 - No **jogo**: quando aperto a tecla, o personagem pula.
@@ -323,6 +328,7 @@ Num **programa por eventos**, o computador espera um **evento** (clique, tecla, 
 O **ransomware** é um malware que **sequestra** os arquivos: ele **cifra cada um deles**, um por um (fotos, trabalhos, documentos), e mostra uma mensagem pedindo **dinheiro** (o **resgate**) para devolver. A palavra junta *ransom* (resgate) e *software* (programa).
 **Pagar não é garantia:** o criminoso pode não devolver nada. Especialistas em segurança recomendam **não pagar** e ter **backup**.
 **O backup é o remédio:** quem tem cópia dos arquivos apaga o computador infectado e **recupera tudo da cópia**.
+**Se o ataque acontecer**, faça nesta ordem: 1) **tire o computador da rede** (desligue o cabo e o Wi-Fi), para o ransomware não passar para os outros; 2) **avise o responsável**; 3) **apague o sistema infectado**; 4) **recupere os arquivos do backup**; 5) **confira se tudo voltou**.
 **A regra 3-2-1 do backup:**
 | Número | Regra | Exemplo |
 | 3 | Ter **3 cópias** dos arquivos importantes | O original + 2 cópias |
@@ -337,6 +343,7 @@ O **ransomware** é um malware que **sequestra** os arquivos: ele **cifra cada u
 - **Regra 3-2-1**: 3 cópias, em 2 tipos de armazenamento, 1 fora do local.
 - **HD externo**: disco rígido (em inglês, *Hard Disk*) que fica fora do computador, ligado pelo cabo USB.
 - **Pen drive**: pequeno dispositivo de memória que se liga à entrada USB.
+- **USB** (do inglês *Universal Serial Bus*): a entrada padrão do computador para ligar pen drive, HD externo, mouse e teclado.
 - **Nuvem**: guardar arquivos em computadores de uma empresa, pela internet.
 ### 🌎 Onde eu uso isso?
 - **Hospitais e prefeituras** já ficaram sem sistema por causa de ransomware.

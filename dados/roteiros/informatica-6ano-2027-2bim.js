@@ -63,7 +63,7 @@
         "Quem bater na parede não perde a sequência: é só ajustar e executar de novo."
       ],
       perguntas: [
-        { p: "O robô bateu na parede. Começo do zero?", r: "Não: a sequência fica salva. Ache o passo errado e troque só ele." },
+        { p: "O robô bateu na parede. Começo do zero?", r: "Não: a sequência fica salva. Ache o primeiro passo errado, apague dele até o fim com o ✕ e monte de novo só essa parte." },
         { p: "Posso subir no labirinto?", r: "Pode: ⬆️ também vale, se a casa estiver livre." }
       ],
       curiosidade: "Os robôs de fábrica seguem sequências de movimentos tão precisas que repetem o mesmo gesto milhares de vezes por dia."
@@ -81,7 +81,7 @@
         fechamento: "Música em modo repetir, despertador todo dia, vídeo em loop, rolar a tela infinita.",
         dica: "Comente que a rolagem infinita das redes é um laço feito para a gente não parar."
       },
-      demonstracao: "No projetor, monte o zigue-zague com setas soltas (16 blocos) e depois com o + (5 blocos). Pergunte qual é mais fácil de corrigir.",
+      demonstracao: "No projetor, escreva no quadro as 16 setas soltas do zigue-zague e depois monte na prática com o + (5 blocos): nesta atividade, clicar de novo na mesma seta já junta no mesmo bloco. Pergunte qual é mais fácil de corrigir.",
       atencao: [
         "O + só aparece depois de clicar numa seta: mostre onde fica.",
         "Na meta de blocos, o portal avisa se passou: incentive a contar as casas antes."
@@ -207,7 +207,7 @@
       perguntas: [
         { p: "Por que o quadrado termina uma casa antes do começo?", r: "Porque a tartaruga começa no canto; a estrela fecha o desenho na casa de baixo." }
       ],
-      curiosidade: "As ideias da linguagem Logo inspiraram o Scratch, uma linguagem de programação em blocos, assunto do 3º bimestre."
+      curiosidade: "As ideias da linguagem Logo inspiraram as linguagens de programação em blocos, como o Scratch. No 3º bimestre, a turma vai programar com blocos no próprio portal."
     },
     rv: {
       datas: "Última aula antes da prova (o 🗺️ Panorama marca sozinho)",

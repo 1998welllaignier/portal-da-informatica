@@ -371,7 +371,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
      "cab": [
       "Se… (condição)",
       "então… (quando é verdade)",
-      "senão… (quando é mentira)"
+      "senão… (quando é falso)"
      ],
      "linhas": [
       [
@@ -662,7 +662,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     },
     {
      "t": "p",
-     "h": "Em 1947, a equipe da cientista Grace Hopper achou uma mariposa presa dentro de um computador. A história do “inseto” ficou famosa."
+     "h": "Em 1947, a equipe em que trabalhava a cientista Grace Hopper achou uma mariposa presa dentro de um computador. A história do “inseto” ficou famosa."
     },
     {
      "t": "tabela",
@@ -761,14 +761,18 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
      ],
      "linhas": [
       [
-       "➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ ⬆️ (8 comandos)",
-       "repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · repita 2× ⬆️ (4 blocos)"
+       "➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ (7 comandos)",
+       "repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · ⬆️ (4 blocos)"
       ]
      ]
     },
     {
      "t": "p",
-     "h": "Um <strong>quadrado</strong> tem <strong>4 lados iguais</strong>. Um <strong>retângulo</strong> tem 2 lados compridos e 2 curtos."
+     "h": "A estrela ⭐ fica logo abaixo do começo: por isso o último lado tem uma seta só."
+    },
+    {
+     "t": "p",
+     "h": "Um <strong>quadrado</strong> tem <strong>4 lados iguais</strong> e <strong>4 cantos retos</strong>. O <strong>retângulo</strong> do nosso desenho tem 4 cantos retos, 2 lados compridos e 2 curtos."
     }
    ],
    "termos": [
@@ -785,13 +789,13 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
     {
      "termo": "Quadrado",
      "rotulo": "<strong>Quadrado</strong>",
-     "def": "figura com 4 lados iguais."
+     "def": "figura com 4 lados iguais e 4 cantos retos."
     }
    ],
    "ondeUso": {
     "itens": [
      "O <strong>robô aspirador</strong> anda por um caminho programado.",
-     "A <strong>impressora 3D</strong> segue setas para desenhar e montar peças."
+     "A <strong>impressora 3D</strong> segue instruções de “vá até este ponto” para montar peças, camada por camada."
     ],
     "reflexao": ""
    },

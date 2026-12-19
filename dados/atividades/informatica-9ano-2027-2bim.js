@@ -23,9 +23,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
         robo: BIT("📲 Outros pedidos", [["“Calculadora da loja oficial, com muitas avaliações” → loja oficial: pode baixar.", "loja oficial → ✅ Pode"], ["“Jogo pago, grátis num site desconhecido” → grátis demais: pode ser cavalo de Troia.", "grátis demais → 🚫 Não baixe", true]]),
         enunciado: "<p>Para cada oferta, decida. Pense: <strong>vem da loja oficial?</strong> É <strong>grátis demais</strong>? Veio de um <strong>link estranho</strong>?</p>",
         app: "📲 Downloads", botoes: [{ id: "N", rot: "🚫 Não baixe" }, { id: "S", rot: "✅ Pode baixar" }],
-        itens: [{ de: "Site desconhecido", t: "Jogo pago de graça: baixe o arquivo jogo_completo.exe", c: "N", why: "Grátis demais e fora da loja oficial: isca de cavalo de Troia." },
+        itens: [{ de: "Site desconhecido", t: "Jogo pago de graça: baixe o instalador do jogo completo", c: "N", why: "Grátis demais e fora da loja oficial: isca de cavalo de Troia." },
           { de: "Loja oficial", t: "Atualização do aplicativo da escola", c: "S", why: "Atualização da loja oficial fecha falhas." },
-          { de: "Número desconhecido", t: "Veja as fotos da festa: link.estranho.xyz/fotos.apk", c: "N", why: "Link estranho com instalador." },
+          { de: "Número desconhecido", t: "Veja as fotos da festa: instale o app pelo link.estranho.xyz", c: "N", why: "Link estranho pedindo para instalar um app fora da loja oficial." },
           { de: "Loja oficial", t: "Antivírus com milhões de downloads e boas avaliações", c: "S" }],
         okMsg: "Você escapou das iscas! 🛡️",
         explicacao: "Só baixe da loja oficial; desconfie do grátis demais e de links estranhos." }
@@ -121,7 +121,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       { v: true, why: "É a definição." },
       { v: false, corrigir: { trecho: "pode pedir", opcoes: ["pode pedir", "nunca pede"], certo: "nunca pede" }, why: "Banco nunca pede senha por mensagem." },
       { v: true, why: "De 0000 a 9999." },
-      { v: false, corrigir: { trecho: "um computador só", opcoes: ["um computador só", "milhares de computadores"], certo: "milhares de computadores" }, why: "D de distribuído." },
+      { v: false, corrigir: { trecho: "um computador só derruba", opcoes: ["um computador só derruba", "milhares de computadores derrubam"], certo: "milhares de computadores derrubam" }, why: "D de distribuído." },
       { v: true, why: "São os sinais clássicos." }
     ]
   },
@@ -168,7 +168,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     ],
     turbo: [
       { tipo: "cesar_livre", titulo: "🔴 Cifre a sua própria frase (chave 3)",
-        enunciado: "<p>Escreva uma frase de pelo menos 3 palavras e cifre com a chave 3 (o espaço fica igual).</p>",
+        enunciado: "<p>Escreva uma frase de pelo menos 3 palavras e cifre com a chave 3. Escreva sem acento e sem ç (É vira E, Ç vira C); o espaço e a pontuação ficam iguais.</p>",
         dicas: ["Troque letra por letra, usando a tira."],
         chave: 3, minPalavras: 3,
         explicacao: "Cada letra andou 3 casas; os espaços ficaram iguais." }
@@ -242,7 +242,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     pratica: [
       { tipo: "medidor_senha", titulo: "Mão na massa: laboratório de senhas",
         robo: BIT("🔐 Montando uma senha de mentira", [["Começo com palavras que eu lembro: <b>Gato Azul Pula</b>.", "GatoAzulPula"], ["Misturo número e símbolo: <b>Gato!Azul7Pula</b> → muito forte.", "Gato!Azul7Pula ✔", true]]),
-        enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar a <strong>Muito forte</strong>.</p>",
+        enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar a <strong>Muito forte</strong>. Atenção: o medidor confere o mínimo (8 caracteres), mas a senha forte de verdade tem <strong>12 ou mais</strong> e <strong>nada pessoal</strong> (nome, apelido, aniversário): isso quem confere é você.</p>",
         explicacao: "Senha forte: comprida, com maiúscula, minúscula, número e símbolo, e sem sequências fáceis. E nunca conte para ninguém!" }
     ],
     basico: [
@@ -316,7 +316,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
         colunas: ["Evento", "Ação"],
         linhas: [["A porta abre depois das 18h", { op: ["Tocar a sirene", "Desligar a sirene", "Mandar aviso ao celular do professor"], r: "Tocar a sirene" }],
           ["Alguém digita o código certo", { op: ["Tocar a sirene", "Desligar a sirene", "Mandar aviso ao celular do professor"], r: "Desligar a sirene" }],
-          ["O código é errado 3 vezes", { op: ["Tocar a sirene", "Desligar a sirene", "Mandar aviso ao celular do professor"], r: "Mandar aviso ao celular do professor" }]],
+          ["Alguém erra o código 3 vezes", { op: ["Tocar a sirene", "Desligar a sirene", "Mandar aviso ao celular do professor"], r: "Mandar aviso ao celular do professor" }]],
         explicacao: "Regra 1: tocar a sirene; regra 2: desligar; regra 3: avisar o professor." }
     ],
     turbo: [
@@ -379,7 +379,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       { v: true, why: "É o que ele faz." },
       { v: false, corrigir: { trecho: "garante que os arquivos voltam", opcoes: ["garante que os arquivos voltam", "não garante que os arquivos voltam"], certo: "não garante que os arquivos voltam" }, why: "O criminoso pode não devolver." },
       { v: true, why: "É o 1 da regra." },
-      { v: false, corrigir: { trecho: "deve ficar sempre ligado", opcoes: ["deve ficar sempre ligado", "deve ficar desligado depois do backup"], certo: "deve ficar desligado depois do backup" }, why: "Ligado, ele pode ser cifrado também." },
+      { v: false, corrigir: { trecho: "deve ficar sempre ligado ao computador", opcoes: ["deve ficar sempre ligado ao computador", "deve ficar desligado do computador depois do backup"], certo: "deve ficar desligado do computador depois do backup" }, why: "Ligado, ele pode ser cifrado também." },
       { v: true, why: "Recupera da cópia." }
     ]
   },
@@ -388,7 +388,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
   m8: {
     pratica: [
       { tipo: "tabela", titulo: "Mão na massa: ache a palavra escondida",
-        robo: BIT("📝 Outro bilhete", [["“<b>M</b>orango é bom. <b>A</b>bacaxi também. <b>R</b>ecomendo.”", "M · A · R"], ["As primeiras letras formam <b>MAR</b>.", "MAR ✔", true]]),
+        robo: BIT("📝 Outro bilhete", [["“<b>F</b>ui à feira. <b>O</b>lhei tudo. <b>G</b>ostei muito. <b>O</b>brigado!”", "F · O · G · O"], ["As primeiras letras formam <b>FOGO</b>.", "FOGO ✔", true]]),
         enunciado: "<p>Leia as <strong>primeiras letras</strong> de cada linha, de cima para baixo.</p><p>Bilhete 1:<br><strong>R</strong>ecebi o livro.<br><strong>E</strong>stá ótimo.<br><strong>D</strong>evolvo amanhã.<br><strong>E</strong>nvio um abraço.</p><p>Bilhete 2:<br><strong>C</strong>hegamos bem.<br><strong>H</strong>oje faz calor.<br><strong>A</strong>té breve!<br><strong>V</strong>olto domingo.<br><strong>E</strong>screvo depois.</p>",
         dicas: ["Releia o Exemplo 1 do 💡 Para começar: o bilhete do SOL."],
         colunas: ["Bilhete", "Palavra escondida"],
@@ -461,7 +461,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       { tipo: "mensagens", titulo: "🟡 Simulado: proteger ou arriscar?",
         enunciado: "<p>Para cada atitude, decida.</p>",
         app: "🛡️ Segurança", botoes: [{ id: "P", rot: "✅ Protege" }, { id: "R", rot: "🚩 Arrisca" }],
-        itens: [{ de: "", t: "Atualizar o celular", c: "P" }, { de: "", t: "Mandar o código do SMS para quem pediu", c: "R" }, { de: "", t: "Senha Gato!Azul7Pula", c: "P" }, { de: "", t: "Pagar o resgate do ransomware", c: "R" }, { de: "", t: "Conferir o nome do site, além do 🔒", c: "P" }],
+        itens: [{ de: "", t: "Atualizar o celular", c: "P" }, { de: "", t: "Mandar o código do SMS para quem pediu", c: "R" }, { de: "", t: "Criar uma frase-senha longa e misturada, só sua", c: "P" }, { de: "", t: "Pagar o resgate do ransomware", c: "R" }, { de: "", t: "Conferir o nome do site, além do 🔒", c: "P" }],
         okMsg: "Você está pronto para a prova! 🛡️",
         explicacao: "Atualizar, senha forte e conferir o nome protegem; passar código e pagar resgate arriscam." }
     ],
@@ -557,7 +557,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
   ];
   mais("m2", "desafio",
     msg("🎭 Qual é o ataque?", "🛡️ Central de segurança", [["E", "🎭 Engenharia social"], ["P", "🎣 Phishing"], ["F", "🔢 Força bruta"], ["D", "🌊 DDoS"]],
-      "Cada situação é qual ataque?",
+      "Cada situação é qual ataque? Se o golpe usa <b>mensagem ou site falso</b>, é phishing; se engana a pessoa de outro jeito (ligação, conversa), é engenharia social.",
       [["Um programa testa 0000, 0001, 0002… até achar o PIN", "F", "Tenta todas as senhas: força bruta."], ["Um site falso imita a página do banco", "P", "Site falso como isca: phishing."],
         ["Alguém liga dizendo ser do suporte e pede o código que chegou ao seu celular", "E", "Engana a pessoa para ela entregar o código."], ["Milhares de computadores acessam o site da escola ao mesmo tempo para derrubá-lo", "D", "Para o site cair: DDoS."]],
       "Mandou bem! 🛡️", "Engenharia social engana a pessoa; phishing usa iscas falsas; força bruta testa senhas; DDoS derruba sites."));
@@ -645,7 +645,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
   A.m6.gancho = { html: "<p>🚪 O portão eletrônico do prédio do Rafa abre quando ele aperta o controle. À noite, a luz da garagem acende quando alguém passa.</p><p>🤔 O programa do portão fica perguntando o tempo todo “apertaram? apertaram?”, ou ele <b>espera</b> algo acontecer para agir?</p>" };
   A.m6.aplicar = [
     { tipo: "blocos", titulo: "🛠️ Na vida real: o alarme da sala de informática",
-      enunciado: "<p>Programe duas regras do alarme. Use dois blocos <b>quando acontecer</b> (gaveta ⚡ Eventos): <b>quando 🚪 a porta abrir</b>, mostrar <b>Sirene tocando!</b>; <b>quando 🔢 digitarem o código certo</b>, mostrar <b>Sirene desligada</b>. O portal vai fazer: porta abre → código certo.</p>",
+      enunciado: "<p>Programe duas regras do alarme. Use dois blocos <b>quando acontecer</b> (gaveta ⚡ Eventos): <b>quando acontecer 🚪 porta abre</b>, mostrar <b>Sirene tocando!</b>; <b>quando acontecer 🔢 código certo</b>, mostrar <b>Sirene desligada</b>. O portal vai fazer: porta abre → código certo.</p>",
       caixa: ["mostrar", "texto", "evento"],
       eventos: [["🚪 porta abre", "porta"], ["🔢 código certo", "codigo"]], disparos: ["porta", "codigo"],
       esperado: ["Sirene tocando!", "Sirene desligada"], exige: ["evento"],
@@ -665,14 +665,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       "Mandou bem! ⚡", "QUANDO (evento) acontece algo, o programa FAZ (ação) alguma coisa."));
   mais("m6", "turbo",
     { tipo: "blocos", titulo: "🔴 A regra 3: código errado 3 vezes",
-      enunciado: "<p>A variável <b>erros</b> começa em 0. No tratador de <b>❌ código errado</b>: alterar erros por 1, mostrar <b>Código errado</b> e, <b>se erros = 3</b>, mostrar <b>Aviso enviado ao professor</b>. O portal vai errar o código 3 vezes:</p><p><b>Código errado</b><br><b>Código errado</b><br><b>Código errado</b><br><b>Aviso enviado ao professor</b></p>",
+      enunciado: "<p>A variável <b>erros</b> começa em 0. Dentro do bloco <b>⚡ quando acontecer ❌ código errado</b>: alterar erros por 1, mostrar <b>Código errado</b> e, <b>se erros = 3</b>, mostrar <b>Aviso enviado ao professor</b>. O portal vai errar o código 3 vezes:</p><p><b>Código errado</b><br><b>Código errado</b><br><b>Código errado</b><br><b>Aviso enviado ao professor</b></p>",
       caixa: ["mostrar", "texto", "numero", "variavel", "se", "comparar", "evento"],
       eventos: [["❌ código errado", "errado"]], disparos: ["errado", "errado", "errado"],
       inicio: [["definir", "erros", 0]],
       esperado: ["Código errado", "Código errado", "Código errado", "Aviso enviado ao professor"], exige: ["evento", "se"],
       solucao: [["definir", "erros", 0], ["quando", "errado", [["mudar", "erros", 1], ["mostrar", "Código errado"], ["se", ["=", v("erros"), 3], [["mostrar", "Aviso enviado ao professor"]]]]]],
       dicas: ["Dentro do “quando acontecer ❌”: alterar erros por 1, mostrar e depois o se.", "O se fica dentro do quando, embaixo do mostrar."],
-      explicacao: "O tratador roda a cada erro; a variável conta os erros, e na 3ª vez a condição fica verdadeira: o aviso vai para o professor." });
+      explicacao: "Os blocos de dentro do “quando acontecer” rodam a cada erro; a variável conta os erros, e na 3ª vez a condição fica verdadeira: o aviso vai para o professor." });
 
   /* ---------- M7 · ransomware e backup ---------- */
   A.m7.gancho = { html: "<p>🏥 Num hospital, os computadores amanheceram com todos os arquivos virando letras sem sentido. Na tela, uma mensagem: “pague para ter os arquivos de volta”.</p><p>🤔 O que aconteceu? Pagar resolve? O que teria salvado o hospital?</p>" };
@@ -715,9 +715,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     { tipo: "tabela", titulo: "🟡 Ache a palavra escondida (acróstico)",
       enunciado: "<p>Leia a primeira letra de cada linha, de cima para baixo, e escreva a palavra escondida.</p>",
       colunas: ["Bilhete", "Palavra escondida"],
-      linhas: [["Mais tarde eu ligo. / Amanhã tem prova. / Remédio na mesa.", { r: "MAR", tipo: "letras" }], ["Pão na cesta. / Arroz no fogão. / Tem suco na geladeira. / Ovo cozido. / Sobremesa depois.", { r: "PATOS", tipo: "letras" }],
+      linhas: [["Bom dia! / Olhe o céu. / Logo eu volto. / Até mais.", { r: "BOLA", tipo: "letras" }], ["Pão na cesta. / Arroz no fogão. / Tem suco na geladeira. / Ovo cozido. / Sobremesa depois.", { r: "PATOS", tipo: "letras" }],
         ["Vou sair às 7. / Irmão vem junto. / Dorme cedo. / Amanhã eu volto.", { r: "VIDA", tipo: "letras" }]],
-      explicacao: "M-A-R · P-A-T-O-S · V-I-D-A: as primeiras letras escondem a mensagem." });
+      explicacao: "B-O-L-A · P-A-T-O-S · V-I-D-A: as primeiras letras escondem a mensagem." });
   mais("m8", "turbo",
     mem("🧩 Jogo da memória: esconder ou embaralhar?", [["Criptografia", "A mensagem aparece, mas embaralhada"], ["Esteganografia", "A mensagem fica escondida dentro de outra coisa"], ["Acróstico", "As primeiras letras formam a palavra"],
       ["Pixel", "Cada ponto da foto, guardado em números"], ["Marca d’água invisível", "Mostra quem é o dono da foto"], ["Mensageiro da Grécia antiga", "Recado escrito na cabeça raspada"]],

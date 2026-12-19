@@ -254,7 +254,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
         colunaItem: "Situação", colunaResp: "É…",
         categorias: [{ id: "P", rot: "⚙️ Paralelismo" }, { id: "C", rot: "🚦 Concorrência" }],
         itens: [{ t: "4 colegas varrem partes diferentes da sala ao mesmo tempo", c: "P" }, { t: "19 pedidos disputam uma impressora só", c: "C" },
-          { t: "Um núcleo cuida da imagem do jogo e outro do som", c: "P" }, { t: "Dois amigos querem mudar a mesma linha do arquivo", c: "C" },
+          { t: "Um núcleo cuida dos movimentos dos personagens do jogo e outro do som", c: "P" }, { t: "Dois amigos querem mudar a mesma linha do arquivo", c: "C" },
           { t: "Três downloads dividem a mesma internet", c: "C", why: "Disputam a mesma conexão." }],
         explicacao: "Dividir o trabalho = paralelismo; disputar o mesmo recurso = concorrência." },
       { tipo: "sinais", titulo: "Para fazer um bolo: o que dá para fazer AO MESMO TEMPO, no começo?",
@@ -276,7 +276,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
         explicacao: "Não dá para editar antes de gravar nem enviar antes de salvar o vídeo pronto: gravar → editar → salvar → enviar → compartilhar." }
     ],
     turbo: [
-      { tipo: "tabela", titulo: "🔴 Quantos ajudantes para terminar a tempo?", dicas: ["A resposta está no 💡 Para começar da missão: releia a tabela."],
+      { tipo: "tabela", titulo: "🔴 Quantos ajudantes para terminar a tempo?", dicas: ["Releia o 💡 Para começar da missão e faça a conta passo a passo."],
         enunciado: "<p>Cada caixa de livros leva <strong>6 minutos</strong> para arrumar, e cada ajudante arruma uma caixa de cada vez. Quantos ajudantes, no mínimo, para terminar no tempo pedido?</p>",
         colunas: ["Trabalho", "Ajudantes"],
         linhas: [["12 caixas em 12 minutos", { r: "6", tipo: "num", dica: "Em 12 minutos, cada ajudante arruma 2 caixas." }],
@@ -323,7 +323,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
       { tipo: "classificar", modo: "tabela", titulo: "🟡 Lista ou fila? Decida pelo jeito de atender",
         colunaItem: "Situação", colunaResp: "Estrutura",
         categorias: [{ id: "L", rot: "📝 Lista" }, { id: "F", rot: "🚶 Fila" }],
-        itens: [{ t: "Atendimento no posto de saúde por ordem de chegada", c: "F" }, { t: "As músicas favoritas, para tocar em qualquer ordem", c: "L" },
+        itens: [{ t: "Atendimento no posto de saúde por ordem de chegada", c: "F" }, { t: "A playlist com as músicas favoritas", c: "L" },
           { t: "Os pedidos da lanchonete: o primeiro pedido sai primeiro", c: "F" }, { t: "Os nomes dos alunos em ordem alfabética", c: "L" }],
         explicacao: "Se quem chega primeiro é atendido primeiro, é fila; se só guardamos itens em ordem, é lista." }
     ],
@@ -376,7 +376,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
         explicacao: "Com cópias e outros servidores, o serviço continua; com um computador só, ele cai." }
     ],
     turbo: [
-      { tipo: "caca", titulo: "🔴 Caça-palavras dos sistemas distribuídos", enunciado: "<p>Leia cada pista e ache a palavra no quadro. As palavras estão no 📖 O que significa?.</p>", dicas: ["As palavras podem estar na horizontal ou na vertical.", "Releia o 🧠 Resumo da Aula: todas as palavras estão lá."],
+      { tipo: "caca", titulo: "🔴 Caça-palavras dos sistemas distribuídos", enunciado: "<p>Leia cada pista e ache a palavra no quadro. As palavras estão no 📖 O que significa?.</p>", dicas: ["As palavras podem estar na horizontal ou na vertical.", "Releia o 📖 O que significa?: todas as palavras estão lá."],
         palavras: ["SERVIDOR", "COPIA", "FALHA", "BUSCADOR", "REDE"],
         pistas: ["Computador sempre ligado", "O mesmo dado em outro lugar (sem acento)", "Quando uma parte quebra", "Site que procura páginas", "Computadores ligados"], tam: 10,
         explicacao: "Servidor, cópia, falha, buscador e rede." }
@@ -427,7 +427,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
         explicacao: "10 MB/s × 8 = 80 Mbps; quem envia muito precisa de bom upload." }
     ],
     turbo: [
-      { tipo: "tabela", titulo: "🔴 Ping alto ou baixo? Escolha o melhor servidor do jogo", dicas: ["A resposta está no 💡 Para começar da missão: releia a tabela."],
+      { tipo: "tabela", titulo: "🔴 Ping alto ou baixo? Escolha o melhor servidor do jogo", dicas: ["Releia o 💡 Para começar: ping baixo é melhor."],
         enunciado: "<p>No jogo on-line, quanto <strong>menor</strong> o ping, mais rápido o jogo responde.</p>",
         colunas: ["Pergunta", "Resposta"],
         linhas: [["Servidor São Paulo: 35 ms · Servidor EUA: 140 ms · Servidor Europa: 210 ms. Qual escolher?", { op: ["São Paulo", "EUA", "Europa"], r: "São Paulo" }],
@@ -469,6 +469,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
     ],
     desafio: [
       { tipo: "rota", titulo: "🟡 Simulado: do nome do site até a página na tela",
+        enunciado: "<p>Clique nas etapas <strong>na ordem</strong>: do nome do site digitado até a página aparecer na tela.</p>",
         etapas: [
           { ic: "⌨️", t: "Digitar o nome do site" }, { ic: "📒", t: "O DNS responde o IP" }, { ic: "📦", t: "O pedido vai em pacotes pelos roteadores" },
           { ic: "🏭", t: "O servidor do data center envia a página" }, { ic: "🖥️", t: "A página aparece na tela" }],
@@ -477,8 +478,8 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do bimestre", enunciado: "<p>Leia cada pista e ache a palavra no quadro. As palavras estão no 📖 O que significa?.</p>", dicas: ["As palavras podem estar na horizontal ou na vertical.", "Releia o 🧠 Resumo da Aula: todas as palavras estão lá."],
-        palavras: ["PACOTE", "DNS", "FIBRA", "NUVEM", "NUCLEO", "PING"],
-        pistas: ["Pedaço dos dados", "Traduz nome em IP", "Fio de vidro que leva luz", "Servidores onde guardamos arquivos", "Cérebro do processador (sem acento)", "Tempo de ida e volta"], tam: 11,
+        palavras: ["PACOTE", "DNS", "FIBRA", "NUVEM", "NUCLEO", "FILA"],
+        pistas: ["Pedaço dos dados", "Traduz nome em IP", "Fio de vidro que leva luz", "Servidores onde guardamos arquivos", "Cérebro do processador (sem acento)", "O primeiro que entra é o primeiro que sai"], tam: 11,
         explicacao: "As palavras principais do bimestre." }
     ]
   }
@@ -639,7 +640,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
         { tipo: "pergunta", instr: "Quem é atendido primeiro?", r: "Ana", why: "Ana chegou primeiro: é atendida primeiro." },
         { tipo: "remover", instr: "A impressora terminou o pedido da Ana: remova Ana.", esperado: ["Bia", "Caio", "Davi"] },
         { tipo: "pergunta", instr: "E agora, quem é o próximo?", r: "Bia" },
-        { tipo: "pergunta", instr: "Quantos pedidos ainda esperam na fila?", r: "3", num: true }],
+        { tipo: "pergunta", instr: "Quantos pedidos ainda estão na fila?", r: "3", num: true }],
       explicacao: "Os pedidos disputam a mesma impressora (concorrência); ela forma uma fila e atende um de cada vez, por ordem de chegada." },
     VIDA(
       ["O processador tem vários <b>núcleos</b>. Cada núcleo…", ["Cuida de uma parte do trabalho ao mesmo tempo", "Guarda fotos", "Liga a tela"], "Cada núcleo cuida de uma parte, <b>ao mesmo tempo</b>: é o paralelismo."],
@@ -650,13 +651,13 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
     msg("⚡ Paralelismo ou concorrência?", "🧠 Ao mesmo tempo", [["P", "🧹 Paralelismo"], ["C", "🚦 Concorrência"]],
       "Em cada situação, as tarefas se ajudam (paralelismo) ou disputam a mesma coisa (concorrência)?",
       [["4 colegas varrem partes diferentes da sala ao mesmo tempo", "P", "Cada um faz uma parte: paralelismo."], ["19 pedidos disputam uma impressora só", "C", "Disputam o mesmo recurso: vira fila."],
-        ["No jogo, um núcleo cuida da imagem e outro do som", "P", "Cada núcleo com uma parte: paralelismo."], ["Dois amigos querem editar a mesma linha do arquivo ao mesmo tempo", "C", "Disputam a mesma coisa: o programa precisa organizar."],
+        ["No jogo, um núcleo cuida dos movimentos dos personagens e outro do som", "P", "Cada núcleo com uma parte: paralelismo."], ["Dois amigos querem editar a mesma linha do arquivo ao mesmo tempo", "C", "Disputam a mesma coisa: o programa precisa organizar."],
         ["Vários downloads dividem a mesma internet", "C", "Disputam a mesma internet: cada um vai mais devagar."]],
       "Mandou bem! ⚡", "Paralelismo: dividir o trabalho. Concorrência: disputar o mesmo recurso."));
   mais("m5", "turbo",
     rota("🎂 O bolo: o que precisa esperar?",
       "Algumas tarefas dependem de outras. Coloque na ordem as tarefas que <b>dependem</b> uma da outra.",
-      [["🥣", "Separar os ingredientes, untar a forma e ligar o forno (dá para fazer ao mesmo tempo)"], ["🥄", "Misturar a massa"], ["🔥", "Assar", "Assar só depois de misturar."], ["🍫", "Fazer a calda e cobrir", "A calda só depois de assar."]],
+      [["🥣", "Separar os ingredientes, untar a forma e ligar o forno (dá para fazer ao mesmo tempo)"], ["🥄", "Misturar a massa"], ["🔥", "Assar", "Assar só depois de misturar."], ["🍫", "Cobrir o bolo com a calda", "Cobrir só depois de assar."]],
       "Bolo pronto! 🎂", "O começo pode ser em paralelo; misturar, assar e cobrir dependem uns dos outros e precisam esperar."));
 
   /* ---------- M6 · projeto: escolher a estrutura ---------- */
@@ -677,10 +678,10 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
       enunciado: "<p>Na fila, <b>o primeiro que entra é o primeiro que sai</b>. Faça as operações e responda.</p>",
       inicial: ["Seu João", "Dona Rita", "Lucas"],
       passos: [
-        { tipo: "pergunta", instr: "Quem vai ser atendido agora?", r: "Seu João" },
+        { tipo: "pergunta", instr: "Quem vai ser atendido agora?", r: ["Seu João", "João"] },
         { tipo: "remover", instr: "O Seu João foi atendido: remova Seu João.", esperado: ["Dona Rita", "Lucas"] },
         { tipo: "inserir", instr: "Chegou a Mara: insira Mara no fim.", esperado: ["Dona Rita", "Lucas", "Mara"] },
-        { tipo: "pergunta", instr: "Quem é o próximo a ser atendido?", r: "Dona Rita" },
+        { tipo: "pergunta", instr: "Quem é o próximo a ser atendido?", r: ["Dona Rita", "Rita"] },
         { tipo: "pergunta", instr: "Em que posição está a Mara?", r: "3", num: true }],
       explicacao: "Na fila, quem chegou primeiro sai primeiro; quem chega entra no fim." });
   mais("m6", "turbo",
@@ -697,7 +698,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
     msg("🛠️ Na vida real: como o sistema distribuído ajuda?", "🌐 Sistema distribuído", [["D", "🧩 Dividir o trabalho"], ["P", "📍 Ficar perto de você"], ["N", "💾 Não parar se um quebrar"]],
       "Para cada situação, qual ideia do sistema distribuído está em ação?",
       [["Um servidor procura nas páginas de A a M, e outro, de N a Z", "D", "Cada computador faz uma parte."], ["O vídeo vem de um servidor no Brasil, e não do outro lado do mundo", "P", "A cópia mais perto chega mais rápido."],
-        ["Um servidor do jogo quebrou, e outro assumiu sem a partida parar", "N", "É a tolerância a falhas."], ["O banco guarda cópias dos dados em vários lugares", "N", "Se um lugar falhar, os dados continuam guardados."]],
+        ["Um servidor do jogo quebrou, e outro assumiu sem a partida parar", "N", "É a tolerância a falhas."], ["O banco guarda cópias dos dados em vários lugares, para não perder nada se um deles falhar", "N", "Se um lugar falhar, os dados continuam guardados."]],
       "Mandou bem! 🌐", "Dividir o trabalho, ficar perto e não parar se um quebrar: as três ideias dos sistemas distribuídos."),
     VIDA(
       ["No futebol, o jogador se machuca, entra o reserva e o jogo continua. Na computação, isso parece com…", ["Tolerância a falhas", "Paralelismo", "DNS"], "Continuar funcionando quando uma parte quebra é <b>tolerância a falhas</b>."],

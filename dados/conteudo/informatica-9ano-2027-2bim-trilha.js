@@ -181,6 +181,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
      "termo": "Loja oficial",
      "rotulo": "<strong>Loja oficial</strong>",
      "def": "a loja de aplicativos do próprio celular."
+    },
+    {
+     "termo": "Link",
+     "rotulo": "<strong>Link</strong>",
+     "def": "endereço que abre uma página; desconfie de link enviado por número estranho."
     }
    ],
    "ondeUso": {
@@ -573,7 +578,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
       ],
       [
        "3",
-       "O código é errado 3 vezes",
+       "Alguém erra o código 3 vezes",
        "Mandar aviso ao celular do professor"
       ]
      ]

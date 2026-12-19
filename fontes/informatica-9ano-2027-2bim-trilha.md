@@ -47,6 +47,7 @@ A **atualização** é a versão nova do aplicativo ou do celular: ela fecha as 
 - **Antivírus**: programa que bloqueia o malware.
 - **Aplicativo**: programa do celular.
 - **Loja oficial**: a loja de aplicativos do próprio celular.
+- **Link**: endereço que abre uma página; desconfie de link enviado por número estranho.
 ### 🌎 Onde eu uso isso?
 - Ao **baixar um jogo**.
 - Quando aparece **propaganda demais** no celular.
@@ -173,7 +174,7 @@ Um programa por eventos funciona assim: **QUANDO** algo acontece, **FAÇA** uma 
 | Regra | Evento (QUANDO…) | Ação (FAÇA…) |
 | 1 | A porta abre depois das 18h | Tocar a sirene |
 | 2 | Alguém digita o código certo | Desligar a sirene |
-| 3 | O código é errado 3 vezes | Mandar aviso ao celular do professor |
+| 3 | Alguém erra o código 3 vezes | Mandar aviso ao celular do professor |
 
 **Evento** é o que **acontece**. **Ação** é o que o programa **faz**.
 📱 **No seu celular:** QUANDO chega uma mensagem (evento), FAÇA o celular vibrar (ação). Chegar a mensagem é o **evento**; vibrar é a **ação**.

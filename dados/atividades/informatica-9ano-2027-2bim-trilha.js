@@ -134,7 +134,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
     pratica: [
       { tipo: "ligar", titulo: "QUANDO… FAÇA…",
         enunciado: "<p>Ligue cada <strong>evento</strong> à sua <strong>ação</strong>. Veja a tabela da apostila.</p>",
-        pares: [{ a: "A porta abre depois das 18h", b: "Tocar a sirene" }, { a: "Alguém digita o código certo", b: "Desligar a sirene" }, { a: "O código é errado 3 vezes", b: "Mandar aviso ao celular do professor" }],
+        pares: [{ a: "A porta abre depois das 18h", b: "Tocar a sirene" }, { a: "Alguém digita o código certo", b: "Desligar a sirene" }, { a: "Alguém erra o código 3 vezes", b: "Mandar aviso ao celular do professor" }],
         explicacao: "Porta → sirene; código certo → desligar; 3 erros → aviso." }
     ],
     basico: [
@@ -304,9 +304,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
   ];
   A.m8.aplicar = [
     { tipo: "tabela", titulo: "🛠️ Na vida real: o bilhete secreto do primo",
-      enunciado: "<p>Leia a primeira letra de cada linha, de cima para baixo, e escreva a palavra escondida.</p>",
+      enunciado: "<p>Leia a primeira letra de cada linha, de cima para baixo, e escolha a palavra escondida.</p>",
       colunas: ["Bilhete", "Palavra escondida"],
-      linhas: [["Mais tarde eu ligo. / Amanhã tem prova. / Remédio na mesa.", { r: "MAR", tipo: "letras" }]],
+      linhas: [["Mais tarde eu ligo. / Amanhã tem prova. / Remédio na mesa.", { op: ["MAR", "RIO", "LUA"], r: "MAR" }]],
       explicacao: "M-A-R: as primeiras letras escondem a palavra MAR." },
     VIDA(["Esconder uma mensagem sem ninguém perceber é…", ["Esteganografia", "DDoS"], "É a <b>esteganografia</b>."], ["No acróstico, a mensagem está…", ["Nas primeiras letras de cada linha", "No fim do bilhete"], "Nas <b>primeiras letras</b>."])
   ];

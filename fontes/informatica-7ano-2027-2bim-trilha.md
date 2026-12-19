@@ -41,6 +41,7 @@ Um **grafo** é um desenho de **pontos ligados por linhas**. O computador guarda
 - **Vértice**: cada ponto.
 - **Aresta**: cada linha.
 - **Peso**: o número escrito na linha.
+- **Grau**: quantas linhas chegam a um ponto.
 - **Aplicativo**: programa do celular ou do computador.
 ### 🌎 Onde eu uso isso?
 - No **mapa** do celular: as esquinas são pontos e as ruas são linhas.
@@ -74,7 +75,7 @@ O **mais curto** é o de **menor soma**. O aplicativo de mapa faz essa conta.
 ### ✅ Perguntas rápidas
 1. ( ) Para saber o total do caminho, somamos os números.
 2. ( ) O caminho mais curto é o de maior soma.
-3. ( ) Casa → Padaria → Escola leva 5 minutos.
+3. ( ) Casa → Padaria → Escola (3 + 2) leva 5 minutos.
 ### 🧠 Resumo da Aula
 Some os números de cada caminho. O **caminho mais curto** é o de **menor soma**.
 **Palavras-chave:** caminho · caminho mais curto · somar
@@ -100,7 +101,7 @@ A rede social sugere os **amigos dos seus amigos**. Mas **só aceite quem você 
 - No **grupo da turma** no celular.
 ### ✅ Perguntas rápidas
 1. ( ) Num grafo de amizades, cada pessoa é um ponto.
-2. ( ) A Eva tem mais amigos que a Ana.
+2. ( ) A Eva tem 1 amigo e a Ana tem 3. Então a Eva tem mais amigos que a Ana.
 3. ( ) Só devo aceitar quem eu conheço de verdade.
 ### 🧠 Resumo da Aula
 Pessoas são pontos e amizades são linhas. O **grau** mostra quantos amigos cada um tem. A rede sugere amigos dos amigos: aceite só quem você conhece.
@@ -167,7 +168,7 @@ O **plano** tem problema, ideia e tarefas. Cada pessoa tem um **papel**. A equip
 **Objetivo:** construir, testar e mostrar o projeto.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Hoje a equipe **constrói** o guia. Depois de construir, eu **testo** junto com a equipe e nós **melhoramos** o que estava errado.
+Hoje a equipe **constrói** o guia. Depois de construir, a equipe **testa** e **melhora** o que estava errado.
 | Passo | O que fazer |
 | 🛠️ 1. Construir | Montar o grafo |
 | 🧪 2. Testar | Conferir os caminhos |
@@ -198,6 +199,7 @@ Lugares de **Curionópolis** viram pontos. Os tempos são **de mentirinha**, só
 | Escola – Praça | 6 |
 | Escola – Feira | 9 |
 | Feira – Rodoviária | 5 |
+| Praça – Feira | 4 |
 
 **Escola → Feira → Rodoviária** = 9 + 5 = **14 minutos**.
 ### 📖 O que significa?
@@ -210,7 +212,7 @@ Lugares de **Curionópolis** viram pontos. Os tempos são **de mentirinha**, só
 ### ✅ Perguntas rápidas
 1. ( ) Cada lugar da cidade vira um ponto do grafo.
 2. ( ) Cada rua vira uma linha.
-3. ( ) Escola → Feira → Rodoviária leva 20 minutos.
+3. ( ) Escola → Feira → Rodoviária (9 + 5) leva 20 minutos.
 ### 🧠 Resumo da Aula
 Lugar = ponto. Rua = linha. Tempo = número. Assim a cidade vira um grafo.
 **Palavras-chave:** lugar · rua · tempo · grafo

@@ -351,7 +351,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>As partes de um nome de site:</strong> em <strong>portal.professorwell.com.br</strong>, lendo da direita para a esquerda: <strong>.br</strong> é o país (Brasil), <strong>.com</strong> é o tipo (comercial), <strong>professorwell</strong> é o nome escolhido e <strong>portal</strong> é uma parte do site. No Brasil, os nomes que terminam em <strong>.br</strong> são registrados no <strong>Registro.br</strong>."
+     "h": "<strong>As partes de um nome de site:</strong> em <strong>portal.professorwell.com.br</strong>, lendo da direita para a esquerda: <strong>.br</strong> é o país (Brasil), <strong>.com</strong> é o tipo (comercial), <strong>professorwell</strong> é o nome escolhido e <strong>portal</strong> é uma parte do site. No Brasil, os nomes que terminam em <strong>.br</strong> são registrados no <strong>Registro.br</strong>. Depois do nome pode vir uma barra (/) com uma página do mesmo site, como em <strong>portal.professorwell.com.br/missao</strong>: continua sendo o site verdadeiro. Mas, se logo depois do <strong>.br</strong> vier mais alguma coisa sem a barra, como <strong>portal.professorwell.com.br-premio.net</strong>, já é outro site, de outra pessoa."
     },
     {
      "t": "p",
@@ -388,6 +388,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
      "termo": ".br",
      "rotulo": "<strong>.br</strong>",
      "def": "final dos domínios do Brasil. Cada país tem o seu (.pt é Portugal, .ar é Argentina)."
+    },
+    {
+     "termo": "Endereço IP",
+     "rotulo": "<strong>Endereço IP</strong>",
+     "def": "número que identifica cada aparelho ligado à internet."
     }
    ],
    "ondeUso": {
@@ -440,7 +445,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
       [
        "🌊 Cabo submarino",
        "Cabo de fibra óptica no fundo do oceano",
-       "Liga continentes: Brasil, América do Norte, Europa, África"
+       "Liga continentes: América do Sul (Brasil), América do Norte, Europa e África"
       ],
       [
        "💡 Fibra óptica",
@@ -522,11 +527,21 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
      "termo": "Satélite",
      "rotulo": "<strong>Satélite</strong>",
      "def": "aparelho que gira em volta da Terra; pode levar internet a lugares sem cabo, mas com menos velocidade que a fibra."
+    },
+    {
+     "termo": "Provedor",
+     "rotulo": "<strong>Provedor</strong>",
+     "def": "empresa que liga a sua casa ou a escola à internet."
+    },
+    {
+     "termo": "Roteador",
+     "rotulo": "<strong>Roteador</strong>",
+     "def": "aparelho que recebe os pacotes e escolhe por onde mandá-los."
     }
    ],
    "ondeUso": {
     "itens": [
-     "O <strong>vídeo de outro país</strong> que você assiste atravessa o oceano por um cabo submarino.",
+     "Um <strong>vídeo guardado num data center de outro país</strong> atravessa o oceano por um cabo submarino até chegar a você.",
      "As <strong>fotos que você guarda no aplicativo</strong> ficam em servidores de um data center.",
      "Quando um navio corta um cabo por acidente, a internet de uma região inteira pode ficar <strong>mais lenta</strong>."
     ],
@@ -651,7 +666,17 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     {
      "termo": "Verificação em duas etapas",
      "rotulo": "<strong>Verificação em duas etapas</strong>",
-     "def": "além da senha, a conta pede um código enviado ao celular; mesmo quem descobre a senha não consegue entrar."
+     "def": "além da senha, a conta pede um código enviado ao celular; quem descobre só a senha não consegue entrar. <strong>Nunca passe esse código para ninguém.</strong>"
+    },
+    {
+     "termo": "Servidor",
+     "rotulo": "<strong>Servidor</strong>",
+     "def": "computador que fica ligado o tempo todo para guardar e entregar dados."
+    },
+    {
+     "termo": "Data center",
+     "rotulo": "<strong>Data center</strong> (em inglês, “centro de dados”)",
+     "def": "prédio com muitos servidores."
     }
    ],
    "ondeUso": {
@@ -719,7 +744,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Nem tudo dá para dividir.</strong> Se uma tarefa <strong>depende</strong> da outra, ela precisa esperar. Para fazer um bolo, dá para separar os ingredientes, untar a forma e ligar o forno para esquentar ao mesmo tempo, mas <strong>assar</strong> só depois de <strong>misturar</strong>, e a calda só depois de assar."
+     "h": "<strong>Nem tudo dá para dividir.</strong> Se uma tarefa <strong>depende</strong> da outra, ela precisa esperar. Para fazer um bolo, dá para separar os ingredientes, untar a forma e ligar o forno para esquentar ao mesmo tempo, mas <strong>assar</strong> só depois de <strong>misturar</strong>, e <strong>cobrir com a calda</strong> só depois de assar."
     },
     {
      "t": "p",
@@ -786,7 +811,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
    ],
    "ondeUso": {
     "itens": [
-     "Num <strong>jogo</strong>, um núcleo cuida da imagem enquanto outro cuida do som, ao mesmo tempo.",
+     "Num <strong>jogo</strong>, um núcleo cuida dos movimentos dos personagens enquanto outro cuida do som, ao mesmo tempo.",
      "A <strong>fila de impressão</strong> da escola organiza os pedidos que disputam a mesma impressora.",
      "Ao <strong>baixar vários arquivos</strong> ao mesmo tempo, eles dividem a mesma internet e cada um vai mais devagar."
     ],
@@ -882,7 +907,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
        "Imprime por ordem de chegada"
       ],
       [
-       "Boletim (nome, notas e faltas)",
+       "Boletim (nome, turma, notas e faltas)",
        "Tabela",
        "Cada aluno tem várias informações"
       ],
@@ -1093,6 +1118,10 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
     },
     {
      "t": "p",
+     "h": "Essa conta mostra o <strong>máximo</strong> do plano: na prática, costuma chegar um pouco menos."
+    },
+    {
+     "t": "p",
      "h": "<strong>Quanto tempo demora o download?</strong> Tempo = tamanho do arquivo (MB) ÷ MB por segundo."
     },
     {
@@ -1167,6 +1196,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim", {
      "termo": "Lag",
      "rotulo": "<strong>Lag</strong> (em português, “atraso”)",
      "def": "quando o jogo ou a chamada demora para responder, por causa de latência alta."
+    },
+    {
+     "termo": "Pacote",
+     "rotulo": "<strong>Pacote</strong>",
+     "def": "cada pedacinho em que os dados são cortados para viajar pela rede."
     }
    ],
    "ondeUso": {

@@ -435,7 +435,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
    ],
    "ondeUso": {
     "itens": [
-     "O <strong>despertador</strong> toca de novo a cada 5 minutos se você apertar “soneca”: ele repete o alarme.",
+     "O <strong>despertador</strong> toca de novo alguns minutos depois se você apertar “soneca”: ele repete o alarme.",
      "A <strong>música</strong> no modo “repetir” toca de novo e de novo.",
      "O <strong>semáforo</strong> repete sempre: verde, amarelo, vermelho, verde…",
      "No <strong>exercício físico</strong>: “faça 10 polichinelos” é uma repetição."
@@ -883,7 +883,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Por que “inseto”?</strong> Em 1947, a equipe da cientista Grace Hopper achou uma mariposa presa dentro de um computador enorme, que estava dando defeito. Eles colaram a mariposa no caderno com a anotação “primeiro caso de bug encontrado”. A palavra já era usada para defeitos, e a história ficou famosa."
+     "h": "<strong>Por que “inseto”?</strong> Em 1947, a equipe em que trabalhava a cientista Grace Hopper achou uma mariposa presa dentro de um computador enorme (o Mark II, na Universidade Harvard), que estava dando defeito. Eles colaram a mariposa no caderno com a anotação “primeiro caso real de bug encontrado”. A palavra já era usada para defeitos, e a história ficou famosa."
     },
     {
      "t": "p",
@@ -947,7 +947,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     {
      "termo": "Grace Hopper",
      "rotulo": "<strong>Grace Hopper</strong>",
-     "def": "cientista da computação americana (1906–1992), pioneira da programação; a história da mariposa aconteceu na equipe dela."
+     "def": "cientista da computação americana (1906–1992), pioneira da programação; a história da mariposa aconteceu na equipe em que ela trabalhava."
     }
    ],
    "ondeUso": {
@@ -994,7 +994,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Desenhar um quadrado:</strong> um quadrado tem <strong>4 lados iguais</strong>. Para desenhar um quadrado de 2 casas de lado:"
+     "h": "<strong>Desenhar um quadrado:</strong> um quadrado tem <strong>4 lados iguais</strong> e <strong>4 cantos retos</strong>. No portal, a tartaruga começa num canto e termina na estrela ⭐, que fica logo abaixo do começo: por isso o último lado tem uma seta só."
     },
     {
      "t": "tabela",
@@ -1004,14 +1004,14 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
      ],
      "linhas": [
       [
-       "➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ ⬆️ (8 comandos)",
-       "repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · repita 2× ⬆️ (4 blocos)"
+       "➡️ ➡️ ⬇️ ⬇️ ⬅️ ⬅️ ⬆️ (7 comandos)",
+       "repita 2× ➡️ · repita 2× ⬇️ · repita 2× ⬅️ · ⬆️ (4 blocos)"
       ]
      ]
     },
     {
      "t": "p",
-     "h": "<strong>O segredo do desenho:</strong> ache o <strong>padrão</strong>. Um quadrado é “ande um lado, vire” repetido 4 vezes. Um retângulo tem 2 lados compridos e 2 curtos. Uma <strong>linha reta</strong> é repetir várias vezes a mesma seta, e uma <strong>escada</strong> é o degrau ➡️ ⬇️ repetido: ➡️ ⬇️ ➡️ ⬇️ ➡️ ⬇️. Por isso, a repetição <strong>ajuda a desenhar figuras</strong>."
+     "h": "<strong>O segredo do desenho:</strong> ache o <strong>padrão</strong>. Um quadrado é “ande um lado, vire” repetido 4 vezes. O retângulo do nosso desenho tem 2 lados compridos e 2 curtos. Uma <strong>linha reta</strong> é repetir várias vezes a mesma seta, e uma <strong>escada</strong> é o degrau ➡️ ⬇️ repetido: ➡️ ⬇️ ➡️ ⬇️ ➡️ ⬇️. Por isso, a repetição <strong>ajuda a desenhar figuras</strong>."
     }
    ],
    "termos": [
@@ -1033,17 +1033,17 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     {
      "termo": "Quadrado",
      "rotulo": "<strong>Quadrado</strong>",
-     "def": "figura com 4 lados iguais."
+     "def": "figura com 4 lados iguais e 4 cantos retos (como o canto de uma folha de caderno)."
     },
     {
      "termo": "Retângulo",
      "rotulo": "<strong>Retângulo</strong>",
-     "def": "figura com 4 lados: 2 compridos e 2 curtos."
+     "def": "figura com 4 lados e 4 cantos retos. Nos desenhos desta missão, ele tem 2 lados compridos e 2 curtos."
     }
    ],
    "ondeUso": {
     "itens": [
-     "As <strong>máquinas de corte</strong> e as <strong>impressoras 3D</strong> seguem algoritmos de “ande até aqui, vire”, como a tartaruga.",
+     "As <strong>máquinas de corte</strong> e as <strong>impressoras 3D</strong> seguem algoritmos de “vá até este ponto”, como a tartaruga.",
      "O <strong>robô aspirador</strong> anda pela casa seguindo um caminho programado.",
      "Nos <strong>jogos</strong>, os personagens andam por caminhos calculados por algoritmos."
     ],
@@ -1054,7 +1054,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     "Na linguagem Logo, a tartaruga deixa um rastro que vira desenho.",
     "Um quadrado tem 4 lados iguais.",
     "A repetição não ajuda a desenhar figuras.",
-    "Um retângulo tem 2 lados compridos e 2 curtos.",
+    "O retângulo desenhado na missão tem 2 lados compridos e 2 curtos.",
     "A linguagem Logo foi criada para crianças aprenderem a programar."
    ],
    "resumo": {

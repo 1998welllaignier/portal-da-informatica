@@ -100,14 +100,14 @@ Os computadores do data center ficam **ligados o tempo todo** e precisam de **ar
 - **Fibra óptica**: fio de vidro que leva luz.
 - **Data center**: prédio com muitos computadores (servidores).
 ### 🌎 Onde eu uso isso?
-- O **vídeo de outro país** passa por um cabo no mar.
+- O **vídeo guardado em outro país** passa por um cabo no mar.
 - As **fotos guardadas** no aplicativo ficam num data center.
 ### ✅ Perguntas rápidas
 1. ( ) A internet atravessa o mar por cabos.
 2. ( ) O data center é um prédio cheio de computadores.
 3. ( ) Os computadores do data center desligam toda noite.
 ### 🧠 Resumo da Aula
-Os **cabos submarinos** levam a internet pelo fundo do mar, como **luz**. No Brasil, chegam a **Fortaleza**. Os vídeos ficam em **data centers**.
+Os **cabos submarinos** levam a internet pelo fundo do mar, como **luz**. No Brasil, a maioria chega a **Fortaleza**. Os vídeos ficam em **data centers**.
 **Palavras-chave:** cabo submarino · fibra óptica · data center
 
 ## ☁️ Missão 4 – Nuvem: seus arquivos em outro computador
@@ -116,7 +116,7 @@ Os **cabos submarinos** levam a internet pelo fundo do mar, como **luz**. No Bra
 ### 💡 Para começar
 Guardar na **nuvem** é guardar o arquivo **no computador de uma empresa**. Se o celular quebrar, o arquivo **não some**.
 | Só no celular | Na nuvem |
-| Celular quebrou: o arquivo some | Celular quebrou: o arquivo (e as fotos) continuam lá |
+| Celular quebrou: o arquivo some | Celular quebrou: o arquivo (e as fotos) continua lá |
 | Não precisa de internet | Para ver em outro aparelho, precisa de internet |
 
 **Para proteger:** use **senha forte** e **saia da conta** no computador da escola.
@@ -151,7 +151,7 @@ Quando muita gente quer usar **a mesma impressora**, forma uma **fila**: isso é
 - **Concorrência**: várias tarefas querendo a mesma coisa.
 - **Fila**: um de cada vez, pela ordem de chegada.
 ### 🌎 Onde eu uso isso?
-- Num **jogo**, uma parte do processador cuida da imagem e outra do som.
+- Num **jogo**, uma parte do processador cuida dos movimentos dos personagens e outra do som.
 - Na **fila da impressora** da escola.
 ### ✅ Perguntas rápidas
 1. ( ) Com 4 pessoas ao mesmo tempo, o trabalho fica mais rápido.
@@ -229,6 +229,7 @@ A velocidade da internet é medida em **Mbps**. Para saber quantos MB chegam por
 - **Upload**: enviar.
 - **Ping**: tempo de ida e volta dos dados.
 - **Mbps**: a velocidade da internet.
+- **MB** (megabyte): medida do tamanho de um arquivo.
 ### 🌎 Onde eu uso isso?
 - Ao **baixar** um jogo ou **postar** uma foto.
 - Nos **jogos on-line**, olhando o ping.

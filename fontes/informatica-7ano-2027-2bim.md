@@ -60,7 +60,7 @@ O computador **não enxerga** um mapa, uma turma ou uma rede como nós. Ele guar
 | ⚪ Vértice (ou nó) | Um ponto: um lugar, uma pessoa, um computador | A escola, a praça, o mercado |
 | ➖ Aresta | Uma linha que liga dois vértices | A rua que liga a escola à praça |
 | 🔢 Peso | Um número escrito na aresta: distância, tempo ou preço | 5 minutos de caminhada |
-| 🔗 Grau | Quantas arestas chegam a um vértice | A praça tem grau 3: liga-se a 3 lugares |
+| 🔗 Grau | Quantas arestas chegam a um vértice | Uma praça ligada a 3 lugares tem grau 3 |
 
 **Como ler um grafo:** escreva as ligações numa tabela. Cada linha da tabela é uma aresta.
 | Aresta | Peso (minutos) |
@@ -69,7 +69,7 @@ O computador **não enxerga** um mapa, uma turma ou uma rede como nós. Ele guar
 | Escola – Mercado | 12 |
 
 Nesse grafo há **3 vértices** (Escola, Praça e Mercado) e **3 arestas**. A Praça liga-se à Escola e ao Mercado: o **grau** dela é **2**.
-**Onde nasceu a ideia:** em 1736, o matemático Leonhard Euler estudou as **7 pontes** da cidade de Königsberg. Ele desenhou as margens do rio como pontos e as pontes como linhas, e provou que **não dava** para passear atravessando cada ponte uma vez só. Foi o primeiro grafo da história da Matemática.
+**Onde nasceu a ideia:** em 1736, o matemático Leonhard Euler resolveu o problema das **7 pontes** da cidade de Königsberg. A cidade tinha **4 pedaços de terra** (as duas margens do rio e duas ilhas) ligados por 7 pontes. Euler percebeu que só importava **o que estava ligado a quê** e provou que **não dava** para passear atravessando cada ponte uma vez só. Esse estudo é considerado o começo dos grafos: hoje desenhamos o problema com cada pedaço de terra como um ponto e cada ponte como uma linha.
 ### 📖 O que significa?
 - **Grafo**: desenho (ou modelo) feito de pontos ligados por linhas, que mostra **o que está ligado a quê**. Onde se vê: mapas, redes de amigos, rotas de ônibus, a rede de computadores.
 - **Vértice** (também chamado de **nó**): cada ponto do grafo; pode ser um lugar, uma pessoa ou um computador.
@@ -86,7 +86,7 @@ Nesse grafo há **3 vértices** (Escola, Praça e Mercado) e **3 arestas**. A Pr
 - Nas **linhas de ônibus**: cada parada é um vértice e o trecho entre duas paradas é uma aresta.
 ### 🎯 Missão
 🟢 **Básico** — no portal: monte o grafo do bairro clicando nas ligações, ligue cada parte do grafo ao seu significado, descubra o grau de cada vértice e responda às perguntas.
-🟡 **Desafio** — no portal: monte o grafo da escola seguindo as pistas.
+🟡 **Desafio** — no portal: descubra o grau de cada lugar da escola seguindo as pistas.
 🔴 **Turbo** — no portal: ache as palavras do grafo no caça-palavras.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
@@ -95,7 +95,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 2. ( ) O peso de uma aresta só pode ser a distância em metros.
 3. ( ) O grau de um vértice é o número de arestas que chegam até ele.
 4. ( ) Num mapa em forma de grafo, as ruas são os vértices.
-5. ( ) Leonhard Euler usou um grafo para estudar as 7 pontes de Königsberg.
+5. ( ) O estudo de Leonhard Euler sobre as 7 pontes de Königsberg é considerado o começo dos grafos.
 ### 🧠 Resumo da Aula
 Um **grafo** mostra o que está ligado a quê. Os **vértices** são os pontos (lugares, pessoas, computadores) e as **arestas** são as linhas que os ligam. O **peso** é o número da aresta (distância, tempo ou preço) e o **grau** é quantas arestas chegam a um vértice. A ideia nasceu com Euler e as pontes de Königsberg, em 1736.
 **Palavras-chave:** grafo · vértice · nó · aresta · peso · grau · vizinho
@@ -140,7 +140,7 @@ Veja o grafo do bairro (pesos em minutos de caminhada):
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Para saber quanto um caminho custa, somamos os pesos das arestas dele.
 2. ( ) O caminho com menos paradas é sempre o mais curto.
-3. ( ) No bairro do exemplo, Casa → Padaria → Escola leva 5 minutos.
+3. ( ) Casa–Padaria leva 3 minutos e Padaria–Escola leva 2 minutos; então Casa → Padaria → Escola leva 5 minutos.
 4. ( ) Quando uma rua é interditada, o caminho mais curto pode mudar.
 5. ( ) O algoritmo de Dijkstra acha o caminho mais curto.
 ### 🧠 Resumo da Aula
@@ -170,6 +170,7 @@ Veja a rede de amigos de uma turma:
 **Quem tem mais conexões?** É quem tem o **maior grau**: a Ana (3).
 **Amigo de amigo:** a Eva não é amiga da Ana, mas as duas têm um amigo em comum, o Davi. No grafo, elas estão a **2 passos** de distância. É assim que as **redes sociais** sugerem “pessoas que você talvez conheça”: procuram no grafo os **amigos dos seus amigos**.
 **Cuidado:** a sugestão da rede social **não quer dizer** que a pessoa é de confiança. Só aceitar quem eu conheço de verdade: essa é a regra.
+A maioria das redes sociais só permite criar conta a partir dos **13 anos**.
 ### 📖 O que significa?
 - **Rede social**: um grande grafo de pessoas (vértices) ligadas por amizades ou por quem segue quem (arestas).
 - **Grau**: quantas amizades (arestas) uma pessoa tem no grafo.
@@ -190,7 +191,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 2. ( ) Quem tem o menor grau é quem tem mais amigos.
 3. ( ) As redes sociais sugerem amigos procurando os amigos dos seus amigos.
 4. ( ) Se a rede social sugeriu alguém, essa pessoa é sempre de confiança.
-5. ( ) No exemplo, a Eva e a Ana têm o Davi como amigo em comum.
+5. ( ) Se a Eva e a Ana são amigas do Davi, o Davi é um amigo em comum das duas.
 ### 🧠 Resumo da Aula
 Num **grafo de amizades**, as pessoas são vértices e as amizades são arestas. O **grau** mostra quantos amigos cada um tem. Duas pessoas com um **amigo em comum** estão a 2 passos de distância, e é assim que as **redes sociais** sugerem amigos. Sugestão não é garantia de confiança: aceite só quem você conhece.
 **Palavras-chave:** rede social · grau · amigo em comum · distância · sugestão de amizade
@@ -246,7 +247,7 @@ Todo projeto bem feito começa com um **plano**. As etapas são sempre estas:
 | Etapa | Pergunta | No nosso projeto |
 | 1. Problema | O que queremos resolver? | Aluno novo se perde na escola |
 | 2. Ideia | Como vamos resolver? | Um guia em forma de grafo |
-| 3. Dados | De que informações precisamos? | Os lugares e o tempo entre eles |
+| 3. Dados | De que informações precisamos? | O pesquisador junta hoje os lugares e o tempo entre eles |
 | 4. Tarefas | Quem faz o quê? | Cada um com um papel |
 | 5. Prazo | Até quando? | Construir na próxima missão |
 
@@ -367,7 +368,7 @@ Vamos transformar alguns lugares de **Curionópolis** num grafo. Os tempos são 
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Num grafo da cidade, cada lugar vira um vértice.
 2. ( ) O grafo é um modelo simplificado do mapa.
-3. ( ) No exemplo, o caminho mais curto da Escola até a Rodoviária leva 15 minutos.
+3. ( ) Escola → Praça → Feira → Rodoviária leva 15 minutos e Escola → Feira → Rodoviária leva 14 minutos; então o mais curto é o de 15 minutos.
 4. ( ) Cada rua entre dois lugares vira uma aresta.
 5. ( ) O peso pode ser o tempo de caminhada entre dois lugares.
 ### 🧠 Resumo da Aula
@@ -428,7 +429,7 @@ Em cada missão, faça assim:
 | 🟢 2. Pratique | Faça as atividades daquela missão (correção automática) |
 | 🔁 3. Errou? | Leia a explicação, volte ao 📚 Relembre e tente de novo |
 
-Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 **Turbo**: eles misturam as missões, como na prova.
+Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** (um caminho mais curto, como na prova) e o 🔴 **Turbo** (caça-palavras do bimestre).
 **Dica de prova:** tudo o que cai está nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
 
 ## 📝 Atividade de recuperação

@@ -167,7 +167,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         opcoes: [{ t: "O buscador da internet", certo: true }, { t: "Os jogos on-line", certo: true }, { t: "Uma calculadora de papel", certo: false }],
         explicacao: "Buscador e jogos on-line usam muitos computadores." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "tudo para para sempre", opcoes: ["tudo para para sempre", "outro computador assume"], certo: "outro computador assume" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "tudo para sempre", opcoes: ["tudo para sempre", "outro computador assume"], certo: "outro computador assume" } }, { v: true }]
   },
 
   m8: {
@@ -275,12 +275,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
     VIDA(["Para proteger a nuvem, use…", ["Senha forte", "A senha 1234"], "Use <b>senha forte</b>."], ["No computador da escola, no fim, você…", ["Sai da conta", "Deixa a conta aberta"], "<b>Saia da conta</b>."])
   ];
   A.m5.aplicar = [
-    { tipo: "lista_ops", titulo: "🛠️ Na vida real: a fila da impressora", nome: "FILA",
-      enunciado: "<p>Muita gente quer usar a mesma impressora: forma uma fila.</p>",
-      inicial: ["Ana", "Bia"],
-      passos: [{ tipo: "inserir", instr: "O Caio mandou imprimir: insira Caio no fim.", esperado: ["Ana", "Bia", "Caio"], dica: "Digite Caio e clique em Inserir no fim." },
-        { tipo: "pergunta", instr: "Quem imprime primeiro?", r: "Ana" }],
-      explicacao: "Quem chegou primeiro imprime primeiro: é a fila." },
+    rota("🛠️ Na vida real: a fila da impressora", "Quem imprime primeiro? Clique na ordem de chegada.", [["1️⃣", "Ana"], ["2️⃣", "Bia"], ["3️⃣", "Caio"]], "Fila certa! 🖨️", "Quem chegou primeiro imprime primeiro."),
     VIDA(["4 colegas, cada um com uma parte, ao mesmo tempo: isso é…", ["Paralelismo", "Concorrência"], "Dividir ao mesmo tempo é <b>paralelismo</b>."], ["Muita gente querendo a mesma impressora é…", ["Concorrência", "Paralelismo"], "Disputar a mesma coisa é <b>concorrência</b>."])
   ];
   A.m6.aplicar = [
