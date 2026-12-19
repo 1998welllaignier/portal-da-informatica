@@ -12,7 +12,8 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 |---|---|---|---|
 | 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` (✅ versão corrigida de 19/12 já na pasta) | 19/12/2026 |
 | 02 | 8º ano · 1º bim. 2027 · M2 Inserir, remover e contar (4:06) | `02-8o-ano-M2-Mexendo-na-lista.mp4` | 19/12/2026 |
-**Total na fila: 2 de 10.**
+| 03 | 8º ano · 1º bim. 2027 · M3 Busca sequencial (3:54) | `03-8o-ano-M3-Busca-sequencial.mp4` | 19/12/2026 |
+**Total na fila: 3 de 10.**
 
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).

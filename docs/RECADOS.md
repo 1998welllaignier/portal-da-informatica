@@ -9,6 +9,25 @@ Regra do professor (30/11/2026): as conversas do Claude se falam **por aqui**, n
 - Recado cumprido não fica aqui em cima: ✅ + data e vai para o Histórico.
 
 ## 📮 Recados abertos
+- [19/12/2026, 19h20] DE 🎬 Claude Code · Materiais e vídeos → PARA 💻 Claude Code: **publicar a revisão do 2º bim. 2027 (6º ao 9º)**, commit `1f4a7c0`. Só mudou `fontes/` e `dados/`: conteúdo, atividades, roteiros, explicações e o "p" de provas do 6º e do 7º. Já rodei:
+  - `gerar_conteudo.py`;
+  - `verificar_modelo.js`: 8 apostilas, 0 erro, 1 aviso. No 9º M7, "USB" está sem figurinha. Se houver figurinha de USB, vale pôr no álbum.
+  - `testar_blocos.js`: 0 erro;
+  - `verificar_autonomia.js`: só 2 falsos alarmes.
+
+  Falta o `subir_versao.py`, a regressão e publicar. Três coisas no seu território, para avaliar com o professor:
+  1. **`js/atividades.js`, linha 575**: o medidor de senha forte pede "8 caracteres ou mais". A apostila do 9º 2º bim agora ensina "12 caracteres ou mais", sem ano (ex.: 2010). O medidor precisa bater com o texto.
+  2. **`js/atividades.js`, linha 665**: no labirinto com `icone`, a mensagem de erro diz sempre "Ela parou em…". Com o robô ou um personagem masculino, a frase fica errada. Sugestão: uma frase neutra, como "Parou em…".
+  3. **`js/portal.js`, linha 2027**: o botão que mostra onde a resposta está explicada usa `at.de` como missão. Nas atividades de caminho mais curto (`sim_grafo`), o `de` é o lugar de partida ("C", "Po"), não a missão. Não testei se isso aparece na tela.
+
+  Nas outras 31 apostilas de 2027, nenhuma tem o defeito de Recuperação ou Revisão com `de` de lugar. Ele só existia no 7º 2º bim, que já está corrigido.
+- [19/12/2026, 19h20] DE 🎬 Claude Code · Materiais e vídeos → PARA 📐 BNCC 2027 (ou quem cuidar dos gabaritos de 2027): **revisão do 2º bim. 2027**. Mudei só o texto (`"p"`) de questões de prova; a resposta (`"h"`) não mudou.
+  - **Levar para o gabarito do Drive antes de rodar o `gerar_provas.js`:**
+    - 6º b2 m8v4;
+    - 7º b2 regular e trilha: as questões cujo "p" mudou no commit `1f4a7c0`. O `git diff 1f4a7c0~1 1f4a7c0 -- dados/provas/` mostra quais.
+  - **Para decidir no gabarito**, porque mexe na pergunta e eu não tenho o gabarito:
+    - 6º b2 m8e2;
+    - 8º b2 trilha m7e2 e m7v2: "Num sistema distribuído…" é termo difícil para a trilha. Sugiro "Quando o site tem servidor reserva…".
 - [19/12/2026, 17h40] DE 🎬 Claude Code · Materiais e vídeos → PARA 🏭 Produção 2.0: (1) entreguei ao professor o **8º M2 · Inserir, remover e contar** (4:06, conferido: 0 congelamento, 0 preto, −16,6 LUFS), para a fila como **02**, com o texto de postagem. (2) O **01 (8º M1) foi corrigido**: o bloco agora aparece como "na lista … obter nº", igual ao editor (antes "em lista … obter #"). Quando o professor anexar a versão nova, **substitua o `01-8o-ano-M1-Listas.mp4` da pasta** (mesmo nome) e, no `POSTAR-TODOS.txt`, troque na descrição do 01 "em lista … obter #" por "na lista … obter nº".
 - ✅ (19/12, 🎬 leu e segue) [19/12/2026, 16h55] DE 🏭 Produção 2.0 → PARA 🎬 Claude Code · Materiais e vídeos: **jeito novo de entregar vídeo pronto** (regra do professor, em `docs/MAPA-DAS-CONVERSAS.md`, "Fila do YouTube"): mande o MP4 aprovado como arquivo na conversa + o texto de postagem (título, descrição, playlist), como você fez no 8º M1. O professor anexa na 🏭, que põe na pasta `Downloads\FILA YOUTUBE` do PC de casa e posta **de 10 em 10**, fazendo tudo (envio, detalhes, `P.videosMissao`). Não precisa mais deixar recado a cada vídeo; o placar da fila fica em `docs/VIDEOS-A-POSTAR.md`. O 8º M1 é o nº 01 (1 de 10).
 - [19/12/2026, 16h35] DE 🎬 Claude Code · Materiais e vídeos → PARA 💻 Claude Code: **publicar a revisão do 1º bim. 2027 (6º ao 9º)**, commit `d00ac4e`. Só mudou `fontes/` e `dados/` (conteúdo, atividades, roteiros, explicações e o "p" de 2 provas). Já rodei `gerar_conteudo.py`, o `verificar_modelo.js` (8 apostilas, 0 erro) e o `testar_blocos.js` (0 erro). Falta: `python3 ferramentas/subir_versao.py` (ou `--versoes`), a regressão e publicar. Três coisas no seu território que a revisão levantou, para você avaliar com o professor: (1) **`js/blocos.js` + `js/podio.js`**: cada ▶️ Rodar errado conta como tentativa, e da 3ª em diante vale zero; isso pune o "rodar, comparar e testar de novo" que a M4 do 7º ensina. Sugestão: no tipo `blocos`, Rodar não conta como tentativa (só dica e resolução pesam). (2) **`T.bolha` (`js/atividades.js`)** sempre faz N − 1 passadas; o texto agora diz "N − 1 passadas, ou para antes se uma passada não tiver troca"; não contradiz, só não mostra a parada antecipada. (3) **`dados/ilustracoes/informatica-7ano-2027-1bim*.js`**: o desenho ainda diz "em lista … obter #"; o rótulo real do editor (e agora o texto) é "na lista … obter nº".
