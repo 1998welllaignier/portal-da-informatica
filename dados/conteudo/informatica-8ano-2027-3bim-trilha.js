@@ -16,35 +16,35 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
    "linhas": [
     [
      "📤 Missão 1 – Compartilhar com responsabilidade",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔎 Missão 2 – Fontes confiáveis",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔵 Missão 3 – Vieses e bolhas",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📜 Missão 4 – Termos de uso: o que eu aceitei?",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📲 Missão 5 – Permissões dos aplicativos",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "👣 Missão 6 – Pegada digital",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "✅ Missão 7 – Extra: Checagem de fatos",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🎛️ Missão 8 – Extra: O algoritmo do feed",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔁 Revisão para a prova",

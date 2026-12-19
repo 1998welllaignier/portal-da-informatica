@@ -16,19 +16,19 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
    "linhas": [
     [
      "📇 Missão 1 – Dados pessoais",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔐 Missão 2 – Dados sensíveis e LGPD",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🛡️ Missão 3 – Segurança das contas",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "⚙️ Missão 4 – Configurar a privacidade",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📋 Missão 5 – Projeto: guia de privacidade (planejar)",
@@ -40,11 +40,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     ],
     [
      "📍 Missão 7 – Extra: Localização e rastreamento",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🎣 Missão 8 – Extra: Golpes com dados vazados",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔁 Revisão para a prova",

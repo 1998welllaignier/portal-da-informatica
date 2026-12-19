@@ -25,14 +25,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao último bimestre do Ensino Fundamental! O tema é **Autoria e verdade**: respeitar quem cria, proteger a imagem das pessoas, separar o verdadeiro do falso e, no fim, apresentar o seu **projeto de conclusão**. Este bimestre é **curto**, por causa da formatura: você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa.
 | Missão | Tema |
-| ©️ Missão 1 – Direitos autorais e licenças | Computação e Sociedade |
-| 📸 Missão 2 – Direito de imagem | Computação e Sociedade |
-| 🔍 Missão 3 – Verdade ou fake? | Computação e Sociedade |
-| 🎭 Missão 4 – Deepfakes e IA | Computação e Sociedade |
+| ©️ Missão 1 – Direitos autorais e licenças | Cultura Digital |
+| 📸 Missão 2 – Direito de imagem | Cultura Digital |
+| 🔍 Missão 3 – Verdade ou fake? | Cultura Digital |
+| 🎭 Missão 4 – Deepfakes e IA | Cultura Digital |
 | 📋 Missão 5 – Projeto de conclusão: planejar | Pensamento Computacional |
 | 🎤 Missão 6 – Projeto de conclusão: apresentar | Pensamento Computacional |
-| 💰 Missão 7 – Extra: Quem ganha com a mentira? | Computação e Sociedade |
-| 🗂️ Missão 8 – Extra: Meu portfólio digital | Computação e Sociedade |
+| 💰 Missão 7 – Extra: Quem ganha com a mentira? | Cultura Digital |
+| 🗂️ Missão 8 – Extra: Meu portfólio digital | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Cada missão tem 3 níveis:**

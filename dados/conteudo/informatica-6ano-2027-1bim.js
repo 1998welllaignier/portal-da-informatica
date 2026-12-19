@@ -16,15 +16,15 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
    "linhas": [
     [
      "🖱️ Missão 1 – Primeiros passos: mouse, teclado e janelas",
-     "Mundo Digital"
+     "Pensamento Computacional"
     ],
     [
      "🔄 Missão 2 – Entrada, processamento e saída",
-     "Mundo Digital"
+     "Pensamento Computacional"
     ],
     [
      "🧩 Missão 3 – Hardware e software",
-     "Mundo Digital"
+     "Pensamento Computacional"
     ],
     [
      "📁 Missão 4 – Pastas e arquivos",
@@ -40,7 +40,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     ],
     [
      "⌨️ Missão 7 – Extra: Digitação sem medo",
-     "Mundo Digital"
+     "Pensamento Computacional"
     ],
     [
      "⚡ Missão 8 – Extra: Atalhos do teclado e do mouse",

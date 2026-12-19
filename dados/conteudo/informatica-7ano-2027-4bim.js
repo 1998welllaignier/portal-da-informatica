@@ -16,11 +16,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
    "linhas": [
     [
      "♻️ Missão 1 – Descarte e meio ambiente",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📱 Missão 2 – Dentro do celular: metais e reciclagem",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📝 Missão 3 – Produto digital: o roteiro",

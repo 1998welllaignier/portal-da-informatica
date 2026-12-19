@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 📇 Missão 1 – Dados pessoais | Computação e Sociedade |
-| 🔐 Missão 2 – Dados sensíveis e LGPD | Computação e Sociedade |
-| 🛡️ Missão 3 – Segurança das contas | Computação e Sociedade |
-| ⚙️ Missão 4 – Configurar a privacidade | Computação e Sociedade |
+| 📇 Missão 1 – Dados pessoais | Cultura Digital |
+| 🔐 Missão 2 – Dados sensíveis e LGPD | Cultura Digital |
+| 🛡️ Missão 3 – Segurança das contas | Cultura Digital |
+| ⚙️ Missão 4 – Configurar a privacidade | Cultura Digital |
 | 📋 Missão 5 – Projeto: guia de privacidade (planejar) | Pensamento Computacional |
 | 🎤 Missão 6 – Projeto: guia de privacidade (apresentar) | Pensamento Computacional |
-| 📍 Missão 7 – Extra: Localização e rastreamento | Computação e Sociedade |
-| 🎣 Missão 8 – Extra: Golpes com dados vazados | Computação e Sociedade |
+| 📍 Missão 7 – Extra: Localização e rastreamento | Cultura Digital |
+| 🎣 Missão 8 – Extra: Golpes com dados vazados | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

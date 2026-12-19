@@ -25,14 +25,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao 2º bimestre! O tema agora é **Internet por dentro**: o caminho que os dados fazem até a sua tela, os cabos no fundo do mar, a nuvem e como vários computadores trabalham ao mesmo tempo. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
 | Missão | Tema |
-| 🌐 Missão 1 – Como a internet funciona: o caminho dos pacotes | Computação e Sociedade |
-| 📒 Missão 2 – DNS: a agenda da internet | Computação e Sociedade |
-| 🌊 Missão 3 – Cabos submarinos e data centers | Computação e Sociedade |
+| 🌐 Missão 1 – Como a internet funciona: o caminho dos pacotes | Mundo Digital |
+| 📒 Missão 2 – DNS: a agenda da internet | Mundo Digital |
+| 🌊 Missão 3 – Cabos submarinos e data centers | Mundo Digital |
 | ☁️ Missão 4 – Nuvem: seus arquivos em outro computador | Mundo Digital |
 | ⚙️ Missão 5 – Paralelismo e concorrência: tudo ao mesmo tempo | Mundo Digital |
 | 🧰 Missão 6 – Projeto: escolher a estrutura certa | Pensamento Computacional |
 | 🕸️ Missão 7 – Extra: Sistemas distribuídos | Mundo Digital |
-| 🚀 Missão 8 – Extra: Velocidade da internet | Computação e Sociedade |
+| 🚀 Missão 8 – Extra: Velocidade da internet | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Cada missão tem 3 níveis:**

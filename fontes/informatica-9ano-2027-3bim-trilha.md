@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 🏙️ Missão 1 – Problemas de Curionópolis: pensar como quem resolve | Computação e Sociedade |
-| 📊 Missão 2 – Dados abertos da cidade | Computação e Sociedade |
-| 📶 Missão 3 – Desigualdade digital | Computação e Sociedade |
-| 💼 Missão 4 – Tecnologia e trabalho | Computação e Sociedade |
-| 🤖 Missão 5 – Inteligência artificial: impactos | Computação e Sociedade |
-| 🌱 Missão 6 – Tecnologia e meio ambiente | Computação e Sociedade |
-| ♿ Missão 7 – Extra: Inclusão digital e acessibilidade | Computação e Sociedade |
-| 🗳️ Missão 8 – Extra: Tecnologia, eleições e informação | Computação e Sociedade |
+| 🏙️ Missão 1 – Problemas de Curionópolis: pensar como quem resolve | Cultura Digital |
+| 📊 Missão 2 – Dados abertos da cidade | Cultura Digital |
+| 📶 Missão 3 – Desigualdade digital | Cultura Digital |
+| 💼 Missão 4 – Tecnologia e trabalho | Cultura Digital |
+| 🤖 Missão 5 – Inteligência artificial: impactos | Cultura Digital |
+| 🌱 Missão 6 – Tecnologia e meio ambiente | Cultura Digital |
+| ♿ Missão 7 – Extra: Inclusão digital e acessibilidade | Cultura Digital |
+| 🗳️ Missão 8 – Extra: Tecnologia, eleições e informação | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

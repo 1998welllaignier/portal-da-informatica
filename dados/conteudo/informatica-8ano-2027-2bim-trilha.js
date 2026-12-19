@@ -16,15 +16,15 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
    "linhas": [
     [
      "🌐 Missão 1 – Como a internet funciona: o caminho dos pacotes",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "📒 Missão 2 – DNS: a agenda da internet",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🌊 Missão 3 – Cabos submarinos e data centers",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "☁️ Missão 4 – Nuvem: seus arquivos em outro computador",
@@ -44,7 +44,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
     ],
     [
      "🚀 Missão 8 – Extra: Velocidade da internet",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔁 Revisão para a prova",

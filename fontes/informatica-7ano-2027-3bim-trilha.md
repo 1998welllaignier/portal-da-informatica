@@ -6,12 +6,12 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 | Missão | Tema |
 | 🤝 Missão 1 – Protocolos: as regras da conversa | Mundo Digital |
 | 🔒 Missão 2 – HTTP, HTTPS e o cadeado | Mundo Digital |
-| 🔑 Missão 3 – Senhas e verificação em duas etapas | Computação e Sociedade |
-| 🎣 Missão 4 – Golpes e phishing | Computação e Sociedade |
-| 💬 Missão 5 – Empatia na rede | Computação e Sociedade |
-| 🛑 Missão 6 – Cyberbullying: como agir | Computação e Sociedade |
-| 📶 Missão 7 – Extra: Wi-Fi público | Computação e Sociedade |
-| 🗣️ Missão 8 – Extra: Debate respeitoso | Computação e Sociedade |
+| 🔑 Missão 3 – Senhas e verificação em duas etapas | Mundo Digital |
+| 🎣 Missão 4 – Golpes e phishing | Mundo Digital |
+| 💬 Missão 5 – Empatia na rede | Cultura Digital |
+| 🛑 Missão 6 – Cyberbullying: como agir | Cultura Digital |
+| 📶 Missão 7 – Extra: Wi-Fi público | Mundo Digital |
+| 🗣️ Missão 8 – Extra: Debate respeitoso | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

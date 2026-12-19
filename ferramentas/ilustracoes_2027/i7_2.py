@@ -120,11 +120,11 @@ fig("m6", "Passo O que fazer 🛠️ 1. Construir",
     660, 320, "".join(c), "Construir, testar, ouvir e melhorar.")
 
 # ======================= MISSÃO 7 =======================
-V = {"Es": (70, 170, "Escola", "🏫"), "Pr": (260, 50, "Praça", "🌳"), "Ig": (500, 50, "Igreja", "⛪"), "Fe": (260, 290, "Feira", "🍉"), "Ro": (510, 290, "Rodoviária", "🚌")}
+V = {"Es": (70, 170, "Escola", "🏫"), "Pr": (260, 50, "Praça", "🌳"), "Ig": (500, 50, "Igreja", "⛪"), "Fe": (260, 290, "Mercado", "🛒"), "Ro": (510, 290, "Rodoviária", "🚌")}
 c = [grafo(V, [("Es", "Pr", 6), ("Pr", "Ig", 2), ("Pr", "Fe", 4), ("Es", "Fe", 9), ("Fe", "Ro", 5), ("Ig", "Ro", 8)], cam=[("Es", "Fe"), ("Fe", "Ro")], destaque=("Es", "Ro"))]
-c.append(etiqueta(380, 372, "✅ Escola → Feira → Rodoviária = 9 + 5 = 14 min", "verde", 13))
+c.append(etiqueta(380, 372, "✅ Escola → Mercado → Rodoviária = 9 + 5 = 14 min", "verde", 13))
 fig("m7", "Aresta Peso (minutos de caminhada) Escola – Praça",
-    "Grafo com Escola, Praça, Igreja, Feira e Rodoviária e os tempos inventados de caminhada. O caminho mais curto da Escola até a Rodoviária, pela Feira, aparece em verde: 14 minutos.",
+    "Grafo com Escola, Praça, Igreja, Mercado e Rodoviária e os tempos inventados de caminhada. O caminho mais curto da Escola até a Rodoviária, pelo Mercado, aparece em verde: 14 minutos.",
     620, 392, "".join(c), "Tempos inventados para o exercício: o importante é o jeito de pensar.")
 
 # ======================= MISSÃO 8 =======================

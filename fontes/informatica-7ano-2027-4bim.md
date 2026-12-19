@@ -25,8 +25,8 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao 4º bimestre! O tema é **Criar e cuidar**: primeiro você vai descobrir o que acontece com os aparelhos que jogamos fora e o que existe dentro de um celular. Depois, em equipe, vai **criar um produto digital** (um vídeo curto ou um podcast) sobre como cuidar do planeta, documentar e mostrar para a turma. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
 | Missão | Tema |
-| ♻️ Missão 1 – Descarte e meio ambiente | Computação e Sociedade |
-| 📱 Missão 2 – Dentro do celular: metais e reciclagem | Computação e Sociedade |
+| ♻️ Missão 1 – Descarte e meio ambiente | Cultura Digital |
+| 📱 Missão 2 – Dentro do celular: metais e reciclagem | Cultura Digital |
 | 📝 Missão 3 – Produto digital: o roteiro | Cultura Digital |
 | 🎬 Missão 4 – Produto digital: gravar e montar | Cultura Digital |
 | 📒 Missão 5 – Documentar e publicar | Cultura Digital |

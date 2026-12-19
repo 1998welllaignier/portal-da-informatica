@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 🌐 Missão 1 – Como a internet funciona: o caminho dos pacotes | Computação e Sociedade |
-| 📒 Missão 2 – DNS: a agenda da internet | Computação e Sociedade |
-| 🌊 Missão 3 – Cabos submarinos e data centers | Computação e Sociedade |
+| 🌐 Missão 1 – Como a internet funciona: o caminho dos pacotes | Mundo Digital |
+| 📒 Missão 2 – DNS: a agenda da internet | Mundo Digital |
+| 🌊 Missão 3 – Cabos submarinos e data centers | Mundo Digital |
 | ☁️ Missão 4 – Nuvem: seus arquivos em outro computador | Mundo Digital |
 | ⚙️ Missão 5 – Paralelismo e concorrência: tudo ao mesmo tempo | Mundo Digital |
 | 🧰 Missão 6 – Projeto: escolher a estrutura certa | Pensamento Computacional |
 | 🕸️ Missão 7 – Extra: Sistemas distribuídos | Mundo Digital |
-| 🚀 Missão 8 – Extra: Velocidade da internet | Computação e Sociedade |
+| 🚀 Missão 8 – Extra: Velocidade da internet | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

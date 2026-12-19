@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 📦 Missão 1 – Pacotes: a informação viaja em pedaços | Computação e Sociedade |
-| 🗺️ Missão 2 – O caminho dos pacotes | Computação e Sociedade |
-| 💾 Missão 3 – Bits e bytes: guardar, compactar e achar | Cultura Digital |
-| 🗂️ Missão 4 – Metadados e organização | Cultura Digital |
-| 🛒 Missão 5 – Consumo consciente e obsolescência | Computação e Sociedade |
-| ♻️ Missão 6 – Lixo eletrônico | Computação e Sociedade |
-| 💬 Missão 7 – Extra: Ética no grupo da turma | Computação e Sociedade |
-| 💾 Missão 8 – Extra: Backup | Cultura Digital |
+| 📦 Missão 1 – Pacotes: a informação viaja em pedaços | Mundo Digital |
+| 🗺️ Missão 2 – O caminho dos pacotes | Mundo Digital |
+| 💾 Missão 3 – Bits e bytes: guardar, compactar e achar | Mundo Digital |
+| 🗂️ Missão 4 – Metadados e organização | Mundo Digital |
+| 🛒 Missão 5 – Consumo consciente e obsolescência | Cultura Digital |
+| ♻️ Missão 6 – Lixo eletrônico | Cultura Digital |
+| 💬 Missão 7 – Extra: Ética no grupo da turma | Cultura Digital |
+| 💾 Missão 8 – Extra: Backup | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

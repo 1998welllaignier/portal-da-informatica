@@ -4,13 +4,13 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 🖱️ Missão 1 – Primeiros passos: mouse, teclado e janelas | Mundo Digital |
-| 🔄 Missão 2 – Entrada, processamento e saída | Mundo Digital |
-| 🧩 Missão 3 – Hardware e software | Mundo Digital |
+| 🖱️ Missão 1 – Primeiros passos: mouse, teclado e janelas | Pensamento Computacional |
+| 🔄 Missão 2 – Entrada, processamento e saída | Pensamento Computacional |
+| 🧩 Missão 3 – Hardware e software | Pensamento Computacional |
 | 📁 Missão 4 – Pastas e arquivos | Mundo Digital |
 | 🔢 Missão 5 – Tipos de dados | Pensamento Computacional |
 | 🤝 Missão 6 – Boa convivência na rede | Cultura Digital |
-| ⌨️ Missão 7 – Extra: Digitação sem medo | Mundo Digital |
+| ⌨️ Missão 7 – Extra: Digitação sem medo | Pensamento Computacional |
 | ⚡ Missão 8 – Extra: Atalhos do teclado e do mouse | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 

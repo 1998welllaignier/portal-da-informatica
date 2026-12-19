@@ -25,14 +25,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao 3º bimestre! O tema agora é **Redes sociais**: compartilhar com responsabilidade, reconhecer fontes confiáveis, entender as bolhas, ler os termos de uso, controlar as permissões dos aplicativos e cuidar da sua pegada digital. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
 | Missão | Tema |
-| 📤 Missão 1 – Compartilhar com responsabilidade | Computação e Sociedade |
-| 🔎 Missão 2 – Fontes confiáveis | Computação e Sociedade |
-| 🔵 Missão 3 – Vieses e bolhas | Computação e Sociedade |
-| 📜 Missão 4 – Termos de uso: o que eu aceitei? | Computação e Sociedade |
-| 📲 Missão 5 – Permissões dos aplicativos | Computação e Sociedade |
-| 👣 Missão 6 – Pegada digital | Computação e Sociedade |
-| ✅ Missão 7 – Extra: Checagem de fatos | Computação e Sociedade |
-| 🎛️ Missão 8 – Extra: O algoritmo do feed | Computação e Sociedade |
+| 📤 Missão 1 – Compartilhar com responsabilidade | Cultura Digital |
+| 🔎 Missão 2 – Fontes confiáveis | Cultura Digital |
+| 🔵 Missão 3 – Vieses e bolhas | Cultura Digital |
+| 📜 Missão 4 – Termos de uso: o que eu aceitei? | Cultura Digital |
+| 📲 Missão 5 – Permissões dos aplicativos | Cultura Digital |
+| 👣 Missão 6 – Pegada digital | Cultura Digital |
+| ✅ Missão 7 – Extra: Checagem de fatos | Cultura Digital |
+| 🎛️ Missão 8 – Extra: O algoritmo do feed | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Cada missão tem 3 níveis:**

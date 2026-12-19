@@ -4,8 +4,8 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| ♻️ Missão 1 – Descarte e meio ambiente | Computação e Sociedade |
-| 📱 Missão 2 – Dentro do celular: metais e reciclagem | Computação e Sociedade |
+| ♻️ Missão 1 – Descarte e meio ambiente | Cultura Digital |
+| 📱 Missão 2 – Dentro do celular: metais e reciclagem | Cultura Digital |
 | 📝 Missão 3 – Produto digital: o roteiro | Cultura Digital |
 | 🎬 Missão 4 – Produto digital: gravar e montar | Cultura Digital |
 | 📒 Missão 5 – Documentar e publicar | Cultura Digital |

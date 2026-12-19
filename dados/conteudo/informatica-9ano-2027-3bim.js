@@ -16,35 +16,35 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
    "linhas": [
     [
      "🏙️ Missão 1 – Problemas de Curionópolis: pensar como quem resolve",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📊 Missão 2 – Dados abertos da cidade",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📶 Missão 3 – Desigualdade digital",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "💼 Missão 4 – Tecnologia e trabalho",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🤖 Missão 5 – Inteligência artificial: impactos",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🌱 Missão 6 – Tecnologia e meio ambiente",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "♿ Missão 7 – Extra: Inclusão digital e acessibilidade",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🗳️ Missão 8 – Extra: Tecnologia, eleições e informação",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔁 Revisão para a prova",

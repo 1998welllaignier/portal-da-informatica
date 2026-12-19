@@ -25,14 +25,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao 4º bimestre! O tema é **Rede, arquivos e planeta**: como a informação viaja pela internet em **pacotes**, como o computador **guarda e organiza** os arquivos e como **cuidar do planeta** usando os aparelhos com consciência. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
 | Missão | Tema |
-| 📦 Missão 1 – Pacotes: a informação viaja em pedaços | Computação e Sociedade |
-| 🗺️ Missão 2 – O caminho dos pacotes | Computação e Sociedade |
-| 💾 Missão 3 – Bits e bytes: guardar, compactar e achar | Cultura Digital |
-| 🗂️ Missão 4 – Metadados e organização | Cultura Digital |
-| 🛒 Missão 5 – Consumo consciente e obsolescência | Computação e Sociedade |
-| ♻️ Missão 6 – Lixo eletrônico | Computação e Sociedade |
-| 💬 Missão 7 – Extra: Ética no grupo da turma | Computação e Sociedade |
-| 💾 Missão 8 – Extra: Backup | Cultura Digital |
+| 📦 Missão 1 – Pacotes: a informação viaja em pedaços | Mundo Digital |
+| 🗺️ Missão 2 – O caminho dos pacotes | Mundo Digital |
+| 💾 Missão 3 – Bits e bytes: guardar, compactar e achar | Mundo Digital |
+| 🗂️ Missão 4 – Metadados e organização | Mundo Digital |
+| 🛒 Missão 5 – Consumo consciente e obsolescência | Cultura Digital |
+| ♻️ Missão 6 – Lixo eletrônico | Cultura Digital |
+| 💬 Missão 7 – Extra: Ética no grupo da turma | Cultura Digital |
+| 💾 Missão 8 – Extra: Backup | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Cada missão tem 3 níveis:**

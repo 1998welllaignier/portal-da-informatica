@@ -25,14 +25,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao 3º bimestre! O tema agora é **Tecnologia e sociedade**: usar a computação para pensar os problemas da nossa cidade, ler dados abertos, entender a desigualdade digital, o futuro do trabalho, a inteligência artificial e o meio ambiente. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
 | Missão | Tema |
-| 🏙️ Missão 1 – Problemas de Curionópolis: pensar como quem resolve | Computação e Sociedade |
-| 📊 Missão 2 – Dados abertos da cidade | Computação e Sociedade |
-| 📶 Missão 3 – Desigualdade digital | Computação e Sociedade |
-| 💼 Missão 4 – Tecnologia e trabalho | Computação e Sociedade |
-| 🤖 Missão 5 – Inteligência artificial: impactos | Computação e Sociedade |
-| 🌱 Missão 6 – Tecnologia e meio ambiente | Computação e Sociedade |
-| ♿ Missão 7 – Extra: Inclusão digital e acessibilidade | Computação e Sociedade |
-| 🗳️ Missão 8 – Extra: Tecnologia, eleições e informação | Computação e Sociedade |
+| 🏙️ Missão 1 – Problemas de Curionópolis: pensar como quem resolve | Cultura Digital |
+| 📊 Missão 2 – Dados abertos da cidade | Cultura Digital |
+| 📶 Missão 3 – Desigualdade digital | Cultura Digital |
+| 💼 Missão 4 – Tecnologia e trabalho | Cultura Digital |
+| 🤖 Missão 5 – Inteligência artificial: impactos | Cultura Digital |
+| 🌱 Missão 6 – Tecnologia e meio ambiente | Cultura Digital |
+| ♿ Missão 7 – Extra: Inclusão digital e acessibilidade | Cultura Digital |
+| 🗳️ Missão 8 – Extra: Tecnologia, eleições e informação | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Cada missão tem 3 níveis:**

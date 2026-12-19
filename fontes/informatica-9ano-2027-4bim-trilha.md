@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| ©️ Missão 1 – Direitos autorais e licenças | Computação e Sociedade |
-| 📸 Missão 2 – Direito de imagem | Computação e Sociedade |
-| 🔍 Missão 3 – Verdade ou fake? | Computação e Sociedade |
-| 🎭 Missão 4 – Deepfakes e IA | Computação e Sociedade |
+| ©️ Missão 1 – Direitos autorais e licenças | Cultura Digital |
+| 📸 Missão 2 – Direito de imagem | Cultura Digital |
+| 🔍 Missão 3 – Verdade ou fake? | Cultura Digital |
+| 🎭 Missão 4 – Deepfakes e IA | Cultura Digital |
 | 📋 Missão 5 – Projeto de conclusão: planejar | Pensamento Computacional |
 | 🎤 Missão 6 – Projeto de conclusão: apresentar | Pensamento Computacional |
-| 💰 Missão 7 – Extra: Quem ganha com a mentira? | Computação e Sociedade |
-| 🗂️ Missão 8 – Extra: Meu portfólio digital | Computação e Sociedade |
+| 💰 Missão 7 – Extra: Quem ganha com a mentira? | Cultura Digital |
+| 🗂️ Missão 8 – Extra: Meu portfólio digital | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

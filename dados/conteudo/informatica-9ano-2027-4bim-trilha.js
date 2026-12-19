@@ -16,19 +16,19 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
    "linhas": [
     [
      "©️ Missão 1 – Direitos autorais e licenças",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📸 Missão 2 – Direito de imagem",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔍 Missão 3 – Verdade ou fake?",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🎭 Missão 4 – Deepfakes e IA",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📋 Missão 5 – Projeto de conclusão: planejar",
@@ -40,11 +40,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
     ],
     [
      "💰 Missão 7 – Extra: Quem ganha com a mentira?",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🗂️ Missão 8 – Extra: Meu portfólio digital",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔁 Revisão para a prova",

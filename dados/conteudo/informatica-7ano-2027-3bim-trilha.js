@@ -24,27 +24,27 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     ],
     [
      "🔑 Missão 3 – Senhas e verificação em duas etapas",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🎣 Missão 4 – Golpes e phishing",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "💬 Missão 5 – Empatia na rede",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🛑 Missão 6 – Cyberbullying: como agir",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "📶 Missão 7 – Extra: Wi-Fi público",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🗣️ Missão 8 – Extra: Debate respeitoso",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "🔁 Revisão para a prova",

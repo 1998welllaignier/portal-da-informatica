@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 📤 Missão 1 – Compartilhar com responsabilidade | Computação e Sociedade |
-| 🔎 Missão 2 – Fontes confiáveis | Computação e Sociedade |
-| 🔵 Missão 3 – Vieses e bolhas | Computação e Sociedade |
-| 📜 Missão 4 – Termos de uso: o que eu aceitei? | Computação e Sociedade |
-| 📲 Missão 5 – Permissões dos aplicativos | Computação e Sociedade |
-| 👣 Missão 6 – Pegada digital | Computação e Sociedade |
-| ✅ Missão 7 – Extra: Checagem de fatos | Computação e Sociedade |
-| 🎛️ Missão 8 – Extra: O algoritmo do feed | Computação e Sociedade |
+| 📤 Missão 1 – Compartilhar com responsabilidade | Cultura Digital |
+| 🔎 Missão 2 – Fontes confiáveis | Cultura Digital |
+| 🔵 Missão 3 – Vieses e bolhas | Cultura Digital |
+| 📜 Missão 4 – Termos de uso: o que eu aceitei? | Cultura Digital |
+| 📲 Missão 5 – Permissões dos aplicativos | Cultura Digital |
+| 👣 Missão 6 – Pegada digital | Cultura Digital |
+| ✅ Missão 7 – Extra: Checagem de fatos | Cultura Digital |
+| 🎛️ Missão 8 – Extra: O algoritmo do feed | Cultura Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

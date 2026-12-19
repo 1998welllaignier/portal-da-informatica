@@ -16,35 +16,35 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
    "linhas": [
     [
      "📦 Missão 1 – Pacotes: a informação viaja em pedaços",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🗺️ Missão 2 – O caminho dos pacotes",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "💾 Missão 3 – Bits e bytes: guardar, compactar e achar",
-     "Cultura Digital"
+     "Mundo Digital"
     ],
     [
      "🗂️ Missão 4 – Metadados e organização",
-     "Cultura Digital"
+     "Mundo Digital"
     ],
     [
      "🛒 Missão 5 – Consumo consciente e obsolescência",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "♻️ Missão 6 – Lixo eletrônico",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "💬 Missão 7 – Extra: Ética no grupo da turma",
-     "Computação e Sociedade"
+     "Cultura Digital"
     ],
     [
      "💾 Missão 8 – Extra: Backup",
-     "Cultura Digital"
+     "Mundo Digital"
     ],
     [
      "🔁 Revisão para a prova",
