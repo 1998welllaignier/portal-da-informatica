@@ -7,10 +7,10 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 
 📤 **Como postar (passo a passo):** `docs/COMO-POSTAR-NO-YOUTUBE.md`.
 
-## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; posta quando juntar 10 — regra em `docs/MAPA-DAS-CONVERSAS.md`)
-| Nº | Vídeo | Pasta | Na fila desde |
+## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; tudo solto numa pasta só + `POSTAR-TODOS.txt`; posta quando juntar 10 — regra em `docs/MAPA-DAS-CONVERSAS.md`)
+| Nº | Vídeo | Arquivo | Na fila desde |
 |---|---|---|---|
-| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01 - 8o ano M1 (Listas)` | 19/12/2026 |
+| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` | 19/12/2026 |
 **Total na fila: 1 de 10.**
 
 ## 🎬 Prontos, esperando postar
