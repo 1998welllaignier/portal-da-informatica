@@ -4195,7 +4195,7 @@
      vale a partir de uma data que o professor escolhe (antes dela, nada muda). Guardado em config/horarios (js/horarios.js). -------- */
   async function telaHorarios(u) {
     const H = P.horarios, DSEM = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-    const COR = { 6: "#0f766e", 7: "#7c3aed", 8: "#c2410c", 9: "#1d4ed8" };
+    const COR = { 6: "#2563eb", 7: "#7c3aed", 8: "#ea580c", 9: "#db2777" };   // as mesmas cores da folha impressa e da janela 🕘 Horários
     if (!H) { tela(topo(u, "config") + subConfig("horarios") + `<div class="painel erro"><p>Atualize a página (F5) e tente de novo.</p></div>`); return; }
     await H.carregar();
     const hoje = N.hoje(), br = d => d ? d.split("-").reverse().join("/") : "";

@@ -469,6 +469,9 @@ html.vn dialog.pp-dlg[open] {animation: none; }
 html.vn .pp-mis, html.vn .pp-cham .seg button {transition: none; }
 html.vn .pp-mis:not(.atual):hover, html.vn .pp-cham .seg button[aria-pressed="true"] {transform: none; }
 }
+/* ============ ✨ ETAPA 4 (19/12/2026): telão, material, cartaz, impressões e temas ============ */
+/* 📽️ telas do projetor (placar, prova, aula avaliativa, praça): continuam escuras como antes (o fundo claro do 🅳+ apagava o texto da 📝 tela da prova) */
+html.vn body.modo-placar {background: #0b1437 !important; color: #fff !important; }
 html:not(.vn) .bento, html:not(.vn) .anel-p, html:not(.vn) .trilho, html:not(.vn) .tr-balao, html:not(.vn) .pilula, html:not(.vn) .jg-hero, html:not(.vn) .jg-ola, html:not(.vn) .jg-abas-cx, html:not(.vn) .jg-breve, html:not(.vn) .jg-rec2, html:not(.vn) .seg-polegar { display: none !important; }
 html.vn .trilho button.tr-cab { border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; width: 100%; text-align: left; border-radius: 14px; }
 html.vn .trilho button.tr-cab:hover { background: rgba(13,148,136,.1); }

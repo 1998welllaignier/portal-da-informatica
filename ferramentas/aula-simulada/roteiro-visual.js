@@ -38,6 +38,11 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   await pr.locator("#tm-vn").check(); await pr.waitForTimeout(1500);
   await al.reload(); await al.waitForTimeout(4000);
   R.alunoLigadoDeNovo = await al.evaluate(() => document.documentElement.classList.contains("vn"));
+  // ✨ etapa 4: a 📝 tela da prova no projetor continua escura (o fundo claro apagava o texto) e o cartaz usa a letra do portal
+  await pr.goto(T.BASE + "/#/painel/provatela/9A"); await pr.waitForTimeout(3500); await T.fecharJanelas(pr);
+  R.provaFundo = await pr.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const cz = await b.newPage(); await cz.goto(T.BASE + "/cartaz.html"); await cz.waitForTimeout(2000);
+  R.cartaz = await cz.evaluate(async () => { await document.fonts.ready; return { letra: getComputedStyle(document.body).fontFamily, carregou: document.fonts.check('700 20px "Space Grotesk"') && [...document.fonts].some(f => f.family.replace(/"/g, "") === "Nunito" && f.status === "loaded") }; }); await cz.close();
   const ini = await T.pagina(b, "aluno"); await ini.goto(T.BASE + "/#/"); await ini.waitForTimeout(3000);
   R.inicio8bits = await ini.evaluate(() => { const h = document.querySelector(".inicio-jogo h1, .inicio-jogo h2"); return h ? getComputedStyle(h).fontFamily : "sem título"; });
   R.CONFERE = { alunoLigado: R.alunoLigado, letraNova: /Nunito/.test(R.letra), caixinhaNoTema: R.caixinha === 1, gravouDesligado: R.gravouDesligado,
@@ -46,6 +51,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
     bentoProximaMissao: !!(R.bento && R.bento.hoje && /Miss/.test(R.bento.tit) && /^\d+de \d+$/.test(R.bento.feitas.replace(/\s+/g, " ").replace(" de", "de")) && R.bento.aneis === R.bento.cards && R.bento.jogos),
     pilulaNaTrilha: R.pilula === 1, barrinhaFerramentas: R.trilho >= 3 && R.trilhoAbreCaixa && R.esperaAviso && R.cxVisivel,
     salaDeJogos: R.sala.hero && R.sala.abas === 3 && R.sala.minis >= 1 && R.sala.rec === R.sala.cards && R.filtroAcao,
+    provaNoProjetorEscura: R.provaFundo === "rgb(11, 20, 55)", cartazLetraDoPortal: /^"?Nunito/.test(R.cartaz.letra) && R.cartaz.carregou,
     abaVerdeAgua: /gradient/.test(R.abaAtual), janelaRedonda: R.janela === "24px",
     painelCartoesSemMudarTexto: R.painelBento.box && R.painelBento.grande === 1 && R.painelBento.textoIgual,
     semErroJs: !al.erros.length && !pr.erros.length && !ini.erros.length };
