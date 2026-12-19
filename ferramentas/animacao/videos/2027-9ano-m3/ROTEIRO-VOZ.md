@@ -65,7 +65,7 @@ E as árvores de decisão estão até na IA. Em inglês, Artificial Intelligence
 Na rodada seguinte, o Rafa usou a árvore: duas perguntas, e acertou o objeto da Júlia na hora. A turma inteira aplaudiu. Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
-Onde eu uso isso? No atendimento automático do telefone, o digite um para isto, dois para aquilo é uma árvore de decisão. Na triagem do posto de saúde: tem febre? Há quantos dias? Cada resposta leva a uma cor de prioridade. E nos filtros das lojas, que separam os produtos por preço, tamanho e cor.
+Onde eu uso isso? No atendimento automático do telefone, o digite um para isto, dois para aquilo é uma árvore de decisão. Na triagem do posto de saúde: tem febre? Faz mais de três dias? Cada resposta leva a uma cor de prioridade. E nos filtros das lojas, que separam os produtos por preço, tamanho e cor.
 
 [animado, chamando a turma]
 Agora é com vocês: abram a Missão 3 no portal e montem as suas árvores!
