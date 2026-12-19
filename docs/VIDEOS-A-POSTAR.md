@@ -7,6 +7,12 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 
 📤 **Como postar (passo a passo):** `docs/COMO-POSTAR-NO-YOUTUBE.md`.
 
+## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; posta quando juntar 10 — regra em `docs/MAPA-DAS-CONVERSAS.md`)
+| Nº | Vídeo | Pasta | Na fila desde |
+|---|---|---|---|
+| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01 - 8o ano M1 (Listas)` | 19/12/2026 |
+**Total na fila: 1 de 10.**
+
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
 _(nenhum: em 18/11/2026 o professor revisou e aprovou todos; os privados viraram "Não listado")_

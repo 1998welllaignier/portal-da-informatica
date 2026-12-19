@@ -20,6 +20,14 @@ Motivo: estava uma bagunça. O 🎬 vídeo ficava pronto na nuvem e não chegava
 4. O professor diz à 🏭 Produção 2.0 "posta" (ou "📬 recados"). Ela pega o arquivo no Downloads, posta pelo passo a passo `docs/COMO-POSTAR-NO-YOUTUBE.md`, liga no portal, atualiza o `VIDEOS-A-POSTAR.md` e conta o link ao professor.
 5. A 🏭 Produção 2.0 deixa recado ✅ para a 🎬 com o id do vídeo.
 
+## 📤 Fila do YouTube: postar de 10 em 10 (regra do professor, 19/12/2026)
+Para não postar um por um, os vídeos aprovados esperam numa pasta do PC de casa e sobem **em lote**.
+- **Pasta:** `C:\Users\V&W\Downloads\FILA YOUTUBE\`. Cada vídeo numa subpasta numerada: `NN - <série> <missão> (<título curto>)`, com o **MP4** e o **`POSTAR.txt`** (título, descrição, playlist, público, visibilidade).
+- **Quem põe na fila:** a 🏭 Produção 2.0, quando o professor anexa o vídeo (com o texto de postagem da 🎬). Ela grava no PC e anota em `docs/VIDEOS-A-POSTAR.md`, seção "📤 Na fila do YouTube", com o número da fila.
+- **Quando posta:** ao juntar **10 vídeos**, ou antes se o professor pedir ("posta a fila") ou se um vídeo for preciso para uma aula próxima. Posta todos pelo `docs/COMO-POSTAR-NO-YOUTUBE.md`, liga cada um no portal e conta os links ao professor numa lista só.
+- Se o YouTube travar pelo limite do dia, para e continua no dia seguinte.
+- Postado: a subpasta ganha "✅ " no começo do nome (ou o professor apaga). Nada é apagado sem o OK dele.
+
 ## 🔄 Conversa velha pesou? Abra uma nova (regra do professor, 18/12/2026)
 Conversa longa fica lenta e esquece coisas. **Nenhuma conversa é insubstituível:** tudo o que ela sabe precisa estar escrito aqui no repositório (Quadro, Recados, Plano, padrões), nunca só "na cabeça" dela. Assim, a qualquer momento, o professor fecha a velha e abre uma nova, que continua do ponto certo.
 
