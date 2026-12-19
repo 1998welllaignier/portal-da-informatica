@@ -348,12 +348,12 @@ CENAS[11] = { chip: "ORDENADA",
   sons() { return [[wt(11, "ordenada"), "pop"], [wt(11, "crescente"), "whoosh"], ...["tres", "oito", "doze", "vinte"].map(w => [wt(11, w), "tique"]), [wt(11, "decrescente"), "whoosh"], [wt(11, "alfabetica"), "whoosh"], [wt(11, "desordenada"), "alerta"], [wt(11, "procurar"), "whoosh"], [wt(11, "facil"), "festa"]]; },
   draw(t) {
     const tPr = wt(11, "procurar");
-    const cam = camAt(t, [[INI[11], 960, 480, 1.06], [wt(11, "crescente") - .3, 900, 420, 1.12], [wt(11, "decrescente") - .3, 900, 500, 1.06], [wt(11, "alfabetica") - .3, 900, 580, 1.04], [wt(11, "desordenada") - .3, 900, 640, 1.04], [tPr - .3, 960, 520, 1]]);
+    const cam = camAt(t, [[INI[11], 960, 520, 1.04], [wt(11, "decrescente") - .3, 960, 540, 1], [tPr - .3, 960, 540, 1]]);
     telaGrande(t, cam);
-    const fila = (y, k, rot, cor, itens, ks, alt) => { if (k <= 0) return; pilula(rot, 430, y, k, cor, 34);
-      itens.forEach((v, i) => { const kk = ks ? ks(i) : k; if (kk <= 0) return; const x = 760 + i * 170, h = alt ? alt[i] : 0, z = back(cl(kk)); g.save(); g.translate(x, y); g.scale(z, z);
+    const fila = (y, k, rot, cor, itens, ks, alt) => { if (k <= 0) return; pilula(rot, 560, y, k, cor, 34);
+      itens.forEach((v, i) => { const kk = ks ? ks(i) : k; if (kk <= 0) return; const x = 890 + i * 170, h = alt ? alt[i] : 0, z = back(cl(kk)); g.save(); g.translate(x, y); g.scale(z, z);
         if (h) { g.fillStyle = cor; g.globalAlpha *= .35; rr(-50, 40 - h, 100, h, 10); g.fill(); g.globalAlpha /= .35; }
-        g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-60, -40, 120, 80, 18); g.fill(); g.stroke(); txt(String(v), 0, 3, 40, 900, NAVY); g.restore(); }); };
+        g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-60, -40, 120, 80, 18); g.fill(); g.stroke(); txt(String(v), 0, 3, String(v).length > 3 ? 32 : 40, 900, NAVY); g.restore(); }); };
     const Y = [320, 470, 620, 770];
     fila(Y[0], seg(t, wt(11, "crescente") - .1, wt(11, "crescente") + .3), "crescente ↗", "#16a34a", [3, 8, 12, 20], i => seg(t, wt(11, ["tres", "oito", "doze", "vinte"][i]) - .05, wt(11, ["tres", "oito", "doze", "vinte"][i]) + .3), [20, 40, 60, 90]);
     fila(Y[1], seg(t, wt(11, "decrescente") - .1, wt(11, "decrescente") + .3), "decrescente ↘", "#2563eb", [20, 12, 8, 3], i => seg(t, wt(11, "decrescente") + i * .12, wt(11, "decrescente") + .3 + i * .12), [90, 60, 40, 20]);
@@ -361,8 +361,8 @@ CENAS[11] = { chip: "ORDENADA",
     const kd = seg(t, wt(11, "misturados") - .1, wt(11, "misturados") + .3); fila(Y[3], kd, "desordenada ✗", "#e11d48", [12, 3, 20, 8], i => kd * (1 + 0 * i));
     if (kd > 0) { const sh = Math.sin(t * 30) * 4 * (1 - seg(t, wt(11, "desordenada") + .4, wt(11, "desordenada") + .8)); g.save(); g.translate(sh, 0); g.restore(); }
     // a lupa procura na fila ordenada
-    const kl = seg(t, tPr - .1, tPr + .4); if (kl > 0) { const x = lerp(760, 1100, eio(seg(t, tPr, tPr + 1.2))); g.save(); g.translate(x + 60, Y[0] + 50); g.strokeStyle = NAVY; g.lineWidth = 10; g.fillStyle = "rgba(191,219,254,.45)"; g.beginPath(); g.arc(0, 0, 56 * back(kl), 0, 7); g.fill(); g.stroke(); g.lineWidth = 16; g.lineCap = "round"; g.beginPath(); g.moveTo(40, 40); g.lineTo(90, 90); g.stroke(); g.restore(); }
-    pilula("muito mais fácil!", 1640, Y[0], seg(t, wt(11, "facil"), wt(11, "facil") + .35), YEL, 38);
+    const kl = seg(t, tPr - .1, tPr + .4); if (kl > 0) { const x = lerp(890, 1230, eio(seg(t, tPr, tPr + 1.2))); g.save(); g.translate(x + 60, Y[0] + 50); g.strokeStyle = NAVY; g.lineWidth = 10; g.fillStyle = "rgba(191,219,254,.45)"; g.beginPath(); g.arc(0, 0, 56 * back(kl), 0, 7); g.fill(); g.stroke(); g.lineWidth = 16; g.lineCap = "round"; g.beginPath(); g.moveTo(40, 40); g.lineTo(90, 90); g.stroke(); g.restore(); }
+    pilula("muito mais fácil!", 1680, Y[0], seg(t, wt(11, "facil"), wt(11, "facil") + .35), YEL, 38);
     tela(); palavraMascara("ORDENADA", 960, 175, seg(t, wt(11, "ordenada") - .1, wt(11, "ordenada") + .6), 80);
   } };
 
