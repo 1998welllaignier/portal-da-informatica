@@ -2,6 +2,8 @@
 
 Regra do professor (30/11/2026): **cada conversa diz aqui o que está fazendo agora, em que etapa está e o que terminou**, para nenhuma achar que a outra fez (ou não fez) alguma coisa, e para o professor perguntar a **qualquer** conversa e ter a resposta certa.
 
+🔄 **Palavra-chave: "🔄 Refresh"** (ou só "refresh"): a conversa atualiza a sua linha aqui, os recados, o plano e os placares, faz o push e conta ao professor em 3 linhas (regra completa no topo do `AGENTS.md`).
+
 🔑 **Palavra-chave: "📋 Quadro"** (ou só "quadro"), em qualquer conversa: faça `git pull`, leia este arquivo e mostre ao professor a tabela, em poucas linhas, com o que está ⚠️ parado ou esperando decisão dele no topo.
 
 **Como cada conversa usa (regra completa no topo do `AGENTS.md`):**

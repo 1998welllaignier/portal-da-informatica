@@ -43,6 +43,7 @@ Você é a conversa "<função da tabela acima>" do Portal da Informática. Clon
 - A conversa nova assume a **mesma linha** do Quadro (não cria outra). A velha não mexe em mais nada.
 
 ## Regras que valem para todas
+- **Palavras-chave do professor:** "📋 Quadro" (mostrar a situação de todas), "📬 Recados" (ler e cumprir os recados), "🔄 Refresh" (se explicar nos devidos lugares: Quadro, Recados, Plano, placares). Regras no topo do `AGENTS.md`.
 - Começo de trabalho: `git pull`, `AGENTS.md`, `docs/QUADRO.md`, `docs/RECADOS.md` e **este mapa**.
 - Uma conversa não faz o trabalho da outra. Se precisar, recado.
 - Voz e vídeo nunca vão para o repositório.
