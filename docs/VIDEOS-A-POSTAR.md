@@ -10,8 +10,8 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 ## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; tudo solto numa pasta só + `POSTAR-TODOS.txt`; posta quando juntar 10 — regra em `docs/MAPA-DAS-CONVERSAS.md`)
 | Nº | Vídeo | Arquivo | Na fila desde |
 |---|---|---|---|
-| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` | 19/12/2026 |
-**Total na fila: 1 de 10.**
+| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` ⚠️ trocar pela versão corrigida de 19/12 (bloco "na lista … obter nº"), mesmo nome | 19/12/2026 |
+**Total na fila: 1 de 10.** · Entregue ao professor, para entrar como 02: **8º M2 · Inserir, remover e contar (4:06)**, `02-8o-ano-M2-Mexendo-na-lista.mp4` (19/12).
 
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
@@ -47,7 +47,6 @@ _(nenhum: todos os áudios combinados chegaram)_
 - 2027 · 7º ano · 1º bim.: M1 `-Y5vRictuKA`, M2 `4Uu1LKUF-YY` (não listados desde 18/11/2026), M3 · Registros `1UI9b72y38w` (https://youtu.be/1UI9b72y38w, 4:17 com vinheta, não listado em 18/12/2026, voz do Chilito, animação em código; ✅ ligado em `P.videosMissao` em 18/12/2026).
 
 ## ⏳ Prontos, ainda não postados
-- 🎢 **8º ano · 1º bim. 2027 · Missão 1: Listas, dados em fila!** (19/12/2026, voz do Chilito, animação em código, 4:57 com vinheta): entregue ao professor na conversa 🎬 com o `POSTAR.txt`; a 🏭 Produção 2.0 posta e liga.
 - ⚔️ **8º ano · 2º bim. 2027 · Curiosidade (Velocidade da internet): O duelo das redes, 2,4 GHz × 5 GHz** (18/11/2026, narração Murilo, ~3 min): `ferramentas/video2d/2027-8ano-duelo-redes/`. Esperando a revisão do professor; depois sobe como privado/não listado na playlist "8º ano · 2º bimestre 2027" e entra na apostila quando o 2º bimestre de 2027 for produzido (missões F1 "Como a internet funciona" e E2 "Velocidade da internet").
 
 ## 📌 Anotado em 25/11/2026 (combinados do professor)

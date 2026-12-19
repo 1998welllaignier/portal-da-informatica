@@ -367,7 +367,7 @@ CENAS[11] = { chip: "ORDENADA",
   } };
 
 /* ================= cenas 12 e 13 — NO EDITOR DE BLOCOS ================= */
-const B_OBTER = (k, kn) => ["em lista", { s: "notas", tipo: "var" }, "obter #", { s: "2", tipo: "num", brilho: kn }];
+const B_OBTER = (k, kn) => ["na lista", { s: "notas", tipo: "var" }, "obter nº", { s: "2", tipo: "num", brilho: kn }];
 CENAS[12] = { chip: "NO EDITOR",
   sons() { const s = [[INI[12] + .1, "whoosh"], [wt(12, "criada"), "click"], [wt(12, "bloco", 1), "click"], [wt(12, "dois"), "pop"], [wt(12, "busca"), "voa"], [wt(12, "Junte"), "click"], [wt(12, "rode"), "click"], [wt(12, "nove", 1), "ding"]]; NOTAS_W.forEach(w => s.push([wt(12, w), "tique"])); return s; },
   draw(t) {
