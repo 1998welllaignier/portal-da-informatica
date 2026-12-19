@@ -5,6 +5,7 @@ Padrão adotado pelo Prof. Welington em 19/12/2026. Quando ele pedir “o relat�
 **Os 3 tipos** (cada um tem a sua numeração):
 - **Leva**: a leva de vídeos em produção agora (`modelo-leva.html`).
 - **Bimestral 2027**: os 4 bimestres lado a lado, material e vídeos (`modelo-bimestral.html`).
+- **Revisão**: revisão do material de um bimestre (erros, correções, parecer pedagógico). Sem modelo fixo: o HTML fica fora do repositório (fala de dados e de aluna).
 - **Geral 2027**: todas as frentes do ano: material, vídeos, portal, preparar o ano, SIGE, contas (`modelo-geral.html`).
 
 **Como fazer:**
@@ -18,3 +19,4 @@ Padrão adotado pelo Prof. Welington em 19/12/2026. Quando ele pedir “o relat�
 | Leva 1 (8º e 9º M1–M3) | 1 | 19/12/2026 16h12 | — (primeiro) | 6/6 roteiros, 6/6 vozes aprovadas, 8º M1 montado e regravando uma cena |
 | Bimestral 2027 | 1 | 19/12/2026 16h14 | — (primeiro) | material 128/128; vídeos 6/128 no ar; 1º bim em produção |
 | Geral 2027 | 1 | 19/12/2026 16h14 | — (primeiro) | 6 frentes, linha do tempo, 10 decisões esperando o professor |
+| Revisão 1º bim 2027 | 1 | 19/12/2026 16h45 | — (primeiro) | 83 achados (7 graves), 78 corrigidos; parecer: modelo bom + 3 ajustes; atenção legal |
