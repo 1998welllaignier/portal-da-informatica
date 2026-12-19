@@ -429,6 +429,46 @@ html.vn .jg-menu .jg-card .jg-ic.tem-mini {height: auto; }
 html.vn .jg-breve .jg-ic {filter: saturate(.35) opacity(.75) !important; }
 
 /* desligado na hora (sem recarregar): as peças somem */
+/* ============ ✨ ETAPA 3 (19/12/2026): painel e janelas. Só aparência: nenhum botão sai do lugar, as cores que têm sentido (P verde, F vermelho, J roxo, nota ok/baixa) ficam. ============ */
+/* 🪟 janelas do painel: cantos de 24 px, sombra funda, título Space Grotesk e entrada suave (sem vidro, por causa dos PCs fracos) */
+html.vn dialog.pp-dlg {border-radius: 24px !important; border: 1.5px solid rgba(15,27,51,.08) !important; box-shadow: 0 2px 4px rgba(15,27,51,.12), 0 34px 64px -22px rgba(15,27,51,.55) !important; }
+html.vn dialog.pp-dlg[open] {animation: vn-janela .3s var(--mola) both; }
+@keyframes vn-janela {from {opacity: 0; transform: translateY(16px) scale(.97); } to {opacity: 1; transform: none; } }
+html.vn dialog.pp-dlg::backdrop {background: rgba(15,27,51,.42); }
+html.vn dialog.pp-dlg :is(h2, h3) {font-family: "Space Grotesk", system-ui, sans-serif; letter-spacing: -.01em; }
+html.vn dialog.pp-dlg select, html.vn dialog.pp-dlg input:is([type=text], [type=date], [type=time], [type=search], :not([type])), html.vn dialog.pp-dlg textarea {border-radius: 12px; }
+html.vn dialog.pp-dlg :is(select, input, textarea):focus-visible {outline: 3px solid rgba(13,148,136,.45); outline-offset: 1px; }
+html.vn .pp-tema-op:has(input:checked) {border-color: #0d9488 !important; box-shadow: 0 0 0 2px #0d9488, 0 10px 22px -12px rgba(13,148,136,.7); }
+/* 🗂️ abas de dentro (Chamada, Frequência… / Importar, Ano letivo…): pílulas numa trilha clara, a aba atual em verde-água */
+html.vn .pp-missoes {background: rgba(15,27,51,.05); padding: 4px; border-radius: 16px; gap: 4px; }
+html.vn .pp-mis {border-color: transparent !important; border-radius: 12px; padding: 7px 14px; transition: background .2s, transform .25s var(--mola), box-shadow .2s; }
+html.vn .pp-mis:not(.atual):hover {background: #fff; transform: translateY(-1px); box-shadow: 0 4px 10px -6px rgba(15,27,51,.4); }
+html.vn .pp-mis.atual {background: linear-gradient(180deg, #14a294, #0f766e) !important; color: #fff !important; box-shadow: 0 6px 14px -6px rgba(15,118,110,.75); }
+/* 📋 tabelas (turma, frequência, boletim): cabeçalho claro, linhas mais altas, listras e destaque na linha do mouse */
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) th {background: #eef2f7 !important; color: #3d4a66; font-weight: 800; padding: 9px 8px; }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) td {padding: 9px 8px; border-bottom-color: rgba(15,27,51,.07); }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) tbody tr:nth-child(even) td {background: #f8fafc; }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) tbody tr:hover td {background: #e6f6f4 !important; }
+html.vn :is(.pp-tabela-wrap, .tabela-wrap):has(.pp-tabela, .pp-freq, .pp-bol) {border-radius: 16px; border: 1.5px solid rgba(15,27,51,.1); background: #fff; }
+html.vn .pp-freq .m {border-radius: 50%; width: 26px; height: 26px; }
+html.vn .pp-bol .sit {padding: 2px 12px; }
+/* ✅ chamada: P/F/J em pílulas grandes; a marcada cresce um pouco */
+html.vn .pp-cham li {border-bottom-color: rgba(15,27,51,.07); border-radius: 12px; padding: 9px 8px; }
+html.vn .pp-cham li:hover {background: #f5f8fc; }
+html.vn .pp-cham .seg {border: 0; background: rgba(15,27,51,.06); padding: 3px; gap: 3px; border-radius: 999px; overflow: visible; }
+html.vn .pp-cham .seg button {border-radius: 999px; min-width: 46px; padding: 8px 14px; background: transparent; transition: background .2s, transform .25s var(--mola), box-shadow .2s; }
+html.vn .pp-cham .seg button + button {border-left: 0; }
+html.vn .pp-cham .seg button:not([aria-pressed="true"]):hover {background: #fff; }
+html.vn .pp-cham .seg button[aria-pressed="true"] {transform: scale(1.05); box-shadow: 0 4px 10px -4px rgba(15,27,51,.5); }
+html.vn .pp-cham .stamp {border-radius: 999px; }
+/* 🟧 meus recados: bilhetes adesivos âmbar; o feito fica riscado e mais claro */
+html.vn .pp-lb > li:not(.ajuda) {background: #fff6d6; border: 0; border-left: 5px solid #f2c14e; border-radius: 4px 14px 14px 14px; padding: 10px 14px; margin: 8px 0; box-shadow: 0 1px 2px rgba(15,27,51,.08), 0 10px 18px -12px rgba(120,80,0,.45); }
+html.vn .pp-lb > li.feito {background: #f6f7f9; border-left-color: #cbd5e1; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+html.vn dialog.pp-dlg[open] {animation: none; }
+html.vn .pp-mis, html.vn .pp-cham .seg button {transition: none; }
+html.vn .pp-mis:not(.atual):hover, html.vn .pp-cham .seg button[aria-pressed="true"] {transform: none; }
+}
 html:not(.vn) .bento, html:not(.vn) .anel-p, html:not(.vn) .trilho, html:not(.vn) .tr-balao, html:not(.vn) .pilula, html:not(.vn) .jg-hero, html:not(.vn) .jg-ola, html:not(.vn) .jg-abas-cx, html:not(.vn) .jg-breve, html:not(.vn) .jg-rec2, html:not(.vn) .seg-polegar { display: none !important; }
 html.vn .trilho button.tr-cab { border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; width: 100%; text-align: left; border-radius: 14px; }
 html.vn .trilho button.tr-cab:hover { background: rgba(13,148,136,.1); }

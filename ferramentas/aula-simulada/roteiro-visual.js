@@ -26,7 +26,10 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   R.painelBento = await pr.evaluate(() => ({ box: !!document.querySelector(".pp-st-sinais.bento-p"), grande: document.querySelectorAll(".bento-p .pp-st-s.grande").length,
     textoIgual: [...document.querySelectorAll(".bento-p .pp-st-s")].some(x => /Dentro agora: \d+ de \d+/.test(x.textContent)) }));
   R.finalizarCor = await pr.evaluate(() => { const x = document.querySelector("#pp-fim"); return x ? getComputedStyle(x).backgroundColor : ""; });
+  // ✨ etapa 3: aba de dentro em verde-água, janela com cantos de 24 px
+  R.abaAtual = await pr.evaluate(() => { const a = document.querySelector(".pp-mis.atual"); return a ? getComputedStyle(a).backgroundImage : ""; });
   await pr.locator("#cfg-tema").click(); await pr.waitForTimeout(1500);
+  R.janela = await pr.evaluate(() => { const d = document.querySelector("dialog.pp-dlg[open]"); return d ? getComputedStyle(d).borderTopLeftRadius : "sem janela"; });
   R.caixinha = await pr.locator("#tm-vn").count();
   await pr.locator("#tm-vn").uncheck(); await pr.waitForTimeout(1500);
   R.gravouDesligado = ((await T.loja())["config/tema"] || {}).visual === false && ((await T.loja())["config/tema"] || {}).modo === "nenhum";
@@ -43,6 +46,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
     bentoProximaMissao: !!(R.bento && R.bento.hoje && /Miss/.test(R.bento.tit) && /^\d+de \d+$/.test(R.bento.feitas.replace(/\s+/g, " ").replace(" de", "de")) && R.bento.aneis === R.bento.cards && R.bento.jogos),
     pilulaNaTrilha: R.pilula === 1, barrinhaFerramentas: R.trilho >= 3 && R.trilhoAbreCaixa && R.esperaAviso && R.cxVisivel,
     salaDeJogos: R.sala.hero && R.sala.abas === 3 && R.sala.minis >= 1 && R.sala.rec === R.sala.cards && R.filtroAcao,
+    abaVerdeAgua: /gradient/.test(R.abaAtual), janelaRedonda: R.janela === "24px",
     painelCartoesSemMudarTexto: R.painelBento.box && R.painelBento.grande === 1 && R.painelBento.textoIgual,
     semErroJs: !al.erros.length && !pr.erros.length && !ini.erros.length };
   console.log(R); console.log("erros", al.erros, pr.erros, ini.erros); await b.close(); })();
