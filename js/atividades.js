@@ -571,8 +571,9 @@
   /* ------------------------------------------------------------
      SENHA FORTE — medidor de força (exemplos inventados)
      ------------------------------------------------------------ */
-  const criteriosSenha = [
-    ["8 caracteres ou mais", s => s.length >= 8],
+  // 🔐 19/12/2026 (combinado com a 🎬): o mínimo de caracteres vem da atividade (`min`); padrão 8 (2026), e as apostilas de 2027 usam min: 12
+  const criteriosSenha = (min = 8) => [
+    [min + " caracteres ou mais", s => s.length >= min],
     ["letra maiúscula", s => /[A-ZÀ-Ý]/.test(s)],
     ["letra minúscula", s => /[a-zà-ÿ]/.test(s)],
     ["número", s => /\d/.test(s)],
@@ -584,7 +585,7 @@
     render(c, at, ctx) {
       const st = ctx.st; st.s = st.s || {}; st.pq = st.pq || {};
       const n = at.n || 2;
-      const medir = v => criteriosSenha.map(([r, f]) => [r, !!v && f(v)]);
+      const crit = criteriosSenha(+at.min || 8), medir = v => crit.map(([r, f]) => [r, !!v && f(v)]);
       const draw = () => {
         c.innerHTML = `<p class="alerta">⚠️ São só exemplos para treinar. <strong>Nunca</strong> digite aqui uma senha que você usa de verdade.</p>
           ${Array.from({ length: n }, (_, i) => { const m = medir(st.s[i] || ""); const pts = m.filter(x => x[1]).length;
@@ -662,7 +663,7 @@
         const b = ctx.el.querySelector('[data-a="verificar"]'); b.disabled = true;
         const erro = await executar(); b.disabled = false;
         if (erro) return ctx.errou(erro + " A sua sequência foi mantida: ajuste e teste de novo.");
-        if (pos[0] !== fim[0] || pos[1] !== fim[1]) return ctx.errou(`${at.icone ? "Ela" : "O robô"} parou em ${cols[pos[1]]}${pos[0] + 1}, mas ${at.icone ? "o fim" : "a estrela"} está em ${cols[fim[1]]}${fim[0] + 1}.`);
+        if (pos[0] !== fim[0] || pos[1] !== fim[1]) return ctx.errou(`Parou em ${cols[pos[1]]}${pos[0] + 1}, mas ${at.icone ? "o fim" : "a estrela"} está em ${cols[fim[1]]}${fim[0] + 1}.`);   // 🧭 19/12/2026: frase que serve para qualquer personagem (antes "Ela parou…" mesmo com robô ou menino)
         // 🐢 desenho (19/11/2026): casas "o" são os pontos do desenho; o caminho precisa passar por todas
         { const falta = []; G.forEach((ln, r) => [...ln].forEach((ch, k) => { if (ch === "o" && !rastro.concat([pos]).some(p => p[0] === r && p[1] === k)) falta.push(cols[k] + (r + 1)); }));
           if (falta.length) return ctx.errou(`Chegou ao fim, mas o desenho ficou incompleto: falta passar por ${falta.slice(0, 4).join(", ")}${falta.length > 4 ? "…" : ""}.`); }

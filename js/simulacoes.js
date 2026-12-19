@@ -148,7 +148,7 @@
         <input type="text" id="sx" autocomplete="off" spellcheck="false" placeholder="Digite uma senha inventada" aria-label="Senha inventada">
         <div class="sim-medidor"><span></span></div><p class="sim-forca"></p><ul class="sim-reqs"></ul></div>`;
       const inp = c.querySelector("#sx"), bar = c.querySelector(".sim-medidor span"), fz = c.querySelector(".sim-forca"), rq = c.querySelector(".sim-reqs");
-      const R = [["8 caracteres ou mais", s => s.length >= 8], ["letra maiúscula", s => /[A-Z]/.test(s)], ["letra minúscula", s => /[a-z]/.test(s)], ["número", s => /\d/.test(s)], ["símbolo (! @ # $ …)", s => /[^A-Za-z0-9]/.test(s)], ["sem sequências fáceis (123, abc, senha)", s => s.length > 0 && !/123|abc|senha|qwe|111|000/i.test(s)]];
+      const mn = +at.min || 8, R = [[mn + " caracteres ou mais", s => s.length >= mn],   /* 🔐 19/12/2026: mínimo pela atividade (`min`), padrão 8 */ ["letra maiúscula", s => /[A-Z]/.test(s)], ["letra minúscula", s => /[a-z]/.test(s)], ["número", s => /\d/.test(s)], ["símbolo (! @ # $ …)", s => /[^A-Za-z0-9]/.test(s)], ["sem sequências fáceis (123, abc, senha)", s => s.length > 0 && !/123|abc|senha|qwe|111|000/i.test(s)]];
       const upd = () => {
         const s = inp.value, n = R.filter(r => r[1](s)).length;
         const nv = [["Muito fraca", "#dc2626"], ["Muito fraca", "#dc2626"], ["Fraca", "#f97316"], ["Fraca", "#f97316"], ["Média", "#eab308"], ["Forte", "#22c55e"], ["Muito forte 💪", "#16a34a"]][n];

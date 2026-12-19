@@ -2032,7 +2032,7 @@
           : ` <br><small>🧱 Testar e corrigir faz parte de programar: rodar de novo não tira ponto. Só não vale rodar no chute: o professor acompanha quem erra muitas vezes seguidas.</small>`;
         feedback("erro", msg + avisoBl + (!emRec && (st.tentativas || st.rodadas || 0) >= 2 && (dicas.length || ctx.resolver) ? " <br><small>Se quiser, peça uma dica ou veja a resolução comentada.</small>" : " <br><small>Sua resposta foi mantida: ajuste e tente de novo.</small>") + ondeBt);
         const vo = fb.querySelector(".ver-onde"); if (vo) vo.onclick = () => { const f = ctx.foco; const txt = f ? [f.p, (f.opcoes || [])[f.certo], f.why, f.t].join(" ") : [at.titulo, at.enunciado, at.explicacao, JSON.stringify(at.itens || at.pares || at.perguntas || "")].join(" ");
-          P.verOndeExplica(aid, (f && f.de) || at.de || mid, txt); };
+          P.verOndeExplica(aid, (f && f.de) || (at.tipo !== "grafo" && at.de) || mid, txt); };   // 📖 19/12/2026: no tipo "grafo" o `de` é o vértice de partida ("Ig", "C"), não a missão: lá vale a missão da própria tarefa
         atualizarAjuda();
       },
       esconderVerificar() { bV.hidden = true; },

@@ -128,7 +128,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
   /* ============ MISSÃO 3 — Senhas e duas etapas ============ */
   m3: {
     pratica: [
-      { tipo: "medidor_senha", titulo: "Mão na massa: laboratório de senhas",
+      { tipo: "medidor_senha", min: 12, titulo: "Mão na massa: laboratório de senhas",
         robo: BIT("🔐 Montando uma senha de mentira", [["Começo com palavras que eu imagino: <b>Pipa Verde Voa</b>.", "PipaVerdeVoa"], ["Misturo número e símbolo: <b>Pipa!Verde8Voa</b> → muito forte.", "Pipa!Verde8Voa ✔", true]]),
         enunciado: "<p>Digite uma senha <strong>inventada</strong> e veja o medidor mudar. Complete todos os itens da lista para chegar a <strong>Muito forte</strong>.</p>",
         explicacao: "Senha forte: comprida, com maiúscula, minúscula, número e símbolo, e sem nada pessoal. E nunca conte para ninguém!" }
@@ -150,7 +150,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Sem a segunda prova, ninguém entra; quem pede o código é golpista." }
     ],
     desafio: [
-      { tipo: "senha", titulo: "🟡 Invente 2 senhas fortes (que você NÃO vai usar de verdade)", n: 2,
+      { tipo: "senha", min: 12, titulo: "🟡 Invente 2 senhas fortes (que você NÃO vai usar de verdade)", n: 2,
         enunciado: "<p>Use a dica da frase-senha: palavras misturadas com número e símbolo.</p>",
         dicas: ["Exemplo do jeito: Pipa!Verde8Voa. Invente outras, sem nada pessoal."],
         explicacao: "Senha forte é longa e mistura letras maiúsculas e minúsculas, números e símbolos. Nada de 123456, nome ou data de nascimento." }
