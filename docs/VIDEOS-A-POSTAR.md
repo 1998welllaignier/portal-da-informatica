@@ -10,8 +10,9 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 ## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; tudo solto numa pasta só + `POSTAR-TODOS.txt`; posta quando juntar 10 — regra em `docs/MAPA-DAS-CONVERSAS.md`)
 | Nº | Vídeo | Arquivo | Na fila desde |
 |---|---|---|---|
-| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` ⚠️ trocar pela versão corrigida de 19/12 (bloco "na lista … obter nº"), mesmo nome | 19/12/2026 |
-**Total na fila: 1 de 10.** · Entregue ao professor, para entrar como 02: **8º M2 · Inserir, remover e contar (4:06)**, `02-8o-ano-M2-Mexendo-na-lista.mp4` (19/12).
+| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` (✅ versão corrigida de 19/12 já na pasta) | 19/12/2026 |
+| 02 | 8º ano · 1º bim. 2027 · M2 Inserir, remover e contar (4:06) | `02-8o-ano-M2-Mexendo-na-lista.mp4` | 19/12/2026 |
+**Total na fila: 2 de 10.**
 
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
