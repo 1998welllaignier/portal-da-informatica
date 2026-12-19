@@ -250,7 +250,7 @@
       "V: São as 4 partes da apresentação."],
     m7: ["V: Lugar = vértice.",
       "V: O grafo simplifica o mapa.",
-      "F: o certo é “o mais curto é o de 14 minutos”. Escola → Feira → Rodoviária = 9 + 5 = 14.",
+      "F: o certo é “o mais curto é o de 14 minutos”. Escola → Mercado → Rodoviária = 9 + 5 = 14.",
       "V: Rua = aresta.",
       "V: O peso pode ser tempo."],
     m8: ["V: Cruzamentos e becos = vértices; corredores = arestas.",

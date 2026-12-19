@@ -639,22 +639,22 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
        "6"
       ],
       [
-       "Escola – Feira",
+       "Escola – Mercado",
        "9"
       ],
       [
-       "Feira – Rodoviária",
+       "Mercado – Rodoviária",
        "5"
       ],
       [
-       "Praça – Feira",
+       "Praça – Mercado",
        "4"
       ]
      ]
     },
     {
      "t": "p",
-     "h": "<strong>Escola → Feira → Rodoviária</strong> = 9 + 5 = <strong>14 minutos</strong>."
+     "h": "<strong>Escola → Mercado → Rodoviária</strong> = 9 + 5 = <strong>14 minutos</strong>."
     }
    ],
    "termos": [
@@ -685,7 +685,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim-trilha", {
    "vf": [
     "Cada lugar da cidade vira um ponto do grafo.",
     "Cada rua vira uma linha.",
-    "Escola → Feira → Rodoviária (9 + 5) leva 20 minutos."
+    "Escola → Mercado → Rodoviária (9 + 5) leva 20 minutos."
    ],
    "resumo": {
     "texto": "Lugar = ponto. Rua = linha. Tempo = número. Assim a cidade vira um grafo.",

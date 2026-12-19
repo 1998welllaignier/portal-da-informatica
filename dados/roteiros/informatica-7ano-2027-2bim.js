@@ -177,7 +177,7 @@
       datas: "Missão extra · BNCC EF07CO04 · datas pelo calendário da SEMED 2027",
       tempo: T,
       abertura: [
-        { fala: "Hoje o grafo é da nossa cidade: Escola, Praça, Igreja, Feira e Rodoviária." },
+        { fala: "Hoje o grafo é da nossa cidade: Escola, Praça, Igreja, Mercado e Rodoviária." },
         { fala: "Os tempos são inventados para o exercício. O que importa é o jeito de pensar: lugar vira vértice, rua vira aresta, tempo vira peso." },
         { acao: "Peça para a turma sugerir outro lugar da cidade e onde ele entraria no grafo." }
       ],
@@ -186,7 +186,7 @@
         fechamento: "Com pontos de referência e caminhos: é um grafo falado.",
         dica: "Se a turma quiser, monte no ⬜ quadro um grafo com os lugares que eles mais usam."
       },
-      demonstracao: "No projetor, compare os caminhos da Escola até a Rodoviária: 15 pela Praça e 14 direto pela Feira.",
+      demonstracao: "No projetor, compare os caminhos da Escola até a Rodoviária: 15 pela Praça e 14 direto pelo Mercado.",
       atencao: [
         "Deixe claro que os minutos são de mentirinha: ninguém precisa conferir na rua.",
         "No Turbo, o passeio tem duas partes: some no fim."

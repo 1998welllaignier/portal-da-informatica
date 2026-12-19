@@ -197,11 +197,11 @@ No fim, a equipe **apresenta**: na apresentação, a equipe mostra o problema, o
 Lugares de **Curionópolis** viram pontos. Os tempos são **de mentirinha**, só para o exercício.
 | Aresta | Peso (minutos de caminhada) |
 | Escola – Praça | 6 |
-| Escola – Feira | 9 |
-| Feira – Rodoviária | 5 |
-| Praça – Feira | 4 |
+| Escola – Mercado | 9 |
+| Mercado – Rodoviária | 5 |
+| Praça – Mercado | 4 |
 
-**Escola → Feira → Rodoviária** = 9 + 5 = **14 minutos**.
+**Escola → Mercado → Rodoviária** = 9 + 5 = **14 minutos**.
 ### 📖 O que significa?
 - **Lugar**: vira um ponto (vértice).
 - **Rua**: vira uma linha (aresta).
@@ -212,7 +212,7 @@ Lugares de **Curionópolis** viram pontos. Os tempos são **de mentirinha**, só
 ### ✅ Perguntas rápidas
 1. ( ) Cada lugar da cidade vira um ponto do grafo.
 2. ( ) Cada rua vira uma linha.
-3. ( ) Escola → Feira → Rodoviária (9 + 5) leva 20 minutos.
+3. ( ) Escola → Mercado → Rodoviária (9 + 5) leva 20 minutos.
 ### 🧠 Resumo da Aula
 Lugar = ponto. Rua = linha. Tempo = número. Assim a cidade vira um grafo.
 **Palavras-chave:** lugar · rua · tempo · grafo

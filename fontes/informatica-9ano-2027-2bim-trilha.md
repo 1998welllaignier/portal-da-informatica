@@ -4,14 +4,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missões extras**. Antes da prova tem a **🔁 Revisão**. São as mesmas missões da sua turma.
 | Missão | Tema |
-| 🦠 Missão 1 – Malwares: os programas do mal | Computação e Sociedade |
-| 🎣 Missão 2 – Engenharia social, força bruta e DDoS | Computação e Sociedade |
-| 🔤 Missão 3 – Cifra de César: a mensagem secreta | Computação e Sociedade |
-| 🔐 Missão 4 – Criptografia hoje: chaves e HTTPS | Computação e Sociedade |
-| 🔑 Missão 5 – Senhas e armazenamento seguro | Computação e Sociedade |
+| 🦠 Missão 1 – Malwares: os programas do mal | Mundo Digital |
+| 🎣 Missão 2 – Engenharia social, força bruta e DDoS | Mundo Digital |
+| 🔤 Missão 3 – Cifra de César: a mensagem secreta | Mundo Digital |
+| 🔐 Missão 4 – Criptografia hoje: chaves e HTTPS | Mundo Digital |
+| 🔑 Missão 5 – Senhas e armazenamento seguro | Mundo Digital |
 | 🎮 Missão 6 – Projeto: programa por eventos | Pensamento Computacional |
-| 💰 Missão 7 – Extra: Ransomware e backup | Computação e Sociedade |
-| 🕵️ Missão 8 – Extra: Esteganografia | Computação e Sociedade |
+| 💰 Missão 7 – Extra: Ransomware e backup | Mundo Digital |
+| 🕵️ Missão 8 – Extra: Esteganografia | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Como funciona a Trilha Passo a Passo:**

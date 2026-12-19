@@ -35,7 +35,7 @@
   };
   const CURIO = {
     vertices: [{ id: "Es", rot: "Escola", x: 60, y: 180 }, { id: "Pr", rot: "Praça", x: 230, y: 60 }, { id: "Ig", rot: "Igreja", x: 440, y: 60 },
-      { id: "Fe", rot: "Feira", x: 230, y: 300 }, { id: "Ro", rot: "Rodoviária", x: 450, y: 300 }],
+      { id: "Fe", rot: "Mercado", x: 230, y: 300 }, { id: "Ro", rot: "Rodoviária", x: 450, y: 300 }],
     arestas: [["Es", "Pr", 6], ["Pr", "Ig", 2], ["Pr", "Fe", 4], ["Es", "Fe", 9], ["Fe", "Ro", 5], ["Ig", "Ro", 8]]
   };
   const BIT = (titulo, linhas, fim) => ({ paineis: [titulo], passos: [
@@ -329,13 +329,13 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
     pratica: [
       Object.assign({ tipo: "grafo_montar", titulo: "Monte o grafo de lugares de Curionópolis",
         enunciado: "<p>Siga a tabela de arestas (tempos inventados para o exercício).</p>",
-        descricao: "Grafo com Escola, Praça, Igreja, Feira e Rodoviária",
-        explicacao: "6 arestas: Escola–Praça, Praça–Igreja, Praça–Feira, Escola–Feira, Feira–Rodoviária e Igreja–Rodoviária." }, CURIO)
+        descricao: "Grafo com Escola, Praça, Igreja, Mercado e Rodoviária",
+        explicacao: "6 arestas: Escola–Praça, Praça–Igreja, Praça–Mercado, Escola–Mercado, Mercado–Rodoviária e Igreja–Rodoviária." }, CURIO)
     ],
     basico: [
       Object.assign({ tipo: "grafo", titulo: "O caminho mais curto da Escola até a Rodoviária", de: "Es", para: "Ro", unidade: "minutos",
         descricao: "Grafo de lugares de Curionópolis",
-        explicacao: "Escola → Feira → Rodoviária = 9 + 5 = 14 minutos (pela Praça e pela Feira são 15)." }, CURIO),
+        explicacao: "Escola → Mercado → Rodoviária = 9 + 5 = 14 minutos (pela Praça e pelo Mercado são 15)." }, CURIO),
       { tipo: "ligar", titulo: "Do mapa para o grafo",
         pares: [{ a: "Cada lugar", b: "Vira um vértice" }, { a: "Cada rua entre dois lugares", b: "Vira uma aresta" }, { a: "O tempo de caminhada", b: "Vira o peso" }],
         explicacao: "Lugar = vértice; rua = aresta; tempo = peso." }
@@ -343,8 +343,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
     desafio: [
       { tipo: "tabela", titulo: "🟡 O grau de cada lugar",
         colunas: ["Lugar", "Grau"],
-        linhas: [["Praça", { op: ["2", "3", "4"], r: "3" }], ["Feira", { op: ["2", "3", "4"], r: "3" }], ["Igreja", { op: ["2", "3", "4"], r: "2" }], ["Rodoviária", { op: ["2", "3", "4"], r: "2" }]],
-        explicacao: "Praça e Feira têm grau 3 (os mais conectados); Igreja e Rodoviária têm 2." }
+        linhas: [["Praça", { op: ["2", "3", "4"], r: "3" }], ["Mercado", { op: ["2", "3", "4"], r: "3" }], ["Igreja", { op: ["2", "3", "4"], r: "2" }], ["Rodoviária", { op: ["2", "3", "4"], r: "2" }]],
+        explicacao: "Praça e Mercado têm grau 3 (os mais conectados); Igreja e Rodoviária têm 2." }
     ],
     turbo: [
       { tipo: "tabela", titulo: "🔴 Passeio: Escola → Igreja → Rodoviária",
@@ -356,7 +356,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
     vf: [
       { v: true, why: "Lugar = vértice." },
       { v: true, why: "O grafo simplifica o mapa." },
-      { v: false, corrigir: { trecho: "o mais curto é o de 15 minutos", opcoes: ["o mais curto é o de 15 minutos", "o mais curto é o de 14 minutos"], certo: "o mais curto é o de 14 minutos" }, why: "Escola → Feira → Rodoviária = 9 + 5 = 14." },
+      { v: false, corrigir: { trecho: "o mais curto é o de 15 minutos", opcoes: ["o mais curto é o de 15 minutos", "o mais curto é o de 14 minutos"], certo: "o mais curto é o de 14 minutos" }, why: "Escola → Mercado → Rodoviária = 9 + 5 = 14." },
       { v: true, why: "Rua = aresta." },
       { v: true, why: "O peso pode ser tempo." }
     ]
@@ -485,7 +485,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
     [["M", "B", 3], ["M", "F", 6], ["B", "F", 2], ["B", "I", 4], ["F", "Po", 3], ["I", "H", 3], ["Po", "H", 2], ["F", "H", 7]]);
   const AMIGOS = G([["A", "Ana", 200, 170], ["B", "Bia", 70, 60], ["C", "Caio", 70, 290], ["D", "Davi", 350, 170], ["E", "Eva", 470, 290]],
     [["A", "B", 1], ["A", "C", 1], ["A", "D", 1], ["B", "C", 1], ["D", "E", 1]]);
-  const CURIO = G([["Es", "Escola", 60, 180], ["Pr", "Praça", 230, 60], ["Ig", "Igreja", 440, 60], ["Fe", "Feira", 230, 300], ["Ro", "Rodoviária", 450, 300]],
+  const CURIO = G([["Es", "Escola", 60, 180], ["Pr", "Praça", 230, 60], ["Ig", "Igreja", 440, 60], ["Fe", "Mercado", 230, 300], ["Ro", "Rodoviária", 450, 300]],
     [["Es", "Pr", 6], ["Pr", "Ig", 2], ["Pr", "Fe", 4], ["Es", "Fe", 9], ["Fe", "Ro", 5], ["Ig", "Ro", 8]]);
   const tab = (linhas, un) => `<table class="tab"><tr><th>Aresta</th><th>${un}</th></tr>${linhas.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`;
 
@@ -509,10 +509,10 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
   ];
   mais("m1", "desafio",
     Object.assign({ tipo: "grafo_montar", titulo: "🚏 As paradas do ônibus escolar",
-      enunciado: `<p>Monte o grafo das paradas. Os pesos são os minutos de ônibus:</p>${tab([["Escola – Praça", "3"], ["Escola – Feira", "4"], ["Praça – Feira", "2"], ["Praça – Rodoviária", "5"], ["Feira – Rodoviária", "2"]], "Minutos")}`,
-      descricao: "Grafo das paradas: Escola, Praça, Feira e Rodoviária", okMsg: "Mapa do ônibus pronto! 🚌",
-      explicacao: "4 vértices e 5 arestas. A Praça e a Feira têm grau 3; a Escola e a Rodoviária, grau 2." },
-      G([["Es", "Escola", 60, 180], ["Pr", "Praça", 260, 60], ["Fe", "Feira", 260, 300], ["Ro", "Rodoviária", 460, 180]],
+      enunciado: `<p>Monte o grafo das paradas. Os pesos são os minutos de ônibus:</p>${tab([["Escola – Praça", "3"], ["Escola – Mercado", "4"], ["Praça – Mercado", "2"], ["Praça – Rodoviária", "5"], ["Mercado – Rodoviária", "2"]], "Minutos")}`,
+      descricao: "Grafo das paradas: Escola, Praça, Mercado e Rodoviária", okMsg: "Mapa do ônibus pronto! 🚌",
+      explicacao: "4 vértices e 5 arestas. A Praça e o Mercado têm grau 3; a Escola e a Rodoviária, grau 2." },
+      G([["Es", "Escola", 60, 180], ["Pr", "Praça", 260, 60], ["Fe", "Mercado", 260, 300], ["Ro", "Rodoviária", 460, 180]],
         [["Es", "Pr", 3], ["Es", "Fe", 4], ["Pr", "Fe", 2], ["Pr", "Ro", 5], ["Fe", "Ro", 2]])));
   mais("m1", "turbo",
     { tipo: "memoria", titulo: "🧩 Jogo da memória do grafo",
@@ -661,11 +661,11 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim", {
         explicacao: "Cantina → Pátio → Biblioteca → Sala de Informática = 1 + 2 + 1 = 4 minutos." }));
 
   /* ---------- M7 · mapa de Curionópolis ---------- */
-  A.m7.gancho = { html: "<p>🧳 Um visitante desceu na rodoviária de Curionópolis e perguntou: “Qual é o caminho mais rápido até a feira?”. Cada pessoa ensinou um caminho diferente!</p><p>🤔 Como transformar a cidade num grafo para responder sem dúvida?</p>" };
+  A.m7.gancho = { html: "<p>🧳 Um visitante desceu na rodoviária de Curionópolis e perguntou: “Qual é o caminho mais rápido até o Mercado Municipal?”. Cada pessoa ensinou um caminho diferente!</p><p>🤔 Como transformar a cidade num grafo para responder sem dúvida?</p>" };
   A.m7.aplicar = [
-    Object.assign({ tipo: "grafo", titulo: "🛠️ Na vida real: da Igreja até a Feira", de: "Ig", para: "Fe", unidade: "minutos", descricao: "Grafo de lugares de Curionópolis (tempos inventados)" }, CURIO,
-      { enunciado: "<p>Depois da missa, a família quer ir à <b>Feira</b>. Começando pela <b>Igreja</b>, clique nos vértices pelo caminho mais curto. (Os tempos são inventados para o exercício.)</p>",
-        explicacao: "Igreja → Praça → Feira = 2 + 4 = 6 minutos. Pela Rodoviária seriam 8 + 5 = 13." }),
+    Object.assign({ tipo: "grafo", titulo: "🛠️ Na vida real: da Igreja até o Mercado", de: "Ig", para: "Fe", unidade: "minutos", descricao: "Grafo de lugares de Curionópolis (tempos inventados)" }, CURIO,
+      { enunciado: "<p>Depois da missa, a família quer ir ao <b>Mercado</b>. Começando pela <b>Igreja</b>, clique nos vértices pelo caminho mais curto. (Os tempos são inventados para o exercício.)</p>",
+        explicacao: "Igreja → Praça → Mercado = 2 + 4 = 6 minutos. Pela Rodoviária seriam 8 + 5 = 13." }),
     VIDA(
       ["Para montar o grafo de um lugar, o primeiro passo é…", ["Escolher os lugares (cada um vira um vértice)", "Medir os tempos", "Achar o caminho mais curto"], "1. escolher os lugares; 2. ver o que liga; 3. medir; 4. usar."],
       ["No grafo da cidade, o tempo de caminhada de uma rua vira o…", ["Peso", "Vértice", "Grau"], "O tempo ou a distância vira o <b>peso</b>."],

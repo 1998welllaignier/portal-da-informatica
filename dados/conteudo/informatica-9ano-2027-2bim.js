@@ -16,23 +16,23 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
    "linhas": [
     [
      "🦠 Missão 1 – Malwares: os programas do mal",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🎣 Missão 2 – Engenharia social, força bruta e DDoS",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔤 Missão 3 – Cifra de César: a mensagem secreta",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔐 Missão 4 – Criptografia hoje: chaves e HTTPS",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔑 Missão 5 – Senhas e armazenamento seguro",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🎮 Missão 6 – Projeto: programa por eventos",
@@ -40,11 +40,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     ],
     [
      "💰 Missão 7 – Extra: Ransomware e backup",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🕵️ Missão 8 – Extra: Esteganografia",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔁 Revisão para a prova",
@@ -342,7 +342,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Se cair num golpe</strong>, faça nesta ordem: 1) pare de responder ao golpista; 2) troque a senha da conta; 3) ative a <strong>verificação em duas etapas</strong> (além da senha, a conta passa a pedir um código no celular); 4) avise um adulto ou o responsável; 5) avise os seus contatos para não caírem também."
+     "h": "<strong>Se cair num golpe</strong>, faça nesta ordem: 1) pare de responder ao golpista e <strong>guarde as provas</strong> (tire um <strong>print</strong>, a foto da tela, da conversa); 2) avise um adulto ou o responsável; 3) troque a senha da conta; 4) ative a <strong>verificação em duas etapas</strong> (além da senha, a conta passa a pedir um código no celular); 5) avise os seus contatos para não caírem também."
     }
    ],
    "termos": [

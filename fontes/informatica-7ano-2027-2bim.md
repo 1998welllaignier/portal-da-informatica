@@ -338,9 +338,9 @@ Vamos transformar alguns lugares de **Curionópolis** num grafo. Os tempos são 
 | Aresta | Peso (minutos de caminhada) |
 | Escola – Praça | 6 |
 | Praça – Igreja | 2 |
-| Praça – Feira | 4 |
-| Escola – Feira | 9 |
-| Feira – Rodoviária | 5 |
+| Praça – Mercado | 4 |
+| Escola – Mercado | 9 |
+| Mercado – Rodoviária | 5 |
 | Igreja – Rodoviária | 8 |
 
 **Passo a passo para montar o grafo de qualquer lugar:**
@@ -350,7 +350,7 @@ Vamos transformar alguns lugares de **Curionópolis** num grafo. Os tempos são 
 | 3. Medir | O tempo ou a distância vira o peso |
 | 4. Usar | Achar caminhos e o caminho mais curto |
 
-**Exemplo:** da Escola até a Rodoviária, o caminho Escola → Praça → Feira → Rodoviária soma 6 + 4 + 5 = **15 minutos**. O caminho Escola → Feira → Rodoviária soma 9 + 5 = **14 minutos**: é o mais curto!
+**Exemplo:** da Escola até a Rodoviária, o caminho Escola → Praça → Mercado → Rodoviária soma 6 + 4 + 5 = **15 minutos**. O caminho Escola → Mercado → Rodoviária soma 9 + 5 = **14 minutos**: é o mais curto!
 ### 📖 O que significa?
 - **Mapa**: desenho de um lugar visto de cima, com ruas e pontos importantes.
 - **Modelo**: um jeito simplificado de representar algo real; o grafo é um modelo do mapa.
@@ -368,7 +368,7 @@ Vamos transformar alguns lugares de **Curionópolis** num grafo. Os tempos são 
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Num grafo da cidade, cada lugar vira um vértice.
 2. ( ) O grafo é um modelo simplificado do mapa.
-3. ( ) Escola → Praça → Feira → Rodoviária leva 15 minutos e Escola → Feira → Rodoviária leva 14 minutos; então o mais curto é o de 15 minutos.
+3. ( ) Escola → Praça → Mercado → Rodoviária leva 15 minutos e Escola → Mercado → Rodoviária leva 14 minutos; então o mais curto é o de 15 minutos.
 4. ( ) Cada rua entre dois lugares vira uma aresta.
 5. ( ) O peso pode ser o tempo de caminhada entre dois lugares.
 ### 🧠 Resumo da Aula

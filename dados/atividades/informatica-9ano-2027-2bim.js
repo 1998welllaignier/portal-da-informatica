@@ -113,9 +113,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     ],
     turbo: [
       { tipo: "ordenar", titulo: "🔴 Caí num golpe: o que fazer, em ordem?",
-        enunciado: "<p>Coloque as atitudes na ordem certa. A primeira é parar de responder ao golpista.</p>",
-        itens: ["Parar de responder ao golpista", "Trocar a senha da conta", "Ativar a verificação em duas etapas", "Avisar um adulto ou o responsável", "Avisar os contatos para não caírem também"],
-        explicacao: "Parar de responder → trocar a senha → ativar duas etapas → avisar um adulto → avisar os contatos." }
+        enunciado: "<p>Coloque as atitudes na ordem certa. A primeira é parar de responder ao golpista e guardar as provas. A resposta está no texto “Se cair num golpe”.</p>",
+        itens: ["Parar de responder ao golpista e guardar as provas (tirar print)", "Avisar um adulto ou o responsável", "Trocar a senha da conta", "Ativar a verificação em duas etapas", "Avisar os contatos para não caírem também"],
+        explicacao: "Parar de responder e guardar as provas (print) → avisar um adulto → trocar a senha → ativar duas etapas → avisar os contatos." }
     ],
     vf: [
       { v: true, why: "É a definição." },

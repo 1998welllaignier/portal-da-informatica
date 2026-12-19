@@ -22,7 +22,7 @@
     arestas: [["Po", "Pt", 1], ["Pt", "Ca", 1], ["Pt", "Bi", 2]]
   };
   const CURIO = {
-    vertices: [{ id: "Es", rot: "Escola", x: 70, y: 180 }, { id: "Pr", rot: "Praça", x: 260, y: 60 }, { id: "Fe", rot: "Feira", x: 260, y: 300 }, { id: "Ro", rot: "Rodoviária", x: 450, y: 300 }],
+    vertices: [{ id: "Es", rot: "Escola", x: 70, y: 180 }, { id: "Pr", rot: "Praça", x: 260, y: 60 }, { id: "Fe", rot: "Mercado", x: 260, y: 300 }, { id: "Ro", rot: "Rodoviária", x: 450, y: 300 }],
     arestas: [["Es", "Pr", 6], ["Es", "Fe", 9], ["Fe", "Ro", 5], ["Pr", "Fe", 4]]
   };
 
@@ -164,13 +164,13 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim-trilha", {
     pratica: [
       Object.assign({ tipo: "grafo_montar", titulo: "Ligue os lugares da cidade",
         enunciado: "<p>Siga a tabela de ligações.</p>",
-        descricao: "Grafo com Escola, Praça, Feira e Rodoviária",
-        explicacao: "Escola–Praça, Escola–Feira, Feira–Rodoviária e Praça–Feira." }, CURIO)
+        descricao: "Grafo com Escola, Praça, Mercado e Rodoviária",
+        explicacao: "Escola–Praça, Escola–Mercado, Mercado–Rodoviária e Praça–Mercado." }, CURIO)
     ],
     basico: [
       Object.assign({ tipo: "grafo", titulo: "Passo 1 · Da Escola até a Rodoviária", de: "Es", para: "Ro", unidade: "minutos",
         descricao: "Grafo da cidade",
-        explicacao: "Escola → Feira → Rodoviária = 9 + 5 = 14 minutos." }, CURIO),
+        explicacao: "Escola → Mercado → Rodoviária = 9 + 5 = 14 minutos." }, CURIO),
       { tipo: "ligar", titulo: "Passo 2 · Do mapa para o grafo",
         pares: [{ a: "Lugar", b: "Ponto" }, { a: "Rua", b: "Linha" }, { a: "Tempo", b: "Número" }],
         explicacao: "Lugar = ponto. Rua = linha. Tempo = número." },
@@ -254,7 +254,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim-trilha", {
    ============================================================ */
 (function () {
   const A = PORTAL.atividades["informatica-7ano-2027-2bim-trilha"]; if (!A) return;
-  const GANCHO = {"m1":{"html":"<p>🚌 O motorista do ônibus escolar tem um mapa com as paradas e as ruas entre elas, todo rabiscado. Ele quer passar o mapa para o computador.</p><p>🤔 Como desenhar esse mapa de um jeito que o computador entenda? E como saber qual parada tem <b>mais ruas</b> chegando?</p>"},"m2":{"html":"<p>🚑 A ambulância precisa chegar ao hospital o mais rápido possível. Existe uma rua que vai <b>direto</b> até lá, mas ela é longa e cheia de buracos.</p><p>🤔 O caminho com <b>menos ruas</b> é sempre o mais rápido? Como o aplicativo de mapa decide?</p>"},"m3":{"html":"<p>📱 A rede social mostrou para a Lara: “Pessoas que você talvez conheça: <b>Eva</b>”. A Lara nunca falou com a Eva!</p><p>🤔 Como a rede social escolheu a Eva? E aceitar qualquer sugestão é seguro?</p>"},"m4":{"html":"<p>📒 O Caio anotou os contatos da turma: os nomes numa folha, os telefones em outra e os aniversários numa terceira. Na hora de ligar para a Bia, se perdeu todo.</p><p>🤔 Qual seria o jeito certo de guardar esses dados? Uma lista, uma tabela ou um grafo?</p>"},"m5":{"html":"<p>🗺️ Um aluno novo chegou à escola e passou o recreio inteiro procurando a Sala de Informática. Chegou atrasado e com vergonha.</p><p>🤔 Como a turma poderia ajudar todo aluno novo? E por onde começa um projeto, para não virar bagunça?</p>"},"m6":{"html":"<p>📲 O jogo preferido do Davi pediu <b>atualização</b> de novo, pela terceira vez no mês!</p><p>🤔 Os criadores do jogo erraram tanto assim? Ou existe um <b>ciclo</b> de construir, testar e melhorar que nunca acaba?</p>"},"m7":{"html":"<p>🧳 Um visitante desceu na rodoviária de Curionópolis e perguntou: “Qual é o caminho mais rápido até a feira?”. Cada pessoa ensinou um caminho diferente!</p><p>🤔 Como transformar a cidade num grafo para responder sem dúvida?</p>"},"m8":{"html":"<p>🌽 Na fazenda, fizeram um <b>labirinto de milho</b> para as crianças. O Gui entrou, virou para um lado, virou para o outro… e caiu num beco sem saída três vezes!</p><p>🤔 Existe um jeito esperto de sair de qualquer labirinto? Como os computadores fazem isso?</p>"}};
+  const GANCHO = {"m1":{"html":"<p>🚌 O motorista do ônibus escolar tem um mapa com as paradas e as ruas entre elas, todo rabiscado. Ele quer passar o mapa para o computador.</p><p>🤔 Como desenhar esse mapa de um jeito que o computador entenda? E como saber qual parada tem <b>mais ruas</b> chegando?</p>"},"m2":{"html":"<p>🚑 A ambulância precisa chegar ao hospital o mais rápido possível. Existe uma rua que vai <b>direto</b> até lá, mas ela é longa e cheia de buracos.</p><p>🤔 O caminho com <b>menos ruas</b> é sempre o mais rápido? Como o aplicativo de mapa decide?</p>"},"m3":{"html":"<p>📱 A rede social mostrou para a Lara: “Pessoas que você talvez conheça: <b>Eva</b>”. A Lara nunca falou com a Eva!</p><p>🤔 Como a rede social escolheu a Eva? E aceitar qualquer sugestão é seguro?</p>"},"m4":{"html":"<p>📒 O Caio anotou os contatos da turma: os nomes numa folha, os telefones em outra e os aniversários numa terceira. Na hora de ligar para a Bia, se perdeu todo.</p><p>🤔 Qual seria o jeito certo de guardar esses dados? Uma lista, uma tabela ou um grafo?</p>"},"m5":{"html":"<p>🗺️ Um aluno novo chegou à escola e passou o recreio inteiro procurando a Sala de Informática. Chegou atrasado e com vergonha.</p><p>🤔 Como a turma poderia ajudar todo aluno novo? E por onde começa um projeto, para não virar bagunça?</p>"},"m6":{"html":"<p>📲 O jogo preferido do Davi pediu <b>atualização</b> de novo, pela terceira vez no mês!</p><p>🤔 Os criadores do jogo erraram tanto assim? Ou existe um <b>ciclo</b> de construir, testar e melhorar que nunca acaba?</p>"},"m7":{"html":"<p>🧳 Um visitante desceu na rodoviária de Curionópolis e perguntou: “Qual é o caminho mais rápido até o Mercado Municipal?”. Cada pessoa ensinou um caminho diferente!</p><p>🤔 Como transformar a cidade num grafo para responder sem dúvida?</p>"},"m8":{"html":"<p>🌽 Na fazenda, fizeram um <b>labirinto de milho</b> para as crianças. O Gui entrou, virou para um lado, virou para o outro… e caiu num beco sem saída três vezes!</p><p>🤔 Existe um jeito esperto de sair de qualquer labirinto? Como os computadores fazem isso?</p>"}};
   Object.keys(GANCHO).forEach(m => { A[m].gancho = GANCHO[m]; });
   const perg = (titulo, ...ps) => ({ tipo: "escolha", titulo, enunciado: "<p>Use o que você aprendeu hoje. Leia com calma. 😉</p>", perguntas: ps.map(x => ({ p: x[0], opcoes: x[1], certo: 0, why: x[2] })) });
   const VIDA = (...ps) => perg("🛠️ E na vida real?", ...ps);
@@ -317,11 +317,11 @@ PORTAL.registrarAtividades("informatica-7ano-2027-2bim-trilha", {
   A.m7.aplicar = [
     { tipo: "sim_grafo", titulo: "🛠️ Na vida real: da Escola à Rodoviária",
       enunciado: "<p>Saindo da <b>Escola</b>, clique nos lugares até a <b>Rodoviária</b>, pela <b>menor soma</b> (tempos de mentirinha).</p>",
-      vertices: { escola: { nome: "Escola", ic: "🏫", x: 45, y: 120 }, praca: { nome: "Praça", ic: "🌳", x: 200, y: 45 }, feira: { nome: "Feira", ic: "🧺", x: 200, y: 195 }, rodo: { nome: "Rodoviária", ic: "🚌", x: 360, y: 120 } },
+      vertices: { escola: { nome: "Escola", ic: "🏫", x: 45, y: 120 }, praca: { nome: "Praça", ic: "🌳", x: 200, y: 45 }, feira: { nome: "Mercado", ic: "🛒", x: 200, y: 195 }, rodo: { nome: "Rodoviária", ic: "🚌", x: 360, y: 120 } },
       arestas: [["escola", "praca", 6], ["escola", "feira", 9], ["feira", "rodo", 5], ["praca", "feira", 4]],
       inicio: "escola", fim: "rodo", menor: 14, solucao: ["escola", "feira", "rodo"], unidade: "min",
-      dicas: ["Some: pela Feira (9 + 5) e pela Praça e a Feira (6 + 4 + 5)."], explicacao: "Escola → Feira → Rodoviária = 9 + 5 = 14 minutos." },
-    VIDA(["Cada lugar da cidade, no grafo, é um…", ["Ponto (vértice)", "Peso"], "Cada lugar vira um <b>ponto</b>."], ["Escola → Feira → Rodoviária leva…", ["9 + 5 = 14 minutos", "6 minutos"], "Somando os pesos: 9 + 5 = <b>14</b>."])
+      dicas: ["Some: pelo Mercado (9 + 5) e pela Praça e o Mercado (6 + 4 + 5)."], explicacao: "Escola → Mercado → Rodoviária = 9 + 5 = 14 minutos." },
+    VIDA(["Cada lugar da cidade, no grafo, é um…", ["Ponto (vértice)", "Peso"], "Cada lugar vira um <b>ponto</b>."], ["Escola → Mercado → Rodoviária leva…", ["9 + 5 = 14 minutos", "6 minutos"], "Somando os pesos: 9 + 5 = <b>14</b>."])
   ];
   A.m8.aplicar = [
     { tipo: "robo", titulo: "🛠️ Na vida real: o labirinto de milho", icone: "🧒",

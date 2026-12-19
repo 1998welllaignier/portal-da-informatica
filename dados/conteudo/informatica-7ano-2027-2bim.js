@@ -984,15 +984,15 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
        "2"
       ],
       [
-       "Praça – Feira",
+       "Praça – Mercado",
        "4"
       ],
       [
-       "Escola – Feira",
+       "Escola – Mercado",
        "9"
       ],
       [
-       "Feira – Rodoviária",
+       "Mercado – Rodoviária",
        "5"
       ],
       [
@@ -1032,7 +1032,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Exemplo:</strong> da Escola até a Rodoviária, o caminho Escola → Praça → Feira → Rodoviária soma 6 + 4 + 5 = <strong>15 minutos</strong>. O caminho Escola → Feira → Rodoviária soma 9 + 5 = <strong>14 minutos</strong>: é o mais curto!"
+     "h": "<strong>Exemplo:</strong> da Escola até a Rodoviária, o caminho Escola → Praça → Mercado → Rodoviária soma 6 + 4 + 5 = <strong>15 minutos</strong>. O caminho Escola → Mercado → Rodoviária soma 9 + 5 = <strong>14 minutos</strong>: é o mais curto!"
     }
    ],
    "termos": [
@@ -1069,7 +1069,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
    "vf": [
     "Num grafo da cidade, cada lugar vira um vértice.",
     "O grafo é um modelo simplificado do mapa.",
-    "Escola → Praça → Feira → Rodoviária leva 15 minutos e Escola → Feira → Rodoviária leva 14 minutos; então o mais curto é o de 15 minutos.",
+    "Escola → Praça → Mercado → Rodoviária leva 15 minutos e Escola → Mercado → Rodoviária leva 14 minutos; então o mais curto é o de 15 minutos.",
     "Cada rua entre dois lugares vira uma aresta.",
     "O peso pode ser o tempo de caminhada entre dois lugares."
    ],

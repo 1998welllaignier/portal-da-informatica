@@ -62,7 +62,7 @@
         "DDoS não rouba dados: ele derruba o site com milhares de acessos."
       ],
       perguntas: [
-        { p: "Se eu cair num golpe, o que faço primeiro?", r: "Parar de responder, trocar a senha, ativar as duas etapas e avisar um adulto." },
+        { p: "Se eu cair num golpe, o que faço primeiro?", r: "Parar de responder e guardar as provas (print), avisar um adulto, trocar a senha, ativar as duas etapas e avisar os contatos." },
         { p: "Por que senha de 4 números é fraca?", r: "Porque só tem 10.000 combinações: um programa testa todas em pouco tempo." }
       ],
       curiosidade: "O “D” de DDoS quer dizer distribuído: o ataque vem de milhares de computadores ao mesmo tempo, muitas vezes infectados sem o dono saber."

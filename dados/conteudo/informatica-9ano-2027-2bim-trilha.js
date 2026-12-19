@@ -16,23 +16,23 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
    "linhas": [
     [
      "🦠 Missão 1 – Malwares: os programas do mal",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🎣 Missão 2 – Engenharia social, força bruta e DDoS",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔤 Missão 3 – Cifra de César: a mensagem secreta",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔐 Missão 4 – Criptografia hoje: chaves e HTTPS",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔑 Missão 5 – Senhas e armazenamento seguro",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🎮 Missão 6 – Projeto: programa por eventos",
@@ -40,11 +40,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
     ],
     [
      "💰 Missão 7 – Extra: Ransomware e backup",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🕵️ Missão 8 – Extra: Esteganografia",
-     "Computação e Sociedade"
+     "Mundo Digital"
     ],
     [
      "🔁 Revisão para a prova",

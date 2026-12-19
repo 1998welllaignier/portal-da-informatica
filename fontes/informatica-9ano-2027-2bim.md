@@ -25,14 +25,14 @@ Prof. Welington · @Welington Laignier
 ## 📘 Como usar esta apostila
 Bem-vindo ao 2º bimestre! O tema agora é **Segurança**: os programas que atacam o computador, os golpes, as mensagens secretas (criptografia), as senhas e um projeto de programa que reage a eventos. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
 | Missão | Tema |
-| 🦠 Missão 1 – Malwares: os programas do mal | Computação e Sociedade |
-| 🎣 Missão 2 – Engenharia social, força bruta e DDoS | Computação e Sociedade |
-| 🔤 Missão 3 – Cifra de César: a mensagem secreta | Computação e Sociedade |
-| 🔐 Missão 4 – Criptografia hoje: chaves e HTTPS | Computação e Sociedade |
-| 🔑 Missão 5 – Senhas e armazenamento seguro | Computação e Sociedade |
+| 🦠 Missão 1 – Malwares: os programas do mal | Mundo Digital |
+| 🎣 Missão 2 – Engenharia social, força bruta e DDoS | Mundo Digital |
+| 🔤 Missão 3 – Cifra de César: a mensagem secreta | Mundo Digital |
+| 🔐 Missão 4 – Criptografia hoje: chaves e HTTPS | Mundo Digital |
+| 🔑 Missão 5 – Senhas e armazenamento seguro | Mundo Digital |
 | 🎮 Missão 6 – Projeto: programa por eventos | Pensamento Computacional |
-| 💰 Missão 7 – Extra: Ransomware e backup | Computação e Sociedade |
-| 🕵️ Missão 8 – Extra: Esteganografia | Computação e Sociedade |
+| 💰 Missão 7 – Extra: Ransomware e backup | Mundo Digital |
+| 🕵️ Missão 8 – Extra: Esteganografia | Mundo Digital |
 | 🔁 Revisão para a prova | Todas as missões estudadas |
 
 **Cada missão tem 3 níveis:**
@@ -116,7 +116,7 @@ Nem todo ataque usa um programa. Às vezes o criminoso **engana a pessoa**.
 **Sinais de engenharia social e phishing:** **pressa** (“agora!”, “só hoje!”), **prêmio fácil**, pedido de **código, senha ou dinheiro**, número ou endereço **estranho**, erros de português.
 **Contra a força bruta:** uma senha de **4 números** tem só **10.000** combinações (de 0000 a 9999); um programa testa todas rapidinho. Senha **longa** e com **letras, números e símbolos** tem tantas combinações que levaria anos. Muitos sistemas também **bloqueiam** depois de várias tentativas erradas.
 **Regra de ouro:** banco, escola e empresas sérias **nunca** pedem senha ou código por mensagem. Na dúvida, **ligue para o número oficial** da pessoa ou da empresa.
-**Se cair num golpe**, faça nesta ordem: 1) pare de responder ao golpista; 2) troque a senha da conta; 3) ative a **verificação em duas etapas** (além da senha, a conta passa a pedir um código no celular); 4) avise um adulto ou o responsável; 5) avise os seus contatos para não caírem também.
+**Se cair num golpe**, faça nesta ordem: 1) pare de responder ao golpista e **guarde as provas** (tire um **print**, a foto da tela, da conversa); 2) avise um adulto ou o responsável; 3) troque a senha da conta; 4) ative a **verificação em duas etapas** (além da senha, a conta passa a pedir um código no celular); 5) avise os seus contatos para não caírem também.
 ### 📖 O que significa?
 - **Engenharia social**: enganar uma pessoa para ela entregar dados, senhas ou dinheiro.
 - **Phishing** (do inglês, parecido com *fishing*, “pescaria”): um tipo de engenharia social: golpe com mensagem ou site falso que serve de isca.
