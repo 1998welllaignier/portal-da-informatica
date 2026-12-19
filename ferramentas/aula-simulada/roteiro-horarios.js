@@ -61,7 +61,7 @@ const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
   const dHoje = ag.getDay(), fimH = (() => { const [h, m] = ini.split(":").map(Number), x = Math.min(23 * 60 + 59, h * 60 + m + 90); return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); })();
   await pr.evaluate(async ([h, d, i, f]) => { const H = window.PORTAL.horarios, ts = H.editaveis(h);
     Object.keys(ts).forEach(k => { if (ts[k].dia === d) ts[k].dia = d === 1 ? 2 : 1; }); delete ts["9B"]; ts["9A"] = { dia: d, ini: i, fim: f };
-    await H.salvar(h, ts, [1, 2, 3, 4, 5]); }, [hoje, dHoje, ini, fimH]);
+    await H.salvar(h, ts, d >= 1 && d <= 5 ? [1, 2, 3, 4, 5] : [1, 2, 3, 4, 5, d]); }, [hoje, dHoje, ini, fimH]); await pr.waitForTimeout(2000);   // espera a gravação chegar à nuvem antes de ler · sábado/domingo: o teste põe o dia de hoje na lista (o editor só oferece seg–sex)
   await T.semear({ "config/horarios": (await T.loja())["config/horarios"], "config/hoje_9A": { dia: "" }, "config/remarcadas": { itens: {} } });
   const p2 = await T.pagina(b, "prof"); await p2.goto(T.BASE + "/#/painel/turma/9A"); await p2.waitForTimeout(6000);
   R.perguntou = await p2.locator("#ini-sim").count();
