@@ -7,7 +7,7 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 
 📤 **Como postar (passo a passo):** `docs/COMO-POSTAR-NO-YOUTUBE.md`.
 
-## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; tudo solto numa pasta só + `POSTAR-TODOS.txt`; posta quando juntar 10 — regra em `docs/MAPA-DAS-CONVERSAS.md`)
+## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\FILA YOUTUBE`; tudo solto numa pasta só + `POSTAR-TODOS.txt`; posta quando o professor der o comando ("posta a fila") — regra em `docs/MAPA-DAS-CONVERSAS.md`)
 | Nº | Vídeo | Arquivo | Na fila desde |
 |---|---|---|---|
 | 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` (✅ versão corrigida de 19/12 já na pasta) | 19/12/2026 |
@@ -22,7 +22,7 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 | 10 | ⏳ ainda não chegou à 🏭 · 6º ano · 1º bim. 2027 · M1 Primeiros passos (3:34) · **substitui** o vídeo antigo do 6º M1 (refeito no modelo novo) | `10-6o-ano-M1-Primeiros-passos.mp4` (✅ versão com a VOZ NOVA v3, 20/12 tarde; a 1ª entrega tinha "mouse" e "Delete" mal pronunciados: use só a nova) | 20/12/2026 |
 | 11 | ✅ na pasta 20/12 11h58 · 6º ano · 1º bim. 2027 · M3 Hardware e software (3:46) · **substitui** o vídeo antigo do 6º M3 (refeito no modelo novo) | `11-6o-ano-M3-Hardware-e-software.mp4` | 20/12/2026 |
 | 12 | ✅ na pasta 20/12 13h15 · 7º ano · 1º bim. 2027 · M2 Listas no programa (3:14) · **substitui** o vídeo antigo do 7º M2 (`4Uu1LKUF-YY`, refeito no modelo novo) | `12-7o-ano-M2-Listas-no-programa.mp4` | 20/12/2026 |
-**Total: 11 prontos na 🎬; na pasta do PC: 10 (01–09 e 11). Só o 10 (6º M1) ainda precisa ser anexado na 🏭 Produção 2.0. Com 10 na pasta, a 🏭 posta o lote.**
+**Total: 11 prontos na 🎬; na pasta do PC: 10 (01–09 e 11). Só o 10 (6º M1) ainda precisa ser anexado na 🏭 Produção 2.0. A 🏭 posta o lote **só quando o professor mandar** ("posta a fila"), com todos revisados.**
 
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
