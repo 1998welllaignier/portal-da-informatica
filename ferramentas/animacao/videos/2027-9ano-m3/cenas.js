@@ -11,6 +11,8 @@ const JULIA9 = { camisa: "#0d9488", cabelo: "#3b2414", tipo: "longo", pele: "#c6
 const RAFA9 = { camisa: "#7c3aed", cabelo: "#1c1310", tipo: "curto", pele: "#f1c7a0", calca: "#334155" };
 const julia = (x, y, s, keys, t, passo) => pers(JULIA9, x, y, s, keys, t, { passo: passo || 0 });
 const rafa = (x, y, s, keys, t, passo) => pers(RAFA9, x, y, s, keys, t, { passo: passo || 0 });
+/** personagem virado para a esquerda (espelhado), para apontar para o que está à esquerda dele */
+const virado = (x, desenha) => { g.save(); g.translate(x, 0); g.scale(-1, 1); g.translate(-x, 0); desenha(); g.restore(); };
 function cartaoBranco(x, y, w, h, k, rot, dentro, cor) { adesivo(fora => { rr(-w / 2, -h / 2, w, h, 30); if (fora) return g.stroke(); g.fillStyle = cor || "#fff"; g.fill(); g.strokeStyle = NAVY; g.lineWidth = 5; g.stroke(); dentro(); }, x, y, 1, rot, k); }
 const emoji = (s, x, y, tam) => { g.font = `${tam}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, x, y); };
 const pisca = (t, a, b, dur) => seg(t, a - .1, a + .2) * (1 - seg(t, (b == null ? a + (dur || 1) : b), (b == null ? a + (dur || 1) : b) + .3));
@@ -179,6 +181,7 @@ CENAS[4] = { chip: "A MÁQUINA",
     fundoFabrica(t, cam);
     maquina(t, { R: seg(t, tRz - .1, tRz + .4), E: 0, D: 0, canoR: seg(t, tS - .1, tN + .4), canoE: 0, canoD: 0, rot: 1, cx: seg(t, tM + .2, tM + .8), obj: () => 0,
       luzP: id => id === "R" ? pisca(t, tEl, tS) : 0, luzCano: i => i === 0 ? pisca(t, tS, tN) : i === 1 ? pisca(t, tN, tN + .8) : 0 });
+    rafa(95, 790, .5, [[INI[4], "curiosa"], [tS - .05, "surpresa"], [tN + .3, "animada"]], t);
     // bolinha de teste: desce para o lado falado
     const kb = seg(t, tS - .1, tS + .6), kn = seg(t, tN - .1, tN + .6);
     if (kb > 0 && kb < 1) bolinha(lerp(960, 680, eio(kb)), lerp(300, 470, eio(kb)), t);
@@ -196,6 +199,7 @@ CENAS[5] = { chip: "LADO DO SIM",
     fundoFabrica(t, cam);
     maquina(t, { E: seg(t, tT - .2, tT + .3), D: 0, canoE: seg(t, tT, tTe), canoD: 0, obj: i => i === 0 ? seg(t, tMo - .05, tMo + .4) : i === 1 ? seg(t, tTe - .05, tTe + .4) : 0,
       luzP: id => id === "E" ? pisca(t, tT, tMo) : 0, luzC: i => i === 0 ? pisca(t, tMo, tTe) : i === 1 ? pisca(t, tTe, tTe + 1) : 0 });
+    rafa(130, 790, .5, [[INI[5], "foco"], [tMo - .05, "feliz"], [tTe - .05, "animada"]], t);
     tela();
   } };
 
@@ -208,6 +212,7 @@ CENAS[6] = { chip: "LADO DO NÃO",
     fundoFabrica(t, cam);
     maquina(t, { D: seg(t, tE - .3, tE + .2), canoD: seg(t, tE, tC), obj: i => i < 2 ? 1 : i === 2 ? seg(t, tL - .05, tL + .4) : seg(t, tC - .05, tC + .4),
       luzP: id => id === "D" ? pisca(t, tE, tL) : 0, luzC: i => i === 2 ? pisca(t, tL, tC) : i === 3 ? pisca(t, tC, tC + 1) : 0 });
+    virado(1860, () => julia(1860, 790, .5, [[INI[6], "explicando"], [tL - .05, "feliz"], [tC - .05, "animada"]], t));
     tela();
   } };
 
@@ -240,6 +245,7 @@ CENAS[8] = { chip: "AS CONTAS",
     maquina(t, { luzC: i => seg(t, tQ - .8 + i * .2, tQ - .7 + i * .2) * (1 - seg(t, tP - .3, tP)), luzP: id => pisca(t, tD, tPr + 1.5) * (id !== "D" ? 1 : .5) });
     // números nas caixinhas
     CX.forEach(([x], i) => { const k = seg(t, tQ - .8 + i * .2, tQ - .6 + i * .2) * (1 - seg(t, tP - .3, tP)); if (k > 0) { const z = back(k); g.save(); g.translate(x + 90, CY - 70); g.scale(z, z); g.fillStyle = "#f97316"; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fill(); txt(String(i + 1), 0, 2, 36, 900, "#fff"); g.restore(); } });
+    virado(1840, () => julia(1840, 790, .5, [[INI[8], "explicando"], [tQ - .05, "surpresa"], [tPr - .05, "orgulhosa"]], t));
     // régua dos andares
     const kr = seg(t, tD - .1, tD + .4); if (kr > 0) { g.save(); g.globalAlpha *= kr; [[PT.R[1], "1"], [PT.E[1], "2"]].forEach(([y, s]) => { g.fillStyle = "#1e293b"; g.strokeStyle = "#fff"; g.lineWidth = 4; g.beginPath(); g.arc(120, y, 44, 0, 7); g.fill(); g.stroke(); txt(s, 120, y + 3, 48, 900, YEL); }); g.strokeStyle = "#fff"; g.lineWidth = 6; g.beginPath(); g.moveTo(120, PT.R[1] + 44); g.lineTo(120, PT.E[1] - 44); g.stroke(); g.restore(); }
     tela();
