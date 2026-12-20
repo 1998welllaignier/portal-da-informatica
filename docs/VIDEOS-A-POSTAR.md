@@ -16,12 +16,12 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 | 04 | 9º ano · 1º bim. 2027 · M1 Grafos e o melhor caminho (4:13) | `04-9o-ano-M1-Grafos.mp4` | 19/12/2026 |
 | 05 | 9º ano · 1º bim. 2027 · M2 Árvores (3:37) | `05-9o-ano-M2-Arvores.mp4` | 19/12/2026 |
 | 06 | ✅ na pasta 20/12 11h20 · 9º ano · 1º bim. 2027 · M3 Árvores de decisão (4:04) | `06-9o-ano-M3-Arvores-de-decisao.mp4` (✅ versão de 20/12 ~02h40, com os 8 consertos do júri; a 1ª entrega, sem a fonte Poppins, NÃO vale: trocar na pasta) | 20/12/2026 |
-| 07 | ⏳ ainda não chegou à 🏭 · 7º ano · 3º bim. 2027 · M4 Golpes e phishing (3:50) · **substitui** o vídeo antigo do 7º 3º bim M4 (troca aprovada) | `07-7o-ano-3bim-M4-Golpes-e-phishing.mp4` | 20/12/2026 |
+| 07 | ✅ na pasta 20/12 11h25 · 7º ano · 3º bim. 2027 · M4 Golpes e phishing (3:50) · **substitui** o vídeo antigo do 7º 3º bim M4 (troca aprovada) | `07-7o-ano-3bim-M4-Golpes-e-phishing.mp4` | 20/12/2026 |
 | 08 | ⏳ ainda não chegou à 🏭 · 7º ano · 2º bim. 2027 · M7 Mapa de Curionópolis em grafo (2:48) | `08-7o-ano-2bim-M7-Mapa-em-grafo.mp4` | 20/12/2026 |
 | 09 | ⏳ ainda não chegou à 🏭 · 7º ano · 1º bim. 2027 · M1 Programar com blocos (3:58) · **substitui** o vídeo antigo do 7º M1 (refeito no modelo novo) | `09-7o-ano-M1-Programar-com-blocos.mp4` | 20/12/2026 |
 | 10 | ⏳ ainda não chegou à 🏭 · 6º ano · 1º bim. 2027 · M1 Primeiros passos (3:31) · **substitui** o vídeo antigo do 6º M1 (refeito no modelo novo) | `10-6o-ano-M1-Primeiros-passos.mp4` | 20/12/2026 |
 | 11 | ⏳ ainda não chegou à 🏭 · 6º ano · 1º bim. 2027 · M3 Hardware e software (3:46) · **substitui** o vídeo antigo do 6º M3 (refeito no modelo novo) | `11-6o-ano-M3-Hardware-e-software.mp4` | 20/12/2026 |
-**Total: 11 prontos na 🎬; na pasta do PC: 6 (01–06). Os 07–11 ainda precisam ser anexados na 🏭 Produção 2.0. Com 10 na pasta, a 🏭 posta o lote.**
+**Total: 11 prontos na 🎬; na pasta do PC: 7 (01–07). Os 08–11 ainda precisam ser anexados na 🏭 Produção 2.0. Com 10 na pasta, a 🏭 posta o lote.**
 
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
