@@ -31,7 +31,7 @@
     { id: "leitura", t: "📖 Pontos da leitura guiada", ajuda: "Vale na hora, até com a leitura aberta. A pergunta vale também no 🚂 Trem da Revisão e na ⚔️ Revanche. No 🌟 Modo Helena, acertar na 2ª tentativa vale metade.", itens: [
       ["lerPt", 10, "🎙️ Quem lê em voz alta", [[5, "+5"], [10, "+10"], [20, "+20"]]],
       ["pergPt", 5, "🤔 Acertar a pergunta", [[3, "+3"], [5, "+5"], [10, "+10"]]]] },
-    { id: "copa", t: "⚔️ Copa das turmas", ajuda: "As turmas da mesma série disputam pela <b>média de pontos por aluno presente</b> no placar da aula (a turma pequena não perde só por ter menos gente). Conta a aula depois do 🏁 Finalizar. Aparece no lobby do aluno e no projetor da praça.", itens: [
+    { id: "copa", t: "⚔️ Copa das turmas", ajuda: "As turmas da mesma série disputam pela <b>média de pontos por aluno presente</b> no placar da aula (a turma pequena não perde só por ter menos gente). Conta a aula depois do 🏁 Finalizar. Aparece no lobby do aluno e no projetor do servidor.", itens: [
       ["copa", true, "⚔️ Mostrar a copa", [[true, "Ligada"], [false, "Desligada"]]],
       ["copaJan", 4, "📅 Aulas que contam", [[1, "Só a última"], [4, "As últimas 4"], [99, "Todas"]]]] },
     { id: "vinheta", t: "🎬 Vinhetas de abertura", ajuda: "A vinheta que aparece em todas as telas antes do vídeo e da leitura. Desligada, o vídeo e a leitura começam direto. Durante a aula, o ⏭ Pular vinheta continua lá.", itens: [

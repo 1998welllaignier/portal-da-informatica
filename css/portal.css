@@ -4176,3 +4176,93 @@ button.dz-casa{cursor:pointer}button.dz-casa:hover,button.dz-casa:focus-visible{
   .pp-hr select { padding: 4px 3px; font-size: 15px; max-width: 6.6em; }
   .pp-hr td:first-child { white-space: nowrap; font-size: 15px; }
 }
+
+/* ============ 🎮 SERVIDOR DA TURMA (21/12/2026, pedido do professor: a "Praça das Mesas" virou "Servidor da turma",
+   com cara de lista de servidores de jogo online). Os jogos em si continuam num cartão claro. ============ */
+.pr-tela{background:radial-gradient(700px 360px at 90% 0%,rgba(13,148,136,.35),transparent 60%),radial-gradient(600px 380px at 0% 100%,rgba(124,58,237,.35),transparent 60%),#0b1120;color:#e2e8f0;border:0;box-shadow:0 24px 50px -24px rgba(2,6,23,.9)}
+.pr-tela::before{top:0;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:32px 32px}
+.pr-topo{background:linear-gradient(100deg,#0f766e,#4f46e5);box-shadow:0 8px 24px -10px rgba(79,70,229,.8)}
+.pr-aba{background:#1e293b;color:#cbd5e1;border:2px solid #334155;border-radius:14px}
+.pr-aba.on{background:#14b8a6;color:#04201d;border-color:#5eead4;transform:none;box-shadow:0 0 0 3px rgba(94,234,212,.25)}
+.pr-mesinhas,.pr-breve,.pr-banco{background:rgba(15,23,42,.85);border:2px solid #334155;border-radius:18px;color:#e2e8f0}
+.pr-filtros{color:#e2e8f0}
+.pr-chip{background:#1e293b;color:#e2e8f0;border:2px solid #334155}
+.pr-chip.on{background:#14b8a6;color:#04201d;border-color:#5eead4}
+.pr-mesa{background:#111827;border:2px solid #334155;border-radius:16px;box-shadow:inset 4px 0 0 #14b8a6,0 10px 22px -14px #000;color:#e2e8f0}
+.pr-mesa:hover,.pr-mesa:focus-visible{border-color:#5eead4;box-shadow:inset 4px 0 0 #14b8a6,0 0 0 3px rgba(94,234,212,.25),0 14px 28px -14px #000}
+.pr-mesa.on{outline:3px solid #a78bfa}
+.pr-tampo{background:transparent;border:0;color:#f8fafc}
+.pr-lug i{background:#1e293b;border:1.5px solid #475569;color:#e2e8f0}
+.pr-lug .vago{background:rgba(34,197,94,.15);border-color:#22c55e;color:#86efac}
+.pr-lug .ocup{background:#334155}
+.pr-escolha,.pr-col,.pr-mural,.pr-mtopo{background:#111827;border:2px solid #334155;box-shadow:0 10px 24px -14px #000;color:#e2e8f0}
+.pr-regras{color:#cbd5e1!important}.pr-bts small{color:#94a3b8}
+.pr-link{color:#5eead4}
+.pr-cl{color:#e2e8f0}.pr-cl.sel{border-color:#a78bfa;background:rgba(167,139,250,.15)}
+.pr-av{border-color:#475569;background:#1e293b}
+.pr-vazio{color:#94a3b8}
+.pr-fechada{background:rgba(245,158,11,.12);border:2px dashed #f59e0b;color:#fde68a}
+.pr-dnd{color:#e2e8f0;border-top-color:#334155}
+.pr-tela .pr-tab-mesa,.pr-tela .pr-partida>.painel{background:#fff;color:#1d1d3a;border-radius:16px}
+.pr-proj{background:radial-gradient(900px 420px at 90% 0%,rgba(13,148,136,.35),transparent 60%),radial-gradient(800px 460px at 0% 100%,rgba(124,58,237,.35),transparent 60%),#0b1120;color:#e2e8f0}
+.pr-proj .pr-vazio.pr-grande{background:#111827;border:2px solid #334155;color:#e2e8f0}
+.pr-proj .pr-mesa{background:#111827}
+/* 🎮 21/12/2026 (professor: "tudo preto?"): fundo do servidor escuro, mas as salas e os quadros claros, cada um com a sua cor */
+.pr-mesa{background:#fff;border:0;color:#14213d;box-shadow:inset 0 6px 0 var(--sc,#14b8a6),0 10px 22px -12px rgba(0,0,0,.7)}
+.pr-mesa:hover,.pr-mesa:focus-visible{box-shadow:inset 0 6px 0 var(--sc,#14b8a6),0 0 0 3px var(--sc,#14b8a6),0 16px 30px -14px rgba(0,0,0,.8)}
+.pr-mesa.on{outline:4px solid #fbbf24;outline-offset:3px}
+.pr-mesinhas .pr-mesa{--sc:#14b8a6}.pr-escolha~* .pr-mesa,.pr-grade.gm .pr-mesa{--sc:#7c5cf0}
+.pr-tampo{color:#14213d}
+.pr-lug i{background:#f1f5f9;border-color:#cbd5e1;color:#14213d}
+.pr-lug .vago{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.pr-lug .ocup{background:#e2e8f0}
+.pr-escolha,.pr-col,.pr-mural,.pr-mtopo{background:#fff;border:0;color:#14213d;box-shadow:inset 0 6px 0 #7c5cf0,0 10px 24px -14px rgba(0,0,0,.7)}
+.pr-col{box-shadow:inset 0 6px 0 #14b8a6,0 10px 24px -14px rgba(0,0,0,.7)}
+.pr-regras{color:#334155!important}.pr-bts small{color:#475569}
+.pr-link{color:#0f766e}
+.pr-cl{color:#14213d}.pr-cl.sel{border-color:#7c5cf0;background:#f5f3ff}
+.pr-av{border-color:#cbd5e1;background:#e0f2fe}
+.pr-col .pr-vazio,.pr-mural .pr-vazio,.pr-escolha .pr-vazio{color:#64748b}
+.pr-dnd{color:#14213d;border-top-color:#cbd5e1}
+.pr-fechada{background:#fff7e0;border:0;box-shadow:inset 5px 0 0 #f59e0b;color:#713f12}
+.pr-proj .pr-vazio.pr-grande{background:#fff;color:#14213d;border:0}
+.pr-proj .pr-mesa{background:#fff}
+
+/* ============ 🏠 PÁGINA INICIAL NOVA (21/12/2026, escolhida pelo professor: 🅰️ “jogo moderno”, com os Agregados por último).
+   Só com o visual novo (html.vn); desligado, volta a de 8 bits. Fonte: ferramentas/visual-novo/proposta-inicial-A.css ============ */
+html.vn .inicio-jogo { --pixel: "Space Grotesk", sans-serif; }
+html.vn .inicio-jogo :is(.pix, .pix-s) { box-shadow: none !important; }
+html.vn .ij-nuvem, html.vn .ij-morros, html.vn .ij-chao, html.vn .ij-cena > svg:not(.ij-morros), html.vn .ij-bandeira { display: none !important; }
+html.vn .ij-bloco:has(.ij-bandeira)::after { display: none; }
+html.vn .ij-cena { margin: 14px 0 0; padding: 44px 28px 40px; border-radius: 32px; background: radial-gradient(600px 300px at 85% 0%, rgba(232,85,63,.55), transparent 60%), radial-gradient(500px 320px at 5% 100%, rgba(13,148,136,.6), transparent 60%), linear-gradient(135deg, #1e1b4b, #312e81 55%, #4c1d95); box-shadow: 0 30px 60px -30px rgba(30,27,75,.8); }
+html.vn .ij-cena::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.6px); background-size: 26px 26px; pointer-events: none; }
+html.vn .ij-placa { background: transparent; padding: 0; }
+html.vn .ij-placa h1 { font: 700 clamp(34px, 5.4vw, 64px)/1.05 "Space Grotesk", sans-serif !important; color: #fff !important; text-shadow: none; letter-spacing: -.02em; }
+html.vn .ij-selo { font: 800 1rem "Nunito", sans-serif; background: #fbbf24; color: #422006; border-radius: 999px; padding: 6px 16px; }
+html.vn .ij-placa p { color: #e0e7ff; font-size: 1.1rem; }
+html.vn .ij-perg { font: 700 clamp(20px, 2.4vw, 28px) "Space Grotesk", sans-serif; text-shadow: none; margin-top: 34px; }
+html.vn .ij-mapa { margin: 26px auto 0; align-items: stretch; gap: 16px; }
+html.vn .ij-fase { margin-bottom: 0 !important; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c)); border-radius: 26px; padding: 22px 12px 18px; box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 55%, #000), 0 24px 40px -18px rgba(0,0,0,.6); transition: transform .25s cubic-bezier(.34,1.56,.64,1); color: #fff; }
+html.vn .ij-fase:hover { transform: translateY(-8px) rotate(-1deg); }
+html.vn .ij-bloco { width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.2); transition: none; }
+html.vn .ij-bloco::before { display: none; }
+html.vn .ij-fase:hover .ij-bloco { transform: none; }
+html.vn .ij-bloco > span { font: 700 58px/1 "Space Grotesk", sans-serif; text-shadow: 0 4px 0 rgba(0,0,0,.2); }
+html.vn .ij-rotulo { background: transparent; min-width: 0; margin-top: 12px; }
+html.vn .ij-rotulo b { font: 800 1.25rem "Space Grotesk", sans-serif; color: #fff; }
+html.vn .ij-rotulo small { color: rgba(255,255,255,.88); font-weight: 700; }
+html.vn .ij-mais { margin: 26px 0 10px; }
+html.vn .inicio-jogo .vc, html.vn .ij-material.card-material { border-radius: 24px !important; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn .inicio-jogo .vc { box-shadow: inset 0 7px 0 #e8553f, 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn .ij-material.card-material { background: #fff !important; box-shadow: inset 0 7px 0 #0d9488, 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn .inicio-jogo :is(.vc-txt h2, .ij-mat-tit) { font: 700 1.3rem "Space Grotesk", sans-serif !important; }
+html.vn .inicio-jogo :is(.vc-btn, .ij-btn) { font: 800 1rem "Nunito", sans-serif !important; border-radius: 14px !important; box-shadow: none !important; padding: 10px 18px; }
+html.vn .inicio-jogo .vc-mini { border-radius: 16px; box-shadow: none; }
+@media (max-width: 700px) { html.vn .ij-cena { padding: 30px 14px 24px; } html.vn .ij-mapa { grid-template-columns: 1fr 1fr !important; width: 100%; } html.vn .ij-fase { flex-direction: column !important; align-items: center !important; text-align: center; min-width: 0; } html.vn .ij-fase[data-k="★"] { grid-column: 1 / -1; } html.vn .ij-bloco { width: 76px; height: 76px; } html.vn .ij-rotulo { text-align: center !important; width: 100%; } html.vn .ij-bloco > span { font-size: 44px; } }
+html.vn .ij-fase[data-k="★"] { order: 9; }
+/* 🎮 21/12/2026: fundo do Servidor em degradê azul-marinho → verde-água (escolha do professor, opção 2) */
+.pr-tela,.pr-proj{background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(135deg,#0c2a4a 0%,#134e6f 50%,#0f766e 100%)}
+.pr-tela::before{display:none}
+.pr-mesinhas,.pr-breve,.pr-banco{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.pr-aba{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.pr-aba.on{background:#14b8a6;color:#04201d}

@@ -1,0 +1,30 @@
+/* MAQUETE A — página inicial "jogo moderno" */
+html.vn.cor .inicio-jogo { --pixel: "Space Grotesk", sans-serif; }
+html.vn.cor .inicio-jogo :is(.pix, .pix-s) { box-shadow: none !important; }
+html.vn.cor .ij-nuvem, html.vn.cor .ij-morros, html.vn.cor .ij-chao, html.vn.cor .ij-cena > svg:not(.ij-morros), html.vn.cor .ij-bandeira { display: none !important; }
+html.vn.cor .ij-bloco:has(.ij-bandeira)::after { display: none; }
+html.vn.cor .ij-cena { margin: 14px 0 0; padding: 44px 28px 40px; border-radius: 32px; background: radial-gradient(600px 300px at 85% 0%, rgba(232,85,63,.55), transparent 60%), radial-gradient(500px 320px at 5% 100%, rgba(13,148,136,.6), transparent 60%), linear-gradient(135deg, #1e1b4b, #312e81 55%, #4c1d95); box-shadow: 0 30px 60px -30px rgba(30,27,75,.8); }
+html.vn.cor .ij-cena::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.6px); background-size: 26px 26px; pointer-events: none; }
+html.vn.cor .ij-placa { background: transparent; padding: 0; }
+html.vn.cor .ij-placa h1 { font: 700 clamp(34px, 5.4vw, 64px)/1.05 "Space Grotesk", sans-serif !important; color: #fff !important; text-shadow: none; letter-spacing: -.02em; }
+html.vn.cor .ij-selo { font: 800 1rem "Nunito", sans-serif; background: #fbbf24; color: #422006; border-radius: 999px; padding: 6px 16px; }
+html.vn.cor .ij-placa p { color: #e0e7ff; font-size: 1.1rem; }
+html.vn.cor .ij-perg { font: 700 clamp(20px, 2.4vw, 28px) "Space Grotesk", sans-serif; text-shadow: none; margin-top: 34px; }
+html.vn.cor .ij-mapa { margin: 26px auto 0; align-items: stretch; gap: 16px; }
+html.vn.cor .ij-fase { margin-bottom: 0 !important; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c)); border-radius: 26px; padding: 22px 12px 18px; box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 55%, #000), 0 24px 40px -18px rgba(0,0,0,.6); transition: transform .25s cubic-bezier(.34,1.56,.64,1); color: #fff; }
+html.vn.cor .ij-fase:hover { transform: translateY(-8px) rotate(-1deg); }
+html.vn.cor .ij-bloco { width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.2); transition: none; }
+html.vn.cor .ij-bloco::before { display: none; }
+html.vn.cor .ij-fase:hover .ij-bloco { transform: none; }
+html.vn.cor .ij-bloco > span { font: 700 58px/1 "Space Grotesk", sans-serif; text-shadow: 0 4px 0 rgba(0,0,0,.2); }
+html.vn.cor .ij-rotulo { background: transparent; min-width: 0; margin-top: 12px; }
+html.vn.cor .ij-rotulo b { font: 800 1.25rem "Space Grotesk", sans-serif; color: #fff; }
+html.vn.cor .ij-rotulo small { color: rgba(255,255,255,.88); font-weight: 700; }
+html.vn.cor .ij-mais { margin: 26px 0 10px; }
+html.vn.cor .inicio-jogo .vc, html.vn.cor .ij-material.card-material { border-radius: 24px !important; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .inicio-jogo .vc { box-shadow: inset 0 7px 0 #e8553f, 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .ij-material.card-material { background: #fff !important; box-shadow: inset 0 7px 0 #0d9488, 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .inicio-jogo :is(.vc-txt h2, .ij-mat-tit) { font: 700 1.3rem "Space Grotesk", sans-serif !important; }
+html.vn.cor .inicio-jogo :is(.vc-btn, .ij-btn) { font: 800 1rem "Nunito", sans-serif !important; border-radius: 14px !important; box-shadow: none !important; padding: 10px 18px; }
+html.vn.cor .inicio-jogo .vc-mini { border-radius: 16px; box-shadow: none; }
+@media (max-width: 700px) { html.vn.cor .ij-cena { padding: 30px 14px 24px; } html.vn.cor .ij-mapa { grid-template-columns: 1fr 1fr !important; width: 100%; } html.vn.cor .ij-fase { flex-direction: column !important; align-items: center !important; text-align: center; min-width: 0; } html.vn.cor .ij-fase:first-child { grid-column: 1 / -1; } html.vn.cor .ij-bloco { width: 76px; height: 76px; } html.vn.cor .ij-rotulo { text-align: center !important; width: 100%; } html.vn.cor .ij-bloco > span { font-size: 44px; } }

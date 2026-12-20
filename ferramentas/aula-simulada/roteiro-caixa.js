@@ -2,6 +2,7 @@
    calculadora, conversor (1 GB ≈ 1000 MB), dicionário, rascunho; some na sala de espera e nos jogos; na prova só se o
    professor ligar, e sem o dicionário. */
 const { chromium } = require("playwright"); const T = require("./turma.js");
+const abrirCaixa = async a => { const t = a.locator(".trilho .tr-cab"); if (await t.count() && await t.isVisible()) return t.click(); return a.locator(".cx-bt").click(); };   // 🧰 21/12/2026: no visual novo a caixa abre pela barrinha de vidro
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   const d = T.hoje(), aid = "informatica-6ano-4bim";
   await T.semear({ "config/hoje_9A": { dia: "" } });
@@ -10,7 +11,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   R.botaoNaMissao = await a.locator(".cx-bt").count();
   R.avisoComOK = await a.locator(".cx-balao .cx-bl-ok").count(); await a.locator(".cx-balao .cx-bl-ok").click().catch(() => {}); R.avisoSumiuNoOK = await a.locator(".cx-balao").count() === 0;
   await a.reload(); await a.waitForTimeout(2500); await T.fecharJanelas(a); R.avisoNaoVoltaNoMesmoDia = await a.locator(".cx-balao").count() === 0;
-  await a.locator(".cx-bt").click(); await a.waitForTimeout(300);
+  await abrirCaixa(a); await a.waitForTimeout(300);
   R.caixaAberta = await a.locator(".cx-caixa").count(); R.maozinhaDeArrastar = await a.locator(".cx-mao").count() + " mão, balão: " + await a.locator(".cx-mao-balao").count();
   await a.locator(".cx-mao-balao .cx-bl-ok").click().catch(() => {}); R.maoSumiuNoOK = await a.locator(".cx-mao").count() === 0;
   R.temFundoEscuro = await a.evaluate(() => !!document.querySelector("dialog[open]"));
@@ -27,7 +28,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   await a.locator('[data-a="conv"]').click(); await a.locator("#cx-cv-n").fill("10"); await a.locator("#cx-cv-u").selectOption("GB"); await a.waitForTimeout(200);
   R.conv_10GB = (await a.locator(".cx-cv-res").innerText()).replace(/\s+/g, " ").slice(0, 160);
   await a.locator('[data-a="dic"]').click(); R.dicionario_termos = await a.locator(".cx-dic details").count();
-  await a.locator('[data-a="rasc"]').click(); await a.locator("#cx-r").fill("1000 ÷ 5 = 200"); await a.locator(".cx-x").click(); await a.locator(".cx-bt").click(); await a.locator('[data-a="rasc"]').click().catch(() => {});
+  await a.locator('[data-a="rasc"]').click(); await a.locator("#cx-r").fill("1000 ÷ 5 = 200"); await a.locator(".cx-x").click(); await abrirCaixa(a); await a.locator('[data-a="rasc"]').click().catch(() => {});
   R.rascunhoGuardado = await a.locator("#cx-r").inputValue();
   await a.locator(".cx-x").click();
   await a.evaluate(() => location.hash = "#/jogos"); await a.waitForTimeout(1500); R.botaoNosJogos = await a.locator(".cx-bt").count();
@@ -42,7 +43,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
     if (!/prova/.test(p.url())) { await p.evaluate(() => location.hash = "#/prova"); await p.waitForTimeout(2500); }
     await p.locator("button", { hasText: /Começar|Iniciar|começar/ }).first().click().catch(() => {}); await p.waitForTimeout(2500);
     R["prova_" + (ferr ? "com" : "sem") + "_caixa"] = { url: p.url().split("#")[1], botao: await p.locator(".cx-bt").count() };
-    if (ferr && await p.locator(".cx-bt").count()) { await p.locator(".cx-bt").click(); R.prova_com_caixa.abas = (await p.locator(".cx-abas").innerText()).replace(/\s+/g, " "); }
+    if (ferr && await p.locator(".cx-bt").count()) { await abrirCaixa(p); R.prova_com_caixa.abas = (await p.locator(".cx-abas").innerText()).replace(/\s+/g, " "); }
     R["erros_prova_" + ferr] = p.erros;
   }
   console.log(R); console.log("erros", a.erros); await b.close(); })();

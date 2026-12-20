@@ -540,3 +540,112 @@ html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab button { color
 html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel { border: 0 !important; padding-top: 24px !important; box-shadow: inset 0 7px 0 var(--pc, #0d9488), 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
 html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel:nth-of-type(3n+2) { --pc: #7c5cf0; }
 html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel:nth-of-type(3n) { --pc: #e8553f; }
+
+/* ============================================================
+   ✨ Etapas 2, 4 e 6 do plano (21/12/2026, aprovadas pelo professor): telas do aluno (entrar, apostilas, missão, sala de espera),
+   painel (chamada e tabelas) e moldura dos 25 jogos. Fontes: ferramentas/visual-novo/proposta-etapa2.css, -etapa4.css, -etapa6.css.
+   ============================================================ */
+/* ENTRAR: três passos numerados, cada um num bloco com a sua cor */
+html.vn .form-id { background: #fff !important; border: 0 !important; padding: 18px !important; display: grid; gap: 14px; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn .form-id fieldset { --pc: #0d9488; border: 0; margin: 0; padding: 16px 16px 14px; border-radius: 18px; background: color-mix(in srgb, var(--pc) 10%, #fff); box-shadow: inset 6px 0 0 var(--pc); }
+html.vn .form-id fieldset:nth-of-type(2) { --pc: #7c5cf0; }
+html.vn .form-id fieldset:nth-of-type(3) { --pc: #e8553f; }
+html.vn .form-id legend { float: left; width: 100%; margin-bottom: 10px; font: 700 1.15rem "Space Grotesk", sans-serif; color: var(--pc); }
+html.vn .form-id legend + * { clear: both; }
+html.vn .form-id .opt-turma span { border: 2px solid color-mix(in srgb, var(--pc) 45%, #fff) !important; background: #fff !important; border-radius: 14px !important; font-weight: 800; min-height: 54px; box-shadow: 0 3px 0 color-mix(in srgb, var(--pc) 35%, #fff); transition: transform .15s; }
+html.vn .form-id .opt-turma:hover span { transform: translateY(-2px); }
+html.vn .form-id .opt-turma input:checked + span { background: var(--pc) !important; color: #fff !important; border-color: var(--pc) !important; box-shadow: 0 4px 0 color-mix(in srgb, var(--pc) 60%, #000); }
+html.vn .form-id .opt-turma input:checked + span small { color: #fff !important; }
+html.vn .form-id .in-codigo { font: 700 2rem "Space Grotesk", monospace !important; letter-spacing: .5em; text-align: center; border: 2.5px solid var(--pc) !important; border-radius: 14px !important; background: #fff !important; }
+html.vn .form-id .btn-grande { background: linear-gradient(100deg, #e8553f, #f97316) !important; color: #fff !important; font-size: 1.25rem !important; padding: 14px 34px !important; border-radius: 16px !important; box-shadow: 0 5px 0 #9a3412 !important; }
+
+/* MINHAS APOSTILAS: a apostila do bimestre vira o cartão grande, com “Abrir” */
+html.vn .grid-cards { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; }
+html.vn .grid-cards .card-apostila:first-child { grid-column: 1 / -1; position: relative; padding-bottom: 22px !important; }
+html.vn .grid-cards .card-apostila:first-child .ca-un { font-size: 1rem; padding: 18px 22px 14px; margin: 0 -18px 10px; }
+html.vn .grid-cards .card-apostila:first-child > :is(b, strong, h3, .ca-tit) { font-size: 1.5rem !important; }
+html.vn .grid-cards .card-apostila:first-child::after { content: "Abrir ▶"; position: absolute; right: 22px; bottom: 20px; background: #4f46e5; color: #fff; font: 800 1.05rem "Nunito", sans-serif; padding: 10px 20px; border-radius: 14px; box-shadow: 0 4px 0 #312e81; }
+
+/* MISSÃO: cada atividade com a cabeça na cor do nível; trilha num bloco escuro */
+html.vn .atv { --nc: #64748b; padding-top: 0 !important; overflow: hidden; border: 0 !important; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn .atv.nivel-basico { --nc: #16a34a; } html.vn .atv.nivel-desafio { --nc: #d97706; } html.vn .atv.nivel-turbo { --nc: #dc2626; }
+html.vn .atv:is(.nivel-treino, .nivel-revisao) { --nc: #7c5cf0; }
+html.vn .atv > .atv-cab { margin: 0 -20px 14px !important; padding: 14px 20px !important; background: var(--nc); }
+html.vn .atv > .atv-cab :is(h2, .atv-corr, span) { color: #fff !important; }
+html.vn .atv > .atv-cab .atv-nivel { background: rgba(255,255,255,.22) !important; color: #fff !important; }
+html.vn .nivel-info { border: 0 !important; border-radius: 16px !important; background: #fff !important; box-shadow: inset 6px 0 0 var(--c3), 0 10px 22px -16px rgba(15,27,51,.5) !important; }
+html.vn .objetivo { background: #0f766e !important; color: #fff !important; border: 0 !important; border-radius: 16px !important; }
+html.vn .objetivo * { color: #fff !important; }
+html.vn .mis-nav { background: #14213d !important; color: #fff !important; box-shadow: 0 16px 30px -18px rgba(15,27,51,.7) !important; border: 0 !important; }
+html.vn .mis-nav :is(a, span, b, small, .mn-rot, .mn-tit, .mn-xp, .xp-cab) { color: #e2e8f0 !important; }
+html.vn .mis-nav .pilula { background: #fff !important; }
+html.vn .mis-nav a.atual, html.vn .mis-nav a.atual * { color: #14213d !important; font-weight: 800; }
+html.vn .mis-nav .mn-tit { background: rgba(255,255,255,.1) !important; color: #fff !important; border-color: rgba(255,255,255,.2) !important; }
+
+/* SALA DE ESPERA: a arena e os 4 cartões com cor forte de novo */
+html.vn .es-arena { background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.25), transparent 60%), linear-gradient(150deg, #0f766e 0%, #4f46e5 55%, #db2777 100%) !important; }
+html.vn .es-titulo { background: #fff !important; color: #14213d !important; }
+html.vn .es-lobby .es-card { border: 0 !important; color: #fff !important; }
+html.vn .es-lobby .es-card * { color: #fff !important; }
+html.vn .es-lobby .es-card.c-jogos { background: linear-gradient(160deg, #e8553f, #f97316) !important; box-shadow: 0 5px 0 #9a3412 !important; }
+html.vn .es-lobby .es-card:nth-of-type(2) { background: linear-gradient(160deg, #0284c7, #2563eb) !important; box-shadow: 0 5px 0 #1e3a8a !important; }
+html.vn .es-lobby .es-card.c-sabia { background: linear-gradient(160deg, #d97706, #f59e0b) !important; box-shadow: 0 5px 0 #92400e !important; }
+html.vn .es-lobby .es-card.c-praca { background: linear-gradient(160deg, #7c3aed, #a855f7) !important; box-shadow: 0 5px 0 #4c1d95 !important; }
+html.vn .es-lobby .es-card .es-vale { background: #fff !important; color: #14213d !important; }
+html.vn .es-arena :is(.es-sub, .es-status) { color: #fff !important; }
+html.vn .es-arena .es-status { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.4) !important; }
+
+/* Chamada: P, F e J grandes, cada um com a sua cor; contadores em pílulas coloridas; linhas listradas */
+html.vn .pp-cham li:nth-child(even) { background: #f3f6fb; }
+html.vn .pp-cham li { padding: 10px 12px !important; }
+html.vn .pp-cham .nm { font-weight: 800; color: #14213d; }
+html.vn .pp-cham .seg { background: transparent !important; gap: 6px !important; }
+html.vn .pp-cham .seg button { min-width: 52px !important; min-height: 44px; font: 800 1.1rem "Space Grotesk", sans-serif !important; border: 2.5px solid var(--bc) !important; color: var(--bc) !important; background: #fff !important; border-radius: 14px !important; }
+html.vn .pp-cham .seg button[data-v="P"] { --bc: #16a34a; } html.vn .pp-cham .seg button[data-v="F"] { --bc: #dc2626; } html.vn .pp-cham .seg button[data-v="J"] { --bc: #d97706; }
+html.vn .pp-cham .seg button[aria-pressed="true"] { background: var(--bc) !important; color: #fff !important; box-shadow: 0 3px 0 color-mix(in srgb, var(--bc) 60%, #000) !important; }
+html.vn .pp-cont { display: flex; gap: 8px; flex-wrap: wrap; }
+html.vn .pp-cont span { background: #14213d; padding: 6px 14px; border-radius: 999px; font-weight: 800; color: #fff; }
+html.vn .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(1) { background: #16a34a; } html.vn .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(2) { background: #dc2626; } html.vn .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(3) { background: #d97706; }
+/* Tabelas (turma, frequência, boletim): cabeçalho azul-marinho, listras mais visíveis */
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) th { background: #14213d !important; color: #fff !important; }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) tbody tr:nth-child(even) td { background: #eef3f9 !important; }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) td:first-child { font-weight: 800; color: #14213d; }
+/* Abas de dentro (Chamada, Frequência, Boletim…): a escolhida em bloco cheio */
+html.vn .painel-prof .pp-sub button.on, html.vn .painel-prof [role="tab"][aria-selected="true"] { background: #0d9488 !important; color: #fff !important; }
+
+html.vn .jg-topo { background: #14213d; color: #fff; padding: 10px 14px; border-radius: 16px 16px 0 0; box-shadow: inset 0 -4px 0 #e8553f; }
+html.vn .jg-topo h3 { color: #fff !important; font-size: 1.25rem; }
+html.vn .jg-topo .jg-rec { background: #fbbf24; color: #422006 !important; padding: 5px 12px; border-radius: 999px; font-weight: 800; }
+html.vn .jg-topo .jg-rec * { color: #422006 !important; }
+html.vn .jg-topo :is(button, .btn) { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.6) !important; border-radius: 999px !important; }
+html.vn .jg-area { margin-top: 0 !important; background: #fff; border-radius: 0 0 18px 18px; padding: 14px; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 18px 34px -18px rgba(15,27,51,.6); }
+
+
+/* ============================================================
+   🎨 MARCA DO PROFESSOR (21/12/2026): azul-marinho → verde-água em todo bloco escuro (“gosto bastante, seria algo bem pessoal”).
+   Regra: onde se clica, claro; onde é fundo, escuro. Degradê: #0c2a4a → #134e6f → #0f766e.
+   ============================================================ */
+html.vn { --marca: linear-gradient(135deg, #0c2a4a 0%, #134e6f 50%, #0f766e 100%); --marca-h: linear-gradient(90deg, #0c2a4a 0%, #134e6f 50%, #0f766e 100%); }
+html.vn .topbar { background: var(--marca-h) !important; }
+html.vn .sec-tit { background: var(--marca-h) !important; }
+html.vn .capa { background: var(--marca) !important; }
+html.vn .bt-hoje { background: var(--marca) !important; box-shadow: 0 6px 0 #082036, 0 20px 36px -18px rgba(12,42,74,.8) !important; }
+html.vn .bt-hoje .ir { color: #0c2a4a !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status { background: var(--marca) !important; }
+html.vn .mis-nav { background: linear-gradient(180deg, #0c2a4a 0%, #134e6f 55%, #0f766e 100%) !important; }
+html.vn .jg-topo { background: var(--marca-h); }
+html.vn .es-arena { background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.18), transparent 60%), var(--marca) !important; }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) th { background: #0c2a4a !important; }
+html.vn .ij-cena { background: radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.6px) 0 0/26px 26px, var(--marca) !important; }
+html.vn .ij-cena::before { display: none; }
+html.vn .grid-cards .card-apostila:first-child .ca-un { background: var(--marca-h) !important; }
+html.vn .grid-cards .card-apostila:first-child::after { background: #0f766e; box-shadow: 0 4px 0 #0c2a4a; }
+
+/* 🧰 21/12/2026 (professor: “tem 2 caixas de ferramenta?”): a barrinha de vidro É a caixa de ferramentas; a aba laranja só aparece
+   quando a barrinha não cabe (tela baixa) ou com o aviso do dia preso a ela. As regras da aula continuam: a barrinha só existe onde a 🧰 existe. */
+html.vn body.vn-trilho .cx-bt { display: none !important; }
+html.vn .trilho .tr-cab { display: flex !important; } html.vn .trilho hr { display: block !important; border: 0; border-top: 1.5px solid rgba(15,27,51,.12); margin: 6px 2px; }
+html.vn .trilho .tr-seta { top: 18px; }
+html.vn body.vn-trilho .trilho { top: 50%; bottom: auto; transform: translateY(-50%); }
+html.vn .trilho { background: rgba(255,255,255,.72); border-color: rgba(255,255,255,.9); box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(12,42,74,.12), 0 18px 38px -14px rgba(12,42,74,.55); }
+@media (max-height: 700px) { html.vn body.vn-trilho .cx-bt { display: flex !important; } }

@@ -326,7 +326,7 @@
             <button type="button" class="es-card c-jogos" data-op="jogos"><span class="es-card-ic">🎮</span><b>Jogos de aquecimento</b><small><i class="es-vale">+${ponto()} por acerto</i> sem limite!</small></button>
             <button type="button" class="es-card c-espiar" data-op="espiar"><span class="es-card-ic">👀</span><b>Espiar a missão</b><small>o que vamos aprender</small></button>
             <button type="button" class="es-card c-sabia" data-op="sabia"><span class="es-card-ic">💡</span><b>Você sabia?</b><small>curiosidades de informática</small></button>
-            <button type="button" class="es-card c-praca" data-op="praca" hidden><span class="es-card-ic">🎲</span><b>Praça das Mesas</b><small>jogue com os colegas · <i class="es-vale">vale pontos</i></small></button>
+            <button type="button" class="es-card c-praca" data-op="praca" hidden><span class="es-card-ic">🎮</span><b>Servidor da turma</b><small>jogue com os colegas · <i class="es-vale">vale pontos</i></small></button>
           </div>
         </div>
         <div class="es-bloco es-turma"><span class="es-selo roxo">Turma</span><span class="es-turma-n">esperando os colegas…</span><div class="es-colegas"></div>
@@ -543,13 +543,13 @@
     const abertas = new Set();
     const gav = (g, titulo, resumo, corpo) => `<details class="es-gav" data-g="${g}"${abertas.has(g) ? " open" : ""}><summary>${titulo} <small>${resumo}</small></summary><div class="es-gav-in">${corpo}</div></details>`;
     const gavetasLobby = () => !carteiro ? "" : gav("interacoes", "🎉 Interações entre os alunos", salaLiga ? "ligadas · figurinhas, toca aqui e jogos com colegas" : "🔕 desligadas",
-        `<p class="ajuda">Desligue para pausar na hora tudo o que aparece na tela dos colegas (figurinhas, toca aqui, desafios e as mesas da praça).</p><button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>`)
+        `<p class="ajuda">Desligue para pausar na hora tudo o que aparece na tela dos colegas (figurinhas, toca aqui, desafios e as salas do servidor).</p><button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>`)
       + gav("lobby", "🎮 Lobby vivo", geral.lobbyVivo !== false ? `ligado · meta ${metaDe().join("/")} · ${DANCAS[dancaDe()].replace("🕺 Comemorar: ", "comemorar ")}` : "desligado",
         `<p class="ajuda">Figurinhas, 🙌 toca aqui, ⚡ desafio relâmpago, 🕺 comemorar e 🎯 meta da turma na sala de espera.</p><p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-lobby-vivo" title="Etapa 1 do lobby: figurinhas, toca aqui, comemorar, entrada em campo, desafio relâmpago e meta da turma">${geral.lobbyVivo !== false ? "🎮 Lobby vivo: ligado" : "🎮 Lobby vivo: desligado"}</button>${geral.lobbyVivo !== false ? `<button type="button" class="btn btn-sec btn-peq es-meta-tg" title="Pontos por aluno para cada medalha da meta da turma (mínimo de 120 no 1º degrau)">🎯 Meta: ${metaDe().join("/")} por aluno</button><button type="button" class="btn btn-sec btn-peq es-danca-tg" title="Quando o aluno pode fazer o boneco dançar na tela da turma (o limite de vezes é o do 🛡️ Anti-bagunça). Só na vitória = depois de vencer um desafio, trocar um toca aqui ou a turma bater uma medalha.">${DANCAS[dancaDe()]}</button>` : ""}</p>${geral.lobbyVivo !== false ? P.ajustes.grupo("lobby") : ""}`);
     // 🎲 Praça das Mesas: os controles (config/geral.praca; vale para todas as turmas) — ⭐ = o padrão já escolhido
     const pracaCfg = () => P.juntos ? P.juntos.cfgPraca(geral.praca) : {};
     const OPC = [
-      ["liga", "🎲 Praça das Mesas", [[true, "Ligada"], [false, "Desligada"]]],
+      ["liga", "🎮 Servidor da turma", [[true, "Ligada"], [false, "Desligada"]]],
       ["onde", "📍 Quem pode jogar", [["ambos", "Sala de espera + quem terminou o Básico"], ["espera", "Só a sala de espera"], ["jogos", "Só quem terminou o Básico"]]],
       ["tempo", "⏱️ Tempo de cada vez", [[15, "15 s"], [20, "20 s"], [30, "30 s"], [45, "45 s"]]],
       ["pts", "⭐ Pontos (venceu · empate · jogou até o fim)", [["532", "5 · 3 · 2"], ["1053", "10 · 5 · 3"], ["0", "Só diversão (0)"]]],
@@ -561,12 +561,12 @@
       ["coopRev", "🏃 Revezamento do teclado", [["facil", "Fácil: 3 min, acento não conta"], ["normal", "Normal: 2 min, com acento"], ["dificil", "Difícil: 90 s, com acento"]]],
       ["coopPix", "🎨 Pixel art em dupla", [["facil", "Fácil: 3 min"], ["normal", "Normal: 2 min"], ["dificil", "Difícil: 90 s"]]],
       // 🪑🪑 Mesa grande (09/12/2026)
-      ["domCompra", "🪑🪑 Dominó (mesa grande)", [["com", "Com compra do monte (2 ou 3 jogadores)"], ["sem", "Sem compra: quem não tem peça passa"]]],
+      ["domCompra", "🛡️ Dominó (squad)", [["com", "Com compra do monte (2 ou 3 jogadores)"], ["sem", "Sem compra: quem não tem peça passa"]]],
       ["ludoPeoes", "🎲 Ludo: peões de cada um", [[2, "2 (partida mais curta)"], [3, "3"], [4, "4 (clássico)"]]],
       ["ludoSai", "🎲 Ludo: sai da casinha com", [["16", "1 ou 6"], ["6", "Só o 6 (clássico)"]]],
       ["ludoTempo", "🎲 Ludo: a partida acaba em", [[6, "6 min"], [8, "8 min"], [12, "12 min"], [0, "Sem limite (só quando alguém chegar)"]]],
       // 🎪 coreto (10/12/2026): jogos da turma toda
-      ["crConta", "🎪 Coreto: contagem da sala", [[20, "20 s"], [30, "30 s"], [45, "45 s"]]],
+      ["crConta", "🎉 Evento: contagem da sala", [[20, "20 s"], [30, "30 s"], [45, "45 s"]]],
       ["crQuiz", "🧠 Quiz da turma", [["curto", "5 perguntas"], ["normal", "8 perguntas"], ["longo", "10 perguntas"]]],
       ["crTempo", "🧠 Quiz: tempo de cada pergunta", [[15, "15 s"], [20, "20 s"], [30, "30 s"]]],
       ["crForca", "🤖 Forca do robô", [["1", "1 palavra"], ["2", "2 palavras"], ["3", "3 palavras"]]],
@@ -578,11 +578,11 @@
       ["crDesT", "✏️ Desenhe: tempo para desenhar e adivinhar", [[45, "45 s"], [60, "60 s"], [90, "90 s"]]],
       ["crTorM", "✊ Torneio: cada partida", [["3", "Melhor de 3"], ["1", "Quem vencer a 1ª jogada"]]],
       ["crTorT", "✊ Torneio: tempo para escolher", [[10, "10 s"], [15, "15 s"], [20, "20 s"]]],
-      ["surpresa", "🎁 Parceiro surpresa (nas Mesinhas)", [[true, "Ligado: +1 ⭐ extra para cada um"], [false, "Desligado"]]],
+      ["surpresa", "🎁 Parceiro surpresa (no Duo)", [[true, "Ligado: +1 ⭐ extra para cada um"], [false, "Desligado"]]],
       ["crChefe", "👾 Chefão da turma: perguntas", [["curto", "6 perguntas"], ["normal", "8 perguntas"], ["longo", "10 perguntas"]]],
       ["crMural", "🖼️ Mural de pixels: tempo", [["2", "2 min"], ["3", "3 min"], ["4", "4 min"]]],
       ["crChefeF", "👾 Chefão: vida do Rei Vírus", [["facil", "Fácil (a turma acerta 45%)"], ["normal", "Normal (60%)"], ["dificil", "Difícil (75%)"]]],
-      ["gAuto", "🪑🪑 Mesa grande começa sozinha", [[30, "30 s depois de ter 2"], [45, "45 s depois de ter 2"], [90, "90 s depois de ter 2"]]],
+      ["gAuto", "🛡️ Squad começa sozinho", [[30, "30 s depois de ter 2"], [45, "45 s depois de ter 2"], [90, "90 s depois de ter 2"]]],
       ["calma", "🛡️ Anti-bagunça", [["calmo", "Mais calmo"], ["normal", "Normal"], ["solto", "Mais solto"]]],
       ["proj", "🏆 Vitórias no projetor", [["todos", "Todos, do 1º ao último"], ["top3", "Só os 3 primeiros"], ["esconder", "Esconder"]]],
       ["tutorial", "❓ Tutorial dos jogos", [["auto", "Abre sozinho na 1ª vez"], ["botao", "Só no botão ❓"]]],
@@ -590,19 +590,19 @@
     const gavetasPraca = () => { if (!carteiro || !P.juntos || !P.praca) return ""; const c = pracaCfg(), pd = P.juntos.CFG_PADRAO, M = P.praca.MESAS;
       const linha = ([k, rot, ops]) => `<div class="es-pc-lin"><span>${rot}</span>${ops.map(([v, n]) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-pc="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`).join("")}</div>`;
       const nAt = carteiro.mesas().filter(m => !m.fim).length;
-      return gav("praca", "🎲 Praça das Mesas", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
-          `<p class="ajuda">Jogos com os colegas (mesas de dupla, a 🪑🪑 mesa grande, de 2 a 4, com o 🀫 dominó e o 🎲 ludo, e o 🎪 coreto, da turma toda, com o 🧠 quiz da turma, a 🤖 forca do robô, o 🛑 stop, o ✏️ desenhe e adivinhe, o ✊ torneio de pedra, papel e tesoura, o 👾 chefão da turma e o 🖼️ mural de pixels). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da mesa e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
-          <div class="es-pc-lin"><span>🎲 Mesas abertas</span>${M.concat(P.praca.GRUPOS || []).map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
-        + gav("mesas", "📡 Mesas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
+      return gav("praca", "🎮 Servidor da turma", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
+          `<p class="ajuda">Jogos com os colegas (salas de dupla no 👥 Duo, o 🛡️ squad, de 2 a 4, com o 🀫 dominó e o 🎲 ludo, e o 🎉 evento, da turma toda, com o 🧠 quiz da turma, a 🤖 forca do robô, o 🛑 stop, o ✏️ desenhe e adivinhe, o ✊ torneio de pedra, papel e tesoura, o 👾 chefão da turma e o 🖼️ mural de pixels). ⭐ = padrão. Tudo fica salvo e vale para todas as turmas. 🛡️ Anti-bagunça: <b>mais calmo</b> = o chamado some em 20 s, 2 chamados por minuto, 1 “agora não” já bloqueia, 2 vezes perdidas tiram da sala e 2 partidas cheias com o mesmo colega; <b>normal</b> = 30 s, 3, 2, 3 e 3; <b>mais solto</b> = 45 s, 5, 3, 4 e 5. 🤝 Nos jogos de fazer <b>juntos</b> (mensagem secreta, quiz da dupla, revezamento e pixel art), os dois ganham os mesmos pontos: missão cumprida = os de vitória; metade = os de empate; senão, os de “jogou até o fim”.</p>${linha(OPC[0])}${linha(OPC[1])}
+          <div class="es-pc-lin"><span>🎮 Salas abertas</span>${M.concat(P.praca.GRUPOS || []).map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" data-pj="${x.id}">${x.ic} ${esc(x.nome)}</button>`).join("")}</div>${OPC.slice(2).map(linha).join("")}`)
+        + gav("mesas", "📡 Salas jogando agora", `<b class="es-mesas-n">${nAt}</b> · encerrar · fila · projetor`, `<div class="es-mesas-in"></div>`); };
     const pintarMesas = () => { const b = box.querySelector(".es-mesas-in"); if (!b || !carteiro) return; const ms = carteiro.mesas(), at = ms.filter(m => !m.fim), M = (P.praca && P.praca.MESAS) || [];
       const n = box.querySelector(".es-mesas-n"); if (n) n.textContent = at.length;
       const k = JSON.stringify(at.map(m => [m.id, m.vez, m.rod, (m.tab || []).join(""), m.nav, m.fase, m.r, m.i, m.est, m.ok, m.v])); if (b.dataset.k === k && b.innerHTML) return; b.dataset.k = k;
       const MG = (P.praca && P.praca.GRUPOS) || [];   // 🪑🪑 mesas grandes (Etapa 4): os nomes de todos, separados por ·
-      b.innerHTML = `<p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-proj-praca">📽️ Abrir a praça no projetor</button>${at.length ? `<button type="button" class="btn btn-sec btn-peq es-enc-todas">⏹ Encerrar todas</button>` : ""}</p>
-        ${at.length ? `<div class="es-mesas-l">${at.map(m => m.grupo ? `<div><b>${((MG.find(x => x.id === m.jogo) || {}).icTx || "")} ${(m.ns || []).map(esc).join(" · ")}</b><br><small>${esc((MG.find(x => x.id === m.jogo) || {}).nome || "")} (mesa grande) · ${(P.mesasGrupo || {})[m.jogo] ? P.mesasGrupo[m.jogo].estado(m) : ""}</small><br><button type="button" class="btn btn-sec btn-peq" data-enc="${esc(m.id)}">⏹ Encerrar</button></div>` : `<div><b>${(M.find(x => x.id === m.jogo) || {}).ic || ""} ${esc(m.na)} × ${esc(m.nb)}</b><br><small>${esc((M.find(x => x.id === m.jogo) || {}).nome || "")} · ${(P.mesasJogos || {})[m.jogo] ? P.mesasJogos[m.jogo].estado(m) + (m.vez ? " · " : "") : ""}${m.jogo === "ppt" ? "rodada " + m.rod : !m.vez ? "" : "vez de " + esc(m.vez === m.a ? m.na : m.nb)}</small><br><button type="button" class="btn btn-sec btn-peq" data-enc="${esc(m.id)}">⏹ Encerrar</button></div>`).join("")}</div>` : `<p class="ajuda">Nenhuma mesa jogando agora.</p>`}
-        <p class="ajuda">⏹ Encerrar dá os pontos de "jogou até o fim" para os dois. 🏁 Na largada, as mesas da sala de espera acabam sozinhas. A praça só funciona com este painel aberto na aba Aula.</p>`;
+      b.innerHTML = `<p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-proj-praca">📽️ Abrir o servidor no projetor</button>${at.length ? `<button type="button" class="btn btn-sec btn-peq es-enc-todas">⏹ Encerrar todas</button>` : ""}</p>
+        ${at.length ? `<div class="es-mesas-l">${at.map(m => m.grupo ? `<div><b>${((MG.find(x => x.id === m.jogo) || {}).icTx || "")} ${(m.ns || []).map(esc).join(" · ")}</b><br><small>${esc((MG.find(x => x.id === m.jogo) || {}).nome || "")} (squad) · ${(P.mesasGrupo || {})[m.jogo] ? P.mesasGrupo[m.jogo].estado(m) : ""}</small><br><button type="button" class="btn btn-sec btn-peq" data-enc="${esc(m.id)}">⏹ Encerrar</button></div>` : `<div><b>${(M.find(x => x.id === m.jogo) || {}).ic || ""} ${esc(m.na)} × ${esc(m.nb)}</b><br><small>${esc((M.find(x => x.id === m.jogo) || {}).nome || "")} · ${(P.mesasJogos || {})[m.jogo] ? P.mesasJogos[m.jogo].estado(m) + (m.vez ? " · " : "") : ""}${m.jogo === "ppt" ? "rodada " + m.rod : !m.vez ? "" : "vez de " + esc(m.vez === m.a ? m.na : m.nb)}</small><br><button type="button" class="btn btn-sec btn-peq" data-enc="${esc(m.id)}">⏹ Encerrar</button></div>`).join("")}</div>` : `<p class="ajuda">Nenhuma sala jogando agora.</p>`}
+        <p class="ajuda">⏹ Encerrar dá os pontos de "jogou até o fim" para os dois. 🏁 Na largada, as salas abertas na sala de espera acabam sozinhas. O servidor só funciona com este painel aberto na aba Aula.</p>`;
       b.querySelector(".es-proj-praca").onclick = () => window.open("#/painel/pracatela/" + t.id, "pracatela-" + t.id, "popup,width=1280,height=720");
-      const et = b.querySelector(".es-enc-todas"); if (et) et.onclick = () => { et.disabled = true; carteiro.encerrar().then(() => { P.toast && P.toast("⏹ Todas as mesas encerradas (+ pontos de participação)"); pintarMesas(); }); };
+      const et = b.querySelector(".es-enc-todas"); if (et) et.onclick = () => { et.disabled = true; carteiro.encerrar().then(() => { P.toast && P.toast("⏹ Todas as salas encerradas (+ pontos de participação)"); pintarMesas(); }); };
       b.querySelectorAll("[data-enc]").forEach(x => x.onclick = () => { x.disabled = true; carteiro.encerrar(x.dataset.enc).then(() => pintarMesas()); }); };
     // 📢 gaveta do aviso da semana (faixa no lobby + vídeo do aviso antes do vídeo da aula)
     const gavetaAviso = () => { if (!P.avisoSemana) return ""; const c = P.avisoSemana.cfg(geral.aviso), vale = P.avisoSemana.vale(c), tocou = P.avisoSemana.tocado(h), pd = P.avisoSemana.PADRAO;
@@ -623,7 +623,7 @@
     const ligarGavetas = () => {
       box.querySelectorAll(".es-gav").forEach(d => { if (abertas.has(d.dataset.g)) d.open = true; d.addEventListener("toggle", () => { if (d.open) abertas.add(d.dataset.g); else abertas.delete(d.dataset.g); if (d.open && d.dataset.g === "mesas") pintarMesas(); }); });
       box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const k = b.dataset.pc, v = JSON.parse(b.dataset.v); b.disabled = true;
-        salvarPraca({ [k]: v }).then(() => P.toast && P.toast("🎲 Praça das Mesas: " + (OPC.find(o => o[0] === k) || [])[1] + " → " + b.textContent.replace(" ⭐", ""))); });
+        salvarPraca({ [k]: v }).then(() => P.toast && P.toast("🎮 Servidor da turma: " + (OPC.find(o => o[0] === k) || [])[1] + " → " + b.textContent.replace(" ⭐", ""))); });
       box.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { b.disabled = true; salvarAviso({ [b.dataset.av]: JSON.parse(b.dataset.v) }).then(() => P.toast && P.toast("📢 Aviso da semana: salvo")); });
       const avO = box.querySelector(".es-av-outros"); if (avO) avO.onclick = () => P.avisosAlunos && P.avisosAlunos(t, alunos.filter(a => a.turma === t.id));   // 📣 P16 (04/12/2026)
       const avS = box.querySelector(".es-av-salvar"); if (avS) avS.onclick = () => { const m = {}; box.querySelectorAll(".es-av-in").forEach(i => { m[i.dataset.k] = i.value.trim(); });
@@ -648,7 +648,7 @@
       const blocoFora = () => (P.foraAula && P.foraAula.ids(t.id).size ? P.foraAula.bloco(t.id) : "") + btVis();
       // 🎟️ aluno de outra turma (qualquer série) entra nesta aula, só hoje (04/12/2026, P1)
       const btVis = () => P.visitante && P.visitante.liga() ? `<p class="es-vis"><button type="button" class="btn btn-sec btn-peq" data-vis-abrir>🎟️ Chegou aluno de outra turma</button></p>` : "";
-      if (!h.espera) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🎲 <b>Praça das Mesas · ${esc(rotulo)}</b></p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
+      if (!h.espera) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🎮 <b>Servidor da turma · ${esc(rotulo)}</b></p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
       if (h.largadaEm) { box.className = "painel es-prof dada"; box.innerHTML = `<p>🏁 <b>Largada dada às ${fmt(h.largadaEm)}.</b> As tarefas estão abertas para a turma.</p>${blocoFora()}${gavetasPraca()}`; ligarGavetas(); return; }
       const ent = new Set(prog.filter(p => p.tipo === "entrada" && p.dias && p.dias[d]).map(p => p.alunoId));
       const pe = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === d) pe[p.alunoId] = Math.min(TETO, p.pontos || 0) + Math.min(20, p.avatarBonus || 0); });
@@ -668,7 +668,7 @@
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
         ${btVis()}${P.foraAula && (tirados.size || tirar) ? P.foraAula.bloco(t.id) : ""}
         ${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
-          return `${gavetaAviso()}${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>🌳 Jogos de sozinho (Banquinho): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
+          return `${gavetaAviso()}${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>👤 Jogos de sozinho (Solo): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
             <p class="ajuda">Pontos, quantos jogos por dia e 🙈 esconder um jogo: <a href="#/painel/ajustes">⚙️ Configurar › 🎛️ Ajustes da aula</a>.</p><p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
             <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>${gavetasPraca()}`; })()}
         <div class="es-prof-acao">${P.aulaAoVivo ? `${(geral.statusAula || {}).repetidos === true ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : `<button type="button" class="btn btn-grande es-aovivo" data-m="palco" data-fh="aovivo" title="Vídeo, leitura e largada ficam lá dentro">🎤 Abrir a Aula ao vivo</button>`}` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>

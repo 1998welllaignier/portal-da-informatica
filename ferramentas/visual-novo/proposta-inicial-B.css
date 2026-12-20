@@ -1,0 +1,28 @@
+/* MAQUETE B — página inicial "portal limpo" */
+html.vn.cor .inicio-jogo :is(.pix, .pix-s) { box-shadow: none !important; }
+html.vn.cor .ij-nuvem, html.vn.cor .ij-morros, html.vn.cor .ij-chao, html.vn.cor .ij-cena > svg:not(.ij-morros), html.vn.cor .ij-bandeira { display: none !important; }
+html.vn.cor .ij-bloco:has(.ij-bandeira)::after { display: none; }
+html.vn.cor .ij-cena { margin: 14px 0 0; padding: 36px 30px 34px; border-radius: 28px; background: #fff; box-shadow: inset 0 8px 0 #0d9488, 0 2px 0 rgba(15,27,51,.1), 0 20px 40px -22px rgba(15,27,51,.55); }
+html.vn.cor .ij-placa { background: transparent; padding: 0; margin: 0; text-align: left; }
+html.vn.cor .ij-placa h1 { font: 700 clamp(32px, 4.6vw, 54px)/1.05 "Space Grotesk", sans-serif !important; color: #14213d !important; text-shadow: none; }
+html.vn.cor .ij-selo { font: 800 1rem "Nunito", sans-serif; background: #0d9488; color: #fff; border-radius: 999px; padding: 6px 16px; }
+html.vn.cor .ij-placa p { margin-left: 0; color: #3d4a66; font-size: 1.1rem; }
+html.vn.cor .ij-perg { text-align: left; display: inline-flex; background: #14213d; color: #fff; font: 700 1.2rem "Space Grotesk", sans-serif; text-shadow: none; padding: 9px 20px 9px 16px; border-radius: 12px 999px 999px 12px; margin-top: 28px; }
+html.vn.cor .ij-mapa { margin: 18px 0 0; max-width: none; align-items: stretch; gap: 14px; }
+html.vn.cor .ij-fase { margin-bottom: 0 !important; flex-direction: row; align-items: center; gap: 12px; background: #fff; border-radius: 20px; padding: 14px; box-shadow: inset 0 6px 0 var(--c), 0 0 0 1.5px rgba(15,27,51,.1), 0 14px 26px -16px rgba(15,27,51,.5); transition: transform .2s; }
+html.vn.cor .ij-fase:hover { transform: translateY(-4px); }
+html.vn.cor .ij-bloco { flex: none; width: 62px; height: 62px; border-radius: 18px; transition: none; }
+html.vn.cor .ij-bloco::before { display: none; }
+html.vn.cor .ij-fase:hover .ij-bloco { transform: none; }
+html.vn.cor .ij-bloco > span { font: 700 34px/1 "Space Grotesk", sans-serif; text-shadow: none; }
+html.vn.cor .ij-rotulo { background: transparent; margin: 0; min-width: 0; text-align: left; }
+html.vn.cor .ij-rotulo b { font: 800 1.15rem "Space Grotesk", sans-serif; color: #14213d; line-height: 1.2; }
+html.vn.cor .ij-mais { margin: 22px 0 10px; }
+html.vn.cor .inicio-jogo .vc, html.vn.cor .ij-material.card-material { border-radius: 24px !important; background: #fff !important; }
+html.vn.cor .inicio-jogo .vc { box-shadow: inset 0 7px 0 #e8553f, 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .ij-material.card-material { box-shadow: inset 0 7px 0 #7c5cf0, 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .inicio-jogo :is(.vc-txt h2, .ij-mat-tit) { font: 700 1.3rem "Space Grotesk", sans-serif !important; }
+html.vn.cor .inicio-jogo :is(.vc-btn, .ij-btn) { font: 800 1rem "Nunito", sans-serif !important; border-radius: 14px !important; box-shadow: none !important; padding: 10px 18px; }
+html.vn.cor .inicio-jogo .vc-mini { border-radius: 16px; box-shadow: none; }
+@media (max-width: 900px) { html.vn.cor .ij-mapa { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { html.vn.cor .ij-mapa { grid-template-columns: 1fr; } }

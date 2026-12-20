@@ -1563,7 +1563,7 @@
     if (nuvem && P.praca && P.juntos && jogosLiberadoPeloFim(s) && await aulaAgora(s)) {
       const c = P.juntos.cfgPraca(await P.nuvem.db().collection("config").doc("geral").get().then(x => x.exists && x.data().praca).catch(() => null));
       if (c.liga && c.onde !== "espera" && box.isConnected) {
-        box.insertAdjacentHTML("beforebegin", `<button type="button" class="jogos5-cta jogos5-praca" id="cta-praca"><span class="jogos5-ic">🎲</span><span><b>Praça das Mesas</b><small>Jogue com os colegas que também terminaram o Básico. Vale pontos no placar!</small></span><span class="jogos5-ir">Sentar ▶</span></button><div class="jogos5-praca-box"></div>`);
+        box.insertAdjacentHTML("beforebegin", `<button type="button" class="jogos5-cta jogos5-praca" id="cta-praca"><span class="jogos5-ic">🎮</span><span><b>Servidor da turma</b><small>Jogue com os colegas que também terminaram o Básico. Vale pontos no placar!</small></span><span class="jogos5-ir">Entrar ▶</span></button><div class="jogos5-praca-box"></div>`);
         const cta = document.getElementById("cta-praca"), pb = document.querySelector(".jogos5-praca-box"), hoje = P.nuvem.hoje();
         const ganhar = n => refs.forEach((r, i) => r.get().then(x => { const d0 = x.exists ? x.data() : {};
           return r.set(Object.assign({ tipo: "espera", alunoId: ids[i], turma: s.turma, dia: hoje, atualizado: Date.now() }, d0.dia === hoje ? { pontos: P.nuvem.FV ? P.nuvem.FV.increment(n) : (d0.pontos || 0) + n } : { pontos: n }), { merge: true }); }).catch(() => {}));

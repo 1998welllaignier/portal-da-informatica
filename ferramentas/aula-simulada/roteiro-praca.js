@@ -11,7 +11,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500);
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i)); await espera(4000);
   const [a0, a1, a2] = al, nome = i => T.ALUNOS[i].nome.split(" ")[0];
-  conf(await a0.locator(".c-praca:not([hidden])").count() === 1, "sala de espera: cartão 🎲 Praça das Mesas aparece (ligada no painel)");
+  conf(await a0.locator(".c-praca:not([hidden])").count() === 1 && /Servidor da turma/.test(await a0.locator(".c-praca").innerText()), "sala de espera: cartão 🎮 Servidor da turma aparece (ligada no painel)");
   // painel: gavetas
   conf(await prof.locator('.es-gav[data-g="praca"]').count() === 1 && await prof.locator('.es-gav[data-g="mesas"]').count() === 1 && await prof.locator('.es-gav[data-g="lobby"]').count() === 1, "painel: controles em gavetas (🎉, 🎮, 🌳, 🎲, 📡)");
   conf(await prof.locator('.es-gav[open]').count() === 0, "gavetas começam fechadas");
@@ -20,7 +20,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   // abre a praça nos 3
   for (const p of al) { await p.locator(".c-praca").click(); await espera(300); }
   await espera(5000);
-  conf(await a0.locator(".pr-aba").count() === 4 && /Mesinhas/.test(await a0.locator(".pr-aba.on").innerText()), "praça: 4 abas (🌳 🪑 🪑🪑 🎪), começa nas Mesinhas");
+  conf(await a0.locator(".pr-aba").count() === 4 && /Duo/.test(await a0.locator(".pr-aba.on").innerText()) && /SERVIDOR DA TURMA/.test(await a0.locator(".pr-topo").innerText()), "servidor: título SERVIDOR DA TURMA e 4 abas (👤 Solo, 👥 Duo, 🛡️ Squad, 🎉 Evento), começa no Duo");
   conf(await a0.locator(".pr-mesa").count() === 10, "10 mesas: velha, Lig 4, pedra-papel-tesoura, memória, damas, batalha naval e os 4 de fazer juntos (09/12/2026)");
   conf(await a0.locator(".pr-cl").count() === 2, "lista: os 2 colegas na praça");
   await a0.screenshot({ path: "/tmp/praca-mesinhas.png" });
@@ -77,7 +77,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   conf(await a2.locator('.pr-col4[data-c="3"] i').nth(5).getAttribute("class").then(c => /f\d/.test(c)), "Lig 4: a ficha cai até o fundo da coluna, nas duas telas");
   // projetor
   const proj = await prof.context().newPage(); await proj.goto(T.BASE + "/#/painel/pracatela/9A"); await espera(8000);
-  conf(await proj.locator(".pr-proj-mesas .pr-mesa").count() >= 1 && /Vitórias de hoje/i.test(await proj.locator(".pr-proj-vit").innerText()), "📽️ projetor: mesas ao vivo + vitórias de hoje");
+  conf(await proj.locator(".pr-proj-mesas .pr-mesa").count() >= 1 && /Vitórias de hoje/i.test(await proj.locator(".pr-proj-vit").innerText()) && /SERVIDOR DA TURMA/.test(await proj.locator(".pr-topo").innerText()), "📽️ projetor: SERVIDOR DA TURMA, salas ao vivo + vitórias de hoje");
   conf((await proj.locator(".pr-proj-vit li").count()) >= 2, "projetor: vitórias de todos (do 1º ao último), não só os 3 primeiros");
   await proj.screenshot({ path: "/tmp/praca-projetor.png" });
   // painel: encerrar a mesa
