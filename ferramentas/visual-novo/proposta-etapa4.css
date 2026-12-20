@@ -1,0 +1,18 @@
+/* PROPOSTA etapa 4 (painel: diário, turma, tabelas) — html.vn.cor */
+/* Chamada: P, F e J grandes, cada um com a sua cor; contadores em pílulas coloridas; linhas listradas */
+html.vn.cor .pp-cham li:nth-child(even) { background: #f3f6fb; }
+html.vn.cor .pp-cham li { padding: 10px 12px !important; }
+html.vn.cor .pp-cham .nm { font-weight: 800; color: #14213d; }
+html.vn.cor .pp-cham .seg { background: transparent !important; gap: 6px !important; }
+html.vn.cor .pp-cham .seg button { min-width: 52px !important; min-height: 44px; font: 800 1.1rem "Space Grotesk", sans-serif !important; border: 2.5px solid var(--bc) !important; color: var(--bc) !important; background: #fff !important; border-radius: 14px !important; }
+html.vn.cor .pp-cham .seg button[data-v="P"] { --bc: #16a34a; } html.vn.cor .pp-cham .seg button[data-v="F"] { --bc: #dc2626; } html.vn.cor .pp-cham .seg button[data-v="J"] { --bc: #d97706; }
+html.vn.cor .pp-cham .seg button[aria-pressed="true"] { background: var(--bc) !important; color: #fff !important; box-shadow: 0 3px 0 color-mix(in srgb, var(--bc) 60%, #000) !important; }
+html.vn.cor .pp-cont { display: flex; gap: 8px; flex-wrap: wrap; }
+html.vn.cor .pp-cont span { background: #14213d; padding: 6px 14px; border-radius: 999px; font-weight: 800; color: #fff; }
+html.vn.cor .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(1) { background: #16a34a; } html.vn.cor .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(2) { background: #dc2626; } html.vn.cor .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(3) { background: #d97706; }
+/* Tabelas (turma, frequência, boletim): cabeçalho azul-marinho, listras mais visíveis */
+html.vn.cor :is(.pp-tabela, .pp-freq, .pp-bol) th { background: #14213d !important; color: #fff !important; }
+html.vn.cor :is(.pp-tabela, .pp-freq, .pp-bol) tbody tr:nth-child(even) td { background: #eef3f9 !important; }
+html.vn.cor :is(.pp-tabela, .pp-freq, .pp-bol) td:first-child { font-weight: 800; color: #14213d; }
+/* Abas de dentro (Chamada, Frequência, Boletim…): a escolhida em bloco cheio */
+html.vn.cor .painel-prof .pp-sub button.on, html.vn.cor .painel-prof [role="tab"][aria-selected="true"] { background: #0d9488 !important; color: #fff !important; }
