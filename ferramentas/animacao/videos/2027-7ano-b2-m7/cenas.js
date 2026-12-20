@@ -119,7 +119,7 @@ CENAS[0] = { chip: "",
       const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde047"); gr.addColorStop(1, "#f97316"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h);
       const P = [[.1, .3], [.3, .7], [.5, .25], [.7, .65], [.9, .35]]; c2.strokeStyle = "#7c2d12"; c2.lineWidth = 9; c2.beginPath(); [[0, 1], [1, 3], [0, 2], [2, 3], [3, 4], [2, 4]].forEach(([a, b]) => { c2.moveTo(P[a][0] * w, P[a][1] * h); c2.lineTo(P[b][0] * w, P[b][1] * h); }); c2.stroke();
       c2.fillStyle = "#fff"; P.forEach(([x, y], i) => { c2.beginPath(); c2.arc(x * w, y * h + Math.sin(tt * 3 + i) * 4, 16, 0, 7); c2.fill(); }); }, t);
-    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 560, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 604, 46, 900, NAVY); g.restore();
+    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 800, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 844, 46, 900, NAVY); g.restore();
   } };
 
 /* ================= cena 1 — O PROBLEMA: rua por rua ================= */
@@ -129,7 +129,7 @@ CENAS[1] = { chip: "O DESAFIO",
     const tVi = wt(1, "visitante"), tRo = wt(1, "Rodoviaria"), tCo = wt(1, "comecou"), tVr = wt(1, "vira"), tLo = wt(1, "loja"), tOu = wt(1, "outra"), tPe = wt(1, "perdido"), tCf = wt(1, "confuso"), tDu = wt(1, "Duda"), tId = wt(1, "ideia"), tGr = wt(1, "grafo");
     const cam = camAt(t, [[INI[1], 960, 540, 1], [tCo - .3, 900, 520, 1.06], [tPe - .3, 1140, 480, 1.22], [tCf + .2, 1140, 490, 1.15], [tDu - .4, 960, 540, 1]]);
     ruaFrente(t, cam);
-    placa(1720, 560, "🚌 RODOVIÁRIA", seg(t, tRo - .2, tRo + .3), t);
+    placa(1620, 560, "🚌 RODOVIÁRIA", seg(t, tRo - .2, tRo + .3), t);
     caio(820, 790, .62, [[INI[1], "animada"], [tCo - .05, "explicando"], [tPe, "preocupada"], [tId, "curiosa"], [tGr, "feliz"]], t);
     visitante(1150, 790, .66, [[INI[1], "curiosa"], [tVr, "foco"], [tLo + .4, "confusa"], [tPe - .05, "assustada"], [tGr, "surpresa"]], t);
     const kd = seg(t, tDu - .5, tDu); if (kd > 0) duda(lerp(-150, 430, eout(kd)), 790, .6, [[tDu - .5, "pensando"], [tId - .05, "animada"]], t, kd < 1 ? 1 : 0);
@@ -153,8 +153,8 @@ CENAS[2] = { chip: "MAPA",
     const kG = seg(t, tSi - .2, tSi + .8);
     cidade(t, cam, 1 - .7 * kG);
     grafo(t, { lugares: id => seg(t, tPo - .1 + "EPIMR".indexOf(id) * .12, tPo + .3 + "EPIMR".indexOf(id) * .12), vert: () => kG, ares: i => seg(t, tGr + i * .12, tGr + .5 + i * .12), luzA: () => pisca(t, tRu, tPo) });
-    duda(115, 880, .44, [[INI[2], "explicando"], [tGr - .05, "animada"], [tRe - .05, "orgulhosa"]], t);
     tela();
+    duda(115, 880, .44, [[INI[2], "explicando"], [tGr - .05, "animada"], [tRe - .05, "orgulhosa"]], t);
     palavraMascara("MAPA", 960, 150, seg(t, tMa - .1, tMa + .5) * (1 - seg(t, tGr - .3, tGr)), 110, "um lugar visto de cima");
     palavraMascara("GRAFO", 960, 150, seg(t, tGr - .1, tGr + .5), 110, "um modelo do mapa: mais simples");
   } };
@@ -164,22 +164,22 @@ CENAS[3] = { chip: "PONTOS DE REFERÊNCIA",
   sons() { return [[wt(3, "referencia"), "ding"], [wt(3, "igreja"), "sino"], [wt(3, "praca"), "pop"], [wt(3, "rodoviaria"), "whoosh"], [wt(3, "chegam"), "voa"], [wt(3, "partem"), "voa"]]; },
   draw(t) {
     const tRf = wt(3, "referencia"), tIg = wt(3, "igreja"), tPr = wt(3, "praca"), tRo = wt(3, "rodoviaria"), tOn = wt(3, "onibus"), tCh = wt(3, "chegam"), tPa = wt(3, "partem");
-    const cam = camAt(t, [[INI[3], 960, 540, .86], [tIg - .3, 980, 400, 1.05], [tRo - .4, 1350, 520, 1.2], [FIMC[3] - .3, 1300, 520, 1.15]]);
+    const cam = camAt(t, [[INI[3], 960, 540, .86], [tIg - .3, 980, 470, .98], [tRo - .4, 1300, 560, 1.1], [FIMC[3] - .3, 1280, 560, 1.06]]);
     cidade(t, cam, 1);
     grafo(t, { luzL: id => (id === "I" ? pisca(t, tIg, tRo) : 0) + (id === "P" ? pisca(t, tPr, tRo) : 0) + (id === "R" ? pisca(t, tRo, tPa + 1) : 0) });
     // o ônibus de viagem chega e parte da rodoviária
     const kc = seg(t, tCh - .4, tCh + .4), kp = seg(t, tPa - .1, tPa + .9);
     if (t > tOn - .5) { const x = kp > 0 ? lerp(1560, 2150, eio(kp)) : lerp(2150, 1600, eout(kc)); g.save(); g.translate(x, 640 + Math.sin(t * 10) * 2); g.fillStyle = "#facc15"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-95, -40, 190, 70, 14); g.fill(); g.stroke(); g.fillStyle = "#bae6fd"; for (let i = 0; i < 4; i++) { rr(-80 + i * 42, -30, 32, 26, 5); g.fill(); g.stroke(); } g.fillStyle = NAVY; [-55, 55].forEach(dx => { g.beginPath(); g.arc(dx, 32, 14, 0, 7); g.fill(); }); g.restore(); }
-    caio(115, 880, .44, [[INI[3], "curiosa"], [tIg - .05, "animada"], [tCh - .05, "surpresa"]], t);
     tela();
+    caio(115, 880, .44, [[INI[3], "curiosa"], [tIg - .05, "animada"], [tCh - .05, "surpresa"]], t);
     palavraMascara("PONTO DE REFERÊNCIA", 960, 150, seg(t, tRf - .1, tRf + .5) * (1 - seg(t, tRo - .4, tRo - .1)), 74, "lugar conhecido que ajuda a se localizar");
     pilula("RODOVIÁRIA: ônibus de viagem chegam e partem", 960, 150, seg(t, tRo - .05, tRo + .3), YEL, 36);
   } };
 
 /* ================= cena 4 — OS 4 PASSOS: vértices e arestas ================= */
 const PASSOS = [["1", "lugar → vértice"], ["2", "rua → aresta"], ["3", "tempo → peso"], ["4", "achar caminhos"]];
-function passos(t, ks, luz) { PASSOS.forEach(([n, s], i) => { const k = ks[i]; if (k <= 0) return; const z = back(cl(k)), x = 380 + i * 330, l = luz[i]; g.save(); g.translate(x, 120); g.scale(z, z); if (l > 0) brilho(0, 0, 170, l, t);
-  g.fillStyle = l > .5 ? YEL : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -34, 300, 68, 34); g.fill(); g.stroke(); g.fillStyle = "#7c3aed"; g.beginPath(); g.arc(-118, 0, 24, 0, 7); g.fill(); txt(n, -118, 2, 30, 900, "#fff"); txt(s, 16, 2, 26, 800, NAVY); g.restore(); }); }
+function passos(t, ks, luz) { PASSOS.forEach(([n, s], i) => { const k = ks[i]; if (k <= 0) return; const z = back(cl(k)), x = 340 + i * 300, l = luz[i]; g.save(); g.translate(x, 120); g.scale(z, z); if (l > 0) brilho(0, 0, 170, l, t);
+  g.fillStyle = l > .5 ? YEL : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-140, -34, 280, 68, 34); g.fill(); g.stroke(); g.fillStyle = "#7c3aed"; g.beginPath(); g.arc(-108, 0, 24, 0, 7); g.fill(); txt(n, -108, 2, 30, 900, "#fff"); txt(s, 18, 2, 25, 800, NAVY); g.restore(); }); }
 CENAS[4] = { chip: "4 PASSOS",
   sons() { return [[wt(4, "quatro"), "pop"], [wt(4, "um"), "tique"], [wt(4, "vertice"), "ding"], [wt(4, "dois"), "tique"], [wt(4, "aresta"), "ding"]]; },
   draw(t) {
@@ -187,8 +187,8 @@ CENAS[4] = { chip: "4 PASSOS",
     const cam = camAt(t, [[INI[4], 960, 540, .86], [tV - .5, 960, 520, .9], [tAr + .4, 960, 540, .86]]);
     cidade(t, cam, 1 - .6 * seg(t, tV - .2, tV + .6));
     grafo(t, { vert: id => seg(t, tV - .1 + "EPIMR".indexOf(id) * .12, tV + .4 + "EPIMR".indexOf(id) * .12), luzL: () => pisca(t, tLu, tV + .6), ares: i => seg(t, tAr - .2 + i * .1, tAr + .4 + i * .1), luzA: () => pisca(t, tLi, tAr + .8) });
-    duda(115, 880, .44, [[INI[4], "explicando"], [tV - .05, "feliz"], [tAr - .05, "animada"]], t);
     tela();
+    duda(115, 880, .44, [[INI[4], "explicando"], [tV - .05, "feliz"], [tAr - .05, "animada"]], t);
     passos(t, [0, 1, 2, 3].map(i => seg(t, tQ - .1 + i * .12, tQ + .3 + i * .12)), [pisca(t, tU, tD - .2), pisca(t, tD, FIMC[4]), 0, 0]);
     pilula("VÉRTICE = um lugar", 1500, 880, seg(t, tV - .05, tV + .3) * (1 - seg(t, tD - .3, tD)), "#fff", 34);
     pilula("ARESTA = a rua que liga", 1500, 880, seg(t, tAr - .05, tAr + .3), "#fff", 34);
@@ -205,8 +205,8 @@ CENAS[5] = { chip: "4 PASSOS",
     grafo(t, { vert: 1, ares: 1, pesos: i => i === 0 ? seg(t, tMe - .1, tMe + .3) : seg(t, tPe - .1 + i * .08, tPe + .3 + i * .08), txtP: () => "?", luzA: i => (i === 0 ? pisca(t, tMe, tPe) : 0) + (ca(i) ? pisca(t, tCa, tCu + 1) : 0), corA: i => ca(i) && t > tCa ? "#fdba74" : "#fff" });
     // cronômetro medindo a rua Escola–Praça
     const kc = seg(t, tMe - .2, tMe + .2) * (1 - seg(t, tPe + .3, tPe + .6)); if (kc > 0) { g.save(); g.translate(545, 420); g.scale(back(kc), back(kc)); emoji("⏱️", 0, 0, 90); g.restore(); }
-    caio(115, 880, .44, [[INI[5], "foco"], [tPe - .05, "surpresa"], [tCu - .05, "curiosa"]], t);
     tela();
+    caio(115, 880, .44, [[INI[5], "foco"], [tPe - .05, "surpresa"], [tCu - .05, "curiosa"]], t);
     passos(t, [1, 1, 1, 1], [0, 0, pisca(t, tTr, tQ - .2), pisca(t, tQ, FIMC[5])]);
     palavraMascara("PESO", 1480, 770, seg(t, tPe - .1, tPe + .5) * (1 - seg(t, tQ - .3, tQ)), 90, "o tempo ou a distância");
     pilula("qual é o caminho mais curto?", 1440, 880, seg(t, tCu - .05, tCu + .3), YEL, 34);
@@ -223,8 +223,8 @@ CENAS[6] = { chip: "OS PESOS",
     grafo(t, { vert: 1, ares: 1, pesos: i => seg(t, tN[i] - .15, tN[i] + .2), luzA: i => pisca(t, tN[i] - .9, tN[i] + .5), corA: i => t > tN[i] - .9 && t < tN[i] + .6 ? "#fde68a" : "#fff" });
     // carimbo "de mentirinha"
     const kc = seg(t, tMe - .15, tMe + .1) * (1 - seg(t, tN[0] - .8, tN[0] - .4)); if (kc > 0) { const z = 1 + 1.2 * (1 - eout(kc)); g.save(); g.translate(960, 470); g.rotate(-.12); g.scale(z, z); g.globalAlpha *= cl(kc * 2); g.strokeStyle = "#dc2626"; g.lineWidth = 12; rr(-360, -70, 720, 140, 20); g.stroke(); txt("DE MENTIRINHA", 0, 4, 76, 900, "#dc2626"); g.restore(); }
-    duda(115, 880, .44, [[INI[6], "feliz"], [tMe - .05, "explicando"], [tN[0] - .05, "foco"], [tN[5] + .2, "orgulhosa"]], t);
     tela();
+    duda(115, 880, .44, [[INI[6], "feliz"], [tMe - .05, "explicando"], [tN[0] - .05, "foco"], [tN[5] + .2, "orgulhosa"]], t);
     pilula("o importante é o jeito de pensar", 960, 150, seg(t, tPn - .05, tPn + .3) * (1 - seg(t, tN[0] - .3, tN[0])), YEL, 38);
     pilula("pesos em minutos", 960, 150, seg(t, tN[0] - .05, tN[0] + .3), "#fff", 36);
   } };
@@ -243,8 +243,8 @@ CENAS[7] = { chip: "COMPARAR CAMINHOS",
     grafo(t, { vert: 1, ares: 1, pesos: 1, corA: i => TRECHO(C1, i) >= 0 && t > ts[TRECHO(C1, i)] + .1 ? "#fb923c" : "#fff",
       luzL: id => (id === "E" || id === "R") ? pisca(t, tCo, tE) : 0, corP: i => NO_CAM(C1, i) ? "#fed7aa" : "#fff" });
     carrinho(t, C1, ts, "#f97316");
-    caio(115, 880, .44, [[INI[7], "curiosa"], [tE - .05, "foco"], [tQz - .05, "surpresa"]], t);
     tela();
+    caio(115, 880, .44, [[INI[7], "curiosa"], [tE - .05, "foco"], [tQz - .05, "surpresa"]], t);
     textoNaFala(t, [["6", tS], ["+ 4", tQ], ["+ 5", tC], ["= 15 min", tQz]], 700, 150, 70);
   } };
 
@@ -258,8 +258,8 @@ CENAS[8] = { chip: "O MAIS CURTO",
     const C2 = ["E", "M", "R"];
     grafo(t, { vert: 1, ares: 1, pesos: 1, corA: i => TRECHO(C2, i) >= 0 && t > [tE, tM][TRECHO(C2, i)] + .1 ? "#4ade80" : "#fff", corP: i => NO_CAM(C2, i) ? "#bbf7d0" : "#fff", luzA: i => NO_CAM(C2, i) ? pisca(t, tCu, tCu + 2) : 0 });
     carrinho(t, C2, [tE, tM, tR], "#22c55e");
-    duda(115, 880, .44, [[INI[8], "foco"], [tQ - .05, "surpresa"], [tCu - .05, "orgulhosa"]], t);
     tela();
+    duda(115, 880, .44, [[INI[8], "foco"], [tQ - .05, "surpresa"], [tCu - .05, "orgulhosa"]], t);
     pilula("15 min", 380, 150, 1, "#fed7aa", 34, "#9a3412"); const kx = seg(t, tQ, tQ + .3); if (kx > 0) { g.save(); g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(320, 150); g.lineTo(320 + 120 * kx, 150); g.stroke(); g.restore(); }
     textoNaFala(t, [["9", tN], ["+ 5", tC], ["= 14 min", tQ]], 860, 150, 70);
     holofote(1080, 150, 220, seg(t, tQ - .05, tQ + .3) * (1 - seg(t, tCu + 1, tCu + 1.4)) * .4);
@@ -300,8 +300,8 @@ CENAS[10] = { chip: "ONDE EU USO ISSO?",
     cartaoBranco(480, 470, 440, 520, seg(t, tVi - .1, tVi + .4), -.02, () => { txt("🗺️ explicar o caminho", 0, -200, 30, 900, NAVY); miniGrafo(t, 1, "#fdba74"); txt("“vá pelo mercado!”", 0, 170, 28, 800, "#475569"); });
     cartaoBranco(960, 470, 440, 520, seg(t, tMo - .1, tMo + .4), .02, () => { txt("🏍️ mototáxi e entregador", 0, -200, 28, 900, NAVY); miniGrafo(t, seg(t, tEn, tEn + .3), "#4ade80", "🏍️"); pilula("o mais rápido", 0, 170, seg(t, tRa - .05, tRa + .3), YEL, 28); });
     cartaoBranco(1440, 470, 440, 520, seg(t, tPf - .1, tPf + .4), -.02, () => { txt("🚌 ônibus escolar", 0, -200, 30, 900, NAVY); miniGrafo(t, seg(t, tOn, tOn + .3), "#93c5fd", "🚌"); txt("rotas da prefeitura", 0, 170, 28, 800, "#475569"); });
-    virado(1830, () => caio(1830, 900, .4, [[INI[10], "animada"], [tMo - .05, "surpresa"], [tOn - .05, "feliz"]], t));
-    tela(); palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[10] + .1, INI[10] + .5) * (1 - seg(t, tVi - .4, tVi)), 76);
+    tela();
+    virado(1830, () => caio(1830, 900, .4, [[INI[10], "animada"], [tMo - .05, "surpresa"], [tOn - .05, "feliz"]], t)); palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[10] + .1, INI[10] + .5) * (1 - seg(t, tVi - .4, tVi)), 76);
   } };
 
 /* ================= cena 11 — CARTÃO FINAL ================= */
