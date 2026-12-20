@@ -27,7 +27,7 @@ function blocoC(x, y, partes, hIn, k, t, cor, brilhoK) {
 /* ---------------- as frutas (caju e açaí desenhados: não têm emoji) ---------------- */
 function fruta(nome, x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s);
   if (nome === "maçã") emoji("🍎", 0, 0, 80); else if (nome === "uva") emoji("🍇", 0, 0, 80); else if (nome === "banana") emoji("🍌", 0, 0, 80);
-  else if (nome === "caju") { g.fillStyle = "#ef4444"; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 8, 26, 32, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#fbbf24"; g.beginPath(); g.ellipse(-8, 0, 10, 22, 0, 0, 7); g.fill(); g.fillStyle = "#a8a29e"; g.beginPath(); g.ellipse(0, -30, 14, 10, -.4, 0, 7); g.fill(); g.stroke(); }
+  else if (nome === "caju") { g.fillStyle = "#ef4444"; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 8, 26, 32, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#fbbf24"; g.beginPath(); g.ellipse(-8, 0, 10, 22, 0, 0, 7); g.fill(); g.fillStyle = "#a8a29e"; g.beginPath(); g.ellipse(4, -36, 20, 13, -.4, 0, 7); g.fill(); g.stroke(); }
   else if (nome === "açaí") { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.moveTo(-34, -4); g.lineTo(34, -4); g.lineTo(24, 30); g.lineTo(-24, 30); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#6b21a8"; g.beginPath(); g.ellipse(0, -6, 34, 14, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#c084fc"; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(-18 + i * 12, -10, 4, 0, 7); g.fill(); } }
   g.restore(); }
 const FR = ["maçã", "uva", "caju", "açaí", "banana"];
@@ -41,6 +41,7 @@ function cestas(t, o) {
     g.strokeStyle = "rgba(15,23,42,.3)"; g.lineWidth = 3; for (let j = 0; j < 4; j++) { g.beginPath(); g.moveTo(-80 + j * 6, 2 + j * 18); g.lineTo(80 - j * 6, 2 + j * 18); g.stroke(); }
     const kf = o.fruta ? o.fruta(i) : 1; if (kf > 0 && FR[i]) { g.save(); g.translate(0, -40 - (1 - eout(cl(kf))) * 160 + Math.sin(t * 2 + i) * 3); fruta(FR[i], 0, 0, 1, t); g.restore(); }
     if (o.numeros !== 0) { const kn = o.numeros ? o.numeros(i) : 1; if (kn > 0) { g.save(); g.globalAlpha *= cl(kn); g.fillStyle = "#7c3aed"; g.beginPath(); g.arc(0, 118, 32, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 4; g.stroke(); txt(String(i + 1), 0, 120, 36, 900, "#fff"); g.restore(); } }
+    if (o.nomes !== 0 && FR[i] && kf > .5) txtC(FR[i], 0, 178, 30, "#fff");
     g.restore(); }
 }
 function barraca(t, cam, faixa) {
@@ -83,8 +84,10 @@ CENAS[1] = { chip: "O DESAFIO",
     barraca(t, cam, 1);
     // caixinhas: uma variável por fruta… e depois 19
     const n = t > tDz ? Math.min(19, 3 + Math.floor(seg(t, tDz, tDz + 1.6) * 16)) : [tU, tD, tT].filter(q => t > q - .1).length;
-    for (let i = 0; i < n; i++) { const col = i % 7, lin = Math.floor(i / 7), x = 560 + col * 150, y = 420 + lin * 120, k = i < 3 ? seg(t, [tU, tD, tT][i] - .1, [tU, tD, tT][i] + .25) : 1; if (k <= 0) continue; const z = back(cl(k)), tr = t > tDz ? Math.sin(t * 20 + i) * 3 : 0;
-      g.save(); g.translate(x + tr, y); g.scale(z, z); g.fillStyle = "#fbbf24"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-60, -40, 120, 80, 10); g.fill(); g.stroke(); txt("fruta" + (i + 1), 0, 2, 22, 900, NAVY); g.restore(); }
+    for (let i = 0; i < n; i++) { const col = i % 6, lin = Math.floor(i / 6), x = 540 + col * 128, y = 400 + lin * 88, k = i < 3 ? seg(t, [tU, tD, tT][i] - .1, [tU, tD, tT][i] + .25) : 1; if (k <= 0) continue; const z = back(cl(k)), tr = t > tDz ? Math.sin(t * 20 + i) * 3 : 0;
+      g.save(); g.translate(x + tr, y); g.scale(z, z); g.fillStyle = "#fbbf24"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-56, -32, 112, 64, 10); g.fill(); g.stroke(); txt("fruta" + (i + 1), 0, 2, 20, 900, NAVY); g.restore(); }
+    // o notebook no balcão, onde a Duda monta o cardápio
+    const kn = seg(t, tCa - .3, tCa + .1); if (kn > 0) { g.save(); g.translate(1450, 640); g.scale(back(kn), back(kn)); g.fillStyle = "#334155"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-130, -110, 260, 160, 14); g.fill(); g.stroke(); g.fillStyle = "#e0f2fe"; g.fillRect(-114, -96, 228, 130); txt("cardápio", 0, -70, 24, 900, NAVY); txt("fruta1, fruta2…", 0, -30, 20, 800, "#475569"); g.fillStyle = "#64748b"; g.beginPath(); g.moveTo(-160, 50); g.lineTo(160, 50); g.lineTo(140, 66); g.lineTo(-140, 66); g.closePath(); g.fill(); g.stroke(); g.restore(); }
     duda(330, 800, .62, [[INI[1], "animada"], [tCa - .05, "foco"], [tDz, "surpresa"], [tDe - .1, "assustada"]], t);
     const kc = seg(t, tCi - .5, tCi); if (kc > 0) virado(lerp(2100, 1640, eout(kc)), () => caio(lerp(2100, 1640, eout(kc)), 800, .62, [[tCi - .5, "animada"], [tDz - .05, "explicando"]], t, kc < 1 ? 1 : 0));
     balao("são 19 alunos!", 1640, 260, seg(t, tDz - .1, tDz + .2) * (1 - seg(t, tDe - .2, tDe)), -1);
@@ -99,14 +102,14 @@ CENAS[2] = { chip: "A LISTA",
   draw(t) {
     const tCa = wt(2, "Calma"), tLi = wt(2, "lista"), tSo = wt(2, "so"), tIt = wt(2, "itens"), tOr = wt(2, "ordem"), tCe = wt(2, "cestas"), tLa = wt(2, "lado"), tI1 = wt(2, "item");
     const cam = camAt(t, pullback(tCe - .2, 1.6, [960, 560, 1.4], [960, 540, .95], INI[2]));
-    barraca(t, cam, 1);
+    barraca(t, cam, 0);
     cestas(t, { ks: i => seg(t, tCe - .1 + i * .2, tCe + .3 + i * .2), numeros: 0, luz: i => pisca(t, tLa + i * .15, tI1), fruta: i => seg(t, tOr - .2 + i * .15, tOr + .2 + i * .15) });
     // a "caixa" da lista envolvendo as cestas, com o nome
     const kb = seg(t, tSo - .2, tSo + .4); if (kb > 0) { g.save(); g.globalAlpha *= kb; g.strokeStyle = "#7c3aed"; g.lineWidth = 8; g.setLineDash([22, 14]); g.lineDashOffset = -t * 40; rr(290, 420, 1340, 330, 30); g.stroke(); g.setLineDash([]); g.restore(); pilula("frutas", 400, 420, kb, "#7c3aed", 34); }
     const ki = seg(t, tI1 - .1, tI1 + .3); if (ki > 0) { setaTracejada(1280, 330, 1170, 470, ki, t); pilula("cada valor = um ITEM", 1380, 300, ki, YEL, 32); }
     tela();
-    caio(130, 905, .42, [[INI[2], "explicando"], [tCe, "animada"], [tI1, "feliz"]], t);
-    palavraMascara("LISTA", 960, 150, seg(t, tLi - .1, tLi + .5), 100, "uma variável só, com vários itens em ordem");
+    caio(130, 880, .42, [[INI[2], "explicando"], [tCe, "animada"], [tI1, "feliz"]], t);
+    palavraMascara("LISTA", 960, 140, seg(t, tLi - .1, tLi + .5), 100); pilula("uma variável só, com vários itens em ordem", 960, 260, seg(t, tLi + .3, tLi + .7), "#1e2538", 38, "#fff");
   } };
 
 /* ================= cena 3 — AS POSIÇÕES ================= */
@@ -115,11 +118,11 @@ CENAS[3] = { chip: "POSIÇÃO",
   draw(t) {
     const tPo = wt(3, "posicao"), tUm = wt(3, "um", 1), tQ = ["maca", "uva", "caju", "acai"].map(w => wt(3, w));
     const cam = camAt(t, [[INI[3], 960, 540, .95], [FIMC[3], 960, 540, .93]]);
-    barraca(t, cam, 1);
+    barraca(t, cam, 0);
     cestas(t, { numeros: i => i === 0 ? seg(t, tUm - .1, tUm + .2) : seg(t, tQ[i] - .2, tQ[i] + .1), luz: i => pisca(t, tQ[i], (tQ[i + 1] || FIMC[3]) - .1) });
     tela();
-    duda(130, 905, .42, [[INI[3], "explicando"], [tQ[3], "feliz"]], t);
-    palavraMascara("POSIÇÃO", 960, 150, seg(t, tPo - .1, tPo + .5), 96, "o número do lugar do item: começa no 1");
+    duda(130, 880, .42, [[INI[3], "explicando"], [tQ[3], "feliz"]], t);
+    palavraMascara("POSIÇÃO", 960, 140, seg(t, tPo - .1, tPo + .5), 96); pilula("o número do lugar do item: começa no 1", 960, 260, seg(t, tPo + .3, tPo + .7), "#1e2538", 38, "#fff");
   } };
 
 /* ================= cena 4 — CRIAR LISTA COM ================= */
@@ -133,7 +136,7 @@ CENAS[4] = { chip: "CRIAR LISTA",
     // as cestas se enchem de uma vez, cada uma na sua fruta
     g.save(); g.translate(0, 80); cestas(t, { ks: i => seg(t, tMo - .1 + i * .08, tMo + .3 + i * .08), fruta: i => seg(t, tQ[i] - .15, tQ[i] + .15), luz: i => pisca(t, tQ[i], tQ[i] + .6), x0: 560, dx: 270, y: 560 }); g.restore();
     tela();
-    caio(130, 905, .42, [[INI[4], "foco"], [tQ[3], "animada"]], t);
+    caio(130, 880, .42, [[INI[4], "foco"], [tQ[3], "animada"]], t);
     pilula("📝 criar lista com: monta a lista de uma vez", 960, 900 - 40, seg(t, tMo - .05, tMo + .3), YEL, 32);
   } };
 
@@ -145,12 +148,12 @@ CENAS[5] = { chip: "PEGAR UM ITEM",
     const cam = camAt(t, [[INI[5], 960, 540, 1], [FIMC[5], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#1e293b");
     bloco(120, 170, ["na lista", { s: "frutas", tipo: "var" }, "obter nº", { s: t > tTr - .2 ? "3" : "…", tipo: "num", brilho: pisca(t, tTr, tCj) }], seg(t, tOb - .1, tOb + .3), t, { cor: COR.lista, brilho: pisca(t, tO2, tTr) });
-    g.save(); g.translate(0, 80); cestas(t, { x0: 560, dx: 270, luz: i => i === 2 ? pisca(t, tTr, FIMC[5]) : 0, fruta: i => i === 2 ? 1 - seg(t, tCj - .3, tCj) : 1 }); g.restore();
+    g.save(); g.translate(0, 80); cestas(t, { x0: 560, dx: 270, luz: i => i === 2 ? pisca(t, tPe, FIMC[5]) : 0, fruta: i => i === 2 ? 1 - seg(t, tCj - .3, tCj) : 1 }); g.restore();
     // o "programa" vai até a cesta 3: setinha que anda de cesta em cesta
-    const u = seg(t, tTr - .2, tPe); if (u > 0 && t < tCj + 1.5) { const x = lerp(560, 1100, eio(u)); txtC("⬇", x, 430, 70, YEL); }
-    const kc = seg(t, tCj - .3, tCj + .2); if (kc > 0) { const z = 1 + .6 * eout(kc); g.save(); g.translate(lerp(1100, 1500, eout(kc)), lerp(560, 330, eout(kc))); g.scale(z, z); fruta("caju", 0, 0, 1.2, t); g.restore(); pilula("→ caju!", 1500, 450, kc, YEL, 40); }
+    const u = seg(t, tTr - .2, tPe); if (u > 0 && t < tCj + 1.5) { const x = lerp(560, 1100, eio(u)); txtC("▼", x, 440, 100, YEL); }
+    const kc = seg(t, tCj - .3, tCj + .2); if (kc > 0) { const z = 1 + .6 * eout(kc); g.save(); g.translate(1100, lerp(600, 380, eout(kc))); g.scale(z, z); fruta("caju", 0, 0, 1.2, t); g.restore(); pilula("caju!", 1300, 380, kc, YEL, 50); }
     tela();
-    duda(130, 905, .42, [[INI[5], "explicando"], [tPe - .05, "curiosa"], [tCj, "animada"]], t);
+    duda(130, 880, .42, [[INI[5], "explicando"], [tPe - .05, "curiosa"], [tCj, "animada"]], t);
   } };
 
 /* ================= cena 6 — TAMANHO DE ================= */
@@ -165,7 +168,7 @@ CENAS[6] = { chip: "TAMANHO",
     const n = Math.min(4, Math.floor(seg(t, tCo, tCo + 1) * 4.99)); if (t > tCo) { g.save(); g.translate(1600, 320); txtC(String(n), 0, 0, 160, YEL); g.restore(); }
     holofote(1600, 320, 200, seg(t, tQ4 - .1, tQ4 + .3) * .4);
     tela();
-    caio(130, 905, .42, [[INI[6], "curiosa"], [tQ4, "feliz"]], t);
+    caio(130, 880, .42, [[INI[6], "curiosa"], [tQ4, "feliz"]], t);
     pilula("tamanho = quantos itens a lista tem", 960, 860, seg(t, tCo - .05, tCo + .3), YEL, 34);
   } };
 
@@ -180,7 +183,7 @@ CENAS[7] = { chip: "ADICIONAR",
     g.save(); g.translate(0, 80); cestas(t, { n: 5, x0: 420, dx: 270, ks: i => i < 4 ? 1 : seg(t, tFi - .3, tFi + .1), fruta: i => i < 4 ? 1 : seg(t, tFi, tFi + .4), luz: i => i === 4 ? pisca(t, tFi, FIMC[7]) : 0, numeros: i => i < 4 ? 1 : seg(t, tCi - .1, tCi + .2) }); g.restore();
     const kb = seg(t, tBa - .2, tBa + .2) * (1 - seg(t, tFi - .2, tFi)); if (kb > 0) { g.save(); g.translate(lerp(1950, 1500, eout(kb)), 400 + Math.sin(t * 8) * 10); fruta("banana", 0, 0, 1.4, t); g.restore(); }
     tela();
-    duda(130, 905, .42, [[INI[7], "surpresa"], [tCh, "animada"], [tCi, "feliz"]], t);
+    duda(130, 880, .42, [[INI[7], "surpresa"], [tCh, "animada"], [tCi, "feliz"]], t);
     pilula("agora são 5 frutas", 960, 860, seg(t, tCi - .05, tCi + .3), YEL, 36);
   } };
 
@@ -191,15 +194,15 @@ CENAS[8] = { chip: "PARA CADA",
     const tMe = wt(8, "melhor"), tRe = wt(8, "repete"), tMo = wt(8, "mostrar"), tCa = wt(8, "cardapio"), tQ = ["maca", "uva", "caju", "acai", "banana"].map(w => wt(8, w));
     const cam = camAt(t, [[INI[8], 960, 540, 1], [FIMC[8], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#1e293b");
-    blocoC(80, 150, ["para cada item", { s: "fruta", tipo: "var" }, "na lista", { s: "frutas", tipo: "var" }], 96, seg(t, tMe - .1, tMe + .3), t, COR.repita, pisca(t, tRe, tCa));
+    blocoC(80, 150, ["para cada item", { s: "fruta", tipo: "var" }, "na lista", { s: "frutas", tipo: "var" }], 96, seg(t, INI[8] + .1, INI[8] + .5), t, COR.repita, pisca(t, tRe, tCa));
     bloco(120, 150 + BL_H, ["mostrar na tela", { s: "fruta", tipo: "var", brilho: Math.max(...tQ.map((q, i) => pisca(t, q, (tQ[i + 1] || q + .7) - .05))) }], seg(t, tMo - .1, tMo + .3), t, { cor: COR.mostrar });
     // as cestas acendem uma de cada vez e o cardápio escreve
     const cur = tQ.findIndex((q, i) => t >= q - .1 && t < (tQ[i + 1] || q + .8) - .1);
-    g.save(); g.translate(-60, 230); g.scale(.7, .7); cestas(t, { n: 5, x0: 260, dx: 250, y: 660, luz: i => i === cur ? 1 : 0 }); g.restore();
+    g.save(); g.translate(0, 170); g.scale(.8, .8); cestas(t, { n: 5, x0: 260, dx: 250, y: 660, luz: i => i === cur ? 1 : 0 }); g.restore();
     quadroCardapio(1500, 470, 560, 420, FR.map((f, i) => ["• " + f, seg(t, tQ[i] - .1, tQ[i] + .2)]), seg(t, tCa - .6, tCa), t);
-    if (cur >= 0) { const x = -60 + (260 + cur * 250) * .7, y = 230 + 560 * .7; txtC("⬇", x, y - 20, 50, YEL); }
+    if (cur >= 0) { const x = (260 + cur * 250) * .8, y = 170 + 560 * .8; txtC("▼", x, y - 30, 70, YEL); }
     tela();
-    caio(1800, 905, .4, [[INI[8], "animada"], [tCa, "feliz"]], t);
+    caio(1800, 880, .4, [[INI[8], "animada"], [tCa, "feliz"]], t);
   } };
 
 /* ================= cena 9 — PERCORRER ================= */
@@ -217,9 +220,9 @@ CENAS[9] = { chip: "PERCORRER",
     // o "para cada" passando por todas, uma por uma
     const u = seg(t, tPc - .2, FIMC[9] - .3); if (u > 0) { const i = Math.min(n - 1, Math.floor(u * n)); txtC("⬇", 330 + i * 210, 460, 64, YEL); brilho(330 + i * 210, 580, 110, .7, t); }
     tela();
-    duda(130, 905, .42, [[INI[9], "explicando"], [tCr, "surpresa"], [tP2, "feliz"]], t);
+    duda(130, 880, .42, [[INI[9], "explicando"], [tCr, "surpresa"], [tP2, "feliz"]], t);
     pilula("não precisa saber quantos itens tem", 960, 170, seg(t, tPr - .05, tPr + .3) * (1 - seg(t, tP2 - .3, tP2)), YEL, 38);
-    palavraMascara("PERCORRER", 960, 160, seg(t, tP2 - .1, tP2 + .5), 90, "passar por todos os itens, um por um");
+    palavraMascara("PERCORRER", 960, 140, seg(t, tP2 - .1, tP2 + .5), 90); pilula("passar por todos os itens, um por um", 960, 260, seg(t, tP2 + .3, tP2 + .7), "#1e2538", 38, "#fff");
   } };
 
 /* ================= cena 10 — CUIDADO: posição que não existe ================= */
@@ -236,8 +239,8 @@ CENAS[10] = { chip: "CUIDADO!",
     if (t > tEx - .1 && t < tEx + .3) glitch(t, tEx, .25);
     telaSaida(1260, 200, 560, 200, ["undefined"], seg(t, tUn - .1, tUn + .4), t);
     tela();
-    caio(130, 905, .42, [[INI[10], "foco"], [tEx, "assustada"], [tCo - .05, "pensando"]], t);
-    termoIngles("undefined", "indefinido", "a posição não existe", 1540, 520, seg(t, tIn - .1, tIn + .4) * (1 - seg(t, tCo - .4, tCo - .1)), .62);
+    caio(130, 880, .42, [[INI[10], "foco"], [tEx, "assustada"], [tCo - .05, "pensando"]], t);
+    termoIngles("undefined", "indefinido", "a posição não existe", 1500, 790, seg(t, tIn - .1, tIn + .4) * (1 - seg(t, tCo - .4, tCo - .1)), .62);
     pilula("✔ antes de pedir, confira o tamanho", 960, 860, seg(t, tCo - .05, tCo + .3), YEL, 36);
     palavra("CUIDADO!", 960, 420, seg(t, tCu - .1, tCu + .3) * (1 - seg(t, tSe - .4, tSe - .2)), 90);
   } };
@@ -268,7 +271,7 @@ CENAS[12] = { chip: "ONDE EU USO ISSO?",
     cartaoBranco(960, 470, 440, 520, seg(t, tCr - .1, tCr + .4), .02, () => { txt("🛒 carrinho", 0, -200, 34, 900, NAVY); const n = t > tFm ? 4 : 3; linhas(["caderno", "lápis", "mochila", "estojo"].slice(0, n), n === 4 ? 3 : -1); pilula(n + " itens", 0, 190, seg(t, tQt - .05, tQt + .3), YEL, 30); });
     cartaoBranco(1440, 470, 440, 520, seg(t, tHi - .1, tHi + .4), -.02, () => { txt("🌐 histórico", 0, -200, 34, 900, NAVY); linhas(["portal da escola", "dicionário", "mapa da cidade", "vídeo da aula"], -1); txt("navegador: abre os sites", 0, 190, 24, 800, "#475569"); });
     tela();
-    virado(1835, () => duda(1835, 900, .4, [[INI[12], "animada"], [tCr - .05, "curiosa"], [tHi - .05, "feliz"]], t));
+    virado(1835, () => duda(1835, 880, .4, [[INI[12], "animada"], [tCr - .05, "explicando"], [tHi - .05, "feliz"]], t));
     palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[12] + .1, INI[12] + .5) * (1 - seg(t, tPl - .4, tPl)), 76);
   } };
 
