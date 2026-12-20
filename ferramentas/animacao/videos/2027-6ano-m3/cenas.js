@@ -131,7 +131,7 @@ CENAS[4] = { chip: "SOFTWARE",
     const tSw = wt(4, "software"), tMa = wt(4, "macio"), tVe = wt(4, "ver"), tPe = wt(4, "pegar"), tQ = SW.map(([w]) => wt(4, w));
     const cam = camAt(t, [[INI[4], 960, 540, 1], [FIMC[4], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#1e1b4b");
-    for (let i = 0; i < 5; i++) notas(200 + i * 380, 960, t + i * .7, .45, "#a78bfa"); // a música sempre tocando ao fundo (nada parado)
+    for (let i = 0; i < 5; i++) notas(200 + i * 380, 870, t + i * .7, .45, "#a78bfa"); // a música sempre tocando ao fundo (nada parado)
     // as notas na tela de um computador: dá para ver, mas a mão passa reto
     const kt = seg(t, tVe - .2, tVe + .3) * (1 - seg(t, tQ[0] - .4, tQ[0] - .1)); if (kt > 0) { g.save(); g.globalAlpha *= kt; g.fillStyle = "#0f172a"; g.strokeStyle = "#fff"; g.lineWidth = 6; rr(560, 360, 800, 420, 24); g.fill(); g.stroke(); notas(960, 700, t, 1); const u = seg(t, tPe - .3, tPe + .6); g.save(); g.translate(lerp(1500, 900, eio(u)), 560); emoji("✋", 0, 0, 120); g.restore(); if (u > .6) txtC("não dá para pegar!", 960, 330, 46, "#fecaca"); g.restore(); }
     SW.forEach(([w, e], i) => { const k = seg(t, tQ[i] - .35, tQ[i] + .1); if (k <= 0) { if (t > tVe - .3) { g.save(); g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = 5; g.setLineDash([16, 12]); rr(330 + i * 420 - 170, 410, 340, 300, 30); g.stroke(); g.restore(); } return; } const x = 330 + i * 420, y = 560, z = back(k); g.save(); g.translate(x, y + Math.sin(t * 2 + i) * 8); g.scale(z, z); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-170, -150, 340, 300, 30); g.fill(); g.stroke(); emoji(e, 0, -30, 110); txt(w === "editor" ? "editor de texto" : w, 0, 95, 30, 900, NAVY); g.restore(); notas(x, y - 160, t, k * .6); });
