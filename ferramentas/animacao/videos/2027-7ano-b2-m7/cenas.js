@@ -114,7 +114,7 @@ CENAS[0] = { chip: "",
     cidade(t, cam, 1);
     grafo(t, { ares: i => seg(t, .5 + i * .25, 1.1 + i * .25), vert: id => seg(t, 1 + "EPIMR".indexOf(id) * .2, 1.4 + "EPIMR".indexOf(id) * .2), lugares: 1 });
     tela();
-    palavra("MAPA DE CURIONÓPOLIS", 960, 135, seg(t, .1, .5), 64);
+    palavra("MAPA DE CURIONÓPOLIS", 960, 150, seg(t, .1, .5), 56);
     letraJanela("GRAFO", 960, 330, 230, seg(t, .2, .8), (c2, w, h, tt) => {
       const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde047"); gr.addColorStop(1, "#f97316"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h);
       const P = [[.1, .3], [.3, .7], [.5, .25], [.7, .65], [.9, .35]]; c2.strokeStyle = "#7c2d12"; c2.lineWidth = 9; c2.beginPath(); [[0, 1], [1, 3], [0, 2], [2, 3], [3, 4], [2, 4]].forEach(([a, b]) => { c2.moveTo(P[a][0] * w, P[a][1] * h); c2.lineTo(P[b][0] * w, P[b][1] * h); }); c2.stroke();
@@ -284,7 +284,7 @@ CENAS[9] = { chip: "MISSÃO CUMPRIDA",
     balao("vá pelo Mercado: 14 minutos!", 820, 200, seg(t, tMe - .1, tMe + .2) * (1 - seg(t, tCh - .3, tCh)), 1);
     visto(1720, 380, 54, seg(t, tCh, tCh + .3));
     tela();
-    palavra("MISSÃO CUMPRIDA!", 960, 180, seg(t, tCu, tCu + .4), 76); confete(t, tCu, 960, 220);
+    palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 70); confete(t, tCu, 960, 240);
   } };
 
 /* ================= cena 10 — ONDE EU USO ISSO? ================= */

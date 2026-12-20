@@ -16,7 +16,7 @@ Toda banda tem um maestro. No computador, ele se chama sistema operacional: um s
 
 Os sistemas operacionais mais conhecidos são o Windows e o Linux, nos computadores, e o Android e o iOS, nos celulares.
 
-E as músicas que a banda toca são os aplicativos, ou apps: cada um faz uma tarefa para você. O navegador abre os sites, como este portal; o Chrome, o Edge e o Firefox são navegadores. O editor de texto serve para escrever trabalhos. A calculadora faz contas. O tocador de música toca as músicas. E o jogo… diverte!
+E as músicas que a banda toca são os aplicativos, ou apps: cada um faz uma tarefa para você. O navegador abre os sites, como esse portal; o Chrome, o Edge e o Firefox são navegadores. O editor de texto serve para escrever trabalhos. A calculadora faz contas. O tocador de música toca as músicas. E o jogo… diverte!
 
 De vez em quando, o celular mostra o aviso: atualizar agora. Atualização é quando o fabricante melhora o software, corrige erros ou aumenta a segurança.
 
