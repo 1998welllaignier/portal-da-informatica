@@ -322,7 +322,7 @@ CENAS[10] = { chip: "ACHOU!",
   sons() { return [[INI[10] + .1, "whoosh"], [wt(10, "descobriu"), "ding"], [wt(10, "desceu"), "desce"], [wt(10, "clique"), "click"], [wt(10, "voltou"), "voa"], [wt(10, "Ufa"), "pop"], [wt(10, "cumprida"), "festa"]]; },
   draw(t) {
     const tPe = wt(10, "pensou"), tDc = wt(10, "descobriu"), tMi = wt(10, "minimizar"), tDs = wt(10, "desceu"), tCl = wt(10, "clique"), tIc = wt(10, "icone"), tVo = wt(10, "voltou"), tUf = wt(10, "Ufa"), tCu = wt(10, "cumprida");
-    const cam = camAt(t, [[INI[10], 960, 540, 1], [tDs - .3, 1060, 640, 1.35], [tVo + .2, 1100, 500, 1.02], [tUf, 960, 540, 1]]);
+    const cam = camAt(t, [[INI[10], 960, 540, 1], [tMi + .2, 960, 540, 1], [tDs - .3, 1060, 640, 1.35], [tVo + .2, 1100, 500, 1.02], [tUf, 960, 540, 1]]);
     salaPC(t, cam);
     const [mx, my, mw, mh] = PC, JW = 520, JH = 320, JX = mx, JY = my - 20;
     const kV = seg(t, tVo - .2, tVo + .4), kMin = 1 - kV;
@@ -332,7 +332,7 @@ CENAS[10] = { chip: "ACHOU!",
       barraTarefas(x0, y0 + h - 54, w, t, [["🎮", true], ["📁", false]], pisca(t, tDs - .1, tVo));
       const u = eio(seg(t, tCl - .9, tCl - .05)); ponteiro(lerp(mx + 120, x0 + 96, u), lerp(my, y0 + h - 30, u), 1, seg(t, tIc - .1, tIc + .3) * (t < tIc + .3 ? 1 : 0));
     });
-    const kl = seg(t, tDc - .1, tDc + .3) * (1 - seg(t, tDs - .8, tDs - .5)); if (kl > 0) { g.save(); g.translate(430, 290); g.scale(back(kl), back(kl)); brilho(0, 0, 100, kl, t); emoji("💡", 0, 0, 100); g.restore(); }
+    const kl = seg(t, tDc - .1, tDc + .3) * (1 - seg(t, tMi - .2, tMi + .1)); if (kl > 0) { g.save(); g.translate(430, 290); g.scale(back(kl), back(kl)); brilho(0, 0, 100, kl, t); emoji("💡", 0, 0, 100); g.restore(); }
     lara(430, 790, .64, [[INI[10], "pensando"], [tDc - .05, "surpresa"], [tMi, "animada"], [tVo, "feliz"], [tCu - .05, "orgulhosa"]], t);
     virado(1780, () => kaua(1780, 790, .62, [[INI[10], "curiosa"], [tVo, "feliz"], [tCu, "animada"]], t));
     balao("eu cliquei em minimizar!", 430, 180, seg(t, tMi - .3, tMi) * (1 - seg(t, tCl - .3, tCl - .1)), 1);
