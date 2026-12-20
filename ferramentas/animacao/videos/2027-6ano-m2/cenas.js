@@ -38,7 +38,7 @@ function monitor(t, conteudo) {
 }
 function calculadora(t, x0, y0, w, h) {
   const td = wt(1, "dois"), tm = wt(1, "mais"), t3 = wt(1, "três"), tq = wt(1, "num"), t5 = wt(1, "cinco");
-  g.fillStyle = "#f1f5f9"; g.fillRect(x0, y0, w, h); g.fillStyle = "#cbd5e1"; g.fillRect(x0, y0, w, 40); txt("Calculadora", x0 + 22, y0 + 21, 22, 700, NAVY, "left");
+  g.fillStyle = "#f1f5f9"; g.fillRect(x0, y0, w, h); g.fillStyle = "#cbd5e1"; g.fillRect(x0, y0, w, 40); { const m = g.getTransform(), sx = m.a * (x0 + 22) + m.e, sy = m.d * (y0 + 21) + m.f; if (!(sx < 620 && sy < 150) && m.a < 1.6) txt("Calculadora", x0 + 22, y0 + 21, 22, 700, NAVY, "left"); } // some quando passaria pela etiqueta da etapa (zoom)
   [["#ef4444", 0], ["#f59e0b", 1], ["#22c55e", 2]].forEach(([c2, i]) => { g.fillStyle = c2; g.beginPath(); g.arc(x0 + w - 24 - i * 26, y0 + 20, 8, 0, 7); g.fill(); });
   g.fillStyle = "#0f172a"; rr(x0 + 24, y0 + 56, w - 48, 84, 12); g.fill();
   let s = "0"; if (t >= td) s = "2"; if (t >= tm) s = "2 +"; if (t >= t3) s = "2 + 3"; if (t >= tq) s = "2 + 3 =";
