@@ -620,3 +620,23 @@ html.vn .jg-topo .jg-rec * { color: #422006 !important; }
 html.vn .jg-topo :is(button, .btn) { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.6) !important; border-radius: 999px !important; }
 html.vn .jg-area { margin-top: 0 !important; background: #fff; border-radius: 0 0 18px 18px; padding: 14px; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 18px 34px -18px rgba(15,27,51,.6); }
 
+
+/* ============================================================
+   🎨 MARCA DO PROFESSOR (21/12/2026): azul-marinho → verde-água em todo bloco escuro (“gosto bastante, seria algo bem pessoal”).
+   Regra: onde se clica, claro; onde é fundo, escuro. Degradê: #0c2a4a → #134e6f → #0f766e.
+   ============================================================ */
+html.vn { --marca: linear-gradient(135deg, #0c2a4a 0%, #134e6f 50%, #0f766e 100%); --marca-h: linear-gradient(90deg, #0c2a4a 0%, #134e6f 50%, #0f766e 100%); }
+html.vn .topbar { background: var(--marca-h) !important; }
+html.vn .sec-tit { background: var(--marca-h) !important; }
+html.vn .capa { background: var(--marca) !important; }
+html.vn .bt-hoje { background: var(--marca) !important; box-shadow: 0 6px 0 #082036, 0 20px 36px -18px rgba(12,42,74,.8) !important; }
+html.vn .bt-hoje .ir { color: #0c2a4a !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status { background: var(--marca) !important; }
+html.vn .mis-nav { background: linear-gradient(180deg, #0c2a4a 0%, #134e6f 55%, #0f766e 100%) !important; }
+html.vn .jg-topo { background: var(--marca-h); }
+html.vn .es-arena { background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.18), transparent 60%), var(--marca) !important; }
+html.vn :is(.pp-tabela, .pp-freq, .pp-bol) th { background: #0c2a4a !important; }
+html.vn .ij-cena { background: radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.6px) 0 0/26px 26px, var(--marca) !important; }
+html.vn .ij-cena::before { display: none; }
+html.vn .grid-cards .card-apostila:first-child .ca-un { background: var(--marca-h) !important; }
+html.vn .grid-cards .card-apostila:first-child::after { background: #0f766e; box-shadow: 0 4px 0 #0c2a4a; }
