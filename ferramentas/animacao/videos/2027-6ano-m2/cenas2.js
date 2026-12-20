@@ -25,7 +25,7 @@ function tremI(u, t, carga) { // u = 0 (Entrada) … .5 (Fábrica) … 1 (Telão
   const est = PARADAS.some(p => Math.abs(u - p) < .07); if (est) return;   // dentro da estação: escondido pelo prédio
   [[u, "#ef4444", "#b91c1c", "#7f1d1d", true], [u - .07, "#3b82f6", "#1d4ed8", "#1e3a8a", false]].forEach(([uu, c1, c2, c3, loc]) => {
     if (PARADAS.some(p => Math.abs(uu - p) < .07) || uu < 0) return;
-    const [i, j] = noCaminho(ROTA, uu); caixaI(i - .32, j - .26, .64, .52, 30, [c1, c2, c3], 6);
+    const [i, j] = noCaminho(ROTA, uu); [[-.22, .27], [.22, .27], [.33, -.15], [.33, .15]].forEach(([di, dj]) => { const [wx, wy] = IP(i + di, j + dj, 4); g.fillStyle = "#1e293b"; g.beginPath(); g.ellipse(wx, wy, 9, 7, 0, 0, 7); g.fill(); g.fillStyle = "#94a3b8"; g.beginPath(); g.arc(wx, wy, 3, 0, 7); g.fill(); }); caixaI(i - .32, j - .26, .64, .52, 30, [c1, c2, c3], 6);
     const [x, y] = IP(i, j, 36);
     if (loc) { g.fillStyle = "#1e293b"; g.fillRect(x - 8, y - 34, 16, 26); for (let n = 0; n < 3; n++) { const f = (t * 1.6 + n / 3) % 1; g.fillStyle = `rgba(255,255,255,${.75 * (1 - f)})`; g.beginPath(); g.arc(x - f * 30, y - 40 - f * 60, 7 + f * 12, 0, 7); g.fill(); } }
     else if (carga) { carga.forEach((s, n) => { const xx = x - 52 + n * 52, yy = y - 30 + Math.sin(t * 8 + n) * 3; g.fillStyle = s === "5" ? "#22c55e" : YEL; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(xx, yy, 25, 0, 7); g.fill(); g.stroke(); txt(s, xx, yy + 2, 34, 900, NAVY); }); }
@@ -50,7 +50,7 @@ const DES = {
   gabinete(f) { rr(-95, -190, 190, 380, 18); if (f) return g.stroke(); g.fillStyle = "#475569"; g.fill(); g.strokeStyle = NAVY; g.lineWidth = 6; g.stroke(); // a torre do computador
     g.fillStyle = "#64748b"; rr(-75, -170, 150, 50, 8); g.fill(); g.fillStyle = "#0f172a"; rr(-55, -152, 110, 12, 6); g.fill(); // gaveta
     g.fillStyle = "#e2e8f0"; g.beginPath(); g.arc(0, -95, 16, 0, 7); g.fill(); g.strokeStyle = "#22c55e"; g.lineWidth = 5; g.beginPath(); g.arc(0, -95, 8, -Math.PI * .3, Math.PI * 1.3); g.stroke(); // botão de ligar
-    g.fillStyle = "#0f172a"; rr(-62, -55, 124, 124, 12); g.fill(); g.fillStyle = "#eab308"; for (let n = 0; n < 4; n++) { g.fillRect(-36 + n * 22, -48, 8, 12); g.fillRect(-36 + n * 22, 50, 8, 12); } g.fillStyle = "#7c3aed"; rr(-38, -34, 76, 82, 8); g.fill(); txt("CPU", 0, 8, 26, 900, "#fff"); // a CPU lá dentro
+    g.fillStyle = "#0f172a"; rr(-62, -55, 124, 124, 12); g.fill(); g.fillStyle = "#eab308"; for (let n = 0; n < 4; n++) { g.fillRect(-36 + n * 22, -48, 8, 12); g.fillRect(-36 + n * 22, 50, 8, 12); } g.fillStyle = "#7c3aed"; rr(-38, -34, 76, 82, 8); g.fill(); { const m = g.getTransform(), sx = m.e, sy = m.f + 8 * m.d; if (!(sx < 620 && sy < 150) && sy < 900) txt("CPU", 0, 8, 26, 900, "#fff"); } // a CPU lá dentro (o texto some se passar pela etiqueta da etapa ou pela legenda)
     g.strokeStyle = "#334155"; g.lineWidth = 6; for (let n = 0; n < 5; n++) { g.beginPath(); g.moveTo(-60, 100 + n * 16); g.lineTo(60, 100 + n * 16); g.stroke(); } }, // entradas de ar
   caixaSom(f) { rr(-90, -140, 180, 280, 24); if (f) return g.stroke(); g.fillStyle = "#1e293b"; g.fill(); g.fillStyle = "#475569"; g.beginPath(); g.arc(0, -60, 40, 0, 7); g.fill(); g.beginPath(); g.arc(0, 50, 62, 0, 7); g.fill(); g.fillStyle = "#94a3b8"; g.beginPath(); g.arc(0, 50, 22, 0, 7); g.arc(0, -60, 14, 0, 7); g.fill(); },
   impressora(f) { rr(-150, -60, 300, 140, 24); if (f) { g.stroke(); rr(-90, -150, 180, 100, 8); return g.stroke(); } g.fillStyle = "#f8fafc"; rr(-90, -150, 180, 110, 8); g.fill(); g.strokeStyle = NAVY; g.lineWidth = 5; g.stroke();
@@ -147,9 +147,9 @@ const T4 = { tecl: wt(4, "teclado"), mouse: wt(4, "maus"), mic: wt(4, "microfone
 CENAS[4] = { chip: "PORTAS DE ENTRADA",
   sons() { return [[INI[4], "whoosh"], [T4.tecl, "pop"], [T4.mouse, "pop"], [T4.mic, "pop"], [T4.cam, "pop"], [T4.leitor, "pop"], [T4.pecas, "ding"]]; },
   draw(t) {
-    const cam = camAt(t, [[INI[4], -300, -60, .62], [T4.tecl - .5, -760, -300, .95], [T4.mouse - .5, -820, 300, .95], [T4.mic - .5, -300, -380, .9], [T4.cam - .5, -300, 360, .9], [T4.leitor - .5, 560, -260, .85], [T4.pecas - .5, -80, 40, .5]]);
+    const cam = camAt(t, [[INI[4], -300, -60, .62], [T4.tecl - .5, -760, -300, .95], [T4.mouse - .5, -820, 300, .95], [T4.mic - .5, -380, -60, .58], [T4.cam + .4, -380, -60, .58], [T4.leitor - .5, 560, -260, .85], [T4.pecas - .5, -80, 40, .5]]);
     telaGrandeFundo(t, cam);
-    const IT = [["TECLADO", null, -980, -330, T4.tecl], ["MOUSE", "mouse", -1000, 330, T4.mouse], ["MICROFONE", "microfone", -380, -640, T4.mic], ["CÂMERA", "camera", -380, 380, T4.cam], ["LEITOR DE CÓDIGO DE BARRAS", "leitor", 820, -420, T4.leitor]];
+    const IT = [["TECLADO", null, -980, -330, T4.tecl], ["MOUSE", "mouse", -1000, 330, T4.mouse], ["MICROFONE", "microfone", -380, -560, T4.mic], ["CÂMERA", "camera", -380, 300, T4.cam], ["LEITOR DE CÓDIGO DE BARRAS", "leitor", 820, -420, T4.leitor]];
     IT.forEach(([nome, d, x, y, t0]) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return;
       brilho(x, y, 300, seg(t, t0 - .05, t0 + .3) * (1 - .7 * seg(t, t0 + 1.2, t0 + 1.8)), t);
       setaTracejada(x * .7, y * .7, x * .4, y * .4, seg(t, t0 + .2, t0 + .7), t);
@@ -183,7 +183,7 @@ CENAS[5] = { chip: "2 · FÁBRICA CPU",
     // engrenagens aceleradas ("faz as contas")
     if (vel > 2.3) { const [x, y] = IP(4.5, .5, 120); for (let n = 0; n < 6; n++) { const a = t * vel + n; g.fillStyle = `rgba(253,224,71,${.5 + .3 * Math.sin(t * 9 + n)})`; txt(["+", "−", "×", "=", "2", "3"][n], x + Math.cos(a) * 110, y - 40 + Math.sin(a) * 40, 30, 900, `rgba(253,224,71,.9)`); } }
     etiqueta("O CÉREBRO", 230 - 260, 110 - 330, 230 - 40, 110 - 150, seg(t, T5.cer - .1, T5.cer + .3) * (1 - seg(t, T5.cpu - .4, T5.cpu - .1)));
-    PREDIOS.forEach(p => rotulo(p, p.id === "cpu" ? 1 : 0, p.id === "cpu")) /* só a estação da cena, cheia */;
+    PREDIOS.forEach(p => rotulo(p, p.id === "cpu" ? 1 - seg(t, T5.quer - .3, T5.quer) * (1 - seg(t, T5.gab + .2, T5.gab + .6)) : 0, p.id === "cpu")) /* só a estação da cena, cheia */;
     hudViagem(t, 1);
     // placa da sigla (a voz diz "cê pê u … unidade central de processamento")
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -191,8 +191,8 @@ CENAS[5] = { chip: "2 · FÁBRICA CPU",
     const kp = seg(t, T5.quer - .05, T5.quer + .4) * (1 - seg(t, T5.gab + .2, T5.gab + .6));
     if (kp > 0) { g.fillStyle = `rgba(5,10,30,${.45 * kp})`; g.fillRect(0, 0, W, H); termoIngles("CPU", "Unidade Central de Processamento", seg(t, T5.port - .05, T5.port + .3) > 0 ? "em inglês: Central Processing Unit" : "", 960, 470, kp, 1.05); }
     // "dentro do gabinete, a caixa do computador"
-    pecaAdesivo("GABINETE", "gabinete", 330, 520, .85, -.04, seg(t, T5.gab + .4, T5.gab + .8) * (1 - seg(t, T5.contas + .4, T5.contas + .8)), "#334155");
-    etiqueta("a CPU mora aqui", 700, 330, 420, 400, seg(t, T5.gab + .8, T5.gab + 1.2) * (1 - seg(t, T5.contas + .4, T5.contas + .8)));
+    pecaAdesivo("GABINETE", "gabinete", 1480, 690, .7, .04, seg(t, T5.gab + .4, T5.gab + .8) * (1 - seg(t, T5.contas + .4, T5.contas + .8)), "#334155");
+    etiqueta("a CPU mora aqui", 1130, 420, 1400, 560, seg(t, T5.gab + .8, T5.gab + 1.2) * (1 - seg(t, T5.contas + .4, T5.contas + .8)));
   } };
 
 /* ============================================================================
@@ -217,7 +217,7 @@ CENAS[6] = { chip: "3 · TELÃO SAÍDA",
       telaGrandeFundo(t, cam);
       const IT = [["MONITOR", "computador", 1000, -340, T6.mon], ["CAIXA DE SOM", "caixaSom", 1040, 380, T6.cx], ["IMPRESSORA", "impressora", 380, 460, T6.imp], ["FONE DE OUVIDO", "fone", 380, -640, T6.fone]];
       IT.forEach(([nome, d, x, y, t0]) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return; brilho(x, y, 280, seg(t, t0 - .05, t0 + .3) * (1 - .7 * seg(t, t0 + 1.2, t0 + 1.8)), t, "134,239,172"); setaTracejada(x * .3, y * .3, x * .62, y * .62, seg(t, t0 + .2, t0 + .7), t); pecaAdesivo(nome, d, x, y, 1.3, hash(y) * .2 - .1, k, COR_S); });
-      pecaAdesivo("COMPUTADOR", "computador", -60, -60, 1.25, 0, 1, NAVY);
+      pecaAdesivo("COMPUTADOR", "gabinete", -60, -120, .85, 0, 1, NAVY); /* a torre: a CPU mora no gabinete (o monitor é a peça de saída) */
       // "mostram ou entregam o resultado": o 5 aparece em cada peça
       const km = seg(t, T6.most, T6.most + .4); if (km > 0) { txt("5", 1000, -366, 150 * back(km), 900, "#fff"); for (let n = 0; n < 3; n++) { const f = (t * 1.2 + n / 3) % 1; g.strokeStyle = `rgba(22,163,74,${1 - f})`; g.lineWidth = 10; g.beginPath(); g.arc(1180, 380, 80 + f * 140, -.6, .6); g.stroke(); } }
       const ki = seg(t, T6.entr, T6.entr + 1.2); if (ki > 0) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(380 + 160, 460 - 60, 170 * ki, 140, 8); g.fill(); g.stroke(); if (ki > .6) txt("5", 380 + 245, 460 + 10, 90, 900, NAVY); } // o papel sai de lado (a etiqueta fica embaixo)
@@ -293,11 +293,11 @@ CENAS[9] = { chip: "O DEPÓSITO",
       g.setTransform(1, 0, 0, 1, 0, 0); palavraMascara("ARMAZENAMENTO", 960, 260, seg(t, T9.arm - .1, T9.arm + .5), 110, "guardar para depois");
     }
     if (wipe > 0) cortinaDiagonal(wipe, () => {
-      const cam = camAt(t, [[T9.hd - .45, -500, 40, .7], [T9.hd, -820, 40, .9], [T9.ssd - .1, -280, 40, .9], [T9.pen - .1, 280, 40, .9], [T9.cart - .1, 820, 40, .9], [T9.arq - .2, 0, -40, .52]]);
+      const cam = camAt(t, [[T9.hd - .45, -500, 40, .7], [T9.hd, -820, 40, .9], [T9.ssd - .1, -280, 40, .9], [T9.pen - .1, 280, 40, .9], [T9.cart - .1, 820, 40, .9], [T9.arq - 1.1, 820, 40, .9], [T9.arq - .2, 0, -40, .52]]);
       telaGrandeFundo(t, cam);
       const desl = seg(t, T9.mesmo - .1, T9.mesmo + .4);
       const IT = [["HD", "hd", -820, T9.hd, ["disco rígido (Hard Disk)", "guarda num disco que gira"]], ["SSD", "ssd", -280, T9.ssd, ["unidade de estado sólido", "sem disco: mais rápido"]], ["PEN DRIVE", "pendrive", 280, T9.pen, ["do tamanho de um chaveiro", "leva de um lugar para outro"]], ["CARTÃO DE MEMÓRIA", "cartao", 820, T9.cart, ["do celular e da câmera", "leva de um lugar para outro"]]];
-      window.HD_ANG = (t - T9.hd) * 5; const prox = [T9.ssd, T9.pen, T9.cart, T9.arq];
+      window.HD_ANG = (t - T9.hd) * 5; const prox = [T9.ssd, T9.pen, T9.cart, T9.arq - 1.1];
       IT.forEach(([nome, d, x, t0, nota], n) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return; brilho(x, -60, 270, seg(t, t0 - .05, t0 + .3) * (1 - .75 * seg(t, t0 + 2, t0 + 3)) * (1 - seg(t, T9.mesmo - .3, T9.mesmo)), t); pecaAdesivo(nome, d, x, -60, 1.2, [-.06, .04, -.03, .05][n], k, "#b45309");
         const kn = seg(t, t0 + .3, t0 + .7) * (1 - seg(t, prox[n] - .4, prox[n] - .05)); /* a nota só aparece com a peça em foco */ if (kn > 0) { g.save(); g.globalAlpha = kn; g.font = `800 34px ${F}`; const w = Math.max(...nota.map(z => g.measureText(z).width)) + 40; g.fillStyle = "#fff"; g.strokeStyle = "#b45309"; g.lineWidth = 4; rr(x - w / 2, 250, w, nota[1] ? 100 : 60, 18); g.fill(); g.stroke(); txt(nota[0], x, 281, 34, 800, NAVY); if (nota[1]) txt(nota[1], x, 322, 30, 700, "#475569"); g.restore(); } });
       // os arquivos voando para dentro
@@ -429,7 +429,7 @@ const ONDE = [
 CENAS[13] = { chip: "ONDE EU USO ISSO?",
   sons() { const s = [[INI[13] + .02, "whoosh"], [T13.onde, "festa"]]; ONDE.forEach(O => { s.push([O.t, "pop"], [O.E, "toque"], [O.P, "toque"], [O.S, "ding"]); }); return s; },
   draw(t) {
-    const cam = camAt(t, [[INI[13], 0, -200, .6], [T13.onde + 1.2, 0, -200, .6], [T13.merc - .3, -1000, 0, .9], [T13.s1 + .3, -1000, 0, .9], [T13.cel - .3, 0, 0, .9], [T13.resp + .3, 0, 0, .9], [T13.urna - .3, 1000, 0, .9], [T13.foto + .4, 1000, 0, .9], [FIMC[13], 0, -60, .55]]);
+    const cam = camAt(t, [[INI[13], 0, -200, .6], [T13.onde + 1.2, 0, -200, .6], [T13.merc - .3, -1000, 0, .9], [T13.s1 + .3, -1000, 0, .9], [T13.cel - .3, 0, 0, .9], [T13.resp + .3, 0, 0, .9], [T13.urna - .3, 1000, 0, .9], [T13.foto + .1, 1000, 0, .9], [T13.foto + .9, 0, -60, .55], [FIMC[13], 0, -60, .56]] /* termina com os 3 exemplos lado a lado (resumo) */);
     telaGrandeFundo(t, cam, "#ecfeff");
     { const ka = 1 - seg(t, T13.onde + .9, T13.onde + 1.2) * (1 - seg(t, FIMC[13] - .5, FIMC[13] - .2)); g.save(); g.globalAlpha = ka; palavra("ONDE EU USO ISSO?", 0, -470, seg(t, T13.onde - .05, T13.onde + .35), 120); g.restore(); }
     ONDE.forEach((O, n) => { adesivo(f => { cartaoAdesivo({ cor: O.cor, tit: O.tit, ic: tt => { g.scale(1.45, 1.45); g.translate(0, -12); O.ic(tt); }, x: O.x }, t, f, null, 860, 640); if (f) return;
