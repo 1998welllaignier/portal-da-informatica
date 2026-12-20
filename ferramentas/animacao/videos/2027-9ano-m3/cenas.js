@@ -122,7 +122,7 @@ CENAS[1] = { chip: "O DESAFIO",
   sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "desafiou"), "misterio"], [wt(1, "mouse"), "pop"], [wt(1, "mouse") + .7, "sumiu"], [wt(1, "impressora"), "pop"], [wt(1, "impressora") + .8, "sumiu"], [wt(1, "recreio") - .3, "alerta"]]; },
   draw(t) {
     const tDe = wt(1, "desafiou"), tOb = wt(1, "objeto"), tPg = wt(1, "perguntas"), tR = wt(1, "Rafa"), tMo = wt(1, "mouse"), tIm = wt(1, "impressora"), tJe = wt(1, "Desse"), tRe = wt(1, "recreio");
-    const cam = camAt(t, [[INI[1], 960, 540, 1], [tR - .3, 1000, 520, 1.05], [tJe - .3, 1100, 480, 1.18]]);
+    const cam = camAt(t, [[INI[1], 960, 540, 1], [tR - .3, 1000, 520, 1.05], [tJe - .3, 1100, 470, 1.18], [tRe - .25, 1240, 545, 2.3]]);
     patio(t, cam);
     julia(620, 720, .66, [[INI[1], "animada"], [tDe, "explicando"], [tR, "feliz"], [tJe, "pensando"]], t);
     rafa(1240, 720, .66, [[INI[1], "curiosa"], [tR - .05, "animada"], [tIm + .7, "confusa"], [tJe - .05, "preocupada"]], t);
@@ -399,4 +399,6 @@ CENAS[15] = { chip: "",
     const kf = eout(seg(t, INI[15] + .3, INI[15] + .9)); g.save(); g.globalAlpha = kf; g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(520, 760, 880, 100, 50); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 812, 54, 900, NAVY); g.restore();
   } };
 
+// transições do próprio meio em toda troca de cenário, em rodízio (regra 33)
+comTransicoes(CENAS, { 1: "cortina", 2: "iris", 9: "wipe", 13: "cortina", 14: "iris", 15: "wipe" });
 iniciarVideo(CENAS);

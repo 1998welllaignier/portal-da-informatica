@@ -29,12 +29,26 @@ if (conta("holofote") === 0) aviso("sem holofote: detalhe entre muitos, número 
 const gl = [...js.matchAll(/glitch\(t,\s*[^,]+,\s*([\d.]+)/g)].map(m => +m[1]); if (gl.some(d => d > .3)) ruim("glitch com mais de 0,3 s");
 if (conta("glitch") > 0 && !/"glitch"\]/.test(js)) ruim("glitch na tela sem o som \"glitch\" em sons()");
 
-// --- personagem presente (5.4 e PADRAO-VIDEOS-2D: bonequinho na maioria das cenas; verificador antigo reprovava < 30%) ---
+// --- personagem presente (CARDÁPIO 4.1 e regra 29 do PADRAO-VIDEOS-2D: o personagem fixo aparece em pelo menos METADE das cenas) ---
 const blocos = js.split(/CENAS\[\d+\]\s*=/).slice(1);
 const nomes = [...js.matchAll(/const (\w+) = \([^)]*\) => pers\(/g)].map(m => m[1]).concat(["pers", "personagem"]);
 const comP = blocos.filter(b => nomes.some(n => new RegExp("(?<![\\w.])" + n + "\\(").test(b))).length;
 const pct = blocos.length ? Math.round(100 * comP / blocos.length) : 0;
-pct >= 30 ? bom(`personagem em ${comP} de ${blocos.length} cenas (${pct}%)`) : ruim(`personagem em só ${comP} de ${blocos.length} cenas (${pct}%): o mínimo é 30% (o ideal, a maioria)`);
+pct >= 50 ? bom(`personagem em ${comP} de ${blocos.length} cenas (${pct}%)`) : ruim(`personagem em só ${comP} de ${blocos.length} cenas (${pct}%): o mínimo é a metade (regra 29)`);
+
+// --- mão com um dedo só em pé (regra 28) ---
+/👆|☝/.test(js) ? ruim("emoji de um dedo só em pé (👆/☝): use 👉 ou a mão de desenho apontando de lado (regra 28)") : bom("nenhuma mão com um dedo só em pé");
+
+// --- transições (regra 33): toda troca de cenário precisa de transição do próprio meio ---
+const RE_FUNDO = /\b(fundo\w*|patio|sala|quarto|telaGrandeFundo|salaAula|estudio|salaTV)\(t/;
+const fundoDe = b => { const m = b.match(RE_FUNDO); if (m) return m[1]; // cena que desenha por uma função auxiliar (ex.: cenaSinais(4, t))
+  for (const [, nome] of b.matchAll(/(\w+)\(\s*\d+\s*,\s*t\b/g)) { const i = js.indexOf("function " + nome + "("); if (i < 0) continue; const corpo = js.slice(i, js.indexOf("\nfunction ", i + 10) > 0 ? js.indexOf("\nfunction ", i + 10) : i + 4000); const f = corpo.match(RE_FUNDO); if (f) return f[1]; }
+  return "?"; };
+const fundos = blocos.map(fundoDe);
+const mapaT = (js.match(/comTransicoes\(CENAS,\s*\{([^}]*)\}/) || [, ""])[1], comMapa = new Set([...mapaT.matchAll(/(\d+)\s*:/g)].map(m => +m[1]));
+let trocas = 0, comTrans = 0; for (let i = 1; i < fundos.length; i++) if (fundos[i] !== fundos[i - 1]) { trocas++; if (comMapa.has(i) || /\b(cortinaDiagonal|iris|wipe|matchCut|clarao)\(/.test(blocos[i])) comTrans++; }
+const tiposT = [...mapaT.matchAll(/:\s*"([\w-]+)"/g)].map(m => m[1]); if (tiposT.some((x, i) => i && x === tiposT[i - 1])) ruim("transição do mesmo tipo duas vezes seguidas (o rodízio é obrigatório)");
+comTrans === trocas ? bom(`transição em todas as ${trocas} trocas de cenário`) : ruim(`${trocas - comTrans} de ${trocas} trocas de cenário sem transição (corte seco): use transicao/cortinaDiagonal/iris/wipe/matchCut (regra 33)`);
 
 // --- som em toda cena ---
 const semSom = blocos.filter(b => !/sons\(\)\s*\{\s*return\s*\[\s*\[/.test(b) && !/sons\(\)\s*\{\s*const s = \[/.test(b)).length;

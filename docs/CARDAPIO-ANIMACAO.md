@@ -23,7 +23,7 @@ O professor nunca precisa saber de onde veio cada técnica. Se ele não estiver 
 
 ## 2. O caminho de um vídeo (do roteiro à entrega)
 
-1. **Roteiro e voz já existem** (fluxo de sempre: `PADRAO-VIDEOS-2D.md`, voz Gemini/Charon, crivo). A animação **não mexe na voz**: as cenas se encaixam nela.
+1. **Roteiro e voz já existem** (regras em vigor no topo do `PADRAO-VIDEOS-2D.md`: voz do Chilito, crivo). A animação **não mexe na voz**: as cenas se encaixam nela.
 2. **Mundo**: uma frase. Ex.: 6º M2: "dentro do computador há uma cidade; o 2 + 3 viaja de trem pelas três estações".
 3. **Tipo de cada cena** (seção 3) → **estilo** → **mapa** (seção 6) → professor aprova.
 4. **Amostra** de 20–30 s da parte mais difícil (sempre que houver estilo novo ou mundo novo).
@@ -32,7 +32,7 @@ O professor nunca precisa saber de onde veio cada técnica. Se ele não estiver 
 7. **Montagem com conferências**: `bash ferramentas/animacao/montar.sh <pasta> [--de X --ate Y] [--vinheta "MISSÃO 2" "TÍTULO" "6º ANO"]`
    (verificador de legenda/selo/etapa → imagem → música e efeitos → voz → congelamentos, telas pretas, volume → folha de contato).
 8. **Olhar** a folha de contato e os quadros-chave (seção 8). **Júri independente** em vídeo importante (seção 8.3).
-9. Entregar numa **pasta nova** do Downloads (`VER dd-mm - …` para aprovar, `SUBIR dd-mm - …` para o YouTube) e, quando for troca de vídeo, com o **antes × depois**. Nada substitui o vídeo atual no portal nem no YouTube sem o "sim" do professor.
+9. Entregar por **cartão de arquivo no chat** (MP4 + `POSTAR.txt`, pasta "SUBIR dd-mm - Video …" do scratchpad; o professor anexa na 🏭 Produção), regra 44 do `PADRAO-VIDEOS-2D.md`. Quando for troca de vídeo, com o **antes × depois** se ele pedir. Nada substitui o vídeo atual no portal nem no YouTube sem o "sim" do professor.
 
 ---
 
@@ -69,7 +69,7 @@ Leia a fala da cena e procure os **sinais**. Uma cena tem **um tipo principal** 
 Cada ficha diz quando usar, quando **não** usar, a **assinatura** (o que tem de aparecer para o estilo ser reconhecido) e os cuidados. "Pronto" = já está em `ferramentas/animacao/`; "a construir" = na primeira vez, monte a peça na biblioteca (e mostre a amostra ao professor).
 
 ### 4.1 Personagem atuando — pronto (`personagem.js`)
-- **Quando:** problema, susto, dúvida, descoberta, alerta e vitória; ou seja, toda virada da história. O personagem fixo da série aparece em pelo menos metade das cenas, nem que seja pequeno num canto do mundo.
+- **Quando:** problema, susto, dúvida, descoberta, alerta e vitória; ou seja, toda virada da história. O personagem fixo da série aparece em pelo menos metade das cenas, nem que seja pequeno num canto do mundo, **olhando ou apontando para o assunto** (espelhe com `g.scale(-1, 1)` quando ele estiver do lado direito). O `conferir_regras.mjs` reprova abaixo da metade.
 - **Assinatura (técnica do ClaudeAnimationBase):** **antecipação** (encolhe e aperta os olhos uns 0,3 s antes de mudar) → **reação** (estica, dá um pulinho, os olhos abrem) → **acomodação** (passa um pouco do ponto e volta). Cada emoção tem o **seu movimento** e ele nunca fica parado. Os **olhos lideram**, o corpo segue e o cabelo chega por último.
 - **Emoções prontas:** foco, surpresa, curiosa, pensando, animada, maravilhada, feliz, orgulhosa, triste, preocupada, assustada, confusa, explicando. Use `pose(t, [[t0, "foco"], [wt(k, "arregalou") - .05, "surpresa"], …])`.
 - **Marcas pintadas** junto da cabeça: `!` (susto), `?` (dúvida), estrelas (alegria), brilho, gota (aflição), coração, lâmpada (ideia).
@@ -143,7 +143,7 @@ Tiradas do `DIRECTOR.md` do lemo-opuscar, do `ANIMATION_GUIDE.md` do ClaudeAnima
 ### 5.3 Câmera
 - Pelo menos **4 movimentos diferentes** no vídeo (aproximar, afastar, deslizar, mergulhar, passear) e **um plano assinatura** que o aluno vai lembrar (no 6º M2: o mergulho na tela da calculadora).
 - A câmera nunca fica morta: `aplicaCam` tem uma deriva leve, sempre.
-- Transições **do próprio meio** (mergulho, cortina diagonal, íris, o adesivo que cobre a tela); nada de corte seco sem motivo.
+- Transições **do próprio meio** (mergulho, cortina diagonal, íris, wipe, o adesivo que cobre a tela), **em rodízio**, em toda troca de mundo ou de lugar; nada de corte seco sem motivo (no 9º M3 e no 7º M4 de 20/12 isso faltou na 1ª montagem).
 
 ### 5.4 Personagem e emoção
 - A emoção segue a fala: problema → curiosa ou preocupada; "arregalou" ou "de repente" → surpresa; "por quê?" → curiosa ou pensando; "ideia" ou "descobriu" → animada com lâmpada; "perdeu" ou "sumiu" → triste ou assustada; "conseguiu" → feliz ou orgulhosa; explicando para a turma → explicando.
@@ -243,6 +243,7 @@ Renderizador: `mg-styles-15/harness/render.mjs` (o `montar.sh` baixa sozinho se 
 ## 8. Conferência antes de entregar
 
 ### 8.1 Automática (o `montar.sh` faz e para se falhar)
+- **regras do cardápio** (`conferir_regras.mjs`): limites dos efeitos (pullback ≤ 2, match cut ≤ 2, glitch ≤ 2 e ≤ 0,3 s com som, track matte = 1), granulado, brilho, mask reveal, personagem em ≥ metade das cenas, som em toda cena, nada datado na tela (20/12/2026);
 - **máquina pronta** (`ferramentas/preparar_maquina.sh --conferir`: fontes, bibliotecas, Chrome) e **fonte Poppins carregada da pasta `fontes/`** com o nome cabendo no selo ("✅ fonte Poppins carregada; nome cabe no selo (409 px)"). Sem isso, nada é gravado (20/12/2026);
 - verificador ✅ (nada embaixo da legenda, do selo ou da etapa; nenhuma palavra marcada errada; nenhum erro na página);
 - congelamentos = 0; telas pretas = 0 (ou só as de propósito); volume parecido entre os vídeos.
@@ -255,7 +256,7 @@ Renderizador: `mg-styles-15/harness/render.mjs` (o `montar.sh` baixa sozinho se 
 4. Conferir texto de tela com a **ortografia** e os **fatos** (Regras de ouro 1 e 2).
 5. **Primeira e última letra de cada texto** em tamanho real: nenhuma encosta ou fica embaixo de ícone, emoji, círculo, borda de cartão ou outro texto (regra 5.1, 16/12/2026). Olhe **cada tipo de cartão/cabeçalho** do vídeo pelo menos uma vez com o título mais comprido que ele recebe.
 
-### 8.3 Júri independente (vídeos novos de estilo ou mundo, e qualquer vídeo que o professor vá comparar)
+### 8.3 Júri independente — OBRIGATÓRIO em todo vídeo de mundo novo (ou seja, quase todo vídeo de missão) e em qualquer vídeo que o professor vá comparar
 Um agente separado, que **não fez** o vídeo, olha a folha de contato e os quadros e dá nota de 1 a 10 em: fidelidade ao estilo, ideia e gancho, movimento, composição e letras, acabamento, som e sincronia, parte técnica. Também lista de 5 a 10 consertos por ordem de impacto (base: `mg-styles-15/rubric.md`). O Claude faz **uma rodada de consertos**, confere de novo e entrega dizendo o que mudou.
 
 ---

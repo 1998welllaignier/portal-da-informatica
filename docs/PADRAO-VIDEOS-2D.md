@@ -1,8 +1,73 @@
-# 🎬 Padrão dos vídeos das missões — estilo 2D com bonequinhos
+# 🎬 Padrão dos vídeos das missões
 
-Aprovado pelo professor em 09/11/2026 ("é disso que eu estou falando desde o começo").
-Ficou melhor que o 3D e gasta bem menos. **Todo vídeo novo de missão segue este padrão.**
-Modelo de referência: `ferramentas/video2d/modelo-cabo-submarino.html` (8º ano · Missão 2, cena do cabo submarino).
+> **Como ler este documento (faxina de 20/12/2026, pedido do professor):** a seção **📌 REGRAS EM VIGOR**, logo abaixo, é a lista única e atual. Tudo o que vem depois dela é **registro histórico** (como cada regra nasceu e o fluxo antigo do `video2d`). Onde o histórico conflitar com as Regras em vigor, **valem as Regras em vigor**. Detalhes de estilo por cena: `docs/CARDAPIO-ANIMACAO.md`.
+
+## 📌 REGRAS EM VIGOR (20/12/2026)
+
+**Ferramenta atual:** animação em código (`ferramentas/animacao/`, skill "diretor-de-animacao"), 1920×1080, 30 quadros por segundo, montada com `bash ferramentas/animacao/montar.sh <pasta> --vinheta "MISSÃO N" "TÍTULO" "Nº ANO"`. **Vídeos de referência (modelos para copiar o estilo):** 7º M3 Registros (aprovado: "tá ótimo") e a leva 1 de 2027 já aprovada (`videos/2027-8ano-m3`, `2027-9ano-m1`, `2027-9ano-m2`). Referência de roteiro e emoção: a aula especial "Quem inventou a IA?". O `ferramentas/video2d/` (modelo do cabo submarino, `finalizar.py`, `verificador.py`) é o fluxo **antigo**: só para manutenção de vídeos feitos nele.
+
+### 🎢 Ideia e roteiro
+1. **Edutretenimento:** o assunto vira um **mundo** com regras, personagens, humor e surpresa (metáfora). Referência: a Cidade Teclado.
+2. **Cada vídeo, um mundo novo**, nascido do assunto, que nunca se repete (só a "engrenagem" se reaproveita).
+3. **História que atravessa o vídeo inteiro** (o personagem tenta, erra, descobre e vence): problema → solução.
+4. **Todo o conteúdo da apostila**, correto, explicado e demonstrado (não basta citar).
+5. Frases curtas, surpresa e humor; uma ideia por cena; **12 a 20 cenas**.
+6. **Todo termo e toda sigla explicados na própria voz**; sigla com o que cada letra significa. O roteiro volta para ajuste **antes** da voz se faltar explicação.
+7. **Termo em inglês:** em inglês (pronúncia de inglês) → em português → explicação.
+8. **Regra do jogo logo no começo:** o que a história vai juntar aparece desde o início (vagas tracejadas, espaço do ✓).
+9. **Cada série é uma ilha:** nunca "no 7º você viu…"; explicar de novo, completo.
+10. **Vídeo reaproveitável:** sem ano, bimestre, turma ou data dentro do vídeo.
+11. **Só fatos verificados** (Regra de ouro 1) e **ortografia revisada** (Regra de ouro 2); linguagem da idade da série (Regra de ouro 3).
+12. **"Onde eu uso isso?"** em cena própria e **"Missão cumprida"**.
+
+### 🎙️ Voz (Chilito, oficial desde 15/12/2026)
+13. O Claude escreve o roteiro de voz: no topo, `Nome do arquivo: voz-<pasta do vídeo>-v<versão>.mp3`; emoções entre colchetes (a voz não lê); pronúncias; **1 s de pausa entre parágrafos e 2 s antes de "Onde eu uso isso?"**. O texto completo vai no chat, pronto para copiar.
+14. **Nunca gerar voz sem o professor pedir.** Ele gera no Chilito, salva em "Áudios do Chilito" (Drive) e avisa "já subi".
+15. **Crivo:** transcrever (Whisper local) e comparar palavra por palavra. 🟢 desvio pequeno e inofensivo → a legenda se ajusta; 🔴 número, negação, nome, termo técnico ou palavra trocada → voz nova.
+16. **Nunca esticar, cortar nem alterar a voz:** as cenas se encaixam nela. Música baixinha em volume fixo, a voz sempre por cima.
+
+### 🎨 Tela
+17. **Abertura "digna de Oscar":** mini cena do próprio mundo + título + subtítulo do problema em amarelo + faixa "Prof. Welington Laignier".
+18. **Vinheta de entrada** (pixel art, 10 s, o professor e o Byte) antes de todo vídeo de missão. **Não há vinheta de saída:** a finalização é o **cartão final** ("AGORA É COM VOCÊS!" + faixa com o nome do professor + personagens acenando) (decisão do professor, 20/12/2026).
+19. **Selo** no canto de cima à direita: só "Prof. Welington Laignier" e "Informática · Nº ano", centralizados, com folga dos dois lados, **sem o "W"** (20/12/2026). Só o selo do `nucleo.js`.
+20. **Etiqueta da etapa** no canto de cima à esquerda.
+21. **Legenda de uma linha**, acendendo na palavra exata (`alinhar.py`), forma escrita certa das siglas, **que nunca cobre nada**. Nada importante abaixo de y = 940 (faixa da legenda), embaixo do selo ou da etapa.
+22. **Fonte Poppins**, carregada da pasta `ferramentas/animacao/fontes/` (20/12/2026).
+23. **Conceito em letras grandes amarelas** com contorno azul-escuro (palavra-conceito com mask reveal), etiquetas com seta e balões de fala brancos.
+24. **Texto nunca encosta** em ícone, emoji, círculo, borda ou outro texto: respiro ≥ 12 px.
+25. **Nenhum texto de cabeça para baixo ou espelhado** (20/12/2026).
+26. Texto fica na tela ≥ 1,5 s + letras ÷ 15; palavra-conceito ≥ 1,2 s. **Uma leitura de cada vez**; no momento importante, o assunto ocupa ⅓ da altura.
+27. Cores vivas e chapadas, contorno azul-escuro, cenário em camadas (fundo, meio, frente). Desenho com papel pedagógico (nada de enfeite solto).
+28. Mão nunca com um dedo só em pé (nem o emoji 👆); os dois braços nunca na mesma pose. Nada do boneco Clawd, de mascotes ou de marcas.
+
+### 🧍 Personagem e emoção
+29. **O personagem fixo da série aparece em pelo menos metade das cenas**, nem que seja pequeno num canto, olhando ou apontando **para o assunto**.
+30. **A emoção segue a fala** (problema → curiosa/preocupada; "de repente" → surpresa; "descobriu" → animada; "conseguiu" → feliz/orgulhosa) e forma **um arco no vídeo inteiro**.
+31. Toda mudança: **antecipação → reação → acomodação**, na palavra que a provoca (−0,05 s). Na **reação forte, a câmera fecha no rosto** (cabeça ≥ ⅓ da altura). Nunca parado.
+
+### 🎥 Câmera, efeitos e som
+32. **≥ 4 movimentos de câmera** diferentes e **um plano assinatura**; a câmera nunca fica morta.
+33. **Transição do próprio meio** em toda troca de mundo/lugar (mergulho, cortina diagonal, íris, wipe, match cut, em rodízio). **Nada de corte seco sem motivo.**
+34. **Sempre:** easing em tudo, granulado `VIDEO.grao = .04`, brilho no que está sendo falado (um por vez).
+35. **Quando a fala pede:** parallax (cenário), motion blur (algo rápido), **pullback ≤ 2**, **match cut ≤ 2**, **track matte = 1** (título), **glitch ≤ 2** (≤ 0,3 s, só falha digital/golpe, com som), mask reveal (conceito), split text (lista de 3+), holofote (detalhe/alerta).
+36. **Toda ação visível tem um som.**
+37. **Nada congela** (freezedetect = 0).
+
+### ✅ Conferência e entrega
+38. **Máquina pronta** (`ferramentas/preparar_maquina.sh`) antes de montar.
+39. **Travas automáticas do `montar.sh`** (não grava se falhar): fonte e selo, `conferir_regras.mjs` (efeitos, personagem, som, texto datado), verificador (legenda, selo, etapa, palavras); depois congelamentos = 0, telas pretas = 0, volume ≈ −16 LUFS.
+40. **Com os olhos:** primeiro **um quadro em tamanho real** (legenda colada, selo, nada invertido); depois a folha de contato, os quadros-chave (emoções, transições, avisos), a primeira e a última letra de cada texto.
+41. **Sincronia:** sortear 8 palavras no meio das cenas longas e conferir (Whisper) que a voz diz aquilo no tempo marcado.
+42. **Júri independente** em vídeo de mundo novo: um agente que não fez o vídeo dá notas e 5 a 10 consertos; uma rodada de consertos antes de entregar.
+43. **Mapa do vídeo** (uma linha por cena) e, em estilo ou mundo novo, **amostra de 20–30 s**: mandar ao professor; se ele não estiver, seguir a régua e **avisar no fim** o que foi decidido.
+44. **Entrega:** cartão de arquivo no chat (SendUserFile) com o MP4 e o `POSTAR.txt` (título ≤ 100 caracteres no modelo "Nº ano · Xº bim. 2027 · Missão N: … | Prof. Welington Laignier", descrição, playlist da série e do bimestre, conteúdo para crianças, Não listado), numa pasta "SUBIR dd-mm - Video …" do scratchpad. Nada de MP4 pelo repositório ou pelo Drive. O professor anexa na 🏭 Produção, que posta e liga em `P.videosMissao`. Atualizar o placar em `docs/VIDEOS-A-POSTAR.md`.
+45. **Vídeo que substitui outro** só entra com o "sim" do professor (com o antes × depois quando ele pedir).
+46. Código no repositório (`ferramentas/animacao/videos/<nome>/`); `voz/` e `out/` nunca entram no git.
+
+---
+
+# 🗄️ Registro histórico (como as regras nasceram; fluxo antigo do `video2d`)
+> Obsoleto ou substituído (não seguir): voz HeyGen/ChatGPT e voz Gemini/Charon como padrão (hoje: Chilito); formato 1280×720 (hoje: 1920×1080); "vinheta de encerramento" (nunca existiu; hoje: cartão final); "copiar o modelo do cabo submarino" e `gravar.py`/`finalizar.py`/`verificador.py` para vídeo novo (hoje: `ferramentas/animacao/`); "2 s entre parágrafos" e "0,7 s de silêncio entre cenas" (hoje: 1 s e 2 s antes do "Onde eu uso isso?", sem mexer na voz); "pasta nova no Downloads" (hoje: cartão de arquivo → 🏭); custos e limites do Gemini; "versão v4".
 
 ## Regra nº 1: edutretenimento (pedido do professor em 18/11/2026)
 - Referência: o **Especial Teclado** do 6º ano (2027), em que o teclado vira a "Cidade Teclado", com bairros. O professor quer que, quando alguém pensar no Portal da Informática, venha à cabeça esse tipo de vídeo.
@@ -33,13 +98,13 @@ Quando o professor disser o nome, é exatamente este estilo. A voz (Chilito, des
 - **Balões de fala brancos** curtos (o que o bonequinho pensa ou diz).
 - **Etiqueta da etapa** no canto superior esquerdo (ex.: O PEDIDO, O CABO SUBMARINO, DENTRO DO CABO).
 - **Selo do professor sempre visível** no canto superior direito: **só o nome "Prof. Welington Laignier" e, embaixo, "Informática · Nº ano"**, centralizados, com folga dos dois lados. **Sem o "W" redondo** (padrão aprovado pelo professor em 20/12/2026, para todos os vídeos daqui em diante). O nome nunca encosta na borda da caixa (o verificador confere). Cartão final com o nome dele. A escola só aparece em segundo plano.
-- Visual: cores vivas e chapadas, fonte Poppins bem grossa, formato **horizontal 1280×720 (16:9)**, 30 quadros por segundo.
+- Visual: cores vivas e chapadas, fonte Poppins bem grossa, formato horizontal 16:9 (era 1280×720 no `video2d`; na animação em código é **1920×1080**), 30 quadros por segundo.
 - 🔤 **Fonte Poppins sempre (20/12/2026):** vem da pasta `ferramentas/animacao/fontes/` do repositório (o `nucleo.js` carrega de lá) e é instalada pelo `ferramentas/preparar_maquina.sh`. Se ela faltar, o `verificador` reprova e nada é gravado (no `video2d`, o quadro sai com uma faixa vermelha). Sinal de fonte trocada: buracos entre as palavras da legenda e nome fora do selo.
 - 🙃 **Nenhum texto de cabeça para baixo ou espelhado na tela** (20/12/2026): quando um desenho gira ou vira (ex.: a árvore "de verdade" que vira de cabeça para baixo), os rótulos só aparecem depois que ele termina de virar. Texto invertido parece erro.
 
 ## Regras que não mudam (de antes)
 - Vídeo só para o professor projetar (aba 🎤 Aula do painel); os computadores dos alunos não têm som.
-- Voz: o professor gera no HeyGen (ou no ChatGPT) e manda o MP3. **Nunca esticar nem alterar a voz**: as cenas é que se ajustam à voz. Música de fundo baixinha, em volume fixo. Vinheta de abertura e de encerramento.
+- Voz (antigo; hoje é o Chilito): o professor gerava no HeyGen (ou no ChatGPT) e mandava o MP3. **Nunca esticar nem alterar a voz**: as cenas é que se ajustam à voz. Música de fundo baixinha, em volume fixo. Vinheta de entrada (a de encerramento nunca existiu: a finalização é o cartão final).
 - Toda sigla e todo termo técnico explicados; "Onde eu uso isso?" no fim.
 - Cada vídeo pronto vai para o YouTube (não listado, conteúdo para crianças, playlist da série) e o id entra em `P.videosMissao` (`js/historia.js`).
 
@@ -171,7 +236,7 @@ Aviso = vídeo curto em que o **Prof. Welington em desenho** (o mesmo do pixel d
 - **📁 Entrega no computador do professor (30/11/2026):** tudo o que vai para a pasta Downloads dele vai **numa pasta nova, só daquela entrega**, com nome bem claro: `SUBIR <dd-mm> - <o que é> (<título>)`, por exemplo `SUBIR 30-11 - Video aula IA 7o ano (Quem inventou a IA)`. Nunca misturar arquivo novo com coisa antiga numa pasta que já existe.
 Estas regras valem em toda conversa. A memória do Claude passou a apontar para esta seção.
 - Os slides foram substituídos por vídeos narrados das missões, um por missão, no padrão 2D (18/11/2026). Eles são projetados na sala (os PCs dos alunos não têm som) e ficam no painel do professor; quem estuda em casa assiste no portal.
-- Vinheta de abertura e de encerramento em todos os vídeos, com música baixinha; a de entrada é a de 10 s em pixel art com o professor, no estilo do jogo Byte (ferramentas/video2d/vinheta), desde 25/11/2026.
+- Vinheta de entrada em todos os vídeos (não há vinheta de saída: a finalização é o cartão final "Agora é com vocês!"), com música baixinha; a de entrada é a de 10 s em pixel art com o professor, no estilo do jogo Byte (ferramentas/video2d/vinheta), desde 25/11/2026.
 - **🎙️ Vozes do Chilito e o NOME de cada áudio (06/12/2026, aprovado pelo professor):** as vozes que o professor gera com o Chilito (IA Muse) ficam na pasta **"Áudios do Chilito"** do Google Drive dele. **Quem dá o nome é o Claude, no roteiro:** todo roteiro de voz traz no topo a linha `Nome do arquivo: voz-<pasta do vídeo>-v<versão>.mp3` (a pasta do vídeo é a do portal, ex.: `voz-efeitos-demo-v1.mp3`, `voz-2027-7ano-m3-v1.mp3`); gravou de novo → `v2`, `v3`…; em partes → `-parte1`, `-parte2`. O Chilito salva **exatamente** com esse nome; roteiro sem a linha → ele pergunta; nome que já existe → não substitui e avisa. Quando o professor disser "já subi", a conversa com o Google Drive conectado busca o áudio na pasta pelo nome (não precisa anexar) e faz o crivo. (O código antigo com data e hora, `audio` + DDMMAAAA + HHMM, não vale mais; o único arquivo assim é `audio061220262032.mp3`, a voz do vídeo "Os 12 efeitos".)
 - Voz: **Chilito (Muse, da Meta), oficial desde 15/12/2026**; antes era Gemini TTS (gemini-2.5-pro-tts, voz Charon), hoje só reserva. As cenas se encaixam na voz, sem esticar nem alterar a voz; música de fundo baixinha em volume fixo; o nome do professor, com a série e as turmas, em destaque em todos os vídeos.
 - Narração um pouco mais animada onde couber, com surpresa e suspense nos momentos certos (direções de emoção entre colchetes, que a voz não lê) (26/11/2026).

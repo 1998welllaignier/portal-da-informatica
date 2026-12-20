@@ -190,3 +190,19 @@ function holofote(x, y, r, k) {
   if (k <= 0) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const rg = g.createRadialGradient(x, y, r * .7, x, y, r * 1.6);
   rg.addColorStop(0, "rgba(8,12,28,0)"); rg.addColorStop(1, `rgba(8,12,28,${.55 * eio(cl(k))})`); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore();
 }
+
+/* ---------- 13. TRANSIÇÕES ENTRE CENAS (20/12/2026, regra 33: nada de corte seco sem motivo) ----------
+   comTransicoes(CENAS, { 2: "iris", 5: "cortina", 9: "wipe" }) — chame ANTES do iniciarVideo(CENAS).
+   Na entrada da cena k, a cena anterior continua viva por baixo e a nova entra por cima, em rodízio
+   (nunca o mesmo tipo duas vezes seguidas): "cortina" (diagonal), "iris" (círculo abrindo), "wipe" (varre da
+   esquerda), "wipe-cima" (sobe). dur = duração em segundos (padrão 0,6). */
+function comTransicoes(C, mapa, dur) {
+  dur = dur || .6;
+  Object.keys(mapa).forEach(ks => { const k = +ks, tipo = mapa[ks], orig = C[k].draw;
+    C[k].draw = function (t) {
+      const t0 = INI[k]; if (t >= t0 + dur || !C[k - 1]) return orig.call(this, t);
+      const kk = seg(t, t0, t0 + dur); C[k - 1].draw(t); g.setTransform(1, 0, 0, 1, 0, 0);
+      const B = () => orig.call(this, t);
+      if (tipo === "iris") iris(kk, 960, 480, B); else if (tipo === "cortina") cortinaDiagonal(kk, B); else wipe(kk, tipo === "wipe-cima" ? "cima" : "dir", B);
+    }; });
+}

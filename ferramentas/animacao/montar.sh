@@ -32,6 +32,8 @@ rm -rf "$MG/demos/animacao"; mkdir -p "$MG/demos/animacao/videos"
 FIM=$(node -e "const s=require('fs').readFileSync('$PASTA/palavras.js','utf8');console.log(s.match(/FIM=([0-9.]+)/)[1])")
 DE=${DE:-0}; ATE=${ATE:-$FIM}
 mkdir -p "$PASTA/out"; TMP=$(mktemp -d)
+# 1b) 📏 regras do cardápio (20/12/2026): efeitos, personagem, som, transições, mão, texto datado
+node "$AQUI/conferir_regras.mjs" "$PASTA" || { echo "⛔ regras do cardápio quebradas: nada foi gravado."; exit 1; }
 # 2) verificador
 if [ $PULA = 0 ]; then (cd "$MG" && node demos/animacao/verificar.mjs "demos/animacao/videos/$NOME" "$DE" "$ATE" 0.1) || { echo "⛔ verificador reprovou: nada foi gravado."; exit 1; }; fi
 # 3) imagem

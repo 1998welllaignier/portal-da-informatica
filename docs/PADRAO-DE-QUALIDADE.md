@@ -175,6 +175,181 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 - **~2 semanas antes de cada bimestre**, o Claude propõe os assuntos (BNCC) e o professor aprova.
 - Plano de 2027: documento "Informática 2027: proposta de assuntos por série (BNCC Computação)".
 
+## 4. Vídeos das missões (lista única e atual: **📌 REGRAS EM VIGOR** no topo de `docs/PADRAO-VIDEOS-2D.md`, 46 regras, faxina de 20/12/2026)
+- **Ferramenta:** animação em código (`ferramentas/animacao/`, skill "diretor-de-animacao"); o Claude escolhe estilos e efeitos pela régua de `docs/CARDAPIO-ANIMACAO.md`; o professor aprova o mapa e o resultado.
+- **Voz do Chilito** (roteiro escrito pelo Claude, nunca gerada sem o professor pedir, crivo obrigatório, nunca alterada).
+- **Um mundo novo por vídeo**, história problema → solução, personagem fixo da série em pelo menos metade das cenas, emoções pela fala, transições do próprio meio, legenda de uma linha que nunca cobre nada, selo sem o "W", fonte Poppins do repositório, vinheta de entrada e **cartão final "Agora é com vocês!"** (não há vinheta de saída).
+- **Travas automáticas** no `montar.sh` (máquina, fonte, regras do cardápio, verificador, congelamentos) + olhar um quadro em tamanho real + júri independente antes de entregar.
+- Padrão = videozinho curto. **Vídeo extra "ultra explicado"** só quando o professor pedir, para assunto difícil.
+- Histórico (voz Gemini/Charon, `alinhar_frases.py`/`fala_sync.py`, legenda de várias linhas): registro em `docs/PADRAO-VIDEOS-2D.md`, parte 🗄️.
+
+## 5. Marca". São as regras de ouro e o que todo material e toda função seguem.
+> - **Parte B — Registro das funcionalidades e decisões, por data:** começa em "## 📜 PARTE B". **Não precisa ler inteira:** procure (`grep -n`) o assunto em que vai mexer (ex.: "Roleta", "Leitura guiada", "Prova", "Lobby", "Vinheta") e leia só aquela seção.
+> - **Regras gerais que ficaram na Parte B** (valem para todo trabalho novo; leia a seção quando o trabalho tocar nesse assunto):
+>   - **Painel:** "🎛️ Toda funcionalidade tem controle no painel" · "🗄️ Controles do painel em gavetas" · "Contagem das telas" (1 tela = duplicado, 2 telas = estendido; o monitor do Veyon não conta) · "Caixas de mensagem" (nunca `alert()`, `confirm()` nem `prompt()`).
+>   - **Aluno e aula:** "📱 Celular sempre" · "🕺 Interação entre alunos sem bagunça" · "🧩 Emojis que o Windows 10 mostra" · "🪧 Sem plaquinha pendurada nos temas".
+>   - **Apostila:** "📖 Termo explicado antes de ser usado" · "📖 Só cobra o que foi explicado" · "👣 Trilha Passo a Passo já nasce junto" · "📝 Atividade de recuperação no portal" · "🌀 Novo modelo em espiral" · "🧭 Apostila em estações".
+>   - **Simuladores:** "🖥️ Simuladores fiéis ao programa real" · "🔎 Qual é o meu Windows?" · "🎬 Demonstração guiada antes do simulador" · "🖱️⌨️ Mousezinho e teclinhas" · "🃏 Cartão da missão em TODOS os simuladores" · "Robozinho assistente".
+>   - **Desenho:** "🎨 Desenhos e apostila com papel pedagógico de verdade" · "🎨 Todos os desenhos em LINHA CLARA" · "🎨 Desenhos: o Claude faz quase tudo".
+>   - **Vídeo** (além de `docs/PADRAO-VIDEOS-2D.md` e `docs/CARDAPIO-ANIMACAO.md`): "Vídeos 2D: nada encavalado" · "🎬 Vídeo: movimentos nunca travam" · "🇺🇸 Vídeos: termo em inglês".
+> - **Ao registrar algo novo:** regra que vale para todo material → Parte A (na seção certa); como uma função nova funciona → fim da Parte B, com a data.
+
+> 🚀 **Diretriz permanente de modernização (definida pelo professor em 17/11/2026)**
+> 1. **Abrangência:** vale para os **materiais novos** e também para os **materiais atuais** (revisões, bimestres em andamento, apostilas já publicadas).
+> 2. **Objetivo:** modernizar e atualizar o material didático dos alunos **o máximo possível**, sempre de forma **institucional, pedagógica, educativa e saudável** (sem exagero de telas, sem distração sem propósito, com linguagem adequada à idade e alinhada à BNCC).
+> 3. **Prioridade dos recursos interativos:** simuladores, jogos de autocorreção e recursos interativos de boa qualidade são **tarefas obrigatórias**, não opcionais.
+> 4. **Regra de troca:** quando um recurso novo não couber no tempo da aula, **troca de lugar**: o que for menos moderno ou menos atual (tabela para preencher, classificação simples, pergunta que um simulador já cobre) vira opcional ou sai, sem deixar nenhum conteúdo da missão descoberto.
+> 5. **Revisão contínua:** em toda missão nova ou revisada, fazer a pergunta "o que aqui ainda dá para modernizar?" e propor as trocas ao professor antes de aplicar.
+> 6. **Visto preservado:** quando uma missão já dada ganha tarefa obrigatória nova, quem já concluiu o Básico não perde o visto.
+
+> 🎢 **Regra de ouro 0 — Edutretenimento em TODOS os materiais (definida pelo professor em 18/11/2026)**
+> Vale para **todos os materiais, sem exceção**: vídeos, apostilas, simuladores, jogos, atividades, provas e o próprio portal. Sempre seguindo a **BNCC** e trabalhando de verdade o assunto que é para trabalhar, mas transformando-o numa **experiência de entretenimento**: um "mundo" com regras próprias, personagens, humor, desafio e surpresa (metáfora), para o aluno aprender se divertindo, quase sem perceber (**edutretenimento**, *edutainment*; **aprendizagem lúdica**). Referências aprovadas: o vídeo **Especial Teclado** (a Cidade Teclado com bairros) e os **simuladores do Windows 10 e 11**, de **alta fidelidade** (tão realistas que um usuário comum, em tela cheia, acharia que é o sistema de verdade; em 18/11 um aluno procurou o Roblox na pesquisa do simulador). É esse nível de qualidade e de diversão que todo material novo ou revisado precisa ter.
+> **Cada trabalho, um mundo novo (esclarecido pelo professor em 29/11/2026):** o mundo nasce do próprio assunto e **não se repete** de um trabalho para outro (a Cidade Teclado foi o mundo do teclado; o 🚂 trem foi o mundo da revisão, uma viagem pelas missões). O que se reaproveita entre os trabalhos é só a "engrenagem" que já funciona (mapa "você está aqui", sons, automático/manual, controles no painel), nunca o tema.
+
+> ✅ **Regra de ouro 1 — Só fatos verificados (definida pelo professor em 17/11/2026)**
+> **Nunca** entra no material didático (apostila, texto, vídeo, narração, imagem, desenho, simulador, prova, cartaz) uma informação que não foi verificada. Todo dado, número, data, nome e afirmação é conferido em **fonte confiável** antes de publicar (documento oficial, norma, patente, fabricante reconhecido, órgão público, enciclopédia de referência), de preferência em mais de uma fonte. Imagens e vídeos da internet servem só como **inspiração**: os números deles são conferidos um por um. Na dúvida, a informação não entra (ou entra com "cerca de", "até", "em geral"). As fontes consultadas ficam anotadas no commit ou no guia do professor.
+
+> ✍️ **Regra de ouro 2 — Revisão ortográfica e gramatical sempre (17/11/2026)**
+> Todo texto (apostila, legenda, narração, desenho, simulador, prova, documento) passa por revisão de ortografia, acentuação, concordância e pontuação antes de publicar, no português do Brasil. Siglas e termos em inglês escritos do jeito certo (CAT5e, RJ45, Wi-Fi, HTTPS).
+
+> 👀 **Regra de ouro 3 — Ver com os olhos do aluno (17/11/2026)**
+> Toda explicação tem que **chegar ao aluno**: linguagem que ele entende, ajustada à série (e à idade que ela indica: 6º ano ≈ 11 anos, 7º ≈ 12, 8º ≈ 13, 9º ≈ 14; 5º ≈ 10). Antes de publicar, ler o material **como o aluno leria**: "um aluno dessa idade entende sozinho? Que palavra ele não conhece? Que pergunta ele faria?". Nunca deixar nada por alto nem pensar "assim já está bom": se pode ficar mais claro, fica (exemplo do dia a dia, comparação, desenho com setas, frase mais curta).
+>
+> 🧭 **Como isso se aplica: informação em camadas, sem entupir (17/11/2026, nas palavras do professor)**
+> "Não deixar nada por alto" **não** é encher o aluno de texto. É **dar a oportunidade de saber**, inclusive o que ele nem sabia que poderia querer saber, porque nem todo aluno tem a iniciativa de pesquisar uma palavra que não conhece. Para cada informação, pesar onde ela aparece:
+> 1. **No texto, explícita:** o essencial para fazer a missão (curto, com exemplo e desenho).
+> 2. **Opcional, a um toque:** palavra com **pontilhado** (abre o significado), 📖 O que significa?, "🔌 Você sabia?", vídeo de curiosidade, ⭐ extra.
+> 3. **Fazendo:** simulador, jogo, o Bit mostrando.
+> Usar **todos** esses recursos e mudar de forma quando a necessidade pedir ("metamorfose ambulante", sem virar bagunça): nunca se prender a um tipo só. E nunca usar a camada opcional como desculpa para deixar de explicar o que é essencial.
+
+> 🎨 **Regra de ouro 4 — Padrão de ilustração: desenho de ilustrador, nunca rascunho (definida pelo professor em 19/11/2026)**
+> **Ler antes de desenhar qualquer coisa.** Os desenhos das apostilas estavam simples demais: "risquinhos", ícones soltos, cara de rascunho. O ponto de partida foram as ilustrações em cena de outra conversa (materiais do Professor Vinícius, "Equality and Equity", 3º ano). **Estilo oficial: o Estilo B, aprovado pelo professor em 19/11/2026** no teste de estilos (a mesma cena em três versões), "porque o contraste ajuda na visualização". É o estilo **linha clara** (*ligne claire*): contorno preto em tudo, cores vivas e chapadas, sombras sólidas e personagens com olhos grandes, combinando com os vídeos 2D. Guia de estilo, desenho aprovado e código-modelo: `ferramentas/ilustracoes/README.md` e `ferramentas/ilustracoes/referencia/`. Vale para **todo** material: apostila do aluno, versão ilustrada, portal, vídeos, provas e simuladores, nos **novos** e nas **revisões dos atuais**.
+>
+> **🎬 Cenas com gente: desenho feito por IA + camada que ensina feita por código (aprovado pelo professor em 19/11/2026, "ficou ótimo").** Desenhar personagens por código ficava duro (braços diferentes, cara de boneco). Por isso:
+> - **Personagens e cenas** (a turma vivendo uma situação) são gerados no **ChatGPT**, no computador de casa, sempre com a **ficha da turma** como referência fixa (`ferramentas/ilustracoes/referencia/ia/ficha_da_turma_IA.png`: Bia, Davi, Lara, Kauã, Yara e o Professor, sempre com as mesmas roupas) e **sem nenhuma letra dentro da imagem**. Cada imagem é conferida (mãos, proporção, nada escrito) e refeita se precisar.
+> - **Etiquetas, números, setas e contornos** ficam **por cima, por código** (`ferramentas/ilustracoes_2027/cenas.py`): sem erro de português e editáveis sem refazer o desenho.
+> - **Toda missão abre com uma cena** da situação-problema, no topo da página "Para começar" (âncora vazia). A etiqueta faz a pergunta da missão e **não entrega a resposta** das atividades.
+> - **Vale também para as aulas especiais e as aulas avaliativas (30/11/2026, professor):** toda aula nova abre com a sua cena. Quem faz as cenas de abertura é a conversa **🎨 Ilustrações** (ChatGPT do computador de casa, com a ficha da turma).
+> - **Esquemas** (teclado, janela, tabela, grafo, passo a passo) continuam **por código**, que é exato, leve e editável.
+> - Imagem em WebP, 1536 × 1024, cerca de 100 a 170 KB, em `img/cenas/<apostila>/<missão>.webp`.
+> - **Apostilas de 2026 também (20/11/2026, pedido do professor):** as missões que a turma ainda não fez no ano atual ganharam a cena de abertura (6º M4; 7º M3 e M4; 8º M4, também na 👣 Trilha; 9º M3 e M4; 5º M3 e M4), em `ferramentas/ilustracoes_2026/cenas_2026.py`. A Trilha usa a mesma imagem da apostila regular. As etiquetas fazem a pergunta da missão, sem entregar resposta de atividade.
+>
+> **Obrigatório em cada ilustração**
+> 1. **Cena, não ícone solto.** Sempre que o assunto permitir, a cena é montada em **planos**:
+>    - **fundo:** céu, parede, sala ou campo;
+>    - **plano médio:** o cenário (mesa, muro, computador, rack);
+>    - **primeiro plano:** os personagens e os objetos principais.
+>
+>    Referência: a cena do muro e do jogo de futebol que compara igualdade e equidade (céu, campo com bola, muro de tábuas, crianças em caixas).
+> 2. **Realismo em 2D:**
+>    - proporções corretas;
+>    - objetos que se reconhecem de verdade: o switch tem portas e LEDs; o monitor tem moldura, base e suporte da mesma cor; o teclado tem as teclas na disposição real;
+>    - detalhes que dão vida: texturas simples, linhas de tábua, reflexo na tela, sombra no chão;
+>    - luz e sombra suaves.
+>
+>    Referência de realismo: os nossos simuladores do Windows 10/11.
+> 3. **O desenho ensina.** Cada ilustração tem papel pedagógico real e mostra o conceito **sem precisar ler o texto**, com ✔ verde / ✘ vermelho, setas com etiquetas e destaque no detalhe que importa. Nunca é enfeite e **nunca entrega a resposta** das atividades.
+> 4. **Comparação lado a lado.** Quando há contraste (certo × errado, antes × depois, igualdade × equidade), usar **a mesma cena duas vezes**, mudando só o que importa.
+> 5. **Personagens fixos e consistentes.**
+>    - A mesma turma de bonequinhos em todo o material, com tons de pele variados e cabelos diferentes.
+>    - Expressões que reagem: piscar, apontar, comemorar.
+>    - O professor é sempre o mesmo.
+>    - Nenhum personagem é "palito".
+> 6. **Vocabulário com ícone que mostra o significado.** Cada palavra ou termo técnico tem um desenho próprio que o explica (balança = equidade, muro = barreira, porta abrindo = oportunidade), nunca um símbolo genérico.
+> 7. **Identidade visual única.** Mesma paleta, mesmo traço, mesma espessura de contorno e mesmo estilo de sombra do começo ao fim de cada apostila e entre as séries.
+> 8. **Tamanho que se enxerga.** Desenho que ensina não fica minúsculo no canto: tem tamanho para ser lido no papel e na tela.
+>
+> **Como trabalhar**
+> - **Conferir antes de entregar.** Renderizar a página em imagem e olhar cada desenho de perto, perguntando:
+>   - "Isso parece feito por um ilustrador ou parece rascunho?"
+>   - "Um aluno entende o conceito só olhando?"
+>
+>   Se parecer rascunho, ou se o aluno não entender só olhando, **refazer**.
+> - **Biblioteca de desenhos reaproveitáveis** no repositório (`ferramentas/ilustracoes/`), com personagens, objetos de informática e cenas. Assim, toda conversa e todo material novo usam os mesmos desenhos, no mesmo nível, em vez de começar do zero.
+> - **Revisão das apostilas atuais:**
+>   - série por série, começando pelos desenhos mais fracos;
+>   - mostrar ao professor o **antes e depois** e esperar a aprovação **antes de trocar**.
+> - **Cuidado de impressão (já aprendido):** sombra esfumaçada (*blur*) em PDF pode virar um retângulo cinza em alguns leitores e impressoras. Usar **sombra sólida** ou, quando necessário, gerar a página como imagem em alta resolução.
+> - **Regra de ouro 1 também no desenho:** toda informação dentro dele (nomes, números, peças, rótulos) é verificada em fonte confiável.
+
+---
+
+> 🖥️ **Regra de ouro 5 — Simulador primeiro, computador de verdade só em último caso (definida pelo professor em 20/11/2026)**
+> O que a BNCC pede ou exige de prática no computador é ensinado nos **simuladores ultrarrealistas do portal**, com **correção automática** (o professor não precisa conferir aluno por aluno) e em tela cheia. Tarefa no computador de verdade (sair do portal → checklist → voltar) só existe quando **nenhum simulador consegue fazer o papel**; antes disso, o Claude cria no simulador a função que faltar, com o mesmo realismo do Windows 10/11.
+
+
+## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
+- Pode haver mais de um botão, em lugares diferentes, para a mesma função. **Desde que todos mostrem, claramente e do mesmo jeito, se ela está ligada ou desligada.** Nunca um lugar diz "ligado" e outro diz "desligado".
+- O estado vem de **um só registro** (fonte única da verdade). Todos os botões leem esse registro.
+- O que não combina com o que está ligado fica **opaco, sem clique**. Ao tocar, diz o porquê. Exemplo: "🔒 Feche a leitura antes de dar a largada".
+- O que só vale a partir da próxima aula diz isso na hora. Exemplo: as regras da avaliativa congelam no ▶️ Iniciar.
+- Nome técnico: **visibilidade do status do sistema** (1ª heurística de Nielsen) e **prevenção de erros** (5ª heurística).
+- **📊 Quadro de status da aula (03/12/2026):** fica no alto do painel, em todas as abas, e mostra o que está valendo agora (aula, momento, largada, nota, tela cheia, quem está dentro, Praça, Modo Helena, avaliação do bimestre). **Toda função nova que muda o que vale na aula ganha um sinal nesse quadro**, lendo o mesmo registro dos botões (código: `saEstado` em `js/painel.js`).
+- **🚪 Quem foi tirado da aula não conta (03/12/2026):** toda lista, contagem, espera de resposta, sorteio ou placar novo da aula ignora quem está em `config/hoje_<turma>.fora` do dia (use `P.foraAula.ids(turma)`).
+- **🚦 Botão fora da hora (04/12/2026):** todo botão novo que não combina com algum momento da aula ganha `data-fh` e um motivo em `fhMotivos()` (js/painel.js): fica opaco, diz o porquê e pergunta "Usar mesmo assim?" — nunca some nem trava de vez.
+- **Ações sem volta (04/12/2026):** ficam numa gaveta vermelha fechada (`.pp-perigo`), longe do dia a dia, com confirmação.
+- A lista de problemas e a fila de correção estão em `docs/PROBLEMAS-DO-PAINEL.md`.
+
+## 🏝️ REGRA: cada série é uma ilha (30/11/2026, pedido do professor)
+Um aluno de uma série **não assiste nem lê** o material de outra série, e não lembra o que viu um ano antes. Então:
+- **Nunca** escrever "no 7º ano você viu…", "como você aprendeu no 6º ano…", "lembra do ano passado?", nem comparar com o vídeo ou a aula de outra série ("o aviso de vocês é diferente").
+- Quando o conteúdo depende de algo de outra série, **explique de novo, completo**, como se fosse a primeira vez ("Uma lista guarda vários dados em ordem…"). No máximo use "Você sabia?" ou "Relembrando:", sem citar a série.
+- Vale para apostila (original e ilustrada), roteiro, guia, vídeo, prova e jogos.
+
+## 🛡️ REGRA DE OURO: consertar uma coisa sem bagunçar outra (24/11/2026, pedido do professor, atenção dobrada)
+- Antes de mexer: entender **tudo o que depende** daquele trecho (quem chama a função, que telas usam o dado) e dizer ao professor o que mais a mudança afeta.
+- Mudança **pequena e no lugar certo**: corrigir a causa, sem "aproveitar" para mexer no que está funcionando.
+- **Antes de publicar, sempre:** `node --check` nos arquivos, os roteiros da turma simulada (`ferramentas/aula-simulada/`) e os verificadores ligados ao que mudou (**teste de regressão**: conferir que o que já funcionava continua funcionando). Se algo não puder ser testado aqui, avisar o professor o que conferir na sala.
+- No relato ao professor: o que mudou, o que **não** mudou e o que foi testado.
+
+## 🧰 REGRA: nada depende da máquina (20/12/2026, pedido do professor)
+- Fontes, imagens, bibliotecas e programas que um material precisa ficam **no repositório** ou são instalados pelo `ferramentas/preparar_maquina.sh` (que também confere tudo). Toda conversa nova roda o script antes de montar vídeo, desenho, PDF ou relatório.
+- Por quê: a máquina antiga tinha a fonte Poppins instalada por fora, sem registro; na máquina nova, o vídeo 06 saiu com a legenda esburacada e o nome do professor fora do selo.
+- Fonte nova, pacote novo ou programa novo → entra no repositório (com a licença) e no script **no mesmo dia**.
+- Antes de entregar algo visual, olhar **pelo menos um quadro/página em tamanho real** (a miniatura esconde letra trocada).
+
+## 1. Conteúdo da apostila (cada missão)
+- 💡 Para começar · 📖 O que significa? · 🌎 Onde eu uso isso? · 🎮 Mão na massa · 🟢 Básico · 🟡 Desafio · 🔴 Turbo · ✅ Perguntas rápidas · 🧠 Resumo.
+- **Aluno resolve sozinho:** toda resposta está escrita na apostila; o professor é apoio, não peça principal (`verificar_autonomia.js` = 0 / 0).
+- **Nada explicado por alto:** toda sigla e termo técnico com significado, tradução (só quando faz sentido: HD, SSD sim; hardware, software não), o que é, onde se vê e para que serve.
+- **Visual sempre:** toda explicação seguida de um desenho com setas e legendas.
+- **"Onde eu uso isso?"** em todos os materiais (apostila, ilustrada, vídeo, guia, roteiro).
+- **Seguir a BNCC Computação** (código da habilidade no guia).
+- **Correção automática sempre que possível** (`docs/PADRAO-ATIVIDADES.md`).
+- **Tudo dentro do navegador (10/11/2026):** nada de aplicativos externos (Bloco de Notas, Paint) para digitar ou desenhar: o aluno escreve na própria tarefa. Programa de fora só quando o próprio assunto da BNCC é o computador (ex.: criar pasta, salvar arquivo, ver metadados).
+- **Nunca pedir para desligar o computador no fim da aula (10/11/2026)**, e não pôr nada no lugar. Avisos curtos de não mexer nos cabos, na mesa e nos arquivos dos colegas podem ficar.
+- **Feita para o aluno resolver sozinho e para pontuar (11/11/2026):** toda apostila nova já nasce pensada para a pontuação do placar: as atividades de 🎮 Mão na massa, 🟢 Básico, 🟡 Desafio e 🔴 Turbo com **correção automática** (é ela que dá os pontos na hora), com dicas e resolução comentada dentro do portal. O máximo possível o aluno faz sozinho; o professor entra só quando é preciso, para os alunos atípicos (🧩) e para os de baixo rendimento (👣 Trilha).
+- **Programação em blocos (2027):** editor de blocos dentro do próprio portal, sem Scratch (10/11/2026).
+
+## 2. O que já vem pronto no portal (automático, desde que o material siga o formato)
+Estas funções estão no código: todo material novo ganha sozinho. Só é preciso preencher os campos certos.
+- **📖 Palavra explicada (11/11/2026):** cada termo do "O que significa?" (`termos: termo, rotulo, def`) vira um botãozinho sublinhado nos textos da missão; o aluno toca e abre um **modal** com o significado. → Preencher bem os `termos` de cada missão (o `termo` sem parênteses é o que o portal procura no texto).
+- **✅ Resposta + 💬 Como explicar na apostila do professor (11/11/2026):** na 👀 Visualização do professor (painel, aba Aula), com o login de professor, **toda** atividade de **todas** as páginas (Mão na massa, O que significa?, Onde eu uso isso?, Básico, Desafio, Turbo, Perguntas rápidas, Resumo, Autoavaliação) tem o botão **✅ Resposta**: um modal com a resposta e uma **explicação breve para o professor explicar à turma**. Os alunos não têm esse botão.
+  → Todo material novo precisa trazer: `explicacao` (resolução comentada) em cada atividade; `why` em cada item de escolha/classificar/sinais/mensagens; e, em `dados/explicacoes-prof.js`, a explicação de cada item das Perguntas rápidas (`vf`) e de atividades sem resolução comentada (`at`). Conferir com o teste "fracos = 0" (nenhuma atividade sem explicação).
+- **⏱️ Cronômetro da aula na apostila dos alunos (11/11/2026):** durante a aula da turma, a barra de cima mostra a contagem regressiva (min:seg) para o fim da aula e o horário final; nos últimos 10 min fica vermelho e nos últimos 5 pisca. Usa o horário da turma no catálogo (`aula: { dia, ini }`, aula de 1h15).
+- **🧍 Avatar (11/11/2026):** logo depois do código, o aluno monta o bonequinho (pele, cabelo, blusa, calça, boné, óculos) em 2 min; a ⚽ camisa de futebol vira uniforme de jogador (modelo de listras/faixa/metade, número, calção, meião e chuteira, com as cores que o aluno quiser; sem escudos nem nomes de times reais; botão 💡 Ver ideias de uniformes abre um modal com 12 modelos prontos para tocar e vestir); 💼 Profissões: modal com 35 profissões prontas (das comuns às divertidas: médica, professor, engenheira, pedreiro, programador, chef, bombeira, astronauta, coveiro, palhaço, mágico, detetive, pirata…) e escolhas soltas de roupa por cima, na cabeça, na mão e no rosto; inclui o 👨‍🏫 Prof. Welington (cabelo penteado para trás, barba, camiseta branca). Passo 1 obrigatório: masculino ou feminino (escolha livre, sem pergunta explicando), cor da pele e cabelo; só depois destravam roupas, profissões e camisas de futebol. No topo, sempre visíveis e do mesmo tamanho: 😎 Usar o mesmo da última vez e 🏫 Usar o uniforme de Curionópolis (mantém pele e cabelo do aluno); o último avatar fica salvo e o aluno pode mudar quando quiser, com cronômetro. O botão 🏫 do uniforme só destrava depois do passo 1 (masculino/feminino, pele e cabelo), a não ser que o aluno já tenha avatar salvo. Quem não salva entra com o avatar que já tinha ou, se é a primeira vez, com o **uniforme da escola** e o portal **sorteia o que o aluno não escolheu** (masculino/feminino, tom de pele, tipo e cor do cabelo). Aviso amarelo no topo para sozinho (2 min) e para dupla. **🔒 O avatar não muda durante a aula:** depois de entrar, se sair e entrar de novo no mesmo dia, o portal não abre o editor (campo `usadoEm`) (11/11/2026). **Em dupla:** um de cada vez, **1 minuto para cada um**, com aviso amarelo explicando a vez (1 de 2 / 2 de 2); acabou o tempo do primeiro, passa para o colega (11/11/2026). Fica em `progresso/<aluno>_avatar` (`js/podio.js`). A miniatura do avatar (rosto, numa bolinha) aparece na barra de cima, junto com o nome; no placar e no pódio aparece o bonequinho inteiro.
+- **🏆 Placar ao vivo e pódio (11/11/2026):** botão 🏆 Placar no painel abre, numa aba para o projetor, o ranking da missão do dia que muda na hora; congela nos últimos 5 min (suspense); 🏁 Finalizar aula (no placar ou no 🔴 Ao vivo) ou o fim do horário mostram o pódio animado (🥉→🥈→🥇, confete) e a lista completa; cada aluno recebe na tela a sua posição, **com confete na tela de todos** (11/11/2026). **🔊 Sons no placar (11/11/2026):** só no computador do professor (os dos alunos não têm som): rufar de tambor + ding no 3º e 2º lugar + **tcharam no estilo videogame antigo (8 bits, melodia própria)** no 1º + estalinhos do confete no pódio; "plim" quando alguém novo pega a coroa; som de suspense quando o placar congela. Gerados pelo navegador (`js/sons.js`, sem arquivos de áudio). Botão 🔊 no placar liga/desliga (o navegador só toca depois de um clique na página). **🏁 Finalizar aula** fica em 3 lugares: no cabeçalho do painel (botão vermelho, escolhe a turma e confirma), no 🏆 Placar e no 🔴 Ao vivo (11/11/2026). **Pontos do pódio não são nota.** Pontuação: Mão na massa 60, Básico 100, Desafio 150, Turbo 200 por atividade, menos por erro e por dica, + bônus de rapidez do Básico; o total vira 0 a 1000 sobre o máximo da apostila do aluno (a Trilha 👣 disputa igual); dupla ocupa uma posição só, com os dois nomes.
+- **👑 Rei da sala (11/11/2026):** quem está em 1º lugar no placar da aula ganha uma **coroinha flutuando perto do avatar** (não encaixada na cabeça): na barra de cima da tela do aluno (com o selo "👑 Rei da sala · 1º lugar" e um aviso grande "Você é o rei da sala!"), no 🏆 placar do projetor e no 🔴 Ao vivo. Quem perde a coroa recebe "Alguém passou na sua frente!". Avatar feminino = "Rainha da sala"; dupla = "Reis da sala"; empate no 1º lugar = coroa para todos; com 0 pontos ninguém é rei. No placar congelado (últimos 5 min) a coroa não muda.
+- **⭐ Pontos e posição na tela do aluno (11/11/2026):** a cada atividade resolvida aparece e some uma bolha **no estilo videogame 8 bits** (quadro preto, letras amarelas "★ +N PTS!", entra caindo com quiques travadinhos, pisca e sai encolhendo como TV antiga) com "+N pontos" e, logo depois, "Você está em Nº lugar de T · X pts" (todos, do 1º ao último; "⬆️ Subiu!" quando sobe). Vale em **todas as apostilas** (está no código geral). Nos últimos 5 min: "🤫 Placar congelado". Funciona enquanto o 🏆 Placar ou o 🔴 Ao vivo do professor estiver aberto (é o painel que calcula o ranking e grava em `config/rei_<turma>`, só com os códigos internos, sem nomes).
+- **🎉 Temas das datas comemorativas (11/11/2026):** `js/temas.js` liga o tema sozinho pela data e desliga depois. Calendário (regra das aulas de segunda a quinta: o tema fica na semana da data e termina no próprio dia; data na segunda ou terça começa na quinta anterior, para pegar pelo menos 2 dias de aula; temas encostados não se sobrepõem): 🎭 Carnaval (quarta antes até a Quarta-feira de Cinzas, móvel) · 🐰 Páscoa (Semana Santa, móvel) · 🪶 Povos Indígenas (19/04) · 🎂 Aniversário de Curionópolis (10/05, criada em 1988; cores da bandeira do município — dourado, verde e branco — e desenhos do garimpo de Serra Pelada, da bandeira e do bolo) · 🌽 Festa Junina (2 semanas até 24/06) · 🍃 Folclore (22/08; Curupira com os pés virados para trás, Iara e o Boto no rio e o Saci passando no redemoinho) · 🇧🇷 Semana da Pátria (07/09) · 🎈 Crianças (12/10) · 🍎 Professor (15/10) · 🌪️ Dia do Saci (31/10, no lugar do Halloween; carapuça vermelha no avatar) · ✊🏿 Consciência Negra (20/11) · ⛪ Padroeira, N. Sra. das Graças (27/11, feriado municipal; confirmado no catálogo da Diocese de Marabá) · 🎄 Natal (01/12–06/01). Cada tema tem uma **plaquinha pendurada** embaixo da barra de cima com o nome divertido e o oficial (ex.: "🎭 Unidos da Informática · Carnaval", "🌽 Arraiá da Informática · Festa Junina"; datas de conscientização sem trocadilho) e uma faixa que explica a data. A **página inicial** (professorwell.com.br) usa os mesmos temas (`css/temas.css` e `js/temas.js` do portal) e segue o mesmo botão 🎨 Tema. Cada tema: cores da barra de cima e do placar, faixa enfeitada, desenho animado no canto (igreja com sino, baobá, fogueira, pipa, coelho…), coisas caindo/subindo (neve, confete, folhas, balões, estrelas), faixa de mensagem que o aluno pode fechar e enfeite no avatar (gorro no Natal, chapéu de palha no São João, chapéu de festa no Dia das Crianças, máscara no Carnaval). Datas de conscientização (Consciência Negra, Povos Indígenas) **sem fantasia no avatar**: mensagem de respeito e valorização. Nada cobre textos nem recebe clique; some em telas pequenas. **Enquanto o aluno lê ou faz as tarefas (logado), os enfeites que se mexem (neve, confete, Papai Noel, bonequinhos) ficam no FUNDO, atrás dos textos e das atividades** (aparecem só nos espaços vazios); no login e na página inicial ficam na frente (11/11/2026). No painel, **🎨 Tema**: Automático (recomendado), qualquer tema à mão ou Sem tema, para todos (`config/tema`). Só num navegador: `?tema=<id>`, `?tema=auto`, `?tema=nenhum`.
+- **🗺️ Trilha da missão + ⚡ XP (11/11/2026):** a barra da esquerda da missão é um mapa de fases: bolinhas numeradas ligadas por uma trilha; a parte feita vira ✔ verde (com "pulinho") e a trilha até ela fica verde e cheia; a parte atual tem ▶ e brilho amarelo pulsando; Básico, Desafio e Turbo têm a borda na cor do nível. No topo, a **barra de XP da missão** (0 a 1000, só as atividades que dão pontos) enche na hora, com brilho correndo; a 1000 fica dourada: "🏆 COMPLETA!". A bolha mostra "+N XP!" na mesma escala; a posição mostra os pts do pódio (que somam o bônus de rapidez).
+- **📚 Curiosidades da data (11/11/2026):** com um tema no ar, cada aluno (e a dupla) vê **uma vez por período**, logo depois do avatar, uma janela "Você sabia?" com 4 a 6 curiosidades da data (`js/curiosidades.js`). O botão "✔ Li e aprendi!" só libera depois de **1 min 30 s** (Esc não fecha). Fica registrado em `progresso/<aluno>_temas`; nas outras aulas do mesmo período não aparece de novo. Depois, o aluno pode reabrir pelo botão **📚 Saiba mais** da faixa (sem tempo). Todo tema novo precisa das suas curiosidades (com fontes conferidas). **🎮 Desafio de saída (11/11/2026):** no primeiro acesso, a janela abre com o aviso "Leia os cartões com calma… depois vem um desafio"; quando o 1:30 acaba, o botão vira "🎮 Desafio para entrar!" e cada aluno sorteia um joguinho sobre os cartões (`js/desafios.js`): 🔤 caça-palavras, 🃏 jogo da memória (palavra ↔ explicação) ou ❓ quiz de 3 perguntas. "📚 Rever os cartões" fica a um clique; ajuda progressiva (letra piscando no caça-palavras depois de 3 erros, todas as cartas por 3 s depois de 6 erros, dica para reler no quiz); resolveu → confete + "✔ Entrar na apostila"; Esc não fecha antes. Todo tema novo precisa de `DESAFIO[tema]` (palavras, pares e quiz tirados só dos cartões). Já feito: Consciência Negra.
+- **🔄 Desenhos que alternam (11/11/2026):** um canto pode ter vários desenhos, que trocam a cada 3 minutos (Consciência Negra: baobá → Zumbi e Dandara → Sankofa → Quilombo dos Palmares → berimbau e atabaque; Folclore: Curupira → Boitatá).
+- **🎅 Enfeite do avatar nas datas (11/11/2026):** automático para quem está sem boné/chapéu (máscara: sem óculos); se o aluno escolher boné/chapéu, fica o que ele escolheu. A tela do avatar avisa isso durante a data. Não fica gravado no avatar: sai sozinho quando a data acaba.
+- **Painel do professor:**
+  - 🗓️ **Horários** e 🔑 **Códigos** em modal (11/11/2026): o quadro da semana pisca na aula que está acontecendo; os códigos abrem na turma do horário, com busca.
+  - 🔴 **Ao vivo** (11/11/2026): modal com quem entrou na aula hoje, o progresso de cada um na missão do dia (leitura, Básico, Desafio, Turbo), quem já tem o visto do Básico, quem está parado há mais de 10 min, quem ainda não entrou e quanto tempo falta para o fim da aula; atualiza sozinho.
+  - 📣 **Avisos ao entrar no painel** (11/11/2026): datas comemorativas e feriados de hoje e dos próximos 7 dias (com o tipo: feriado, ponto facultativo ou data comemorativa; Carnaval, Sexta Santa, Páscoa e Corpus Christi calculados), tema que começou hoje, sexta = dia de registrar no SIGE, prazos (boletins, reabertura do SIGE) e os recados das turmas que têm aula hoje. Cada aviso: **✔ Já li** (não aparece mais, em qualquer computador: `prof/avisos`) ou **⏰ Ver depois** (aparece no próximo login). Logo depois vêm as perguntas das aulas sem registro.
+  - 🕘 Turma do horário já vem escolhida em todas as abas.
+  - 🚦 **Aula que não aconteceu** (11/11/2026): 🚫 ninguém veio (falta para todos) · 🙋 professor não foi · 🎉 feriado (inclusive municipal) · 🏫 sem aula na escola · 📌 outro, com anotação. O painel pergunta sozinho, ao abrir, sobre aulas passadas sem nenhum registro.
+  - Diário com presença, vistos e boletim automáticos; prova no portal; trava de horário; 📌 Missão de hoje; 🎬 Apresentar.
+- **Modal** é o jeito padrão de mostrar uma informação rápida sem sair da página (o professor gostou: "é ótimo").
+
+## 3. Pacote de cada bimestre
+Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do professor (cronograma, BNCC, gabaritos) · roteiro da aula (falas, dinâmicas e as respostas de cada missão) · prova no portal · atividade de recuperação · Trilha Passo a Passo (👣) · cronograma no diário · vídeo de cada missão.
+- **~2 semanas antes de cada bimestre**, o Claude propõe os assuntos (BNCC) e o professor aprova.
+- Plano de 2027: documento "Informática 2027: proposta de assuntos por série (BNCC Computação)".
+
 ## 4. Vídeos das missões (detalhes em `docs/PADRAO-VIDEOS-2D.md`)
 - ✨ **Efeitos de acabamento escolhidos pelo Claude (06/12/2026, pedido do professor: "não tenho tempo nem disponibilidade para escolher qual efeito vai acontecer em cada momento"):** os 12 termos de motion (easing, motion blur, pullback, parallax, match cut, track matte, wipe, glitch, mask reveal, split text, grain, glow) viraram peças em `ferramentas/animacao/efeitos.js`; o diretor de arte escolhe pela seção 5.7 do `docs/CARDAPIO-ANIMACAO.md` e pelo `mapa_sugerido.py`. **Complementam** os estilos aprovados; nada foi substituído.
 - 🎨 **Animação em código e cardápio de estilos (03/12/2026, aprovado pelo professor):** o Claude escolhe o estilo de cada cena (personagem atuando, isométrico 2.5D, adesivo explicativo…) pela régua de `docs/CARDAPIO-ANIMACAO.md`; o professor aprova o **mapa do vídeo** (uma linha por cena). Peças prontas em `ferramentas/animacao/`; skill "diretor-de-animacao".
