@@ -23,6 +23,7 @@ const CX = [[340, "🖥️", "Monitor", "E", "sim"], [780, "⌨️", "Teclado", 
 const CY = 790;
 // canos: [de, para(x,y), lado]
 function canos() { return [["R", PT.E[0], PT.E[1], "sim"], ["R", PT.D[0], PT.D[1], "nao"]].concat(CX.map(c => [c[3], c[0], CY - 70, c[4]])); }
+let SEM_ROTULO = false; // na árvore "de verdade" (antes de virar), as portinhas ainda não têm texto
 function porta(x, y, rot, k, luz, t, ruim) {
   if (k <= 0) return; const z = back(cl(k)); g.save(); g.translate(x, y); g.scale(z, z);
   if (luz > 0) brilho(0, 0, 200, luz, t);
@@ -30,7 +31,7 @@ function porta(x, y, rot, k, luz, t, ruim) {
   g.fillStyle = ruim ? "#fee2e2" : luz > .5 ? "#fef9c3" : "#fff"; g.strokeStyle = ruim ? "#dc2626" : NAVY; g.lineWidth = 6; rr(-w / 2, -50, w, 100, 22); g.fill(); g.stroke();
   // as duas portinhas embaixo (SIM à esquerda, NÃO à direita)
   g.fillStyle = "#22c55e"; rr(-w / 2 + 20, 38, 70, 24, 8); g.fill(); g.stroke(); g.fillStyle = "#ef4444"; rr(w / 2 - 90, 38, 70, 24, 8); g.fill(); g.stroke();
-  txt(rot, 0, -2, 34, 900, ruim ? "#991b1b" : NAVY); g.restore();
+  if (!SEM_ROTULO) txt(rot, 0, -2, 34, 900, ruim ? "#991b1b" : NAVY); g.restore();
 }
 function cano(x1, y1, x2, y2, k, lado, luz, t) {
   if (k <= 0) return; const xe = lerp(x1, x2, eio(cl(k))), ye = lerp(y1, y2, eio(cl(k)));
@@ -144,10 +145,10 @@ CENAS[2] = { chip: "ÁRVORE DE DECISÃO",
     const giro = EASE.mola(seg(t, tCb - .1, tCb + 1));
     const k = seg(t, tEs - .1, tEs + .5);
     g.save(); g.translate(960, 520); g.rotate(Math.PI * (1 - giro)); const encolhe = 1 - .4 * Math.sin(Math.PI * cl(giro)); g.scale(encolhe, encolhe); g.translate(-960, -520);
-    g.globalAlpha *= k;
+    g.globalAlpha *= k; SEM_ROTULO = giro < .98;
     maquina(t, { R: 1, E: 1, D: 1, rot: seg(t, tG1 - .1, tG1 + .3), obj: i => seg(t, tF1 + i * .08, tF1 + .3 + i * .08), cx: 1,
       luzP: id => pisca(t, tV, tPe + 1) + (id === "R" ? pisca(t, tRz, tGa) : 0), luzC: () => pisca(t, tFo, tV - .1) + pisca(t, tF1, tDe + 1), luzCano: () => pisca(t, tGa, tFo) + pisca(t, tG1, tF1) });
-    g.restore();
+    SEM_ROTULO = false; g.restore();
     tela();
     palavraMascara("ÁRVORE DE DECISÃO", 960, 190, seg(t, tEs, tEs + .6) * (1 - seg(t, tV - .3, tV)), 72);
     pilula("RAIZ ⬆ em cima", 1700, 230, seg(t, tRz - .05, tRz + .3) * (1 - seg(t, tV - .3, tV)), YEL, 30);

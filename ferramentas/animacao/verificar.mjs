@@ -18,12 +18,16 @@ for (let t = ini; t < fim; t += passo) {
   for (const [tipo, s] of r) { const k = tipo + " · " + s; if (!achados.has(k)) achados.set(k, [t, t]); else achados.get(k)[1] = t; }
 }
 const faltou = await pg.evaluate("window.__faltou || []");
+const fonte = await pg.evaluate("({ ok: window.__fonteOk === true, selo: window.__seloOk === true, larg: window.__seloLargura })");
 await br.close();
 let n = 0, av = 0;
 for (const [k, [t1, t2]] of achados) { if (k.startsWith("cortado")) { console.log(`⚠️ ${k}  (${t1.toFixed(1)}–${t2.toFixed(1)} s) — texto passando pela borda: conferir no quadro se é de propósito (câmera passeando)`); av++; continue; }
   console.log(`❌ ${k}  (${t1.toFixed(1)}–${t2.toFixed(1)} s)`); n++; }
 for (const [k, w] of faltou) { console.log(`❌ palavra "${w}" não existe na fala da cena ${k} (wt marcado errado)`); n++; }
 for (const e of erros) { console.log("❌ erro na página:", e); n++; }
+if (!fonte.ok) { console.log("❌ FONTE: a Poppins não carregou (pasta fontes/). Sem ela a legenda fica com buracos e o nome sai do selo. NADA pode ser gravado assim."); n++; }
+else if (!fonte.selo) { console.log(`❌ SELO: o nome do professor não cabe na caixa (${Math.round(fonte.larg)} px).`); n++; }
+else console.log(`✅ fonte Poppins carregada; nome cabe no selo (${Math.round(fonte.larg)} px).`);
 if (av) console.log(`(${av} aviso(s) ⚠️: não reprovam, mas olhe esses quadros)`);
 console.log(n ? `\n${n} problema(s) entre ${ini.toFixed(1)} e ${fim.toFixed(1)} s. Corrija antes de gravar.` : `✅ OK: nada embaixo da legenda, do selo ou da etapa; nenhuma palavra marcada errada (${ini.toFixed(1)}–${fim.toFixed(1)} s).`);
 process.exit(n ? 1 : 0);

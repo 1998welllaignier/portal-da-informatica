@@ -87,7 +87,11 @@ function etiqueta(txt, x, y, ax, ay, k) {
   g.font = `800 22px ${F}`; const w = g.measureText(txt).width + 26; g.fillStyle = "#ffd23f"; rr(x - w / 2, y - 20, w, 40, 12); g.fill();
   g.fillStyle = "#1e2a4a"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, x, y + 1); g.restore();
 }
-function selo(t) { // marca do professor (sempre visível)
+// 🔤 TRAVA DA FONTE (20/12/2026): sem a Poppins na máquina, o navegador troca de fonte, a legenda fica com buracos
+// e o nome sai do selo. Se a Poppins não estiver disponível, o quadro sai com uma faixa vermelha (impossível não ver).
+function poppinsOk() { if (window.__poppinsOk == null && document.fonts && document.fonts.status === "loaded") { g.save(); g.font = "800 40px Poppins, monospace"; const a = g.measureText("Prof. Welington Laignier").width; g.font = "800 40px monospace"; const b = g.measureText("Prof. Welington Laignier").width; g.restore(); window.__poppinsOk = Math.abs(a - b) > 1; if (!window.__poppinsOk) console.error("FONTE POPPINS AUSENTE: rode ferramentas/preparar_maquina.sh"); } return window.__poppinsOk !== false; }
+function selo(t) { // marca do professor (sempre visível; sem o "W" desde 20/12/2026)
+  if (!poppinsOk()) { g.save(); g.fillStyle = "#dc2626"; g.fillRect(0, 0, W, 70); g.fillStyle = "#fff"; g.font = "800 34px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("⛔ SEM A FONTE POPPINS: rode ferramentas/preparar_maquina.sh", W / 2, 36); g.restore(); }
   g.save(); g.globalAlpha = cl(t / .5); g.fillStyle = "rgba(20,28,52,.82)"; rr(W - 372, 18, 352, 60, 16); g.fill();
   g.fillStyle = "#ffd23f"; g.font = `800 23px ${F}`; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText("Prof. Welington Laignier", W - 38, 41);
   g.fillStyle = "#fff"; g.font = `600 16px ${F}`; g.fillText(window.SELO_SERIE || "", W - 38, 63); g.restore();

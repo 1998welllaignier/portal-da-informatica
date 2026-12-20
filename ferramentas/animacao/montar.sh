@@ -20,18 +20,15 @@ while [ $# -gt 0 ]; do case "$1" in
   --vinheta) VIN=("$2" "$3" "$4"); shift 4;; --pular-verificador) PULA=1; shift;; *) echo "opção desconhecida: $1"; exit 2;; esac; done
 [ -f "$PASTA/voz/voz.mp3" ] || { echo "falta $PASTA/voz/voz.mp3 (a voz já aprovada no crivo)"; exit 2; }
 [ -f "$PASTA/palavras.js" ] || { echo "falta palavras.js: rode  python3 $AQUI/tempos.py $PASTA"; exit 2; }
-# 🔤 TRAVA DA FONTE (20/12/2026): os vídeos são desenhados com a Poppins. Numa máquina sem ela, o navegador usa
-# outra fonte, a legenda fica com espaços enormes entre as palavras e o nome do professor sai da caixa do selo.
-if ! fc-list | grep -qi "Poppins.*Black"; then
-  echo "instalando a fonte Poppins…"; mkdir -p ~/.fonts
-  for w in Regular Medium SemiBold Bold ExtraBold Black; do curl -sfL -o ~/.fonts/Poppins-$w.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-$w.ttf"; done
-  fc-cache -f >/dev/null; fi
-fc-list | grep -qi "Poppins.*Black" || { echo "⛔ sem a fonte Poppins: nada foi gravado (a legenda e o selo sairiam errados)."; exit 2; }
+# 🧰 TRAVA DA MÁQUINA (20/12/2026): fontes (Poppins!), bibliotecas e programas conferidos ANTES de gravar.
+# Numa máquina sem a Poppins, a legenda saiu com buracos e o nome saiu do selo (vídeo 06, 1ª entrega). Ver ferramentas/preparar_maquina.sh.
+bash "$AQUI/../preparar_maquina.sh" --conferir >/dev/null 2>&1 || bash "$AQUI/../preparar_maquina.sh" | grep -E "❌|⛔|✅ máquina" || true
+bash "$AQUI/../preparar_maquina.sh" --conferir >/dev/null 2>&1 || { echo "⛔ máquina não está pronta (rode: bash ferramentas/preparar_maquina.sh): nada foi gravado."; exit 2; }
 if [ ! -f "$MG/harness/render.mjs" ]; then
   echo "baixando o mg-styles-15 (renderizador)…"; git clone -q --depth 1 --filter=blob:limit=8m https://github.com/Vincentwei1021/mg-styles-15.git "$MG"; (cd "$MG" && npm install --no-audit --no-fund >/dev/null); fi
 # 1) biblioteca + vídeo dentro do mg-styles-15 (o renderizador serve os arquivos de lá)
 rm -rf "$MG/demos/animacao"; mkdir -p "$MG/demos/animacao/videos"
-( cd "$AQUI" && find . -maxdepth 1 -type f -exec cp {} "$MG/demos/animacao/" \; ); cp -r "$PASTA" "$MG/demos/animacao/videos/$NOME"; rm -rf "$MG/demos/animacao/videos/$NOME/out"
+( cd "$AQUI" && find . -maxdepth 1 -type f -exec cp {} "$MG/demos/animacao/" \; ); cp -r "$AQUI/fontes" "$MG/demos/animacao/fontes"; cp -r "$PASTA" "$MG/demos/animacao/videos/$NOME"; rm -rf "$MG/demos/animacao/videos/$NOME/out"
 FIM=$(node -e "const s=require('fs').readFileSync('$PASTA/palavras.js','utf8');console.log(s.match(/FIM=([0-9.]+)/)[1])")
 DE=${DE:-0}; ATE=${ATE:-$FIM}
 mkdir -p "$PASTA/out"; TMP=$(mktemp -d)

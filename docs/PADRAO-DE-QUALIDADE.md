@@ -127,6 +127,12 @@ Um aluno de uma série **não assiste nem lê** o material de outra série, e n�
 - **Antes de publicar, sempre:** `node --check` nos arquivos, os roteiros da turma simulada (`ferramentas/aula-simulada/`) e os verificadores ligados ao que mudou (**teste de regressão**: conferir que o que já funcionava continua funcionando). Se algo não puder ser testado aqui, avisar o professor o que conferir na sala.
 - No relato ao professor: o que mudou, o que **não** mudou e o que foi testado.
 
+## 🧰 REGRA: nada depende da máquina (20/12/2026, pedido do professor)
+- Fontes, imagens, bibliotecas e programas que um material precisa ficam **no repositório** ou são instalados pelo `ferramentas/preparar_maquina.sh` (que também confere tudo). Toda conversa nova roda o script antes de montar vídeo, desenho, PDF ou relatório.
+- Por quê: a máquina antiga tinha a fonte Poppins instalada por fora, sem registro; na máquina nova, o vídeo 06 saiu com a legenda esburacada e o nome do professor fora do selo.
+- Fonte nova, pacote novo ou programa novo → entra no repositório (com a licença) e no script **no mesmo dia**.
+- Antes de entregar algo visual, olhar **pelo menos um quadro/página em tamanho real** (a miniatura esconde letra trocada).
+
 ## 1. Conteúdo da apostila (cada missão)
 - 💡 Para começar · 📖 O que significa? · 🌎 Onde eu uso isso? · 🎮 Mão na massa · 🟢 Básico · 🟡 Desafio · 🔴 Turbo · ✅ Perguntas rápidas · 🧠 Resumo.
 - **Aluno resolve sozinho:** toda resposta está escrita na apostila; o professor é apoio, não peça principal (`verificar_autonomia.js` = 0 / 0).
@@ -182,6 +188,7 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 
 ## 5. Marca
 - Em tudo: **Prof. Welington Laignier** em evidência; a escola fica em segundo plano.
+- **Selo dos vídeos (20/12/2026, aprovado pelo professor):** só "Prof. Welington Laignier" e, embaixo, "Informática · Nº ano", centralizados, com folga; **sem o "W" redondo**. Vale para todo vídeo novo e todo vídeo refeito (código em `ferramentas/animacao/nucleo.js` e `ferramentas/video2d/lib.js`).
 
 ---
 

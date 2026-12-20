@@ -5,6 +5,7 @@
 
 # 🚀 COMECE POR AQUI (toda conversa nova, nesta ordem — faxina de 08/12/2026)
 1. `git pull`. Leia **este arquivo** (as regras em ▶ logo abaixo e as seções 1 a 5; a 3 é "onde fica cada coisa" no código, consulte pelo que for mexer).
+1b. 🧰 **Máquina nova? Rode `bash ferramentas/preparar_maquina.sh`** (toda conversa nova pode cair numa máquina nova). Ele instala e confere fontes (Poppins!), bibliotecas, o modelo de fala e o Chrome, e termina com "✅ máquina pronta". **Sem isso, não monte vídeo, desenho, PDF nem relatório.** (Regra de 20/12/2026: a máquina antiga tinha a Poppins instalada "por fora"; na máquina nova o vídeo 06 saiu com a legenda esburacada e o nome fora do selo.)
 2. `docs/MAPA-DAS-CONVERSAS.md` (qual conversa faz o quê; desde 18/12/2026), `docs/QUADRO.md` (quem está fazendo o quê **agora**; não mexa no que outra conversa declarou que está mexendo) e `docs/RECADOS.md` (o que é para você).
 3. A **"📋 Lista única de pendências"** no topo de `docs/PLANO-DE-ACAO.md` e a caixa de ideias (link no plano).
 4. A **Parte A** de `docs/PADRAO-DE-QUALIDADE.md` (as regras, ~180 linhas). A Parte B é consulta: procure só o assunto em que vai mexer.
@@ -45,6 +46,8 @@ Pode, desde que cada uma tenha o **seu território** (ex.: uma na fila do portal
 ---
 
 # ▶ Regras permanentes do professor
+
+> 🧰 **NADA DEPENDE DA MÁQUINA (regra do professor, 20/12/2026, depois do vídeo 06 com a fonte errada):** tudo o que um vídeo, desenho, PDF, relatório ou página precisa (fontes, imagens, bibliotecas, programas) fica **dentro do repositório** (fontes em `ferramentas/animacao/fontes/`, `ferramentas/video2d/fontes/`, `ferramentas/painel-a4/fontes/`, com a licença OFL) **ou** é instalado pelo `ferramentas/preparar_maquina.sh`. Ao usar algo novo (fonte, pacote, programa), acrescente no repositório e no script **no mesmo dia**. Nunca confie no que "já estava instalado". Antes de entregar qualquer coisa visual, olhe **pelo menos um quadro em tamanho real** (miniatura esconde letra trocada, texto espremido ou cortado). Fonte trocada tem cara: palavras da legenda muito separadas, nome do professor saindo da caixa do selo.
 
 > 📋 **NO COMEÇO DE TODA CONVERSA (regra do professor, 28/11/2026, automática, sem ele precisar pedir):** leia a "Lista única de pendências" no topo de `docs/PLANO-DE-ACAO.md` e a caixa de ideias (desde 28/11 é o doc do Claude "📥 Caixa de ideias — Portal da Informática", link no plano; o `docs/CAIXA-DE-IDEIAS.md` está parado).
 > - **Conversa de trabalho:** no fim do trabalho do dia, passe as ideias da caixa para o plano (💡 Ideias ou 📋 Pendências, encaixadas pelo calendário), apague da caixa as que passou e mova para ✅ Feito o que terminou. Faça `git pull --rebase` antes de publicar.

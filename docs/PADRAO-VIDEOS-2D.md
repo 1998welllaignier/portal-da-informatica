@@ -32,8 +32,10 @@ Quando o professor disser o nome, é exatamente este estilo. A voz (Chilito, des
 - **Etiquetas amarelas com seta** apontando as partes do desenho (ex.: PROTEÇÃO, AÇO, FIBRA ÓPTICA).
 - **Balões de fala brancos** curtos (o que o bonequinho pensa ou diz).
 - **Etiqueta da etapa** no canto superior esquerdo (ex.: O PEDIDO, O CABO SUBMARINO, DENTRO DO CABO).
-- **Selo do professor sempre visível** no canto superior direito: "Prof. Welington Laignier" + série e turmas. Cartão final com o nome dele. A escola só aparece em segundo plano.
+- **Selo do professor sempre visível** no canto superior direito: **só o nome "Prof. Welington Laignier" e, embaixo, "Informática · Nº ano"**, centralizados, com folga dos dois lados. **Sem o "W" redondo** (padrão aprovado pelo professor em 20/12/2026, para todos os vídeos daqui em diante). O nome nunca encosta na borda da caixa (o verificador confere). Cartão final com o nome dele. A escola só aparece em segundo plano.
 - Visual: cores vivas e chapadas, fonte Poppins bem grossa, formato **horizontal 1280×720 (16:9)**, 30 quadros por segundo.
+- 🔤 **Fonte Poppins sempre (20/12/2026):** vem da pasta `ferramentas/animacao/fontes/` do repositório (o `nucleo.js` carrega de lá) e é instalada pelo `ferramentas/preparar_maquina.sh`. Se ela faltar, o `verificador` reprova e nada é gravado (no `video2d`, o quadro sai com uma faixa vermelha). Sinal de fonte trocada: buracos entre as palavras da legenda e nome fora do selo.
+- 🙃 **Nenhum texto de cabeça para baixo ou espelhado na tela** (20/12/2026): quando um desenho gira ou vira (ex.: a árvore "de verdade" que vira de cabeça para baixo), os rótulos só aparecem depois que ele termina de virar. Texto invertido parece erro.
 
 ## Regras que não mudam (de antes)
 - Vídeo só para o professor projetar (aba 🎤 Aula do painel); os computadores dos alunos não têm som.

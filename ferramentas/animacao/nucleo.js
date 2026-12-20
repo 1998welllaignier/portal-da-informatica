@@ -41,7 +41,7 @@ window.__modo = "cena"; window.__txt = []; window.__leg = null;
   }; }
 /** conflitos do quadro atual: texto da cena embaixo da legenda, do selo ou da etiqueta da etapa, ou cortado na borda */
 window.conferir = () => { const out = [], cruza = (a, b) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-  const SELO = { x1: W - 530, x2: W - 16, y1: 16, y2: 124 };
+  const SELO = { x1: W - 516, x2: W - 16, y1: 16, y2: 124 };
   for (const T of window.__txt) {
     if (T.x2 < 0 || T.x1 > W || T.y2 < 0 || T.y1 > H) continue;                 // fora da tela: não conta
     if (window.__leg && cruza(T, window.__leg)) out.push(["legenda", T.s]);
@@ -114,10 +114,12 @@ function legenda(t) {
 const LIMITE_LEGENDA = 940;
 
 /* ---------------- selo do professor e etiqueta da etapa ---------------- */
+// selo (20/12/2026, pedido do professor: sem o "W", só o nome e a série, centralizados): caixa de W-506 a W-26;
+// o nome precisa caber com pelo menos 24 px de folga de cada lado (o verificador confere)
+const SELO_X1 = W - 506, SELO_L = 480, SELO_TEXTO_MAX = SELO_L - 48;
 function selo(t) {
-  g.save(); g.fillStyle = "rgba(20,28,52,.86)"; rr(W - 520, 26, 494, 88, 22); g.fill(); g.strokeStyle = YEL; g.lineWidth = 3; rr(W - 520, 26, 494, 88, 22); g.stroke();
-  g.fillStyle = YEL; g.beginPath(); g.arc(W - 478, 70, 30, 0, 7); g.fill(); txt("W", W - 478, 72, 34, 900, NAVY);
-  txt("Prof. Welington Laignier", W - 438, 56, 33, 800, YEL, "left"); txt(VID.serie || "Informática", W - 438, 92, 22, 600, "#fff", "left");
+  g.save(); g.fillStyle = "rgba(20,28,52,.86)"; rr(SELO_X1, 26, SELO_L, 88, 22); g.fill(); g.strokeStyle = YEL; g.lineWidth = 3; rr(SELO_X1, 26, SELO_L, 88, 22); g.stroke();
+  txt("Prof. Welington Laignier", SELO_X1 + SELO_L / 2, 56, 33, 800, YEL); txt(VID.serie || "Informática", SELO_X1 + SELO_L / 2, 92, 22, 600, "#fff");
   g.restore();
 }
 function etapa(t, nome, t0) {
@@ -136,7 +138,7 @@ function palavra(s, x, y, k, tam, rot) {
  *  da faixa da legenda e das bordas. Multiplique a opacidade do rótulo por isso: ele some com suavidade em vez de
  *  ficar embaixo de algo (extras: retângulos {x1,x2,y1,y2} a evitar, ex.: um painel fixo do vídeo). */
 function zonaLivre(sx, sy, hw, hh, extras) {
-  const Z = [{ x1: W - 540, x2: W + 400, y1: -400, y2: 130 }, { x1: -400, x2: 540, y1: -400, y2: 112 }, { x1: -400, x2: W + 400, y1: LIMITE_LEGENDA, y2: H + 400 },
+  const Z = [{ x1: W - 526, x2: W + 400, y1: -400, y2: 130 }, { x1: -400, x2: 540, y1: -400, y2: 112 }, { x1: -400, x2: W + 400, y1: LIMITE_LEGENDA, y2: H + 400 },
     { x1: -400, x2: 20, y1: -400, y2: H + 400 }, { x1: W - 20, x2: W + 400, y1: -400, y2: H + 400 }].concat(extras || []);
   let f = 1; for (const z of Z) { const dx = Math.max(z.x1 - (sx + hw), (sx - hw) - z.x2, 0), dy = Math.max(z.y1 - (sy + hh), (sy - hh) - z.y2, 0); f = Math.min(f, cl(Math.max(dx, dy) / 50)); }
   return f;
@@ -257,5 +259,14 @@ function iniciarVideo(CENAS) {
   };
   window.listaSons = () => { const s = []; CENAS.forEach(C => C && C.sons && C.sons().forEach(x => s.push(x))); return s.sort((a, b) => a[0] - b[0]); };
   window.DEMO = { width: W, height: H, fps: 30, duration: FIM };
-  Promise.all(["900", "800", "700", "600"].map(p => document.fonts.load(`${p} 40px Poppins`))).then(() => { window.renderAt(INI[Math.min(1, NC - 1)]); window.__ready = true; });
+  /* 🔤 TRAVA DA FONTE (20/12/2026): a Poppins vem da pasta fontes/ do próprio repositório (não depende da máquina).
+     Sem ela, a legenda sai com buracos entre as palavras e o nome sai da caixa do selo. O verificador reprova se
+     window.__fonteOk ou window.__seloOk forem falsos. */
+  const FACES = [["400", "Regular"], ["500", "Medium"], ["600", "SemiBold"], ["700", "Bold"], ["800", "ExtraBold"], ["900", "Black"]]
+    .map(([w, n]) => { const f = new FontFace("Poppins", `url(../../fontes/Poppins-${n}.ttf)`, { weight: w }); document.fonts.add(f); return f; });
+  Promise.all(FACES.map(f => f.load().catch(() => null))).then(() => {
+    window.__fonteOk = FACES.every(f => f.status === "loaded");
+    g.font = `800 33px ${F}`; window.__seloLargura = g.measureText("Prof. Welington Laignier").width; window.__seloOk = window.__fonteOk && window.__seloLargura <= SELO_TEXTO_MAX;
+    if (!window.__fonteOk) console.error("FONTE POPPINS NÃO CARREGOU: o vídeo sairia errado");
+    window.renderAt(INI[Math.min(1, NC - 1)]); window.__ready = true; });
 }
