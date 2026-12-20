@@ -1,0 +1,7 @@
+/* PROPOSTA etapa 6 (moldura dos 25 jogos) — html.vn.cor; o jogo em si não muda */
+html.vn.cor .jg-topo { background: #14213d; color: #fff; padding: 10px 14px; border-radius: 16px 16px 0 0; box-shadow: inset 0 -4px 0 #e8553f; }
+html.vn.cor .jg-topo h3 { color: #fff !important; font-size: 1.25rem; }
+html.vn.cor .jg-topo .jg-rec { background: #fbbf24; color: #422006 !important; padding: 5px 12px; border-radius: 999px; font-weight: 800; }
+html.vn.cor .jg-topo .jg-rec * { color: #422006 !important; }
+html.vn.cor .jg-topo :is(button, .btn) { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.6) !important; border-radius: 999px !important; }
+html.vn.cor .jg-area { margin-top: 0 !important; background: #fff; border-radius: 0 0 18px 18px; padding: 14px; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 18px 34px -18px rgba(15,27,51,.6); }
