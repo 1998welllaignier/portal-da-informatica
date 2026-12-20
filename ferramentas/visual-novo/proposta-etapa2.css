@@ -1,0 +1,50 @@
+/* PROPOSTA etapa 2 (aluno, prioridade alta) — vale com html.vn.cor; por cima da etapa 5 (blocos de cor) */
+/* ENTRAR: três passos numerados, cada um num bloco com a sua cor */
+html.vn.cor .form-id { background: #fff !important; border: 0 !important; padding: 18px !important; display: grid; gap: 14px; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .form-id fieldset { --pc: #0d9488; border: 0; margin: 0; padding: 16px 16px 14px; border-radius: 18px; background: color-mix(in srgb, var(--pc) 10%, #fff); box-shadow: inset 6px 0 0 var(--pc); }
+html.vn.cor .form-id fieldset:nth-of-type(2) { --pc: #7c5cf0; }
+html.vn.cor .form-id fieldset:nth-of-type(3) { --pc: #e8553f; }
+html.vn.cor .form-id legend { float: left; width: 100%; margin-bottom: 10px; font: 700 1.15rem "Space Grotesk", sans-serif; color: var(--pc); }
+html.vn.cor .form-id legend + * { clear: both; }
+html.vn.cor .form-id .opt-turma span { border: 2px solid color-mix(in srgb, var(--pc) 45%, #fff) !important; background: #fff !important; border-radius: 14px !important; font-weight: 800; min-height: 54px; box-shadow: 0 3px 0 color-mix(in srgb, var(--pc) 35%, #fff); transition: transform .15s; }
+html.vn.cor .form-id .opt-turma:hover span { transform: translateY(-2px); }
+html.vn.cor .form-id .opt-turma input:checked + span { background: var(--pc) !important; color: #fff !important; border-color: var(--pc) !important; box-shadow: 0 4px 0 color-mix(in srgb, var(--pc) 60%, #000); }
+html.vn.cor .form-id .opt-turma input:checked + span small { color: #fff !important; }
+html.vn.cor .form-id .in-codigo { font: 700 2rem "Space Grotesk", monospace !important; letter-spacing: .5em; text-align: center; border: 2.5px solid var(--pc) !important; border-radius: 14px !important; background: #fff !important; }
+html.vn.cor .form-id .btn-grande { background: linear-gradient(100deg, #e8553f, #f97316) !important; color: #fff !important; font-size: 1.25rem !important; padding: 14px 34px !important; border-radius: 16px !important; box-shadow: 0 5px 0 #9a3412 !important; }
+
+/* MINHAS APOSTILAS: a apostila do bimestre vira o cartão grande, com “Abrir” */
+html.vn.cor .grid-cards { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; }
+html.vn.cor .grid-cards .card-apostila:first-child { grid-column: 1 / -1; position: relative; padding-bottom: 22px !important; }
+html.vn.cor .grid-cards .card-apostila:first-child .ca-un { font-size: 1rem; padding: 18px 22px 14px; margin: 0 -18px 10px; }
+html.vn.cor .grid-cards .card-apostila:first-child > :is(b, strong, h3, .ca-tit) { font-size: 1.5rem !important; }
+html.vn.cor .grid-cards .card-apostila:first-child::after { content: "Abrir ▶"; position: absolute; right: 22px; bottom: 20px; background: #4f46e5; color: #fff; font: 800 1.05rem "Nunito", sans-serif; padding: 10px 20px; border-radius: 14px; box-shadow: 0 4px 0 #312e81; }
+
+/* MISSÃO: cada atividade com a cabeça na cor do nível; trilha num bloco escuro */
+html.vn.cor .atv { --nc: #64748b; padding-top: 0 !important; overflow: hidden; border: 0 !important; box-shadow: 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn.cor .atv.nivel-basico { --nc: #16a34a; } html.vn.cor .atv.nivel-desafio { --nc: #d97706; } html.vn.cor .atv.nivel-turbo { --nc: #dc2626; }
+html.vn.cor .atv:is(.nivel-treino, .nivel-revisao) { --nc: #7c5cf0; }
+html.vn.cor .atv > .atv-cab { margin: 0 -20px 14px !important; padding: 14px 20px !important; background: var(--nc); }
+html.vn.cor .atv > .atv-cab :is(h2, .atv-corr, span) { color: #fff !important; }
+html.vn.cor .atv > .atv-cab .atv-nivel { background: rgba(255,255,255,.22) !important; color: #fff !important; }
+html.vn.cor .nivel-info { border: 0 !important; border-radius: 16px !important; background: #fff !important; box-shadow: inset 6px 0 0 var(--c3), 0 10px 22px -16px rgba(15,27,51,.5) !important; }
+html.vn.cor .objetivo { background: #0f766e !important; color: #fff !important; border: 0 !important; border-radius: 16px !important; }
+html.vn.cor .objetivo * { color: #fff !important; }
+html.vn.cor .mis-nav { background: #14213d !important; color: #fff !important; box-shadow: 0 16px 30px -18px rgba(15,27,51,.7) !important; border: 0 !important; }
+html.vn.cor .mis-nav :is(a, span, b, small, .mn-rot, .mn-tit, .mn-xp, .xp-cab) { color: #e2e8f0 !important; }
+html.vn.cor .mis-nav .pilula { background: #fff !important; }
+html.vn.cor .mis-nav a.atual, html.vn.cor .mis-nav a.atual * { color: #14213d !important; font-weight: 800; }
+html.vn.cor .mis-nav .mn-tit { background: rgba(255,255,255,.1) !important; color: #fff !important; border-color: rgba(255,255,255,.2) !important; }
+
+/* SALA DE ESPERA: a arena e os 4 cartões com cor forte de novo */
+html.vn.cor .es-arena { background: radial-gradient(500px 300px at 80% 0%, rgba(255,255,255,.25), transparent 60%), linear-gradient(150deg, #0f766e 0%, #4f46e5 55%, #db2777 100%) !important; }
+html.vn.cor .es-titulo { background: #fff !important; color: #14213d !important; }
+html.vn.cor .es-lobby .es-card { border: 0 !important; color: #fff !important; }
+html.vn.cor .es-lobby .es-card * { color: #fff !important; }
+html.vn.cor .es-lobby .es-card.c-jogos { background: linear-gradient(160deg, #e8553f, #f97316) !important; box-shadow: 0 5px 0 #9a3412 !important; }
+html.vn.cor .es-lobby .es-card:nth-of-type(2) { background: linear-gradient(160deg, #0284c7, #2563eb) !important; box-shadow: 0 5px 0 #1e3a8a !important; }
+html.vn.cor .es-lobby .es-card.c-sabia { background: linear-gradient(160deg, #d97706, #f59e0b) !important; box-shadow: 0 5px 0 #92400e !important; }
+html.vn.cor .es-lobby .es-card.c-praca { background: linear-gradient(160deg, #7c3aed, #a855f7) !important; box-shadow: 0 5px 0 #4c1d95 !important; }
+html.vn.cor .es-lobby .es-card .es-vale { background: #fff !important; color: #14213d !important; }
+html.vn.cor .es-arena :is(.es-sub, .es-status) { color: #fff !important; }
+html.vn.cor .es-arena .es-status { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.4) !important; }

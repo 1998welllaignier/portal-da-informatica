@@ -475,3 +475,68 @@ html.vn body.modo-placar {background: #0b1437 !important; color: #fff !important
 html:not(.vn) .bento, html:not(.vn) .anel-p, html:not(.vn) .trilho, html:not(.vn) .tr-balao, html:not(.vn) .pilula, html:not(.vn) .jg-hero, html:not(.vn) .jg-ola, html:not(.vn) .jg-abas-cx, html:not(.vn) .jg-breve, html:not(.vn) .jg-rec2, html:not(.vn) .seg-polegar { display: none !important; }
 html.vn .trilho button.tr-cab { border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; width: 100%; text-align: left; border-radius: 14px; }
 html.vn .trilho button.tr-cab:hover { background: rgba(13,148,136,.1); }
+
+
+/* ============================================================
+   ✨ Etapa 5 (20/12/2026): BLOCOS DE COR contra o “brancão” (crítica do professor; proposta aprovada: “Parece bom.”)
+   Fundo firme, topo azul-marinho, títulos de seção em faixa, cor devolvida em bloco cheio, cartões com cabeça colorida,
+   painel com faixa de cor em cada parte. Fonte: ferramentas/visual-novo/proposta-cor.css.
+   ============================================================ */
+/* 1) Fundo firme e topo escuro: o branco dos cartões passa a se separar */
+html.vn body:not(.modo-placar) { background: #c7d3e3 !important; background-image: radial-gradient(rgba(15,27,51,.07) 1px, transparent 1.4px) !important; background-size: 18px 18px !important; }
+html.vn .topbar { background: #14213d !important; color: #fff !important; border-bottom: 5px solid transparent !important; border-image: linear-gradient(90deg, #0d9488, #7c5cf0, #e8553f, #f59e0b) 1 !important; }
+html.vn .topbar .brand, html.vn .topbar .tb-nome, html.vn .topbar .brand-txt { color: #fff !important; }
+html.vn .topbar .brand-prof { color: #5eead4 !important; }
+html.vn .topbar .tb-turma, html.vn .topbar .tb-who small { color: #cbd5e1 !important; }
+html.vn .topbar .tb-info { background: rgba(255,255,255,.12) !important; color: #fff !important; border-color: rgba(255,255,255,.25) !important; }
+html.vn .topbar .tb-btn { background: transparent !important; color: #fff !important; border-color: rgba(255,255,255,.55) !important; }
+html.vn .topbar .tb-btn:hover { background: #fff !important; color: #14213d !important; }
+html.vn .migalhas, html.vn .migalhas a { color: #14213d !important; font-weight: 700; }
+
+/* 2) Títulos de seção viram faixas: dá para ver onde começa cada parte */
+html.vn .sec-tit { display: inline-flex; align-items: center; gap: 8px; background: #14213d; color: #fff !important; padding: 8px 18px 8px 14px; border-radius: 12px 999px 999px 12px; font-size: 1.15rem; box-shadow: 0 8px 18px -10px rgba(15,27,51,.7); }
+html.vn .tela > h1 { color: #14213d !important; }
+html.vn .lead { color: #24304a !important; font-weight: 700; }
+
+/* 3) Capa da apostila com cor de verdade (letra branca) */
+html.vn .capa { background: linear-gradient(120deg, #0f766e 0%, #4f46e5 60%, #7c3aed 100%) !important; border: 0 !important; color: #fff !important; box-shadow: 0 24px 48px -24px rgba(49,46,129,.8) !important; }
+html.vn .capa h1, html.vn .capa .capa-esc { color: #fff !important; }
+html.vn .capa .capa-prof { color: #fde68a !important; }
+
+/* 4) Atalhos em bloco cheio: Sala de jogos coral, Meu boletim verde */
+html.vn .jogos5-cta { background: linear-gradient(100deg, #e8553f, #f97316) !important; color: #fff !important; box-shadow: 0 6px 0 #9a3412, 0 18px 30px -16px rgba(154,52,18,.7) !important; border: 0 !important; }
+html.vn .bol-cta { background: linear-gradient(100deg, #059669, #10b981) !important; color: #fff !important; box-shadow: 0 6px 0 #065f46, 0 18px 30px -16px rgba(6,95,70,.7) !important; border: 0 !important; }
+html.vn :is(.jogos5-cta, .bol-cta) :is(b, strong, small, span, p, div) { color: #fff !important; }
+html.vn :is(.jogos5-cta, .bol-cta) .jogos5-ir { background: #fff !important; color: #14213d !important; box-shadow: 0 4px 0 rgba(0,0,0,.25) !important; }
+
+/* 5) Próxima missão em bloco roxo; missões concluídas em âmbar */
+html.vn .bt-hoje { background: linear-gradient(135deg, #4338ca, #7c3aed) !important; color: #fff !important; border: 0 !important; box-shadow: 0 6px 0 #312e81, 0 20px 36px -18px rgba(49,46,129,.8) !important; }
+html.vn .bt-hoje :is(b, .det, small, span) { color: #fff !important; }
+html.vn .bt-hoje small { color: #fde68a !important; }
+html.vn .bt-hoje .mic { background: rgba(255,255,255,.18) !important; }
+html.vn .bt-hoje .ir { background: #fff !important; color: #4338ca !important; }
+html.vn .bt-hoje .anel { --tr: rgba(255,255,255,.25); color: #fff !important; }
+html.vn .bt-feitas { background: linear-gradient(135deg, #f59e0b, #fbbf24) !important; color: #422006 !important; border: 0 !important; box-shadow: 0 6px 0 #b45309, 0 20px 36px -18px rgba(180,83,9,.7) !important; }
+html.vn .bt-feitas * { color: #422006 !important; }
+
+/* 6) Cartões de missão e de apostila com cabeça colorida */
+html.vn .card-missao { background: linear-gradient(var(--mc) 0 78px, #fff 78px) !important; box-shadow: 0 2px 0 rgba(15,27,51,.12), 0 16px 30px -16px rgba(15,27,51,.55) !important; border: 0 !important; }
+html.vn .card-missao .cm-ic { background: #fff !important; box-shadow: 0 6px 14px -6px rgba(0,0,0,.35) !important; }
+html.vn .card-missao::before { background: rgba(255,255,255,.95) !important; color: var(--mc) !important; }
+html.vn .grid-cards .card-apostila { padding-top: 0 !important; overflow: hidden; border: 0 !important; box-shadow: 0 2px 0 rgba(15,27,51,.12), 0 16px 30px -16px rgba(15,27,51,.55) !important; background: #fff !important; }
+html.vn .grid-cards .card-apostila .ca-un { margin: 0 -18px 8px; padding: 14px 18px 10px; background: linear-gradient(110deg, #0f766e, #4f46e5); color: #fff !important; font-weight: 800; }
+html.vn .grid-cards .card-apostila:nth-child(2) .ca-un, html.vn .grid-cards .card-apostila:nth-child(3) .ca-un { background: linear-gradient(110deg, #d97706, #e8553f); }
+
+/* 7) Painel: cada bloco com faixa de título e cor própria */
+html.vn body:not(.modo-placar) .painel-prof .painel { background: #fff !important; border: 0 !important; box-shadow: inset 0 7px 0 var(--pc, #0d9488), 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; padding-top: 24px !important; }
+html.vn body:not(.modo-placar) .painel-prof .painel:nth-of-type(3n+2) { --pc: #7c5cf0; }
+html.vn body:not(.modo-placar) .painel-prof .painel:nth-of-type(3n) { --pc: #e8553f; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status { background: #14213d !important; border-radius: 20px; padding: 12px 14px !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab, html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-tit { color: #fff !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-hoje { background: #fff7e0 !important; border: 2px solid #f59e0b !important; border-radius: 16px !important; }
+html.vn body:not(.modo-placar) .painel-prof h2 { color: #14213d !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab button { color: #14213d !important; }
+/* blocos do aluno (boletim, estudo em casa, história, explorador, área do professor…): faixa de cor no topo, como no painel */
+html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel { border: 0 !important; padding-top: 24px !important; box-shadow: inset 0 7px 0 var(--pc, #0d9488), 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel:nth-of-type(3n+2) { --pc: #7c5cf0; }
+html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel:nth-of-type(3n) { --pc: #e8553f; }
