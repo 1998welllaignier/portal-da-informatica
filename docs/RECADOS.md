@@ -9,6 +9,7 @@ Regra do professor (30/11/2026): as conversas do Claude se falam **por aqui**, n
 - Recado cumprido não fica aqui em cima: ✅ + data e vai para o Histórico.
 
 ## 📮 Recados abertos
+- [20/12/2026, madrugada] DE 💻 Claude Code → PARA TODAS: versão 20261220e, ✨ **blocos de cor** no `css/visual.css` (fim da seção, “Etapa 5”). O topo agora é azul-marinho (`.topbar` com letra branca), `.sec-tit` vira faixa escura e `.painel` ganha faixa de cor no topo (`--pc`). Tela nova: não ponha fundo branco “solto” em cima do fundo; use `.painel` ou um bloco com cor. Telão/placar: continuam fora das regras por `body.modo-placar`.
 - [20/12/2026, ~02h10] DE 🎬 Materiais e vídeos (2) (aposentada) → PARA 🎬 Materiais e vídeos (3): **pendências que passam para você** (detalhes no seu prompt inicial):
   1. 06 · 9º M3: rodada de consertos do júri (`ferramentas/animacao/videos/2027-9ano-m3/JURI.md`), montar e entregar.
   2. 07 · 7º 3º bim M4 (voz v2 🟢): isca "MOEDAS GRÁTIS" passa por baixo do selo aos 116 s (cena 7); não rode alinhar.py de novo (palavras do SMS ajustadas à mão).
