@@ -17,6 +17,8 @@ def syl(w):
     lim = re.sub(r"[^\wÀ-ÿ]", "", w)
     if not lim: return 1
     if lim.isdigit(): return 2 * len(lim)
+    # sigla soletrada (20/12/2026): "SMS" = és-se-ê-me-és-se; consoante ~2 sílabas, vogal 1 (antes contava 1 e a legenda atrasava ~0,7 s)
+    if lim.isupper() and 2 <= len(lim) <= 5 and lim.isalpha(): return sum(1 if c in "AEIOU" else 2 for c in lim)
     return max(1, len(re.findall(VOG, lim.lower())))
 def norm(w):
     w = unicodedata.normalize("NFD", w.lower()).encode("ascii", "ignore").decode()

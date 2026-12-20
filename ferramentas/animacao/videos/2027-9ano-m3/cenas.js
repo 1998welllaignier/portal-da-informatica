@@ -126,13 +126,13 @@ CENAS[1] = { chip: "O DESAFIO",
     patio(t, cam);
     julia(620, 720, .66, [[INI[1], "animada"], [tDe, "explicando"], [tR, "feliz"], [tJe, "pensando"]], t);
     rafa(1240, 720, .66, [[INI[1], "curiosa"], [tR - .05, "animada"], [tIm + .7, "confusa"], [tJe - .05, "preocupada"]], t);
-    const kS = seg(t, tOb - .1, tOb + .3); if (kS > 0) { const z = back(kS); g.save(); g.translate(620, 250); g.scale(z, z); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fill(); g.stroke(); txt("?", 0, 6, 100, 900, "#7c3aed"); g.restore(); }
+    const kS = seg(t, tOb - .1, tOb + .3) * (1 - seg(t, tRe - .6, tRe - .3)); if (kS > 0) { const z = back(kS); g.save(); g.translate(620, 250); g.scale(z, z); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fill(); g.stroke(); txt("?", 0, 6, 100, 900, "#7c3aed"); g.restore(); }
     pilula("só SIM ou NÃO!", 620, 130 + 270, seg(t, tPg - .05, tPg + .3) * (1 - seg(t, tR - .2, tR)), YEL, 34);
     balao("é o mouse?", 1240, 260, seg(t, tMo - .1, tMo + .2) * (1 - seg(t, tIm - .3, tIm - .1)), -1);
     balao("é a impressora?", 1240, 260, seg(t, tIm - .1, tIm + .2) * (1 - seg(t, tJe - .2, tJe)), -1);
     visto(1460, 230, 44, seg(t, tMo + .6, tMo + .9) * (1 - seg(t, tIm - .3, tIm - .1)), true);
     visto(1500, 230, 44, seg(t, tIm + .7, tIm + 1) * (1 - seg(t, tJe - .2, tJe)), true);
-    relogioRecreio(960, 200, seg(t, tJe - .2, tJe + .2), t, seg(t, tJe, tRe));
+    relogioRecreio(960, 200, seg(t, tJe - .2, tJe + .2) * (1 - seg(t, tRe - .6, tRe - .3)), t, seg(t, tJe, tRe));
     tela();
   } };
 

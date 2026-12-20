@@ -1,11 +1,11 @@
 # 🎙️ Roteiro de voz: 7º ano · 3º bimestre · Missão 4 · "Golpes e phishing"
 
-Substitui o vídeo antigo (ferramentas/video2d/pixel-grande-7ano-b3-m4), que narrava a ordem velha do "caí num golpe". Aprovado pelo professor em 20/12/2026.
+Substitui o vídeo antigo (ferramentas/video2d/pixel-grande-7ano-b3-m4), que narrava a ordem velha do "caí num golpe". Aprovado pelo professor em 20/12/2026. v2 (20/12/2026): "link" e "SMS" explicados na própria voz (regra 6).
 
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
-Nome do arquivo: voz-2027-7ano-b3-m4-v1.mp3
-(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-7ano-b3-m4-v1-parte1.mp3, voz-2027-7ano-b3-m4-v1-parte2.mp3 e assim por diante.)
+Nome do arquivo: voz-2027-7ano-b3-m4-v2.mp3
+(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-7ano-b3-m4-v2-parte1.mp3, voz-2027-7ano-b3-m4-v2-parte2.mp3 e assim por diante.)
 
 COMO NARRAR
 Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativo e divertido para alunos de 12 anos. Voz humana, calorosa e animada na medida: sorriso na voz, pequenas pausas antes das palavras importantes, surpresa e suspense nos momentos certos. Nos cinco passos, fale com calma e acolhimento, como quem ajuda um amigo assustado. Nada de tom de desenho animado, de cantar as frases ou de voz robótica. Use a mesma voz do começo ao fim.
@@ -19,6 +19,7 @@ REGRAS
 PRONÚNCIA
 - phishing e fishing: as duas soam igual, FÍ-shin
 - SMS: ésse-ême-ésse
+- Short Message Service: em inglês, CHÓRT MÉ-ssidj SÂR-vis
 - Pix: píks
 - print: prínt
 - on-line: ón-láin
@@ -29,7 +30,7 @@ TEXTO
 Golpes e phishing!
 
 [contando uma história; suspense na pergunta do fim]
-O celular da Duda vibrou, e apareceu esta mensagem: você ganhou um celular! Pague só o frete hoje. O dedo dela já está indo para o link. Será que ela ganhou mesmo?
+O celular da Duda vibrou, e apareceu esta mensagem: você ganhou um celular! Pague só o frete hoje. O dedo dela já está indo para o link, o botão que abre outra página. Será que ela ganhou mesmo?
 
 [freando de repente, depois cochichando como detetive]
 Pausa! Vamos congelar o tempo e olhar essa mensagem bem de perto, antes do clique.
@@ -41,7 +42,7 @@ Isso tem nome: phishing. A palavra parece fishing, que é pescaria em inglês. O
 Agora, vamos desmontar a isca, peça por peça. Sinal número um: pressa. Só hoje! Em uma hora! O golpista quer que você clique sem pensar. Sinal número dois: prêmio fácil. Ninguém dá uma coisa cara de graça.
 
 [ritmo de contagem; firme no "Nunca!"]
-Sinal número três: pede senha ou código. Mande o código que chegou por SMS? Nunca! Sinal número quatro: pede dinheiro. E sinal número cinco: erros de português ou endereço estranho, como promoção escrita errado, ou banco com um zero no lugar da letra o.
+Sinal número três: pede senha ou código. Mande o código que chegou por SMS? Nunca! SMS vem do inglês Short Message Service: é a mensagem de texto do celular. Sinal número quatro: pede dinheiro. E sinal número cinco: erros de português ou endereço estranho, como promoção escrita errado, ou banco com um zero no lugar da letra o.
 
 [alerta forte no "isso é golpe!", depois aliviado com a Duda]
 Cinco sinais acesos. O medidor de perigo chegou no máximo: isso é golpe! A Duda não mordeu a isca. Apagou a mensagem e seguiu em frente.
