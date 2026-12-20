@@ -4176,3 +4176,34 @@ button.dz-casa{cursor:pointer}button.dz-casa:hover,button.dz-casa:focus-visible{
   .pp-hr select { padding: 4px 3px; font-size: 15px; max-width: 6.6em; }
   .pp-hr td:first-child { white-space: nowrap; font-size: 15px; }
 }
+
+/* ============ 🎮 SERVIDOR DA TURMA (21/12/2026, pedido do professor: a "Praça das Mesas" virou "Servidor da turma",
+   com cara de lista de servidores de jogo online). Os jogos em si continuam num cartão claro. ============ */
+.pr-tela{background:radial-gradient(700px 360px at 90% 0%,rgba(13,148,136,.35),transparent 60%),radial-gradient(600px 380px at 0% 100%,rgba(124,58,237,.35),transparent 60%),#0b1120;color:#e2e8f0;border:0;box-shadow:0 24px 50px -24px rgba(2,6,23,.9)}
+.pr-tela::before{top:0;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:32px 32px}
+.pr-topo{background:linear-gradient(100deg,#0f766e,#4f46e5);box-shadow:0 8px 24px -10px rgba(79,70,229,.8)}
+.pr-aba{background:#1e293b;color:#cbd5e1;border:2px solid #334155;border-radius:14px}
+.pr-aba.on{background:#14b8a6;color:#04201d;border-color:#5eead4;transform:none;box-shadow:0 0 0 3px rgba(94,234,212,.25)}
+.pr-mesinhas,.pr-breve,.pr-banco{background:rgba(15,23,42,.85);border:2px solid #334155;border-radius:18px;color:#e2e8f0}
+.pr-filtros{color:#e2e8f0}
+.pr-chip{background:#1e293b;color:#e2e8f0;border:2px solid #334155}
+.pr-chip.on{background:#14b8a6;color:#04201d;border-color:#5eead4}
+.pr-mesa{background:#111827;border:2px solid #334155;border-radius:16px;box-shadow:inset 4px 0 0 #14b8a6,0 10px 22px -14px #000;color:#e2e8f0}
+.pr-mesa:hover,.pr-mesa:focus-visible{border-color:#5eead4;box-shadow:inset 4px 0 0 #14b8a6,0 0 0 3px rgba(94,234,212,.25),0 14px 28px -14px #000}
+.pr-mesa.on{outline:3px solid #a78bfa}
+.pr-tampo{background:transparent;border:0;color:#f8fafc}
+.pr-lug i{background:#1e293b;border:1.5px solid #475569;color:#e2e8f0}
+.pr-lug .vago{background:rgba(34,197,94,.15);border-color:#22c55e;color:#86efac}
+.pr-lug .ocup{background:#334155}
+.pr-escolha,.pr-col,.pr-mural,.pr-mtopo{background:#111827;border:2px solid #334155;box-shadow:0 10px 24px -14px #000;color:#e2e8f0}
+.pr-regras{color:#cbd5e1!important}.pr-bts small{color:#94a3b8}
+.pr-link{color:#5eead4}
+.pr-cl{color:#e2e8f0}.pr-cl.sel{border-color:#a78bfa;background:rgba(167,139,250,.15)}
+.pr-av{border-color:#475569;background:#1e293b}
+.pr-vazio{color:#94a3b8}
+.pr-fechada{background:rgba(245,158,11,.12);border:2px dashed #f59e0b;color:#fde68a}
+.pr-dnd{color:#e2e8f0;border-top-color:#334155}
+.pr-tela .pr-tab-mesa,.pr-tela .pr-partida>.painel{background:#fff;color:#1d1d3a;border-radius:16px}
+.pr-proj{background:radial-gradient(900px 420px at 90% 0%,rgba(13,148,136,.35),transparent 60%),radial-gradient(800px 460px at 0% 100%,rgba(124,58,237,.35),transparent 60%),#0b1120;color:#e2e8f0}
+.pr-proj .pr-vazio.pr-grande{background:#111827;border:2px solid #334155;color:#e2e8f0}
+.pr-proj .pr-mesa{background:#111827}
