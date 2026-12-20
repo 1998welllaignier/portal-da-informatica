@@ -77,7 +77,7 @@ function medidor(x, y, acesas, t, max) {
   SINAIS.forEach(([e], i) => { const a = acesas[i] || 0, yy = 220 - i * 110, cor = ["#facc15", "#fb923c", "#f97316", "#ef4444", "#dc2626"][i];
     if (a > 0) brilho(0, yy, 90, a * (.7 + .3 * Math.sin(t * 8 + i)), t);
     g.fillStyle = a > .5 ? cor : "#334155"; g.strokeStyle = "#0f172a"; g.lineWidth = 4; rr(-110, yy - 42, 220, 84, 20); g.fill(); g.stroke(); emoji(e, 0, yy, 48); });
-  if (max > 0) { const z = back(cl(max)); g.save(); g.translate(0, 375); g.scale(z, z); g.rotate(Math.sin(t * 20) * .05 * max); txt("NO MÁXIMO!", 0, 0, 40, 900, "#ef4444"); g.restore(); }
+  if (max > 0) { const z = back(cl(max)); g.save(); g.translate(-300, -250); g.scale(z, z); g.rotate(-.08 + Math.sin(t * 20) * .05 * max); txt("NO MÁXIMO!", 0, 0, 44, 900, "#ef4444"); g.restore(); }
   g.restore();
 }
 /** a mensagem desmontada: 5 pedaços; luz[i] acende o pedaço i */
@@ -115,7 +115,7 @@ CENAS[1] = { chip: "A MENSAGEM",
     duda(640, 720, .7, [[INI[1], "feliz"], [tV, "surpresa"], [tGa, "animada"], [tDe, "foco"], [tSe - .05, "pensando"]], t);
     celular(1260, 440, .78, seg(t, INI[1] + .1, INI[1] + .5), t, () => telaMsg(seg(t, tMs - .05, tMs + .4), seg(t, tGa + 1, tGa + 1.4), pisca(t, tLi, tSe + 2)), seg(t, tV - .05, tV + .1) * (1 - seg(t, tV + .7, tV + .9)));
     // o dedo indo para o link
-    const kd = seg(t, tDe - .1, tLi + .3); if (kd > 0) { g.save(); g.translate(lerp(1000, 1255, eio(kd)), lerp(800, 600, eio(kd)) + Math.sin(t * 4) * 6); emoji("👆", 0, 0, 90); g.restore(); }
+    const kd = seg(t, tDe - .1, tLi + .3); if (kd > 0) { g.save(); g.translate(lerp(1000, 1255, eio(kd)), lerp(700, 600, eio(kd)) + Math.sin(t * 4) * 6); emoji("👆", 0, 0, 90); g.restore(); }
     tela();
     marca("?", 640, 220, seg(t, tSe - .1, tSe + .3), t);
   } };
@@ -218,7 +218,7 @@ CENAS[7] = { chip: "A ISCA MUDA",
     // o golpista com a máscara (perfil falso)
     const kg = seg(t, tGo - .2, tGo + .4); if (kg > 0) { g.save(); g.translate(960, 800); g.scale(back(kg), back(kg)); g.fillStyle = "#1e293b"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-260, -90, 520, 180, 40); g.fill(); g.stroke(); emoji("🕵️", -160, 0, 100); txt("GOLPISTA", 40, -26, 40, 900, "#fff"); const km = seg(t, tPf - .1, tPf + .3); g.save(); g.globalAlpha *= km; emoji("🎭", -160, -10, 80); txt("perfil falso", 40, 30, 34, 800, YEL); g.restore(); g.restore(); }
     tela();
-    palavra("A ISCA MUDA DE FORMA", 960, 160, seg(t, tFo - .1, tFo + .3) * (1 - seg(t, tQ[0] - .3, tQ[0])), 76);
+    palavra("A ISCA MUDA DE FORMA", 960, 195, seg(t, tFo - .1, tFo + .3) * (1 - seg(t, tQ[0] - .3, tQ[0])), 60);
   } };
 
 /* ================= cena 8 — O CAIO CAIU ================= */
@@ -309,7 +309,7 @@ CENAS[13] = { chip: "MISSÃO CUMPRIDA",
     const kp = seg(t, tDu - .5, FIMC[13]), px = lerp(400, 1150, eio(seg(kp, 0, .5))), py = 620 + 200 * eio(seg(kp, .5, 1)), dir = kp > .55 ? -1 : 1;
     peixe(px - 400 * eio(seg(kp, .5, 1)), py, 1, dir, t);
     tela();
-    palavra("MISSÃO CUMPRIDA!", 960, 150, seg(t, tC, tC + .4), 72); confete(t, tC, 960, 200);
+    palavra("MISSÃO CUMPRIDA!", 960, 185, seg(t, tC, tC + .4), 62); confete(t, tC, 960, 200);
     SINAIS.forEach(([e, n], i) => pilula(`${e} ${n}`, 330 + (i % 3) * 420 + (i > 2 ? 210 : 0), 270 + (i > 2 ? 80 : 0), seg(t, tq[i] - .05, tq[i] + .3) * (1 - seg(t, tDu - .3, tDu)), YEL, 30));
     pilula("Na dúvida, não morda a isca! 🐟", 760, 820, seg(t, tMo - .2, tMo + .2), "#fff", 44);
   } };

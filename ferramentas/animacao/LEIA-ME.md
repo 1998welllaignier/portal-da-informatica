@@ -16,6 +16,7 @@ python3 $R/mapa_sugerido.py $V                                 # → MAPA-rascun
 bash $R/montar.sh $V --de 0 --ate 25 --saida /tmp/amostra.mp4  # amostra (estilo novo ou mundo novo)
 bash $R/montar.sh $V --vinheta "MISSÃO 3" "TÍTULO" "7º ANO"    # vídeo completo, com vinheta e conferências
 ```
+- 🔤 **Fonte Poppins obrigatória (20/12/2026):** o `montar.sh` instala sozinho e se recusa a gravar sem ela. Numa máquina nova sem a Poppins, a legenda saiu com espaço enorme entre as palavras e o nome do professor saiu da caixa do selo (vídeo 06, primeira entrega). Antes de entregar, olhe **um quadro em tamanho real** (não só a folha miniatura): legenda colada e nome inteiro no selo.
 - Os `cortes.json` (onde começa cada cena) vêm da voz: `ferramentas/video2d/finalizar.py --so-alinhar` ou do zip de vozes do professor.
 - Se a voz não tem cortes, `python3 ferramentas/video2d/alinhar_frases.py <pasta>` também gera `voz/cortes.json` (precisa de `voz/voz.mp3` e `falas.txt`).
 
