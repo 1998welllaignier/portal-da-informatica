@@ -26,7 +26,7 @@
   const QT_N = { curto: 5, normal: 8, longo: 10 };
   const quizt = {
     mesa: { id: "quizt", nome: "Quiz da turma", da: "do Quiz da turma", no: "no Quiz da turma", ic: "🧠", icTx: "🧠", dur: "⚡ 3 a 5 min", min: 2, max: 40, turma: true,
-      como: [["🎪", "Entre na sala do coreto. Quando houver <b>2 ou mais</b>, começa a contagem: quem entrar até o fim joga."],
+      como: [["🎪", "Entre na sala do evento. Quando houver <b>2 ou mais</b>, começa a contagem: quem entrar até o fim joga."],
         ["👆", "A pergunta aparece para <b>todos ao mesmo tempo</b>. Toque na resposta certa antes do tempo acabar. Não dá para mudar depois!"],
         ["📊", "Quando todos responderem, aparece a certa, quantos marcaram cada uma e a <b>explicação</b>. Acertou? <b>+1 ⭐</b>."],
         ["🏆", "No fim, vence quem tiver mais ⭐. Responder rápido não dá ponto a mais: vale <b>pensar com calma</b>!"]] },
@@ -90,7 +90,7 @@
   const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), ERROS = 6, VER_F = 3200, VER_PAL = 5000, FV_N = { "1": 1, "2": 2, "3": 3 };
   const forca = {
     mesa: { id: "forca", nome: "Forca do robô", da: "da Forca do robô", no: "na Forca do robô", ic: "🤖", icTx: "🤖", dur: "⚡ 2 a 4 min", min: 2, max: 40, turma: true,
-      como: [["🎪", "Entre na sala do coreto. Quando houver <b>2 ou mais</b>, começa a contagem: quem entrar até o fim joga."],
+      como: [["🎪", "Entre na sala do evento. Quando houver <b>2 ou mais</b>, começa a contagem: quem entrar até o fim joga."],
         ["🔤", "A turma tem de descobrir a palavra de Informática (leia a <b>dica</b>!). A cada rodada, <b>todos votam</b> numa letra. Vale a letra <b>mais votada</b>."],
         ["🤖", "Letra errada? O robô Bip <b>perde uma peça</b>. Com 6 erros, ele desmonta. Descubram a palavra antes disso!"],
         ["🤝", "A turma toda joga <b>do mesmo lado</b>: salvar o robô em todas as palavras é missão cumprida. Votou numa letra que estava na palavra? <b>+1 ⭐</b> no seu placar."]] },
@@ -493,7 +493,7 @@
   const CH_N = { curto: 6, normal: 8, longo: 10 }, CH_F = { facil: .45, normal: .6, dificil: .75 }, CH_COR = 3;
   const chefao = {
     mesa: { id: "chefao", nome: "Chefão da turma", da: "do Chefão da turma", no: "no Chefão da turma", ic: "👾", icTx: "👾", dur: "⚡ 3 a 5 min", min: 2, max: 40, turma: true,
-      como: [["👾", "O <b>Rei Vírus</b> invadiu a praça! A turma toda luta junta contra ele, <b>do mesmo lado</b>."],
+      como: [["👾", "O <b>Rei Vírus</b> invadiu o servidor! A turma toda luta junta contra ele, <b>do mesmo lado</b>."],
         ["👆", "A pergunta aparece para todos ao mesmo tempo. Cada resposta certa é um <b>golpe</b>: tira 1 de vida do chefão."],
         ["❤️", "Se <b>menos da metade</b> da turma acertar, o chefão ataca e vocês perdem um ❤️. Se os 3 ❤️ acabarem, ele foge!"],
         ["🏆", "Zerou a vida dele? <b>Missão cumprida</b> para todos! Responder rápido não dá golpe a mais: pense com calma!"]] },
