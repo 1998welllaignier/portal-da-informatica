@@ -528,10 +528,11 @@ html.vn .grid-cards .card-apostila .ca-un { margin: 0 -18px 8px; padding: 14px 1
 html.vn .grid-cards .card-apostila:nth-child(2) .ca-un, html.vn .grid-cards .card-apostila:nth-child(3) .ca-un { background: linear-gradient(110deg, #d97706, #e8553f); }
 
 /* 7) Painel: cada bloco com faixa de título e cor própria */
-html.vn .painel-prof .painel { background: #fff !important; border: 0 !important; box-shadow: inset 0 7px 0 var(--pc, #0d9488), 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; padding-top: 24px !important; }
-html.vn .painel-prof .painel:nth-of-type(3n+2) { --pc: #7c5cf0; }
-html.vn .painel-prof .painel:nth-of-type(3n) { --pc: #e8553f; }
-html.vn .painel-prof .pp-status { background: #14213d !important; border-radius: 20px; padding: 12px 14px !important; }
-html.vn .painel-prof .pp-status .pp-st-cab, html.vn .painel-prof .pp-status .pp-st-tit { color: #fff !important; }
-html.vn .painel-prof .pp-hoje { background: #fff7e0 !important; border: 2px solid #f59e0b !important; border-radius: 16px !important; }
-html.vn .painel-prof h2 { color: #14213d !important; }
+html.vn body:not(.modo-placar) .painel-prof .painel { background: #fff !important; border: 0 !important; box-shadow: inset 0 7px 0 var(--pc, #0d9488), 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; padding-top: 24px !important; }
+html.vn body:not(.modo-placar) .painel-prof .painel:nth-of-type(3n+2) { --pc: #7c5cf0; }
+html.vn body:not(.modo-placar) .painel-prof .painel:nth-of-type(3n) { --pc: #e8553f; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status { background: #14213d !important; border-radius: 20px; padding: 12px 14px !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab, html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-tit { color: #fff !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-hoje { background: #fff7e0 !important; border: 2px solid #f59e0b !important; border-radius: 16px !important; }
+html.vn body:not(.modo-placar) .painel-prof h2 { color: #14213d !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab button { color: #14213d !important; }
