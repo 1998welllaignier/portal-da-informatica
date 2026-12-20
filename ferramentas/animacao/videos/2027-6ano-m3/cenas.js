@@ -63,7 +63,7 @@ CENAS[0] = { chip: "",
     palco(t, cam, 1);
     guitarra(560, 560, .9, t, 1); bateria(960, 620, .8, t, 1); teclado(1380, 600, .9, t, 1); notas(960, 440, t, seg(t, .5, 1.2));
     tela();
-    palavra("HARDWARE E SOFTWARE", 960, 140, seg(t, .1, .5), 70);
+    palavra("HARDWARE E SOFTWARE", 960, 150, seg(t, .1, .5), 56);
     letraJanela("BANDA", 960, 360, 220, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde047"); gr.addColorStop(1, "#f97316"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); c2.fillStyle = "#7c2d12"; c2.font = `900 ${h * .45}px sans-serif`; for (let i = 0; i < 6; i++) c2.fillText(i % 2 ? "♪" : "♫", ((i * .19 + tt * .1) % 1) * w, h * (.55 + .25 * Math.sin(tt * 3 + i))); }, t);
     palavraMascara("DO COMPUTADOR!", 960, 580, seg(t, wt(0, "banda") - .2, wt(0, "banda") + .5), 66);
     const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 800, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 844, 46, 900, NAVY); g.restore();
@@ -101,7 +101,7 @@ CENAS[2] = { chip: "A BANDA",
     pilula("instrumentos", 560, 860, seg(t, tIn - .05, tIn + .3), "#fff", 40);
     pilula("+", 960, 860, seg(t, tMu - .2, tMu), YEL, 40);
     pilula("música", 1380, 860, seg(t, tMu - .05, tMu + .3), YEL, 40);
-    palavra("2 PARTES QUE TRABALHAM JUNTAS", 960, 150, seg(t, tDu - .1, tDu + .3), 56);
+    palavra("2 PARTES QUE TRABALHAM JUNTAS", 940, 170, seg(t, tDu - .1, tDu + .3), 46);
   } };
 
 /* ================= cena 3 — HARDWARE ================= */
@@ -257,7 +257,7 @@ CENAS[11] = { chip: "MISSÃO CUMPRIDA",
     tela();
     pilula("tela inteira, peças funcionando: o hardware está bem", 960, 160, seg(t, tIn - .05, tIn + .3) * (1 - seg(t, tJo - .3, tJo)), "#bbf7d0", 34, "#14532d");
     pilula("quem travou foi o jogo: problema de SOFTWARE!", 960, 160, seg(t, tJo - .05, tJo + .3) * (1 - seg(t, tCu - .3, tCu)), YEL, 36);
-    palavra("MISSÃO CUMPRIDA!", 960, 170, seg(t, tCu, tCu + .4), 76); confete(t, tCu, 960, 220);
+    palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
   } };
 
 /* ================= cena 12 — ONDE EU USO ISSO? ================= */

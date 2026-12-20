@@ -273,7 +273,7 @@ CENAS[11] = { chip: "MISSÃO CUMPRIDA",
     caio(460, 790, .64, [[INI[11], "orgulhosa"], [tTu, "animada"]], t);
     [[1700, "#fb7185"], [1840, "#38bdf8"]].forEach(([x, c], i) => { if (t < tTu - .3) return; pers({ camisa: c, cabelo: "#2b1a10", tipo: i % 2 ? "longo" : "curto", pele: ["#e0ac7e", "#8d5a3b"][i], calca: "#334155" }, x, 800, .5, [[tTu - .3, "feliz"]], t); });
     tela();
-    palavra("MISSÃO CUMPRIDA!", 960, 190, seg(t, tCu, tCu + .4), 70); confete(t, tCu, 960, 230);
+    palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
   } };
 
 /* ================= cena 12 — ONDE EU USO ISSO? ================= */

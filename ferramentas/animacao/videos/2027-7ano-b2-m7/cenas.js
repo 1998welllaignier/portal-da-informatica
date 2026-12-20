@@ -287,7 +287,7 @@ CENAS[9] = { chip: "MISSÃO CUMPRIDA",
     balao("vá pelo Mercado: 14 minutos!", 820, 200, seg(t, tMe - .1, tMe + .2) * (1 - seg(t, tCh - .3, tCh)), 1);
     visto(1420, 360, 54, seg(t, tCh, tCh + .3));
     tela();
-    palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 70); confete(t, tCu, 960, 240);
+    palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
   } };
 
 /* ================= cena 10 — ONDE EU USO ISSO? ================= */

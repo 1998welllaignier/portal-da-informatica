@@ -89,14 +89,14 @@ function salaPC(t, cam) {
   g.fillStyle = "#a16207"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(640, 770, 1060, 34, 8); g.fill(); g.stroke(); g.fillRect(680, 804, 26, 140); g.fillRect(1634, 804, 26, 140);
 }
 const PC = [1160, 440, 760, 440]; // monitor da sala: centro x, y, largura, altura da tela
-function predioFachada(t, cam, acesas) {
+function predioFachada(t, cam, acesas, semTitulo) {
   fundoCor("#93c5fd", "#dbeafe");
   camCamada(cam[0], cam[1], cam[2], t, .4);
   g.fillStyle = "#fff"; for (let i = 0; i < 4; i++) { const x = (i * 600 + t * 12) % 2600 - 300, y = 120 + (i % 2) * 60; g.beginPath(); g.arc(x, y, 50, 0, 7); g.arc(x + 50, y - 20, 60, 0, 7); g.arc(x + 110, y, 48, 0, 7); g.fill(); }
   camCamada(cam[0], cam[1], cam[2], t, 1);
   g.fillStyle = "#fb923c"; g.strokeStyle = NAVY; g.lineWidth = 7; g.fillRect(460, 120, 1000, 900); g.strokeRect(460, 120, 1000, 900);
   g.fillStyle = "#ea580c"; for (let j = 0; j < 30; j++) for (let i = 0; i < 12; i++) if ((i + j) % 3 === 0) g.fillRect(470 + i * 82 + (j % 2) * 40, 130 + j * 30, 40, 10);
-  txt("PRÉDIO DAS JANELAS", 960, 160, 40, 900, "#fff");
+  if (!semTitulo) txt("PRÉDIO DAS JANELAS", 960, 160, 40, 900, "#fff");
   for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) { const n = j * 5 + i, k = acesas(n), x = 530 + i * 180, y = 220 + j * 150; g.fillStyle = k > .5 ? "#fde68a" : "#1e3a8a"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(x, y, 140, 110, 10); g.fill(); g.stroke(); if (k > .5) { g.fillStyle = "#3b82f6"; g.fillRect(x, y, 140, 22); g.fillStyle = "#ef4444"; g.fillRect(x + 118, y + 4, 16, 14); } }
   // o térreo = a barra de tarefas
   g.fillStyle = "#1e293b"; g.fillRect(460, 840, 1000, 80); g.strokeRect(460, 840, 1000, 80);
@@ -110,7 +110,7 @@ CENAS[0] = { chip: "",
     const cam = camAt(t, [[0, 960, 560, .8], [FIMC[0], 960, 600, .72, "out"]]);
     predioFachada(t, cam, n => seg(t, .3 + (n * 7 % 20) * .08, .4 + (n * 7 % 20) * .08) * (n === 7 ? 1 - seg(t, wt(0, "sumiu") - .1, wt(0, "sumiu") + .2) : 1));
     tela();
-    palavra("PRIMEIROS PASSOS", 960, 150, seg(t, .1, .5), 76);
+    palavra("PRIMEIROS PASSOS", 960, 150, seg(t, .1, .5), 64);
     letraJanela("JANELA", 960, 370, 210, seg(t, .2, .8), (c2, w, h, tt) => { c2.fillStyle = "#fb923c"; c2.fillRect(0, 0, w, h); for (let j = 0; j < 4; j++) for (let i = 0; i < 10; i++) { c2.fillStyle = (i * 3 + j * 7 + Math.floor(tt * 2)) % 5 ? "#fde68a" : "#1e3a8a"; c2.fillRect(14 + i * w / 10, 10 + j * h / 4, w / 10 - 18, h / 4 - 16); } }, t);
     palavraMascara("QUE SUMIU!", 960, 590, seg(t, wt(0, "sumiu") - .3, wt(0, "sumiu") + .4), 70);
     const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 760, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 804, 46, 900, NAVY); g.restore();
@@ -263,7 +263,7 @@ CENAS[7] = { chip: "O PRÉDIO DAS JANELAS",
   draw(t) {
     const tIm = wt(7, "Imagine"), tPr = wt(7, "predio"), tJa = wt(7, "janelas"), tPg = wt(7, "programa"), tCa = wt(7, "canto"), tTr = wt(7, "tres"), tBo = wt(7, "botoes");
     const cam = camAt(t, [[INI[7], 960, 560, .78], [tPg - .3, 960, 540, .86], [tCa - .4, 1180, 420, 1.6]]);
-    predioFachada(t, cam, n => seg(t, tJa - .2 + (n * 7 % 20) * .04, tJa + (n * 7 % 20) * .04));
+    predioFachada(t, cam, n => seg(t, tJa - .2 + (n * 7 % 20) * .04, tJa + (n * 7 % 20) * .04), true);
     // uma janela do prédio vira um programa aberto
     const kp = seg(t, tPg - .2, tPg + .4); if (kp > 0) { const x = 530 + 3 * 180 + 70, y = 220 + 150 + 55; g.save(); g.translate(x, y); const z = lerp(.27, .5, eio(kp)); g.scale(z, z); janela(0, 0, 520, 400, "Programa", "#7c3aed", (w, h) => telaJogo(w, h, t), [pisca(t, tTr, tBo + 1.5), pisca(t, tTr + .2, tBo + 1.5), pisca(t, tTr + .4, tBo + 1.5)], t); g.restore(); }
     tela();
@@ -335,7 +335,7 @@ CENAS[10] = { chip: "ACHOU!",
     balao("eu cliquei em minimizar!", 430, 300, seg(t, tMi - .3, tMi) * (1 - seg(t, tCl - .3, tCl - .1)), 1);
     balao("Ufa!", 430, 300, seg(t, tUf - .1, tUf + .2), 1);
     tela();
-    palavra("MISSÃO CUMPRIDA!", 960, 170, seg(t, tCu, tCu + .4), 76); confete(t, tCu, 960, 220);
+    palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
   } };
 
 /* ================= cena 11 — OS CONSELHOS DO KAUÃ ================= */
