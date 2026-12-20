@@ -1,6 +1,6 @@
 Primeiros passos: a janela que sumiu!
 
-A Lara abriu o jogo da escola, clicou num botãozinho no canto da janela e... a janela sumiu! Ela levou um susto: será que apagou tudo? O Kauã chegou e disse: calma, Lara, dá para resolver. Mas, primeiro, vamos conhecer as ferramentas.
+A Lara abriu o jogo da escola, clicou num botãozinho no canto da janela e... a janela sumiu! Ela levou um susto: será que apagou tudo? O Cauã chegou e disse: calma, Lara, dá para resolver. Mas, primeiro, vamos conhecer as ferramentas.
 
 Para conversar com o computador, usamos principalmente o máus e o teclado. Em inglês, máus quer dizer rato, por causa do fio que parece um rabinho. Ele move a setinha da tela, chamada ponteiro.
 
@@ -20,7 +20,7 @@ Lá embaixo fica a barra de tarefas, com o botão Iniciar e os programas abertos
 
 A Lara pensou um pouco e descobriu: eu cliquei em minimizar! A janela desceu para a barra de tarefas. Um clique no ícone do jogo, e a janela voltou. Ufa! Missão cumprida!
 
-E o Kauã lembrou: fechar não apaga o programa, só deixa o computador mais livre. Com muita coisa aberta, ele fica lento. E nunca mexa nos arquivos dos colegas.
+E o Cauã lembrou: fechar não apaga o programa, só deixa o computador mais livre. Com muita coisa aberta, ele fica lento. E nunca mexa nos arquivos dos colegas.
 
 Onde eu uso isso? No celular, tocar na tela é como clicar, e tocar e segurar é como o clique direito. No caixa eletrônico e no totem do mercado, você aperta botões na tela. E, no trabalho da escola, você digita, apaga o que errou, salva o trabalho e fecha o programa sem perder nada.
 

@@ -118,9 +118,9 @@ CENAS[0] = { chip: "",
 
 /* ================= cena 1 — O PROBLEMA: a janela sumiu ================= */
 CENAS[1] = { chip: "A JANELA SUMIU!",
-  sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "abriu"), "pop"], [wt(1, "clicou"), "click"], [wt(1, "sumiu"), "sumiu"], [wt(1, "susto"), "alerta"], [wt(1, "Kaua"), "pop"], [wt(1, "calma"), "sino"], [wt(1, "ferramentas"), "ding"]]; },
+  sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "abriu"), "pop"], [wt(1, "clicou"), "click"], [wt(1, "sumiu"), "sumiu"], [wt(1, "susto"), "alerta"], [wt(1, "Caua"), "pop"], [wt(1, "calma"), "sino"], [wt(1, "ferramentas"), "ding"]]; },
   draw(t) {
-    const tAb = wt(1, "abriu"), tCl = wt(1, "clicou"), tSu = wt(1, "sumiu"), tSs = wt(1, "susto"), tAp = wt(1, "apagou"), tK = wt(1, "Kaua"), tCa = wt(1, "calma"), tFe = wt(1, "ferramentas");
+    const tAb = wt(1, "abriu"), tCl = wt(1, "clicou"), tSu = wt(1, "sumiu"), tSs = wt(1, "susto"), tAp = wt(1, "apagou"), tK = wt(1, "Caua"), tCa = wt(1, "calma"), tFe = wt(1, "ferramentas");
     const cam = camAt(t, [[INI[1], 960, 540, 1], [tCl - .5, 1250, 380, 1.4], [tSu + .4, 1160, 460, 1.15], [tSs + .2, 960, 540, 1]]);
     salaPC(t, cam);
     const [mx, my, mw, mh] = PC, JW = 520, JH = 320, JX = mx, JY = my - 20;
