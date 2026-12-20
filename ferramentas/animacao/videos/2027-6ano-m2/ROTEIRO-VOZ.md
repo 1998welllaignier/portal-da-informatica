@@ -1,6 +1,6 @@
 # 🎙️ Roteiro de voz: 6º ano · 1º bimestre · Missão 2 · "Entrada, processamento e saída: a viagem do dois mais três!"
 
-Refeito no modelo novo (decisão do professor, 18/12/2026). Reaproveita o roteiro e as cenas do vídeo de 03/12/2026 (ferramentas/animacao/videos/6ano-m2), conferido com a apostila atual; v2 com todas as siglas e termos em inglês explicados na voz (CPU, HD, SSD, RAM, touchscreen, pen drive).
+Refeito no modelo novo (decisão do professor, 18/12/2026). Reaproveita o roteiro e as cenas do vídeo de 03/12/2026 (ferramentas/animacao/videos/6ano-m2), conferido com a apostila atual; v2 com todas as siglas e termos em inglês explicados na voz (CPU, HD, SSD, RAM e touchscreen; o pen drive fica sem tradução, porque "unidade caneta" não ajuda).
 
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
@@ -21,7 +21,7 @@ PRONÚNCIA (termos em inglês, com pronúncia de inglês)
 - touchscreen: TÂTCH-scrin
 - Hard Disk: RÁRD DÍSK
 - Solid State Drive: SÓ-lid STÊIT DRÁIV
-- pen drive: PÉN DRÁIV
+- pen drive: PÉN DRÁIV (sem tradução: "unidade caneta" não ajuda o aluno)
 - Random Access Memory: RÉN-dom ÉK-ses MÉ-mo-ri
 - cê pê u, agá dê, ésse ésse dê, contrôl ésse: leia como está escrito
 - Lara: LÁ-ra
@@ -55,7 +55,7 @@ Viu o caminho? Entrou pelo teclado, foi processado na cê pê u e saiu no monito
 E tem peça que é entrada e saída ao mesmo tempo! A touchscreen do celular, que em inglês quer dizer tela de toque, recebe o seu dedo, que é entrada, e mostra as imagens, que é saída. O fone com microfone ouve a sua voz e toca o som.
 
 [explicando devagar, uma sigla de cada vez]
-Mas e para guardar as coisas? Para isso existe o Depósito: o armazenamento. O agá dê, do inglês Hard Disk, disco rígido, guarda os arquivos num disco que gira. O ésse ésse dê, Solid State Drive, unidade de estado sólido, guarda sem disco girando, por isso é mais rápido. O pen drive, que em inglês quer dizer unidade caneta, é do tamanho de um chaveiro: ele e o cartão de memória levam arquivos de um lugar para outro. Todos guardam os arquivos mesmo com o computador desligado.
+Mas e para guardar as coisas? Para isso existe o Depósito: o armazenamento. O agá dê, do inglês Hard Disk, disco rígido, guarda os arquivos num disco que gira. O ésse ésse dê, Solid State Drive, unidade de estado sólido, guarda sem disco girando, por isso é mais rápido. O pen drive, do tamanho de um chaveiro, e o cartão de memória levam arquivos de um lugar para outro. Todos guardam os arquivos mesmo com o computador desligado.
 
 [explicando; suspense no "a mesa fica vazia"]
 Já a memória RAM, do inglês Random Access Memory, memória de acesso aleatório, é diferente: é como uma mesa de trabalho. Ela guarda só o que está aberto agora. Quando o computador desliga… a mesa fica vazia! Quem não salvou, perdeu.
