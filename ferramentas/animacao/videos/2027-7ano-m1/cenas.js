@@ -43,7 +43,7 @@ function jogo(x, y, w, h, t, o) {
   if (o.heroi) { const [u, pulo] = o.heroi, hx = lerp(60, w - 80, u), hy = chao - Math.abs(Math.sin(Math.PI * pulo)) * 120; caio(hx, hy + 6, .22, [[0, o.emo || "animada"]], t); }
   // placar
   g.fillStyle = "rgba(15,23,42,.65)"; rr(10, 10, 230, 46, 14); g.fill(); txt("❤️ " + (o.vidas == null ? 3 : o.vidas) + "   ⭐ " + (o.pontos || 0), 26, 34, 26, 900, "#fff", "left");
-  if (o.msg) { const [s, k] = o.msg; if (k > 0) { g.save(); g.globalAlpha *= cl(k); g.fillStyle = "rgba(15,23,42,.8)"; rr(w / 2 - 200, h / 2 - 70, 400, 100, 20); g.fill(); txt(s, w / 2, h / 2 - 20, 44, 900, "#fde68a"); g.restore(); } }
+  if (o.msg) { const [s, k] = o.msg; if (k > 0) { g.save(); g.globalAlpha *= cl(k); g.fillStyle = "rgba(15,23,42,.8)"; rr(w / 2 - 170, 66, 340, 76, 18); g.fill(); txt(s, w / 2, 106, 38, 900, "#fde68a"); g.restore(); } }
   g.restore();
 }
 function salaPC(t, cam) {
@@ -93,11 +93,11 @@ CENAS[1] = { chip: "O DESAFIO",
 CENAS[2] = { chip: "ALGORITMO",
   sons() { return [[wt(2, "algoritmo"), "ding"], [wt(2, "receita"), "pop"], [wt(2, "programa"), "ding"], [wt(2, "blocos"), "click"], [wt(2, "pecas"), "click"]]; },
   draw(t) {
-    const tAl = wt(2, "algoritmo"), tPa = wt(2, "passos"), tRe = wt(2, "receita"), tPr = wt(2, "programa"), tLi = wt(2, "linguagem"), tBl = wt(2, "blocos"), tPe = wt(2, "pecas");
+    const tAl = wt(2, "algoritmo"), tOr2 = wt(2, "ordem"), tPa = wt(2, "passos"), tRe = wt(2, "receita"), tPr = wt(2, "programa"), tLi = wt(2, "linguagem"), tBl = wt(2, "blocos"), tPe = wt(2, "pecas");
     const cam = camAt(t, [[INI[2], 960, 540, 1], [FIMC[2], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
-    const kR = seg(t, tRe - .2, tRe + .3) * (1 - seg(t, tPr - .4, tPr - .1));
-    cartaoBranco(700, 540, 760, 560, kR, -.02, () => { txt("🎂 receita de bolo", 0, -220, 40, 900, NAVY); ["1. misture os ovos", "2. coloque a farinha", "3. leve ao forno"].forEach((s, i) => { const on = pisca(t, tRe + .3 + i * .4, tRe + .7 + i * .4); g.fillStyle = on > .5 ? "#fef9c3" : "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-320, -130 + i * 110, 640, 84, 18); g.fill(); g.stroke(); txt(s, -290, -88 + i * 110, 34, 800, NAVY, "left"); }); });
+    const kR = seg(t, tPa - .2, tPa + .3) * (1 - seg(t, tPr - .4, tPr - .1));
+    cartaoBranco(900, 640, 860, 500, kR, -.02, () => { txt(t > tRe - .2 ? "🎂 receita de bolo" : "📋 lista de passos", 0, -200, 40, 900, NAVY); ["1. misture os ovos", "2. coloque a farinha", "3. leve ao forno"].forEach((s, i) => { const on = pisca(t, tOr2 + i * .4, tOr2 + .4 + i * .4) + pisca(t, tRe + .3 + i * .4, tRe + .7 + i * .4); g.fillStyle = on > .5 ? "#fef9c3" : "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-360, -120 + i * 110, 720, 84, 18); g.fill(); g.stroke(); txt(s, -330, -78 + i * 110, 34, 800, NAVY, "left"); }); });
     const kB = seg(t, tBl - .2, tBl + .3);
     if (kB > 0) { bloco(380, 360, ["mostrar na tela", { s: "Olá!", tipo: "txt" }], seg(t, tBl - .1, tBl + .3), t, { cor: COR.mostrar }); bloco(380, 444, ["pular"], seg(t, tBl + .2, tBl + .5), t, { cor: COR.jogo }); bloco(380, 528, ["pegar moeda"], seg(t, tPe - .1, tPe + .2), t, { cor: COR.jogo }); }
     const kP = seg(t, tPr - .1, tPr + .3) * (1 - seg(t, tBl - .4, tBl - .1)); if (kP > 0) { g.save(); g.translate(700, 540); g.scale(back(kP), back(kP)); g.fillStyle = "#0f172a"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-360, -200, 720, 400, 24); g.fill(); g.stroke(); txt("algoritmo + linguagem", 0, -110, 40, 900, "#fde68a"); txt("do computador", 0, -60, 40, 900, "#fde68a"); txt("= PROGRAMA", 0, 60, 70, 900, "#4ade80"); g.restore(); }
@@ -117,12 +117,13 @@ CENAS[3] = { chip: "RODAR",
     telaGrandeFundo(t, cam, "#1e293b");
     janelaEditor(40, 130, 1000, 760, GAV, 4, 1, t);
     const L = [["mostrar na tela", { s: "Olá!", tipo: "txt" }, COR.mostrar], ["pular", null, COR.jogo], ["andar", null, COR.jogo], ["pegar moeda", null, COR.jogo]];
-    const cur = Math.floor(seg(t, tCi, tNe) * 4.99);
-    L.forEach(([a, b, c], i) => bloco(360, 220 + i * 96, b ? [a, b] : [a], 1, t, { cor: c, brilho: t > tCi && t < tNe + .5 && cur === i ? 1 : 0 }));
+    const cur = Math.floor(seg(t, tCi, tNe) * 4.99), passo = t > tEc ? Math.min(3, Math.floor((t - tEc) / .8)) : -1;
+    L.forEach(([a, b, c], i) => bloco(360, 220 + i * 96, b ? [a, b] : [a], 1, t, { cor: c, brilho: (t > tCi && t < tNe + .5 && cur === i) || passo === i ? 1 : 0 }));
     // a setinha que lê de cima para baixo
     if (t > tCi - .2 && t < tNe + .5) { const y = 220 + 42 + (cur) * 96; txtC("➜", 320, y, 56, YEL); }
     botaoRodar(1240, 260, seg(t, tEc - .1, tEc + .3) + seg(t, tRo - .1, tRo + .3), t);
-    const u = seg(t, tRo, FIMC[3]); jogo(1110, 360, 770, 380, t, { heroi: [u, Math.sin(Math.PI * seg(u, .2, .5))], moedas: [u < .6 ? 1 : 0, 1, 1], pontos: u > .6 ? 10 : 0, msg: ["Olá!", seg(t, tRo, tRo + .3) * (1 - seg(t, tRo + 1.4, tRo + 1.8))] });
+    const e0 = tEc, pu = seg(t, e0 + .8, e0 + 1.5), an = seg(t, e0 + 1.6, e0 + 2.3), pg = t > e0 + 2.4;
+    jogo(1110, 360, 770, 380, t, { heroi: [.02 + .23 * eio(an), Math.sin(Math.PI * pu)], moedas: [pg ? 0 : 1, 1, 1], pontos: pg ? 10 : 0, msg: ["Olá!", seg(t, e0, e0 + .3) * (1 - seg(t, e0 + 1.4, e0 + 1.8))] });
     tela();
     duda(1790, 905, .4, [[INI[3], "explicando"], [tEx - .05, "foco"], [tRo, "feliz"]], t);
     pilula("de cima para baixo, um de cada vez", 540, 850, seg(t, tCi - .1, tCi + .3) * (1 - seg(t, tEc - .3, tEc)), YEL, 30);
@@ -135,7 +136,7 @@ CENAS[4] = { chip: "MOSTRAR NA TELA",
   sons() { return [[wt(4, "Primeiro"), "pop"], [wt(4, "mensagem"), "tique"], [wt(4, "Ola"), "click"], [wt(4, "aparece"), "ding"]]; },
   draw(t) {
     const tPr = wt(4, "Primeiro"), tMe = wt(4, "mensagem"), tOl = wt(4, "Ola"), tAp = wt(4, "aparece"), tO2 = wt(4, "Ola", 1);
-    const cam = camAt(t, [[INI[4], 960, 540, 1], [tAp - .3, 1060, 540, 1.04]]);
+    const cam = camAt(t, [[INI[4], 960, 540, 1], [tAp - .3, 1000, 540, 1]]);
     telaGrandeFundo(t, cam, "#1e293b");
     janelaEditor(40, 130, 1000, 760, GAV, 2, seg(t, tPr - .2, tPr + .2), t);
     bloco(380, 330, ["mostrar na tela", { s: t > tOl - .2 ? "Olá!" : "…", tipo: "txt", brilho: pisca(t, tOl - .1, tAp) }], seg(t, tPr - .1, tPr + .4), t, { cor: COR.mostrar, brilho: pisca(t, tMe, tOl - .2) });
@@ -164,7 +165,7 @@ CENAS[5] = { chip: "REPETIÇÃO",
     for (let i = 0; i < 3; i++) { const k = seg(t, tPl + i * .45, tPl + .3 + i * .45); if (k > 0) { g.save(); g.translate(1300 + i * 190, 780); g.scale(back(k), back(k)); txtC("pulo!", 0, 0, 48, YEL); g.restore(); } }
     tela();
     duda(1790, 905, .4, [[INI[5], "explicando"], [tLa - .05, "animada"], [tPl, "feliz"]], t);
-    palavraMascara("REPETIÇÃO = LAÇO", 960, 150, seg(t, tLa - .1, tLa + .5), 72, "faz os blocos de dentro várias vezes");
+    palavraMascara("REPETIÇÃO = LAÇO", 1495, 170, seg(t, tLa - .1, tLa + .5), 54, "faz os blocos de dentro várias vezes");
   } };
 
 /* ================= cena 6 — SE, FAÇA, SENÃO ================= */
@@ -180,7 +181,7 @@ CENAS[6] = { chip: "SELEÇÃO",
     bloco(380, 230 + BL_H, ["mostrar na tela", { s: escola ? "passou" : "+10 pontos", tipo: "txt" }], seg(t, tMo - .1, tMo + .3), t, { cor: COR.mostrar, brilho: pisca(t, tDe, tSn - .2) + pisca(t, tPa, tRc - .2) });
     blocoC(340, 230 + BL_H + 96 + 44, ["senão"], 96, seg(t, tSn - .2, tSn + .2), t, COR.se, 0);
     bloco(380, 230 + 2 * BL_H + 96 + 44, ["mostrar na tela", { s: escola ? "recuperação" : "tente de novo", tipo: "txt" }], seg(t, tTe - .1, tTe + .3), t, { cor: COR.mostrar, brilho: pisca(t, tTe, tEs - .3) + pisca(t, tRc, FIMC[6]) });
-    if (!escola) { const pegou = t < tSn; jogo(1110, 300, 770, 400, t, { heroi: [pegou ? .3 + .2 * seg(t, tMo - .5, tMo) : .3, pegou ? Math.sin(Math.PI * seg(t, tMo - .5, tMo)) : 0], moedas: [pegou && t > tMo ? 0 : 1, 1, 1], pontos: pegou && t > tDe ? 10 : 0, msg: [pegou ? "+10 pontos" : "tente de novo", pegou ? seg(t, tDe, tDe + .3) : seg(t, tTe, tTe + .3)], emo: pegou ? "animada" : "triste" }); }
+    if (!escola) { const pegou = t < tSn; jogo(1110, 300, 770, 400, t, { heroi: [pegou ? .05 + .25 * eio(seg(t, tMo - .9, tMo)) : .3, pegou ? Math.sin(Math.PI * seg(t, tMo - .5, tMo)) : 0], moedas: [pegou && t > tMo ? 0 : 1, 1, 1], pontos: pegou && t > tDe ? 10 : 0, msg: [pegou ? "+10 pontos" : "tente de novo", pegou ? seg(t, tDe, tDe + .3) : seg(t, tTe, tTe + .3)], emo: pegou ? "animada" : "triste" }); }
     else { cartaoBranco(1500, 520, 700, 460, seg(t, tEs - .2, tEs + .3), .02, () => { txt("🏫 na escola", 0, -170, 40, 900, NAVY); txt("nota 7", 0, -80, 54, 900, NAVY); txt("é 5 ou mais? SIM", 0, 10, 36, 800, "#15803d"); pilula("passou ✔", 0, 110, seg(t, tPa - .05, tPa + .3), "#bbf7d0", 36, "#14532d"); pilula("senão: recuperação", 0, 190, seg(t, tRc - .05, tRc + .3), "#fecaca", 28, "#7f1d1d"); }); }
     tela();
     caio(1790, 905, .4, [[INI[6], "foco"], [tDe - .05, "feliz"], [tTe - .05, "preocupada"], [tPa - .05, "animada"]], t);
@@ -211,18 +212,18 @@ CENAS[8] = { chip: "A ORDEM",
     const cam = camAt(t, [[INI[8], 960, 540, 1], [FIMC[8], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#1e293b");
     janelaEditor(40, 130, 1000, 760, GAV, 0, 1, t);
-    const fora = seg(t, tTi - .1, tFo + .2);
+    const fora = seg(t, tTi - .1, tTi + .6);
     blocoC(360, 230, ["repita", { s: "3" }, "vezes"], 96 + 84 * (1 - eio(fora)), 1, t, COR.repita, 0);
     bloco(400, 230 + BL_H, ["pular"], 1, t, { cor: COR.jogo });
     const fy = lerp(230 + 2 * BL_H, 230 + BL_H + 96 + 44, eio(fora)), fx = lerp(400, 360, eio(fora));
     bloco(fx, fy, ["mostrar na tela", { s: "fim", tipo: "txt" }], seg(t, tDe - .2, tDe + .2), t, { cor: COR.mostrar, brilho: pisca(t, tDe, tF1) + pisca(t, tFo, tVz + .5) });
-    const linhas = t < tTi - .2 ? ["fim", "fim", "fim"] : ["fim"], kS = t < tTi - .2 ? seg(t, tF1 - .1, tF3 + .3) : seg(t, tVz - .2, tVz + .3);
-    telaSaida(1120, 220, 640, 380, linhas, kS * (t < tTi - .2 ? 1.6 : 1), t);
+    const linhas = t < tTi - .2 ? ["fim", "fim", "fim"] : ["fim"], kS = t < tTi - .2 ? seg(t, tF1 - .1, tF3 + .3) : seg(t, Math.max(tTi + .7, tVz - .2), Math.max(tTi + 1, tVz + .3));
+    telaSaida(1120, 260, 640, 340, linhas, kS * (t < tTi - .2 ? 1.6 : 1), t);
     holofote(1440, 410, 330, seg(t, tF1 - .1, tF1 + .3) * (1 - seg(t, tTi - .4, tTi - .1)) * .45);
     if (t < tTi - .2 && t > tF3) { txtC("😮 3 vezes!", 1440, 680, 48, "#fecaca"); }
     tela();
     caio(1790, 905, .4, [[INI[8], "foco"], [tF1, "surpresa"], [tTi - .05, "pensando"], [tVz, "feliz"]], t);
-    palavra("ATENÇÃO À ORDEM!", 960, 160, seg(t, tOr - .1, tOr + .3) * (1 - seg(t, tDe - .3, tDe)), 62);
+    palavra("ATENÇÃO À ORDEM!", 1440, 190, seg(t, tOr - .1, tOr + .3) * (1 - seg(t, tDe - .3, tDe)), 62);
     pilula("a posição do bloco muda o resultado!", 1440, 780, seg(t, tRs - .1, tRs + .3), YEL, 32);
   } };
 
@@ -233,9 +234,10 @@ CENAS[9] = { chip: "VARIÁVEL",
     const tVa = wt(9, "variavel"), tCx = wt(9, "caixinha"), tDf = wt(9, "Definir"), tTr = wt(9, "tres");
     const cam = camAt(t, [[INI[9], 960, 540, 1], [FIMC[9], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
+    const kP = seg(t, INI[9] + .2, INI[9] + .6) * (1 - seg(t, tCx - .4, tCx - .1)); if (kP > 0) { g.save(); g.translate(960, 520); g.scale(back(kP), back(kP)); g.fillStyle = "rgba(15,23,42,.85)"; rr(-340, -110, 680, 220, 40); g.fill(); txt("❤️ 3      ⭐ 0", 0, 4, 100, 900, "#fff"); g.restore(); }
     // a caixinha com nome
     const kc = seg(t, tCx - .2, tCx + .3); if (kc > 0) { g.save(); g.translate(1300, 560); g.scale(back(kc), back(kc)); g.fillStyle = "#fbbf24"; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-200, -120, 400, 260, 20); g.fill(); g.stroke(); g.fillStyle = "#f59e0b"; g.beginPath(); g.moveTo(-220, -120); g.lineTo(220, -120); g.lineTo(180, -180); g.lineTo(-180, -180); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#fff"; rr(-110, -110, 220, 60, 12); g.fill(); g.stroke(); txt("vidas", 0, -80, 36, 900, NAVY);
-      const kv = seg(t, tTr - .1, tTr + .3); if (kv > 0) { g.save(); g.translate(0, 30 - (1 - eout(kv)) * 200); txtC("3", 0, 0, 120, "#fff"); g.restore(); } g.restore(); }
+      const kv = seg(t, tTr - .1, tTr + .3); if (kv > 0) { g.save(); g.translate(0, 60 - (1 - eout(kv)) * 200); txtC("3", 0, 0, 110, "#fff"); g.restore(); } g.restore(); }
     bloco(260, 500, ["definir", { s: "vidas", tipo: "var" }, "para", { s: "3", tipo: "num" }], seg(t, tDf - .1, tDf + .3), t, { cor: COR.variavel, brilho: pisca(t, tDf, tTr + .6) });
     tela();
     duda(140, 905, .4, [[INI[9], "explicando"], [tTr, "feliz"]], t);
@@ -269,8 +271,8 @@ CENAS[11] = { chip: "MISSÃO CUMPRIDA",
     const cam = camAt(t, [[INI[11], 960, 540, 1], [tDu - .3, 1150, 450, 1.15], [tTu - .3, 960, 540, 1]]);
     salaPC(t, cam);
     monitorPC(1210, 450, 520, 340, t, (x0, y0, w, h) => { const u = seg(t, tDu, tEp + 1.2); jogo(x0 + 14, y0 + 14, w - 28, h - 28, t, { heroi: [u, Math.abs(Math.sin(u * 9))], pontos: t > tMo ? 20 : 0, moedas: [t > tMo - .2 ? 0 : 1, t > tMo + .2 ? 0 : 1, 1] }); });
-    duda(820, 790, .64, [[INI[11], "animada"], [tDu, "foco"], [tEp, "feliz"], [tCu - .05, "orgulhosa"]], t);
-    caio(460, 790, .64, [[INI[11], "orgulhosa"], [tTu, "animada"]], t);
+    duda(880, 750, .64, [[INI[11], "animada"], [tDu, "foco"], [tEp, "feliz"], [tCu - .05, "orgulhosa"]], t);
+    caio(460, 750, .64, [[INI[11], "orgulhosa"], [tTu, "animada"]], t);
     [[1700, "#fb7185"], [1840, "#38bdf8"]].forEach(([x, c], i) => { if (t < tTu - .3) return; pers({ camisa: c, cabelo: "#2b1a10", tipo: i % 2 ? "longo" : "curto", pele: ["#e0ac7e", "#8d5a3b"][i], calca: "#334155" }, x, 800, .5, [[tTu - .3, "feliz"]], t); });
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
