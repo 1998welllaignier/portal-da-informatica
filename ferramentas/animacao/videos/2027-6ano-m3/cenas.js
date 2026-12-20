@@ -78,7 +78,7 @@ CENAS[1] = { chip: "TRAVOU!",
     quarto(t, cam);
     const levanta = seg(t, tJo - .3, tJo + .2) * (1 - seg(t, tLa, tLa + .4));
     kaua(760, 790, .66, [[INI[1], "feliz"], [tTr, "surpresa"], [tBr - .1, "preocupada"], [tJo - .1, "assustada"], [tCa, "triste"], [tHa - .05, "confusa"]], t);
-    celular(700 + 40 * levanta, 520 - 220 * levanta, .55, t, () => { g.fillStyle = "#4ade80"; g.fillRect(-96, -180, 192, 360); emoji("👾", 0, -40, 80); if (t > tTr) { g.fillStyle = "rgba(15,23,42,.55)"; g.fillRect(-96, -180, 192, 360); rodinha(0, 40, 40, t); } }, -.1 * levanta);
+    celular(640 - 140 * levanta, 560 - 320 * levanta, .55, t, () => { g.fillStyle = "#4ade80"; g.fillRect(-96, -180, 192, 360); emoji("👾", 0, -40, 80); if (t > tTr) { g.fillStyle = "rgba(15,23,42,.55)"; g.fillRect(-96, -180, 192, 360); rodinha(0, 40, 40, t); } }, -.1 * levanta);
     if (t > tTr && t < tLa) glitch(t, tTr, .25, .6);
     const kl = seg(t, tLa - .6, tLa); if (kl > 0) lara(lerp(-150, 430, eout(kl)), 790, .64, [[tLa - .6, "preocupada"], [tCa - .05, "explicando"], [tHw - .05, "curiosa"]], t, kl < 1 ? 1 : 0);
     balao("calma!", 430, 290, seg(t, tCa - .1, tCa + .2) * (1 - seg(t, tHw - .3, tHw - .1)), 1);
@@ -98,15 +98,15 @@ CENAS[2] = { chip: "A BANDA",
     notas(560, 360, t, seg(t, tMu - .2, tMu + .4)); notas(1380, 420, t, seg(t, tMu, tMu + .5));
     tela();
     kaua(140, 900, .42, [[INI[2], "curiosa"], [tBa, "surpresa"], [tMu, "feliz"]], t);
-    pilula("instrumentos", 560, 860, seg(t, tIn - .05, tIn + .3), "#fff", 40);
-    pilula("+", 960, 860, seg(t, tMu - .2, tMu), YEL, 40);
-    pilula("música", 1380, 860, seg(t, tMu - .05, tMu + .3), YEL, 40);
+    pilula("instrumentos", 560, 810, seg(t, tIn - .05, tIn + .3), "#fff", 50);
+    pilula("+", 960, 810, seg(t, tMu - .2, tMu), YEL, 50);
+    pilula("música", 1380, 810, seg(t, tMu - .05, tMu + .3), YEL, 50);
     palavra("2 PARTES QUE TRABALHAM JUNTAS", 940, 170, seg(t, tDu - .1, tDu + .3), 46);
   } };
 
 /* ================= cena 3 — HARDWARE ================= */
-const HW = [["Teclado", (x, y, t) => { g.save(); g.translate(x, y); g.fillStyle = "#334155"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-110, -40, 220, 80, 12); g.fill(); g.stroke(); for (let r = 0; r < 3; r++) for (let q = 0; q < 8; q++) { g.fillStyle = "#f8fafc"; rr(-100 + q * 25.5, -32 + r * 22, 20, 16, 4); g.fill(); } g.restore(); }],
-  ["mouse", (x, y) => emoji("🖱️", x, y, 100)], ["monitor", (x, y) => emoji("🖥️", x, y, 110)], ["processador", (x, y) => chip(x, y, .8)], ["cabo", (x, y, t) => cabo(x, y, .9, t)], ["pen", (x, y) => pendrive(x, y, .8)]];
+const HW = [["teclado", (x, y, t) => { g.save(); g.translate(x, y); g.fillStyle = "#334155"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-110, -40, 220, 80, 12); g.fill(); g.stroke(); for (let r = 0; r < 3; r++) for (let q = 0; q < 8; q++) { g.fillStyle = "#f8fafc"; rr(-100 + q * 25.5, -32 + r * 22, 20, 16, 4); g.fill(); } g.restore(); }],
+  ["mouse", (x, y) => emoji("🖱️", x, y, 100)], ["monitor", (x, y) => emoji("🖥️", x, y, 110)], ["processador", (x, y) => chip(x, y, .8)], ["cabo", (x, y, t) => cabo(x, y, .9, t)], ["pen", (x, y) => pendrive(x, y + 10, .6)]];
 CENAS[3] = { chip: "HARDWARE",
   sons() { const s = [[wt(3, "hardware"), "ding"], [wt(3, "fisicas"), "pop"], [wt(3, "duro"), "carimbo"]]; HW.forEach(([w]) => s.push([wt(3, w), "pop"])); return s; },
   draw(t) {
@@ -114,7 +114,7 @@ CENAS[3] = { chip: "HARDWARE",
     const cam = camAt(t, [[INI[3], 960, 540, 1], [FIMC[3], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     // mão que toca nas peças (desenhada, sem emoji de dedo)
-    HW.forEach(([w, des], i) => { const k = seg(t, tQ[i] - .15, tQ[i] + .3); if (k <= 0) return; const x = 330 + (i % 3) * 420, y = 470 + Math.floor(i / 3) * 260, z = back(k); g.save(); g.translate(x, y); g.scale(z, z); g.translate(-x, -y);
+    HW.forEach(([w, des], i) => { const k = seg(t, tQ[i] - .15, tQ[i] + .3); if (k <= 0) return; const x = 540 + (i % 3) * 420, y = 470 + Math.floor(i / 3) * 260, z = back(k); g.save(); g.translate(x, y); g.scale(z, z); g.translate(-x, -y);
       g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(x - 170, y - 110, 340, 220, 26); g.fill(); g.stroke(); des(x, y - 20, t); txt(w === "pen" ? "pen drive" : w, x, y + 80, 30, 900, NAVY); if (t > tTu - .1) visto(x + 140, y - 90, 30, seg(t, tTu - .1, tTu + .2)); g.restore(); });
     const km = seg(t, tMa - .2, tMa + .2) * (1 - seg(t, tQ[0] - .5, tQ[0] - .2)); if (km > 0) { g.save(); g.translate(960, 520); g.scale(back(km), back(km)); emoji("🎸", 0, 0, 200); emoji("✋", 90, -40, 120); g.restore(); }
     tela();
@@ -134,7 +134,7 @@ CENAS[4] = { chip: "SOFTWARE",
     for (let i = 0; i < 5; i++) notas(200 + i * 380, 960, t + i * .7, .45, "#a78bfa"); // a música sempre tocando ao fundo (nada parado)
     // as notas na tela de um computador: dá para ver, mas a mão passa reto
     const kt = seg(t, tVe - .2, tVe + .3) * (1 - seg(t, tQ[0] - .4, tQ[0] - .1)); if (kt > 0) { g.save(); g.globalAlpha *= kt; g.fillStyle = "#0f172a"; g.strokeStyle = "#fff"; g.lineWidth = 6; rr(560, 360, 800, 420, 24); g.fill(); g.stroke(); notas(960, 700, t, 1); const u = seg(t, tPe - .3, tPe + .6); g.save(); g.translate(lerp(1500, 900, eio(u)), 560); emoji("✋", 0, 0, 120); g.restore(); if (u > .6) txtC("não dá para pegar!", 960, 330, 46, "#fecaca"); g.restore(); }
-    SW.forEach(([w, e], i) => { const k = seg(t, tQ[i] - .15, tQ[i] + .3); if (k <= 0) return; const x = 330 + i * 420, y = 560, z = back(k); g.save(); g.translate(x, y + Math.sin(t * 2 + i) * 8); g.scale(z, z); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-170, -150, 340, 300, 30); g.fill(); g.stroke(); emoji(e, 0, -30, 110); txt(w === "editor" ? "editor de texto" : w, 0, 95, 30, 900, NAVY); g.restore(); notas(x, y - 160, t, k * .6); });
+    SW.forEach(([w, e], i) => { const k = seg(t, tQ[i] - .35, tQ[i] + .1); if (k <= 0) { if (t > tVe - .3) { g.save(); g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = 5; g.setLineDash([16, 12]); rr(330 + i * 420 - 170, 410, 340, 300, 30); g.stroke(); g.restore(); } return; } const x = 330 + i * 420, y = 560, z = back(k); g.save(); g.translate(x, y + Math.sin(t * 2 + i) * 8); g.scale(z, z); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-170, -150, 340, 300, 30); g.fill(); g.stroke(); emoji(e, 0, -30, 110); txt(w === "editor" ? "editor de texto" : w, 0, 95, 30, 900, NAVY); g.restore(); notas(x, y - 160, t, k * .6); });
     tela();
     kaua(1790, 900, .42, [[INI[4], "curiosa"], [tPe - .05, "surpresa"], [tQ[0], "feliz"]], t);
     termoIngles("software", "os programas", "soft = macio", 960, 200, seg(t, tSw - .1, tSw + .4) * (1 - seg(t, tVe - .4, tVe - .1)));
@@ -168,8 +168,8 @@ CENAS[6] = { chip: "UM PRECISA DO OUTRO",
     cartaoBranco(520, 480, 640, 520, kA, -.02, () => { txt("instrumento sem música", 0, -200, 32, 900, NAVY); guitarra(-60, 60, .7, t, 0); txtC("z z z", 130, -60 + Math.sin(t * 2) * 8, 52, "#94a3b8"); txt("hardware sem software: nada", 0, 210, 28, 800, "#b91c1c"); });
     cartaoBranco(1400, 480, 640, 520, kB, .02, () => { txt("música sem instrumento", 0, -200, 32, 900, NAVY); for (let i = 0; i < 4; i++) { const y = ((t * 120 + i * 90) % 300) - 100; g.save(); g.globalAlpha *= .6; txtC("♪", -150 + i * 100, y, 60, "#cbd5e1"); g.restore(); } txt("software sem hardware: não toca", 0, 210, 28, 800, "#b91c1c"); });
     const kL = seg(t, tLe - .2, tLe + .3); if (kL > 0) {
-      cartaoBranco(560, 500, 680, 460, seg(t, tPg - .2, tPg + .3), -.02, () => { txt("HARDWARE", 0, -170, 52, 900, "#ea580c"); emoji("✋", -100, 10, 130); emoji("🖱️", 90, 10, 110); txt("é o que você PEGA", 0, 160, 40, 900, NAVY); });
-      cartaoBranco(1360, 500, 680, 460, seg(t, tCl - .2, tCl + .3), .02, () => { txt("SOFTWARE", 0, -170, 52, 900, "#7c3aed"); g.save(); g.translate(0, 10); g.fillStyle = "#38bdf8"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -90, 300, 180, 16); g.fill(); g.stroke(); emoji("🎮", -40, 0, 80); g.restore(); txt("é o que você CLICA", 0, 160, 40, 900, NAVY); }); }
+      cartaoBranco(560, 500, 680, 460, seg(t, tLe - .1, tLe + .4), -.02, () => { txt("HARDWARE", 0, -170, 52, 900, "#ea580c"); emoji("✋", -100, 10, 130); emoji("🖱️", 90, 10, 110); txt("é o que você PEGA", 0, 160, 40, 900, NAVY); });
+      cartaoBranco(1360, 500, 680, 460, seg(t, tLe + .3, tLe + .8), .02, () => { txt("SOFTWARE", 0, -170, 52, 900, "#7c3aed"); g.save(); g.translate(0, 10); g.fillStyle = "#38bdf8"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -90, 300, 180, 16); g.fill(); g.stroke(); emoji("🎮", -40, 0, 80); g.restore(); txt("é o que você CLICA", 0, 160, 40, 900, NAVY); }); }
     tela();
     kaua(1830, 900, .4, [[INI[6], "pensando"], [tLe - .05, "animada"], [tCl, "feliz"]], t);
     palavra("UM PRECISA DO OUTRO!", 960, 160, seg(t, tUm - .1, tUm + .3) * (1 - seg(t, tLe - .4, tLe - .1)), 62);
@@ -220,7 +220,7 @@ CENAS[9] = { chip: "APLICATIVOS",
     const tAp = wt(9, "aplicativos"), tTa = wt(9, "tarefa"), tQ = APPS.map(([w]) => wt(9, w)), tCh = wt(9, "Chrome"), tEd = wt(9, "Edge"), tFi = wt(9, "Firefox"), tDi = wt(9, "diverte");
     const cam = camAt(t, [[INI[9], 960, 540, 1], [FIMC[9], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
-    APPS.forEach(([w, e, s], i) => { const k = seg(t, tQ[i] - .15, tQ[i] + .3); if (k <= 0) return; const x = 260 + i * 350, y = 540, z = back(k), on = pisca(t, tQ[i], (tQ[i + 1] || tDi + 1)); g.save(); g.translate(x, y + Math.sin(t * 2 + i) * 6); g.scale(z, z); if (on > 0) brilho(0, 0, 200, on, t); g.fillStyle = on > .5 ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-155, -170, 310, 340, 28); g.fill(); g.stroke(); emoji(e, 0, -50, 100); txt(w === "tocador" ? "tocador de música" : w === "editor" ? "editor de texto" : w, 0, 60, w === "tocador" ? 24 : 28, 900, NAVY); txt(s, 0, 110, 24, 800, "#475569"); g.restore(); notas(x, y - 180, t, on * .7); });
+    APPS.forEach(([w, e, s], i) => { const k = seg(t, tQ[i] - .35, tQ[i] + .1); if (k <= 0) { g.save(); g.strokeStyle = "#94a3b8"; g.lineWidth = 5; g.setLineDash([16, 12]); rr(260 + i * 350 - 155, 370, 310, 340, 28); g.stroke(); g.restore(); txt("♪", 260 + i * 350, 540, 80, 900, "#cbd5e1"); return; } const x = 260 + i * 350, y = 540, z = back(k), on = pisca(t, tQ[i], (tQ[i + 1] || tDi + 1)); g.save(); g.translate(x, y + Math.sin(t * 2 + i) * 6); g.scale(z, z); if (on > 0) brilho(0, 0, 200, on, t); g.fillStyle = on > .5 ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-155, -170, 310, 340, 28); g.fill(); g.stroke(); emoji(e, 0, -50, 100); txt(w === "tocador" ? "tocador de música" : w === "editor" ? "editor de texto" : w, 0, 60, w === "tocador" ? 24 : 28, 900, NAVY); txt(s, 0, 110, 24, 800, "#475569"); g.restore(); notas(x, y - 180, t, on * .7); });
     [["Chrome", tCh], ["Edge", tEd], ["Firefox", tFi]].forEach(([s, q], i) => pilula(s, 160 + i * 110, 790, seg(t, q - .05, q + .3) * (1 - seg(t, tQ[1] - .3, tQ[1])), "#fff", 26));
     tela();
     kaua(1830, 900, .4, [[INI[9], "animada"], [tQ[4] - .05, "feliz"]], t);
@@ -273,7 +273,7 @@ CENAS[12] = { chip: "ONDE EU USO ISSO?",
       const kq = seg(t, tQu - .1, tQu + .3); if (kq > 0) { g.save(); g.translate(90, -40); g.scale(.4, .4); celular(0, 0, 1, t, () => { g.strokeStyle = "#fff"; g.lineWidth = 6; g.beginPath(); g.moveTo(-80, -150); g.lineTo(10, -20); g.lineTo(-40, 40); g.lineTo(60, 160); g.moveTo(10, -20); g.lineTo(90, -60); g.stroke(); }); g.restore(); txt("quebrou:", 90, 80, 24, 800, NAVY); txt("hardware", 90, 112, 26, 900, "#ea580c"); } });
     cartaoBranco(960, 470, 440, 540, seg(t, tIn - .1, tIn + .4), .02, () => { txt("⬇️ instalar um jogo", 0, -210, 30, 900, NAVY); emoji("🎮", 0, -40, 120); const kb = seg(t, tIn, tIn + 2.5); g.fillStyle = "#cbd5e1"; rr(-150, 70, 300, 24, 12); g.fill(); g.fillStyle = "#22c55e"; rr(-150, 70, 300 * kb, 24, 12); g.fill(); txt("software novo", 0, 170, 28, 900, "#7c3aed"); });
     cartaoBranco(1440, 470, 440, 540, seg(t, tOf - .1, tOf + .4), -.02, () => { txt("🔧 oficina de celular", 0, -210, 30, 900, NAVY);
-      [["troca peças", "hardware", "#ea580c", tTc], ["reinstala o sistema", "software", "#7c3aed", tRe]].forEach(([a, b, c, q], i) => { const k = seg(t, q - .1, q + .2); g.save(); g.translate(0, -70 + i * 170); g.fillStyle = k > .5 ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-180, -60, 360, 120, 24); g.fill(); g.stroke(); txt(a, 0, -16, 28, 800, NAVY); txt(b, 0, 26, 28, 900, c); g.restore(); }); });
+      [["troca peças", "hardware", "#ea580c", tTc], ["reinstala o sistema", "software", "#7c3aed", tRe]].forEach(([a, b, c, q], i) => { const k = seg(t, q - .1, q + .2) * (i === 0 ? 1 - seg(t, tRe - .2, tRe) : 1); g.save(); g.translate(0, -70 + i * 170); g.fillStyle = k > .5 ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-180, -60, 360, 120, 24); g.fill(); g.stroke(); txt(a, 0, -16, 28, 800, NAVY); txt(b, 0, 26, 28, 900, c); g.restore(); }); });
     tela();
     virado(1835, () => lara(1835, 900, .4, [[INI[12], "animada"], [tIn - .05, "curiosa"], [tOf - .05, "feliz"]], t));
     palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[12] + .1, INI[12] + .5) * (1 - seg(t, tTr - .4, tTr)), 76);
