@@ -127,6 +127,12 @@ Um aluno de uma série **não assiste nem lê** o material de outra série, e n�
 - **Antes de publicar, sempre:** `node --check` nos arquivos, os roteiros da turma simulada (`ferramentas/aula-simulada/`) e os verificadores ligados ao que mudou (**teste de regressão**: conferir que o que já funcionava continua funcionando). Se algo não puder ser testado aqui, avisar o professor o que conferir na sala.
 - No relato ao professor: o que mudou, o que **não** mudou e o que foi testado.
 
+## 🇺🇸 REGRA: tradução de termo em inglês só quando faz sentido (20/12/2026, aprovada pelo professor: "Isso mesmo! Exatamente isso.")
+- Vale para **todo material** (vídeo, apostila, 📖 O que significa?, atividade, prova).
+- A tradução ou a origem da palavra só entra quando **ajuda o aluno a entender ou a lembrar**: mouse = rato (o fio parece um rabinho); Backspace = espaço para trás; touchscreen = tela de toque; desktop = em cima da mesa.
+- Se a tradução não diz nada ao aluno (ex.: pen drive ≠ "unidade caneta"), **ela fica de fora** e o termo é explicado pelo que é e faz. **Nunca traduzir só por fazer.**
+- Sigla é outra regra: diz o que as letras significam (CPU, *Central Processing Unit*, unidade central de processamento).
+
 ## 🧰 REGRA: nada depende da máquina (20/12/2026, pedido do professor)
 - Fontes, imagens, bibliotecas e programas que um material precisa ficam **no repositório** ou são instalados pelo `ferramentas/preparar_maquina.sh` (que também confere tudo). Toda conversa nova roda o script antes de montar vídeo, desenho, PDF ou relatório.
 - Por quê: a máquina antiga tinha a fonte Poppins instalada por fora, sem registro; na máquina nova, o vídeo 06 saiu com a legenda esburacada e o nome do professor fora do selo.
