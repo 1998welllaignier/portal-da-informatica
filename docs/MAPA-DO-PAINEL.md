@@ -28,7 +28,7 @@
    - 🎉 Interações entre os alunos
    - 🎮 Lobby vivo
    - 🌳 Jogos de sozinho (Banquinho)
-   - 🎲 Praça das Mesas
+   - 🖥️ Servidor da turma (antes “Praça das Mesas”)
    - 📡 Mesas jogando agora
 3. **🟧 Meus recados** e **🗣️ Para falar à turma**
 4. **📖 Roteiro da aula** (falas e respostas), com a barra "Ir para"
