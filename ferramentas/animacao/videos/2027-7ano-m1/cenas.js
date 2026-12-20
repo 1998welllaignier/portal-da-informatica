@@ -63,10 +63,11 @@ CENAS[0] = { chip: "",
   draw(t) {
     const cam = camAt(t, [[0, 960, 560, 1], [FIMC[0], 960, 590, .94, "out"]]);
     telaGrandeFundo(t, cam, "#1e1b4b");
-    jogo(560, 380, 800, 380, t, { heroi: [seg(t, .2, FIMC[0]), Math.sin(t * 3) * .5 + .5], pontos: Math.floor(seg(t, .5, 3) * 30) });
+    g.save(); g.globalAlpha *= .45; jogo(560, 380, 800, 380, t, { heroi: [seg(t, .2, FIMC[0]), Math.sin(t * 3) * .5 + .5], pontos: Math.floor(seg(t, .5, 3) * 30) }); g.restore();
     tela();
-    palavra("PROGRAMAR COM BLOCOS", 960, 140, seg(t, .1, .5), 70);
-    palavraMascara("MONTE O SEU JOGO!", 960, 270, seg(t, wt(0, "monte") - .3, wt(0, "monte") + .4), 76);
+    palavra("PROGRAMAR COM", 960, 130, seg(t, .1, .5), 60);
+    letraJanela("BLOCOS", 960, 320, 210, seg(t, .2, .8), (c2, w, h, tt) => { const cs = ["#5ba55b", "#5b80a5", "#c2612f", "#b8467a", "#7c3aed"]; for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { c2.fillStyle = cs[(i + j + Math.floor(tt * 2)) % 5]; c2.fillRect(i * w / 6, j * h / 4, w / 6 - 4, h / 4 - 4); } }, t);
+    palavraMascara("MONTE O SEU JOGO!", 960, 560, seg(t, wt(0, "monte") - .3, wt(0, "monte") + .4), 66);
     const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 820, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 864, 46, 900, NAVY); g.restore();
   } };
 
@@ -217,6 +218,7 @@ CENAS[8] = { chip: "A ORDEM",
     bloco(fx, fy, ["mostrar na tela", { s: "fim", tipo: "txt" }], seg(t, tDe - .2, tDe + .2), t, { cor: COR.mostrar, brilho: pisca(t, tDe, tF1) + pisca(t, tFo, tVz + .5) });
     const linhas = t < tTi - .2 ? ["fim", "fim", "fim"] : ["fim"], kS = t < tTi - .2 ? seg(t, tF1 - .1, tF3 + .3) : seg(t, tVz - .2, tVz + .3);
     telaSaida(1120, 220, 640, 380, linhas, kS * (t < tTi - .2 ? 1.6 : 1), t);
+    holofote(1440, 410, 330, seg(t, tF1 - .1, tF1 + .3) * (1 - seg(t, tTi - .4, tTi - .1)) * .45);
     if (t < tTi - .2 && t > tF3) { txtC("😮 3 vezes!", 1440, 680, 48, "#fecaca"); }
     tela();
     caio(1790, 905, .4, [[INI[8], "foco"], [tF1, "surpresa"], [tTi - .05, "pensando"], [tVz, "feliz"]], t);

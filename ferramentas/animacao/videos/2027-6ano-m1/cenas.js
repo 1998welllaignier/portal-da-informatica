@@ -111,8 +111,9 @@ CENAS[0] = { chip: "",
     predioFachada(t, cam, n => seg(t, .3 + (n * 7 % 20) * .08, .4 + (n * 7 % 20) * .08) * (n === 7 ? 1 - seg(t, wt(0, "sumiu") - .1, wt(0, "sumiu") + .2) : 1));
     tela();
     palavra("PRIMEIROS PASSOS", 960, 150, seg(t, .1, .5), 76);
-    palavraMascara("A JANELA QUE SUMIU!", 960, 420, seg(t, wt(0, "janela") - .15, wt(0, "janela") + .6), 90);
-    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 640, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 684, 46, 900, NAVY); g.restore();
+    letraJanela("JANELA", 960, 370, 210, seg(t, .2, .8), (c2, w, h, tt) => { c2.fillStyle = "#fb923c"; c2.fillRect(0, 0, w, h); for (let j = 0; j < 4; j++) for (let i = 0; i < 10; i++) { c2.fillStyle = (i * 3 + j * 7 + Math.floor(tt * 2)) % 5 ? "#fde68a" : "#1e3a8a"; c2.fillRect(14 + i * w / 10, 10 + j * h / 4, w / 10 - 18, h / 4 - 16); } }, t);
+    palavraMascara("QUE SUMIU!", 960, 590, seg(t, wt(0, "sumiu") - .3, wt(0, "sumiu") + .4), 70);
+    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 760, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 804, 46, 900, NAVY); g.restore();
   } };
 
 /* ================= cena 1 — O PROBLEMA: a janela sumiu ================= */
@@ -352,6 +353,7 @@ CENAS[11] = { chip: "CUIDADOS",
     // 3) nunca mexa nos arquivos dos colegas
     cartaoBranco(1480, 470, 420, 480, seg(t, tNu - .1, tNu + .4), -.02, () => { txt("arquivos dos colegas", 0, -190, 28, 900, "#b91c1c"); emoji("📁", 0, -30, 120); const kx = seg(t, tCg - .1, tCg + .3); if (kx > 0) { g.save(); g.scale(back(kx), back(kx)); emoji("🚫", 0, -30, 170); g.restore(); } txt("não mexa!", 0, 150, 34, 900, "#b91c1c"); });
     tela();
+    holofote(1480, 440, 260, seg(t, tCg - .1, tCg + .3) * (1 - seg(t, FIMC[11] - .5, FIMC[11] - .2)) * .45);
     kaua(1830, 900, .4, [[INI[11], "explicando"], [tLe - .05, "preocupada"], [tNu - .05, "foco"]], t);
   } };
 

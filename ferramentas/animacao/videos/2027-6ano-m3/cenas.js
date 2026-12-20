@@ -64,7 +64,8 @@ CENAS[0] = { chip: "",
     guitarra(560, 560, .9, t, 1); bateria(960, 620, .8, t, 1); teclado(1380, 600, .9, t, 1); notas(960, 440, t, seg(t, .5, 1.2));
     tela();
     palavra("HARDWARE E SOFTWARE", 960, 140, seg(t, .1, .5), 70);
-    palavraMascara("A BANDA DO COMPUTADOR!", 960, 330, seg(t, wt(0, "banda") - .4, wt(0, "banda") + .4), 80);
+    letraJanela("BANDA", 960, 360, 220, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde047"); gr.addColorStop(1, "#f97316"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); c2.fillStyle = "#7c2d12"; c2.font = `900 ${h * .45}px sans-serif`; for (let i = 0; i < 6; i++) c2.fillText(i % 2 ? "♪" : "♫", ((i * .19 + tt * .1) % 1) * w, h * (.55 + .25 * Math.sin(tt * 3 + i))); }, t);
+    palavraMascara("DO COMPUTADOR!", 960, 580, seg(t, wt(0, "banda") - .2, wt(0, "banda") + .5), 66);
     const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 800, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 844, 46, 900, NAVY); g.restore();
   } };
 
@@ -249,6 +250,7 @@ CENAS[11] = { chip: "MISSÃO CUMPRIDA",
     quarto(t, cam);
     const fechado = t > tFe && t < tAb, ok = t > tVo - .2;
     celular(1000, 460, .75, t, () => { if (fechado) { g.fillStyle = "#e0f2fe"; g.fillRect(-96, -180, 192, 360); emoji("👾", -50, -100, 36); emoji("📁", 30, -100, 36); return; } g.fillStyle = "#4ade80"; g.fillRect(-96, -180, 192, 360); emoji("👾", 0, -40 + (ok ? Math.sin(t * 6) * 20 : 0), 80); if (!ok) { g.fillStyle = "rgba(15,23,42,.5)"; g.fillRect(-96, -180, 192, 360); rodinha(0, 40, 40, t); } });
+    holofote(1000, 460, 280, seg(t, tJo - .1, tJo + .3) * (1 - seg(t, tFe - .2, tFe + .1)) * .45);
     visto(1130, 250, 40, seg(t, tIn, tIn + .3) * (1 - seg(t, tJo - .3, tJo))); visto(1130, 340, 40, seg(t, tFu, tFu + .3) * (1 - seg(t, tJo - .3, tJo)));
     kaua(720, 790, .66, [[INI[11], "pensando"], [tEn, "surpresa"], [tSo - .05, "animada"], [tFe, "foco"], [tVo, "feliz"], [tCu - .05, "orgulhosa"]], t);
     lara(380, 790, .64, [[INI[11], "curiosa"], [tVo, "animada"]], t);
