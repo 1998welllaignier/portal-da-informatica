@@ -97,7 +97,7 @@ CENAS[1] = { chip: "O MISTÉRIO",
 /* ---------- a cidade isométrica dentro do computador ---------- */
 const PREDIOS = [ // centro (ci, cj), tamanho (a, b), altura, cores [topo, esq, dir], nome, rótulo (onde fica, em px do mundo)
   { id: "ent", ci: 1, cj: 4, a: 3, b: 2.4, h: 46, cor: ["#93c5fd", "#3b82f6", "#1d4ed8"], nome: "ESTAÇÃO ENTRADA", lab: [-192, -30], lcor: "#2563eb" },
-  { id: "cpu", ci: 4.5, cj: .5, a: 2.6, b: 2.6, h: 70, cor: ["#c4b5fd", "#8b5cf6", "#6d28d9"], nome: "FÁBRICA CPU", lab: [60, 10], lcor: "#7c3aed" },
+  { id: "cpu", ci: 4.5, cj: .5, a: 2.6, b: 2.6, h: 70, cor: ["#c4b5fd", "#8b5cf6", "#6d28d9"], nome: "FÁBRICA CPU", lab: [256, -110], lcor: "#7c3aed" },
   { id: "sai", ci: 8, cj: -3, a: 2.6, b: .4, h: 210, cor: ["#475569", "#334155", "#1e293b"], nome: "TELÃO SAÍDA", lab: [704, -150], lcor: "#16a34a" },
   { id: "ram", ci: 3, cj: 6.5, a: 3.2, b: 1, h: 26, cor: ["#5eead4", "#14b8a6", "#0f766e"], nome: "MESA RAM", lab: [-430, 380], lcor: "#0e7490" },
   { id: "dep", ci: 7.6, cj: 4, a: 2.2, b: 2, h: 64, cor: ["#fcd34d", "#f59e0b", "#b45309"], nome: "DEPÓSITO", lab: [430, 470], lcor: "#b45309" }];

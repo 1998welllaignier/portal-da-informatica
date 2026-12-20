@@ -147,7 +147,7 @@ const T4 = { tecl: wt(4, "teclado"), mouse: wt(4, "maus"), mic: wt(4, "microfone
 CENAS[4] = { chip: "PORTAS DE ENTRADA",
   sons() { return [[INI[4], "whoosh"], [T4.tecl, "pop"], [T4.mouse, "pop"], [T4.mic, "pop"], [T4.cam, "pop"], [T4.leitor, "pop"], [T4.pecas, "ding"]]; },
   draw(t) {
-    const cam = camAt(t, [[INI[4], -300, -60, .62], [T4.tecl - .5, -760, -300, .95], [T4.mouse - .5, -820, 300, .95], [T4.mic - .5, -380, -60, .58], [T4.cam + .4, -380, -60, .58], [T4.leitor - .5, 560, -260, .85], [T4.pecas - .5, -80, 40, .5]]);
+    const cam = camAt(t, [[INI[4], -300, -60, .62], [T4.tecl - .5, -760, -300, .95], [T4.mouse - .5, -820, 300, .95], [T4.mic - .5, -380, -60, .58], [Math.min(T4.cam + .4, T4.leitor - .5), -380, -60, .58], [T4.leitor + .25, 560, -260, .85], [T4.pecas - .5, -80, 40, .5]]);
     telaGrandeFundo(t, cam);
     const IT = [["TECLADO", null, -980, -330, T4.tecl], ["MOUSE", "mouse", -1000, 330, T4.mouse], ["MICROFONE", "microfone", -380, -560, T4.mic], ["CÂMERA", "camera", -380, 300, T4.cam], ["LEITOR DE CÓDIGO DE BARRAS", "leitor", 820, -420, T4.leitor]];
     IT.forEach(([nome, d, x, y, t0]) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return;
@@ -183,7 +183,7 @@ CENAS[5] = { chip: "2 · FÁBRICA CPU",
     // engrenagens aceleradas ("faz as contas")
     if (vel > 2.3) { const [x, y] = IP(4.5, .5, 120); for (let n = 0; n < 6; n++) { const a = t * vel + n; g.fillStyle = `rgba(253,224,71,${.5 + .3 * Math.sin(t * 9 + n)})`; txt(["+", "−", "×", "=", "2", "3"][n], x + Math.cos(a) * 110, y - 40 + Math.sin(a) * 40, 30, 900, `rgba(253,224,71,.9)`); } }
     etiqueta("O CÉREBRO", 230 - 260, 110 - 330, 230 - 40, 110 - 150, seg(t, T5.cer - .1, T5.cer + .3) * (1 - seg(t, T5.cpu - .4, T5.cpu - .1)));
-    PREDIOS.forEach(p => rotulo(p, p.id === "cpu" ? 1 - seg(t, T5.quer - .3, T5.quer) * (1 - seg(t, T5.gab + .2, T5.gab + .6)) : 0, p.id === "cpu")) /* só a estação da cena, cheia */;
+    PREDIOS.forEach(p => rotulo(p.id === "cpu" ? Object.assign({}, p, { lab: [60, 10] }) : p, p.id === "cpu" ? 1 - seg(t, T5.cpu - .3, T5.cpu) * (1 - seg(t, T5.gab + .2, T5.gab + .6)) : 0, p.id === "cpu")) /* na cena 5 o rótulo fica à esquerda da CPU (fora da barra) e some com o "CPU" grande e a placa */ /* só a estação da cena, cheia */;
     hudViagem(t, 1);
     // placa da sigla (a voz diz "cê pê u … unidade central de processamento")
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -232,7 +232,7 @@ const T7 = { tecl: wt(7, "teclado"), proc: wt(7, "processado"), mon: wt(7, "moni
 CENAS[7] = { chip: "A VIAGEM COMPLETA",
   sons() { return [[INI[7], "whoosh"], [T7.tecl, "pop"], [T7.proc, "pop"], [T7.mon, "pop"], [T7.e, "toque"], [T7.p, "toque"], [T7.s, "toque"], [T7.comp, "festa"]]; },
   draw(t) {
-    const cam = camAt(t, [[INI[7], 1100, 40, .5], [T7.tecl, 300, 40, .62], [T7.proc, 1150, 40, .62], [T7.mon, 1950, 40, .62], [T7.e - .2, 1100, 60, .55], [FIMC[7], 1100, 60, .52]]);
+    const cam = camAt(t, [[INI[7], 1100, 40, .5], [T7.tecl, 1000, 40, .53], [T7.proc, 1150, 40, .54], [T7.mon, 1300, 40, .53], [T7.e - .2, 1150, 60, .52], [FIMC[7], 1150, 60, .5]] /* os 3 cartões sempre inteiros */);
     telaGrande(t, cam, [0, 0, 0], [1, 1, 1], true);
     const pulso = (t0) => .06 * Math.sin(Math.PI * seg(t, t0, t0 + .5));
     [T7.e, T7.p, T7.s].forEach((t0, n) => { const k = pulso(t0); if (k > 0) { g.save(); g.strokeStyle = YEL; g.lineWidth = 20; g.globalAlpha = k * 12; rr(CART[n].x - 430, -320, 860, 640, 56); g.stroke(); g.restore(); } });
@@ -293,7 +293,7 @@ CENAS[9] = { chip: "O DEPÓSITO",
       g.setTransform(1, 0, 0, 1, 0, 0); palavraMascara("ARMAZENAMENTO", 960, 260, seg(t, T9.arm - .1, T9.arm + .5), 110, "guardar para depois");
     }
     if (wipe > 0) cortinaDiagonal(wipe, () => {
-      const cam = camAt(t, [[T9.hd - .45, -500, 40, .7], [T9.hd, -820, 40, .9], [T9.ssd - .1, -280, 40, .9], [T9.pen - .1, 280, 40, .9], [T9.cart - .1, 820, 40, .9], [T9.arq - 1.1, 820, 40, .9], [T9.arq - .2, 0, -40, .52]]);
+      const cam = camAt(t, [[T9.hd - .45, -500, 40, .7], [T9.hd, -820, 40, .72], [T9.ssd - .1, -280, 40, .72], [T9.pen - .1, 280, 40, .72], [T9.cart - .1, 820, 40, .72], [T9.arq - 1.1, 820, 40, .72], [T9.arq - .2, 0, -40, .52]]);
       telaGrandeFundo(t, cam);
       const desl = seg(t, T9.mesmo - .1, T9.mesmo + .4);
       const IT = [["HD", "hd", -820, T9.hd, ["disco rígido (Hard Disk)", "guarda num disco que gira"]], ["SSD", "ssd", -280, T9.ssd, ["unidade de estado sólido", "sem disco: mais rápido"]], ["PEN DRIVE", "pendrive", 280, T9.pen, ["do tamanho de um chaveiro", "leva de um lugar para outro"]], ["CARTÃO DE MEMÓRIA", "cartao", 820, T9.cart, ["do celular e da câmera", "leva de um lugar para outro"]]];
@@ -429,7 +429,7 @@ const ONDE = [
 CENAS[13] = { chip: "ONDE EU USO ISSO?",
   sons() { const s = [[INI[13] + .02, "whoosh"], [T13.onde, "festa"]]; ONDE.forEach(O => { s.push([O.t, "pop"], [O.E, "toque"], [O.P, "toque"], [O.S, "ding"]); }); return s; },
   draw(t) {
-    const cam = camAt(t, [[INI[13], 0, -200, .6], [T13.onde + 1.2, 0, -200, .6], [T13.merc - .3, -1000, 0, .9], [T13.s1 + .3, -1000, 0, .9], [T13.cel - .3, 0, 0, .9], [T13.resp + .3, 0, 0, .9], [T13.urna - .3, 1000, 0, .9], [T13.foto + .1, 1000, 0, .9], [T13.foto + .9, 0, -60, .55], [FIMC[13], 0, -60, .56]] /* termina com os 3 exemplos lado a lado (resumo) */);
+    const cam = camAt(t, [[INI[13], 0, -200, .6], [T13.onde + 1.2, 0, -200, .6], [T13.merc - .3, -1000, 0, .62], [T13.s1 + .3, -1000, 0, .62], [T13.cel - .3, 0, 0, .62], [T13.resp + .3, 0, 0, .62], [T13.urna - .3, 1000, 0, .62], [T13.foto + .1, 1000, 0, .62], [T13.foto + .9, 0, -60, .55], [FIMC[13], 0, -60, .56]] /* termina com os 3 exemplos lado a lado (resumo) */);
     telaGrandeFundo(t, cam, "#ecfeff");
     { const ka = 1 - seg(t, T13.onde + .9, T13.onde + 1.2) * (1 - seg(t, FIMC[13] - .5, FIMC[13] - .2)); g.save(); g.globalAlpha = ka; palavra("ONDE EU USO ISSO?", 0, -470, seg(t, T13.onde - .05, T13.onde + .35), 120); g.restore(); }
     ONDE.forEach((O, n) => { adesivo(f => { cartaoAdesivo({ cor: O.cor, tit: O.tit, ic: tt => { g.scale(1.45, 1.45); g.translate(0, -12); O.ic(tt); }, x: O.x }, t, f, null, 860, 640); if (f) return;
