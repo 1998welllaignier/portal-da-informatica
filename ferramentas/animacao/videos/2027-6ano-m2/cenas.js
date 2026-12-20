@@ -38,7 +38,7 @@ function monitor(t, conteudo) {
 }
 function calculadora(t, x0, y0, w, h) {
   const td = wt(1, "dois"), tm = wt(1, "mais"), t3 = wt(1, "três"), tq = wt(1, "num"), t5 = wt(1, "cinco");
-  g.fillStyle = "#f1f5f9"; g.fillRect(x0, y0, w, h); g.fillStyle = "#cbd5e1"; g.fillRect(x0, y0, w, 40); txt("Calculadora", x0 + 22, y0 + 21, 22, 700, NAVY, "left");
+  g.fillStyle = "#f1f5f9"; g.fillRect(x0, y0, w, h); g.fillStyle = "#cbd5e1"; g.fillRect(x0, y0, w, 40); { const m = g.getTransform(), sx = m.a * (x0 + 22) + m.e, sy = m.d * (y0 + 21) + m.f; if (!(sx < 620 && sy < 150) && m.a < 1.6) txt("Calculadora", x0 + 22, y0 + 21, 22, 700, NAVY, "left"); } // some quando passaria pela etiqueta da etapa (zoom)
   [["#ef4444", 0], ["#f59e0b", 1], ["#22c55e", 2]].forEach(([c2, i]) => { g.fillStyle = c2; g.beginPath(); g.arc(x0 + w - 24 - i * 26, y0 + 20, 8, 0, 7); g.fill(); });
   g.fillStyle = "#0f172a"; rr(x0 + 24, y0 + 56, w - 48, 84, 12); g.fill();
   let s = "0"; if (t >= td) s = "2"; if (t >= tm) s = "2 +"; if (t >= t3) s = "2 + 3"; if (t >= tq) s = "2 + 3 =";
@@ -91,6 +91,7 @@ CENAS[1] = { chip: "O MISTÉRIO",
     marca("estrelas", hx + 40, hy - 160, seg(t, tV + .1, tV + .4) * (1 - seg(t, tC, tC + .3)), t);
     // entrada no computador: brilho branco no fim do mergulho
     g.setTransform(1, 0, 0, 1, 0, 0); const fl = seg(t, INI[2] - .25, INI[2]); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${fl})`; g.fillRect(0, 0, W, H); }
+    clarao(t, INI[1], .5); // entrada suave (clarão saindo da abertura)
   } };
 
 /* ---------- a cidade isométrica dentro do computador ---------- */
@@ -153,7 +154,7 @@ function cidade(t, kSobe, extra) {
   obj.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
 }
 const ZONA_HUD = { x1: 640, x2: 1280, y1: 80, y2: 280 };
-function rotulo(p, k) { const m = g.getTransform(), sx = m.a * p.lab[0] + m.e, sy = m.d * p.lab[1] + m.f; g.font = `800 34px ${F}`; const hw = (g.measureText(p.nome).width + 76) / 2 * m.a; const kz = zonaLivre(sx, sy, hw, 40 * m.a, window.HUD_ON ? [ZONA_HUD] : null); if (k <= 0 || kz <= .02) return; g.save(); g.globalAlpha = kz; adesivo(fora => { g.font = `800 34px ${F}`; const w = g.measureText(p.nome).width + 50; rr(-w / 2, -32, w, 64, 32); if (fora) return g.stroke(); g.fillStyle = p.lcor; g.fill(); txt(p.nome, 0, 2, 34, 800, "#fff"); }, p.lab[0], p.lab[1], 1, 0, k);  g.restore(); }
+function rotulo(p, k, ativo) { /* ativo: o rótulo da estação da cena (não some por causa dos cartõezinhos do alto) */ const m = g.getTransform(), sx = m.a * p.lab[0] + m.e, sy = m.d * p.lab[1] + m.f; g.font = `800 34px ${F}`; const hw = (g.measureText(p.nome).width + 76) / 2 * m.a; const kz = zonaLivre(sx, sy, hw, 40 * m.a, window.HUD_ON && !ativo ? [ZONA_HUD] : null); if (k <= 0 || kz <= .02) return; g.save(); g.globalAlpha = kz; adesivo(fora => { g.font = `800 34px ${F}`; const w = g.measureText(p.nome).width + 50; rr(-w / 2, -32, w, 64, 32); if (fora) return g.stroke(); g.fillStyle = p.lcor; g.fill(); txt(p.nome, 0, 2, 34, 800, "#fff"); }, p.lab[0], p.lab[1], 1, 0, k);  g.restore(); }
 
 /* adesivos de "todo computador" */
 function celularDes(fora) { rr(-70, -120, 140, 240, 26); if (fora) return g.stroke(); g.fillStyle = NAVY; g.fill(); g.fillStyle = "#60a5fa"; rr(-56, -100, 112, 184, 12); g.fill();
@@ -218,7 +219,7 @@ CENAS[2] = { chip: "A CIDADE COMPUTADOR",
       adesivo(celularDes, -600, -170, 1, -.12 + Math.sin(t * 1.5) * .04, seg(t, wt(2, "celular"), wt(2, "celular") + .4));
       adesivo(caixaDes, 1020, -190, 1, .1 + Math.sin(t * 1.3) * .04, seg(t, wt(2, "caixa"), wt(2, "caixa") + .4));
       // brilho de chegada (vindo de dentro da tela)
-      g.setTransform(1, 0, 0, 1, 0, 0); const fl = 1 - seg(t, INI[2], INI[2] + .5); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${fl})`; g.fillRect(0, 0, W, H); }
+      clarao(t, INI[2], 1); // chega de dentro da tela num clarão (continua o mergulho da cena 1)
     }
     if (wipe > 0) { // a tela grande desliza por cima (corte diagonal)
       g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const xe = lerp(W + 500, -500, eio(wipe)); g.beginPath(); g.moveTo(xe, 0); g.lineTo(W + 600, 0); g.lineTo(W + 600, H); g.lineTo(xe - 400, H); g.closePath(); g.clip();

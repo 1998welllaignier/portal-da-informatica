@@ -1,14 +1,14 @@
 Primeiros passos: a janela que sumiu!
 
-A Lara abriu o jogo da escola, clicou num botãozinho no canto da janela e... a janela sumiu! Ela levou um susto: será que apagou tudo? O Kauã chegou e disse: calma, Lara, dá para resolver. Mas, primeiro, vamos conhecer as ferramentas.
+A Lara abriu o jogo da escola, clicou num botãozinho no canto da janela e... a janela sumiu! Ela levou um susto: será que apagou tudo? O Cauã chegou e disse: calma, Lara, dá para resolver. Mas, primeiro, vamos conhecer as ferramentas.
 
 Para conversar com o computador, usamos principalmente o máus e o teclado. Em inglês, máus quer dizer rato, por causa do fio que parece um rabinho. Ele move a setinha da tela, chamada ponteiro.
 
 Cada jeito de apertar o máus faz uma coisa. Um clique escolhe. Dois cliques rapidinho, o duplo clique, abrem pastas, arquivos e programas. O clique direito mostra mais opções.
 
-Segurando o botão e movendo, você arrasta as coisas de lugar. E girando a rodinha do meio, você rola a página para cima e para baixo.
+Segurando o botão e movendo, você arrasta as coisas de lugar. E girando a rodinha do meio, você rola a página para cima e para baixo. Essa rodinha se chama escrôl, que em inglês quer dizer rolar.
 
-Agora, o teclado. Ênter confirma ou pula para a linha de baixo. A barra de espaço separa as palavras. Békspeis, que em inglês quer dizer espaço para trás, apaga a letra antes do cursor, aquela barrinha que pisca. E dilít apaga a letra depois do cursor.
+Agora, o teclado. Ênter confirma ou pula para a linha de baixo. A barra de espaço separa as palavras. Békspeis, que em inglês quer dizer espaço para trás, apaga a letra antes do cursor, aquela barrinha que pisca. E dilíti apaga a letra depois do cursor.
 
 Chíft, em inglês, quer dizer trocar: segurando essa tecla, a letra troca para maiúscula. Képs lók é a trava das maiúsculas: liga e desliga as maiúsculas para todas as letras. Ált gê érre, segurando, faz o desenho do cantinho da tecla. E as setas movem o cursor.
 
@@ -20,7 +20,7 @@ Lá embaixo fica a barra de tarefas, com o botão Iniciar e os programas abertos
 
 A Lara pensou um pouco e descobriu: eu cliquei em minimizar! A janela desceu para a barra de tarefas. Um clique no ícone do jogo, e a janela voltou. Ufa! Missão cumprida!
 
-E o Kauã lembrou: fechar não apaga o programa, só deixa o computador mais livre. Com muita coisa aberta, ele fica lento. E nunca mexa nos arquivos dos colegas.
+E o Cauã lembrou: fechar não apaga o programa, só deixa o computador mais livre. Com muita coisa aberta, ele fica lento. E nunca mexa nos arquivos dos colegas.
 
 Onde eu uso isso? No celular, tocar na tela é como clicar, e tocar e segurar é como o clique direito. No caixa eletrônico e no totem do mercado, você aperta botões na tela. E, no trabalho da escola, você digita, apaga o que errou, salva o trabalho e fecha o programa sem perder nada.
 

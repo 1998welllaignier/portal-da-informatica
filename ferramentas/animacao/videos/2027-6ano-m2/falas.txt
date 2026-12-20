@@ -6,7 +6,7 @@ Lá dentro, o computador parece uma cidade! Cada parte tem um trabalho. E todo c
 
 Primeira parada: a Estação Entrada. É por aqui que a informação chega de fora. Quando a Lara apertou as teclas, o dois, o mais e o três embarcaram no trem!
 
-E o teclado não é a única porta de entrada. O mouse, o microfone, a câmera e o leitor de código de barras do mercado também são peças de entrada.
+E o teclado não é a única porta de entrada. O máus, o microfone, a câmera e o leitor de código de barras do mercado também são peças de entrada.
 
 O trem chegou na Fábrica, o cérebro do computador: o processador, a cê pê u. Cê pê u vem do inglês Central Processing Unit: unidade central de processamento. Ele mora dentro do gabinete, a caixa do computador, e faz as contas e segue as instruções. Dois mais três… entra na máquina… e sai o cinco!
 

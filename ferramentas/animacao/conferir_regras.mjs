@@ -6,7 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 const pasta = process.argv[2];
-const js = fs.readFileSync(path.join(pasta, "cenas.js"), "utf8");
+// lê todos os cenas*.js que o index.html carrega (vídeos com as cenas em mais de um arquivo, ex.: cenas.js + cenas2.js)
+const js = fs.readdirSync(pasta).filter(f => /^cenas\d*\.js$/.test(f)).sort().map(f => fs.readFileSync(path.join(pasta, f), "utf8")).join("\n");
 const html = fs.readFileSync(path.join(pasta, "index.html"), "utf8");
 const conta = nome => (js.match(new RegExp("(?<![\\w.])" + nome + "\\(", "g")) || []).length;
 let erros = 0, avisos = 0;
@@ -30,8 +31,11 @@ const gl = [...js.matchAll(/glitch\(t,\s*[^,]+,\s*([\d.]+)/g)].map(m => +m[1]); 
 if (conta("glitch") > 0 && !/"glitch"\]/.test(js)) ruim("glitch na tela sem o som \"glitch\" em sons()");
 
 // --- personagem presente (CARDÁPIO 4.1 e regra 29 do PADRAO-VIDEOS-2D: o personagem fixo aparece em pelo menos METADE das cenas) ---
-const blocos = js.split(/CENAS\[\d+\]\s*=/).slice(1);
-const nomes = [...js.matchAll(/const (\w+) = \([^)]*\) => pers\(/g)].map(m => m[1]).concat(["pers", "personagem"]);
+// em ordem de cena (as cenas podem estar espalhadas em cenas.js + cenas2.js fora de ordem)
+const blocos = (() => { const idx = [...js.matchAll(/CENAS\[(\d+)\]\s*=/g)].map(m => +m[1]), partes = js.split(/CENAS\[\d+\]\s*=/).slice(1); return idx.map((n, i) => [n, partes[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]); })();
+const nomes = [...js.matchAll(/const (\w+) = \([^)]*\) => (?:pers|personagem)\(/g)].map(m => m[1]).concat(["pers", "personagem"]);
+// funções auxiliares que desenham o personagem (ex.: function laraCidade(...) { ... lara(...) })
+for (const [, nome, corpo] of js.matchAll(/function (\w+)\([^)]*\)\s*\{([^\n]*)/g)) if (nomes.some(n => new RegExp("(?<![\\w.])" + n + "\\(").test(corpo))) nomes.push(nome);
 const comP = blocos.filter(b => nomes.some(n => new RegExp("(?<![\\w.])" + n + "\\(").test(b))).length;
 const pct = blocos.length ? Math.round(100 * comP / blocos.length) : 0;
 pct >= 50 ? bom(`personagem em ${comP} de ${blocos.length} cenas (${pct}%)`) : ruim(`personagem em só ${comP} de ${blocos.length} cenas (${pct}%): o mínimo é a metade (regra 29)`);
@@ -48,6 +52,7 @@ const fundos = blocos.map(fundoDe);
 const mapaT = (js.match(/comTransicoes\(CENAS,\s*\{([^}]*)\}/) || [, ""])[1], comMapa = new Set([...mapaT.matchAll(/(\d+)\s*:/g)].map(m => +m[1]));
 let trocas = 0, comTrans = 0; for (let i = 1; i < fundos.length; i++) if (fundos[i] !== fundos[i - 1]) { trocas++; if (comMapa.has(i) || /\b(cortinaDiagonal|iris|wipe|matchCut|clarao)\(/.test(blocos[i])) comTrans++; }
 const tiposT = [...mapaT.matchAll(/:\s*"([\w-]+)"/g)].map(m => m[1]); if (tiposT.some((x, i) => i && x === tiposT[i - 1])) ruim("transição do mesmo tipo duas vezes seguidas (o rodízio é obrigatório)");
+if (process.env.DEBUG_T) console.log("fundos", fundos.map((f, i) => i + ":" + f).join(" "));
 comTrans === trocas ? bom(`transição em todas as ${trocas} trocas de cenário`) : ruim(`${trocas - comTrans} de ${trocas} trocas de cenário sem transição (corte seco): use transicao/cortinaDiagonal/iris/wipe/matchCut (regra 33)`);
 
 // --- som em toda cena ---

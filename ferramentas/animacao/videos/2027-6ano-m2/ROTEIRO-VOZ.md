@@ -2,10 +2,12 @@
 
 Refeito no modelo novo (decisão do professor, 18/12/2026). Reaproveita o roteiro e as cenas do vídeo de 03/12/2026 (ferramentas/animacao/videos/6ano-m2), conferido com a apostila atual; v2 com todas as siglas e termos em inglês explicados na voz (CPU, HD, SSD, RAM e touchscreen; o pen drive fica sem tradução, porque "unidade caneta" não ajuda).
 
+⚠️ v3 (20/12/2026): igual à v2, só com "máus" no lugar de "mouse" (o Chilito falou "máux" no 6º M1). As outras palavras em inglês ficam normais (decisão do professor: só escreve do jeito que soa a palavra que já deu problema).
+
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
-Nome do arquivo: voz-2027-6ano-m2-v2.mp3
-(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-m2-v2-parte1.mp3, voz-2027-6ano-m2-v2-parte2.mp3 e assim por diante.)
+Nome do arquivo: voz-2027-6ano-m2-v3.mp3
+(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-m2-v3-parte1.mp3, voz-2027-6ano-m2-v3-parte2.mp3 e assim por diante.)
 
 COMO NARRAR
 Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativo e divertido para alunos de 11 anos. Voz humana, calorosa e animada na medida: sorriso na voz, pequenas pausas antes das palavras importantes, surpresa e suspense nos momentos certos. Nas siglas, fale devagar e claro. Nada de tom de desenho animado, de cantar as frases ou de voz robótica. Use a mesma voz do começo ao fim.
@@ -17,6 +19,7 @@ REGRAS
 4. Não coloque música nem efeitos: só a voz.
 
 PRONÚNCIA (termos em inglês, com pronúncia de inglês)
+- máus: já está escrito do jeito que se fala (o Chilito errou "mouse" antes); leia como está
 - Central Processing Unit: SÉN-tral PRÓ-ces-sin IÚ-nit
 - touchscreen: TÂTCH-scrin
 - Hard Disk: RÁRD DÍSK
@@ -40,7 +43,7 @@ Lá dentro, o computador parece uma cidade! Cada parte tem um trabalho. E todo c
 Primeira parada: a Estação Entrada. É por aqui que a informação chega de fora. Quando a Lara apertou as teclas, o dois, o mais e o três embarcaram no trem!
 
 [explicando, com ritmo]
-E o teclado não é a única porta de entrada. O mouse, o microfone, a câmera e o leitor de código de barras do mercado também são peças de entrada.
+E o teclado não é a única porta de entrada. O máus, o microfone, a câmera e o leitor de código de barras do mercado também são peças de entrada.
 
 [explicando com calma; a sigla em inglês bem pronunciada; suspense curto antes do "cinco"]
 O trem chegou na Fábrica, o cérebro do computador: o processador, a cê pê u. Cê pê u vem do inglês Central Processing Unit: unidade central de processamento. Ele mora dentro do gabinete, a caixa do computador, e faz as contas e segue as instruções. Dois mais três… entra na máquina… e sai o cinco!

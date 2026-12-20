@@ -38,21 +38,21 @@ node "$AQUI/conferir_regras.mjs" "$PASTA" || { echo "⛔ regras do cardápio que
 if [ $PULA = 0 ]; then (cd "$MG" && node demos/animacao/verificar.mjs "demos/animacao/videos/$NOME" "$DE" "$ATE" 0.1) || { echo "⛔ verificador reprovou: nada foi gravado."; exit 1; }; fi
 # 3) imagem
 (cd "$MG" && MG_CHROME=${MG_CHROME:-/usr/bin/google-chrome} MG_GPU_ARGS="--no-sandbox" node harness/render.mjs "demos/animacao/videos/$NOME" --from "$DE" --to "$ATE" --noaudio --workers ${WORKERS:-4} --out "$TMP/mudo.mp4" | tail -1)
-# 4) som: efeitos e música sintetizados + a voz, cortados no mesmo trecho
+# 4) som (20/12: alimiter com level=false; o padrão "level" reamplificava até 0 dB e o pico passava de 0 dBTP; volume acertado com loudnorm em −15 LUFS, pico −1,5 dBTP): efeitos e música sintetizados + a voz, cortados no mesmo trecho
 node "$AQUI/sons.js" "$PASTA" > "$TMP/sons.json"; python3 "$AQUI/audio.py" "$TMP/sons.json" "$FIM" "$TMP/fundo.wav" >/dev/null
 ffmpeg -loglevel error -y -ss "$DE" -to "$ATE" -i "$PASTA/voz/voz.mp3" -ss "$DE" -to "$ATE" -i "$TMP/fundo.wav" -i "$TMP/mudo.mp4" \
-  -filter_complex "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0[v];[v][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.85[a]" \
+  -filter_complex "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0[v];[v][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100[a]" \
   -map 2:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest "$TMP/final.mp4"
 if [ ${#VIN[@]} = 3 ]; then
   python3 "$AQUI/../video2d/vinheta/gerar_vinheta.py" "${VIN[0]}" "${VIN[1]}" "${VIN[2]}" "$TMP/vin.mp4" >/dev/null
-  ffmpeg -loglevel error -y -i "$TMP/vin.mp4" -i "$TMP/final.mp4" -filter_complex "[0:v]scale=1920:1080:flags=neighbor,fps=30,setsar=1[v0];[1:v]fps=30,setsar=1[v1];[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" \
+  ffmpeg -loglevel error -y -i "$TMP/vin.mp4" -i "$TMP/final.mp4" -filter_complex "[0:v]scale=1920:1080:flags=neighbor,fps=30,setsar=1[v0];[1:v]fps=30,setsar=1[v1];[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][ac];[ac]alimiter=limit=0.84:level=false[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$TMP/com_vinheta.mp4"
   mv "$TMP/com_vinheta.mp4" "$TMP/final.mp4"; fi
 mv "$TMP/final.mp4" "$SAIDA"
 # 5) conferências do arquivo final
 CONG=$(ffmpeg -i "$SAIDA" -vf "freezedetect=n=0.0005:d=0.4" -map 0:v -f null - 2>&1 | grep -c freeze_start || true)
 PRETO=$(ffmpeg -i "$SAIDA" -vf "blackdetect=d=0.3:pix_th=0.05" -an -f null - 2>&1 | grep -c black_start || true)
-LUFS=$(ffmpeg -i "$SAIDA" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
+EBU=$(ffmpeg -i "$SAIDA" -af ebur128=peak=true -f null - 2>&1); LUFS=$(echo "$EBU" | grep -E "^\s+I:" | tail -1 | awk '{print $2}'); TP=$(echo "$EBU" | grep -A1 "True peak" | grep Peak | tail -1 | awk '{print $2}')
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SAIDA")
 # 6) folha de contato (um quadro a cada 2 s)
 python3 - "$SAIDA" "$PASTA/out/folha.png" <<'PY'
@@ -70,7 +70,7 @@ echo "────────────────────────�
 echo "🎬 $SAIDA  ($(printf %.1f "$DUR") s)"
 echo "   congelamentos (freezedetect): $CONG   ← tem de ser 0"
 echo "   trechos pretos: $PRETO   ← tem de ser 0 (ou só os de propósito)"
-echo "   volume integrado: $LUFS LUFS"
+echo "   volume integrado: $LUFS LUFS · pico real: $TP dBTP   ← pico tem de ficar abaixo de −1"
 echo "   folha de contato: $PASTA/out/folha.png  ← OLHE antes de entregar"
 rm -rf "$TMP"
 [ "$CONG" = "0" ] || { echo "⛔ há congelamento: corrija (algo tem de se mexer sempre)"; exit 1; }

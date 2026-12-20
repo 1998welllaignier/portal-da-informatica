@@ -19,8 +19,9 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 | 07 | ✅ na pasta 20/12 11h25 · 7º ano · 3º bim. 2027 · M4 Golpes e phishing (3:50) · **substitui** o vídeo antigo do 7º 3º bim M4 (troca aprovada) | `07-7o-ano-3bim-M4-Golpes-e-phishing.mp4` | 20/12/2026 |
 | 08 | ✅ na pasta 20/12 11h27 · 7º ano · 2º bim. 2027 · M7 Mapa de Curionópolis em grafo (2:48) | `08-7o-ano-2bim-M7-Mapa-em-grafo.mp4` | 20/12/2026 |
 | 09 | ✅ na pasta 20/12 11h32 · 7º ano · 1º bim. 2027 · M1 Programar com blocos (3:58) · **substitui** o vídeo antigo do 7º M1 (refeito no modelo novo) | `09-7o-ano-M1-Programar-com-blocos.mp4` | 20/12/2026 |
-| 10 | ⏳ ainda não chegou à 🏭 · 6º ano · 1º bim. 2027 · M1 Primeiros passos (3:31) · **substitui** o vídeo antigo do 6º M1 (refeito no modelo novo) | `10-6o-ano-M1-Primeiros-passos.mp4` | 20/12/2026 |
+| 10 | ⏳ ainda não chegou à 🏭 · 6º ano · 1º bim. 2027 · M1 Primeiros passos (3:34) · **substitui** o vídeo antigo do 6º M1 (refeito no modelo novo) | `10-6o-ano-M1-Primeiros-passos.mp4` (✅ versão com a VOZ NOVA v3, 20/12 tarde; a 1ª entrega tinha "mouse" e "Delete" mal pronunciados: use só a nova) | 20/12/2026 |
 | 11 | ✅ na pasta 20/12 11h58 · 6º ano · 1º bim. 2027 · M3 Hardware e software (3:46) · **substitui** o vídeo antigo do 6º M3 (refeito no modelo novo) | `11-6o-ano-M3-Hardware-e-software.mp4` | 20/12/2026 |
+| 12 | ✅ na pasta 20/12 13h15 · 7º ano · 1º bim. 2027 · M2 Listas no programa (3:14) · **substitui** o vídeo antigo do 7º M2 (`4Uu1LKUF-YY`, refeito no modelo novo) | `12-7o-ano-M2-Listas-no-programa.mp4` | 20/12/2026 |
 **Total: 11 prontos na 🎬; na pasta do PC: 10 (01–09 e 11). Só o 10 (6º M1) ainda precisa ser anexado na 🏭 Produção 2.0. Com 10 na pasta, a 🏭 posta o lote.**
 
 ## 🎬 Prontos, esperando postar

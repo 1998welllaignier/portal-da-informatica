@@ -118,9 +118,9 @@ CENAS[0] = { chip: "",
 
 /* ================= cena 1 — O PROBLEMA: a janela sumiu ================= */
 CENAS[1] = { chip: "A JANELA SUMIU!",
-  sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "abriu"), "pop"], [wt(1, "clicou"), "click"], [wt(1, "sumiu"), "sumiu"], [wt(1, "susto"), "alerta"], [wt(1, "Kaua"), "pop"], [wt(1, "calma"), "sino"], [wt(1, "ferramentas"), "ding"]]; },
+  sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "abriu"), "pop"], [wt(1, "clicou"), "click"], [wt(1, "sumiu"), "sumiu"], [wt(1, "susto"), "alerta"], [wt(1, "Caua"), "pop"], [wt(1, "calma"), "sino"], [wt(1, "ferramentas"), "ding"]]; },
   draw(t) {
-    const tAb = wt(1, "abriu"), tCl = wt(1, "clicou"), tSu = wt(1, "sumiu"), tSs = wt(1, "susto"), tAp = wt(1, "apagou"), tK = wt(1, "Kaua"), tCa = wt(1, "calma"), tFe = wt(1, "ferramentas");
+    const tAb = wt(1, "abriu"), tCl = wt(1, "clicou"), tSu = wt(1, "sumiu"), tSs = wt(1, "susto"), tAp = wt(1, "apagou"), tK = wt(1, "Caua"), tCa = wt(1, "calma"), tFe = wt(1, "ferramentas");
     const cam = camAt(t, [[INI[1], 960, 540, 1], [tCl - .5, 1250, 380, 1.4], [tSu + .4, 1160, 460, 1.15], [tSs + .2, 960, 540, 1]]);
     salaPC(t, cam);
     const [mx, my, mw, mh] = PC, JW = 520, JH = 320, JX = mx, JY = my - 20;
@@ -184,7 +184,7 @@ CENAS[3] = { chip: "OS CLIQUES",
 
 /* ================= cena 4 — ARRASTAR e ROLAR ================= */
 CENAS[4] = { chip: "ARRASTAR E ROLAR",
-  sons() { return [[wt(4, "Segurando"), "click"], [wt(4, "arrasta"), "whoosh"], [wt(4, "girando"), "tique"], [wt(4, "rola"), "zum"]]; },
+  sons() { return [[wt(4, "Segurando"), "click"], [wt(4, "arrasta"), "whoosh"], [wt(4, "girando"), "tique"], [wt(4, "rola"), "zum"], [wt(4, "escrol"), "ding"]]; },
   draw(t) {
     const tSg = wt(4, "Segurando"), tAr = wt(4, "arrasta"), tLu = wt(4, "lugar"), tGi = wt(4, "girando"), tRo = wt(4, "rola"), tCi = wt(4, "cima"), tBa = wt(4, "baixo");
     const cam = camAt(t, [[INI[4], 960, 540, .98], [FIMC[4], 960, 540, 1]]);
@@ -200,14 +200,16 @@ CENAS[4] = { chip: "ARRASTAR E ROLAR",
     });
     tela();
     pilula("segure e mova = arrastar", 960, 150, seg(t, tAr - .05, tAr + .3) * (1 - seg(t, tGi - .3, tGi - .1)), YEL, 40);
-    pilula(t < tBa - .2 ? "gire a rodinha = rolar ▲" : "gire a rodinha = rolar ▼", 960, 150, seg(t, tRo - .05, tRo + .3), YEL, 40);
+    const tSc = wt(4, "escrol");
+    pilula(t < tBa - .2 ? "gire a rodinha = rolar ▲" : "gire a rodinha = rolar ▼", 960, 150, seg(t, tRo - .05, tRo + .3) * (1 - seg(t, tSc - .4, tSc - .1)), YEL, 40);
+    termoIngles("scroll", "rolar", "a rodinha do meio do mouse", 960, 220, seg(t, tSc - .1, tSc + .4));
   } };
 
 /* ================= cena 5 — TECLADO: Enter, espaço, Backspace, Delete ================= */
 CENAS[5] = { chip: "O TECLADO",
-  sons() { return [[wt(5, "Enter"), "click"], [wt(5, "barra"), "click"], [wt(5, "Bekspeis"), "click"], [wt(5, "apaga"), "sumiu"], [wt(5, "pisca"), "tique"], [wt(5, "dilit"), "click"], [wt(5, "depois"), "sumiu"]]; },
+  sons() { return [[wt(5, "Enter"), "click"], [wt(5, "barra"), "click"], [wt(5, "Bekspeis"), "click"], [wt(5, "apaga"), "sumiu"], [wt(5, "pisca"), "tique"], [wt(5, "diliti"), "click"], [wt(5, "depois"), "sumiu"]]; },
   draw(t) {
-    const tEn = wt(5, "Enter"), tLi = wt(5, "linha"), tBa = wt(5, "barra"), tSe = wt(5, "separa"), tBk = wt(5, "Bekspeis"), tAp = wt(5, "apaga"), tCu = wt(5, "cursor"), tPi = wt(5, "pisca"), tDe = wt(5, "dilit"), tDp = wt(5, "depois");
+    const tEn = wt(5, "Enter"), tLi = wt(5, "linha"), tBa = wt(5, "barra"), tSe = wt(5, "separa"), tBk = wt(5, "Bekspeis"), tAp = wt(5, "apaga"), tCu = wt(5, "cursor"), tPi = wt(5, "pisca"), tDe = wt(5, "diliti"), tDp = wt(5, "depois");
     const cam = camAt(t, [[INI[5], 960, 540, 1], [FIMC[5], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     // o texto muda conforme cada tecla
