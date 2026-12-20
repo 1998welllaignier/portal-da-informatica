@@ -74,3 +74,6 @@ echo "   volume integrado: $LUFS LUFS · pico real: $TP dBTP   ← pico tem de f
 echo "   folha de contato: $PASTA/out/folha.png  ← OLHE antes de entregar"
 rm -rf "$TMP"
 [ "$CONG" = "0" ] || { echo "⛔ há congelamento: corrija (algo tem de se mexer sempre)"; exit 1; }
+# 🔊 trava do pico (20/12/2026, decisão do professor: o pico acima de 0 dBTP não pode voltar). Reprova acima de −1 dBTP.
+awk -v p="$TP" 'BEGIN { exit !(p == "" || p + 0 > -1.0) }' && { echo "⛔ pico real do som em $TP dBTP (tem de ficar abaixo de −1): NÃO entregue; confira o alimiter (level=false) e o loudnorm no passo 4"; exit 1; }
+exit 0

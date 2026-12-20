@@ -247,6 +247,7 @@ Renderizador: `mg-styles-15/harness/render.mjs` (o `montar.sh` baixa sozinho se 
 - **máquina pronta** (`ferramentas/preparar_maquina.sh --conferir`: fontes, bibliotecas, Chrome) e **fonte Poppins carregada da pasta `fontes/`** com o nome cabendo no selo ("✅ fonte Poppins carregada; nome cabe no selo (409 px)"). Sem isso, nada é gravado (20/12/2026);
 - verificador ✅ (nada embaixo da legenda, do selo ou da etapa; nenhuma palavra marcada errada; nenhum erro na página);
 - congelamentos = 0; telas pretas = 0 (ou só as de propósito); volume parecido entre os vídeos.
+- **som (trava desde 20/12/2026, pedido do professor):** volume em −15 LUFS (loudnorm) e **pico real abaixo de −1 dBTP**; acima disso o `montar.sh` para com ⛔ e o vídeo NÃO é entregue. Causa do problema antigo: o `alimiter` do ffmpeg vem com `level` ligado e reamplificava o som até 0 dB depois de cortar o pico; agora é sempre `level=false`. Os vídeos 01–12 ficaram como estão (decisão do professor).
 
 ### 8.2 Com os olhos (obrigatória)
 0. **Um quadro em tamanho real ANTES de tudo** (20/12/2026): a legenda está com as palavras juntinhas? O selo mostra só "Prof. Welington Laignier" e "Informática · Nº ano", sem o W, com folga dos dois lados? Algum texto de cabeça para baixo ou espelhado? A miniatura da folha esconde esses defeitos (foi assim que o vídeo 06 saiu com a fonte errada).
