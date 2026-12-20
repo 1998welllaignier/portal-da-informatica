@@ -88,6 +88,9 @@ function carrinho(t, ids, ts, cor) {
   g.fillStyle = cor || "#f97316"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-46, -26, 92, 44, 14); g.fill(); g.stroke(); g.fillStyle = "#e0f2fe"; rr(-26, -38, 52, 22, 8); g.fill(); g.stroke();
   g.fillStyle = NAVY; [-26, 26].forEach(dx => { g.beginPath(); g.arc(dx, 20, 11, 0, 7); g.fill(); }); g.restore();
 }
+/** a conta que aparece na fala: partes = [[texto, tempo]], numa placa escura centrada, com espaços de verdade */
+function contaNaFala(t, partes, y, cor) { const vis = partes.filter(([, q]) => t > q - .1); if (!vis.length) return; const s = vis.map(([p]) => p).join("  "); g.save(); g.font = `900 64px ${F}`; const w = g.measureText(s).width + 80, kp = seg(t, vis[vis.length - 1][1] - .1, vis[vis.length - 1][1] + .25), z = 1 + .06 * Math.sin(Math.PI * kp);
+  g.translate(960, y); g.scale(z, z); g.fillStyle = "#1f2433"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-w / 2, -50, w, 100, 30); g.fill(); g.stroke(); txt(s, 0, 4, 64, 900, cor || YEL); g.restore(); }
 /* ---------------- a rua (vista de frente) ---------------- */
 function ruaFrente(t, cam) {
   fundoCor("#bae6fd", "#e0f2fe");
@@ -149,7 +152,7 @@ CENAS[2] = { chip: "MAPA",
   sons() { return [[wt(2, "mapa"), "whoosh"], [wt(2, "cima"), "voa"], [wt(2, "pontos"), "pop"], [wt(2, "grafo"), "ding"], [wt(2, "simplificado"), "pop"]]; },
   draw(t) {
     const tMa = wt(2, "mapa"), tCi = wt(2, "cima"), tRu = wt(2, "ruas"), tPo = wt(2, "pontos"), tGr = wt(2, "grafo"), tMo = wt(2, "modelo"), tSi = wt(2, "simplificado"), tRe = wt(2, "real");
-    const cam = camAt(t, pullback(tMa - .1, 1.6, [960, 560, 1.5], [960, 540, .86], INI[2]));
+    const cam = camAt(t, pullback(tMa - .1, 1.6, [960, 560, 1.5], [960, 470, .82], INI[2]));
     const kG = seg(t, tSi - .2, tSi + .8);
     cidade(t, cam, 1 - .7 * kG);
     grafo(t, { lugares: id => seg(t, tPo - .1 + "EPIMR".indexOf(id) * .12, tPo + .3 + "EPIMR".indexOf(id) * .12), vert: () => kG, ares: i => seg(t, tGr + i * .12, tGr + .5 + i * .12), luzA: () => pisca(t, tRu, tPo) });
@@ -164,7 +167,7 @@ CENAS[3] = { chip: "PONTOS DE REFERÊNCIA",
   sons() { return [[wt(3, "referencia"), "ding"], [wt(3, "igreja"), "sino"], [wt(3, "praca"), "pop"], [wt(3, "rodoviaria"), "whoosh"], [wt(3, "chegam"), "voa"], [wt(3, "partem"), "voa"]]; },
   draw(t) {
     const tRf = wt(3, "referencia"), tIg = wt(3, "igreja"), tPr = wt(3, "praca"), tRo = wt(3, "rodoviaria"), tOn = wt(3, "onibus"), tCh = wt(3, "chegam"), tPa = wt(3, "partem");
-    const cam = camAt(t, [[INI[3], 960, 540, .86], [tIg - .3, 980, 470, .98], [tRo - .4, 1300, 560, 1.1], [FIMC[3] - .3, 1280, 560, 1.06]]);
+    const cam = camAt(t, [[INI[3], 960, 470, .82], [tIg - .3, 980, 470, .9], [tRo - .4, 1300, 560, 1.1], [FIMC[3] - .3, 1280, 560, 1.06]]);
     cidade(t, cam, 1);
     grafo(t, { luzL: id => (id === "I" ? pisca(t, tIg, tRo) : 0) + (id === "P" ? pisca(t, tPr, tRo) : 0) + (id === "R" ? pisca(t, tRo, tPa + 1) : 0) });
     // o ônibus de viagem chega e parte da rodoviária
@@ -179,14 +182,14 @@ CENAS[3] = { chip: "PONTOS DE REFERÊNCIA",
 /* ================= cena 4 — OS 4 PASSOS: vértices e arestas ================= */
 const PASSOS = [["1", "lugar → vértice"], ["2", "rua → aresta"], ["3", "tempo → peso"], ["4", "achar caminhos"]];
 function passos(t, ks, luz) { PASSOS.forEach(([n, s], i) => { const k = ks[i]; if (k <= 0) return; const z = back(cl(k)), x = 340 + i * 300, l = luz[i]; g.save(); g.translate(x, 120); g.scale(z, z); if (l > 0) brilho(0, 0, 170, l, t);
-  g.fillStyle = l > .5 ? YEL : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-140, -34, 280, 68, 34); g.fill(); g.stroke(); g.fillStyle = "#7c3aed"; g.beginPath(); g.arc(-108, 0, 24, 0, 7); g.fill(); txt(n, -108, 2, 30, 900, "#fff"); txt(s, 18, 2, 25, 800, NAVY); g.restore(); }); }
+  g.fillStyle = l > .5 ? YEL : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-140, -34, 280, 68, 34); g.fill(); g.stroke(); g.fillStyle = "#7c3aed"; g.beginPath(); g.arc(-108, 0, 24, 0, 7); g.fill(); txt(n, -108, 2, 30, 900, "#fff"); txt(s, -72, 2, 24, 800, NAVY, "left"); g.restore(); }); }
 CENAS[4] = { chip: "4 PASSOS",
-  sons() { return [[wt(4, "quatro"), "pop"], [wt(4, "um"), "tique"], [wt(4, "vertice"), "ding"], [wt(4, "dois"), "tique"], [wt(4, "aresta"), "ding"]]; },
+  sons() { return [[wt(4, "quatro"), "pop"], [wt(4, "um"), "tique"], [wt(4, "vertice"), "ding"], [wt(4, "dois"), "tique"], [wt(4, "aresta"), "ding"], [wt(4, "liga"), "pop"], [wt(4, "liga") + .4, "pop"], [wt(4, "liga") + .8, "pop"]]; },
   draw(t) {
     const tQ = wt(4, "quatro"), tU = wt(4, "um"), tLu = wt(4, "lugares"), tV = wt(4, "vertice"), tD = wt(4, "dois"), tLi = wt(4, "liga"), tAr = wt(4, "aresta");
-    const cam = camAt(t, [[INI[4], 960, 540, .86], [tV - .5, 960, 520, .9], [tAr + .4, 960, 540, .86]]);
+    const cam = camAt(t, [[INI[4], 960, 470, .82], [tV - .5, 960, 470, .85], [tAr + .4, 960, 470, .82]]);
     cidade(t, cam, 1 - .6 * seg(t, tV - .2, tV + .6));
-    grafo(t, { vert: id => seg(t, tV - .1 + "EPIMR".indexOf(id) * .12, tV + .4 + "EPIMR".indexOf(id) * .12), luzL: () => pisca(t, tLu, tV + .6), ares: i => seg(t, tAr - .2 + i * .1, tAr + .4 + i * .1), luzA: () => pisca(t, tLi, tAr + .8) });
+    grafo(t, { vert: id => seg(t, tV - .1 + "EPIMR".indexOf(id) * .12, tV + .4 + "EPIMR".indexOf(id) * .12), luzL: () => pisca(t, tLu, tV + .6), ares: i => seg(t, tLi + i * .2, tLi + .5 + i * .2), luzA: i => pisca(t, tLi + i * .2, tAr + .8) });
     tela();
     duda(115, 880, .44, [[INI[4], "explicando"], [tV - .05, "feliz"], [tAr - .05, "animada"]], t);
     passos(t, [0, 1, 2, 3].map(i => seg(t, tQ - .1 + i * .12, tQ + .3 + i * .12)), [pisca(t, tU, tD - .2), pisca(t, tD, FIMC[4]), 0, 0]);
@@ -199,7 +202,7 @@ CENAS[5] = { chip: "4 PASSOS",
   sons() { return [[wt(5, "medir"), "tique"], [wt(5, "peso"), "ding"], [wt(5, "quatro"), "tique"], [wt(5, "caminhos"), "voa"], [wt(5, "curto"), "ding"]]; },
   draw(t) {
     const tTr = wt(5, "tres"), tMe = wt(5, "medir"), tTe = wt(5, "tempo"), tPe = wt(5, "peso"), tQ = wt(5, "quatro"), tCa = wt(5, "caminhos"), tCu = wt(5, "curto");
-    const cam = camAt(t, [[INI[5], 960, 540, .86], [tMe - .3, 560, 520, 1.15], [tPe + .5, 960, 540, .86]]);
+    const cam = camAt(t, [[INI[5], 960, 470, .82], [tMe - .3, 560, 520, 1.15], [tPe + .5, 960, 470, .82]]);
     cidade(t, cam, .4);
     const cam1 = ["E", "P", "I", "R"], ca = i => { const [a, b] = A[i]; return [0, 1, 2].some(j => (cam1[j] === a && cam1[j + 1] === b) || (cam1[j] === b && cam1[j + 1] === a)); };
     grafo(t, { vert: 1, ares: 1, pesos: i => i === 0 ? seg(t, tMe - .1, tMe + .3) : seg(t, tPe - .1 + i * .08, tPe + .3 + i * .08), txtP: () => "?", luzA: i => (i === 0 ? pisca(t, tMe, tPe) : 0) + (ca(i) ? pisca(t, tCa, tCu + 1) : 0), corA: i => ca(i) && t > tCa ? "#fdba74" : "#fff" });
@@ -218,11 +221,11 @@ CENAS[6] = { chip: "OS PESOS",
   sons() { const s = [[wt(6, "mentirinha"), "carimbo"], [wt(6, "pensar"), "ding"]]; NUMS.forEach(n => s.push([wt(6, n), "pop"])); return s; },
   draw(t) {
     const tMe = wt(6, "mentirinha"), tPn = wt(6, "pensar"), tN = NUMS.map(n => wt(6, n));
-    const cam = camAt(t, [[INI[6], 960, 540, .88], [tN[0] - .6, 960, 520, .9], [FIMC[6] - .4, 960, 540, .86]]);
+    const cam = camAt(t, [[INI[6], 960, 470, .82], [tN[0] - .6, 960, 470, .84], [FIMC[6] - .4, 960, 470, .82]]);
     cidade(t, cam, .4);
     grafo(t, { vert: 1, ares: 1, pesos: i => seg(t, tN[i] - .15, tN[i] + .2), luzA: i => pisca(t, tN[i] - .9, tN[i] + .5), corA: i => t > tN[i] - .9 && t < tN[i] + .6 ? "#fde68a" : "#fff" });
     // carimbo "de mentirinha"
-    const kc = seg(t, tMe - .15, tMe + .1) * (1 - seg(t, tN[0] - .8, tN[0] - .4)); if (kc > 0) { const z = 1 + 1.2 * (1 - eout(kc)); g.save(); g.translate(960, 470); g.rotate(-.12); g.scale(z, z); g.globalAlpha *= cl(kc * 2); g.strokeStyle = "#dc2626"; g.lineWidth = 12; rr(-360, -70, 720, 140, 20); g.stroke(); txt("DE MENTIRINHA", 0, 4, 76, 900, "#dc2626"); g.restore(); }
+    const kc = seg(t, tMe - .15, tMe + .1) * (1 - seg(t, tN[0] - .8, tN[0] - .4)); if (kc > 0) { const z = 1 + 1.2 * (1 - eout(kc)); g.save(); g.translate(1230, 790); g.rotate(-.14); g.scale(z, z); g.globalAlpha *= cl(kc * 2); g.fillStyle = "rgba(255,255,255,.85)"; rr(-280, -90, 560, 180, 20); g.fill(); g.strokeStyle = "#dc2626"; g.lineWidth = 12; g.stroke(); txt("DE", 0, -40, 50, 900, "#dc2626"); txt("MENTIRINHA", 0, 30, 70, 900, "#dc2626"); g.restore(); }
     tela();
     duda(115, 880, .44, [[INI[6], "feliz"], [tMe - .05, "explicando"], [tN[0] - .05, "foco"], [tN[5] + .2, "orgulhosa"]], t);
     pilula("o importante é o jeito de pensar", 960, 150, seg(t, tPn - .05, tPn + .3) * (1 - seg(t, tN[0] - .3, tN[0])), YEL, 38);
@@ -237,7 +240,7 @@ CENAS[7] = { chip: "COMPARAR CAMINHOS",
   sons() { return [[wt(7, "comparar"), "whoosh"], [wt(7, "Escola", 1), "click"], [wt(7, "Praca"), "voa"], [wt(7, "Mercado"), "voa"], [wt(7, "Rodoviaria", 1), "voa"], [wt(7, "quinze"), "ding"]]; },
   draw(t) {
     const tCo = wt(7, "comparar"), tE = wt(7, "Escola", 1), tP = wt(7, "Praca"), tM = wt(7, "Mercado"), tR = wt(7, "Rodoviaria", 1), tS = wt(7, "Seis"), tQ = wt(7, "quatro"), tC = wt(7, "cinco"), tQz = wt(7, "quinze");
-    const cam = camAt(t, [[INI[7], 960, 540, .86], [tE - .3, 900, 560, .9], [tQz - .3, 960, 540, .86]]);
+    const cam = camAt(t, [[INI[7], 960, 470, .82], [tE - .3, 940, 480, .84], [tQz - .3, 960, 470, .82]]);
     cidade(t, cam, .4);
     const C1 = ["E", "P", "M", "R"], ts = [tE, tP, tM, tR];
     grafo(t, { vert: 1, ares: 1, pesos: 1, corA: i => TRECHO(C1, i) >= 0 && t > ts[TRECHO(C1, i)] + .1 ? "#fb923c" : "#fff",
@@ -245,24 +248,24 @@ CENAS[7] = { chip: "COMPARAR CAMINHOS",
     carrinho(t, C1, ts, "#f97316");
     tela();
     caio(115, 880, .44, [[INI[7], "curiosa"], [tE - .05, "foco"], [tQz - .05, "surpresa"]], t);
-    textoNaFala(t, [["6", tS], ["+ 4", tQ], ["+ 5", tC], ["= 15 min", tQz]], 700, 150, 70);
+    contaNaFala(t, [["6", tS], ["+", tQ], ["4", tQ], ["+", tC], ["5", tC], ["=", tQz], ["15 min", tQz]], 150, "#fdba74");
   } };
 
 /* ================= cena 8 — 2º CAMINHO: 14 minutos, o mais curto ================= */
-CENAS[8] = { chip: "O MAIS CURTO",
+CENAS[8] = { chip: "OUTRO CAMINHO",
   sons() { return [[wt(8, "Escola"), "click"], [wt(8, "Mercado"), "voa"], [wt(8, "Rodoviaria"), "voa"], [wt(8, "quatorze"), "ding"], [wt(8, "curto"), "festa"]]; },
   draw(t) {
     const tE = wt(8, "Escola"), tM = wt(8, "Mercado"), tR = wt(8, "Rodoviaria"), tN = wt(8, "Nove"), tC = wt(8, "cinco"), tQ = wt(8, "quatorze"), tCu = wt(8, "curto");
-    const cam = camAt(t, [[INI[8], 960, 540, .86], [tCu - .3, 960, 540, .86]]);
+    const cam = camAt(t, [[INI[8], 960, 470, .82], [tCu - .3, 960, 470, .82]]);
     cidade(t, cam, .4);
     const C2 = ["E", "M", "R"];
     grafo(t, { vert: 1, ares: 1, pesos: 1, corA: i => TRECHO(C2, i) >= 0 && t > [tE, tM][TRECHO(C2, i)] + .1 ? "#4ade80" : "#fff", corP: i => NO_CAM(C2, i) ? "#bbf7d0" : "#fff", luzA: i => NO_CAM(C2, i) ? pisca(t, tCu, tCu + 2) : 0 });
     carrinho(t, C2, [tE, tM, tR], "#22c55e");
     tela();
     duda(115, 880, .44, [[INI[8], "foco"], [tQ - .05, "surpresa"], [tCu - .05, "orgulhosa"]], t);
-    pilula("15 min", 380, 150, 1, "#fed7aa", 34, "#9a3412"); const kx = seg(t, tQ, tQ + .3); if (kx > 0) { g.save(); g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(320, 150); g.lineTo(320 + 120 * kx, 150); g.stroke(); g.restore(); }
-    textoNaFala(t, [["9", tN], ["+ 5", tC], ["= 14 min", tQ]], 860, 150, 70);
-    holofote(1080, 150, 220, seg(t, tQ - .05, tQ + .3) * (1 - seg(t, tCu + 1, tCu + 1.4)) * .4);
+    pilula("antes: 15 min", 300, 250, 1, "#fed7aa", 30, "#9a3412"); const kx = seg(t, tQ, tQ + .3); if (kx > 0) { g.save(); g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(190, 250); g.lineTo(190 + 220 * kx, 250); g.stroke(); g.restore(); }
+    contaNaFala(t, [["9", tN], ["+", tC], ["5", tC], ["=", tQ], ["14 min", tQ]], 150, "#86efac");
+    holofote(960, 150, 300, seg(t, tQ - .05, tQ + .3) * (1 - seg(t, tCu + 1, tCu + 1.4)) * .4);
     const kt = seg(t, tCu - .1, tCu + .3); if (kt > 0) { g.save(); g.translate(1520, 840); g.scale(back(kt), back(kt)); pilula("🏆 O MAIS CURTO!", 0, 0, 1, YEL, 44); g.restore(); }
     confete(t, tCu, 930, 600);
   } };
@@ -272,7 +275,7 @@ CENAS[9] = { chip: "MISSÃO CUMPRIDA",
   sons() { return [[INI[9] + .1, "whoosh"], [wt(9, "Mercado"), "pop"], [wt(9, "chegou"), "ding"], [wt(9, "grafo"), "pop"], [wt(9, "cumprida"), "festa"]]; },
   draw(t) {
     const tVo = wt(9, "voltou"), tMe = wt(9, "Mercado"), tQ = wt(9, "quatorze"), tCh = wt(9, "chegou"), tGr = wt(9, "grafo"), tCu = wt(9, "cumprida");
-    const kw = seg(t, tQ + .4, tCh + .3), xv = lerp(1150, 1640, eio(kw));
+    const kw = seg(t, tQ + .4, tCh + .3), xv = lerp(1150, 1420, eio(kw));
     const cam = camAt(t, [[INI[9], 1000, 520, 1.12], [tQ + .3, 1150, 520, 1.05], [tCh + .2, 1300, 520, 1.05], [tGr - .3, 960, 540, 1]]);
     ruaFrente(t, cam);
     placa(1720, 560, "🚌 RODOVIÁRIA", 1, t);
@@ -282,7 +285,7 @@ CENAS[9] = { chip: "MISSÃO CUMPRIDA",
     // o papel com o grafo na mão do Caio
     cartaoBranco(980, 330, 300, 200, seg(t, tVo - .1, tVo + .3) * (1 - seg(t, tCh - .3, tCh)), -.05, () => { g.save(); g.scale(.17, .17); g.translate(-960, -500); A.forEach(([a, b], i) => aresta(a, b, 1, NO_CAM(["E", "M", "R"], i) ? "#4ade80" : "#e2e8f0", 0, t)); Object.keys(V).forEach(id => { g.fillStyle = "#fde047"; g.strokeStyle = NAVY; g.lineWidth = 14; g.beginPath(); g.arc(V[id][0], V[id][1], 50, 0, 7); g.fill(); g.stroke(); }); g.restore(); });
     balao("vá pelo Mercado: 14 minutos!", 820, 200, seg(t, tMe - .1, tMe + .2) * (1 - seg(t, tCh - .3, tCh)), 1);
-    visto(1720, 380, 54, seg(t, tCh, tCh + .3));
+    visto(1420, 360, 54, seg(t, tCh, tCh + .3));
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 200, seg(t, tCu, tCu + .4), 70); confete(t, tCu, 960, 240);
   } };
@@ -301,7 +304,7 @@ CENAS[10] = { chip: "ONDE EU USO ISSO?",
     cartaoBranco(960, 470, 440, 520, seg(t, tMo - .1, tMo + .4), .02, () => { txt("🏍️ mototáxi e entregador", 0, -200, 28, 900, NAVY); miniGrafo(t, seg(t, tEn, tEn + .3), "#4ade80", "🏍️"); pilula("o mais rápido", 0, 170, seg(t, tRa - .05, tRa + .3), YEL, 28); });
     cartaoBranco(1440, 470, 440, 520, seg(t, tPf - .1, tPf + .4), -.02, () => { txt("🚌 ônibus escolar", 0, -200, 30, 900, NAVY); miniGrafo(t, seg(t, tOn, tOn + .3), "#93c5fd", "🚌"); txt("rotas da prefeitura", 0, 170, 28, 800, "#475569"); });
     tela();
-    virado(1830, () => caio(1830, 900, .4, [[INI[10], "animada"], [tMo - .05, "surpresa"], [tOn - .05, "feliz"]], t)); palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[10] + .1, INI[10] + .5) * (1 - seg(t, tVi - .4, tVi)), 76);
+    virado(1830, () => caio(1830, 900, .4, [[INI[10], "animada"], [tMo - .05, "surpresa"], [tOn - .05, "feliz"]], t)); palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[10] + .1, INI[10] + .5) * (1 - seg(t, tVi - .4, tVi)), 100);
   } };
 
 /* ================= cena 11 — CARTÃO FINAL ================= */
