@@ -15,18 +15,11 @@ Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativ
 REGRAS
 1. O que está entre colchetes é a emoção do trecho: use, mas NÃO leia.
 2. Leia exatamente o texto, sem trocar, tirar ou acrescentar palavras.
-3. Faça 1 segundo de pausa entre um parágrafo e outro. Antes de "Onde eu uso isso?", faça 2 segundos.
-4. Não coloque música nem efeitos: só a voz.
+3. As palavras em inglês já estão escritas do jeito que se fala (máus, ênter, békspeis, dilít, chíft, képs lók, ált gê érre, désktop): leia exatamente como está escrito, nunca soletre.
+4. Faça 1 segundo de pausa entre um parágrafo e outro. Antes de "Onde eu uso isso?", faça 2 segundos.
+5. Não coloque música nem efeitos: só a voz.
 
-PRONÚNCIA (palavras em inglês, com pronúncia de inglês)
-- mouse: MÁUS
-- Enter: ÊN-ter
-- Backspace: BÉK-spêis
-- Delete: di-LÍT
-- Shift: CHÍFT
-- Caps Lock: KÉPS LÓK
-- AltGr: ÁLT-GÊ-ÉRRE
-- desktop: DÉSK-tóp
+PRONÚNCIA
 - Lara: LÁ-ra · Kauã: kau-Ã
 
 TEXTO
