@@ -167,7 +167,7 @@ CENAS[3] = { chip: "PONTOS DE REFERÊNCIA",
   sons() { return [[wt(3, "referencia"), "ding"], [wt(3, "igreja"), "sino"], [wt(3, "praca"), "pop"], [wt(3, "rodoviaria"), "whoosh"], [wt(3, "chegam"), "voa"], [wt(3, "partem"), "voa"]]; },
   draw(t) {
     const tRf = wt(3, "referencia"), tIg = wt(3, "igreja"), tPr = wt(3, "praca"), tRo = wt(3, "rodoviaria"), tOn = wt(3, "onibus"), tCh = wt(3, "chegam"), tPa = wt(3, "partem");
-    const cam = camAt(t, [[INI[3], 960, 470, .82], [tIg - .3, 980, 470, .9], [tRo - .4, 1300, 560, 1.1], [FIMC[3] - .3, 1280, 560, 1.06]]);
+    const cam = camAt(t, [[INI[3], 960, 470, .82], [tIg - .3, 980, 470, .9], [tRo - .4, 1300, 500, 1], [FIMC[3] - .3, 1280, 500, .98]]);
     cidade(t, cam, 1);
     grafo(t, { luzL: id => (id === "I" ? pisca(t, tIg, tRo) : 0) + (id === "P" ? pisca(t, tPr, tRo) : 0) + (id === "R" ? pisca(t, tRo, tPa + 1) : 0) });
     // o ônibus de viagem chega e parte da rodoviária
@@ -225,7 +225,7 @@ CENAS[6] = { chip: "OS PESOS",
     cidade(t, cam, .4);
     grafo(t, { vert: 1, ares: 1, pesos: i => seg(t, tN[i] - .15, tN[i] + .2), luzA: i => pisca(t, tN[i] - .9, tN[i] + .5), corA: i => t > tN[i] - .9 && t < tN[i] + .6 ? "#fde68a" : "#fff" });
     // carimbo "de mentirinha"
-    const kc = seg(t, tMe - .15, tMe + .1) * (1 - seg(t, tN[0] - .8, tN[0] - .4)); if (kc > 0) { const z = 1 + 1.2 * (1 - eout(kc)); g.save(); g.translate(1230, 790); g.rotate(-.14); g.scale(z, z); g.globalAlpha *= cl(kc * 2); g.fillStyle = "rgba(255,255,255,.85)"; rr(-280, -90, 560, 180, 20); g.fill(); g.strokeStyle = "#dc2626"; g.lineWidth = 12; g.stroke(); txt("DE", 0, -40, 50, 900, "#dc2626"); txt("MENTIRINHA", 0, 30, 70, 900, "#dc2626"); g.restore(); }
+    const kc = seg(t, tMe - .15, tMe + .1) * (1 - seg(t, tN[0] - .8, tN[0] - .4)); if (kc > 0) { const z = 1 + 1.2 * (1 - eout(kc)); g.save(); g.translate(300, 170); g.rotate(-.1); g.scale(z, z); g.globalAlpha *= cl(kc * 2); g.fillStyle = "rgba(255,255,255,.85)"; rr(-280, -90, 560, 180, 20); g.fill(); g.strokeStyle = "#dc2626"; g.lineWidth = 12; g.stroke(); txt("DE", 0, -40, 50, 900, "#dc2626"); txt("MENTIRINHA", 0, 30, 70, 900, "#dc2626"); g.restore(); }
     tela();
     duda(115, 880, .44, [[INI[6], "feliz"], [tMe - .05, "explicando"], [tN[0] - .05, "foco"], [tN[5] + .2, "orgulhosa"]], t);
     pilula("o importante é o jeito de pensar", 960, 150, seg(t, tPn - .05, tPn + .3) * (1 - seg(t, tN[0] - .3, tN[0])), YEL, 38);
