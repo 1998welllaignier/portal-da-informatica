@@ -154,7 +154,7 @@ function cidade(t, kSobe, extra) {
   obj.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
 }
 const ZONA_HUD = { x1: 640, x2: 1280, y1: 80, y2: 280 };
-function rotulo(p, k) { const m = g.getTransform(), sx = m.a * p.lab[0] + m.e, sy = m.d * p.lab[1] + m.f; g.font = `800 34px ${F}`; const hw = (g.measureText(p.nome).width + 76) / 2 * m.a; const kz = zonaLivre(sx, sy, hw, 40 * m.a, window.HUD_ON ? [ZONA_HUD] : null); if (k <= 0 || kz <= .02) return; g.save(); g.globalAlpha = kz; adesivo(fora => { g.font = `800 34px ${F}`; const w = g.measureText(p.nome).width + 50; rr(-w / 2, -32, w, 64, 32); if (fora) return g.stroke(); g.fillStyle = p.lcor; g.fill(); txt(p.nome, 0, 2, 34, 800, "#fff"); }, p.lab[0], p.lab[1], 1, 0, k);  g.restore(); }
+function rotulo(p, k, ativo) { /* ativo: o rótulo da estação da cena (não some por causa dos cartõezinhos do alto) */ const m = g.getTransform(), sx = m.a * p.lab[0] + m.e, sy = m.d * p.lab[1] + m.f; g.font = `800 34px ${F}`; const hw = (g.measureText(p.nome).width + 76) / 2 * m.a; const kz = zonaLivre(sx, sy, hw, 40 * m.a, window.HUD_ON && !ativo ? [ZONA_HUD] : null); if (k <= 0 || kz <= .02) return; g.save(); g.globalAlpha = kz; adesivo(fora => { g.font = `800 34px ${F}`; const w = g.measureText(p.nome).width + 50; rr(-w / 2, -32, w, 64, 32); if (fora) return g.stroke(); g.fillStyle = p.lcor; g.fill(); txt(p.nome, 0, 2, 34, 800, "#fff"); }, p.lab[0], p.lab[1], 1, 0, k);  g.restore(); }
 
 /* adesivos de "todo computador" */
 function celularDes(fora) { rr(-70, -120, 140, 240, 26); if (fora) return g.stroke(); g.fillStyle = NAVY; g.fill(); g.fillStyle = "#60a5fa"; rr(-56, -100, 112, 184, 12); g.fill();
