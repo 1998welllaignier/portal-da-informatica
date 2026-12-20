@@ -144,9 +144,9 @@ CENAS[1] = { chip: "A JANELA SUMIU!",
 
 /* ================= cena 2 — MOUSE e TECLADO ================= */
 CENAS[2] = { chip: "AS FERRAMENTAS",
-  sons() { return [[wt(2, "mouse"), "pop"], [wt(2, "teclado"), "pop"], [wt(2, "rato"), "ding"], [wt(2, "rabinho"), "voa"], [wt(2, "move"), "whoosh"], [wt(2, "ponteiro"), "ding"]]; },
+  sons() { return [[wt(2, "maus"), "pop"], [wt(2, "teclado"), "pop"], [wt(2, "rato"), "ding"], [wt(2, "rabinho"), "voa"], [wt(2, "move"), "whoosh"], [wt(2, "ponteiro"), "ding"]]; },
   draw(t) {
-    const tMo = wt(2, "mouse"), tTe = wt(2, "teclado"), tM2 = wt(2, "mouse", 1), tRa = wt(2, "rato"), tRb = wt(2, "rabinho"), tMv = wt(2, "move"), tSe = wt(2, "setinha"), tPo = wt(2, "ponteiro");
+    const tMo = wt(2, "maus"), tTe = wt(2, "teclado"), tM2 = wt(2, "maus", 1), tRa = wt(2, "rato"), tRb = wt(2, "rabinho"), tMv = wt(2, "move"), tSe = wt(2, "setinha"), tPo = wt(2, "ponteiro");
     const cam = camAt(t, [[INI[2], 960, 540, 1], [tRa - .3, 900, 540, 1.02], [tMv - .3, 960, 540, 1]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     const mvx = Math.sin(seg(t, tMv, FIMC[2]) * Math.PI * 3) * 70;
@@ -205,9 +205,9 @@ CENAS[4] = { chip: "ARRASTAR E ROLAR",
 
 /* ================= cena 5 — TECLADO: Enter, espaço, Backspace, Delete ================= */
 CENAS[5] = { chip: "O TECLADO",
-  sons() { return [[wt(5, "Enter"), "click"], [wt(5, "barra"), "click"], [wt(5, "Backspace"), "click"], [wt(5, "apaga"), "sumiu"], [wt(5, "pisca"), "tique"], [wt(5, "Delete"), "click"], [wt(5, "depois"), "sumiu"]]; },
+  sons() { return [[wt(5, "Enter"), "click"], [wt(5, "barra"), "click"], [wt(5, "Bekspeis"), "click"], [wt(5, "apaga"), "sumiu"], [wt(5, "pisca"), "tique"], [wt(5, "dilit"), "click"], [wt(5, "depois"), "sumiu"]]; },
   draw(t) {
-    const tEn = wt(5, "Enter"), tLi = wt(5, "linha"), tBa = wt(5, "barra"), tSe = wt(5, "separa"), tBk = wt(5, "Backspace"), tAp = wt(5, "apaga"), tCu = wt(5, "cursor"), tPi = wt(5, "pisca"), tDe = wt(5, "Delete"), tDp = wt(5, "depois");
+    const tEn = wt(5, "Enter"), tLi = wt(5, "linha"), tBa = wt(5, "barra"), tSe = wt(5, "separa"), tBk = wt(5, "Bekspeis"), tAp = wt(5, "apaga"), tCu = wt(5, "cursor"), tPi = wt(5, "pisca"), tDe = wt(5, "dilit"), tDp = wt(5, "depois");
     const cam = camAt(t, [[INI[5], 960, 540, 1], [FIMC[5], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     // o texto muda conforme cada tecla
@@ -232,9 +232,9 @@ CENAS[5] = { chip: "O TECLADO",
 
 /* ================= cena 6 — Shift, Caps Lock, AltGr, setas ================= */
 CENAS[6] = { chip: "O TECLADO",
-  sons() { return [[wt(6, "Shift"), "click"], [wt(6, "maiuscula"), "pop"], [wt(6, "Caps"), "click"], [wt(6, "desliga"), "click"], [wt(6, "AltGr"), "click"], [wt(6, "desenho"), "pop"], [wt(6, "setas"), "click"]]; },
+  sons() { return [[wt(6, "Chift"), "click"], [wt(6, "maiuscula"), "pop"], [wt(6, "Keps"), "click"], [wt(6, "desliga"), "click"], [wt(6, "alt"), "click"], [wt(6, "desenho"), "pop"], [wt(6, "setas"), "click"]]; },
   draw(t) {
-    const tSh = wt(6, "Shift"), tTr = wt(6, "trocar"), tMa = wt(6, "maiuscula"), tCa = wt(6, "Caps"), tLi = wt(6, "liga"), tDe = wt(6, "desliga"), tAl = wt(6, "AltGr"), tDs = wt(6, "desenho"), tSe = wt(6, "setas"), tMo = wt(6, "movem");
+    const tSh = wt(6, "Chift"), tTr = wt(6, "trocar"), tMa = wt(6, "maiuscula"), tCa = wt(6, "Keps"), tLi = wt(6, "liga"), tDe = wt(6, "desliga"), tAl = wt(6, "alt"), tDs = wt(6, "desenho"), tSe = wt(6, "setas"), tMo = wt(6, "movem");
     const cam = camAt(t, [[INI[6], 960, 540, 1], [FIMC[6], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     const led = t > tLi - .1 && t < tDe ? 1 : 0;
