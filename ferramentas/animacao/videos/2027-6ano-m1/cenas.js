@@ -184,7 +184,7 @@ CENAS[3] = { chip: "OS CLIQUES",
 
 /* ================= cena 4 — ARRASTAR e ROLAR ================= */
 CENAS[4] = { chip: "ARRASTAR E ROLAR",
-  sons() { return [[wt(4, "Segurando"), "click"], [wt(4, "arrasta"), "whoosh"], [wt(4, "girando"), "tique"], [wt(4, "rola"), "zum"]]; },
+  sons() { return [[wt(4, "Segurando"), "click"], [wt(4, "arrasta"), "whoosh"], [wt(4, "girando"), "tique"], [wt(4, "rola"), "zum"], [wt(4, "escrol"), "ding"]]; },
   draw(t) {
     const tSg = wt(4, "Segurando"), tAr = wt(4, "arrasta"), tLu = wt(4, "lugar"), tGi = wt(4, "girando"), tRo = wt(4, "rola"), tCi = wt(4, "cima"), tBa = wt(4, "baixo");
     const cam = camAt(t, [[INI[4], 960, 540, .98], [FIMC[4], 960, 540, 1]]);
@@ -200,7 +200,9 @@ CENAS[4] = { chip: "ARRASTAR E ROLAR",
     });
     tela();
     pilula("segure e mova = arrastar", 960, 150, seg(t, tAr - .05, tAr + .3) * (1 - seg(t, tGi - .3, tGi - .1)), YEL, 40);
-    pilula(t < tBa - .2 ? "gire a rodinha = rolar ▲" : "gire a rodinha = rolar ▼", 960, 150, seg(t, tRo - .05, tRo + .3), YEL, 40);
+    const tSc = wt(4, "escrol");
+    pilula(t < tBa - .2 ? "gire a rodinha = rolar ▲" : "gire a rodinha = rolar ▼", 960, 150, seg(t, tRo - .05, tRo + .3) * (1 - seg(t, tSc - .4, tSc - .1)), YEL, 40);
+    termoIngles("scroll", "rolar", "a rodinha do meio do mouse", 960, 220, seg(t, tSc - .1, tSc + .4));
   } };
 
 /* ================= cena 5 — TECLADO: Enter, espaço, Backspace, Delete ================= */
