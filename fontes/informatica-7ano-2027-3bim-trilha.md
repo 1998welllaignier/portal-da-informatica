@@ -125,7 +125,7 @@ Senha forte é **comprida** e **misturada**. Duas etapas = senha + **mais uma pr
 | 🔑 Pede senha ou código | “Mande o código do SMS” |
 | 💸 Pede dinheiro | “Me manda um Pix” |
 
-**Caiu num golpe?** Pare de responder e **conte para um adulto**.
+**Caiu num golpe?** Pare de responder, tire **print** da conversa e **conte para um adulto**.
 ### 📖 O que significa?
 - **Golpe**: enganar alguém para tirar vantagem.
 - **Phishing**: golpe com mensagem ou site falso.

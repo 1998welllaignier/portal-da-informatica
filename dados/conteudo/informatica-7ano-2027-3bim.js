@@ -614,7 +614,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Caí num golpe, e agora?</strong> Pare de responder, troque a senha, ative as duas etapas e <strong>conte para um adulto de confiança</strong>. Avise os seus contatos para não caírem também."
+     "h": "<strong>Caí num golpe, e agora?</strong> Faça nesta ordem: 1) pare de responder e <strong>guarde as provas</strong> (tire um <strong>print</strong>, a foto da tela, da conversa); 2) <strong>conte para um adulto de confiança</strong>; 3) troque a senha; 4) ative as duas etapas; 5) avise os seus contatos para não caírem também."
     }
    ],
    "termos": [
@@ -666,7 +666,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     "Erros de português podem ser um sinal de golpe."
    ],
    "resumo": {
-    "texto": "**Phishing** é o golpe da isca falsa. Sinais: **pressa**, **prêmio fácil**, pedido de **senha, código ou dinheiro**, **erros** e endereço estranho. Caiu num golpe? **Pare de responder**, **troque a senha**, ative as **duas etapas** e **conte para um adulto**.",
+    "texto": "**Phishing** é o golpe da isca falsa. Sinais: **pressa**, **prêmio fácil**, pedido de **senha, código ou dinheiro**, **erros** e endereço estranho. Caiu num golpe? **Pare de responder e tire print**, **conte para um adulto**, **troque a senha**, ative as **duas etapas** e avise os contatos.",
     "chaves": [
      "golpe",
      "phishing",

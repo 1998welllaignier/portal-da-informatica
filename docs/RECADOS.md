@@ -14,6 +14,7 @@ Regra do professor (30/11/2026): as conversas do Claude se falam **por aqui**, n
     - eixos BNCC na coluna Tema das apostilas de 2027 (118 missões);
     - "Feira" → "Mercado" nos exemplos de Curionópolis do 7º 2º bim (a cidade real tem Mercado Municipal, não feira);
     - nova ordem de "Se cair num golpe" no 9º 2º bim, decisão do professor: parar e tirar print → avisar adulto → trocar senha → duas etapas → avisar contatos.
+    - [20/12, madrugada] a mesma ordem nova do golpe no **7º 3º bim** (apostila, trilha, 2 atividades de ordenar, VIDA e roteiro), decisão do professor. `verificar_modelo.js`: 7º 2027 3º bim e trilha com 0 erro, 0 aviso.
 
     Todos mexem só em `fontes/` e `dados/`.
   - **(1) 🔐** ✅ Campo `min` por atividade, com padrão 8 (o 2026 continua igual). Põe `min: 12` em:

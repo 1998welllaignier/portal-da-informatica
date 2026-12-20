@@ -200,8 +200,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
           { t: "“Você ganhou uma bicicleta! Pague só o frete.”", c: "R" }, { t: "“Moedas do jogo de graça: entre com a sua senha.”", c: "M" }],
         explicacao: "Conta bloqueada = link falso; número novo = falso parente; ganhou = prêmio falso; moedas = moedas grátis." },
       { tipo: "ordenar", titulo: "Caí num golpe: o que fazer, em ordem?",
-        itens: ["Parar de responder", "Trocar a senha", "Ativar as duas etapas", "Contar para um adulto de confiança", "Avisar os contatos"],
-        explicacao: "Parar → trocar a senha → duas etapas → contar a um adulto → avisar os contatos." }
+        itens: ["Parar de responder e tirar print", "Contar para um adulto de confiança", "Trocar a senha", "Ativar as duas etapas", "Avisar os contatos"],
+        explicacao: "Parar e tirar print → contar a um adulto → trocar a senha → duas etapas → avisar os contatos." }
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Caixa de entrada: golpe ou normal?",
@@ -604,14 +604,14 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         ["A reunião de pais é sexta, às 19h", "O", "Não pede nada.", "Escola"]],
       "Nenhuma isca te pegou! 🎣", "Phishing usa iscas: mensagens e sites falsos. Os sinais denunciam o golpe."),
     VIDA(
-      ["Caí num golpe. Qual é o primeiro passo?", ["Parar de responder", "Mandar mais dinheiro", "Apagar o celular"], "Pare de responder, troque a senha, ative as duas etapas, conte a um adulto e avise os contatos."],
+      ["Caí num golpe. Qual é o primeiro passo?", ["Parar de responder", "Mandar mais dinheiro", "Apagar o celular"], "Pare de responder e tire print, conte a um adulto, troque a senha, ative as duas etapas e avise os contatos."],
       ["Por que o golpe se chama <b>phishing</b>?", ["Parece fishing, pescaria: usa uma isca", "É o nome de um jogo", "É o nome do golpista"], "Parecido com <b>fishing</b>, pescaria: a mensagem falsa é a isca."],
       ["“Promossão” escrito assim é…", ["Um sinal de golpe (erro de português)", "Normal em promoções", "Um código"], "Erros de português são <b>sinal de golpe</b>."])
   ];
   mais("m4", "desafio",
     rota("🆘 Caí num golpe: e agora?", "Coloque <b>na ordem</b> o que fazer.",
-      [["🛑", "Parar de responder ao golpista"], ["🔑", "Trocar a senha"], ["📱", "Ativar as duas etapas"], ["🧑‍🏫", "Contar para um adulto de confiança"], ["📢", "Avisar os contatos para não caírem também"]],
-      "Agiu certinho! 🆘", "Parar, trocar a senha, ativar as duas etapas, contar a um adulto e avisar os contatos."));
+      [["🛑", "Parar de responder e tirar print da conversa"], ["🧑‍🏫", "Contar para um adulto de confiança"], ["🔑", "Trocar a senha"], ["📱", "Ativar as duas etapas"], ["📢", "Avisar os contatos para não caírem também"]],
+      "Agiu certinho! 🆘", "Parar e tirar print, contar a um adulto, trocar a senha, ativar as duas etapas e avisar os contatos."));
   mais("m4", "turbo",
     sin("🚩 Marque os sinais de golpe", "Marque só os <b>sinais de golpe</b>.",
       ["“Só hoje!”, “Em 1 hora!”", "Algo caro de graça", "“Mande o código que chegou por SMS”", "Endereço estranho, como banc0-oficial.xyz"],

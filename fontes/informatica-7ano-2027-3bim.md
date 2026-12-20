@@ -210,7 +210,7 @@ Senha forte é **comprida**, **misturada** e sem nada **pessoal**; a **frase-sen
 | 💸 Pede **dinheiro** | “Me empresta, depois te pago” |
 | ✍️ **Erros** de português ou endereço estranho | “Promossão”, “banc0-oficial.xyz” |
 
-**Caí num golpe, e agora?** Pare de responder, troque a senha, ative as duas etapas e **conte para um adulto de confiança**. Avise os seus contatos para não caírem também.
+**Caí num golpe, e agora?** Faça nesta ordem: 1) pare de responder e **guarde as provas** (tire um **print**, a foto da tela, da conversa); 2) **conte para um adulto de confiança**; 3) troque a senha; 4) ative as duas etapas; 5) avise os seus contatos para não caírem também.
 ### 📖 O que significa?
 - **Golpe**: enganar alguém para tirar vantagem, como dinheiro ou dados.
 - **Phishing**: golpe com mensagem ou site falso que serve de isca.
@@ -234,7 +234,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Se cair num golpe, é bom contar para um adulto de confiança.
 5. ( ) Erros de português podem ser um sinal de golpe.
 ### 🧠 Resumo da Aula
-**Phishing** é o golpe da isca falsa. Sinais: **pressa**, **prêmio fácil**, pedido de **senha, código ou dinheiro**, **erros** e endereço estranho. Caiu num golpe? **Pare de responder**, **troque a senha**, ative as **duas etapas** e **conte para um adulto**.
+**Phishing** é o golpe da isca falsa. Sinais: **pressa**, **prêmio fácil**, pedido de **senha, código ou dinheiro**, **erros** e endereço estranho. Caiu num golpe? **Pare de responder e tire print**, **conte para um adulto**, **troque a senha**, ative as **duas etapas** e avise os contatos.
 **Palavras-chave:** golpe · phishing · isca · golpista · perfil falso
 
 ## 💬 Missão 5 – Empatia na rede

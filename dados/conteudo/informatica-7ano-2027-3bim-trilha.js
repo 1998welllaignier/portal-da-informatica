@@ -417,7 +417,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Caiu num golpe?</strong> Pare de responder e <strong>conte para um adulto</strong>."
+     "h": "<strong>Caiu num golpe?</strong> Pare de responder, tire <strong>print</strong> da conversa e <strong>conte para um adulto</strong>."
     }
    ],
    "termos": [

@@ -111,7 +111,7 @@
       ],
       perguntas: [
         { p: "Como saber se o parente trocou mesmo de número?", r: "Ligar para o número antigo ou perguntar algo que só ele sabe." },
-        { p: "E se eu já cliquei no link?", r: "Não digite nada, feche a página, troque a senha e conte para um adulto." }
+        { p: "E se eu já cliquei no link?", r: "Não digite nada, feche a página, conte para um adulto e troque a senha." }
       ],
       curiosidade: "Golpistas costumam usar datas especiais, como Black Friday e Dia das Crianças, para mandar mais iscas."
     },
