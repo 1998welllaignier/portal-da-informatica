@@ -536,3 +536,7 @@ html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab, html.vn body:
 html.vn body:not(.modo-placar) .painel-prof .pp-hoje { background: #fff7e0 !important; border: 2px solid #f59e0b !important; border-radius: 16px !important; }
 html.vn body:not(.modo-placar) .painel-prof h2 { color: #14213d !important; }
 html.vn body:not(.modo-placar) .painel-prof .pp-status .pp-st-cab button { color: #14213d !important; }
+/* blocos do aluno (boletim, estudo em casa, história, explorador, área do professor…): faixa de cor no topo, como no painel */
+html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel { border: 0 !important; padding-top: 24px !important; box-shadow: inset 0 7px 0 var(--pc, #0d9488), 0 2px 0 rgba(15,27,51,.1), 0 16px 30px -18px rgba(15,27,51,.55) !important; }
+html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel:nth-of-type(3n+2) { --pc: #7c5cf0; }
+html.vn body:not(.modo-placar) .tela:not(.painel-prof):not(.es-lobby) > .painel:nth-of-type(3n) { --pc: #e8553f; }
