@@ -262,10 +262,11 @@ function iniciarVideo(CENAS) {
   /* 🔤 TRAVA DA FONTE (20/12/2026): a Poppins vem da pasta fontes/ do próprio repositório (não depende da máquina).
      Sem ela, a legenda sai com buracos entre as palavras e o nome sai da caixa do selo. O verificador reprova se
      window.__fonteOk ou window.__seloOk forem falsos. */
+  if (typeof FontFace === "undefined") return; // fora do navegador (sons.js só lista os sons): não desenha nada
   const FACES = [["400", "Regular"], ["500", "Medium"], ["600", "SemiBold"], ["700", "Bold"], ["800", "ExtraBold"], ["900", "Black"]]
     .map(([w, n]) => { const f = new FontFace("Poppins", `url(../../fontes/Poppins-${n}.ttf)`, { weight: w }); document.fonts.add(f); return f; });
   Promise.all(FACES.map(f => f.load().catch(() => null))).then(() => {
-    window.__fonteOk = FACES.every(f => f.status === "loaded");
+    window.__fonteOk = FACES.length > 0 && FACES.every(f => f.status === "loaded");
     g.font = `800 33px ${F}`; window.__seloLargura = g.measureText("Prof. Welington Laignier").width; window.__seloOk = window.__fonteOk && window.__seloLargura <= SELO_TEXTO_MAX;
     if (!window.__fonteOk) console.error("FONTE POPPINS NÃO CARREGOU: o vídeo sairia errado");
     window.renderAt(INI[Math.min(1, NC - 1)]); window.__ready = true; });
