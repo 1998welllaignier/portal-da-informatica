@@ -15,7 +15,8 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 | 03 | 8º ano · 1º bim. 2027 · M3 Busca sequencial (3:54) | `03-8o-ano-M3-Busca-sequencial.mp4` | 19/12/2026 |
 | 04 | 9º ano · 1º bim. 2027 · M1 Grafos e o melhor caminho (4:13) | `04-9o-ano-M1-Grafos.mp4` | 19/12/2026 |
 | 05 | 9º ano · 1º bim. 2027 · M2 Árvores (3:37) | `05-9o-ano-M2-Arvores.mp4` | 19/12/2026 |
-**Total na fila: 5 de 10.**
+| 06 | 9º ano · 1º bim. 2027 · M3 Árvores de decisão (4:04) | `06-9o-ano-M3-Arvores-de-decisao.mp4` | 20/12/2026 |
+**Total na fila: 6 de 10.**
 
 ## 🎬 Prontos, esperando postar
 - **🚂 Trem da Revisão · 4º bim. 2026 (28/11/2026):** ✅ as 13 estações subiram (Não listado, conteúdo para crianças, playlist da série) e estão ligadas em `P.videosRevisao`. As do 6º M1, M2 e M3 entraram em 29/11 (o limite diário do YouTube tinha travado em 28/11).
