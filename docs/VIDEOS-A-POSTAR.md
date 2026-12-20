@@ -22,6 +22,7 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 | 10 | ⏳ ainda não chegou à 🏭 · 6º ano · 1º bim. 2027 · M1 Primeiros passos (3:34) · **substitui** o vídeo antigo do 6º M1 (refeito no modelo novo) | `10-6o-ano-M1-Primeiros-passos.mp4` (✅ versão com a VOZ NOVA v3, 20/12 tarde; a 1ª entrega tinha "mouse" e "Delete" mal pronunciados: use só a nova) | 20/12/2026 |
 | 11 | ✅ na pasta 20/12 11h58 · 6º ano · 1º bim. 2027 · M3 Hardware e software (3:46) · **substitui** o vídeo antigo do 6º M3 (refeito no modelo novo) | `11-6o-ano-M3-Hardware-e-software.mp4` | 20/12/2026 |
 | 12 | 👀 **esperando o professor assistir** (só vai para a 🏭 produção depois do "ok"; decisão de 20/12) · feito 20/12 13h15 · 7º ano · 1º bim. 2027 · M2 Listas no programa (3:14) · **substitui** o vídeo antigo do 7º M2 (`4Uu1LKUF-YY`, refeito no modelo novo) | `12-7o-ano-M2-Listas-no-programa.mp4` | 20/12/2026 |
+| 13 | 👀 **esperando o professor assistir** (só vai para a 🏭 depois do "ok") · feito 20/12 ~15h · 6º ano · 1º bim. 2027 · M2 Entrada, processamento e saída (4:11) · **substitui** o vídeo antigo do 6º M2 (`oLgO5Zz0Bbg`) · júri 8,5 após 3 rodadas de consertos | `13-6o-ano-M2-Entrada-processamento-e-saida.mp4` | 20/12/2026 |
 **Total: 12 feitos na 🎬; na pasta do PC: 10 (01–09 e 11). O 10 (6º M1) vai ser refeito com a voz v4 (a versão "VOZ NOVA" v3 não vai para a 🏭) e o 12 espera o professor assistir. A 🏭 posta o lote **só quando o professor mandar** ("posta a fila"), com todos revisados.**
 
 ## 🎬 Prontos, esperando postar
