@@ -148,7 +148,8 @@ function palavraMascara(s, x, y, k, tam, s2) {
   g.save(); g.beginPath(); g.rect(-w, -tam * 1.4, w * 2, tam * 2.02); g.clip();
   g.translate(0, (1 - e) * tam * 1.3); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = tam * .2; g.strokeStyle = NAVY; g.strokeText(s, 0, 0); g.fillStyle = YEL; g.fillText(s, 0, 0);
   g.restore();
-  if (s2) { const k2 = eout(seg(k, .45, 1)); g.save(); g.beginPath(); g.rect(-w, tam * .75, w * 2, tam * .9); g.clip(); g.translate(0, tam * 1.15 + (1 - k2) * tam * .7);
+  if (s2) { const k2 = eout(seg(k, .45, 1)); g.font = `800 ${Math.round(tam * .42)}px ${F}`; const w2 = Math.max(w, g.measureText(s2).width / 2 + 30); // 20/12/2026: subtítulo maior que a palavra não é mais cortado
+    g.save(); g.beginPath(); g.rect(-w2, tam * .75, w2 * 2, tam * .9); g.clip(); g.translate(0, tam * 1.15 + (1 - k2) * tam * .7);
     g.font = `800 ${Math.round(tam * .42)}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = tam * .09; g.strokeStyle = NAVY; g.strokeText(s2, 0, 0); g.fillStyle = "#fff"; g.fillText(s2, 0, 0); g.restore(); }
   g.restore();
 }

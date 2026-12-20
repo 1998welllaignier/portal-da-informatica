@@ -122,7 +122,7 @@ CENAS[1] = { chip: "A MENSAGEM",
 
 /* ================= cena 2 — PAUSA! ================= */
 CENAS[2] = { chip: "PAUSA!",
-  sons() { return [[wt(2, "Pausa"), "glitch"], [wt(2, "congelar"), "estatica"], [wt(2, "perto"), "voa"]]; },
+  sons() { return [[wt(2, "Pausa"), "sino"], [wt(2, "congelar"), "tique"], [wt(2, "perto"), "voa"]]; },
   draw(t) {
     const tP = wt(2, "Pausa"), tC = wt(2, "congelar"), tPe = wt(2, "perto"), tCl = wt(2, "clique");
     const tF = tP; // o tempo da cena anterior congela aqui
@@ -135,7 +135,6 @@ CENAS[2] = { chip: "PAUSA!",
     const kl = seg(t, tPe - .2, tPe + .3); if (kl > 0) { const a = t * 1.5; g.save(); g.translate(1260 + Math.cos(a) * 40, 380 + Math.sin(a) * 30); g.scale(back(kl), back(kl)); g.strokeStyle = NAVY; g.lineWidth = 12; g.beginPath(); g.arc(0, 0, 90, 0, 7); g.stroke(); g.fillStyle = "rgba(186,230,253,.25)"; g.fill(); g.lineWidth = 22; g.beginPath(); g.moveTo(64, 64); g.lineTo(140, 140); g.stroke(); g.restore(); }
     tela();
     const kz = seg(t, tP - .05, tP + .25); g.fillStyle = `rgba(56,189,248,${.28 * kz})`; g.fillRect(0, 0, W, H);
-    glitch(t, tP, .3);
     palavra("⏸ PAUSA!", 520, 260, kz, 110);
     pilula("antes do clique!", 520, 420, seg(t, tCl - .05, tCl + .3), YEL, 40);
   } };
@@ -155,7 +154,7 @@ CENAS[3] = { chip: "PHISHING",
     cartaoBranco(700, 470, 900, 420, kc, -.02, () => {
       txt("PHISHING", 0, -110, 96, 900, "#1d4ed8"); txt("parece", 0, -20, 34, 800, "#475569");
       const kf = seg(t, tFi - .1, tFi + .3); g.save(); g.globalAlpha *= kf; txt("🎣 FISHING", 0, 60, 70, 900, NAVY); txt("= pescaria, em inglês", 0, 140, 38, 800, "#0369a1"); g.restore(); });
-    pilula("o golpista joga uma ISCA", 620, 200, seg(t, tIs - .05, tIs + .3), YEL, 40);
+    palavraMascara("ISCA", 620, 200, seg(t, tIs - .1, tIs + .5), 90, "o golpista joga uma isca");
     pilula("e espera alguém morder…", 620, 300, seg(t, tMo - .1, tMo + .3), "#fff", 34);
   } };
 
@@ -179,20 +178,23 @@ CENAS[4] = { chip: "OS SINAIS",
 CENAS[5] = { chip: "OS SINAIS",
   sons() { return [[wt(5, "senha"), "ding"], [wt(5, "Nunca"), "alerta"], [wt(5, "dinheiro"), "ding"], [wt(5, "erros"), "ding"], [wt(5, "zero"), "pop"]]; },
   draw(t) { cenaSinais(5, t); const tN = wt(5, "Nunca"), tZ = wt(5, "zero");
+    holofote(680, 500 - 250 + 2 * 118, 460, seg(t, tN - .1, tN + .2) * (1 - seg(t, tN + 1.2, tN + 1.5)) * .45);
     tela(); visto(1090, 500 - 250 + 2 * 118, 40, seg(t, tN - .05, tN + .25) * (1 - seg(t, tN + 1.2, tN + 1.5)), true);
     pilula("0 no lugar do O: banc0", 680, 880, seg(t, tZ - .1, tZ + .3), "#fecaca", 30); } };
 
 /* ================= cena 6 — MEDIDOR NO MÁXIMO: É GOLPE! ================= */
 CENAS[6] = { chip: "É GOLPE!",
-  sons() { return [[wt(6, "medidor"), "alerta"], [wt(6, "golpe"), "carimbo"], [wt(6, "Duda"), "whoosh"], [wt(6, "Apagou"), "sumiu"]]; },
+  sons() { return [[wt(6, "medidor"), "alerta"], [wt(6, "golpe") - .05, "glitch"], [wt(6, "golpe") + .25, "carimbo"], [wt(6, "Duda"), "whoosh"], [wt(6, "Apagou"), "sumiu"]]; },
   draw(t) {
     const tMe = wt(6, "medidor"), tGo = wt(6, "golpe"), tDu = wt(6, "Duda"), tAp = wt(6, "Apagou");
     if (t < tDu - .3) {
-      const cam = camAt(t, [[INI[6], 960, 540, 1], [tGo - .3, 1300, 500, 1.1]]);
+      const cam = camAt(t, [[INI[6], 960, 540, 1], [tGo - .3, 1060, 520, 1.05]]);
       telaGrandeFundo(t, cam, "#e0f2fe");
       msgDesmontada(680, 500, t, 1, [1, 1, 1, 1, 1].map(() => .6 + .4 * Math.sin(t * 6)), 1);
       medidor(1700, 500, [1, 1, 1, 1, 1], t, seg(t, tMe, tMe + .4));
+      holofote(1700, 500, 380, seg(t, tMe - .1, tMe + .3) * (1 - seg(t, tGo - .2, tGo)) * .5);
       const kg = seg(t, tGo - .05, tGo + .25); if (kg > 0) { const z = lerp(2.2, 1, back(kg)); g.save(); g.translate(680, 500); g.rotate(-.12); g.scale(z, z); g.globalAlpha *= cl(kg * 2); g.strokeStyle = VERM2; g.lineWidth = 14; rr(-330, -90, 660, 180, 26); g.stroke(); txt("É GOLPE!", 0, 6, 120, 900, VERM2); g.restore(); }
+      tela(); glitch(t, tGo - .05, .25);
       return;
     }
     const cam = camAt(t, [[tDu - .3, 960, 540, 1.05], [FIMC[6], 960, 540, 1]]);
@@ -218,12 +220,13 @@ CENAS[7] = { chip: "A ISCA MUDA",
     // o golpista com a máscara (perfil falso)
     const kg = seg(t, tGo - .2, tGo + .4); if (kg > 0) { g.save(); g.translate(960, 800); g.scale(back(kg), back(kg)); g.fillStyle = "#1e293b"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-260, -90, 520, 180, 40); g.fill(); g.stroke(); emoji("🕵️", -160, 0, 100); txt("GOLPISTA", 40, -26, 40, 900, "#fff"); const km = seg(t, tPf - .1, tPf + .3); g.save(); g.globalAlpha *= km; emoji("🎭", -160, -10, 80); txt("perfil falso", 40, 30, 34, 800, YEL); g.restore(); g.restore(); }
     tela();
+    palavraMascara("PERFIL FALSO", 960, 195, seg(t, tPf - .1, tPf + .5), 60, "conta que finge ser outra pessoa ou uma loja");
     palavra("A ISCA MUDA DE FORMA", 960, 195, seg(t, tFo - .1, tFo + .3) * (1 - seg(t, tQ[0] - .3, tQ[0])), 60);
   } };
 
 /* ================= cena 8 — O CAIO CAIU ================= */
 CENAS[8] = { chip: "E SE CAIR?",
-  sons() { return [[wt(8, "Caio"), "whoosh"], [wt(8, "cai"), "alerta"], [wt(8, "Calma"), "sino"], [wt(8, "saida"), "ding"], [wt(8, "cinco"), "pop"]]; },
+  sons() { return [[wt(8, "Caio"), "whoosh"], [wt(8, "cai"), "glitch"], [wt(8, "Calma"), "sino"], [wt(8, "saida"), "ding"], [wt(8, "cinco"), "pop"]]; },
   draw(t) {
     const tCa = wt(8, "Caio"), tCi = wt(8, "cai"), tDg = wt(8, "Digitei"), tCm = wt(8, "Calma"), tBo = wt(8, "bobo"), tTr = wt(8, "treina"), tSa = wt(8, "saida"), tCc = wt(8, "cinco"), tOr = wt(8, "ordem");
     const cam = camAt(t, [[INI[8], 960, 540, 1], [tDg - .3, 1100, 480, 1.12], [tCm - .3, 900, 520, 1.02]]);
@@ -234,6 +237,7 @@ CENAS[8] = { chip: "E SE CAIR?",
     celular(xC + 280, 420, .5, seg(t, tDg - .2, tDg + .2) * (1 - seg(t, tCm + 1, tCm + 1.4)), t, () => { g.fillStyle = "#7c3aed"; g.fillRect(-178, -300, 356, 600); txt("🎮 MOEDAS GRÁTIS", 0, -200, 32, 900, YEL); txt("senha:", -100, -60, 30, 800, "#fff"); g.fillStyle = "#fff"; rr(-150, -30, 300, 70, 14); g.fill(); txt("• • • • • •", 0, 6, 34, 900, NAVY); txt("ENTRAR", 0, 120, 34, 900, "#fff"); }, .3);
     balao("eu caí!", xC, 250, seg(t, tCi - .1, tCi + .2) * (1 - seg(t, tCm - .3, tCm)), -1);
     tela();
+    glitch(t, tCi, .25);
     pilula("cair num golpe NÃO é ser bobo", 960, 160, seg(t, tBo - .1, tBo + .3), "#fff", 40);
     pilula("o golpista treina para enganar", 960, 250, seg(t, tTr - .05, tTr + .3), YEL, 34);
     // a placa dos 5 passos, vazia
@@ -307,10 +311,11 @@ CENAS[13] = { chip: "MISSÃO CUMPRIDA",
     anzol(1300, 470, 1, t, () => cartaoMsg(["VOCÊ GANHOU!", "🎁 clique aqui"], 320, "#fef9c3"));
     // o peixe chega perto e desvia
     const kp = seg(t, tDu - .5, FIMC[13]), px = lerp(400, 1150, eio(seg(kp, 0, .5))), py = 620 + 200 * eio(seg(kp, .5, 1)), dir = kp > .55 ? -1 : 1;
-    peixe(px - 400 * eio(seg(kp, .5, 1)), py, 1, dir, t);
+    const posP = tt => { const k2 = seg(tt, tDu - .5, FIMC[13]); return [lerp(400, 1150, eio(seg(k2, 0, .5))) - 400 * eio(seg(k2, .5, 1)), 620 + 200 * eio(seg(k2, .5, 1))]; };
+    comRastro(t, posP, (x, y) => peixe(x, y, 1, dir, t));
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 185, seg(t, tC, tC + .4), 62); confete(t, tC, 960, 200);
-    SINAIS.forEach(([e, n], i) => pilula(`${e} ${n}`, 330 + (i % 3) * 420 + (i > 2 ? 210 : 0), 270 + (i > 2 ? 80 : 0), seg(t, tq[i] - .05, tq[i] + .3) * (1 - seg(t, tDu - .3, tDu)), YEL, 30));
+    const kS = 1 - seg(t, tDu - .3, tDu); if (kS > 0) { g.save(); g.globalAlpha *= kS; textoNaFala(t, [["pressa", tq[0]], ["·", tq[0]], ["prêmio", tq[1]], ["·", tq[1]], ["senha", tq[2]]], 960, 290, 60); textoNaFala(t, [["dinheiro", tq[3]], ["·", tq[3]], ["erros", tq[4]]], 960, 380, 60); g.restore(); }
     pilula("Na dúvida, não morda a isca! 🐟", 760, 820, seg(t, tMo - .2, tMo + .2), "#fff", 44);
   } };
 

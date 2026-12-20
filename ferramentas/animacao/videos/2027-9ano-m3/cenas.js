@@ -358,7 +358,7 @@ CENAS[13] = { chip: "MISSÃO CUMPRIDA",
   sons() { return [[INI[13] + .1, "whoosh"], [wt(13, "duas"), "pop"], [wt(13, "acertou"), "ding"], [wt(13, "aplaudiu"), "festa"], [wt(13, "cumprida"), "festa"]]; },
   draw(t) {
     const tD = wt(13, "duas"), tAc = wt(13, "acertou"), tAp = wt(13, "aplaudiu"), tCu = wt(13, "cumprida");
-    const cam = camAt(t, pullback(tAc - .1, 1.4, [1240, 460, 1.4], [960, 540, 1], INI[13]));
+    const cam = camAt(t, [[INI[13], 1100, 500, 1.15], [tAc - .3, 1240, 470, 1.3], [tAp - .4, 960, 540, 1]]);
     patio(t, cam);
     julia(620, 720, .66, [[INI[13], "pensando"], [tAc, "surpresa"], [tAp, "feliz"]], t);
     rafa(1240, 720, .66, [[INI[13], "foco"], [tAc - .05, "animada"], [tCu - .05, "orgulhosa"]], t);
