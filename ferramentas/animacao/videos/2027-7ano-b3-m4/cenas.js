@@ -237,7 +237,7 @@ CENAS[8] = { chip: "E SE CAIR?",
   sons() { return [[wt(8, "Caio"), "whoosh"], [wt(8, "cai"), "glitch"], [wt(8, "Calma"), "sino"], [wt(8, "saida"), "ding"], [wt(8, "cinco"), "pop"]]; },
   draw(t) {
     const tCa = wt(8, "Caio"), tCi = wt(8, "cai"), tDg = wt(8, "Digitei"), tCm = wt(8, "Calma"), tBo = wt(8, "bobo"), tTr = wt(8, "treina"), tSa = wt(8, "saida"), tCc = wt(8, "cinco"), tOr = wt(8, "ordem");
-    const cam = camAt(t, [[INI[8], 960, 540, 1], [tCi - .35, 1100, 470, 1.15], [tCi + .05, 1180, 330, 2.1], [tDg + .4, 1180, 340, 1.9], [tCm - .2, 900, 520, 1.02]]);
+    const cam = camAt(t, [[INI[8], 960, 540, 1], [tCi - .35, 1100, 470, 1.15], [tCi + .05, 1180, 420, 1.8], [tDg + .4, 1180, 430, 1.7], [tCm - .2, 900, 520, 1.02]]);
     sala(t, cam);
     const xC = lerp(2100, 1180, eout(seg(t, tCa - .3, tCa + .5)));
     duda(560, 720, .7, [[INI[8], "feliz"], [tCa, "surpresa"], [tCm - .05, "explicando"], [tSa, "feliz"]], t);

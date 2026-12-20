@@ -129,8 +129,11 @@ function etapa(t, nome, t0) {
   window.__chip = { x1: 20, x2: 36 + w, y1: 28, y2: 104 };
 }
 /* conceito em letras grandes amarelas com contorno azul-escuro, entrando com pulinho */
+/** título com contorno grosso: o contorno "come" o espaço entre as palavras (20/12/2026, júri: "DEMENTIRINHA",
+ *  "GOLPE?NESTA"); por isso cada espaço vira dois nos textos com contorno (palavra, palavraMascara, txtC) */
+const espacoLargo = s => String(s).replace(/ /g, "  ");
 function palavra(s, x, y, k, tam, rot) {
-  if (k <= 0) return; const z = back(cl(k)); g.save(); g.translate(x, y); g.rotate(rot == null ? -.03 : rot); g.scale(z, z);
+  if (k <= 0) return; s = espacoLargo(s); const z = back(cl(k)); g.save(); g.translate(x, y); g.rotate(rot == null ? -.03 : rot); g.scale(z, z);
   g.font = `900 ${tam || 110}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
   g.lineWidth = (tam || 110) * .2; g.strokeStyle = NAVY; g.strokeText(s, 0, 0); g.fillStyle = YEL; g.fillText(s, 0, 0); g.restore();
 }

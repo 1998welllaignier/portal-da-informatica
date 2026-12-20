@@ -141,7 +141,7 @@ function glitch(t, t0, dur, forca) {
 /** palavra-conceito amarela (mesmo visual de palavra()) que sobe de trás de uma linha amarela.
  *  k 0..1 = entrada; s2 (opcional) = segunda linha menor, branca, que sobe logo depois. */
 function palavraMascara(s, x, y, k, tam, s2) {
-  if (k <= 0) return; tam = tam || 110; const e = EASE.mola(cl(k * 1.15)), linha = eout(cl(k * 3));
+  if (k <= 0) return; s = espacoLargo(s); if (s2) s2 = espacoLargo(s2); tam = tam || 110; const e = EASE.mola(cl(k * 1.15)), linha = eout(cl(k * 3));
   g.save(); g.translate(x, y);
   g.font = `900 ${tam}px ${F}`; const w = g.measureText(s).width;
   g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-w / 2 * linha - 20, tam * .62, (w + 40) * linha, 14, 7); g.fill(); g.stroke();
