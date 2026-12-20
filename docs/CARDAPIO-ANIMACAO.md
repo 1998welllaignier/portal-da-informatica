@@ -98,7 +98,7 @@ Cada ficha diz quando usar, quando **não** usar, a **assinatura** (o que tem de
 ### 4.5.1 Todo termo e toda sigla explicados na própria voz (regra do professor, 03/12/2026)
 Ao aprovar o mapa do 6º M2, o professor lembrou: **nos próximos vídeos, cada termo tem de ser explicado sempre**. Por isso, já no **roteiro**, antes de gerar a voz:
 - **Sigla:** a voz diz a sigla, o que cada letra significa (em inglês, com pronúncia de inglês, quando a sigla vem do inglês), a tradução e para que serve. Ex.: "CPU, *Central Processing Unit*, a unidade central de processamento: o cérebro que faz as contas".
-- **Termo em inglês:** em inglês → em português (quando a tradução faz sentido) → a explicação (regra 🇺🇸 do `PADRAO-VIDEOS-2D.md`).
+- **Termo em inglês:** em inglês → em português (quando a tradução faz sentido) → a explicação (regra 🇺🇸 do `PADRAO-VIDEOS-2D.md`). **"Faz sentido" = ajuda o aluno a entender ou a lembrar** (mouse = rato; Backspace = espaço para trás). Se a tradução não diz nada a ele (pen drive = "unidade caneta"), ela fica de fora e o termo é explicado pelo que faz. Nunca traduzir só por fazer (professor, 20/12/2026).
 - A placa da tela (`termoIngles`) mostra **o que a voz disse**: nunca uma informação que só aparece escrita.
 - Conferir o significado de cada sigla em fonte confiável (Regra de ouro 1).
 O mapa ganha uma coluna mental: "que termo aparece aqui e onde ele é explicado?". Se um termo não tem explicação na fala, o roteiro volta para ajuste **antes** da voz.

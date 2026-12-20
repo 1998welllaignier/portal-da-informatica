@@ -13,7 +13,7 @@
 4. **Todo o conteúdo da apostila**, correto, explicado e demonstrado (não basta citar).
 5. Frases curtas, surpresa e humor; uma ideia por cena; **12 a 20 cenas**.
 6. **Todo termo e toda sigla explicados na própria voz**; sigla com o que cada letra significa. O roteiro volta para ajuste **antes** da voz se faltar explicação.
-7. **Termo em inglês:** em inglês (pronúncia de inglês) → em português → explicação.
+7. **Termo em inglês:** em inglês (pronúncia de inglês) → em português → explicação. **A tradução ou a origem da palavra só entra quando faz sentido**, isto é, quando ajuda o aluno a entender ou a lembrar (mouse = rato, por causa do fio; Backspace = espaço para trás; touchscreen = tela de toque; desktop = em cima da mesa). Quando a tradução não diz nada ao aluno, ela **não entra** (ex.: pen drive ≠ "unidade caneta"); o termo é explicado pelo que ele é e faz. Não traduzir "só por fazer" (regra do professor, 20/12/2026). Sigla continua com o significado das letras (regra 6).
 8. **Regra do jogo logo no começo:** o que a história vai juntar aparece desde o início (vagas tracejadas, espaço do ✓).
 9. **Cada série é uma ilha:** nunca "no 7º você viu…"; explicar de novo, completo.
 10. **Vídeo reaproveitável:** sem ano, bimestre, turma ou data dentro do vídeo.
