@@ -98,13 +98,16 @@ CENAS[0] = { chip: "",
     g.font = `900 64px ${F}`; const TIT = [["ENTRADA", COR_E, "entrada"], ["PROCESSAMENTO", COR_P, "processamento"], ["SAÍDA", COR_S, "saida"]], LW = TIT.map(([s]) => g.measureText(s).width + 70), TOT = LW.reduce((a, b) => a + b) + 2 * 60; let xx = 960 - TOT / 2;
     TIT.map((d, n) => { const x = xx + LW[n] / 2; xx += LW[n] + 60; return d.concat([x]); }).forEach(([s, cor, w, x], n) => {
       adesivo(fora => { g.font = `900 64px ${F}`; const ww = g.measureText(s).width + 70; rr(-ww / 2, -50, ww, 100, 50); if (fora) return g.stroke(); g.fillStyle = cor; g.fill(); txt(s, 0, 4, 64, 900, "#fff"); }, x, 240 + Math.sin(t * 2 + n) * 6, 1, [-.04, .02, -.02][n], seg(t, wt(0, w) - .05, wt(0, w) + .35)); });
-    palavra("A VIAGEM DO 2 + 3!", 960, 720 + Math.sin(t * 3) * 4, seg(t, wt(0, "viagem") - .1, wt(0, "viagem") + .35), 118);
+    // track matte: as letras de VIAGEM são janelas para a rota (as 3 cores das etapas e os trilhos andando)
+    const kv = seg(t, wt(0, "viagem") - .15, wt(0, "viagem") + .45);
+    letraJanela("VIAGEM", 960, 590 + Math.sin(t * 3) * 4, 170, kv, (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, COR_E); gr.addColorStop(.5, COR_P); gr.addColorStop(1, COR_S); c2.fillStyle = gr; c2.fillRect(0, 0, w, h);
+      c2.strokeStyle = "#fbbf24"; c2.lineWidth = h * .09; c2.setLineDash([h * .26, h * .18]); c2.lineDashOffset = -tt * 220; c2.beginPath(); c2.moveTo(0, h * .64); c2.lineTo(w, h * .64); c2.stroke(); }, t);
+    palavraMascara("DO 2 + 3!", 960, 745, seg(t, wt(0, "dois") - .1, wt(0, "dois") + .5), 70);
     // faixa com o nome do professor
     const kf = eout(seg(t, .6, 1.2)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = "rgba(0,0,0,.3)"; rr(566, 838, 800, 82, 41); g.fill(); g.fillStyle = YEL; rr(560, 830, 800, 82, 41); g.fill();
     txt("Prof. Welington Laignier", 960, 872, 46, 900, NAVY); g.restore();
   } };
 /* entrada suave da cena 1 (clarão saindo da abertura) */
-{ const d1 = CENAS[1].draw; CENAS[1].draw = t => { d1(t); clarao(t, INI[1], .5); }; }
 
 /* ============================================================================
    CENA 3 — ESTAÇÃO ENTRADA: as teclas afundam e o 2, o + e o 3 embarcam (✓ 1)
@@ -147,10 +150,11 @@ CENAS[4] = { chip: "PORTAS DE ENTRADA",
     telaGrandeFundo(t, cam);
     const IT = [["TECLADO", null, -980, -330, T4.tecl], ["MOUSE", "mouse", -1000, 330, T4.mouse], ["MICROFONE", "microfone", -380, -640, T4.mic], ["CÂMERA", "camera", -380, 600, T4.cam], ["LEITOR DE CÓDIGO DE BARRAS", "leitor", 820, -420, T4.leitor]];
     IT.forEach(([nome, d, x, y, t0]) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return;
+      brilho(x, y, 300, seg(t, t0 - .05, t0 + .3) * (1 - .7 * seg(t, t0 + 1.2, t0 + 1.8)), t);
       setaTracejada(x * .7, y * .7, x * .4, y * .4, seg(t, t0 + .2, t0 + .7), t);
       pecaAdesivo(nome, d || "teclado", x, y, d ? 1.35 : 1.45, hash(x) * .2 - .1, k, COR_E); });
     pecaAdesivo("COMPUTADOR", "computador", 0, -20, 1.4, 0, seg(t, INI[4] + .1, INI[4] + .5), NAVY);
-    palavra("PEÇAS DE ENTRADA", 760, 420, seg(t, T4.pecas - .05, T4.pecas + .35), 130, -.05);
+    palavraMascara("PEÇAS DE ENTRADA", 760, 420, seg(t, T4.pecas - .1, T4.pecas + .5), 130);
     // passagem da cidade para a tela grande
     if (t < INI[4] + .55) { cortinaDiagonal(1 - seg(t, INI[4], INI[4] + .55), () => { g.setTransform(1, 0, 0, 1, 0, 0); aplicaCam(-60, 140, 1.15, t); cidade(t, todosEmPe, [[7.8, () => tremI(.4, t, ["2", "+", "3"])]]); }); }
   } };
@@ -211,12 +215,12 @@ CENAS[6] = { chip: "3 · TELÃO SAÍDA",
       const cam = camAt(t, [[T6.mon - .4, 500, -40, .62], [T6.mon + .1, 900, -320, .9], [T6.cx - .2, 940, 380, .9], [T6.imp - .2, 380, 640, .85], [T6.fone - .2, 380, -560, .85], [T6.pecas - .4, 120, -20, .5]]);
       telaGrandeFundo(t, cam);
       const IT = [["MONITOR", "computador", 1000, -340, T6.mon], ["CAIXA DE SOM", "caixaSom", 1040, 380, T6.cx], ["IMPRESSORA", "impressora", 380, 640, T6.imp], ["FONE DE OUVIDO", "fone", 380, -640, T6.fone]];
-      IT.forEach(([nome, d, x, y, t0]) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return; setaTracejada(x * .3, y * .3, x * .62, y * .62, seg(t, t0 + .2, t0 + .7), t); pecaAdesivo(nome, d, x, y, 1.3, hash(y) * .2 - .1, k, COR_S); });
+      IT.forEach(([nome, d, x, y, t0]) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return; brilho(x, y, 280, seg(t, t0 - .05, t0 + .3) * (1 - .7 * seg(t, t0 + 1.2, t0 + 1.8)), t, "134,239,172"); setaTracejada(x * .3, y * .3, x * .62, y * .62, seg(t, t0 + .2, t0 + .7), t); pecaAdesivo(nome, d, x, y, 1.3, hash(y) * .2 - .1, k, COR_S); });
       pecaAdesivo("COMPUTADOR", "gabinete", -60, -60, 1.25, 0, 1, NAVY);
       // "mostram ou entregam o resultado": o 5 aparece em cada peça
       const km = seg(t, T6.most, T6.most + .4); if (km > 0) { txt("5", 1000, -366, 150 * back(km), 900, "#fff"); for (let n = 0; n < 3; n++) { const f = (t * 1.2 + n / 3) % 1; g.strokeStyle = `rgba(22,163,74,${1 - f})`; g.lineWidth = 10; g.beginPath(); g.arc(1180, 380, 80 + f * 140, -.6, .6); g.stroke(); } }
       const ki = seg(t, T6.entr, T6.entr + 1.2); if (ki > 0) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(380 - 90, 640 + 60, 180, 170 * ki, 8); g.fill(); g.stroke(); if (ki > .6) txt("5", 380, 640 + 60 + 85, 90, 900, NAVY); }
-      palavra("PEÇAS DE SAÍDA", -820, -380, seg(t, T6.pecas - .05, T6.pecas + .35), 130, -.05);
+      palavraMascara("PEÇAS DE SAÍDA", -820, -380, seg(t, T6.pecas - .1, T6.pecas + .5), 130);
     });
   } };
 
@@ -284,14 +288,14 @@ CENAS[9] = { chip: "O DEPÓSITO",
       cidade(t, todosEmPe, [[12, () => laraCidade(6, 7.2, P, t, .26)], [14, () => { // caixas entrando no depósito
         for (let n = 0; n < 3; n++) { const k = seg(t, T9.dep + n * .35, T9.dep + .8 + n * .35); if (k <= 0 || k >= 1) continue; const [x0, y0] = IP(4.6, 2, 80), [x1, y1] = IP(7.6, 4, 90); const x = lerp(x0, x1, eio(k)), y = lerp(y0, y1, eio(k)) - Math.sin(k * Math.PI) * 120; g.fillStyle = "#d6a36a"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(x - 16, y - 16, 32, 32, 4); g.fill(); g.stroke(); } }]]);
       PREDIOS.forEach(p => rotulo(p, 1));
-      g.setTransform(1, 0, 0, 1, 0, 0); palavra("ARMAZENAMENTO", 960, 260, seg(t, T9.arm - .05, T9.arm + .35), 110);
+      g.setTransform(1, 0, 0, 1, 0, 0); palavraMascara("ARMAZENAMENTO", 960, 260, seg(t, T9.arm - .1, T9.arm + .5), 110, "guardar para depois");
     }
     if (wipe > 0) cortinaDiagonal(wipe, () => {
       const cam = camAt(t, [[T9.hd - .45, -500, 40, .7], [T9.hd, -820, 40, .9], [T9.ssd - .1, -280, 40, .9], [T9.pen - .1, 280, 40, .9], [T9.cart - .1, 820, 40, .9], [T9.arq - .2, 0, -40, .52]]);
       telaGrandeFundo(t, cam);
       const desl = seg(t, T9.mesmo - .1, T9.mesmo + .4);
       const IT = [["HD", "hd", -820, T9.hd, ["disco rígido (Hard Disk)", "guarda num disco que gira"]], ["SSD", "ssd", -280, T9.ssd, ["unidade de estado sólido", "sem disco: mais rápido"]], ["PEN DRIVE", "pendrive", 280, T9.pen, ["do tamanho de um chaveiro", "leva de um lugar para outro"]], ["CARTÃO DE MEMÓRIA", "cartao", 820, T9.cart, ["do celular e da câmera", "leva de um lugar para outro"]]];
-      IT.forEach(([nome, d, x, t0, nota], n) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return; pecaAdesivo(nome, d, x, -60, 1.2, [-.06, .04, -.03, .05][n], k, "#b45309");
+      IT.forEach(([nome, d, x, t0, nota], n) => { const k = seg(t, t0 - .05, t0 + .4); if (k <= 0) return; brilho(x, -60, 270, seg(t, t0 - .05, t0 + .3) * (1 - .75 * seg(t, t0 + 2, t0 + 3)) * (1 - seg(t, T9.mesmo - .3, T9.mesmo)), t); pecaAdesivo(nome, d, x, -60, 1.2, [-.06, .04, -.03, .05][n], k, "#b45309");
         const kn = seg(t, t0 + .3, t0 + .7) * (1 - seg(t, T9.arq - .4, T9.arq)); if (kn > 0) { g.save(); g.globalAlpha = kn; g.font = `800 34px ${F}`; const w = Math.max(...nota.map(z => g.measureText(z).width)) + 40; g.fillStyle = "#fff"; g.strokeStyle = "#b45309"; g.lineWidth = 4; rr(x - w / 2, 250, w, nota[1] ? 100 : 60, 18); g.fill(); g.stroke(); txt(nota[0], x, 281, 34, 800, NAVY); if (nota[1]) txt(nota[1], x, 322, 30, 700, "#475569"); g.restore(); } });
       // os arquivos voando para dentro
       for (let n = 0; n < 4; n++) { const k = seg(t, T9.arq + n * .15, T9.arq + .7 + n * .15); if (k <= 0 || k >= 1) continue; const x = lerp(0, IT[n][2], eio(k)), y = lerp(-700, -80, eio(k)) - Math.sin(k * Math.PI) * 60; adesivo(DES.papel, x, y, .6, 0, 1); }
@@ -333,7 +337,7 @@ CENAS[10] = { chip: "A MESA RAM",
     // escuro quando o computador desliga
     g.setTransform(1, 0, 0, 1, 0, 0); if (luz < 1) { g.fillStyle = `rgba(0,0,0,${.75 * (1 - luz)})`; g.fillRect(0, 0, W, H); }
     termoIngles("RAM", "memória de acesso aleatório", "em inglês: Random Access Memory", 760, 300, seg(t, T10.ram - .05, T10.ram + .35) * (1 - seg(t, T10.aberto - .2, T10.aberto + .2)), .82);
-    palavra("MESA DE TRABALHO", 700, 220, seg(t, T10.aberto + .3, T10.aberto + .7) * (1 - seg(t, T10.quando - .3, T10.quando)), 90);
+    palavraMascara("MESA DE TRABALHO", 700, 220, seg(t, T10.aberto + .2, T10.aberto + .8) * (1 - seg(t, T10.quando - .3, T10.quando)), 90);
     const hx = (1210 - cx) * z + 960, hy = (640 - 292 * .95 - cy) * z + 540;
     marca("!", hx + 170, hy - 120, seg(t, T10.vazia, T10.vazia + .3) * (1 - seg(t, T10.quem - .2, T10.quem)), t);
     marca("gota", hx - 130, hy - 40, seg(t, T10.quem + .1, T10.quem + .4), t);
@@ -449,4 +453,6 @@ CENAS[14] = { chip: "",
   } };
 
 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].forEach(k => { const d = CENAS[k].draw; CENAS[k].draw = t => { window.HUD_ON = [3, 5, 6].includes(k); d(t); }; });
+// transições (regra 33): as cenas que não têm entrada própria entram em rodízio
+comTransicoes(CENAS, { 3: "iris", 5: "wipe", 7: "cortina", 8: "iris", 10: "wipe", 11: "cortina" });
 iniciarVideo(CENAS);

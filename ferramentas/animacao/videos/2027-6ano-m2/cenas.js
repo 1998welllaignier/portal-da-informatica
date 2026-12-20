@@ -91,6 +91,7 @@ CENAS[1] = { chip: "O MISTÉRIO",
     marca("estrelas", hx + 40, hy - 160, seg(t, tV + .1, tV + .4) * (1 - seg(t, tC, tC + .3)), t);
     // entrada no computador: brilho branco no fim do mergulho
     g.setTransform(1, 0, 0, 1, 0, 0); const fl = seg(t, INI[2] - .25, INI[2]); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${fl})`; g.fillRect(0, 0, W, H); }
+    clarao(t, INI[1], .5); // entrada suave (clarão saindo da abertura)
   } };
 
 /* ---------- a cidade isométrica dentro do computador ---------- */
@@ -218,7 +219,7 @@ CENAS[2] = { chip: "A CIDADE COMPUTADOR",
       adesivo(celularDes, -600, -170, 1, -.12 + Math.sin(t * 1.5) * .04, seg(t, wt(2, "celular"), wt(2, "celular") + .4));
       adesivo(caixaDes, 1020, -190, 1, .1 + Math.sin(t * 1.3) * .04, seg(t, wt(2, "caixa"), wt(2, "caixa") + .4));
       // brilho de chegada (vindo de dentro da tela)
-      g.setTransform(1, 0, 0, 1, 0, 0); const fl = 1 - seg(t, INI[2], INI[2] + .5); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${fl})`; g.fillRect(0, 0, W, H); }
+      clarao(t, INI[2], 1); // chega de dentro da tela num clarão (continua o mergulho da cena 1)
     }
     if (wipe > 0) { // a tela grande desliza por cima (corte diagonal)
       g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const xe = lerp(W + 500, -500, eio(wipe)); g.beginPath(); g.moveTo(xe, 0); g.lineTo(W + 600, 0); g.lineTo(W + 600, H); g.lineTo(xe - 400, H); g.closePath(); g.clip();
