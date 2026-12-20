@@ -30,8 +30,8 @@ function fundoAgua(t, cam) {
   for (let i = 0; i < 7; i++) { const x = -300 + i * 420; g.strokeStyle = "#16a34a"; g.lineWidth = 14; g.lineCap = "round"; g.beginPath(); g.moveTo(x, 905); g.quadraticCurveTo(x + 30 * Math.sin(t * 1.5 + i), 800, x + 10 * Math.sin(t + i), 700); g.stroke(); }
 }
 /** anzol com uma isca (cartão) pendurada; y = onde fica a isca */
-function anzol(x, y, k, t, isca) {
-  if (k <= 0) return; const yy = lerp(-200, y, EASE.mola ? EASE.mola(cl(k)) : eout(cl(k))), bal = Math.sin(t * 1.6 + x) * 6;
+function anzol(x, y, k, t, isca, y0) {
+  if (k <= 0) return; const yy = lerp(y0 == null ? -200 : y0, y, EASE.mola ? EASE.mola(cl(k)) : eout(cl(k))), bal = Math.sin(t * 1.6 + x) * 6;
   g.save(); g.translate(x + bal, 0);
   g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -400); g.lineTo(0, yy - 80); g.stroke();
   g.strokeStyle = "#cbd5e1"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(0, yy - 80); g.lineTo(0, yy - 30); g.arc(-26, yy - 30, 26, 0, Math.PI * .9); g.stroke();
@@ -222,7 +222,7 @@ CENAS[7] = { chip: "A ISCA MUDA",
     const tFo = wt(7, "forma"), tGo = wt(7, "golpista"), tPf = wt(7, "perfil"), tQ = ISCAS.map(([w]) => wt(7, w));
     const cam = camAt(t, [[INI[7], 960, 520, 1], [tGo - .4, 960, 560, .92]]);
     fundoAgua(t, cam);
-    ISCAS.forEach(([w, tit, ls], i) => anzol(270 + i * 460, 300 + (i % 2) * 120, seg(t, tQ[i] - .3, tQ[i] + .6), t, () => { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-210, -50, 420, 200, 20); g.fill(); g.stroke(); txt(tit, 0, -14, 30, 900, "#b91c1c"); ls.forEach((s, j) => txt(s, 0, 40 + j * 42, 26, 800, NAVY)); }));
+    ISCAS.forEach(([w, tit, ls], i) => anzol(270 + i * 460, 300 + (i % 2) * 120, seg(t, tQ[i] - .3, tQ[i] + .6), t, () => { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-210, -50, 420, 200, 20); g.fill(); g.stroke(); txt(tit, 0, -14, 30, 900, "#b91c1c"); ls.forEach((s, j) => txt(s, 0, 40 + j * 42, 26, 800, NAVY)); }, i === 3 ? 330 : null)); // a 4ª isca (embaixo do selo) desce só um pouquinho: não passa pelo selo
     // o golpista com a máscara (perfil falso)
     const kg = seg(t, tGo - .2, tGo + .4); if (kg > 0) { g.save(); g.translate(960, 800); g.scale(back(kg), back(kg)); g.fillStyle = "#1e293b"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-260, -90, 520, 180, 40); g.fill(); g.stroke(); emoji("🕵️", -160, 0, 100); txt("GOLPISTA", 40, -26, 40, 900, "#fff"); const km = seg(t, tPf - .1, tPf + .3); g.save(); g.globalAlpha *= km; emoji("🎭", -160, -10, 80); txt("perfil falso", 40, 30, 34, 800, YEL); g.restore(); g.restore(); }
     tela();

@@ -56,8 +56,18 @@ function caixinha(x, k, kObj, luz, em, nome, t, vazia) {
   g.restore();
 }
 /** a máquina inteira: o = { R, E, D (portas 0..1), canoR, canoE, canoD (0..1), rot (rótulos SIM/NÃO), cx (caixas tracejadas), obj[i], luzP(id), luzC(i), luzCano(id do destino) } */
+/** o funil da máquina: as bolinhas esperam aqui e descem pelo tubo até a 1ª portinha */
+function funil(t, k, cheio) {
+  if (k <= 0) return; const z = back(cl(k)); g.save(); g.translate(960, 105); g.scale(z, z);
+  g.lineCap = "round"; g.strokeStyle = NAVY; g.lineWidth = 26; g.beginPath(); g.moveTo(0, 40); g.lineTo(0, 100); g.stroke(); g.strokeStyle = "#cbd5e1"; g.lineWidth = 14; g.stroke();
+  g.fillStyle = "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.moveTo(-130, -55); g.lineTo(130, -55); g.lineTo(34, 45); g.lineTo(-34, 45); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#94a3b8"; g.beginPath(); g.moveTo(-130, -55); g.lineTo(130, -55); g.lineTo(118, -42); g.lineTo(-118, -42); g.closePath(); g.fill();
+  for (let i = 0; i < Math.round(3 * (cheio == null ? 1 : cheio)); i++) { const x = -50 + i * 50 + Math.sin(t * 4 + i * 2) * 6, y = -14 + Math.abs(Math.sin(t * 5 + i)) * -10; g.save(); g.scale(.62, .62); bolinha(x / .62, y / .62, t); g.restore(); }
+  g.restore();
+}
 function maquina(t, o) {
   const f = (v, d) => v == null ? d : v, L = o.luzCano || (() => 0);
+  funil(t, f(o.funil, 1), o.cheio);
   const cs = canos();
   cs.forEach(([de, x2, y2, lado], i) => { const [x1, y1] = PT[de]; const k = i < 2 ? f(o.canoR, 1) : (de === "E" ? f(o.canoE, 1) : f(o.canoD, 1));
     const dx = lado === "sim" ? -1 : 1, xs = x1 + dx * (de === "R" ? 120 : 110), ys = y1 + 60;
@@ -102,7 +112,7 @@ CENAS[0] = { chip: "",
   draw(t) {
     const cam = camAt(t, [[0, 960, 560, .72], [FIMC[0], 960, 600, .64, "out"]]);
     fundoFabrica(t, cam);
-    g.save(); g.globalAlpha = .55; maquina(t, { obj: () => 0, rot: 0 }); g.restore();
+    g.save(); g.globalAlpha = .55; maquina(t, { funil: 0, obj: () => 0, rot: 0 }); g.restore();
     const u = seg(t, .2, 2.2), [bx, by] = caminho(CAM_TECLADO, u);
     comRastro(t, tt => caminho(CAM_TECLADO, seg(tt, .2, 2.2)), (x, y) => bolinha(x, y, t));
     if (u >= 1) caixinha(780, 1, 1, .8 + .2 * Math.sin(t * 6), "⌨️", "", t);
@@ -148,7 +158,7 @@ CENAS[2] = { chip: "ÁRVORE DE DECISÃO",
     const k = seg(t, tEs - .1, tEs + .5);
     g.save(); g.translate(960, 520); g.rotate(Math.PI * (1 - giro)); const encolhe = 1 - .4 * Math.sin(Math.PI * cl(giro)); g.scale(encolhe, encolhe); g.translate(-960, -520);
     g.globalAlpha *= k; SEM_ROTULO = giro < .98;
-    maquina(t, { R: 1, E: 1, D: 1, rot: seg(t, tG1 - .1, tG1 + .3), obj: i => seg(t, tF1 + i * .08, tF1 + .3 + i * .08), cx: 1,
+    maquina(t, { funil: 0, R: 1, E: 1, D: 1, rot: seg(t, tG1 - .1, tG1 + .3), obj: i => seg(t, tF1 + i * .08, tF1 + .3 + i * .08), cx: 1,
       luzP: id => pisca(t, tV, tPe + 1) + (id === "R" ? pisca(t, tRz, tGa) : 0), luzC: () => pisca(t, tFo, tV - .1) + pisca(t, tF1, tDe + 1), luzCano: () => pisca(t, tGa, tFo) + pisca(t, tG1, tF1) });
     SEM_ROTULO = false; g.restore();
     tela();
@@ -164,12 +174,12 @@ CENAS[3] = { chip: "CONDIÇÃO",
   sons() { return [[wt(3, "condicao"), "ding"], [wt(3, "classificacao"), "ding"]]; },
   draw(t) {
     const tC = wt(3, "condicao"), tF = wt(3, "final"), tCl = wt(3, "classificacao");
-    const cam = camAt(t, [[INI[3], 960, 500, .8], [tC - .3, 960, 470, .8], [tF - .3, 960, 500, .8]]);
+    const cam = camAt(t, [[INI[3], 960, 470, .74], [tC - .3, 960, 430, .74], [tF - .3, 960, 450, .74]]);
     fundoFabrica(t, cam);
-    maquina(t, { luzP: () => pisca(t, tC, tF - .2), luzC: () => seg(t, tF - .1, tF + .3) });
+    maquina(t, { funil: 0, luzP: () => pisca(t, tC, tF - .2), luzC: () => seg(t, tF - .1, tF + .3) });
     tela();
-    palavraMascara("CONDIÇÃO", 960, 120, seg(t, tC - .1, tC + .5) * (1 - seg(t, tF - .3, tF)), 80, "a pergunta de sim ou não");
-    palavraMascara("CLASSIFICAÇÃO", 960, 120, seg(t, tCl - .1, tCl + .5), 80, "a decisão final, na folha");
+    palavraMascara("CONDIÇÃO", 960, 140, seg(t, tC - .1, tC + .5) * (1 - seg(t, tF - .3, tF)), 118, "a pergunta de sim ou não");
+    palavraMascara("CLASSIFICAÇÃO", 900, 150, seg(t, tCl - .1, tCl + .5), 96, "a decisão final, na folha");
   } };
 
 /* ================= cena 4 — MONTANDO A MÁQUINA: a raiz ================= */
@@ -179,15 +189,17 @@ CENAS[4] = { chip: "A MÁQUINA",
     const tM = wt(4, "maquina"), tRz = wt(4, "raiz"), tEl = wt(4, "eletronico"), tS = wt(4, "sim"), tN = wt(4, "nao");
     const cam = camAt(t, [[INI[4], 960, 520, .88], [tRz - .3, 960, 480, .9], [tN + .4, 960, 520, .88]]);
     fundoFabrica(t, cam);
-    maquina(t, { R: seg(t, tRz - .1, tRz + .4), E: 0, D: 0, canoR: seg(t, tS - .1, tN + .4), canoE: 0, canoD: 0, rot: 1, cx: seg(t, tM + .2, tM + .8), obj: () => 0,
+    maquina(t, { funil: seg(t, tM - .15, tM + .35), R: seg(t, tRz - .1, tRz + .4), E: 0, D: 0, canoR: seg(t, tS - .1, tN + .4), canoE: 0, canoD: 0, rot: 1, cx: seg(t, tM + .2, tM + .8), obj: () => 0,
       luzP: id => id === "R" ? pisca(t, tEl, tS) : 0, luzCano: i => i === 0 ? pisca(t, tS, tN) : i === 1 ? pisca(t, tN, tN + .8) : 0 });
     rafa(95, 790, .5, [[INI[4], "curiosa"], [tS - .05, "surpresa"], [tN + .3, "animada"]], t);
     // bolinha de teste: desce para o lado falado
     const kb = seg(t, tS - .1, tS + .6), kn = seg(t, tN - .1, tN + .6);
+    // bolinhas pulando para dentro do funil quando ela diz "máquina de bolinhas"
+    for (let i = 0; i < 3; i++) { const q = seg(t, tM + .1 + i * .18, tM + .6 + i * .18); if (q > 0 && q < 1) bolinha(lerp(700 + i * 260, 960 - 50 + i * 50, q), 120 - Math.sin(Math.PI * q) * 160 + (1 - q) * 40, t); }
     if (kb > 0 && kb < 1) bolinha(lerp(960, 680, eio(kb)), lerp(300, 470, eio(kb)), t);
     if (kn > 0 && kn < 1) bolinha(lerp(960, 1240, eio(kn)), lerp(300, 470, eio(kn)), t);
     tela();
-    pilula("caixinhas vazias = as decisões", 960, 650, seg(t, tM + .4, tM + .8) * (1 - seg(t, tRz - .2, tRz)), "#fff", 30);
+    pilula("caixinhas vazias = as decisões", 960, 620, seg(t, tM + .4, tM + .8) * (1 - seg(t, tRz - .2, tRz)), "#fff", 30);
   } };
 
 /* ================= cena 5 — LADO DO SIM ================= */
@@ -230,8 +242,8 @@ CENAS[7] = { chip: "USAR A ÁRVORE",
     rafa(150, 720, .55, [[INI[7], "foco"], [tS - .05, "surpresa"], [tTc - .05, "feliz"], [tA, "orgulhosa"]], t);
     visto(900, CY - 60, 44, seg(t, tTc, tTc + .3));
     tela();
-    pilula("raiz → galho da resposta → folha", 960, 860, seg(t, tRz - .05, tRz + .3) * (1 - seg(t, tTe - .2, tTe)), YEL, 32);
-    pilula("2 perguntas", 960, 860, seg(t, tA - .05, tA + .3), YEL, 40);
+    pilula("raiz → galho da resposta → folha", 1480, 175, seg(t, tRz - .05, tRz + .3) * (1 - seg(t, tTe - .2, tTe)), YEL, 32);
+    pilula("2 perguntas", 1560, 175, seg(t, tA - .05, tA + .3), YEL, 40);
     confete(t, tA, 780, 700);
   } };
 
@@ -254,27 +266,35 @@ CENAS[8] = { chip: "AS CONTAS",
     palavraMascara("PROFUNDIDADE = 2", 960, 900 - 40, seg(t, tPr - .1, tPr + .5), 64);
   } };
 
-/* ================= cena 9 — DOBRA A CADA NÍVEL ================= */
-function arvoreNiveis(x, y, n, k, t, luz) {
-  // árvore binária de n níveis de perguntas; folhas = 2^n
-  const W0 = 460, H0 = 120; g.save(); g.translate(x, y);
-  for (let lv = 0; lv <= n; lv++) { const m = 2 ** lv, kv = seg(k, lv / (n + 1), (lv + 1) / (n + 1));
-    for (let j = 0; j < m; j++) { const px = -W0 / 2 + (j + .5) * W0 / m, py = lv * H0;
-      if (lv > 0 && kv > 0) { const ppx = -W0 / 2 + (Math.floor(j / 2) + .5) * W0 / (m / 2); g.strokeStyle = j % 2 ? "#fca5a5" : "#86efac"; g.lineWidth = 8; g.beginPath(); g.moveTo(ppx, py - H0 + 22); g.lineTo(lerp(ppx, px, eio(kv)), lerp(py - H0 + 22, py - 18, eio(kv))); g.stroke(); }
-      if (kv > .5) { const z = back(cl(kv * 2 - 1)); g.save(); g.translate(px, py); g.scale(z, z); if (lv < n) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-24, -20, 48, 40, 8); g.fill(); g.stroke(); txt("?", 0, 2, 26, 900, NAVY); } else { if (luz > 0) brilho(0, 0, 40, luz, t); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, Math.min(22, 200 / m), 0, 7); g.fill(); g.stroke(); } g.restore(); } } }
-  g.restore();
+/* ================= cena 9 — DOBRA A CADA NÍVEL (júri 20/12: árvore GRANDE, número enorme, Rafa) ================= */
+/** árvore que cresce nível por nível: kv[lv] = 0..1 de cada nível; o último nível visível é de folhas (bolas amarelas), os de cima viram perguntas */
+function arvoreCresce(cx, y0, W, H, kv, t, luz) {
+  const n = kv.length - 1;
+  for (let lv = 0; lv <= n; lv++) { const m = 2 ** lv, k = kv[lv]; if (k <= 0) continue;
+    for (let j = 0; j < m; j++) { const px = cx - W / 2 + (j + .5) * W / m, py = y0 + lv * H;
+      if (lv > 0) { const ppx = cx - W / 2 + (Math.floor(j / 2) + .5) * W / (m / 2), ppy = py - H; g.save(); g.lineCap = "round"; g.strokeStyle = NAVY; g.lineWidth = 18; g.beginPath(); g.moveTo(ppx, ppy + 34); g.lineTo(lerp(ppx, px, eio(k)), lerp(ppy + 34, py - 30, eio(k))); g.stroke(); g.strokeStyle = j % 2 ? "#fca5a5" : "#86efac"; g.lineWidth = 10; g.stroke(); g.restore(); }
+      const kn = seg(k, .55, 1); if (kn <= 0) continue; const z = back(kn); const pergunta = lv < n && kv[lv + 1] > .5;
+      g.save(); g.translate(px, py); g.scale(z, z);
+      if (pergunta) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-38, -32, 76, 64, 14); g.fill(); g.stroke(); txt("?", 0, 3, 44, 900, "#7c3aed"); }
+      else { const r = Math.min(40, W / m * .3); if (luz > 0) brilho(0, 0, r * 2.2, luz, t); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.arc(0, Math.sin(t * 4 + j) * 3, r, 0, 7); g.fill(); g.stroke(); }
+      g.restore(); } }
 }
 CENAS[9] = { chip: "DOBRA!",
   sons() { return [[wt(9, "surpresa"), "misterio"], [wt(9, "dobrar"), "ding"], [wt(9, "Uma"), "pop"], [wt(9, "Duas", 0), "pop"], [wt(9, "Tres"), "pop"], [wt(9, "oito"), "festa"]]; },
   draw(t) {
     const tSu = wt(9, "surpresa"), tDo = wt(9, "dobrar"), tU = wt(9, "Uma"), tD2 = wt(9, "duas", 0), tDp = wt(9, "Duas", 1), tQ = wt(9, "quatro"), tT = wt(9, "Tres"), tO = wt(9, "oito");
-    const cam = camAt(t, pullback(tU - .2, 1.6, [960, 470, 1.25], [960, 520, 1], INI[9]));
+    const cam = camAt(t, [[INI[9], 960, 540, 1.04], [tU - .3, 960, 540, 1], [tO + .5, 960, 560, .97]]);
     telaGrandeFundo(t, cam, "#eef2f8");
-    [[tU, 1, "1 pergunta → 2"], [tDp, 2, "2 perguntas → 4"], [tT, 3, "3 perguntas → 8"]].forEach(([q, n, s], i) => { const k = seg(t, q - .1, q + 1.2); if (k <= 0) return; const x = 380 + i * 580;
-      cartaoBranco(x, 520, 540, 560, seg(t, q - .15, q + .3), i % 2 ? .015 : -.015, () => { arvoreNiveis(0, -180, n, k, t, i === 2 ? seg(t, tO - .1, tO + .3) : 0); txt(s, 0, 220, 36, 900, NAVY); }); });
-    tela(); palavraMascara("CADA NÍVEL: NO MÁXIMO, DOBRA", 960, 185, seg(t, tDo - .2, tDo + .5), 52);
-    textoNaFala(t, [["2", tD2], ["→ 4", tQ], ["→ 8!", tO]], 960, 880, 64);
-    const kz = seg(t, tSu - .1, tSu + .3) * (1 - seg(t, tDo - .3, tDo)); if (kz > 0) { const z = back(kz); g.save(); g.translate(960, 500); g.scale(z, z); emoji("🎁", 0, 0, 180); g.restore(); }
+    const kv = [seg(t, tDo + .2, tDo + .7), seg(t, tU - .1, tD2 + .1), seg(t, tDp - .1, tQ + .1), seg(t, tT - .1, tO + .1)];
+    arvoreCresce(860, 280, 1080, 165, kv, t, seg(t, tO - .1, tO + .3));
+    // contador enorme (⅓ da altura): quantas folhas agora
+    const n = kv[3] > .5 ? 8 : kv[2] > .5 ? 4 : kv[1] > .5 ? 2 : 0, tm = n === 8 ? tO : n === 4 ? tQ : tD2;
+    if (n) { const z = 1 + .25 * Math.sin(Math.PI * seg(t, tm - .05, tm + .3)); g.save(); g.translate(1640, 500); g.scale(z, z); txtC(String(n), 0, 0, 300, YEL); txt("folhas", 0, 190, 54, 900, NAVY); g.restore();
+      const np = n === 8 ? 3 : n === 4 ? 2 : 1; pilula(np + (np > 1 ? " perguntas" : " pergunta"), 1640, 250, 1, "#fff", 38); }
+    holofote(1640, 500, 260, seg(t, tO - .1, tO + .3) * (1 - seg(t, FIMC[9] - .6, FIMC[9] - .2)) * .45);
+    rafa(150, 860, .5, [[INI[9], "curiosa"], [tDo - .05, "surpresa"], [tO - .05, "animada"]], t);
+    tela(); palavraMascara("CADA NÍVEL: NO MÁXIMO, DOBRA", 860, 160, seg(t, tDo - .2, tDo + .5), 54);
+    const kz = seg(t, tSu - .1, tSu + .3) * (1 - seg(t, tDo - .3, tDo)); if (kz > 0) { const z = back(kz); g.save(); g.translate(960, 500); g.scale(z, z); emoji("🎁", 0, 0, 220); g.restore(); }
   } };
 
 /* ================= cena 10 — BOA PERGUNTA × PERGUNTA RUIM ================= */
@@ -282,22 +302,22 @@ CENAS[10] = { chip: "BOA PERGUNTA",
   sons() { return [[wt(10, "cuidado"), "alerta"], [wt(10, "boa"), "ding"], [wt(10, "divide"), "pop"], [wt(10, "legal"), "sumiu"], [wt(10, "perdida"), "zum"]]; },
   draw(t) {
     const tCu = wt(10, "cuidado"), tB = wt(10, "boa"), tCl = wt(10, "clara"), tDv = wt(10, "divide"), tL = wt(10, "legal"), tRu = wt(10, "ruim"), tPe = wt(10, "perdida");
-    const cam = camAt(t, [[INI[10], 960, 540, 1.02], [tL - .3, 1340, 520, 1.08]]);
+    const cam = camAt(t, [[INI[10], 960, 520, .96], [tL - .3, 990, 520, .97]]);
     telaGrandeFundo(t, cam, "#eef2f8");
-    cartaoBranco(540, 470, 700, 560, seg(t, tB - .1, tB + .4), -.02, () => {
+    cartaoBranco(520, 470, 680, 560, seg(t, tB - .1, tB + .4), -.02, () => {
       txt("✅ BOA PERGUNTA", 0, -230, 44, 900, "#15803d");
-      porta(0, -110, "TEM TELA?", 1, pisca(t, tCl, tDv + 1), t);
+      porta(0, -110, "TEM TELA?", 1, .45 * pisca(t, tCl, tDv + 1), t);
       g.save(); g.translate(0, 0); const kd = seg(t, tDv - .1, tDv + .6); g.lineCap = "round"; g.lineWidth = 14; g.strokeStyle = "#86efac"; g.beginPath(); g.moveTo(-90, -40); g.lineTo(-90 - 120 * eio(kd), -40 + 140 * eio(kd)); g.stroke(); g.strokeStyle = "#fca5a5"; g.beginPath(); g.moveTo(90, -40); g.lineTo(90 + 120 * eio(kd), -40 + 140 * eio(kd)); g.stroke();
       if (kd > .6) { emoji("🖥️", -210, 150, 60); emoji("⌨️", 210, 150, 60); } g.restore();
       pilula("resposta clara", -150, 240, seg(t, tCl - .05, tCl + .3), YEL, 26); pilula("divide as opções", 150, 240, seg(t, tDv - .05, tDv + .3), YEL, 26); });
     const kR = seg(t, tL - .15, tL + .3);
-    cartaoBranco(1380, 470, 700, 560, kR, .02, () => {
+    cartaoBranco(1380, 470, 680, 560, kR, .02, () => {
       txt("❌ PERGUNTA RUIM", 0, -230, 44, 900, "#b91c1c");
       g.save(); const tr = seg(t, tRu, tRu + .3) * Math.sin(t * 40) * 6; g.translate(tr, 0); porta(0, -110, "ELE É LEGAL?", 1, 0, t, true); g.restore();
       // a bolinha perdida, rodando sem saber para onde ir
       const kp = seg(t, tRu, tPe + .5); if (kp > 0) { const a = t * 5; bolinha(Math.cos(a) * 80 * kp, 70 + Math.sin(a * 1.3) * 30 * kp, t); }
-      pilula("cada um responde de um jeito", 0, 240, seg(t, tRu + .3, tRu + .7), "#fecaca", 26); });
-    holofote(1380, 360, 300, seg(t, tL, tL + .3) * (1 - seg(t, tPe + 1, tPe + 1.4)) * .5);
+      pilula("cada um responde de um jeito", 0, 240, seg(t, tRu + .3, tRu + .7), "#fecaca", 26, "#7f1d1d"); });
+    virado(1830, () => rafa(1830, 880, .42, [[INI[10], "foco"], [tB - .05, "feliz"], [tRu - .05, "confusa"]], t));
     tela(); palavra("CUIDADO COM AS PERGUNTAS!", 960, 470, seg(t, tCu - .1, tCu + .3) * (1 - seg(t, tB - .3, tB)), 70);
   } };
 
@@ -307,30 +327,29 @@ CENAS[11] = { chip: "NO EDITOR",
   sons() { return [[wt(11, "editor"), "whoosh"], [wt(11, "eletronico"), "click"], [wt(11, "tela"), "click"], [wt(11, "Monitor"), "click"], [wt(11, "Teclado"), "click"], [wt(11, "escrever"), "click"], [wt(11, "Lapis"), "click"], [wt(11, "Cadeira"), "click"], [wt(11, "rode"), "click"], [wt(11, "aparece"), "ding"]]; },
   draw(t) {
     const tEd = wt(11, "editor"), tEl = wt(11, "eletronico"), tT = wt(11, "tela"), tMo = wt(11, "Monitor"), tTe = wt(11, "Teclado"), tSn = wt(11, "Senao", 0), tEs = wt(11, "escrever"), tLa = wt(11, "Lapis"), tCa = wt(11, "Cadeira"), tV = wt(11, "verdadeiro"), tF = wt(11, "falso"), tRo = wt(11, "rode"), tAp = wt(11, "aparece");
-    const cam = camAt(t, [[INI[11], 960, 540, 1.04], [tRo - .4, 1060, 560, 1.04]]);
+    const cam = camAt(t, [[INI[11], 960, 540, .97], [tRo - .4, 975, 545, .97]]);
     telaGrandeFundo(t, cam, "#1e293b");
-    janelaEditor(30, 130, 1500, 790, GAV, 1, seg(t, tEd, tEd + .4), t);
-    const kSe = seg(t, tEd + .2, tEd + .7), x0 = 330;
+    janelaEditor(40, 130, 1480, 800, GAV, 1, seg(t, tEd, tEd + .4), t);
+    const kSe = seg(t, tEd + .2, tEd + .7), x0 = 340, Y = i => 200 + i * 72; // júri 20/12: o "senão" de fora fica EMBAIXO do "se" de fora
     const bri = (a, b) => seg(t, a - .1, a + .2) * (1 - seg(t, b, b + .3));
-    bloco(x0, 230, ["se", { s: "eletronico", tipo: "var", brilho: bri(tEl, tT) }], kSe, t, { cor: "#5b80a5" });
-    bloco(x0 + 40, 330, ["se", { s: "tela", tipo: "var", brilho: bri(tT, tMo) }], seg(t, tEl, tEl + .4), t, { cor: "#5b80a5" });
-    bloco(x0 + 80, 430, ["mostrar na tela", { s: "“Monitor”", brilho: bri(tMo, tTe) }], seg(t, tMo - .1, tMo + .3), t, { cor: COR_BLOCO.mostrar });
-    bloco(x0 + 40, 520, ["senão"], seg(t, tTe - .4, tTe), t, { cor: "#5b80a5" });
-    bloco(x0 + 80, 600, ["mostrar na tela", { s: "“Teclado”", brilho: bri(tTe, tSn) }], seg(t, tTe - .1, tTe + .3), t, { cor: COR_BLOCO.mostrar });
-    // o "senão" de fora e o segundo se … senão, à direita
-    const x1 = 900;
-    bloco(x1, 230, ["senão"], seg(t, tSn - .1, tSn + .3), t, { cor: "#5b80a5" });
-    bloco(x1 + 40, 330, ["se", { s: "escreve", tipo: "var", brilho: bri(tEs, tLa) }], seg(t, tEs - .1, tEs + .3), t, { cor: "#5b80a5" });
-    bloco(x1 + 80, 430, ["mostrar na tela", { s: "“Lápis”", brilho: bri(tLa, tCa) }], seg(t, tLa - .1, tLa + .3), t, { cor: COR_BLOCO.mostrar });
-    bloco(x1 + 40, 520, ["senão"], seg(t, tCa - .4, tCa), t, { cor: "#5b80a5" });
-    bloco(x1 + 80, 600, ["mostrar na tela", { s: "“Cadeira”", brilho: bri(tCa, tV) }], seg(t, tCa - .1, tCa + .3), t, { cor: COR_BLOCO.mostrar });
-    // variáveis
-    pilula("eletronico = verdadeiro", 560, 780, seg(t, tV - .1, tV + .3), "#bbf7d0", 30);
-    pilula("tela = falso", 1060, 780, seg(t, tF - .1, tF + .3), "#fecaca", 30);
-    botaoRodar(1700, 300, seg(t, tRo - .1, tRo + .3), t);
-    telaSaida(1560, 420, 330, 200, ["Teclado"], seg(t, tAp - .1, tAp + .4), t);
+    bloco(x0, Y(0), ["se", { s: "eletronico", tipo: "var", brilho: bri(tEl, tT) }], kSe, t, { cor: "#5b80a5" });
+    bloco(x0 + 50, Y(1), ["se", { s: "tela", tipo: "var", brilho: bri(tT, tMo) }], seg(t, tEl, tEl + .4), t, { cor: "#5b80a5" });
+    bloco(x0 + 100, Y(2), ["mostrar na tela", { s: "“Monitor”", brilho: bri(tMo, tTe) }], seg(t, tMo - .1, tMo + .3), t, { cor: COR_BLOCO.mostrar });
+    bloco(x0 + 50, Y(3), ["senão"], seg(t, tTe - .4, tTe), t, { cor: "#5b80a5" });
+    bloco(x0 + 100, Y(4), ["mostrar na tela", { s: "“Teclado”", brilho: bri(tTe, tSn) }], seg(t, tTe - .1, tTe + .3), t, { cor: COR_BLOCO.mostrar });
+    bloco(x0, Y(5), ["senão"], seg(t, tSn - .1, tSn + .3), t, { cor: "#5b80a5" });
+    bloco(x0 + 50, Y(6), ["se", { s: "escreve", tipo: "var", brilho: bri(tEs, tLa) }], seg(t, tEs - .1, tEs + .3), t, { cor: "#5b80a5" });
+    bloco(x0 + 100, Y(7), ["mostrar na tela", { s: "“Lápis”", brilho: bri(tLa, tCa) }], seg(t, tLa - .1, tLa + .3), t, { cor: COR_BLOCO.mostrar });
+    bloco(x0 + 50, Y(8), ["senão"], seg(t, tCa - .4, tCa), t, { cor: "#5b80a5" });
+    bloco(x0 + 100, Y(9), ["mostrar na tela", { s: "“Cadeira”", brilho: bri(tCa, tV) }], seg(t, tCa - .1, tCa + .3), t, { cor: COR_BLOCO.mostrar });
+    // variáveis (texto escuro, legível) e o botão, à direita, fora da janela
+    botaoRodar(1700, 210, seg(t, tRo - .1, tRo + .3), t);
+    pilula("eletronico = verdadeiro", 1720, 300, seg(t, tV - .1, tV + .3), "#bbf7d0", 22, "#14532d");
+    pilula("tela = falso", 1720, 368, seg(t, tF - .1, tF + .3), "#fecaca", 22, "#7f1d1d");
+    telaSaida(1560, 420, 330, 190, ["Teclado"], seg(t, tAp - .1, tAp + .4), t);
+    rafa(1725, 905, .4, [[INI[11], "foco"], [tTe - .05, "pensando"], [tAp - .05, "feliz"]], t);
     // o caminho que o programa seguiu acende
-    const kc = seg(t, tRo, tAp); if (kc > 0) { g.save(); g.strokeStyle = `rgba(253,224,71,${.8 * kc})`; g.lineWidth = 8; g.setLineDash([16, 10]); g.lineDashOffset = -t * 60; rr(x0 - 16, 216, 560, 130 + 380 * cl(kc * 1.2), 18); g.stroke(); g.restore(); }
+    const kc = seg(t, tRo, tAp); if (kc > 0) { g.save(); g.strokeStyle = `rgba(253,224,71,${.8 * kc})`; g.lineWidth = 8; g.setLineDash([16, 10]); g.lineDashOffset = -t * 60; rr(x0 - 16, Y(0) - 22, 640, 70 + (Y(4) - Y(0)) * cl(kc * 1.2), 18); g.stroke(); g.restore(); }
     tela(); palavra("SE, SENÃO", 960, 470, seg(t, INI[11] + .1, INI[11] + .5) * (1 - seg(t, tEd + .1, tEd + .4)), 90);
   } };
 
@@ -346,10 +365,11 @@ CENAS[12] = { chip: "IA",
     // exemplos entram numa máquina que monta a árvore sozinha
     const kM = seg(t, tAp - .1, tAp + .4); if (kM > 0) {
       cartaoBranco(520, 560, 520, 520, kM, -.02, () => { txt("exemplos", 0, -210, 38, 900, NAVY); [["🍎", "vermelha · redonda"], ["🍌", "amarela · comprida"], ["🍋", "amarela · redonda"]].forEach(([e, s], i) => { const ke = seg(t, tEx - .2 + i * .25, tEx + .1 + i * .25); g.save(); g.translate(400 * eio(ke), 0); g.globalAlpha *= 1 - .6 * ke; emoji(e, -170, -100 + i * 120, 70); txt(s, 20, -100 + i * 120, 28, 800, "#475569"); g.restore(); }); });
-      cartaoBranco(1340, 560, 640, 520, seg(t, tAl - .1, tAl + .4), .02, () => { txt("🤖 a IA monta a árvore", 0, -210, 36, 900, NAVY);
+      cartaoBranco(1300, 560, 620, 520, seg(t, tAl - .1, tAl + .4), .02, () => { txt("🤖 a IA monta a árvore", 0, -210, 36, 900, NAVY);
         const kA = seg(t, tEx, tEx + 1.4); porta(0, -100, "É AMARELA?", seg(kA, 0, .3), 0, t);
         g.lineWidth = 10; g.lineCap = "round"; g.strokeStyle = "#86efac"; g.beginPath(); g.moveTo(-90, -40); g.lineTo(-90 - 100 * eio(seg(kA, .3, .6)), -40 + 110 * eio(seg(kA, .3, .6))); g.stroke(); g.strokeStyle = "#fca5a5"; g.beginPath(); g.moveTo(90, -40); g.lineTo(90 + 100 * eio(seg(kA, .3, .6)), -40 + 110 * eio(seg(kA, .3, .6))); g.stroke();
         if (kA > .6) { emoji("🍌 🍋", -190, 120, 54); emoji("🍎", 190, 120, 60); } }); }
+    virado(1810, () => rafa(1810, 880, .45, [[INI[12], "curiosa"], [tAp - .05, "surpresa"], [tEx + 1, "feliz"]], t));
     tela();
   } };
 
@@ -371,20 +391,20 @@ CENAS[13] = { chip: "MISSÃO CUMPRIDA",
 
 /* ================= cena 14 — ONDE EU USO ISSO? ================= */
 CENAS[14] = { chip: "ONDE EU USO ISSO?",
-  sons() { return [[INI[14] + .1, "whoosh"], [wt(14, "telefone"), "pop"], [wt(14, "triagem"), "pop"], [wt(14, "prioridade"), "ding"], [wt(14, "filtros"), "pop"]]; },
+  sons() { return [[INI[14] + .1, "whoosh"], [wt(14, "telefone"), "pop"], [wt(14, "triagem"), "pop"], [wt(14, "prioridade"), "ding"], [wt(14, "filtros"), "pop"], [wt(14, "preco"), "click"], [wt(14, "tamanho"), "click"], [wt(14, "cor", 1), "click"]]; },
   draw(t) {
-    const tTe = wt(14, "telefone"), tTr = wt(14, "triagem"), tFe = wt(14, "febre"), tTd = wt(14, "tres"), tPr = wt(14, "prioridade"), tFi = wt(14, "filtros"), tPc = wt(14, "preco");
-    const cam = camAt(t, [[INI[14], 960, 540, 1.04], [tTe - .3, 480, 520, 1.12], [tTr - .3, 960, 520, 1.1], [tFi - .3, 1440, 520, 1.12], [FIMC[14] - 1.2, 960, 540, 1, "out"]]);
+    const tUm = wt(14, "um"), tDois = wt(14, "dois"), tTe = wt(14, "telefone"), tTr = wt(14, "triagem"), tFe = wt(14, "febre"), tTd = wt(14, "tres"), tPr = wt(14, "prioridade"), tFi = wt(14, "filtros"), tPc = wt(14, "preco");
+    const cam = camAt(t, [[INI[14], 960, 540, 1.04], [tTe - .3, 560, 520, 1.08], [tTr - 1, 600, 520, 1.08], [tTr - .3, 960, 520, 1.08], [tFi - 1, 980, 520, 1.08], [tFi - .3, 1360, 520, 1.08], [FIMC[14] - 1.2, 960, 540, 1, "out"]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     cartaoBranco(480, 500, 440, 560, seg(t, tTe - .1, tTe + .4), -.02, () => { txt("📞 atendimento", 0, -235, 32, 900, NAVY);
-      ["Digite 1: boleto", "   ↳ 1: 2ª via", "   ↳ 2: pagar", "Digite 2: falar", "   com atendente"].forEach((s, i) => txt(s, -180, -150 + i * 64, 28, 800, NAVY, "left")); });
+      [["Digite 1: boleto", 0, tUm], ["↳ 1: 2ª via", 44, tUm + .4], ["↳ 2: pagar", 44, tUm + .6], ["Digite 2: atendente", 0, tDois]].forEach(([s, dx, q], i) => { const k = seg(t, q - .1, q + .2); if (k > .5 && i % 3 === 0) { g.fillStyle = "#fef9c3"; rr(-195, -182 + i * 72, 390, 60, 14); g.fill(); } txt(s, -180 + dx, -150 + i * 72, 30, 800, NAVY, "left"); }); });
     cartaoBranco(960, 500, 440, 560, seg(t, tTr - .1, tTr + .4), .02, () => { txt("🏥 triagem", 0, -235, 32, 900, NAVY);
       porta(0, -130, "TEM FEBRE?", seg(t, tFe - .1, tFe + .3), pisca(t, tFe, tTd), t);
       g.save(); g.lineCap = "round"; g.strokeStyle = "#86efac"; g.lineWidth = 12; g.beginPath(); g.moveTo(-60, -78); g.lineTo(-60, -78 + 50 * eio(seg(t, tTd - .3, tTd))); g.stroke(); g.translate(0, 10); g.scale(.78, .78); porta(0, 0, "MAIS DE 3 DIAS?", seg(t, tTd - .1, tTd + .3), pisca(t, tTd, tPr), t); g.restore();
       const kc = seg(t, tPr - .1, tPr + .4); [["#ef4444", -130], ["#facc15", 0], ["#22c55e", 130]].forEach(([c, x], i) => { const z = back(seg(kc, i * .2, i * .2 + .5)); if (z <= 0) return; g.save(); g.translate(x, 150); g.scale(z, z); g.fillStyle = c; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 40, 0, 7); g.fill(); g.stroke(); g.restore(); });
       txt("cor de prioridade", 0, 240, 26, 800, "#475569"); });
     cartaoBranco(1440, 500, 440, 560, seg(t, tFi - .1, tFi + .4), -.02, () => { txt("🛒 filtros da loja", 0, -235, 32, 900, NAVY);
-      [["💰 preço", tPc], ["📏 tamanho", tPc + .6], ["🎨 cor", tPc + 1.2]].forEach(([s, q], i) => { const k = seg(t, q - .1, q + .3); g.save(); g.globalAlpha *= .35 + .65 * k; g.fillStyle = k > .5 ? "#fef9c3" : "#f1f5f9"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-170, -150 + i * 110, 340, 80, 16); g.fill(); g.stroke(); txt(s, 0, -110 + i * 110, 32, 800, NAVY); g.restore(); }); });
+      [["💰 preço", tPc, "#22c55e"], ["📏 tamanho", wt(14, "tamanho"), "#3b82f6"], ["🎨 cor", wt(14, "cor", 1), "#f97316"]].forEach(([s, q, c], i) => { const k = seg(t, q - .1, q + .2), z = 1 + .08 * Math.sin(Math.PI * seg(t, q - .1, q + .4)); g.save(); g.translate(0, -110 + i * 110); g.scale(z, z); if (k > 0) brilho(0, 0, 200, k * .6, t); g.fillStyle = k > .5 ? c : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-170, -40, 340, 80, 40); g.fill(); g.stroke(); txt(s, 0, 2, 34, 900, k > .5 ? "#fff" : NAVY); g.restore(); }); });
     tela(); palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[14] + .1, INI[14] + .5) * (1 - seg(t, tTe - .4, tTe)), 76);
   } };
 
