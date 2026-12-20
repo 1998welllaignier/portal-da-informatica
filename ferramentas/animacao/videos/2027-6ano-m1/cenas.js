@@ -156,7 +156,7 @@ CENAS[2] = { chip: "AS FERRAMENTAS",
     const ks = seg(t, tSe - .2, tSe + .3); if (ks > 0) { cartaoBranco(960, 300, 520, 260, ks, 0, () => { g.fillStyle = "#38bdf8"; g.fillRect(-250, -120, 500, 240); ponteiro(mvx * 2, -30, 1.3, 0); }, "#38bdf8"); }
     tela();
     virado(1830, () => kaua(1830, 900, .42, [[INI[2], "explicando"], [tRa - .05, "animada"], [tPo - .05, "feliz"]], t));
-    termoIngles("mouse", "rato", "o fio parece um rabinho", 1300, 250, seg(t, tM2 - .1, tM2 + .4) * (1 - seg(t, tSe - .5, tSe - .2)));
+    termoIngles("mouse", "rato", "o fio parece um rabinho", 1240, 330, seg(t, tM2 - .1, tM2 + .4) * (1 - seg(t, tSe - .5, tSe - .2)));
     pilula("PONTEIRO: a setinha da tela", 960, 480, seg(t, tPo - .05, tPo + .3), YEL, 36);
   } };
 
@@ -332,7 +332,7 @@ CENAS[10] = { chip: "ACHOU!",
       barraTarefas(x0, y0 + h - 54, w, t, [["🎮", true], ["📁", false]], pisca(t, tDs - .1, tVo));
       const u = eio(seg(t, tCl - .9, tCl - .05)); ponteiro(lerp(mx + 120, x0 + 96, u), lerp(my, y0 + h - 30, u), 1, seg(t, tIc - .1, tIc + .3) * (t < tIc + .3 ? 1 : 0));
     });
-    const kl = seg(t, tDc - .1, tDc + .3) * (1 - seg(t, tCl - .3, tCl)); if (kl > 0) { g.save(); g.translate(430, 290); g.scale(back(kl), back(kl)); brilho(0, 0, 100, kl, t); emoji("💡", 0, 0, 100); g.restore(); }
+    const kl = seg(t, tDc - .1, tDc + .3) * (1 - seg(t, tDs - .8, tDs - .5)); if (kl > 0) { g.save(); g.translate(430, 290); g.scale(back(kl), back(kl)); brilho(0, 0, 100, kl, t); emoji("💡", 0, 0, 100); g.restore(); }
     lara(430, 790, .64, [[INI[10], "pensando"], [tDc - .05, "surpresa"], [tMi, "animada"], [tVo, "feliz"], [tCu - .05, "orgulhosa"]], t);
     virado(1780, () => kaua(1780, 790, .62, [[INI[10], "curiosa"], [tVo, "feliz"], [tCu, "animada"]], t));
     balao("eu cliquei em minimizar!", 430, 180, seg(t, tMi - .3, tMi) * (1 - seg(t, tCl - .3, tCl - .1)), 1);
