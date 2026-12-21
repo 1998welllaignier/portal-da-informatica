@@ -28,7 +28,7 @@ function janela(x, y, w, h, tit, cor, dentro, luzB, t) {
   g.fillStyle = cor || "#3b82f6"; rr(-w / 2, -h / 2, w, 50, [16, 16, 0, 0]); g.fill(); g.stroke();
   txt(tit, -w / 2 + 22, -h / 2 + 26, 24, 800, "#fff", "left");
   const lb = luzB || [0, 0, 0];
-  [["–", 150, "#e2e8f0"], ["□", 100, "#e2e8f0"], ["✕", 50, "#ef4444"]].forEach(([s, dx, c], i) => { const bx = w / 2 - dx, by = -h / 2 + 25; if (lb[i] > 0) brilho(bx, by, 60, lb[i], t); g.fillStyle = lb[i] > .5 ? (i === 2 ? "#ef4444" : YEL) : c; g.strokeStyle = NAVY; g.lineWidth = 3; rr(bx - 20, by - 16, 40, 32, 8); g.fill(); g.stroke(); txt(s, bx, by + 1, 24, 900, i === 2 && lb[i] <= .5 ? "#fff" : NAVY); });
+  [["–", 150, "#e2e8f0"], ["□", 100, "#e2e8f0"], ["✕", 50, "#ef4444"]].forEach( /* maximizada: o botão vira restaurar (❐) */([s, dx, c], i) => { const bx = w / 2 - dx, by = -h / 2 + 25; if (lb[i] > 0) brilho(bx, by, 60, lb[i], t); g.fillStyle = lb[i] > .5 ? (i === 2 ? "#ef4444" : YEL) : c; g.strokeStyle = NAVY; g.lineWidth = 3; rr(bx - 20, by - 16, 40, 32, 8); g.fill(); g.stroke(); if (i === 1 && window.JANELA_MAX) { g.lineWidth = 2.5; g.strokeRect(bx - 5, by - 9, 12, 10); g.fillStyle = g.fillStyle; g.strokeRect(bx - 9, by - 4, 12, 10); } else txt(s, bx, by + 1, 24, 900, i === 2 && lb[i] <= .5 ? "#fff" : NAVY); }); /* maximizada: o botão vira restaurar (dois quadradinhos) */
   g.save(); g.beginPath(); g.rect(-w / 2 + 3, -h / 2 + 52, w - 6, h - 55); g.clip(); if (dentro) dentro(w, h); g.restore();
   g.restore();
 }
@@ -68,7 +68,7 @@ function tecla(x, y, w, h, rot, k, on, t, o) { if (k <= 0) return; o = o || {}; 
   g.fillStyle = "#94a3b8"; rr(-w / 2, -h / 2 + 10 - d, w, h, 16); g.fill(); g.fillStyle = on > .5 ? YEL : "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-w / 2, -h / 2, w, h, 16); g.fill(); g.stroke();
   txt(rot, o.cantoSup || o.canto ? -w / 2 + 30 : 0, o.cantoSup || o.canto ? h / 2 - 34 : 2, o.tam || 34, 900, NAVY, o.cantoSup || o.canto ? "left" : "center");
   if (o.cantoSup) txt(o.cantoSup, -w / 2 + 30, -h / 2 + 32, 30, 800, "#475569", "left");
-  if (o.canto) { if (o.cantoLuz > 0) brilho(w / 2 - 40, h / 2 - 44, 50, o.cantoLuz, t); txt(o.canto, w / 2 - 22, h / 2 - 40, (o.cantoLuz > .5 ? 50 : 42) * (o.cantoZoom || 1), 900, "#1d4ed8", "right"); }
+  if (o.canto) { if (o.cantoLuz > 0) brilho(w / 2 - 40, h / 2 - 44, 50, o.cantoLuz, t); txt(o.canto, w / 2 - 22, h / 2 - 40, (o.cantoLuz > .5 ? 50 : 42) * (o.cantoZoom || 1), o.cantoPeso || 900, "#1d4ed8", "right"); }
   if (o.led != null) { g.fillStyle = o.led > .5 ? "#22c55e" : "#cbd5e1"; g.beginPath(); g.arc(w / 2 - 24, -h / 2 + 22, 9, 0, 7); g.fill(); g.stroke(); }
   g.restore(); }
 /** caixa de texto com cursor; linhas = textos; cur = [linha, posição] */
@@ -243,17 +243,18 @@ CENAS[6] = { chip: "O TECLADO",
     let L = ["lara"], cur = [0, 4];
     if (t > tMa - .1) L = ["Lara"];
     if (t > tCa) { L = ["Lara", led ? "LARA" : "LARA ok"]; cur = [1, L[1].length]; }
+    if (t > tBe) { L = ["Lara", "30"]; cur = [1, 2]; } // digita o 30 enquanto fala do AltGr
     if (t > tGr - .1) { L = ["Lara", "30°"]; cur = [1, 3]; }
     if (t > tMo - .1) cur = [1, Math.round(3 - 3 * seg(t, tMo, tMo + .8))];
     caixaTexto(300, 200, 780, 220, L, cur, t, pisca(t, tMo - .1, tMo + 1));
     const lz = (a, b) => pisca(t, a - .05, b);
     tecla(330, 600, 260, 110, "Caps Lock", 1, lz(tCa, tAl - .2), t, { tam: 30, led });
     tecla(330, 740, 260, 110, "⇧ Shift", 1, lz(tSh, tCa - .2), t, { tam: 30 });
-    tecla(680, 590, 170, 170, "E", 1, lz(tGr - .1, tAg - .2), t, { canto: "°", cantoZoom: 1.9, cantoLuz: lz(tDs, tAg - .2), tam: 44 }); // AltGr + E = grau
+    tecla(680, 590, 170, 170, "E", 1, lz(tGr - .1, tAg - .2) + lz(tJu + .2, tSe - .4), t, { canto: "°", cantoZoom: 1.7, cantoPeso: 400, cantoLuz: lz(tDs, tAg - .2) + lz(tJu + .2, tSe - .4), tam: 44 }); // AltGr + E = grau
     tecla(760, 740, 240, 110, "espaço", 1, lz(tBe, tBe + .6), t, { tam: 26 }); // a barra de espaço (o AltGr fica à direita dela)
     { const kx = seg(t, tAg - .1, tAg + .3) * (1 - seg(t, tSe - .4, tSe - .1)); // "alguns teclados não têm AltGr"
       tecla(1030, 740, 260, 110, "AltGr", 1, lz(tAl, tAg - .2), t, { tam: 30 });
-      if (kx > 0) { g.save(); g.globalAlpha = kx; g.strokeStyle = "#dc2626"; g.lineWidth = 14; g.lineCap = "round"; g.beginPath(); g.moveTo(920, 700); g.lineTo(1140, 780); g.moveTo(1140, 700); g.lineTo(920, 780); g.stroke(); g.restore(); } }
+      if (kx > 0) { g.save(); g.globalAlpha = kx; g.globalAlpha = kx * .7; g.strokeStyle = "#dc2626"; g.lineWidth = 7; g.lineCap = "round"; g.beginPath(); g.moveTo(915, 696); g.lineTo(1145, 784); g.moveTo(1145, 696); g.lineTo(915, 784); g.stroke(); /* fino e transparente: o nome AltGr continua legível */ g.restore(); } }
     { const kc = seg(t, tCt - .3, tCt + .1) * (1 - seg(t, tSe - .4, tSe - .1)); // sem AltGr: Ctrl + Alt juntos
       if (kc > 0) { g.save(); g.globalAlpha = kc; tecla(1330, 450, 200, 100, "Ctrl", 1, lz(tCt, tSe - .4), t, { tam: 30 }); txt("+", 1465, 450, 60, 900, NAVY); tecla(1600, 450, 200, 100, "Alt", 1, lz(tJu - .4, tSe - .4), t, { tam: 30 }); g.restore(); } }
     [["←", 1330, 740], ["↓", 1460, 740], ["→", 1590, 740], ["↑", 1460, 610]].forEach(([s, x, y], i) => tecla(x, y, 110, 110, s, 1, i === 0 ? lz(tMo, tMo + .9) : lz(tSe, tMo), t, { tam: 36 }));
@@ -261,7 +262,7 @@ CENAS[6] = { chip: "O TECLADO",
     termoIngles("Shift", "trocar", "segure: a letra troca para maiúscula", 1460, 300, seg(t, tSh - .1, tSh + .4) * (1 - seg(t, tCa - .5, tCa - .2)), .72);
     pilula("Caps Lock: a trava das maiúsculas", 1460, 300, seg(t, tCa - .05, tCa + .3) * (1 - seg(t, tAl - .3, tAl - .1)), "#fff", 30);
     pilula("AltGr: o desenho do cantinho", 1460, 300, seg(t, tAl - .05, tAl + .3) * (1 - seg(t, tAg - .3, tAg - .1)), "#fff", 30);
-    pilula("sem AltGr? Ctrl + Alt", 1460, 300, seg(t, tAg - .05, tAg + .3) * (1 - seg(t, tSe - .3, tSe - .1)), "#fff", 30);
+    pilula("sem AltGr? Ctrl + Alt no lugar dele", 1460, 300, seg(t, tAg - .05, tAg + .3) * (1 - seg(t, tSe - .3, tSe - .1)), "#fff", 30);
     pilula("setas: movem o cursor", 1460, 300, seg(t, tSe - .05, tSe + .3), "#fff", 30);
   } };
 
@@ -287,14 +288,14 @@ function desktopGrande(t, cam, dentro) { telaGrandeFundo(t, cam, "#e2e8f0"); mon
 CENAS[8] = { chip: "OS 3 BOTÕES",
   sons() { return [[wt(8, "Minimizar"), "click"], [wt(8, "esconde"), "desce"], [wt(8, "Maximizar"), "click"], [wt(8, "toda"), "voa"], [wt(8, "restaurar"), "click"], [wt(8, "xis"), "click"], [wt(8, "fecha"), "sumiu"]]; },
   draw(t) {
-    const tMi = wt(8, "Minimizar"), tEs = wt(8, "esconde"), tCo = wt(8, "continua"), tMa = wt(8, "Maximizar"), tTo = wt(8, "toda"), tRe = wt(8, "restaurar"), tAn = wt(8, "antes"), tXi = wt(8, "xis"), tFe = wt(8, "fecha");
+    const tMi = wt(8, "Minimizar"), tEs = wt(8, "esconde"), tCo = wt(8, "continua"), tMa = wt(8, "Maximizar"), tTo = wt(8, "toda"), tRe = wt(8, "restaurar"), tVo = wt(8, "volta"), tAn = wt(8, "antes"), tXi = wt(8, "xis"), tFe = wt(8, "fecha");
     const cam = camAt(t, [[INI[8], 960, 540, 1], [FIMC[8], 960, 540, .98]]);
     desktopGrande(t, cam, (x0, y0, w, h) => {
       // estado da janela: normal → minimizada (desce) → volta → maximizada → restaurada → fechada
-      const kMin = seg(t, tEs - .2, tEs + .4) * (1 - seg(t, tMa - .6, tMa - .2)), kMax = seg(t, tTo - .3, tTo + .3) * (1 - seg(t, tAn - .3, tAn + .2)), kFe = seg(t, tFe - .1, tFe + .3);
+      const kMin = seg(t, tEs - .2, tEs + .4) * (1 - seg(t, tMa - .6, tMa - .2)), kMax = seg(t, tTo - .3, tTo + .3) * (1 - seg(t, tVo - .1, tVo + .5)), kFe = seg(t, tFe - .1, tFe + .3);
       const W0 = 700, H0 = 420, X0 = 960, Y0 = 430, W = lerp(W0, w, eio(kMax)), H = lerp(H0, h - 54, eio(kMax)), X = X0, Y = lerp(Y0, y0 + (h - 54) / 2, eio(kMax));
       iconeArea(x0 + 90, y0 + 90, "🎮", "Jogo", 0);
-      if (kFe < 1) { const tx = x0 + 90, ty = y0 + h - 27, z = lerp(1, .06, eio(kMin)) * (1 - kFe); g.save(); g.translate(lerp(X, tx, eio(kMin)), lerp(Y, ty, eio(kMin))); g.scale(Math.max(z, .001), Math.max(z, .001)); janela(0, 0, W, H, "Jogo da escola", "#7c3aed", (w2, h2) => telaJogo(w2, h2, t), [pisca(t, tMi - .1, tEs + .2), pisca(t, tMa - .1, tTo + .2) + pisca(t, tRe - .1, tAn + .2), pisca(t, tXi - .1, tFe + .2)], t); g.restore(); }
+      if (kFe < 1) { const tx = x0 + 90, ty = y0 + h - 27, z = lerp(1, .06, eio(kMin)) * (1 - kFe); g.save(); g.translate(lerp(X, tx, eio(kMin)), lerp(Y, ty, eio(kMin))); g.scale(Math.max(z, .001), Math.max(z, .001)); window.JANELA_MAX = kMax > .5 && t < tVo; janela(0, 0, W, H, "Jogo da escola", "#7c3aed", (w2, h2) => telaJogo(w2, h2, t), [pisca(t, tMi - .1, tEs + .2), pisca(t, tMa - .1, tTo + .2) + pisca(t, tRe - .1, tAn + .2), pisca(t, tXi - .1, tFe + .2)], t); window.JANELA_MAX = false; g.restore(); }
       if (kFe > 0 && kFe < 1) { g.save(); g.globalAlpha *= 1 - kFe; emoji("💨", X, Y, 140 + 80 * kFe); g.restore(); }
       barraTarefas(x0, y0 + h - 54, w, t, [["🎮", kFe < 1]], pisca(t, tEs + .2, tCo + .8));
     });
@@ -302,7 +303,7 @@ CENAS[8] = { chip: "OS 3 BOTÕES",
     lara(140, 900, .42, [[INI[8], "curiosa"], [tEs - .05, "surpresa"], [tCo, "pensando"], [tTo - .05, "animada"], [tFe - .05, "surpresa"]], t);
     pilula("– minimizar: desce, mas continua aberto", 960, 150, seg(t, tMi - .05, tMi + .3) * (1 - seg(t, tMa - .3, tMa - .1)), YEL, 36);
     pilula("□ maximizar: a tela toda", 960, 150, seg(t, tMa - .05, tMa + .3) * (1 - seg(t, tRe - .3, tRe - .1)), YEL, 36);
-    pilula("❐ restaurar: volta ao tamanho de antes", 960, 150, seg(t, tRe - .05, tRe + .3) * (1 - seg(t, tXi - .3, tXi - .1)), YEL, 36);
+    pilula("restaurar: volta ao tamanho de antes", 960, 150, seg(t, tRe - .05, tRe + .3) * (1 - seg(t, tXi - .3, tXi - .1)), YEL, 36);
     pilula("✕ fecha a janela e o programa", 960, 150, seg(t, tXi - .05, tXi + .3), "#fecaca", 36, "#7f1d1d");
   } };
 
