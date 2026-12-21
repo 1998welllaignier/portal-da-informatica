@@ -8,9 +8,9 @@ Cada jeito de apertar o máus faz uma coisa. Um clique escolhe. Dois cliques rap
 
 Segurando o botão e movendo, você arrasta as coisas de lugar. E girando a rodinha do meio, você rola a página para cima e para baixo. Essa rodinha se chama escrôl, que em inglês quer dizer rolar.
 
-Agora, o teclado. Ênter confirma ou pula para a linha de baixo. A barra de espaço separa as palavras. Békspeis, que em inglês quer dizer espaço para trás, apaga a letra antes do cursor, aquela barrinha que pisca. E dilíti apaga a letra depois do cursor.
+Agora, o teclado. Ênter confirma ou pula para a linha de baixo. A barra de espaço separa as palavras. Békspeis, que em inglês quer dizer espaço para trás, apaga a letra antes do cursor, aquela barrinha que pisca. E dilít apaga a letra depois do cursor.
 
-Chíft, em inglês, quer dizer trocar: segurando essa tecla, a letra troca para maiúscula. Képs lók é a trava das maiúsculas: liga e desliga as maiúsculas para todas as letras. Ált gê érre, segurando, faz o desenho do cantinho da tecla. E as setas movem o cursor.
+Chíft, em inglês, quer dizer trocar: segurando essa tecla, a letra troca para maiúscula. Képs lók é a trava das maiúsculas: liga e desliga as maiúsculas para todas as letras. Ált gê érre fica à direita da barra de espaço: segurando, ele faz o desenho pequenininho do cantinho da tecla, como o símbolo de grau. Alguns teclados não têm Ált gê érre, só Ált: neles, segure Contrôl e Ált juntos, que funciona igual. E as setas movem o cursor.
 
 Imagine o computador como um prédio cheio de janelas. Cada programa aberto é uma janela. No canto de cima, à direita, toda janela tem três botões.
 
