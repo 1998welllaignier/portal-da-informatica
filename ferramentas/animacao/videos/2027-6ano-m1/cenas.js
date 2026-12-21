@@ -207,9 +207,9 @@ CENAS[4] = { chip: "ARRASTAR E ROLAR",
 
 /* ================= cena 5 — TECLADO: Enter, espaço, Backspace, Delete ================= */
 CENAS[5] = { chip: "O TECLADO",
-  sons() { return [[wt(5, "Enter"), "click"], [wt(5, "barra"), "click"], [wt(5, "Bekspeis"), "click"], [wt(5, "apaga"), "sumiu"], [wt(5, "pisca"), "tique"], [wt(5, "dilit"), "click"], [wt(5, "depois"), "sumiu"]]; },
+  sons() { return [[wt(5, "Enter"), "click"], [wt(5, "barra"), "click"], [wt(5, "Bekspeis"), "click"], [wt(5, "apaga"), "sumiu"], [wt(5, "pisca"), "tique"], [wt(5, "Delete"), "click"], [wt(5, "depois"), "sumiu"]]; },
   draw(t) {
-    const tEn = wt(5, "Enter"), tLi = wt(5, "linha"), tBa = wt(5, "barra"), tSe = wt(5, "separa"), tBk = wt(5, "Bekspeis"), tAp = wt(5, "apaga"), tCu = wt(5, "cursor"), tPi = wt(5, "pisca"), tDe = wt(5, "dilit"), tDp = wt(5, "depois");
+    const tEn = wt(5, "Enter"), tLi = wt(5, "linha"), tBa = wt(5, "barra"), tSe = wt(5, "separa"), tBk = wt(5, "Bekspeis"), tAp = wt(5, "apaga"), tCu = wt(5, "cursor"), tPi = wt(5, "pisca"), tDe = wt(5, "Delete"), tDp = wt(5, "depois");
     const cam = camAt(t, [[INI[5], 960, 540, 1], [FIMC[5], 960, 540, .98]]);
     telaGrandeFundo(t, cam, "#eef2f8");
     // o texto muda conforme cada tecla

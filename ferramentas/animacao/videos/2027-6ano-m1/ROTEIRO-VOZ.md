@@ -2,7 +2,7 @@
 
 Refeito no modelo novo (animação em código), decisão do professor em 18/12/2026. Substitui o vídeo antigo (ferramentas/video2d/2027-6ano-m1). Texto conferido com a apostila atual (fontes/informatica-6ano-2027-1bim.md, M1).
 
-⚠️ v4 (21/12/2026, depois do professor assistir a v3): (1) o nome escrito "Cauã" com nota de pronúncia (na v3 o do começo saiu "Kaun" e o do fim saiu certo); (2) Delete escrito "dilít" com nota "termina seco no T" e falado como "a tecla dilít" (a palavra no meio da frase, decisão do professor) (na v3, escrito "dilít", saiu "diliti"); (3) o AltGr explicado melhor: onde fica, um exemplo (grau) e que alguns teclados só têm Alt, e aí Ctrl + Alt faz o mesmo (o vídeo ⌨️ Especial Teclado aprofunda); (4) a rodinha do mouse ganhou o nome: escrôl (scroll), que quer dizer rolar; (5) "salva o trabalho e fecha o programa sem perder nada".
+⚠️ v4 (21/12/2026, depois do professor assistir a v3): (1) o nome escrito "Cauã" com nota de pronúncia (na v3 o do começo saiu "Kaun" e o do fim saiu certo); (2) Delete escrito "dilít" com nota "termina seco no T" e agora escrito normal, "a tecla Delete", com nota de pronúncia (decisão do professor; na v2, escrito "Delete" sozinho, saiu soletrado) (na v3, escrito "dilít", saiu "diliti"); (3) o AltGr explicado melhor: onde fica, um exemplo (grau) e que alguns teclados só têm Alt, e aí Ctrl + Alt faz o mesmo (o vídeo ⌨️ Especial Teclado aprofunda); (4) a rodinha do mouse ganhou o nome: escrôl (scroll), que quer dizer rolar; (5) "salva o trabalho e fecha o programa sem perder nada".
 
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
@@ -15,14 +15,14 @@ Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativ
 REGRAS
 1. O que está entre colchetes é a emoção do trecho: use, mas NÃO leia.
 2. Leia exatamente o texto, sem trocar, tirar ou acrescentar palavras.
-3. As palavras em inglês já estão escritas do jeito que se fala (máus, escrôl, ênter, békspeis, dilít, chíft, képs lók, ált gê érre, ált, contrôl, désktop): leia exatamente como está escrito, nunca soletre.
+3. As palavras em inglês já estão escritas do jeito que se fala (máus, escrôl, ênter, békspeis, chíft, képs lók, ált gê érre, ált, contrôl, désktop): leia exatamente como está escrito, nunca soletre.
 4. Faça 1 segundo de pausa entre um parágrafo e outro. Antes de "Onde eu uso isso?", faça 2 segundos.
 5. Não coloque música nem efeitos: só a voz.
 
 PRONÚNCIA
 - Lara: LÁ-ra
 - Cauã: cau-Ã, com o "ã" nasal no final, como em "irmã". Leia igual as duas vezes que o nome aparece (escrito com C de propósito)
-- dilít: di-LÍT, termina seco no T, SEM vogal no final (não é "diliti" nem "deléte")
+- Delete: é a palavra em inglês, fale inteira como no inglês, di-LÍT, terminando seco no T. NUNCA soletre (não é "D-E-L-E-T-E", nem "diliti", nem "deléte")
 - Ált: ÁUT · Contrôl: con-TRÔL
 
 TEXTO
@@ -42,7 +42,7 @@ Cada jeito de apertar o máus faz uma coisa. Um clique escolhe. Dois cliques rap
 Segurando o botão e movendo, você arrasta as coisas de lugar. E girando a rodinha do meio, você rola a página para cima e para baixo. Essa rodinha se chama escrôl, que em inglês quer dizer rolar.
 
 [explicando devagar, uma tecla de cada vez]
-Agora, o teclado. Ênter confirma ou pula para a linha de baixo. A barra de espaço separa as palavras. Békspeis, que em inglês quer dizer espaço para trás, apaga a letra antes do cursor, aquela barrinha que pisca. E a tecla dilít apaga a letra depois do cursor.
+Agora, o teclado. Ênter confirma ou pula para a linha de baixo. A barra de espaço separa as palavras. Békspeis, que em inglês quer dizer espaço para trás, apaga a letra antes do cursor, aquela barrinha que pisca. E a tecla Delete apaga a letra depois do cursor.
 
 [explicando devagar, uma tecla de cada vez]
 Chíft, em inglês, quer dizer trocar: segurando essa tecla, a letra troca para maiúscula. Képs lók é a trava das maiúsculas: liga e desliga as maiúsculas para todas as letras. Ált gê érre fica à direita da barra de espaço: segurando, ele faz o desenho pequenininho do cantinho da tecla, como o símbolo de grau. Alguns teclados não têm Ált gê érre, só Ált: neles, segure Contrôl e Ált juntos, que funciona igual. E as setas movem o cursor.
