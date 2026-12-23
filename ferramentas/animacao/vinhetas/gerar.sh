@@ -1,13 +1,13 @@
 #!/bin/bash
 # 🎞️ Gera uma VINHETA NOVA de abertura (amostras de 23/12/2026; nenhuma substitui a pixel até o professor aprovar).
-# uso: bash ferramentas/animacao/vinhetas/gerar.sh <turma|portal|circuito> "MISSÃO 2" "TÍTULO" "7º ANO" saida.mp4 [video.mp4 final.mp4]
+# uso: bash ferramentas/animacao/vinhetas/gerar.sh <turma|portal|circuito|napolitano> "MISSÃO 2" "TÍTULO" "7º ANO" saida.mp4 [video.mp4 final.mp4]
 #   com video.mp4 e final.mp4: cola a vinheta antes do vídeo (como o --vinheta do montar.sh faz com a pixel).
 # Passos: biblioteca no mg-styles-15 (pasta própria, não briga com o montar.sh) → sons da página → imagem → música
 #         própria da vinheta (jingle.py) + efeitos → volume −15 LUFS e pico abaixo de −1 dBTP → conferências.
 set -e
 AQUI=$(cd "$(dirname "$0")" && pwd); LIB=$(cd "$AQUI/.." && pwd); MG=${MG:-/home/claude/mg-styles-15}
 IDEIA=$1; MIS=$2; TIT=$3; SER=$4; SAIDA=$5; VID=$6; FINAL=$7
-[ -d "$AQUI/$IDEIA" ] || { echo "ideia desconhecida: $IDEIA (turma, portal ou circuito)"; exit 2; }
+[ -d "$AQUI/$IDEIA" ] || { echo "ideia desconhecida: $IDEIA (turma, portal, circuito ou napolitano)"; exit 2; }
 bash "$LIB/../preparar_maquina.sh" --conferir >/dev/null 2>&1 || { echo "⛔ máquina não está pronta (bash ferramentas/preparar_maquina.sh)"; exit 2; }
 [ -f "$MG/harness/render.mjs" ] || { echo "⛔ falta o mg-styles-15 (rode o montar.sh uma vez)"; exit 2; }
 # trava: comentário "//" no meio de uma linha engole o código que vem depois (já quebrou a câmera do circuito em 23/12)

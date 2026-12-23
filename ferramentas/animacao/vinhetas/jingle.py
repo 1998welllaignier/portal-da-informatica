@@ -94,9 +94,49 @@ def circuito(d):
     t = tt(.9); poe(out, d - .95, np.sin(2 * np.pi * np.cumsum(np.linspace(200, 2000, len(t))) / SR) * .12 * np.linspace(0, 1, len(t)))
     return out
 
+def napolitano(d):
+    """os três estilos em sequência, como a imagem: circuito (0–2,35) → portal (2,35–5,9) → turma (5,9–10)"""
+    out = np.zeros(int(SR * (d + 2)))
+    # ATO 1 · circuito: baixo pulsando e arpejo subindo enquanto as faíscas correm
+    b = 60 / 124
+    for i in range(int(2.35 / (b / 2))):
+        t0 = i * b / 2; m = [45, 45, 52, 45, 48, 45, 52, 55][i % 8]
+        poe(out, t0, lp(tom(m, b / 2 * .9, "quad", .22, .003, .05), 900))
+        if i % 2 == 0 and t0 > .1: poe(out, t0, bumbo() * .6)
+        if i % 2 == 1: poe(out, t0, chimbal())
+    esc = [69, 72, 76, 79, 81, 84, 88, 91]
+    for i in range(10): poe(out, .1 + i * .13, tom(esc[i % 8], .16, "pluck", .15))
+    for t0 in (1.38, 1.55, 1.45, 1.55):
+        z = tt(.12); poe(out, t0, np.sin(2 * np.pi * np.cumsum(np.linspace(2400, 600, len(z))) / SR) * np.exp(-z * 30) * .2)
+    # ATO 2 · portal: zumbido da tela ligando, arpejo brilhante da órbita, subida e acorde grande no logo
+    t = tt(.9); poe(out, 2.3, (np.sin(2 * np.pi * 110 * t) * .12 + np.sin(2 * np.pi * 55 * t) * .2) * np.linspace(0, 1, len(t)) * env(len(t), .05, .2))
+    for m in (60, 64, 67, 71): poe(out, 2.4, tom(m, 2.2, "serra", .02, .5, .5))
+    for i, m in enumerate([72, 76, 79, 84, 79, 76] * 3):
+        tt0 = 3.0 + i * .055
+        if tt0 < 3.98: poe(out, tt0, tom(m, .16, "sino", .13))
+    t = tt(.5); poe(out, 3.95, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, len(t))) / SR) * .14 * np.linspace(0, 1, len(t)))
+    for m in (48, 60, 64, 67, 72, 76): poe(out, 4.45, tom(m, 1.6, "serra" if m < 60 else "sino", .07 if m < 60 else .17, .01, 1.0))
+    poe(out, 4.45, bumbo()); poe(out, 4.45, prato() * .8)
+    t = tt(.6); poe(out, 5.3, np.sin(2 * np.pi * np.cumsum(np.linspace(200, 1800, len(t))) / SR) * .13 * np.linspace(0, 1, len(t)))  # o mergulho na tela
+    # ATO 3 · turma: festa (bumbo, palmas, baixo saltitante e sininho)
+    bt = 60 / 128; prog = [[55, 59, 62], [62, 66, 69], [64, 67, 71], [60, 64, 67]]; mel = [79, 81, 83, 86, 83, 81, 79, 74, 76, 79, 81, 79, 83, 81, 79, 0]
+    for i in range(int((d - 5.9) / bt) + 1):
+        t0 = 5.9 + i * bt; ac = prog[(i // 4) % 4]
+        poe(out, t0, bumbo() * (.9 if i % 2 == 0 else .55))
+        if i % 2 == 1: poe(out, t0, palma())
+        poe(out, t0 + bt / 2, chimbal())
+        poe(out, t0, tom(ac[0] - 12, bt * .45, "pluck", .5)); poe(out, t0 + bt / 2, tom(ac[0], bt * .4, "pluck", .3))
+        if i % 4 == 0:
+            for m in ac: poe(out, t0, tom(m, 4 * bt, "sen", .07, .05, .4))
+        m = mel[i % 16]
+        if m and i >= 1: poe(out, t0, tom(m, bt * .9, "sino", .22))
+    poe(out, 8.6, prato())
+    for m in (67, 71, 74, 79): poe(out, 9.05, tom(m, 1.0, "sino", .18))
+    return out
+
 if __name__ == "__main__":
     ideia, d, sons, saida = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4]
-    mus = {"turma": turma, "portal": portal, "circuito": circuito}[ideia](d)
+    mus = {"turma": turma, "portal": portal, "circuito": circuito, "napolitano": napolitano}[ideia](d)
     mus = mus / (np.max(np.abs(mus)) + 1e-9) * .55
     efe = np.zeros(len(mus))
     for t0, tipo in json.load(open(sons)):
