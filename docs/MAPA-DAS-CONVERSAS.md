@@ -20,14 +20,14 @@ Motivo: estava uma bagunça. O 🎬 vídeo ficava pronto na nuvem e não chegava
 4. O professor diz à 🏭 Produção 2.0 "posta" (ou "📬 recados"). Ela pega o arquivo no Downloads, posta pelo passo a passo `docs/COMO-POSTAR-NO-YOUTUBE.md`, liga no portal, atualiza o `VIDEOS-A-POSTAR.md` e conta o link ao professor.
 5. A 🏭 Produção 2.0 deixa recado ✅ para a 🎬 com o id do vídeo.
 
-## 📤 Fila do YouTube: tudo numa pasta só, postar em lote quando o professor mandar (regra do professor, 19/12/2026; atualizada em 20/12/2026)
-Para não postar um por um, os vídeos aprovados esperam **numa pasta só** do PC de casa e sobem **em lote**, com **um clique** (no YouTube Studio: Criar → Enviar vídeos → selecionar todos os arquivos da pasta de uma vez).
-- **Pasta:** `C:\Users\V&W\Downloads\FILA YOUTUBE\`, **sem subpastas**. Os MP4 ficam soltos, com número na frente para manter a ordem: `NN-<série>-<missão>-<título>.mp4` (ex.: `01-8o-ano-M1-Listas.mp4`).
-- **Instruções:** um arquivo só, **`POSTAR-TODOS.txt`**, na mesma pasta, com um bloco por vídeo (número, arquivo, título, descrição, playlist). Público e visibilidade iguais para todos: "conteúdo para crianças" e "Não listado".
-- **Quem põe na fila:** a 🏭 Produção 2.0, quando o professor anexa o vídeo (com o texto de postagem da 🎬): grava o MP4 na pasta, acrescenta o bloco no `POSTAR-TODOS.txt` e anota em `docs/VIDEOS-A-POSTAR.md`, seção "📤 Na fila do YouTube".
-- **Quando posta:** **só quando o professor der o comando** ("posta a fila"), depois de todos revisados. Não há mais o gatilho automático de 10: a fila pode passar de 10 (decisão de 20/12/2026). Exceção: se um vídeo for preciso para uma aula próxima, avisar o professor. Envia todos de uma vez, preenche os detalhes de cada um pelo `POSTAR-TODOS.txt` (`docs/COMO-POSTAR-NO-YOUTUBE.md`), liga cada um no portal e conta os links ao professor numa lista só. **Quem faz tudo é a 🏭 Produção 2.0** (decisão do professor, 19/12/2026): envia, preenche, liga no portal e avisa as outras conversas pelos recados quando precisar. O professor não precisa clicar em nada.
-- Se o YouTube travar pelo limite do dia, para e continua no dia seguinte.
-- Depois de postar, a fila recomeça do 01 (o professor apaga os arquivos postados; nada é apagado sem o OK dele).
+## 📤 Fila do YouTube: uma pasta só com vídeos, postar em lote quando o professor mandar (regra do professor, 19/12/2026; atualizada em 23/12/2026)
+- **Pasta dos vídeos:** `C:\Users\V&W\Downloads\VIDEOS PARA O YOUTUBE\`, **só com os MP4** (nada de texto, nada de subpasta), com número na frente: `NN-<série>-<missão>-<título>.mp4`. Assim o professor, se precisar, só entra nela, aperta Ctrl + A e Abrir.
+- **Textos de postagem:** `docs/fila-youtube/POSTAR-TODOS.txt` aqui no repositório (um bloco por vídeo: número, arquivo, título, descrição, playlist). Público e visibilidade iguais para todos: "conteúdo para crianças" e "Não listado".
+- **Quem põe na fila:** a 🏭 Produção 2.0, quando o professor anexa o vídeo aprovado (com o texto de postagem da 🎬): grava o MP4 na pasta, acrescenta o bloco no `POSTAR-TODOS.txt` e anota em `docs/VIDEOS-A-POSTAR.md`.
+- **Quando posta:** só quando o professor der o comando ("posta a fila"). A fila pode passar de 10.
+- **Como posta:** o navegador do app Claude **não consegue abrir a janela de arquivos do Windows** (testado em 23/12). Então: o professor faz **um clique** (YouTube Studio → Criar → Enviar vídeos → Selecionar arquivos → pasta `VIDEOS PARA O YOUTUBE` → Ctrl + A → Abrir) e diz "subi"; a 🏭 abre cada rascunho no Studio (navegador do app no PC de casa), preenche tudo pelo `POSTAR-TODOS.txt`, deixa Não listado, liga cada id em `P.videosMissao` e manda os links ao professor numa lista.
+- O YouTube trava depois de uns 10 envios no mesmo dia (28/11/2026): o que faltar sobe no dia seguinte.
+- Depois de postar, a 🏭 avisa quais arquivos já podem ir para a lixeira (nada é apagado sem o OK dele) e a fila recomeça do 01.
 
 ## 🔄 Conversa velha pesou? Abra uma nova (regra do professor, 18/12/2026)
 Conversa longa fica lenta e esquece coisas. **Nenhuma conversa é insubstituível:** tudo o que ela sabe precisa estar escrito aqui no repositório (Quadro, Recados, Plano, padrões), nunca só "na cabeça" dela. Assim, a qualquer momento, o professor fecha a velha e abre uma nova, que continua do ponto certo.

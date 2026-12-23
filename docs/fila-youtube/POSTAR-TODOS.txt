@@ -1,0 +1,182 @@
+FILA DO YOUTUBE — instruções de todos os vídeos desta pasta
+(Todos: Playlist da série e do bimestre · "Sim, é conteúdo para crianças" · Não listado)
+
+01 · 01-8o-ano-M1-Listas.mp4  (versão de 19/12, 18h59)
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 1: Listas, dados em fila! | Prof. Welington Laignier
+DESCRIÇÃO: O que é uma lista na programação? Com a montanha-russa CHAMADA, entendemos item, posição (índice), tamanho, percorrer a lista com uma repetição e lista ordenada, e usamos os blocos "na lista … obter nº" e "tamanho de" no editor.
+Vídeo do Prof. Welington Laignier — Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
+
+02 · 02-8o-ano-M2-Mexendo-na-lista.mp4
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 2: Inserir, remover e contar! | Prof. Welington Laignier
+DESCRIÇÃO: Como uma lista muda? Na fila do show da turma, entendemos as três operações (inserir no fim, inserir numa posição e remover), por que os itens se deslocam e o tamanho muda, e usamos um contador para descobrir quantas notas são maiores ou iguais a 5, com os blocos "para cada item", "se" e "alterar … por 1" no editor.
+Vídeo do Prof. Welington Laignier — Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
+
+03 · 03-8o-ano-M3-Busca-sequencial.mp4
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 3: Busca sequencial, um por um! | Prof. Welington Laignier
+DESCRIÇÃO: Como o computador procura um item numa lista? Na caça à chave do Léo, entendemos a busca sequencial (ou linear): o algoritmo de 5 passos, o que é uma comparação, o melhor e o pior caso e a eficiência. No editor, montamos a busca com os blocos "para cada item", "se", "criar texto com" e "alterar pos por 1". E vemos onde ela aparece no dia a dia, até no Ctrl + F do navegador.
+Vídeo do Prof. Welington Laignier — Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
+
+04 · 04-9o-ano-M1-Grafos.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 1: Grafos e o melhor caminho! | Prof. Welington Laignier
+DESCRIÇÃO: Por que o caminho mais curto nem sempre é o que parece? Na corrida da Júlia e do Rafa até a escola, o bairro vira um grafo: vértices, arestas, peso, grau e caminho. Comparamos três caminhos somando os pesos, descobrimos o caminho mais curto (a menor soma) e vemos como o aplicativo de mapa junta o grafo com o GPS. E ainda: redes sociais e internet também são grafos.
+Vídeo do Prof. Welington Laignier — Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
+
+05 · 05-9o-ano-M2-Arvores.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 2: Árvores, a raiz fica em cima! | Prof. Welington Laignier
+DESCRIÇÃO: Onde foi parar o arquivo? Dentro do computador, as pastas formam uma árvore de cabeça para baixo. Entendemos o que é uma árvore na computação (um grafo especial): raiz, pai e filho, folha, nível (profundidade), o único caminho entre dois vértices e o ciclo, que uma árvore não tem. E vemos árvores no dia a dia: pastas, árvore genealógica e o mata-mata.
+Vídeo do Prof. Welington Laignier — Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
+
+06 · 06-9o-ano-M3-Arvores-de-decisao.mp4  (versão de 20/12, com a fonte certa)
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 3: Árvores de decisão | Prof. Welington Laignier
+DESCRIÇÃO:
+No intervalo, a Júlia pensou num objeto da sala de informática e o Rafa só podia fazer perguntas de sim ou não. Chutando, ele ia gastar o recreio inteiro. O jeito esperto? Montar a Máquina do Sim ou Não: uma árvore de decisão!
+
+Neste vídeo:
+• árvore de decisão: raiz, galhos (respostas) e folhas (decisões)
+• condição e classificação
+• como usar a árvore: da raiz até a folha
+• folhas e profundidade: cada nível, no máximo, dobra
+• boa pergunta × pergunta ruim
+• se… senão no editor de blocos
+• árvores de decisão na inteligência artificial
+• onde eu uso isso: atendimento do telefone, triagem do posto de saúde e filtros das lojas
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática e monte as suas árvores!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
+
+07 · 07-7o-ano-3bim-M4-Golpes-e-phishing.mp4  (SUBSTITUI o vídeo antigo do 7º 3º bim M4 — troca aprovada)
+TÍTULO: 7º ano · 3º bim. 2027 · Missão 4: Golpes e phishing | Prof. Welington Laignier
+DESCRIÇÃO:
+O celular da Duda vibrou: "Você ganhou um celular! Pague só o frete hoje." Será que ela ganhou mesmo? Neste vídeo, a turma aprende a reconhecer a isca dos golpistas antes de clicar.
+
+Neste vídeo:
+• o que é phishing (parece "fishing", pescaria em inglês)
+• os 5 sinais de golpe: pressa, prêmio fácil, pedido de senha ou código, dinheiro, erros e endereço estranho
+• as iscas que mudam de forma: falso parente, prêmio falso, link falso, moedas grátis e perfil falso
+• caiu num golpe? os 5 passos, nesta ordem: print, adulto de confiança, trocar a senha, verificação em duas etapas, avisar os contatos
+• onde eu uso isso: mensagens, e-mail, jogos on-line e redes sociais
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 3º bimestre 2027
+
+08 · 08-7o-ano-2bim-M7-Mapa-em-grafo.mp4
+TÍTULO: 7º ano · 2º bim. 2027 · Missão 7: Mapa de Curionópolis em grafo | Prof. Welington Laignier
+DESCRIÇÃO:
+O Caio precisava explicar a um visitante como ir da Escola até a Rodoviária, aqui em Curionópolis, mas falar rua por rua deixou todo mundo perdido. Então a Duda teve uma ideia: transformar a cidade num grafo!
+
+Neste vídeo:
+• mapa e grafo: o grafo é um modelo simplificado do mapa
+• pontos de referência e a rodoviária
+• os 4 passos: lugares viram vértices, ruas viram arestas, tempos viram pesos e o grafo ajuda a achar caminhos
+• comparar caminhos e achar o mais curto (15 × 14 minutos)
+• onde eu uso isso: explicar o caminho, mototáxi e entregador, rotas do ônibus escolar
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática e monte o grafo da cidade!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 2º bimestre 2027
+
+09 · 09-7o-ano-M1-Programar-com-blocos.mp4  (SUBSTITUI o vídeo antigo do 7º 1º bim M1 — refeito no modelo novo)
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 1: Programar com blocos | Prof. Welington Laignier
+DESCRIÇÃO:
+O Caio quis criar um joguinho para a turma, o Pulo do Caio, e mandou o computador "fazer um jogo aí". Nada aconteceu! A Duda explica: é preciso falar a língua do computador, e a nossa língua são blocos que se encaixam.
+
+Neste vídeo:
+• algoritmo e programa
+• o computador lê os blocos de cima para baixo (executar, ou rodar)
+• mostrar na tela
+• repetição (laço) com o bloco repita
+• seleção com o bloco se, faça, senão
+• sequência, repetição e seleção; a ordem dos blocos muda o resultado
+• variáveis: definir e alterar por (vidas e pontos do jogo)
+• onde eu uso isso: despertador, vida no jogo, máquina de lavar
+
+Depois do vídeo, abra a Missão 1 no Portal da Informática e monte os seus blocos!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
+
+11 · 11-6o-ano-M3-Hardware-e-software.mp4  (SUBSTITUI o vídeo antigo do 6º 1º bim M3 — refeito no modelo novo)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 3: Hardware e software | Prof. Welington Laignier
+DESCRIÇÃO:
+O celular do Kauã travou no meio do jogo e ele quase jogou o aparelho na cama! A Lara perguntou: isso é problema de hardware ou de software? Para entender, a turma imagina o computador como uma banda.
+
+Neste vídeo:
+• hardware: as peças que dá para pegar (hard = duro)
+• software: os programas (soft = macio)
+• o que é um programa
+• um precisa do outro: hardware é o que você pega; software é o que você clica
+• o sistema operacional, o maestro: Windows, Linux, Android e iOS
+• aplicativos e atualizações
+• onde eu uso isso: celular travado ou tela quebrada, instalar um jogo, oficina de celular
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+10 · 10-6o-ano-M1-Primeiros-passos.mp4  (VERSÃO FINAL, voz v4 · aprovado pelo professor · SUBSTITUI o vídeo antigo do 6º 1º bim M1)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 1: Primeiros passos | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara abriu o jogo da escola, clicou num botãozinho no canto da janela e... a janela sumiu! Será que apagou tudo? O Kauã mostra as ferramentas do computador até ela descobrir onde a janela foi parar.
+
+Neste vídeo:
+• mouse e teclado; o ponteiro
+• clique, duplo clique, clique direito, arrastar e rolar (a rodinha scroll)
+• Enter, barra de espaço, Backspace, Delete, Shift, Caps Lock, AltGr (e Ctrl + Alt nos teclados sem AltGr) e as setas
+• a janela e os seus 3 botões: minimizar, maximizar (e restaurar) e fechar
+• barra de tarefas e área de trabalho
+• cuidados: fechar não apaga o programa e não se mexe nos arquivos dos colegas
+• onde eu uso isso: celular, caixa eletrônico e totem, trabalho da escola
+
+Depois do vídeo, abra a Missão 1 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+12 · 12-7o-ano-M2-Listas-no-programa.mp4  (aprovado pelo professor · SUBSTITUI o vídeo antigo do 7º 1º bim M2, 4Uu1LKUF-YY)
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 2: Listas no programa | Prof. Welington Laignier
+DESCRIÇÃO:
+Na festa da escola, a Duda ficou responsável pela barraca de frutas da turma. Ela começou criando uma variável para cada fruta... até descobrir que eram 19 alunos! A saída é a LISTA: uma variável só, com vários itens em ordem.
+
+Neste vídeo:
+• o que é uma lista e o que é um item
+• posição: o número do lugar do item, começando no 1
+• os blocos criar lista com, na lista obter número, tamanho e adicionar no fim
+• o bloco para cada: percorrer todos os itens, um por um
+• cuidado: pedir uma posição que não existe dá undefined (indefinido)
+• onde eu uso isso: playlist, carrinho da loja on-line e histórico do navegador
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
+
+13 · 13-6o-ano-M2-Entrada-processamento-e-saida.mp4  (SUBSTITUI o vídeo antigo do 6º 1º bim M2, oLgO5Zz0Bbg · refeito com a voz nova)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 2: Entrada, processamento e saída | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara digitou 2 + 3 na calculadora e, num piscar de olhos, apareceu 5 na tela. Mas o que aconteceu lá dentro? Ela entra no computador, que parece uma cidade, e segue a viagem da informação.
+
+Neste vídeo:
+• as 3 etapas: entrada, processamento e saída
+• peças de entrada: teclado, mouse, microfone, câmera, leitor de código de barras
+• a CPU (Central Processing Unit), o cérebro do computador, dentro do gabinete
+• peças de saída: monitor, caixa de som, impressora, fone de ouvido
+• peças de entrada e saída ao mesmo tempo: touchscreen e fone com microfone
+• armazenamento: HD, SSD, pen drive e cartão de memória
+• a memória RAM, a mesa de trabalho, e a regra de ouro: salve sempre (Ctrl + S)
+• onde eu uso isso: caixa do mercado, celular e urna eletrônica
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
