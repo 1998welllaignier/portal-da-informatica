@@ -126,7 +126,7 @@ css="/* 🖼️ PROPOSTA: ícones desenhados no Servidor da turma (no lugar dos 
 css+='html.vn .pr-mesa .pr-mic.ic-svg{font-size:0!important;display:block;width:64px;height:64px;margin:2px auto 6px;background:center/contain no-repeat}\n'
 for k,b in I.items():
   u=urllib.parse.quote(svg(b),safe=" =:/(),.-")
-  css+=f'html.vn .pr-mesa[data-m="{k}"] .pr-mic,html.vn .pr-mesa[data-g="{k}"] .pr-mic,html.vn .pr-mesa[data-c="{k}"] .pr-mic{{font-size:0!important;display:block;width:64px;height:64px;margin:2px auto 6px;background:url("data:image/svg+xml,{u}") center/contain no-repeat}}\n'
+  css+=f'html.vn .pr-mesa[data-m="{k}"] .pr-mic,html.vn .pr-mesa[data-g="{k}"] .pr-mic,html.vn .pr-mesa[data-c="{k}"] .pr-mic,html.vn .pr-sheet[data-j="{k}"] > .pr-mic{{font-size:0!important;display:block;width:64px;height:64px;margin:2px auto 6px;background:url("data:image/svg+xml,{u}") center/contain no-repeat}}\n'
   open(k+".svg","w").write(svg(b))
-css+='html.vn .pr-mesa[data-g] .pr-mic > *,html.vn .pr-mesa[data-c] .pr-mic > *{display:none!important}\n'
+css+='html.vn .pr-mesa[data-g] .pr-mic > *,html.vn .pr-mesa[data-c] .pr-mic > *,html.vn .pr-sheet > .pr-mic > *{display:none!important}\n'
 open(sys.argv[1],"w").write(css)
