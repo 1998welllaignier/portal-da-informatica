@@ -105,7 +105,7 @@
 
   /* 🎞️ PROVA EM SLIDES (20/11/2026, pedido do professor): uma questão por tela, com mapa de bolinhas (navegação livre),
      aviso de questão deixada em branco, revisão final antes de enviar, imagem com lupa, situação-problema (texto-base)
-     e o 🚨 alarme contra chute (3 respostas rápidas demais travam a prova por 25 s). Usado também na prova de treino. */
+     e o 🚨 alarme contra chute (3 respostas rápidas demais travam a prova por 15 s). Usado também na prova de treino. */
   function palavras(t) { return String(t || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length; }
   function slides(palco, mapa, ordem, o) {
     const NQ = ordem.length, resp = o.resp, vistas = new Set(), tIni = {}, contadas = new Set();
@@ -159,7 +159,7 @@
         if (Date.now() - (tIni[atual] || Date.now()) < min) { rapidas++; if (rapidas >= 3) { rapidas = 0; alarme(); } } }
     }
     function alarme() {
-      alarmes++; travado = true; o.aoAlarme && o.aoAlarme(alarmes); let r = 25;
+      alarmes++; travado = true; o.aoAlarme && o.aoAlarme(alarmes); let r = 15; // 23/12/2026 (professor): era 25 s
       cobre.hidden = false; cobre.className = "pv-cobre pv-alarme";
       const pintaA = () => { cobre.innerHTML = `<div class="pv-cobre-cx"><p class="pv-sirene">🚨</p><h2>Você disparou o alarme contra chute!</h2><p>Você respondeu rápido demais, sem dar tempo de ler. Respire, leia com calma e pense antes de escolher.</p><p class="pv-cont-reg">A prova volta em <b>${r}</b> s</p></div>`; };
       pintaA(); const iv = setInterval(() => { r--; if (r <= 0) { clearInterval(iv); travado = false; cobre.hidden = true; cobre.innerHTML = ""; } else pintaA(); }, 1000);

@@ -7,6 +7,11 @@ Feito pelo 💻 Claude Code lendo o código, sem mudar nada. ✅ = já tem chave
 - 🎉 Datas especiais: **sem a espera de 1 min 30 s**; o 🎮 desafio continua obrigatório (✅ chave “📚 Leitura obrigatória” em 🎨 Tema).
 - 🖱️ Simulador de PC: o vídeo do Bit **já era opcional** desde 23/11; o botão agora diz “✋ você já começa”.
 
+## ✅ Decisões do professor (23/12/2026)
+- 1 avisos: a trava fica, **no máximo 15 s** (era até 25 s) · 2 anti-chute: **5 s** (era 8 s) · 3 alarme da prova: **15 s** (era 25 s).
+- 4 Laboratório, 5 simuladores em tela cheia, 6 estudo em casa, 7 trilha em sequência, 8 avatar: **ficam como estão**.
+- 9 tarefa no computador de verdade: nenhuma apostila usa esse tipo (`pc`, só no `_MODELO`); o código fica, sem efeito hoje.
+
 ## Esperas sem chave (candidatas a virar opcional)
 | # | Onde | O que o aluno vive | Hoje |
 |---|---|---|---|

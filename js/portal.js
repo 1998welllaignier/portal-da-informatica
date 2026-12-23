@@ -1946,7 +1946,7 @@
   /* 🤔 três erros rápidos seguidos: a tarefa pausa uns segundos e mostra onde reler a explicação */
   function pausaChute(el, aid, mid, blocos) {
     if (el.querySelector(".atv-pausa")) return;
-    const seg = 8, ov = h(`<div class="atv-pausa" role="alert"><div><p class="atv-pausa-t">🤔 Parece que você está chutando…</p>
+    const seg = 5 /* 23/12/2026 (professor): era 8 s */, ov = h(`<div class="atv-pausa" role="alert"><div><p class="atv-pausa-t">🤔 Parece que você está chutando…</p>
       <p>${blocos ? "Você rodou várias vezes bem rápido. Rodar sem pensar conta como chute, e o professor fica sabendo. Leia a mensagem do erro, mude um bloco de cada vez e tente de novo 😉" : "Leia de novo com calma 😉 Chutar não dá pontos: só vale ponto inteiro quem acerta de primeira."}</p>
       <p><a class="btn btn-sec" href="#/missao/${aid}/${mid}/comecar">📖 Reler a explicação da missão</a></p><p class="atv-pausa-s">Volte a responder em <b>${seg}</b>s</p></div></div>`);
     el.appendChild(ov); let r = seg; const iv = setInterval(() => { r--; const b = ov.querySelector("b"); if (b) b.textContent = r; if (r <= 0 || !el.isConnected) { clearInterval(iv); ov.remove(); } }, 1000);
@@ -2339,7 +2339,7 @@
         && (!(a.vezes > 0) || (lidos[a.id] || 0) < a.vezes)).map(a => Object.assign({}, a, { lidos: lidos[a.id] || 0 }));
     } catch (e) { return []; }
   }
-  const tempoLeitura = txt => Math.min(25, Math.max(4, Math.round(String(txt).trim().split(/\s+/).length / 130 * 60)));
+  const tempoLeitura = txt => Math.min(15, Math.max(4, /* 23/12/2026 (professor): no máximo 15 s (era 25) */ Math.round(String(txt).trim().split(/\s+/).length / 130 * 60)));
   function mostrarAvisos(s, lista) {
     return new Promise(fim => {
       const d = h(`<dialog class="dlg-aviso"><form method="dialog"><div id="av-u"></div></form></dialog>`); document.body.appendChild(d); d.showModal();

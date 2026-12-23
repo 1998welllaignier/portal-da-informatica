@@ -633,7 +633,7 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 > **🎲 Contra o chute, em todas as tarefas do portal (20/11/2026, pedido do professor):**
 > - **📖 Tempo mínimo de leitura:** quando a tarefa aparece na tela pela 1ª vez, as respostas e o botão ficam apagados por alguns segundos ("📖 Leia com calma… Ns"), calculados pelo tamanho do texto (3,5 palavras por segundo) **com folga de 40%** para quem lê rápido (máximo 15 s; textos curtos não esperam).
 > - **📉 Chute não compensa (tarefas novas, `st.r2`):** acertou de 1ª = pontos inteiros; 2ª tentativa = metade; 3ª em diante = zero (pode continuar para aprender). As tarefas que já tinham sido começadas antes continuam com a regra antiga. **🔥 Sequência:** a cada 3 tarefas seguidas certas de primeira, sem dica, +20 XP (até +100 por missão). A nota do bimestre não mudou: isso vale para o XP, o placar e o pódio.
-> - **🤔 Detector de chute:** erro em menos de 4 segundos desde a última ação conta como chute; 3 seguidos pausam a tarefa por 8 s, com "Parece que você está chutando… Leia de novo 😉" e o botão "📖 Reler a explicação da missão".
+> - **🤔 Detector de chute:** erro em menos de 4 segundos desde a última ação conta como chute; 3 seguidos pausam a tarefa por 5 s (era 8 s; professor, 23/12/2026), com "Parece que você está chutando… Leia de novo 😉" e o botão "📖 Reler a explicação da missão".
 > - **🔀 Alternativas embaralhadas** depois de cada erro (escolha), para não dar para decorar a posição.
 > - **🎲 Chutômetro no painel ao vivo:** selo "🎲 N chutes" ao lado do nome e o aviso "🎲 Parecem estar chutando" em ⚠️ Precisam de atenção (4 ou mais).
 > - **📝 Nota do bimestre fora do contra-chute (confirmado pelo professor em 20/11/2026):** a meia-pontuação, o zero da 3ª tentativa e a 🔥 sequência valem **só para o XP** (placar, pódio, sala de espera). A nota do bimestre continua calculada como antes. Não misturar.
@@ -701,7 +701,7 @@ Questões **contextualizadas** (situação curta: 1–2 frases no 6º, 2–3 no 
 - Ao sair de uma questão sem responder aparece o aviso **"Você ainda não respondeu a questão N… não esqueça de voltar"** com o botão "Voltar nela".
 - **Revisão antes de enviar** (📋): mostra respondidas e em branco, leva direto à primeira em branco e pede confirmação em dois passos ("Enviar mesmo assim" → "Sim, enviar a prova").
 - **Tamanho:** 10 questões para o padrão e 6 para a trilha passo a passo.
-- **🚨 Alarme contra chute:** 3 respostas mais rápidas que o tempo mínimo de leitura (2,5 s a 12 s, conforme o tamanho do texto) travam a prova por 25 s e avisam o professor no painel.
+- **🚨 Alarme contra chute:** 3 respostas mais rápidas que o tempo mínimo de leitura (2,5 s a 12 s, conforme o tamanho do texto) travam a prova por 15 s (era 25 s; professor, 23/12/2026) e avisam o professor no painel.
 - **🖥️ Tela cheia vigiada:** fora da tela cheia a prova fica coberta, com o botão "Voltar para a tela cheia"; cada saída é contada para o professor.
 - **⏸️ Pausar e ⏱️ tempo extra** por aluno, mandados pelo professor (campos `pausa` e `extra` da configuração da prova); o relógio mostra "(+5 min)".
 - **📡 Estado ao vivo** em `progresso/<aluno>_provavivo`: questão atual, respondidas, saídas, alarmes, pausado, enviada e PC.
