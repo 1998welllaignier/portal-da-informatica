@@ -7,12 +7,14 @@ const DUDA = { camisa: "#ec4899", cabelo: "#1c1310", tipo: "longo", pele: "#8a55
 const LEO = { camisa: "#16a34a", cabelo: "#1c1310", tipo: "curto", pele: "#a86b45", calca: "#1e3a8a" };
 const RAFA = { camisa: "#7c3aed", cabelo: "#1c1310", tipo: "curto", pele: "#f1c7a0", calca: "#334155" };
 // [personagem, peça, lado de onde vem (-1 esquerda, +1 direita), x final, quando começa a correr]
-const TURMA = [[LARA, "🖱️", -1, 250, .05], [KAUA, "⌨️", 1, 1670, .27], [DUDA, "🧩", -1, 500, .49], [CAIO, "📱", 1, 1420, .71], [LEO, "📶", -1, 750, .93], [RAFA, "💾", 1, 1170, 1.15]];
+// quem entra primeiro vai mais longe (para o meio): ninguém passa por cima de ninguém
+const TURMA = [[LARA, "🖱️", -1, 750, .0], [KAUA, "⌨️", 1, 1170, .2], [DUDA, "🧩", -1, 500, .4], [CAIO, "📱", 1, 1420, .6], [LEO, "📶", -1, 250, .8], [RAFA, "💾", 1, 1670, 1.0]];
 const CHAO = 810, ESC = .56, CORRE = .85;
 const T_JOGA = 2.1, T_CARTAO = 2.3, T_TIT = 2.75, T_PROF = 3.3, T_NOME = 3.8, T_FESTA = 4.05, T_ENTRA = 5.75;
 // onde cada peça gruda no cartão (cantos e meio dos lados)
 const VAGA = [[-575, -160], [575, -160], [-640, 30], [640, 30], [-575, 170], [575, 170]];
-const CX = 960, CY = 330, CW = 1240, CH = 400;
+const MAOS = [];   // onde estão as mãos de cada um neste quadro (a peça vai entre as mãos)
+const CX = 960, CY = 312, CW = 1240, CH = 400;
 
 function fundo(t) {
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#60a5fa"); gr.addColorStop(.55, "#bae6fd"); gr.addColorStop(1, "#e0f2fe"); g.fillStyle = gr; g.fillRect(-400, -400, W + 800, H + 800);
@@ -36,21 +38,22 @@ function posAluno(n, t) { const [, , lado, xf, t0] = TURMA[n], k = seg(t, t0, t0
 function aluno(n, t, soRiscos) {
   const [cfg, , lado, xf, t0] = TURMA[n]; if (t < t0) return; const [x, k] = posAluno(n, t), correndo = k < 1;
   if (soRiscos) { if (correndo) riscosVelocidade(x - lado * 40, CHAO - 60, lado > 0 ? 0 : Math.PI, 1 - k, t); return; } // os riscos vão antes de todos (não passam por cima de ninguém)
-  const P = pose(t, [[0, "animada"], [t0 + CORRE, "feliz"], [T_JOGA - .05, "animada"], [T_FESTA + n * .06, "feliz"]]);
+  const P = pose(t, [[0, "animada"], [t0 + CORRE, "feliz"]]);
   if (correndo || t < T_JOGA + .15) { P.bd = [2.75, .25]; P.be = [2.75, .25]; P.dy = correndo ? -Math.abs(Math.sin(t * 16)) * 22 : P.dy; } // braços para cima segurando a peça
   P.incl += correndo ? -lado * .1 : 0; P.ox = correndo ? -lado : P.ox;
   sombra(x, CHAO + 92, ESC);
-  personagem(cfg, x, CHAO, ESC, P, t, null, { passo: correndo ? Math.sin(t * 17) : 0 });
+  personagem(cfg, x, CHAO, ESC, P, t, null, { passo: correndo ? Math.sin(t * 17) * 2.4 : 0 }); // pernas abrindo de verdade na corrida
+  const [ax, ay] = maoDe(P, 1, x, CHAO, ESC), [bx, by] = maoDe(P, -1, x, CHAO, ESC); MAOS[n] = [(ax + bx) / 2, Math.min(ay, by) - 18];
 }
 /** a peça: em cima da cabeça → voa para o cartão → gruda (adesivo) */
 function peca(n, t) {
   const [, e, , , t0] = TURMA[n]; if (t < t0) return;
   const tj = T_JOGA + n * .07, kv = seg(t, tj, tj + .5), [vx, vy] = VAGA[n];
-  const pos = tt => { const [x] = posAluno(n, tt), sobe = -Math.abs(Math.sin(tt * 16)) * 22 * (seg(tt, t0, t0 + CORRE) < 1 ? 1 : 0), k2 = eio(seg(tt, tj, tj + .5));
-    const x0 = x, y0 = CHAO - 262 + sobe, x1 = CX + vx, y1 = CY + vy; return [lerp(x0, x1, k2), lerp(y0, y1, k2) - Math.sin(k2 * Math.PI) * 260]; };
+  const pos = tt => { const [mx, my] = MAOS[n] || posAluno(n, tt), k2 = eio(seg(tt, tj, tj + .5)); // sai das mãos
+    const x1 = CX + vx, y1 = CY + vy; return [lerp(mx, x1, k2), lerp(my, y1, k2) - Math.sin(k2 * Math.PI) * 220]; };
   const z = kv < 1 ? 1 + .25 * Math.sin(kv * Math.PI) : 1 + .3 * Math.sin(Math.PI * seg(t, tj + .5, tj + .75)) * (1 - seg(t, tj + .5, tj + .75));
-  comRastro(t, pos, (x, y) => { if (kv >= 1) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 62 * z, 0, 7); g.fill(); g.stroke(); }
-    emo(e, x, y, 78 * z, kv >= 1 ? Math.sin(t * 2 + n) * .08 : kv * 6.28); }, { vmin: 700 });
+  ((desenha) => { const [x, y] = pos(t); desenha(x, y); })((x, y) => { if (kv >= 1) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 62 * z, 0, 7); g.fill(); g.stroke(); }
+    emo(e, x, y, 78 * z, kv >= 1 ? Math.sin(t * 2 + n) * .08 : kv * 6.28); });
 }
 function cartao(t) {
   const k = seg(t, T_CARTAO, T_CARTAO + .45); if (k <= 0) return; const z = back(k), fl = Math.sin(t * 1.6) * 6 * seg(t, T_FESTA, T_FESTA + .5);
@@ -59,7 +62,7 @@ function cartao(t) {
   g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 9; rr(-CW / 2, -CH / 2, CW, CH, 44); g.fill(); g.stroke();
   g.strokeStyle = "#ffd23f"; g.lineWidth = 6; g.setLineDash([22, 16]); g.lineDashOffset = -t * 40; rr(-CW / 2 + 22, -CH / 2 + 22, CW - 44, CH - 44, 30); g.stroke(); g.setLineDash([]);
   // MISSÃO N (pílula azul-marinho)
-  pilula(VN.missao, 0, -CH / 2 + 78, seg(t, T_TIT - .25, T_TIT + .1), NAVY, 44, YEL);
+  pilula(VN.missao, 0, -CH / 2 + 78, seg(t, T_CARTAO + .1, T_CARTAO + .4), NAVY, 44, YEL); // entra junto com o cartão
   // título: sobe de trás de uma linha (mask reveal)
   const kt = seg(t, T_TIT, T_TIT + .5);
   if (kt > 0) { g.save(); g.beginPath(); g.rect(-CW / 2 + 30, -CH / 2 + 118, CW - 60, 220); g.clip(); g.translate(0, (1 - EASE.mola(cl(kt * 1.1))) * 200); tituloGrande(VN.titulo, 0, 22, 112, CW - 190); g.restore();
@@ -68,26 +71,26 @@ function cartao(t) {
   g.restore();
 }
 function professor(t) {
-  const k = seg(t, T_PROF, T_PROF + .55); if (k <= 0) return; const y = lerp(1250, CHAO, back(k));
+  const k = seg(t, T_PROF, T_PROF + .55); if (k <= 0) return; const y = lerp(1250, CHAO, eout(k)); // sobe sem passar do ponto (não cobre o cartão)
   const P = pose(t, [[T_PROF, "animada"], [T_FESTA, "feliz"]]); if (t < T_FESTA) { P.bd = [2.6 + Math.sin(t * 9) * .3, .3]; }
-  sombra(CX, CHAO + 96, .64 * k); brilho(CX, CHAO - 120, 260, seg(t, T_PROF + .2, T_PROF + .6) * .8, t);
-  personagem(PROF, CX, y, .64, P, t, null, { passo: 0 });
+  sombra(CX, CHAO + 100, .68 * k); brilho(CX, CHAO - 130, 330, seg(t, T_PROF + .2, T_PROF + .6), t);
+  personagem(PROF, CX, y, .68, P, t, null, { passo: 0 });
 }
 function nome(t) {
   const k = seg(t, T_NOME, T_NOME + .45); if (k <= 0) return; const y = lerp(1160, 988, EASE.mola(cl(k)));
   g.save(); g.translate(CX, y); g.font = `900 54px ${F}`; const w = g.measureText("Prof. Welington Laignier").width + 110;
-  g.fillStyle = "rgba(30,42,74,.3)"; rr(-w / 2 + 8, -44 + 10, w, 88, 44); g.fill(); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-w / 2, -44, w, 88, 44); g.fill(); g.stroke();
-  txt("Prof. Welington Laignier", 0, 3, 54, 900, NAVY); g.restore();
+  g.fillStyle = "rgba(30,42,74,.3)"; rr(-w / 2 + 8, -44 + 10, w, 88, 44); g.fill(); g.fillStyle = NAVY; g.strokeStyle = "#fff"; g.lineWidth = 7; rr(-w / 2, -44, w, 88, 44); g.fill(); g.stroke();
+  txt("Prof. Welington Laignier", 0, 3, 54, 900, YEL); g.restore(); // azul-marinho com letra amarela: destaca do chão amarelo
 }
 CENAS[0] = { chip: "",
   sons() { const s = []; TURMA.forEach(([, , , , t0], n) => { s.push([t0, "whoosh"]); s.push([t0 + CORRE - .05, "pop"]); s.push([T_JOGA + n * .07, "voa"]); s.push([T_JOGA + n * .07 + .5, "pop"]); });
     return s.concat([[.3, "pop"], [T_CARTAO, "whoosh"], [T_TIT, "ding"], [T_PROF + .1, "sino"], [T_NOME, "pop"], [T_FESTA, "festa"], [T_ENTRA, "whoosh"]]); },
   draw(t) {
-    const kz = eio(seg(t, T_ENTRA, FIM)), z = 1 + .35 * kz; g.setTransform(1, 0, 0, 1, 0, 0);
+    const kz = ein(seg(t, T_ENTRA, FIM)), z = 1 + .5 * kz; g.setTransform(1, 0, 0, 1, 0, 0);
     g.translate(CX, CY); g.scale(z, z); g.translate(-CX, -CY + 60 * kz); // no fim, a câmera mergulha no cartão
     fundo(t);
     { // enquanto a turma chega: o nome do portal no alto (depois o cartão da missão toma o lugar)
-      const kb = seg(t, .25, .75) * (1 - seg(t, T_CARTAO - .25, T_CARTAO + .05)); if (kb > 0) { g.save(); g.globalAlpha = cl(kb * 2); g.translate(CX, CY + Math.sin(t * 2) * 8); g.scale(back(cl(kb)), back(cl(kb)));
+      const kb = seg(t, 0, .45) * (1 - seg(t, T_CARTAO - .25, T_CARTAO + .05)); if (kb > 0) { g.save(); g.globalAlpha = cl(kb * 2); g.translate(CX, CY + Math.sin(t * 2) * 8); g.scale(back(cl(kb)), back(cl(kb)));
         g.font = `900 74px ${F}`; const w = g.measureText(espacoLargo("PORTAL DA INFORMÁTICA")).width + 200; g.fillStyle = "rgba(30,42,74,.25)"; rr(-w / 2 + 10, -70, w, 140, 70); g.fill(); g.fillStyle = NAVY; rr(-w / 2, -80, w, 140, 70); g.fill();
         emo("💻", -w / 2 + 80, -10, 74); g.save(); g.font = `900 74px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = YEL; g.fillText(espacoLargo("PORTAL DA INFORMÁTICA"), 40, -6); g.restore(); g.restore(); } }
     cartao(t);
@@ -95,7 +98,7 @@ CENAS[0] = { chip: "",
     [0, 2, 4, 5, 3, 1].forEach(n => aluno(n, t)); // de trás para a frente
     professor(t);
     TURMA.forEach((_, n) => peca(n, t));
-    [[CX - 560, CY - 160], [CX + 560, CY - 160], [CX, CY - 220]].forEach(([x, y], i) => confete(t, T_FESTA + i * .12, x, y));
+    [[CX - 760, CY + 120], [CX + 760, CY + 120], [CX - 820, CY - 120], [CX + 820, CY - 120]].forEach(([x, y], i) => confete(t, T_FESTA + i * .12, x, y)); // confete dos lados (não cobre o texto do cartão)
     g.setTransform(1, 0, 0, 1, 0, 0); nome(t);
-    clarao(t, FIM, .9); // no último instante, o clarão leva para o vídeo
+    // fim: a câmera mergulha no cartão e corta na batida (sem clarão branco)
   } };

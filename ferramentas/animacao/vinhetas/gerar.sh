@@ -10,6 +10,8 @@ IDEIA=$1; MIS=$2; TIT=$3; SER=$4; SAIDA=$5; VID=$6; FINAL=$7
 [ -d "$AQUI/$IDEIA" ] || { echo "ideia desconhecida: $IDEIA (turma, portal ou circuito)"; exit 2; }
 bash "$LIB/../preparar_maquina.sh" --conferir >/dev/null 2>&1 || { echo "⛔ máquina não está pronta (bash ferramentas/preparar_maquina.sh)"; exit 2; }
 [ -f "$MG/harness/render.mjs" ] || { echo "⛔ falta o mg-styles-15 (rode o montar.sh uma vez)"; exit 2; }
+# trava: comentário "//" no meio de uma linha engole o código que vem depois (já quebrou a câmera do circuito em 23/12)
+if grep -nE '//[^"\x27`]*\b(g\.[a-zA-Z]+\(|txt\(|const |if \()' "$AQUI/$IDEIA/cenas.js" "$AQUI/base-depois.js" | grep -vE '^[^:]+:[0-9]+:\s*//'; then echo "⛔ comentário // no meio de uma linha com código depois (troque por /* */)"; exit 2; fi
 MGV="$MG/demos/anim-v"; rm -rf "$MGV"; mkdir -p "$MGV"
 ( cd "$LIB" && find . -maxdepth 1 -type f -exec cp {} "$MGV/" \; ); cp -r "$LIB/fontes" "$MGV/fontes"; cp -r "$AQUI" "$MGV/vinhetas"
 PAG="$MGV/vinhetas/$IDEIA"

@@ -70,7 +70,7 @@ CENAS[0] = { chip: "",
     return s.concat([[T_PULSO, "festa"], [T_JUNTA, "whoosh"]]); },
   draw(t) {
     const pulso = seg(t, T_PULSO, T_PULSO + 1.1), kj = eio(seg(t, T_JUNTA, FIM)); g.setTransform(1, 0, 0, 1, 0, 0);
-    g.translate(960, 540); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .25 * kj + .1 * (1 - eout(seg(t, 0, 1.1))); // começa um pouco mais perto e abre (nada parado no início) g.scale(z, z); g.translate(-960, -540);
+    g.translate(960, 540); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .25 * kj + .1 * (1 - eout(seg(t, 0, 1.1))); /* começa um pouco mais perto e abre (nada parado no início) */ g.scale(z, z); g.translate(-960, -540);
     placa(t, pulso);
     TRILHAS.forEach(tr => trilha(tr, t));
     chipTexto("💻 PORTAL DA INFORMÁTICA", 960, 115, 46, acende(TRILHAS[4], t), "#fde68a");
@@ -80,5 +80,5 @@ CENAS[0] = { chip: "",
     nome(t, acende(TRILHAS[3], t));
     // pulso final: anel de luz saindo do centro
     if (pulso > 0 && pulso < 1) { g.strokeStyle = `rgba(${OURO2},${(1 - pulso) * .7})`; g.lineWidth = 18 * (1 - pulso); g.beginPath(); g.arc(960, 540, pulso * 1400, 0, 7); g.stroke(); }
-    g.setTransform(1, 0, 0, 1, 0, 0); clarao(t, FIM, .9);
+    g.setTransform(1, 0, 0, 1, 0, 0); clarao(t, FIM, .5, "#fde68a"); /* "tudo vira luz": clarão dourado curto no fim */
   } };
