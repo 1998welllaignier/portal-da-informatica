@@ -278,7 +278,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "Do menor para o maior: <strong>byte → KB → MB → GB</strong>. O GB é o maior: 1 GB é cerca de mil MB. Muitas fotos? Compacto num .zip."
+     "h": "Do menor para o maior: <strong>byte → KB → MB → GB</strong>. Dessas medidas, o GB é o maior: 1 GB é cerca de mil MB. Muitas fotos? Compacto num .zip."
     }
    ],
    "termos": [
@@ -414,7 +414,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "Antes de trocar: ele <strong>funciona</strong>? Dá para <strong>consertar</strong>? Para durar: <strong>capa</strong> e longe do <strong>calor</strong>. O calor estraga a bateria."
+     "h": "Antes de trocar: ele <strong>funciona</strong>? Dá para <strong>consertar</strong>? Eu <strong>preciso</strong> mesmo, ou só <strong>quero</strong>? Para durar: <strong>capa</strong> e longe do <strong>calor</strong>. O calor estraga a bateria."
     },
     {
      "t": "p",

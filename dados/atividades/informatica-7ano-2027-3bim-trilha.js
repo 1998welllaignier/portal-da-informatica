@@ -17,7 +17,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · Para que serve?",
         enunciado: "<p>Veja a tabela <strong>Protocolo · Para que serve</strong>.</p>",
-        pares: [{ a: "🌐 HTTP", b: "As páginas da internet" }, { a: "📶 Wi-Fi", b: "Internet sem fio" }, { a: "🎧 Bluetooth", b: "Ligar o fone sem fio" }],
+        pares: [{ a: "🌐 HTTP", b: "As páginas da internet" }, { a: "📶 Wi-Fi", b: "Ligar à rede sem fio" }, { a: "🎧 Bluetooth", b: "Ligar o fone sem fio" }],
         explicacao: "HTTP = páginas; Wi-Fi = sem fio; Bluetooth = fone." },
       { tipo: "escolha", titulo: "Passo 2 · O que é protocolo?",
         perguntas: [{ p: "Protocolo é:", opcoes: ["Um conjunto de regras", "Um tipo de mouse"], certo: 0 }],
@@ -159,7 +159,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
-        pares: [{ a: "Rede aberta", b: "Rede sem senha" }, { a: "Dados móveis", b: "A internet do celular" }, { a: "Wi-Fi público", b: "Rede de um lugar aberto" }],
+        pares: [{ a: "Rede aberta", b: "Rede sem senha" }, { a: "Dados móveis", b: "A internet da operadora do celular" }, { a: "Wi-Fi público", b: "Rede de um lugar aberto" }],
         explicacao: "Aberta = sem senha; dados móveis = celular; público = lugar aberto." },
       { tipo: "escolha", titulo: "Passo 2 · Rede falsa",
         perguntas: [{ p: "Uma rede com nome parecido pode ser:", opcoes: ["Falsa", "Mais rápida"], certo: 0 }],
@@ -176,7 +176,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim-trilha", {
       { tipo: "classificar", titulo: "Argumento ou ataque pessoal?",
         enunciado: "<p>Veja a tabela <strong>Argumento · Ataque pessoal</strong>.</p>",
         categorias: [{ id: "A", rot: "✅ Argumento" }, { id: "P", rot: "❌ Ataque pessoal" }],
-        itens: [{ t: "“Eu discordo, porque é caro.”", c: "A" }, { t: "“Você não sabe nada.”", c: "P" }, { t: "“Entendi, mas penso diferente.”", c: "A" }],
+        itens: [{ t: "“Eu discordo, porque é caro.”", c: "A" }, { t: "“Você não sabe nada.”", c: "P" }, { t: "“Entendi, mas penso diferente, porque fica longe.”", c: "A" }],
         explicacao: "Argumento fala da ideia; ataque ofende a pessoa." }
     ],
     basico: [
@@ -297,7 +297,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim-trilha", {
   ];
   A.m8.aplicar = [
     msg("🛠️ Na vida real: argumento ou ataque?", "💬 Comentários", [["A", "✅ Argumento"], ["P", "❌ Ataque pessoal"]], "O comentário critica a ideia ou ataca a pessoa?",
-      [["Eu discordo, porque é caro.", "A", "Dá um motivo."], ["Você não sabe nada.", "P", "Ataca a pessoa."], ["Entendi, mas penso diferente.", "A", "Respeita e discorda."]],
+      [["Eu discordo, porque é caro.", "A", "Dá um motivo."], ["Você não sabe nada.", "P", "Ataca a pessoa."], ["Entendi, mas penso diferente, porque fica longe.", "A", "Respeita, discorda e dá um motivo."]],
       "Debate de respeito! 🤝", "Critique a ideia, não a pessoa."),
     VIDA(["No debate, as regras são…", ["Ouvir até o fim, esperar a vez e dar um motivo", "Interromper e gritar"], "<b>Ouvir até o fim, esperar a vez, dar um motivo.</b>"], ["“Cala a boca” é…", ["Ataque pessoal", "Argumento"], "É <b>ataque pessoal</b>."])
   ];

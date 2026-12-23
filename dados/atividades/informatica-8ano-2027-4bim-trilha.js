@@ -12,7 +12,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
       categorias: [{ id: "S", rot: "📇 É dado pessoal" }, { id: "N", rot: "🌤️ Não é" }],
       itens: [{ t: "Ana Souza Lima", c: "S" }, { t: "Rua das Flores, 10", c: "S" }, { t: "A cor do céu", c: "N" }], explicacao: "Nome e endereço dizem quem você é." }],
     basico: [
-      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Dado pessoal", b: "Informação que diz quem você é" }, { a: "Privacidade", b: "Decidir o que os outros sabem de você" }], explicacao: "Dado pessoal e privacidade." },
+      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Dado pessoal", b: "Informação que diz quem você é ou onde encontrar você" }, { a: "Privacidade", b: "Decidir o que os outros sabem de você" }], explicacao: "Dado pessoal e privacidade." },
       E("Passo 2 · Localização", "A localização é:", ["Um dado pessoal", "Não é dado pessoal"], "Um dado pessoal."),
       E("Passo 3 · Antes de dar", "Antes de dar um dado, eu pergunto:", ["Quem está pedindo? Para quê?", "Nada"], "Quem pede? Para quê?")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Dou o meu telefone para qualquer pessoa", opcoes: ["Dou o meu telefone para qualquer pessoa", "Não dou o meu telefone para qualquer pessoa"], certo: "Não dou o meu telefone para qualquer pessoa" } }]

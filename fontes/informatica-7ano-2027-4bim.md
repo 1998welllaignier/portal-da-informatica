@@ -321,7 +321,7 @@ Na **mostra**: título e tema → mostrar o produto → uma coisa que aprenderam
 | 🟨 Amarelo | 255 | 255 | 0 |
 
 **Resolução** é a quantidade de pixels. Uma foto de **4000 × 3000** pixels tem **12 milhões** de pixels (12 megapixels). Mais pixels = mais detalhes e arquivo maior.
-**Som:** o microfone transforma o som em números medindo a onda muitas vezes por segundo. Cada medida é uma **amostra**. Num arquivo de música comum são **44.100 amostras por segundo**. Mais amostras = som mais fiel e arquivo maior.
+**Som:** o microfone transforma o som em eletricidade, e o computador (ou o celular) mede essa onda muitas vezes por segundo, guardando cada medida como um número. Cada medida é uma **amostra**. Num arquivo de música comum são **44.100 amostras por segundo**. Mais amostras = som mais fiel e arquivo maior.
 **Zoom demais:** quando você amplia muito uma foto, os pixels aparecem como **quadradinhos**.
 ### 📖 O que significa?
 - **Pixel**: o menor ponto de cor de uma imagem digital.
@@ -371,7 +371,7 @@ Toda página da internet é escrita em **HTML**. O HTML usa **etiquetas** (as **
 ### 🌎 Onde eu uso isso?
 - Em **todo site** que você abre.
 - Para criar a **página da equipe** com o vídeo do projeto.
-- Ao clicar com o botão direito e escolher **“Exibir código-fonte”**.
+- Ao clicar com o botão direito e escolher **“Ver código-fonte da página”** (o nome muda um pouco de um navegador para outro).
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada tag ao que ela faz, coloque as linhas da página em ordem e responda sobre abrir e fechar tags.
 🟡 **Desafio** — no portal: ache os erros no HTML.
@@ -379,12 +379,12 @@ Toda página da internet é escrita em **HTML**. O HTML usa **etiquetas** (as **
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Páginas da internet são escritas em HTML.
-2. ( ) A tag <h1> faz um título grande.
-3. ( ) A tag </p> abre um parágrafo.
-4. ( ) A tag <a> faz um link.
+2. ( ) A tag h1 faz um título grande.
+3. ( ) A tag /p (com a barra) abre um parágrafo.
+4. ( ) A tag a faz um link.
 5. ( ) O texto alternativo descreve a imagem para quem não enxerga.
 ### 🧠 Resumo da Aula
-Páginas são escritas em **HTML**, com **tags** entre < e >: **<h1>** título, **<p>** parágrafo, **<img>** imagem, **<a>** **link**. Tag abre (<p>) e fecha (</p>). O **navegador** mostra a página. Imagens com **texto alternativo**.
+Páginas são escritas em **HTML**, com **tags** entre os sinais de menor e maior: **h1** título, **p** parágrafo, **img** imagem, **a** **link**. A tag p abre o parágrafo e a tag /p fecha. O **navegador** mostra a página. Imagens com **texto alternativo**.
 **Palavras-chave:** HTML · tag · navegador · link · texto alternativo
 
 ## 🔁 Revisão para a prova

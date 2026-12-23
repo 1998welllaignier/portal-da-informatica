@@ -419,15 +419,15 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "Por exemplo: GB significa gigabyte, e 1 GB é cerca de mil MB. E o <strong>armazenamento</strong> é onde os arquivos ficam guardados: HD, SSD, pen drive, cartão de memória ou a nuvem."
+     "h": "Por exemplo: GB significa gigabyte, e 1 GB é cerca de mil MB. E o <strong>armazenamento</strong> é onde os arquivos ficam guardados: <strong>HD</strong> (do inglês <em>hard disk</em>, disco rígido: um disco que gira dentro do computador), <strong>SSD</strong> (do inglês <em>solid state drive</em>, unidade de estado sólido: guarda em chips, sem peças que giram, e é mais rápido), <strong>pen drive</strong> (aparelho pequeno que se liga na porta USB), cartão de memória ou a <strong>nuvem</strong> (servidores na internet)."
     },
     {
      "t": "p",
-     "h": "<strong>Compactar</strong> é diminuir o tamanho dos arquivos e juntar vários em <strong>um só</strong>, o arquivo <strong>.zip</strong>. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que recebi, eu descompacto (extraio) o .zip. Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados."
+     "h": "<strong>Compactar</strong> é diminuir o tamanho dos arquivos e juntar vários em <strong>um só</strong>, o arquivo <strong>.zip</strong>. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que recebi, eu descompacto (extraio) o .zip. Textos (.txt) diminuem bastante; fotos, vídeos e arquivos .docx e .pptx quase não diminuem, porque já vêm compactados."
     },
     {
      "t": "p",
-     "h": "<strong>Achar um arquivo</strong> fica fácil com 3 truques: 🔍 <strong>buscar</strong> pelo nome (ou parte dele) na lupa da pasta; 🗂️ <strong>filtrar pelo tipo</strong>, olhando a <strong>extensão</strong> (.jpg e .png = foto ou imagem, .mp4 = vídeo, .txt = texto, .zip = compactado); 📅 <strong>ordenar</strong> por data (o mais recente primeiro) ou por tamanho. E dê <strong>nomes bons</strong>: “trabalho-ciencias-6A” se acha; “documento1” se perde."
+     "h": "<strong>Achar um arquivo</strong> fica fácil com 3 truques: 🔍 <strong>buscar</strong> pelo nome (ou parte dele) na lupa da pasta; 🗂️ <strong>filtrar pelo tipo</strong>, olhando a <strong>extensão</strong> (.jpg e .png = foto ou imagem, .mp4 = vídeo, .mp3 = música, .txt = texto, .docx = documento de texto, .pptx = apresentação de slides, .zip = compactado); 📅 <strong>ordenar</strong> por data (o mais recente primeiro) ou por tamanho. E dê <strong>nomes bons</strong>: “trabalho-ciencias-6A” se acha; “documento1” se perde."
     }
    ],
    "termos": [
@@ -470,6 +470,16 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
      "termo": "Armazenamento",
      "rotulo": "<strong>Armazenamento</strong>",
      "def": "onde os arquivos ficam guardados: HD, SSD, pen drive, cartão de memória ou a nuvem."
+    },
+    {
+     "termo": "HD",
+     "rotulo": "<strong>HD</strong> (<em>hard disk</em>, disco rígido)",
+     "def": "guarda os arquivos num disco que gira."
+    },
+    {
+     "termo": "SSD",
+     "rotulo": "<strong>SSD</strong> (<em>solid state drive</em>, unidade de estado sólido)",
+     "def": "guarda os arquivos em chips, sem peças que giram; é mais rápido que o HD."
     },
     {
      "termo": "Compactar",
@@ -1119,7 +1129,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Backup</strong> é uma <strong>cópia de segurança</strong> dos arquivos, guardada em <strong>outro lugar</strong>: a cópia deve ficar em outro lugar, nunca no mesmo pen drive do original."
+     "h": "<strong>Backup</strong> é uma <strong>cópia de segurança</strong> dos arquivos. A cópia deve ficar em <strong>outro lugar</strong>, nunca no mesmo pen drive do original."
     },
     {
      "t": "tabela",
@@ -1255,7 +1265,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Dica de prova:</strong> tudo o que cai está nos <strong>Resumos da Aula</strong> e nas <strong>Perguntas rápidas</strong> de cada missão. Você pode abrir a missão no portal para reler quando quiser."
+     "h": "<strong>Dica de prova:</strong> tudo o que cai está no <strong>💡 Para começar</strong>, no <strong>📖 O que significa?</strong>, nos <strong>Resumos da Aula</strong> e nas <strong>Perguntas rápidas</strong> de cada missão. Você pode abrir a missão no portal para reler quando quiser."
     }
    ],
    "termos": [],

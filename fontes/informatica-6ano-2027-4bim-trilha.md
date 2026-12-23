@@ -86,7 +86,7 @@ O computador guarda tudo em **bits**: 0 ou 1.
 | 🖼️ MB (megabyte) | cerca de mil KB | Uma foto |
 | 🎬 GB (gigabyte) | cerca de mil MB | Um filme |
 
-Do menor para o maior: **byte → KB → MB → GB**. O GB é o maior: 1 GB é cerca de mil MB. Muitas fotos? Compacto num .zip.
+Do menor para o maior: **byte → KB → MB → GB**. Dessas medidas, o GB é o maior: 1 GB é cerca de mil MB. Muitas fotos? Compacto num .zip.
 ### 📖 O que significa?
 - **Bit**: 0 ou 1.
 - **Byte**: 8 bits.
@@ -134,7 +134,7 @@ Os **metadados** são as informações do arquivo. Guarde os arquivos em **pasta
 | Tipo de obsolescência | Exemplo |
 | 📉 Perceptiva (pela moda) | Trocar só porque saiu um novo |
 
-Antes de trocar: ele **funciona**? Dá para **consertar**? Para durar: **capa** e longe do **calor**. O calor estraga a bateria.
+Antes de trocar: ele **funciona**? Dá para **consertar**? Eu **preciso** mesmo, ou só **quero**? Para durar: **capa** e longe do **calor**. O calor estraga a bateria.
 
 **De onde vem o celular?** Ele faz uma viagem:
 | Etapa | O que acontece |

@@ -106,7 +106,7 @@ O **direito de imagem** garante que **ninguém** pode publicar a sua foto, o seu
 | Áudio de um colega, publicado sem ele saber | ❌ Não |
 
 **Como pedir:** “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, **não poste**: você escolhe outra foto ou tira o colega (ou a colega) da imagem.
-**Se a sua imagem for exposta:** o primeiro passo é guardar as provas: **não apague as provas** (guarde prints e links), **peça para retirar**, **denuncie** na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e **conte para um adulto de confiança**.
+**Se a sua imagem for exposta:** o primeiro passo é guardar as provas. Faça nesta ordem: 1) **não apague as provas** (guarde prints e links); 2) **peça para retirar**; 3) **denuncie** na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado); 4) **conte para um adulto de confiança**.
 ### 📖 O que significa?
 - **Direito de imagem**: direito de decidir se a sua foto, vídeo ou voz podem ser publicados.
 - **Autorização**: a permissão da pessoa (ou dos responsáveis, se for menor de idade).
@@ -127,7 +127,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 2. ( ) Para menores de idade, a autorização é dos pais ou responsáveis.
 3. ( ) Se a minha imagem for exposta, o primeiro passo é apagar as provas.
 4. ( ) Print da conversa particular de alguém não pode ser publicado sem autorização.
-5. ( ) Se a pessoa disser não, posso cortar ela da imagem.
+5. ( ) Se a pessoa disser não, posso tirar a pessoa da imagem.
 ### 🧠 Resumo da Aula
 O **direito de imagem** exige **autorização** para publicar foto, vídeo ou voz (para menores, dos **responsáveis**). Pergunte antes; se for não, não poste ou corte. Se a sua imagem for **exposta**: guarde **prints**, peça para retirar, **denuncie** e conte para um adulto.
 **Palavras-chave:** direito de imagem · autorização · expor · print · denunciar
@@ -212,7 +212,8 @@ A **inteligência artificial generativa** cria textos, imagens, vozes e vídeos 
 | 🎁 Promessa fácil | Famoso “dando” celular ou dinheiro por link |
 
 **Atenção:** a tecnologia melhora a cada dia, e um deepfake pode **não ter nenhum sinal**. Por isso, o mais importante é **checar a fonte**: algum site de notícias confirma?
-**É sério:** fazer um deepfake de um colega, mesmo “de brincadeira”, desrespeita o **direito de imagem**, é **cyberbullying** e pode ser **crime**. Nas eleições, o **TSE proíbe** deepfake na propaganda.
+**É sério:** fazer um deepfake de um colega, mesmo “de brincadeira”, desrespeita o **direito de imagem**, é **cyberbullying** e pode ser **crime**. Nas eleições, o **TSE** (Tribunal Superior Eleitoral) **proíbe** deepfake na propaganda.
+**Pode:** usar a IA para criar uma imagem inventada (uma paisagem, um desenho), desde que você **avise que usou IA**. O problema é imitar uma pessoa real para enganar ou zombar.
 **Se for vítima:** não apague as provas, denuncie na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e conte para um adulto de confiança.
 **Golpe com famoso:** um vídeo de famoso “dando” celular por link costuma ser um deepfake usado em golpe. Ao receber, você não clica, não compartilha e avisa quem mandou.
 ### 📖 O que significa?
@@ -220,6 +221,7 @@ A **inteligência artificial generativa** cria textos, imagens, vozes e vídeos 
 - **Deepfake** (de *deep learning*, um jeito de a IA aprender, + *fake*, falso): vídeo, foto ou áudio falso feito com IA.
 - **Sincronia**: quando duas coisas acontecem juntas, como a boca e a fala.
 - **Vítima**: quem sofre o dano.
+- **Cyberbullying**: humilhar, ameaçar ou perseguir alguém de propósito pela internet (redes, grupos, jogos).
 - **Link**: endereço clicável que leva a uma página.
 ### 🌎 Onde eu uso isso?
 - Golpes com **voz falsa** de famosos pedindo dinheiro.
@@ -277,7 +279,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 2. ( ) Cronograma é o plano do que fica pronto em cada data.
 3. ( ) No projeto, posso usar fotos de colegas sem autorização.
 4. ( ) Decompor o projeto em tarefas deixa o trabalho mais fácil.
-5. ( ) Imagens da internet podem ser usadas sem crédito.
+5. ( ) Qualquer imagem da internet pode ser usada sem crédito.
 ### 🧠 Resumo da Aula
 O plano do projeto tem **tema**, **público**, **formato**, **tarefas**, **cronograma** e **fontes e créditos**. **Decompor** em tarefas, cada uma com um responsável, deixa tudo mais fácil. Sem dados pessoais; imagens só próprias ou com crédito.
 **Palavras-chave:** projeto · público · formato · cronograma · tarefa · decompor
@@ -291,8 +293,9 @@ O plano do projeto tem **tema**, **público**, **formato**, **tarefas**, **crono
 | 🗣️ Fale para o público, olhando para as pessoas | Prende a atenção |
 | 🔠 Pouco texto nos slides, letra grande | A turma lê de longe |
 | 🖼️ Uma ideia por slide, com imagem | Fica mais fácil de entender |
+| 🔢 Siga a ordem: equipe e tema → guia → fontes e créditos → perguntas e feedback | A turma acompanha melhor |
 | ⏱️ Respeite o tempo combinado | Todas as equipes apresentam |
-| 📚 Mostre as fontes e os créditos no fim | É respeitar quem criou |
+| 📚 Mostre as fontes e os créditos no fim, antes das perguntas | É respeitar quem criou |
 
 **A rubrica:** a lista do que vai ser avaliado.
 | Critério | Pergunta |
@@ -385,7 +388,7 @@ Motivos da desinformação: **dinheiro**, **política**, **ódio**, **humor** e 
 - **Portfólio**: coleção dos melhores trabalhos de uma pessoa.
 - **Pasta**: lugar do computador onde se guardam arquivos.
 - **Descrição**: texto curto que explica o trabalho.
-- **Dado pessoal**: informação que identifica você (endereço, telefone, documentos).
+- **Dado pessoal**: informação que identifica você (nome completo, endereço, telefone, documentos). No portfólio, só o primeiro nome pode aparecer.
 ### 🌎 Onde eu uso isso?
 - Ao entrar no **Ensino Médio** ou num **curso técnico**.
 - Para mostrar desenhos, vídeos ou projetos a um **futuro emprego**.

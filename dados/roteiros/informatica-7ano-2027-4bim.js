@@ -124,7 +124,7 @@
         { acao: "Escreva no quadro: <h1>, <p>, <img>, <a> e o que cada uma faz." },
         { fala: "Tag que abre precisa fechar: <p> abre, </p> fecha." }
       ],
-      onde: { pergunta: "Já viram o código de uma página?", fechamento: "Botão direito → Exibir código-fonte: lá está o HTML.", dica: "Se der tempo, abra o Bloco de Notas, escreva 4 linhas de HTML, salve como pagina.html e abra no navegador." },
+      onde: { pergunta: "Já viram o código de uma página?", fechamento: "Botão direito → Ver código-fonte da página (o nome muda um pouco em cada navegador): lá está o HTML.", dica: "Se der tempo, abra o Bloco de Notas, escreva 4 linhas de HTML, salve como pagina.html e abra no navegador." },
       demonstracao: "No projetor, faça a prática: ligue cada tag ao que ela faz.",
       atencao: ["Imagem sempre com texto alternativo (alt).", "Se for publicar uma página, nenhum dado pessoal."],
       perguntas: [{ p: "HTML é programação?", r: "É uma linguagem de marcação: diz o que cada parte da página é; a programação faz a página reagir." }, { p: "Preciso de internet para testar?", r: "Não: o arquivo .html abre direto no navegador." }],

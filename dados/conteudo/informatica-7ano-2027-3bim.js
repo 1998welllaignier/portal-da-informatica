@@ -235,7 +235,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     },
     {
      "termo": "HTTP",
-     "rotulo": "<strong>HTTP</strong> (do inglês <em>HyperText Transfer Protocol</em>, “protocolo de transferência de hipertexto”)",
+     "rotulo": "<strong>HTTP</strong> (do inglês <em>HyperText Transfer Protocol</em>, “protocolo de transferência de hipertexto”, ou seja, de texto com links)",
      "def": "protocolo das páginas da internet."
     },
     {
@@ -335,7 +335,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "O <strong>S</strong> do HTTPS vem de <em>secure</em>, “seguro” em inglês. O 🔒 <strong>cadeado</strong> aparece ao lado do endereço quando a conversa com o site é cifrada."
+     "h": "O <strong>S</strong> do HTTPS vem de <em>secure</em>, “seguro” em inglês. O 🔒 <strong>cadeado</strong> aparece ao lado do endereço quando a conversa com o site é cifrada. (No Chrome, no lugar do cadeado aparece um ícone de ajustes; quando a conversa <strong>não</strong> é cifrada, o navegador avisa “Não seguro”.)"
     },
     {
      "t": "p",
@@ -382,7 +382,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     {
      "termo": "Endereço do site",
      "rotulo": "<strong>Endereço do site</strong>",
-     "def": "o texto que aparece na barra de cima do navegador, como https://portal.professorwell.com.br."
+     "def": "o texto que aparece na barra de cima do navegador, como https://portal.professorwell.com.br. O nome do site vai até a primeira barra “/”; o que vem depois é uma página dentro do mesmo site."
     },
     {
      "termo": "Site falso",
@@ -507,8 +507,13 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
     },
     {
      "termo": "PIN",
-     "rotulo": "<strong>PIN</strong>",
+     "rotulo": "<strong>PIN</strong> (do inglês <em>Personal Identification Number</em>, “número de identificação pessoal”)",
      "def": "senha curta de números, como a do celular."
+    },
+    {
+     "termo": "SMS",
+     "rotulo": "<strong>SMS</strong> (do inglês <em>Short Message Service</em>, “serviço de mensagens curtas”)",
+     "def": "a mensagem de texto comum do celular."
     },
     {
      "termo": "Caractere",
@@ -1081,11 +1086,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim", {
        "“Você não sabe nada, seu burro.”"
       ],
       [
-       "“Li numa notícia do jornal da cidade que a praça vai reabrir.”",
+       "“Acho melhor esperar, porque li no jornal da cidade que a praça vai reabrir.”",
        "“Ninguém liga para o que você fala.”"
       ],
       [
-       "“Entendi o seu ponto, mas penso diferente.”",
+       "“Entendi o seu ponto, mas penso diferente, porque a quadra fica longe para muita gente.”",
        "“Cala a boca, você sempre erra.”"
       ]
      ]

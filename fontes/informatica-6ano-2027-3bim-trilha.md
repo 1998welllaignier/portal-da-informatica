@@ -63,6 +63,7 @@ Arraste os **blocos**, **encaixe** e aperte **▶️ Rodar**. O computador lê *
 - **Repita**: faz várias vezes.
 - **Repetição**: fazer a mesma coisa várias vezes.
 - **Se**: escolhe um caminho.
+- **Seleção**: escolher um caminho com o se.
 - **Condição**: pergunta de sim ou não.
 ### 🌎 Onde eu uso isso?
 - **10 polichinelos**: repetição.
@@ -87,6 +88,7 @@ O **repita** repete. O **se** escolhe o caminho pela **condição**.
 ### 📖 O que significa?
 - **Variável**: caixinha com nome.
 - **Valor**: o que está guardado.
+- **Definir**: colocar um valor na variável.
 - **Alterar por**: somar ao valor.
 ### 🌎 Onde eu uso isso?
 - O **placar** do jogo.

@@ -144,7 +144,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
       ],
       [
        "📶 Wi-Fi",
-       "Internet sem fio"
+       "Ligar à rede sem fio"
       ],
       [
        "🎧 Bluetooth",
@@ -253,7 +253,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     {
      "termo": "Cadeado",
      "rotulo": "<strong>Cadeado</strong> 🔒",
-     "def": "mostra que a conversa é cifrada."
+     "def": "mostra que a conversa é cifrada. No Chrome, no lugar do cadeado aparece um ícone de ajustes."
     }
    ],
    "ondeUso": {
@@ -417,7 +417,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Caiu num golpe?</strong> Pare de responder, tire <strong>print</strong> da conversa e <strong>conte para um adulto</strong>."
+     "h": "<strong>Caiu num golpe?</strong> Pare de responder, tire <strong>print</strong> (a foto da tela) da conversa e <strong>conte para um adulto</strong>."
     }
    ],
    "termos": [
@@ -435,6 +435,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
      "termo": "Isca",
      "rotulo": "<strong>Isca</strong>",
      "def": "o que chama a atenção para a pessoa cair."
+    },
+    {
+     "termo": "SMS",
+     "rotulo": "<strong>SMS</strong> (“serviço de mensagens curtas”, em inglês)",
+     "def": "a mensagem de texto comum do celular."
     }
    ],
    "ondeUso": {
@@ -680,7 +685,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     {
      "termo": "Dados móveis",
      "rotulo": "<strong>Dados móveis</strong>",
-     "def": "a internet do celular (4G, 5G)."
+     "def": "a internet da operadora do celular (4G, 5G), sem Wi-Fi."
     }
    ],
    "ondeUso": {
@@ -724,7 +729,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
        "“Você não sabe nada.”"
       ],
       [
-       "“Entendi, mas penso diferente.”",
+       "“Entendi, mas penso diferente, porque fica longe.”",
        "“Cala a boca.”"
       ]
      ]

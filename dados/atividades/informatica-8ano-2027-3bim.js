@@ -123,7 +123,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras das fontes",
-        enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 📖 O que significa?."],
+        enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 💡 Para começar e o 📖 O que significa?."],
         palavras: ["FONTE", "BOATO", "CORRENTE", "AUTOR", "DATA", "PROVA"],
         pistas: ["De onde vem a informação", "Informação que se espalha sem prova", "Mensagem que pede para ser repassada", "Quem escreveu", "Quando foi publicado", "Mostra que algo é verdade"], tam: 10,
         explicacao: "Fonte, boato, corrente, autor, data e prova." }
@@ -200,7 +200,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
         web: {
           "fototop.app": { titulo: "FotoTop: baixe grátis", html: "<p style='font-size:40px'>📸✨</p><p>Edite e publique fotos com filtros incríveis!</p><div style='position:sticky;bottom:0;background:#fff;border:2px solid #1a73e8;border-radius:10px;padding:10px 12px;margin-top:30px'><b>🍪 Nós usamos cookies</b><br>Para anúncios personalizados e para compartilhar dados com parceiros.<br><button data-ev='aceitar' data-k='pg:aceitar' class='pri'>Aceitar tudo</button><button data-ev='personalizar' data-k='pg:personalizar' data-ir='fototop.app/cookies'>Personalizar</button></div>" },
           "fototop.app/cookies": { titulo: "FotoTop: escolha os cookies", html: "<p><label><input type='checkbox' data-ev='essenciais' disabled> Essenciais (o site precisa para funcionar)</label></p><p><label><input type='checkbox' data-ev='anuncios' data-k='pg:anuncios'> Anúncios personalizados</label></p><p><label><input type='checkbox' data-ev='parceiros' data-k='pg:parceiros'> Compartilhar meus dados com parceiros</label></p><button data-ev='salvar' data-k='pg:salvar' data-ir='fototop.app/termos' class='pri'>Salvar escolhas</button>" },
-          "fototop.app/termos": { titulo: "FotoTop: termos de uso", html: "<p data-ev='cl-conta' data-k='pg:cl-conta'>1. Você pode apagar a sua conta a qualquer momento em Configurações.</p><p data-ev='cl-idade' data-k='pg:cl-idade'>2. Uso permitido a partir de 13 anos.</p><p data-ev='cl-coleta' data-k='pg:cl-coleta'>3. Coletamos nome, email e data de nascimento para criar a sua conta.</p><p style='color:#666'>4. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>5. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>6. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>7. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>8. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>Parágrafo 1: a empresa pode atualizar estes termos e avisará por email.</p><p style='color:#666'>Parágrafo 2: a empresa pode atualizar estes termos e avisará por email.</p><p style='color:#666'>Parágrafo 3: a empresa pode atualizar estes termos e avisará por email.</p><p style='color:#666'>Parágrafo 4: a empresa pode atualizar estes termos e avisará por email.</p><p style='color:#666'>Parágrafo 5: a empresa pode atualizar estes termos e avisará por email.</p><p data-ev='cl-venda' data-k='pg:cl-venda'>9. Podemos <b>compartilhar suas fotos e sua localização com empresas parceiras de publicidade</b>.</p><p style='margin-top:16px'><button data-ev='aceitar-termos' data-k='pg:aceitar-termos'>Li e aceito</button><button data-ev='recusar' data-k='pg:recusar' class='pri'>Não aceito</button></p>" }
+          "fototop.app/termos": { titulo: "FotoTop: termos de uso", html: "<p data-ev='cl-conta' data-k='pg:cl-conta'>1. Você pode apagar a sua conta a qualquer momento em Configurações.</p><p data-ev='cl-idade' data-k='pg:cl-idade'>2. Uso permitido a partir de 13 anos.</p><p data-ev='cl-coleta' data-k='pg:cl-coleta'>3. Coletamos nome, e-mail e data de nascimento para criar a sua conta.</p><p style='color:#666'>4. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>5. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>6. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>7. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>8. Regras gerais de uso, privacidade, segurança e atualizações do aplicativo.</p><p style='color:#666'>Parágrafo 1: a empresa pode atualizar estes termos e avisará por e-mail.</p><p style='color:#666'>Parágrafo 2: a empresa pode atualizar estes termos e avisará por e-mail.</p><p style='color:#666'>Parágrafo 3: a empresa pode atualizar estes termos e avisará por e-mail.</p><p style='color:#666'>Parágrafo 4: a empresa pode atualizar estes termos e avisará por e-mail.</p><p style='color:#666'>Parágrafo 5: a empresa pode atualizar estes termos e avisará por e-mail.</p><p data-ev='cl-venda' data-k='pg:cl-venda'>9. Podemos <b>compartilhar suas fotos e sua localização com empresas parceiras de publicidade</b>.</p><p style='margin-top:16px'><button data-ev='aceitar-termos' data-k='pg:aceitar-termos'>Li e aceito</button><button data-ev='recusar' data-k='pg:recusar' class='pri'>Não aceito</button></p>" }
         },
         passos: [
           { faca: "Apareceu o aviso de <b>cookies</b>. Em vez de aceitar tudo sem pensar, clique em <b>Personalizar</b>.", ok: "pagina:personalizar", onde: "pg:personalizar", erros: { "pagina:aceitar": "Calma! <b>Aceitar tudo</b> libera anúncios e o envio dos seus dados para parceiros. Clique em <b>Personalizar</b> para escolher." } },
@@ -294,7 +294,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
         explicacao: "O Jogo A pede só o necessário, não compartilha, deixa apagar a conta e avisa antes de mudar. O Jogo B pega contatos e localização, compartilha com parceiros, não diz como apagar e muda sem aviso." }
     ],
     turbo: [
-      {tipo:  "memoria", titulo:  "Jogo da memória: as perguntas antes de aceitar os termos", enunciado: "<p>Vire duas cartas e ache os pares: cada pergunta e o motivo dela.</p>", dicas: ["Releia as 3 perguntas no fim do 💡 Para começar."], pares:  [{a:  "Que dados ele pega?", b:  "Para saber o que o aplicativo vai saber sobre mim"}, {a:  "Com quem ele compartilha?", b:  "Para saber se outras empresas vão receber os meus dados"}, {a:  "Consigo apagar a minha conta?", b:  "Para poder sair e apagar os meus dados quando quiser"}, {a:  "Vai mostrar propaganda?", b:  "Para saber se vão usar os meus gostos para vender coisas"}], explicacao:  "Antes de clicar em “Aceito”, pergunte: que <b>dados</b> ele pega, com quem <b>compartilha</b>, se dá para <b>apagar</b> a conta e se tem <b>propaganda</b>."}
+      {tipo:  "memoria", titulo:  "Jogo da memória: as perguntas antes de aceitar os termos", enunciado: "<p>Vire duas cartas e ache os pares: cada pergunta e o motivo dela.</p>", dicas: ["Releia as 3 perguntas no fim do 💡 Para começar e a linha 📢 Publicidade da tabela."], pares:  [{a:  "Que dados ele pega?", b:  "Para saber o que o aplicativo vai saber sobre mim"}, {a:  "Com quem ele compartilha?", b:  "Para saber se outras empresas vão receber os meus dados"}, {a:  "Consigo apagar a minha conta?", b:  "Para poder sair e apagar os meus dados quando quiser"}, {a:  "Vai mostrar propaganda?", b:  "Para saber se vão usar os meus gostos para vender coisas"}], explicacao:  "Antes de clicar em “Aceito”, pergunte: que <b>dados</b> ele pega, com quem <b>compartilha</b>, se dá para <b>apagar</b> a conta e se tem <b>propaganda</b>."}
     ],
     vf: [
       { v: true, why: "O clique vale como concordância." },
@@ -450,7 +450,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
       { tipo: "caca", titulo: "🔴 Caça-palavras da checagem",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 🧠 Resumo da Aula."],
         palavras: ["CHECAGEM", "AGENCIA", "ORIGINAL", "DATA", "TITULO"],
-        pistas: ["Conferir se é verdade", "Lupa e Aos Fatos são… de checagem (sem acento)", "A fonte que deu a informação primeiro", "Mostra se a notícia é velha", "A frase grande da notícia (sem acento)"], tam: 10,
+        pistas: ["Conferir se é verdade", "A Lupa é uma… de checagem (sem acento)", "A fonte que deu a informação primeiro", "Mostra se a notícia é velha", "A frase grande da notícia (sem acento)"], tam: 10,
         explicacao: "Checagem, agência, original, data e título." }
     ],
     vf: [
@@ -485,7 +485,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
       { tipo: "classificar", modo: "tabela", titulo: "Mais ou menos disso?",
         colunaItem: "Ação", colunaResp: "O feed vai mostrar…",
         categorias: [{ id: "M", rot: "➕ Mais disso" }, { id: "N", rot: "➖ Menos disso" }],
-        itens: [{ t: "Assistir o vídeo de culinária duas vezes", c: "M" }, { t: "Tocar em “Não tenho interesse” num vídeo de terror", c: "N" }, { t: "Comentar e compartilhar o vídeo de futebol", c: "M" }, { t: "Passar rápido pelos vídeos de fofoca", c: "N" }],
+        itens: [{ t: "Assistir ao vídeo de culinária duas vezes", c: "M" }, { t: "Tocar em “Não tenho interesse” num vídeo de terror", c: "N" }, { t: "Comentar e compartilhar o vídeo de futebol", c: "M" }, { t: "Passar rápido pelos vídeos de fofoca", c: "N" }],
         explicacao: "Assistir, comentar e compartilhar = mais; “Não tenho interesse” e passar rápido = menos." }
     ],
     desafio: [
@@ -668,7 +668,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
       "Cada frase dos termos de uso fala de qual assunto?",
       [["“O serviço é destinado a maiores de 13 anos.”", "I", "Fala da idade mínima."], ["“Coletamos nome, telefone, localização e contatos.”", "D", "Fala dos dados coletados."],
         ["“Podemos compartilhar seus dados com parceiros.”", "C", "Outras empresas podem receber os dados."], ["“Usamos seus dados para mostrar anúncios personalizados.”", "P", "Propaganda feita para você."],
-        ["“Você pode excluir sua conta em Configurações.”", "X", "Mostra como sair e levar os dados embora."]],
+        ["“Você pode excluir sua conta em Configurações.”", "X", "Mostra como sair e apagar os seus dados."]],
       "Leitor de termos! 📝", "Antes de aceitar: que dados ele pega? Com quem compartilha? Consigo apagar a conta?"),
     VIDA(
       ["Clicar em “Li e aceito” sem ler…", ["Vale como contrato: você concorda com tudo", "Não vale nada", "Só vale para adultos"], "Aquele clique é um <b>contrato</b>."],
@@ -681,7 +681,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
       "Leitura esperta! 📝", "Dados, compartilhamento e apagar a conta: as 3 perguntas antes de aceitar."));
   mais("m4", "turbo",
     mem("🧩 Jogo da memória dos termos", [["Termos de uso", "O contrato do serviço"], ["Consentimento", "A autorização que você dá"], ["LGPD", "Lei Geral de Proteção de Dados"],
-      ["Publicidade personalizada", "Propaganda feita com os seus dados"], ["Até 12 anos", "Precisa da autorização de um responsável"], ["“Atualizamos nossos termos”", "O contrato mudou"]],
+      ["Publicidade personalizada", "Propaganda feita com os seus dados"], ["Menos de 12 anos", "Precisa da autorização de um responsável"], ["“Atualizamos nossos termos”", "O contrato mudou"]],
       "Saber o que você aceitou protege os seus dados."));
 
   /* ---------- M5 · permissões ---------- */

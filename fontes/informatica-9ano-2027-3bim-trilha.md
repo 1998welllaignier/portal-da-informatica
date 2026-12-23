@@ -120,7 +120,7 @@ Três partes: **acesso**, **qualidade** e **habilidade**. Laboratório, Wi-Fi gr
 | 🔁 A máquina faz tarefas repetitivas | O caixa eletrônico |
 | 🆕 Profissões novas surgem | Piloto de drone |
 
-**Muito humano:** criatividade, **empatia** (cuidar das pessoas), trabalho em equipe.
+**Muito humano:** criatividade, **empatia** (colocar-se no lugar do outro), trabalho em equipe.
 
 **Desafio pede proposta.**
 | Desafio | Uma proposta |

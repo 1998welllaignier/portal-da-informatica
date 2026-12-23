@@ -5,7 +5,7 @@
    Desafio, Turbo, Onde eu uso, Fechamento, O que significa?) no PC da sala (1366×768) e no celular (390×844) e mede:
      ↔️ vaza para o lado · 🖼️ imagem quebrada · 💥 erro de JavaScript · 📭 página vazia (sem texto).
    Uso: (cd ferramentas/aula-simulada && node servidor.js 8790 &)
-        SIM_URL=http://localhost:8790 node ferramentas/auditoria/telas_apostila.js <id-da-apostila> [--fotos pasta]
+        SIM_URL=http://localhost:8790 node ferramentas/auditoria/telas_apostila.js <id-da-apostila> [--fotos pasta [--amostra]]
    ============================================================ */
 process.chdir(__dirname + "/../levantamento");
 const { chromium } = require("playwright"); const T = require("../aula-simulada/turma.js"); const fs = require("fs");
@@ -38,6 +38,7 @@ const esp = ms => new Promise(r => setTimeout(r, ms));
       }, et);
       if (!r.etapaCerta) continue; telas++;
       const ach = [...r.vaza.map(x => "↔️ " + x), ...r.imgs.map(x => "🖼️ imagem quebrada " + x), ...(r.vazia ? ["📭 página quase vazia"] : []), ...[...new Set(erros)].map(x => "💥 " + x.slice(0, 140))];
+      if (FOTOS && process.argv.includes("--amostra") && et === "pratica" && mid === missoes[0]) await p.screenshot({ path: `${FOTOS}/amostra-${aid}-${k}.png`, fullPage: true });
       if (ach.length) { total += ach.length; console.log(`${aid} ${mid}/${et} · ${k}`); ach.forEach(x => console.log("   " + x));
         if (FOTOS) await p.screenshot({ path: `${FOTOS}/${aid}-${mid}-${et}-${k}.png`, fullPage: true }); }
     }

@@ -215,7 +215,7 @@ A tecnologia sempre mudou o trabalho. **Automação** é quando uma máquina ou 
 | 🏠 O trabalho pode ser **a distância** | Teletrabalho: trabalhar de casa pela internet |
 
 **O que as máquinas fazem bem:** tarefas **repetitivas**, contas rápidas, organizar muitos dados.
-**O que continua muito humano:** **criatividade**, **empatia** (cuidar de pessoas), **comunicação**, **trabalho em equipe** e **resolver problemas novos**.
+**O que continua muito humano:** **criatividade**, **empatia** (colocar-se no lugar do outro), **comunicação**, **trabalho em equipe** e **resolver problemas novos**.
 **O que isso quer dizer para você:** aprender a **usar a tecnologia** e, ao mesmo tempo, desenvolver as **habilidades humanas**. E continuar aprendendo a vida toda.
 
 **Toda mudança traz desafios, e desafio pede proposta.** A tecnologia no trabalho tem efeitos em várias áreas da vida:
@@ -233,6 +233,7 @@ A tecnologia sempre mudou o trabalho. **Automação** é quando uma máquina ou 
 - **Analista de dados**: profissional que organiza e estuda dados para ajudar a tomar decisões.
 - **Drone**: pequena aeronave sem piloto a bordo, controlada a distância.
 - **Habilidade**: algo que a pessoa sabe fazer bem.
+- **Empatia**: colocar-se no lugar do outro, entender o que ele sente.
 - **Impacto socioeconômico**: efeito na vida das pessoas e no dinheiro (emprego, renda).
 - **Impacto socioambiental**: efeito nas pessoas e na natureza ao mesmo tempo.
 - **Impacto cultural**: efeito no jeito de viver, de se comunicar e de trabalhar.
@@ -243,8 +244,8 @@ A tecnologia sempre mudou o trabalho. **Automação** é quando uma máquina ou 
 - Ao pensar na **profissão** que você quer ter.
 - Quando alguém da família **trabalha pelo celular** (entregas, vendas).
 ### 🎯 Missão
-🟢 **Básico** — no portal: separe o que a máquina faz bem e o que é humano, ligue cada profissão nova ao que ela faz e responda sobre automação.
-🟡 **Desafio** — no portal: a profissão muda, some ou surge?
+🟢 **Básico** — no portal: separe o que a máquina faz bem e o que é humano, ligue cada termo do trabalho ao que ele quer dizer e responda sobre automação.
+🟡 **Desafio** — no portal: a profissão muda, diminui ou surge?
 🔴 **Turbo** — no portal: complete o texto do trabalho do futuro.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -271,7 +272,7 @@ Na Missão 4 você viu que a tecnologia muda o trabalho. A **inteligência artif
 
 **A IA também erra:**
 - Se os exemplos forem **poucos** ou **de um tipo só**, ela aprende errado. Isso se chama **viés**: uma IA treinada quase só com fotos de pessoas de pele clara pode errar mais com pessoas de pele escura.
-- A IA que conversa (o **chatbot**) pode **inventar** uma resposta errada com toda a certeza. Por isso, **sempre confira** em outras fontes: a IA **também erra, então preciso** conferir.
+- A IA que conversa (o **chatbot**) pode **inventar** uma resposta errada com toda a certeza. Por isso, **sempre confira** em outras fontes. Pense assim: “a IA **também erra, então preciso** conferir”.
 
 **Impactos da IA na sociedade:**
 | 👍 Ajuda | ⚠️ Pede cuidado |
@@ -421,7 +422,7 @@ O Brasil usa a **urna eletrônica** desde **1996**. Ela registra os votos e, no 
 **Desinformação nas eleições:** perto das eleições circulam muitos boatos, montagens e vídeos falsos, de todos os lados. O **TSE proíbe o uso de deepfake** na propaganda eleitoral e exige um **aviso** quando a propaganda usa inteligência artificial.
 **Como se proteger:**
 | Atitude | Por quê |
-| 🔎 Conferir na **Justiça Eleitoral** e nas agências de checagem | São as fontes sobre as regras da eleição |
+| 🔎 Conferir na **Justiça Eleitoral** e nas agências de checagem | A Justiça Eleitoral informa as regras; as agências de checagem conferem se a notícia é verdadeira |
 | ⏸️ Desconfiar do que dá **raiva** ou **medo** | Boatos usam emoções fortes para serem repassados |
 | 🙅 Não repassar sem conferir | Quem repassa ajuda o boato a crescer |
 | 🤝 Respeitar quem vota diferente | Na democracia, cada pessoa escolhe o seu voto |

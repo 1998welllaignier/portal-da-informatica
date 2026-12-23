@@ -277,6 +277,14 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
+     "h": "<strong>Se sem senão:</strong> também existe o <strong>se … faça</strong> sem senão (o primeiro bloco da gaveta 🔀 Se). Se a condição for falsa, ele não faz nada."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Informação guardada:</strong> o programa pode guardar uma informação com nome, como <strong>chovendo = verdadeiro</strong>. Para usá-la no se, pegue o bloco redondo <strong>chovendo</strong> na gaveta 📦 Variáveis (na Missão 3 você aprende mais sobre isso)."
+    },
+    {
+     "t": "p",
      "h": "<strong>Dentro ou fora?</strong> Se o “mostrar ‘fim’” ficar <strong>dentro</strong> do repita 3 vezes, ele aparece <strong>3 vezes</strong>. Se ficar <strong>embaixo</strong> do repita (fora dele), aparece <strong>1 vez</strong>, no final."
     },
     {
@@ -407,7 +415,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Juntar texto e variável:</strong> o bloco <strong>criar texto com</strong> (gaveta 🔤 Texto) junta pedaços: “Pontos: ” + pontos → <strong>Pontos: 2</strong>."
+     "h": "<strong>Juntar texto e variável:</strong> o bloco <strong>criar texto com</strong> (gaveta 🔤 Texto) junta pedaços: “Pontos: ” + pontos → <strong>Pontos: 2</strong>. Precisa de mais pedaços? Clique na ⚙️ <strong>engrenagem</strong> do bloco <strong>criar texto com</strong> e arraste mais um <strong>item</strong> para dentro."
     },
     {
      "t": "p",
@@ -440,6 +448,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
+     "h": "<strong>Para tirar</strong>, use um número com sinal de menos: <strong>alterar vidas por −1</strong> tira 1 das vidas."
+    },
+    {
+     "t": "p",
      "h": "Uma variável pode guardar um <strong>número</strong> (como 8) ou um <strong>texto</strong> (como “Ana”)."
     }
    ],
@@ -462,7 +474,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     {
      "termo": "Alterar por",
      "rotulo": "<strong>Alterar por</strong>",
-     "def": "somar um número ao valor da variável."
+     "def": "somar um número ao valor da variável. Com número negativo (sinal de menos), tira: “alterar vidas por −1” tira 1."
     },
     {
      "termo": "Juntar",
@@ -483,7 +495,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     "Variável é uma caixinha com nome que guarda um valor.",
     "“alterar pontos por 1” apaga o valor e coloca 1.",
     "Uma variável pode guardar um número ou um texto.",
-    "Definir pontos para 0, mudar por 5 e mudar por 3 deixa pontos com 8.",
+    "Definir pontos para 0, alterar por 5 e alterar por 3 deixa pontos com 8.",
     "O bloco criar texto com junta pedaços numa frase."
    ],
    "resumo": {
@@ -507,6 +519,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     {
      "t": "p",
      "h": "Às vezes um pedaço do programa se repete em vários lugares. Em vez de montar tudo de novo, você <strong>cria o seu próprio bloco</strong> (gaveta <strong>🧩 Meus blocos</strong>) e o <strong>chama</strong> quando precisar. No editor, o bloco criado aparece como <strong>para saudar</strong> (com os blocos dentro), e na gaveta surge o bloco <strong>saudar</strong>, que serve para chamar."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Para criar:</strong> na gaveta 🧩 Meus blocos, arraste o bloco <strong>para faça algo</strong>, clique em <strong>faça algo</strong> e escreva o nome do seu bloco (por exemplo, <strong>suco</strong>). Encaixe dentro dele os blocos que ele deve fazer. Depois, o bloco <strong>suco</strong> aparece na gaveta para você chamar."
     },
     {
      "t": "tabela",
@@ -668,7 +684,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
        "Conta quantos itens a lista tem"
       ],
       [
-       "para cada item da lista",
+       "para cada item na lista",
        "Faz os blocos de dentro para cada item, um de cada vez"
       ]
      ]
@@ -1135,7 +1151,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Dica de prova:</strong> tudo o que cai está nos <strong>Resumos da Aula</strong> e nas <strong>Perguntas rápidas</strong> de cada missão. Você pode abrir a missão no portal para reler quando quiser."
+     "h": "<strong>Dica de prova:</strong> tudo o que cai está no <strong>💡 Para começar</strong>, no <strong>📖 O que significa?</strong>, nos <strong>Resumos da Aula</strong> e nas <strong>Perguntas rápidas</strong> de cada missão. Você pode abrir a missão no portal para reler quando quiser."
     }
    ],
    "termos": [],

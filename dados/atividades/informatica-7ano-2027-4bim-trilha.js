@@ -12,7 +12,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
       categorias: [{ id: "C", rot: "✅ Certo" }, { id: "E", rot: "❌ Errado" }],
       itens: [{ t: "Ponto de coleta", c: "C" }, { t: "Lixo comum", c: "E" }, { t: "Queimar", c: "E" }], explicacao: "O certo é o ponto de coleta." }],
     basico: [
-      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Lixo eletrônico", b: "Aparelhos jogados fora, como celular e pilha" }, { a: "Ponto de coleta", b: "Lugar que recebe aparelhos velhos para reciclar" }, { a: "Reciclagem", b: "Usar o material de novo" }], explicacao: "Lixo eletrônico, ponto de coleta e reciclagem." },
+      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Lixo eletrônico", b: "Aparelhos jogados fora, como celular e pilha" }, { a: "Ponto de coleta", b: "Lugar que recebe aparelhos velhos para reciclar" }, { a: "Reciclagem", b: "Transformar o material velho em material novo" }], explicacao: "Lixo eletrônico, ponto de coleta e reciclagem." },
       E("Passo 2 · A pilha", "A pilha gasta vai para:", ["O ponto de coleta", "O lixo comum"], "O ponto de coleta."),
       E("Passo 3 · Antes de doar", "Antes de doar o celular, eu:", ["Apago os meus dados", "Não faço nada"], "Apago os dados.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Queimar fios é seguro", opcoes: ["Queimar fios é seguro", "Queimar fios solta fumaça que faz mal"], certo: "Queimar fios solta fumaça que faz mal" } }]

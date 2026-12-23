@@ -38,7 +38,7 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 Se a página não existe, aparece o **erro 404**: página não encontrada.
 | Protocolo | Para que serve |
 | 🌐 HTTP | As páginas da internet |
-| 📶 Wi-Fi | Internet sem fio |
+| 📶 Wi-Fi | Ligar à rede sem fio |
 | 🎧 Bluetooth | Ligar o fone sem fio |
 ### 📖 O que significa?
 - **Protocolo**: regras para os aparelhos conversarem.
@@ -70,7 +70,7 @@ Se a página não existe, aparece o **erro 404**: página não encontrada.
 ### 📖 O que significa?
 - **HTTPS**: endereço com cadeado; os dados viajam cifrados.
 - **Cifrado**: embaralhado, ninguém lê no caminho.
-- **Cadeado** 🔒: mostra que a conversa é cifrada.
+- **Cadeado** 🔒: mostra que a conversa é cifrada. No Chrome, no lugar do cadeado aparece um ícone de ajustes.
 ### 🌎 Onde eu uso isso?
 - No **portal da escola**: tem cadeado.
 - Antes de digitar a **senha** de um jogo.
@@ -125,11 +125,12 @@ Senha forte é **comprida** e **misturada**. Duas etapas = senha + **mais uma pr
 | 🔑 Pede senha ou código | “Mande o código do SMS” |
 | 💸 Pede dinheiro | “Me manda um Pix” |
 
-**Caiu num golpe?** Pare de responder, tire **print** da conversa e **conte para um adulto**.
+**Caiu num golpe?** Pare de responder, tire **print** (a foto da tela) da conversa e **conte para um adulto**.
 ### 📖 O que significa?
 - **Golpe**: enganar alguém para tirar vantagem.
 - **Phishing**: golpe com mensagem ou site falso.
 - **Isca**: o que chama a atenção para a pessoa cair.
+- **SMS** (“serviço de mensagens curtas”, em inglês): a mensagem de texto comum do celular.
 ### 🌎 Onde eu uso isso?
 - Nas **mensagens** do celular.
 - Nos **jogos**, com moedas grátis.
@@ -210,7 +211,7 @@ Desde 2024, o cyberbullying é **crime** no Brasil.
 ### 📖 O que significa?
 - **Wi-Fi público**: rede de um lugar aberto.
 - **Rede aberta**: rede sem senha.
-- **Dados móveis**: a internet do celular (4G, 5G).
+- **Dados móveis**: a internet da operadora do celular (4G, 5G), sem Wi-Fi.
 ### 🌎 Onde eu uso isso?
 - Na **rodoviária**.
 - Na **lanchonete**.
@@ -228,7 +229,7 @@ No **Wi-Fi público**, pergunte o **nome certo** da rede e use os **dados móvei
 ### 💡 Para começar
 | ✅ Argumento (ataca a ideia) | ❌ Ataque pessoal (ataca a pessoa) |
 | “Eu discordo, porque é caro.” | “Você não sabe nada.” |
-| “Entendi, mas penso diferente.” | “Cala a boca.” |
+| “Entendi, mas penso diferente, porque fica longe.” | “Cala a boca.” |
 
 **Regras:** ouvir até o fim, esperar a vez, dar um motivo.
 ### 📖 O que significa?

@@ -107,7 +107,7 @@
       demonstracao: "No projetor, faça o começo do simulador do FotoTop: Personalizar os cookies em vez de Aceitar tudo.",
       atencao: [
         "Pela LGPD: saber, corrigir, pedir para apagar e retirar o consentimento.",
-        "Até 12 anos: autorização de um dos pais ou responsáveis."
+        "Menos de 12 anos: autorização de um dos pais ou responsáveis."
       ],
       perguntas: [
         { p: "Se eu não aceitar, não posso usar?", r: "Muitas vezes não. Por isso vale comparar e escolher aplicativos que pedem menos." },

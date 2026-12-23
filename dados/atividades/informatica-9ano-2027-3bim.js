@@ -97,7 +97,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         itens: [{ t: "Número de alunos de cada escola da cidade", c: "A" }, { t: "O nome e a nota de um aluno", c: "P" }, { t: "Quanto a prefeitura gastou com a merenda", c: "A" },
           { t: "O endereço de uma família", c: "P" }, { t: "A população da cidade no censo", c: "A" }],
         explicacao: "Números gerais da cidade são abertos; o que identifica uma pessoa é pessoal." },
-      { tipo: "ligar", titulo: "Onde encontrar",
+      { tipo: "ligar", titulo: "Cada site ou lei e o que oferece",
         pares: [{ a: "🏛️ Portal da Transparência", b: "Gastos, salários e contratos públicos" }, { a: "📈 IBGE Cidades", b: "População e números de cada cidade" }, { a: "🗂️ dados.gov.br", b: "Milhares de tabelas do governo" }, { a: "⚖️ LAI", b: "Direito de pedir informações públicas" }],
         explicacao: "Transparência = gastos; IBGE Cidades = números da cidade; dados.gov.br = tabelas; LAI = direito de pedir." },
       { tipo: "escolha", titulo: "Dados abertos",
@@ -205,7 +205,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Repetir e calcular: máquina. Cuidar, criar e resolver conflitos: muito humano." }
     ],
     basico: [
-      { tipo: "ligar", titulo: "Cada profissão e o que ela faz",
+      { tipo: "ligar", titulo: "Cada termo do trabalho e o que ele quer dizer",
         robo: BIT("🔗 Outro exemplo", [["“Mecânico” hoje → usa computador para achar o defeito.", "profissão que mudou"], ["Eu leio o 📖 O que significa? e a tabela.", "profissão → função ✔", true]]),
         pares: [{ a: "Analista de dados", b: "Organiza e estuda dados para ajudar a decidir" }, { a: "Desenvolvedor de aplicativos", b: "Cria os aplicativos do celular" }, { a: "Piloto de drone", b: "Controla a distância uma pequena aeronave" }, { a: "Teletrabalho", b: "Trabalhar a distância, pela internet" }],
         explicacao: "Analista, desenvolvedor, piloto de drone e teletrabalho." },
@@ -370,13 +370,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       { tipo: "ordenar", titulo: "🟡 O celular quebrou: qual é o melhor caminho?",
         enunciado: "<p>Coloque em ordem, do primeiro ao último recurso. Use a tabela <strong>Atitude · Por quê</strong>.</p>",
         dicas: ["Primeiro tente fazer o aparelho durar; o ponto de coleta é o último passo."],
-        itens: ["Tentar consertar", "Se não der, ver se alguma peça ainda serve", "Doar as partes que funcionam", "Levar o resto a um ponto de coleta"],
-        explicacao: "Consertar → aproveitar peças → doar → ponto de coleta. Nunca no lixo comum." }
+        itens: ["Tentar consertar antes de trocar", "Se ainda funciona e você não vai usar, doar", "Se não tem mais conserto, levar a um ponto de coleta"],
+        explicacao: "Consertar → doar o que ainda funciona → ponto de coleta. Nunca no lixo comum." }
     ],
     turbo: [
       { tipo: "memoria", titulo: "🔴 Jogo da memória do meio ambiente",
         enunciado: "<p>Vire duas cartas e ache os pares.</p>", dicas: ["Os significados estão no 📖 O que significa?."],
-        pares: [{ a: "Desmatamento", b: "Corte das árvores" }, { a: "Satélite", b: "Fotografa a Terra lá de cima" }, { a: "Lixo eletrônico", b: "Celulares e pilhas velhos" }, { a: "Ponto de coleta", b: "Recicla com segurança" }],
+        pares: [{ a: "Desmatamento", b: "Corte das árvores" }, { a: "Satélite", b: "Fotografa a Terra lá de cima" }, { a: "Lixo eletrônico", b: "Celulares e pilhas velhos" }, { a: "Ponto de coleta", b: "Recebe o lixo eletrônico para reciclar" }],
         explicacao: "Desmatamento, satélite, lixo eletrônico e ponto de coleta." }
     ],
     vf: [
@@ -662,7 +662,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       "Você entendeu o mundo do trabalho! 🔄", "Tarefas são automatizadas, profissões mudam, surgem novas e o trabalho pode ser a distância."));
   mais("m4", "turbo",
     sin("🧑 Habilidades muito humanas", "Marque só as habilidades que <b>continuam muito humanas</b>.",
-      ["Criatividade", "Empatia (cuidar de pessoas)", "Comunicação", "Trabalho em equipe", "Resolver problemas novos"],
+      ["Criatividade", "Empatia (colocar-se no lugar do outro)", "Comunicação", "Trabalho em equipe", "Resolver problemas novos"],
       [["Fazer contas rápidas", "As máquinas fazem bem."], ["Repetir a mesma tarefa o dia todo", "É tarefa repetitiva: a máquina faz."]],
       "Desenvolva as habilidades humanas junto com a tecnologia."));
 
@@ -740,7 +740,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
   A.m8.aplicar = [
     msg("🛠️ Na vida real: protege ou espalha o boato?", "🗳️ Grupo da família", [["P", "🛡️ Protege"], ["E", "📢 Espalha o boato"]],
       "Cada atitude protege contra a desinformação ou ajuda o boato a crescer?",
-      [["Conferir na Justiça Eleitoral e nas agências de checagem", "P", "São as fontes sobre as regras da eleição."], ["Repassar na hora o vídeo que deu raiva", "E", "Boatos usam emoções fortes."],
+      [["Conferir na Justiça Eleitoral e nas agências de checagem", "P", "A Justiça Eleitoral informa as regras; as agências de checagem conferem se a notícia é verdadeira."], ["Repassar na hora o vídeo que deu raiva", "E", "Boatos usam emoções fortes."],
         ["Desconfiar do que dá raiva ou medo", "P", "Emoção forte é sinal de alerta."], ["Repassar “só por garantia”, sem conferir", "E", "Quem repassa ajuda o boato a crescer."], ["Respeitar quem vota diferente", "P", "Na democracia, cada pessoa escolhe o seu voto."]],
       "Eleitor bem informado! 🗳️", "Conferir, desconfiar do que dá raiva ou medo, não repassar sem conferir e respeitar quem vota diferente."),
     VIDA(

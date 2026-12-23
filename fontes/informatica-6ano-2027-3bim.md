@@ -20,7 +20,7 @@ Prof. Welington · @Welington Laignier
 | Cálculo da nota | Pontos |
 | **A – Nota da apostila:** Básico até 4,0 (dividido pelas aulas de missão que a sua turma teve, incluindo as extras e a Revisão quando houve) + Desafio/Turbo (bônus até 1,0) — máximo 5,0 |  |
 | **B – Nota da prova no portal:** proporcional aos acertos — máximo 5,0 |  |
-| **Nota do bimestre = A + B**** · média para aprovação: 5,0** (0 a 10) |  |
+| **Nota do bimestre = A + B** · **média para aprovação: 5,0** (0 a 10) |  |
 
 ## 📘 Como usar esta apostila
 Bem-vindo ao 3º bimestre! Agora você vai **programar de verdade**, com **blocos** que se encaixam como peças de montar. No 2º bimestre você criou algoritmos; agora o computador vai executar os seus. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
@@ -103,6 +103,9 @@ Um **programa** é um algoritmo em **blocos**. Abra a **gaveta**, arraste, **enc
 | 🔁 **repita 3 vezes** | Faz os blocos de dentro várias vezes | repita 3 vezes: mostrar “pula” → pula, pula, pula |
 | 🔀 **se … faça … senão** | Escolhe um caminho conforme uma condição | se chover = verdadeiro, mostrar “guarda-chuva”; senão, mostrar “boné” |
 
+**Se sem senão:** também existe o **se … faça** sem senão (o primeiro bloco da gaveta 🔀 Se). Se a condição for falsa, ele não faz nada.
+**Informação guardada:** o programa pode guardar uma informação com nome, como **chovendo = verdadeiro**. Para usá-la no se, pegue o bloco redondo **chovendo** na gaveta 📦 Variáveis (na Missão 3 você aprende mais sobre isso).
+
 **Dentro ou fora?** Se o “mostrar ‘fim’” ficar **dentro** do repita 3 vezes, ele aparece **3 vezes**. Se ficar **embaixo** do repita (fora dele), aparece **1 vez**, no final.
 **A condição** é uma pergunta de **sim ou não** (verdadeiro ou falso). Na gaveta **⚖️ Comparar** ficam os blocos para perguntar, como **10 > 5** (10 é maior que 5?).
 | Comparação | Quer dizer | Exemplo verdadeiro |
@@ -145,7 +148,7 @@ Uma **variável** é uma **caixinha com nome** que guarda um valor.
 | ➕ **alterar pontos por 1** | Soma um valor ao que já estava | 0 vira 1; depois 1 vira 2 |
 | 👀 **pontos** (o bloco redondo) | Pega o valor que está na caixinha | Mostra 2 |
 
-**Juntar texto e variável:** o bloco **criar texto com** (gaveta 🔤 Texto) junta pedaços: “Pontos: ” + pontos → **Pontos: 2**.
+**Juntar texto e variável:** o bloco **criar texto com** (gaveta 🔤 Texto) junta pedaços: “Pontos: ” + pontos → **Pontos: 2**. Precisa de mais pedaços? Clique na ⚙️ **engrenagem** do bloco **criar texto com** e arraste mais um **item** para dentro.
 **Exemplo passo a passo:**
 | Bloco | Valor de pontos depois do bloco |
 | definir pontos para 0 | 0 |
@@ -153,12 +156,13 @@ Uma **variável** é uma **caixinha com nome** que guarda um valor.
 | alterar pontos por 3 | 8 |
 | mostrar “Pontos: ” + pontos | 8 (aparece “Pontos: 8”) |
 
+**Para tirar**, use um número com sinal de menos: **alterar vidas por −1** tira 1 das vidas.
 Uma variável pode guardar um **número** (como 8) ou um **texto** (como “Ana”).
 ### 📖 O que significa?
 - **Variável**: caixinha com nome que guarda um valor.
 - **Valor**: o que está guardado na variável (um número ou um texto).
 - **Definir**: colocar um valor na variável.
-- **Alterar por**: somar um número ao valor da variável.
+- **Alterar por**: somar um número ao valor da variável. Com número negativo (sinal de menos), tira: “alterar vidas por −1” tira 1.
 - **Juntar** (criar texto com): unir pedaços de texto e variáveis numa frase.
 ### 🌎 Onde eu uso isso?
 - O **placar** de um jogo é uma variável que muda a cada gol.
@@ -173,7 +177,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Variável é uma caixinha com nome que guarda um valor.
 2. ( ) “alterar pontos por 1” apaga o valor e coloca 1.
 3. ( ) Uma variável pode guardar um número ou um texto.
-4. ( ) Definir pontos para 0, mudar por 5 e mudar por 3 deixa pontos com 8.
+4. ( ) Definir pontos para 0, alterar por 5 e alterar por 3 deixa pontos com 8.
 5. ( ) O bloco criar texto com junta pedaços numa frase.
 ### 🧠 Resumo da Aula
 A **variável** é uma caixinha com nome. **Definir** coloca um **valor**; **alterar por** soma ao valor; o bloco redondo pega o valor. **Criar texto com** junta texto e variável. A variável guarda **número** ou **texto**.
@@ -184,6 +188,7 @@ A **variável** é uma caixinha com nome. **Definir** coloca um **valor**; **alt
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Às vezes um pedaço do programa se repete em vários lugares. Em vez de montar tudo de novo, você **cria o seu próprio bloco** (gaveta **🧩 Meus blocos**) e o **chama** quando precisar. No editor, o bloco criado aparece como **para saudar** (com os blocos dentro), e na gaveta surge o bloco **saudar**, que serve para chamar.
+**Para criar:** na gaveta 🧩 Meus blocos, arraste o bloco **para faça algo**, clique em **faça algo** e escreva o nome do seu bloco (por exemplo, **suco**). Encaixe dentro dele os blocos que ele deve fazer. Depois, o bloco **suco** aparece na gaveta para você chamar.
 | Ideia | Exemplo |
 | 🧩 **Criar um bloco** | O bloco **saudar** mostra “Olá, ” + nome |
 | 📞 **Chamar** o bloco | Toda vez que você chama **saudar**, ele faz o que tem dentro |
@@ -235,7 +240,7 @@ Você pode **criar o seu bloco** (🧩 Meus blocos) e **chamá-lo** várias veze
 | criar lista com | Monta a lista |
 | obter nº | Pega o item de uma posição |
 | tamanho de | Conta quantos itens a lista tem |
-| para cada item da lista | Faz os blocos de dentro para cada item, um de cada vez |
+| para cada item na lista | Faz os blocos de dentro para cada item, um de cada vez |
 ### 📖 O que significa?
 - **Tipo de dado**: o jeito de cada valor (número, texto, lógico, lista).
 - **Lista**: variável que guarda vários valores em ordem.
@@ -401,7 +406,7 @@ Em cada missão, faça assim:
 | 🔁 3. Errou? | Leia a explicação, volte ao 📚 Relembre e tente de novo |
 
 Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 **Turbo**: eles misturam as missões, como na prova.
-**Dica de prova:** tudo o que cai está nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
+**Dica de prova:** tudo o que cai está no **💡 Para começar**, no **📖 O que significa?**, nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
 
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.

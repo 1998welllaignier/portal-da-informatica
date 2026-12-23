@@ -220,6 +220,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim-trilha", {
      "def": "escolhe um caminho."
     },
     {
+     "termo": "Seleção",
+     "rotulo": "<strong>Seleção</strong>",
+     "def": "escolher um caminho com o se."
+    },
+    {
      "termo": "Condição",
      "rotulo": "<strong>Condição</strong>",
      "def": "pergunta de sim ou não."
@@ -290,6 +295,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim-trilha", {
      "termo": "Valor",
      "rotulo": "<strong>Valor</strong>",
      "def": "o que está guardado."
+    },
+    {
+     "termo": "Definir",
+     "rotulo": "<strong>Definir</strong>",
+     "def": "colocar um valor na variável."
     },
     {
      "termo": "Alterar por",

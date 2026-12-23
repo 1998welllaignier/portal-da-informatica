@@ -87,7 +87,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       { tipo: "escolha", titulo: "LGPD e ANPD",
         perguntas: [
           { p: "Quem fiscaliza a LGPD?", opcoes: ["A ANPD", "A escola", "O time do bairro"], certo: 0 },
-          { p: "Para usar dados de crianças, a lei exige:", opcoes: ["A autorização de um dos pais ou responsáveis", "Só a vontade da empresa", "Nada"], certo: 0 }],
+          { p: "Para usar dados de crianças (menores de 12 anos), a lei exige:", opcoes: ["A autorização de um dos pais ou responsáveis", "Só a vontade da empresa", "Nada"], certo: 0 }],
         explicacao: "A ANPD fiscaliza; dados de crianças pedem a autorização de um dos pais ou responsáveis." }
     ],
     desafio: [
@@ -108,7 +108,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       { v: true, why: "Saúde é dado sensível." },
       { v: true, why: "É biometria." },
       { v: false, corrigir: { trecho: "você não pode pedir para apagar", opcoes: ["você não pode pedir para apagar", "você pode pedir para apagar"], certo: "você pode pedir para apagar" }, why: "Apagar é um direito." },
-      { v: true, why: "Autoridade Nacional de Proteção de Dados." },
+      { v: true, why: "Agência Nacional de Proteção de Dados." },
       { v: true, why: "Por isso são sensíveis." }
     ]
   },
@@ -171,7 +171,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         enunciado: "<p>Use a tabela <strong>Configuração · Opção mais protegida</strong>.</p>",
         colunaItem: "Opção", colunaResp: "É a mais protegida?",
         categorias: [{ id: "S", rot: "🔒 Mais protegida" }, { id: "N", rot: "🔓 Menos protegida" }],
-        itens: [{ t: "Conta privada", c: "S" }, { t: "Conta pública", c: "N" }, { t: "Localização nos posts desligada", c: "S" }, { t: "Mensagens de qualquer pessoa", c: "N" }, { t: "Mensagens só de amigos", c: "S" }, { t: "Mostrar quando está on-line", c: "N" }],
+        itens: [{ t: "Conta privada", c: "S" }, { t: "Conta pública", c: "N" }, { t: "Localização nos posts desligada", c: "S" }, { t: "Mensagens de qualquer pessoa", c: "N" }, { t: "Mensagens só de amigos", c: "S" }, { t: "Mostrar quando está on-line: ligado", c: "N" }],
         explicacao: "Conta privada, localização desligada e mensagens só de amigos protegem mais." }
     ],
     basico: [
@@ -181,7 +181,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       { tipo: "escolha", titulo: "Bloquear ou silenciar?",
         perguntas: [
           { p: "Um desconhecido manda mensagens estranhas todo dia. O melhor é:", opcoes: ["Bloquear", "Silenciar", "Responder"], certo: 0 },
-          { p: "Um primo posta muitas fotos e você só quer ver menos. O melhor é:", opcoes: ["Silenciar", "Bloquear", "Mandar o seu endereço"], certo: 0 },
+          { p: "Um primo posta muitas fotos e você não quer mais vê-las, mas sem brigar com ele. O melhor é:", opcoes: ["Silenciar", "Bloquear", "Mandar o seu endereço"], certo: 0 },
           { p: "Onde fica o menu de privacidade?", opcoes: ["Em Configurações", "Na galeria de fotos", "Na calculadora"], certo: 0 }],
         explicacao: "Bloquear impede contato; silenciar só esconde os posts. O menu fica em Configurações." },
       { tipo: "classificar", titulo: "Mais protegida ou menos protegida?",
@@ -320,7 +320,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         enunciado: "<p>Use a tabela <strong>Onde aparece · Risco · Como proteger</strong>.</p>",
         colunaItem: "Situação", colunaResp: "Onde aparece",
         categorias: [{ id: "F", rot: "📸 Dentro da foto" }, { id: "T", rot: "📍 Tempo real" }, { id: "H", rot: "🗺️ Histórico" }, { id: "C", rot: "🏷️ Check-in" }],
-        itens: [{ t: "A foto mandada no grupo guarda o local onde foi tirada", c: "F" }, { t: "O mapa mostra para a família onde você está neste momento", c: "T" }, { t: "A lista de todos os lugares por onde o celular passou no mês", c: "H" }, { t: "“Na praça agora!” marcado no post", c: "C" }],
+        itens: [{ t: "A foto mandada como arquivo guarda o local onde foi tirada", c: "F" }, { t: "O mapa mostra para a família onde você está neste momento", c: "T" }, { t: "A lista de todos os lugares por onde o celular passou no mês", c: "H" }, { t: "“Na praça agora!” marcado no post", c: "C" }],
         explicacao: "Metadados da foto, tempo real, histórico e check-in." }
     ],
     basico: [
@@ -356,7 +356,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       { v: true, why: "Os metadados guardam o local." },
       { v: true, why: "É a definição." },
       { v: true, why: "Por isso é melhor postar depois." },
-      { v: true, why: "A foto não guarda o local." },
+      { v: true, why: "Assim, a foto não guarda o local." },
       { v: false, corrigir: { trecho: "são biscoitos que o computador come", opcoes: ["são biscoitos que o computador come", "são pequenos arquivos que os sites guardam no navegador"], certo: "são pequenos arquivos que os sites guardam no navegador" }, why: "Cookies lembram de você." }
     ]
   },
@@ -376,7 +376,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         itens: ["Trocar a senha daquele serviço", "Trocar também onde a senha se repetia", "Ativar as duas etapas", "Desconfiar de contatos que já sabem tudo sobre você"],
         explicacao: "Trocar a senha → trocar onde se repetia → duas etapas → desconfiar." },
       { tipo: "ligar", titulo: "Cada termo e o seu significado",
-        pares: [{ a: "Vazamento de dados", b: "Quando dados de muitas pessoas escapam e caem nas mãos de criminosos" }, { a: "Confiável", b: "Que merece confiança" }, { a: "Falsa central", b: "Golpista que finge ser atendente de uma empresa" }, { a: "Taxa", b: "Valor cobrado; nos golpes, é a desculpa para pedir dinheiro" }],
+        pares: [{ a: "Vazamento de dados", b: "Quando dados de muitas pessoas escapam e caem nas mãos de criminosos" }, { a: "Confiável", b: "Que merece confiança" }, { a: "Falsa central", b: "Golpe em que o golpista finge ser atendente de uma empresa" }, { a: "Taxa", b: "Valor cobrado; nos golpes, é a desculpa para pedir dinheiro" }],
         explicacao: "Vazamento, confiável, falsa central e taxa." },
       { tipo: "escolha", titulo: "A regra de ouro",
         robo: BIT("📞 Outra ligação", [["“Olá, Pedro, CPF terminado em 45…” Ele sabe o meu CPF!", "sabe o CPF"], ["Saber os dados não prova que é de confiança.", "regra de ouro", true]]),
@@ -462,7 +462,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
     Q("m5", "Projeto: planejar", [{ p: "Para quem o guia é feito é o:", opcoes: ["Público", "Formato", "Tema"], certo: 0 }, { p: "No guia, use:", opcoes: ["Exemplos inventados", "Dados reais dos colegas", "Senhas verdadeiras"], certo: 0 }]), pega("m5"),
     Q("m6", "Projeto: apresentar", [{ p: "A lista do que vai ser avaliado é a:", opcoes: ["Rubrica", "Fonte", "Taxa"], certo: 0 }, { p: "Um bom feedback tem:", opcoes: ["Algo bom e uma sugestão", "Só críticas", "Nada"], certo: 0 }]), pega("m6"),
     Q("m7", "Localização e rastreamento", [{ p: "Informações escondidas dentro de um arquivo (data, aparelho, local) são os:", opcoes: ["Metadados", "Cookies", "Check-ins"], certo: 0 }, { p: "O mais seguro é postar a foto do passeio:", opcoes: ["Depois de sair do lugar", "Com check-in na hora", "Com a localização em tempo real"], certo: 0 }]), pega("m7"),
-    Q("m8", "Golpes com dados vazados", [{ p: "Golpista que finge ser atendente de uma empresa é a:", opcoes: ["Falsa central", "Falsa entrega", "Rubrica"], certo: 0 }, { p: "Empresa séria:", opcoes: ["Não pede senha nem código", "Pede o código", "Pede a senha"], certo: 0 }]), pega("m8")
+    Q("m8", "Golpes com dados vazados", [{ p: "O golpe em que alguém finge ser atendente de uma empresa é o da:", opcoes: ["Falsa central", "Falsa entrega", "Rubrica"], certo: 0 }, { p: "Empresa séria:", opcoes: ["Não pede senha nem código", "Pede o código", "Pede a senha"], certo: 0 }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -520,7 +520,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       "Você conhece os seus direitos! ⚖️", "A LGPD dá direitos: saber, corrigir, apagar e retirar o consentimento."),
     VIDA(
       ["Um aplicativo pediu um dado sensível de que não precisa. Você…", ["Não informa e conversa com um adulto", "Informa logo", "Inventa e manda"], "<b>Não informa</b> e conversa com um adulto."],
-      ["Quem fiscaliza a LGPD é a…", ["ANPD (Autoridade Nacional de Proteção de Dados)", "Escola", "Operadora do celular"], "É a <b>ANPD</b>."],
+      ["Quem fiscaliza a LGPD é a…", ["ANPD (Agência Nacional de Proteção de Dados)", "Escola", "Operadora do celular"], "É a <b>ANPD</b>."],
       ["Se dados sensíveis forem expostos, podem levar a…", ["Discriminação (tratar alguém de forma injusta)", "Um prêmio", "Mais bateria"], "Podem levar a <b>discriminação</b>."])
   ];
   mais("m2", "desafio",
@@ -548,7 +548,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
     msg("🛡️ Qual hábito protege?", "🔐 Hábitos seguros", [["F", "🔑 Senha forte e diferente"], ["D", "📲 Duas etapas"], ["S", "🚪 Sair da conta"], ["R", "📧 Recuperação atualizada"], ["A", "🔔 Ler os alertas"]],
       "Qual hábito resolve cada risco?",
       [["Uma senha vazou e era igual em todas as contas", "F", "Senha diferente em cada conta importante."], ["Alguém tem a senha, mas não tem o seu celular", "D", "Sem o código não entra."],
-        ["O próximo aluno usaria a sua conta no computador da escola", "S", "Saia da conta."], ["Você esqueceu a senha e quer voltar", "R", "E-mail e telefone de recuperação."], ["Um acesso estranho de outro aparelho", "A", "Pode ser invasão."]],
+        ["O próximo aluno usaria a sua conta no computador da escola", "S", "Saia da conta."], ["Você esqueceu a senha e quer voltar", "R", "E-mail e telefone de recuperação."], ["Alguém entrou na sua conta e você nem percebeu", "A", "O alerta de login avisa: pode ser invasão."]],
       "Contas blindadas! 🛡️", "Senha forte e diferente, duas etapas, sair da conta, recuperação atualizada e alertas."));
   mais("m3", "turbo",
     mem("🧩 Jogo da memória das contas", [["Login", "Entrar na conta"], ["Invasão", "Alguém entra sem permissão"], ["Alerta de login", "Aviso de novo acesso"],
@@ -588,7 +588,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       "Plano completo! 📋", "Tema, público, formato, tarefas e fontes."),
     VIDA(
       ["Para os avós, o guia deve ter…", ["Frases curtas e letra grande", "Letra miudinha", "Só gírias"], "<b>Frases curtas e letra grande</b>."],
-      ["No guia, como mostrar um exemplo de dado?", ["Com um exemplo inventado", "Com o CPF real de um colega", "Com o endereço da escola"], "<b>Nenhum dado pessoal real</b>: use exemplo inventado."],
+      ["No guia, como mostrar um exemplo de dado?", ["Com um exemplo inventado", "Com o CPF real de um colega", "Com o endereço real de um colega"], "<b>Nenhum dado pessoal real</b>: use exemplo inventado."],
       ["Para o 6º ano, uma boa ideia é usar…", ["Exemplos de jogos", "Palavras difíceis", "Nada de exemplo"], "<b>Exemplos de jogos</b>."])
   ];
   mais("m5", "desafio",
@@ -611,7 +611,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
         ["“Dá vontade de ler!”", "A", "Atraente."], ["“Todos falaram na apresentação”", "E", "Equipe."]],
       "Avaliador justo! 📏", "Correto, para o público, seguro, atraente e equipe."),
     VIDA(
-      ["O cartaz tem 12 dicas num parágrafo só. A dica é…", ["Uma dica por parte do cartaz", "Mais um parágrafo", "Tirar as imagens"], "<b>Uma dica por slide ou por parte</b>."],
+      ["O cartaz tem 12 dicas num parágrafo só. O que melhorar?", ["Uma dica por parte do cartaz", "Mais um parágrafo", "Tirar as imagens"], "<b>Uma dica por slide ou por parte</b>."],
       ["Um bom feedback é…", ["“As imagens ficaram ótimas! Sugiro aumentar a letra.”", "“Ficou ruim.”", "“Nem li.”"], "<b>Algo bom + uma sugestão</b>, com respeito."],
       ["Por que colocar uma imagem em cada dica?", ["Ajuda a entender", "Para gastar tinta", "Não serve para nada"], "<b>Ajuda a entender</b>."])
   ];
@@ -626,7 +626,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       "A rubrica mostra o que é um bom guia."));
 
   /* ---------- M7 · localização ---------- */
-  A.m7.gancho = { html: "<p>📸 O Gabriel mandou uma foto do quarto novo para um “amigo” do jogo on-line. No dia seguinte, o tal amigo disse o nome da rua dele.</p><p>🤔 A foto não mostrava a rua. Como ele descobriu?</p>" };
+  A.m7.gancho = { html: "<p>📸 O Gabriel mandou o arquivo de uma foto do quarto novo para um “amigo” do jogo on-line. No dia seguinte, o tal amigo disse o nome da rua dele.</p><p>🤔 A foto não mostrava a rua. Como ele descobriu?</p>" };
   A.m7.aplicar = [
     msg("🛠️ Na vida real: como proteger?", "📍 Localização", [["C", "📷 Desligar a localização da câmera"], ["F", "👨‍👩‍👧 Compartilhar só com a família"], ["H", "🗺️ Desligar ou apagar o histórico"], ["D", "🏷️ Postar depois de sair"]],
       "Use a tabela do 💡 Para começar: qual proteção combina com cada risco?",

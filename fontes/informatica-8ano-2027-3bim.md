@@ -216,7 +216,7 @@ Os termos de uso (e a **política de privacidade**, que costuma vir junto) respo
 | 🤝 Compartilhamento | “Podemos compartilhar seus dados com parceiros.” | Outras empresas podem receber os seus dados |
 | 📢 Publicidade | “Usamos seus dados para mostrar anúncios personalizados.” | O aplicativo “grátis” ganha dinheiro com propaganda feita para você |
 | 🖼️ O que você publica | “Você nos concede licença para usar o conteúdo que publicar.” | A empresa pode usar as suas fotos e vídeos |
-| 🗑️ Apagar a conta | “Você pode excluir sua conta em Configurações.” | Mostra se dá para sair e levar os dados embora |
+| 🗑️ Apagar a conta | “Você pode excluir sua conta em Configurações.” | Mostra se dá para sair e apagar os seus dados |
 | 🔄 Mudanças | “Os termos podem mudar a qualquer momento; avisaremos por e-mail.” | O contrato pode mudar depois que você aceitou |
 
 **Quando o serviço é grátis, quem paga?** Muitas vezes, quem paga é a **propaganda**, e os seus **dados** ajudam a escolher que propaganda mostrar para você.
@@ -366,7 +366,7 @@ A **pegada digital** é o conjunto de **rastros** na internet. **Ativa**: o que 
 - Ao fazer um **trabalho** e encontrar um dado surpreendente.
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque os passos da checagem em ordem, ligue cada termo ao seu significado e marque o que ajuda a checar uma foto.
-🟡 **Desafio** — no portal: cheque a notícia: verdadeira, falsa ou fora de contexto?
+🟡 **Desafio** — no portal: cheque a notícia: verdadeira ou falsa?
 🔴 **Turbo** — no portal: caça-palavras da checagem.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -409,7 +409,7 @@ O **feed** não mostra tudo na ordem em que foi postado. Um **algoritmo de recom
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O feed mostra tudo na ordem em que foi postado.
-2. ( ) Assistir um vídeo até o fim faz o algoritmo mostrar mais vídeos parecidos.
+2. ( ) Assistir a um vídeo até o fim faz o algoritmo mostrar mais vídeos parecidos.
 3. ( ) “Não tenho interesse” ajuda a mostrar menos daquele assunto.
 4. ( ) O algoritmo costuma querer que você fique mais tempo no aplicativo.
 5. ( ) Não dá para influenciar o que aparece no feed.

@@ -80,7 +80,7 @@ Os aparelhos também precisam de regras combinadas para conversar. Essas regras 
 Se a página não existe, o servidor responde com o famoso **erro 404**: “página não encontrada”.
 ### 📖 O que significa?
 - **Protocolo**: conjunto de regras combinadas para dois aparelhos conversarem.
-- **HTTP** (do inglês *HyperText Transfer Protocol*, “protocolo de transferência de hipertexto”): protocolo das páginas da internet.
+- **HTTP** (do inglês *HyperText Transfer Protocol*, “protocolo de transferência de hipertexto”, ou seja, de texto com links): protocolo das páginas da internet.
 - **IP** (do inglês *Internet Protocol*, “protocolo da internet”): dá um endereço a cada aparelho ligado à rede.
 - **Navegador**: programa que abre os sites, como o Chrome ou o Edge.
 - **Servidor**: computador que guarda o site e responde aos pedidos.
@@ -116,7 +116,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 | **http://** | 📮 Um **cartão-postal**: quem pegar no caminho consegue ler | Os dados viajam **abertos** |
 | **https://** e um 🔒 | ✉️ Uma **carta lacrada**: no caminho, ninguém lê | Os dados viajam **cifrados** |
 
-O **S** do HTTPS vem de *secure*, “seguro” em inglês. O 🔒 **cadeado** aparece ao lado do endereço quando a conversa com o site é cifrada.
+O **S** do HTTPS vem de *secure*, “seguro” em inglês. O 🔒 **cadeado** aparece ao lado do endereço quando a conversa com o site é cifrada. (No Chrome, no lugar do cadeado aparece um ícone de ajustes; quando a conversa **não** é cifrada, o navegador avisa “Não seguro”.)
 **Atenção, a pegadinha:** o cadeado mostra que a **conversa é cifrada**, mas **não prova que o site é honesto**. Um site falso também pode ter cadeado. Por isso:
 | Antes de digitar uma senha | Por quê |
 | 🔒 Confira se tem **https** e cadeado | Sem eles, a senha viaja aberta |
@@ -126,7 +126,7 @@ O **S** do HTTPS vem de *secure*, “seguro” em inglês. O 🔒 **cadeado** ap
 - **HTTPS** (HTTP + *Secure*): o HTTP com os dados cifrados.
 - **Cifrado**: embaralhado, para que só o site e você consigam ler.
 - **Cadeado** 🔒: símbolo do navegador que mostra que a conversa com o site é cifrada.
-- **Endereço do site**: o texto que aparece na barra de cima do navegador, como https://portal.professorwell.com.br.
+- **Endereço do site**: o texto que aparece na barra de cima do navegador, como https://portal.professorwell.com.br. O nome do site vai até a primeira barra “/”; o que vem depois é uma página dentro do mesmo site.
 - **Site falso**: página que imita um site verdadeiro para roubar dados.
 - **Link**: texto ou botão que, ao ser clicado, abre outra página.
 ### 🌎 Onde eu uso isso?
@@ -134,7 +134,7 @@ O **S** do HTTPS vem de *secure*, “seguro” em inglês. O 🔒 **cadeado** ap
 - Antes de digitar a **senha** de um jogo ou de uma rede social.
 - Ao receber um **link** com o nome de um site conhecido escrito um pouco diferente.
 ### 🎯 Missão
-🟢 **Básico** — no portal: separe os endereços com e sem criptografia, ligue cada parte ao que ela é e responda sobre o cadeado.
+🟢 **Básico** — no portal: marque o que conferir antes de digitar a senha, ligue cada parte ao que ela é e responda sobre o cadeado.
 🟡 **Desafio** — no portal: posso digitar a senha aqui? Decida para cada site.
 🔴 **Turbo** — no portal: complete o texto do cadeado.
 ### ✅ Perguntas rápidas
@@ -170,7 +170,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 - **Senha forte**: senha comprida e misturada, sem nada pessoal.
 - **Frase-senha**: várias palavras misturadas com números e símbolos, longa e fácil de lembrar.
 - **Verificação em duas etapas**: proteção que pede a senha e mais uma prova (um código, a digital).
-- **PIN**: senha curta de números, como a do celular.
+- **PIN** (do inglês *Personal Identification Number*, “número de identificação pessoal”): senha curta de números, como a do celular.
+- **SMS** (do inglês *Short Message Service*, “serviço de mensagens curtas”): a mensagem de texto comum do celular.
 - **Caractere**: cada letra, número, símbolo ou espaço.
 ### 🌎 Onde eu uso isso?
 - Ao criar a conta de um **jogo** ou de um **e-mail**.
@@ -355,8 +356,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 - Em **viagens**, quando a internet do celular acaba.
 - No **celular**, ao configurar o Wi-Fi.
 ### 🎯 Missão
-🟢 **Básico** — no portal: marque o que protege, separe o que pode e o que é melhor evitar e responda sobre as redes abertas.
-🟡 **Desafio** — no portal: na rodoviária: conectar ou não?
+🟢 **Básico** — no portal: marque o que protege, ligue cada termo ao seu significado e responda sobre as redes abertas.
+🟡 **Desafio** — no portal: Wi-Fi público ou dados móveis? E marque os riscos do Wi-Fi público.
 🔴 **Turbo** — no portal: jogo da memória do Wi-Fi.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -376,8 +377,8 @@ O **Wi-Fi público** costuma ser **aberto**. Riscos: o **bisbilhoteiro** na rede
 Discordar é normal e até bom: é assim que as ideias melhoram. O importante é **criticar a ideia, não a pessoa**.
 | ✅ Argumento (ataca a ideia) | ❌ Ataque pessoal (ataca a pessoa) |
 | “Eu discordo, porque o jogo fica mais lento com tantos jogadores.” | “Você não sabe nada, seu burro.” |
-| “Li numa notícia do jornal da cidade que a praça vai reabrir.” | “Ninguém liga para o que você fala.” |
-| “Entendi o seu ponto, mas penso diferente.” | “Cala a boca, você sempre erra.” |
+| “Acho melhor esperar, porque li no jornal da cidade que a praça vai reabrir.” | “Ninguém liga para o que você fala.” |
+| “Entendi o seu ponto, mas penso diferente, porque a quadra fica longe para muita gente.” | “Cala a boca, você sempre erra.” |
 
 **Regras do debate:**
 | Regra | Como fazer |
@@ -396,7 +397,7 @@ Discordar é normal e até bom: é assim que as ideias melhoram. O importante é
 - No **grupo da turma**, quando a turma não concorda sobre o passeio.
 - Nas **eleições do grêmio** da escola.
 ### 🎯 Missão
-🟢 **Básico** — no portal: separe argumentos e ataques pessoais, coloque as regras do debate em ordem e ligue cada palavra ao seu significado.
+🟢 **Básico** — no portal: coloque as regras do debate em ordem, ligue cada palavra ao seu significado e responda sobre o debate respeitoso.
 🟡 **Desafio** — no portal: escolha a melhor resposta para continuar o debate.
 🔴 **Turbo** — no portal: caça-palavras do debate.
 ### ✅ Perguntas rápidas

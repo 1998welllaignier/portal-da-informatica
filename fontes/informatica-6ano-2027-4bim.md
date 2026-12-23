@@ -20,7 +20,7 @@ Prof. Welington · @Welington Laignier
 | Cálculo da nota | Pontos |
 | **A – Nota da apostila:** Básico até 4,0 (dividido pelas aulas de missão que a sua turma teve, incluindo as extras e a Revisão quando houve) + Desafio/Turbo (bônus até 1,0) — máximo 5,0 |  |
 | **B – Nota da prova no portal:** proporcional aos acertos — máximo 5,0 |  |
-| **Nota do bimestre = A + B**** · média para aprovação: 5,0** (0 a 10) |  |
+| **Nota do bimestre = A + B** · **média para aprovação: 5,0** (0 a 10) |  |
 
 ## 📘 Como usar esta apostila
 Bem-vindo ao 4º bimestre! O tema é **Rede, arquivos e planeta**: como a informação viaja pela internet em **pacotes**, como o computador **guarda e organiza** os arquivos e como **cuidar do planeta** usando os aparelhos com consciência. Você vai cumprir **6 missões** e, se sobrar aula, **2 missões extras**. Antes da prova tem a **🔁 Revisão**. Cada missão é uma aula completa: se você faltar, pode fazer a próxima sem problema.
@@ -150,9 +150,9 @@ Como os arquivos têm muitos bytes, usamos medidas maiores, cada uma cerca de **
 | 🗄️ TB (terabyte) | cerca de mil GB | Um HD grande guarda 1 ou 2 TB |
 
 Do menor para o maior: **bit → byte → KB → MB → GB → TB**.
-Por exemplo: GB significa gigabyte, e 1 GB é cerca de mil MB. E o **armazenamento** é onde os arquivos ficam guardados: HD, SSD, pen drive, cartão de memória ou a nuvem.
-**Compactar** é diminuir o tamanho dos arquivos e juntar vários em **um só**, o arquivo **.zip**. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que recebi, eu descompacto (extraio) o .zip. Textos diminuem bastante; fotos e vídeos quase não diminuem, porque já vêm compactados.
-**Achar um arquivo** fica fácil com 3 truques: 🔍 **buscar** pelo nome (ou parte dele) na lupa da pasta; 🗂️ **filtrar pelo tipo**, olhando a **extensão** (.jpg e .png = foto ou imagem, .mp4 = vídeo, .txt = texto, .zip = compactado); 📅 **ordenar** por data (o mais recente primeiro) ou por tamanho. E dê **nomes bons**: “trabalho-ciencias-6A” se acha; “documento1” se perde.
+Por exemplo: GB significa gigabyte, e 1 GB é cerca de mil MB. E o **armazenamento** é onde os arquivos ficam guardados: **HD** (do inglês *hard disk*, disco rígido: um disco que gira dentro do computador), **SSD** (do inglês *solid state drive*, unidade de estado sólido: guarda em chips, sem peças que giram, e é mais rápido), **pen drive** (aparelho pequeno que se liga na porta USB), cartão de memória ou a **nuvem** (servidores na internet).
+**Compactar** é diminuir o tamanho dos arquivos e juntar vários em **um só**, o arquivo **.zip**. Fica mais fácil mandar por e-mail ou guardar. Para usar os arquivos de um .zip que recebi, eu descompacto (extraio) o .zip. Textos (.txt) diminuem bastante; fotos, vídeos e arquivos .docx e .pptx quase não diminuem, porque já vêm compactados.
+**Achar um arquivo** fica fácil com 3 truques: 🔍 **buscar** pelo nome (ou parte dele) na lupa da pasta; 🗂️ **filtrar pelo tipo**, olhando a **extensão** (.jpg e .png = foto ou imagem, .mp4 = vídeo, .mp3 = música, .txt = texto, .docx = documento de texto, .pptx = apresentação de slides, .zip = compactado); 📅 **ordenar** por data (o mais recente primeiro) ou por tamanho. E dê **nomes bons**: “trabalho-ciencias-6A” se acha; “documento1” se perde.
 ### 📖 O que significa?
 - **Bit** (de *binary digit*, dígito binário): a menor informação do computador; vale **0** ou **1**, como uma lâmpada apagada ou acesa.
 - **Binário**: o jeito de escrever tudo só com **0 e 1**.
@@ -162,6 +162,8 @@ Por exemplo: GB significa gigabyte, e 1 GB é cerca de mil MB. E o **armazenamen
 - **GB** (gigabyte; *giga* = bilhão): cerca de mil MB.
 - **TB** (terabyte; *tera* = trilhão): cerca de mil GB.
 - **Armazenamento**: onde os arquivos ficam guardados: HD, SSD, pen drive, cartão de memória ou a nuvem.
+- **HD** (*hard disk*, disco rígido): guarda os arquivos num disco que gira.
+- **SSD** (*solid state drive*, unidade de estado sólido): guarda os arquivos em chips, sem peças que giram; é mais rápido que o HD.
 - **Compactar**: diminuir o tamanho e juntar vários arquivos em um só (o **.zip**).
 - **Descompactar** (ou **extrair**): tirar os arquivos de dentro do .zip para usar.
 - **Extensão**: as letras depois do ponto no nome do arquivo (.jpg, .mp4, .zip), que mostram o **tipo** do arquivo.
@@ -220,7 +222,7 @@ Além do conteúdo, todo arquivo guarda **informações sobre ele mesmo**: os **
 - Para guardar os **trabalhos da escola** sem perder.
 - Na **galeria** do celular, que organiza as fotos por data.
 ### 🎯 Missão
-🟢 **Básico** — no portal: ligue cada metadado ao seu exemplo, separe a organização boa da ruim e coloque as pastas em ordem, da maior para a menor.
+🟢 **Básico** — no portal: ligue cada metadado ao seu exemplo, separe a organização boa da ruim e coloque as pastas e o arquivo em ordem, do mais de fora para o mais de dentro.
 🟡 **Desafio** — no portal: arrume a Área de Trabalho bagunçada da Lia.
 🔴 **Turbo** — no portal: caça-palavras da organização.
 ### ✅ Perguntas rápidas
@@ -386,7 +388,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Celular roubado, computador queimado, pen drive perdido… e as fotos e os trabalhos? Quem tem **backup** não perde!
-**Backup** é uma **cópia de segurança** dos arquivos, guardada em **outro lugar**: a cópia deve ficar em outro lugar, nunca no mesmo pen drive do original.
+**Backup** é uma **cópia de segurança** dos arquivos. A cópia deve ficar em **outro lugar**, nunca no mesmo pen drive do original.
 | Onde guardar a cópia | Vantagem | Cuidado |
 | 💾 Pen drive ou HD externo | Não precisa de internet | Pode perder ou estragar |
 | ☁️ Nuvem | Acessa de qualquer lugar | Precisa de internet e de uma senha forte |
@@ -432,7 +434,7 @@ Em cada missão, faça assim:
 | 🔁 3. Errou? | Leia a explicação, volte ao 📚 Relembre e tente de novo |
 
 Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 **Turbo**: eles misturam as missões, como na prova.
-**Dica de prova:** tudo o que cai está nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
+**Dica de prova:** tudo o que cai está no **💡 Para começar**, no **📖 O que significa?**, nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
 
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.

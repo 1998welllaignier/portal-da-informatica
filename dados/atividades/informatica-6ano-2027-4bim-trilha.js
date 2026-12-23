@@ -20,7 +20,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim-trilha", {
     pratica: [{ tipo: "ordenar", titulo: "O caminho em ordem", enunciado: "<p>Veja a tabela <strong>Parada · O que faz</strong>.</p>",
       itens: ["📱 Seu aparelho", "📶 Roteador de casa (Wi-Fi)", "🖥️ Servidor"], explicacao: "Aparelho → roteador → servidor." }],
     basico: [
-      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Roteador", b: "Escolhe o caminho dos pacotes" }, { a: "Servidor", b: "Computador que guarda o site" }, { a: "Wi-Fi", b: "Internet sem fio" }], explicacao: "Roteador, servidor e Wi-Fi." },
+      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Roteador", b: "Escolhe o caminho dos pacotes" }, { a: "Servidor", b: "Computador que guarda o site" }, { a: "Wi-Fi", b: "Rede sem fio que liga o celular ao roteador" }], explicacao: "Roteador, servidor e Wi-Fi." },
       E("Passo 2 · O site", "O site fica guardado num:", ["Servidor", "Mouse da escola"], "Servidor."),
       E("Passo 3 · Outro continente", "Os continentes se ligam por:", ["Cabos no fundo do mar", "Uma corda no céu"], "Cabos no fundo do mar.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "passa pelo céu numa corda", opcoes: ["passa pelo céu numa corda", "passa por cabos no fundo do mar"], certo: "passa por cabos no fundo do mar" } }]
@@ -44,14 +44,14 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim-trilha", {
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é um bom nome", opcoes: ["é um bom nome", "é um nome que se perde"], certo: "é um nome que se perde" } }]
   },
   m5: {
-    pratica: [{ tipo: "classificar", titulo: "Preciso ou só quero?", enunciado: "<p>Veja a tabela <strong>Tipo de obsolescência · Exemplo</strong>.</p>",
+    pratica: [{ tipo: "classificar", titulo: "Preciso ou só quero?", enunciado: "<p>Veja o 💡 Para começar: a tabela e as perguntas de <strong>antes de trocar</strong>.</p>",
       categorias: [{ id: "N", rot: "✅ Preciso" }, { id: "D", rot: "💭 Só quero" }],
       itens: [{ t: "Trocar só porque saiu um novo", c: "D" }, { t: "Trocar o que quebrou e não tem conserto", c: "N" }], explicacao: "Moda é só querer; sem conserto é precisar." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Obsolescência", b: "Trocar o aparelho antes da hora" }, { a: "Consertar", b: "Arrumar o que quebrou" }], explicacao: "Obsolescência e consertar." },
       E("Passo 2 · Antes de trocar", "Antes de trocar, eu vejo se dá para:", ["Consertar", "Jogar fora"], "Consertar."),
       E("Passo 3 · O calor", "Para a bateria durar, deixo o celular:", ["Longe do calor", "No sol"], "Longe do calor."),
-      { tipo: "ordenar", titulo: "Passo 2 · A viagem do celular", enunciado: "<p>Veja a tabela <strong>Etapa · O que acontece</strong>.</p>", itens: ["⛏️ Extração (mina)", "🏭 Fabricação", "🚢 Transporte", "📱 Uso", "♻️ Descarte"], explicacao: "Mina → fábrica → transporte → uso → descarte." }
+      { tipo: "ordenar", titulo: "Passo 4 · A viagem do celular", enunciado: "<p>Veja a tabela <strong>Etapa · O que acontece</strong>.</p>", itens: ["⛏️ Extração (mina)", "🏭 Fabricação", "🚢 Transporte", "📱 Uso", "♻️ Descarte"], explicacao: "Mina → fábrica → transporte → uso → descarte." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "O sol faz bem para a bateria", opcoes: ["O sol faz bem para a bateria", "O calor estraga a bateria"], certo: "O calor estraga a bateria" } }]
   },

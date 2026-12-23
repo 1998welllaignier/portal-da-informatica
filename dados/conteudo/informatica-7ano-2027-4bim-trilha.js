@@ -142,7 +142,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim-trilha", {
     {
      "termo": "Reciclagem",
      "rotulo": "<strong>Reciclagem</strong>",
-     "def": "usar o material de novo."
+     "def": "transformar o material velho em material novo."
     }
    ],
    "ondeUso": {
@@ -649,11 +649,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim-trilha", {
    "alertas": [],
    "vf": [
     "As páginas são escritas em HTML.",
-    "A tag <h1> faz um título.",
-    "A tag <a> faz uma imagem."
+    "A tag h1 faz um título.",
+    "A tag a faz uma imagem."
    ],
    "resumo": {
-    "texto": "**HTML** usa **tags**: <h1> título, <p> texto, <a> **link**.",
+    "texto": "**HTML** usa **tags**: h1 título, p texto, a **link**.",
     "chaves": [
      "HTML",
      "tag",

@@ -68,7 +68,7 @@ Bem-vindo ao 4º bimestre! O tema é **Privacidade**: o que são os seus dados, 
 **Juntos, revelam mais:** sozinho, “gosta de futebol” não diz quem você é. Mas “estuda na escola tal + na turma do 8º ano + joga no time do bairro + mora perto da praça” pode **identificar** você.
 **Por que proteger?** Com os seus dados, um golpista pode **fingir ser você**, **descobrir onde você mora** ou criar **golpes mais convincentes**.
 **Regra prática:** antes de informar um dado, pergunte: **quem está pedindo? Para quê? Precisa mesmo?**
-**Privacidade** é o direito de decidir o que os outros sabem sobre você. Num cadastro, informe só o necessário: para avisar um ganhador, basta um contato (e-mail ou telefone). A **senha** nunca se informa a ninguém.
+**Privacidade** é o direito de decidir o que os outros sabem sobre você. Num cadastro, informe só o necessário: para avisar um ganhador, bastam o nome e um contato (e-mail ou telefone). A **senha** nunca se informa a ninguém.
 ### 📖 O que significa?
 - **Dado pessoal**: informação que identifica uma pessoa.
 - **Identificar**: descobrir quem é a pessoa.
@@ -115,7 +115,7 @@ Alguns dados pessoais são ainda mais delicados: os **dados sensíveis**. Se for
 | 🗑️ Apagar | Excluir dados que não são mais necessários |
 | ↩️ Retirar o consentimento | Desistir da autorização que deu |
 
-Quem fiscaliza a LGPD é a **ANPD** (Autoridade Nacional de Proteção de Dados). Para dados de **crianças**, a lei exige a autorização de um dos **pais ou responsáveis**.
+Quem fiscaliza a LGPD é a **ANPD** (Agência Nacional de Proteção de Dados). Para dados de **crianças** (menores de 12 anos), a lei exige a autorização de um dos **pais ou responsáveis**.
 **Um aplicativo pediu um dado sensível de que não precisa?** Você não informa e conversa com um adulto.
 ### 📖 O que significa?
 - **Dado sensível**: dado pessoal mais delicado, como saúde, religião ou biometria.
@@ -163,6 +163,8 @@ Escreva **V** para verdadeiro ou **F** para falso:
 - **Recuperação de conta**: o jeito de voltar a entrar quando perde a senha.
 - **Alerta de login**: aviso de que alguém entrou na conta.
 - **Invasão**: quando outra pessoa entra na sua conta sem permissão.
+- **Senha forte**: senha longa e difícil de adivinhar, que mistura letras, números e símbolos, sem o seu nome nem a sua data de nascimento.
+- **Verificação em duas etapas**: depois da senha, a conta pede também um **código** (um número que chega ao celular ou aparece num aplicativo). Sem o código, ninguém entra.
 ### 🌎 Onde eu uso isso?
 - No **computador da escola**: sair da conta no fim da aula.
 - No **e-mail** que chega avisando um acesso novo.
@@ -220,7 +222,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) As atualizações podem mudar as configurações.
 5. ( ) Silenciar avisa a pessoa que você silenciou.
 ### 🧠 Resumo da Aula
-Em **Configurações de privacidade**, escolha: conta **privada**, marcações e mensagens **só de quem você aceita**, **localização desligada**, não aparecer na busca pelo telefone. **Revise** depois das atualizações. **Bloquear** impede contato; **silenciar** só esconde os posts.
+Em **Configurações de privacidade**, escolha: conta **privada**, marcações **só de quem você segue** (ou de ninguém), mensagens **só de amigos**, **localização desligada**, não aparecer na busca pelo telefone. **Revise** depois das atualizações. **Bloquear** impede contato; **silenciar** só esconde os posts.
 **Palavras-chave:** configurações de privacidade · conta privada · marcar · bloquear · silenciar
 
 ## 📋 Missão 5 – Projeto: guia de privacidade (planejar)
@@ -235,6 +237,7 @@ O projeto do bimestre: um **guia de privacidade** com dicas para um **público**
 | 🧩 **Tarefas** | Quem faz o quê? | Pesquisar, escrever, desenhar, apresentar |
 | 📚 **Fontes** | De onde vem cada informação? | A apostila, sites oficiais |
 
+**A ordem do plano:** tema → público → formato → tarefas → fontes. Na Missão 6, a equipe apresenta o guia.
 **Linguagem do público:** para os avós, frases curtas e letra grande; para o 6º ano, exemplos de jogos.
 **Regras:** nenhum dado pessoal real no guia (use exemplos inventados) e imagens próprias ou com crédito.
 ### 📖 O que significa?
@@ -326,7 +329,7 @@ O celular sabe onde você está pelo **GPS**, pelo **Wi-Fi** e pelas **antenas**
 - **Check-in**: marcar num post o lugar onde você está.
 - **Rastreamento**: registrar o que alguém faz ou por onde anda.
 - **Cookies**: pequenos arquivos que os sites guardam no navegador para lembrar de você.
-- **Wi-Fi**: rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
+- **Wi-Fi**: rede sem fio, que liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet).
 - **Aplicativo**: programa do celular ou do computador.
 ### 🌎 Onde eu uso isso?
 - Ao **tirar e mandar fotos** pelo celular.
@@ -340,7 +343,7 @@ O celular sabe onde você está pelo **GPS**, pelo **Wi-Fi** e pelas **antenas**
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) A foto pode guardar nos metadados o lugar onde foi tirada.
 2. ( ) Localização em tempo real mostra onde você está agora.
-3. ( ) Check-in num post diz para todos onde você está.
+3. ( ) Check-in num post diz a quem vê o post onde você está.
 4. ( ) Desligar a localização da câmera ajuda a proteger.
 5. ( ) Cookies são biscoitos que o computador come.
 ### 🧠 Resumo da Aula
@@ -363,7 +366,7 @@ O celular sabe onde você está (**GPS**, Wi-Fi, antenas). A localização apare
 ### 📖 O que significa?
 - **Vazamento de dados**: quando dados de muitas pessoas escapam e caem nas mãos de criminosos.
 - **Confiável**: que merece confiança.
-- **Falsa central**: golpista que finge ser atendente de uma empresa.
+- **Falsa central**: golpe em que o golpista finge ser atendente de uma empresa (banco, loja).
 - **Taxa**: valor cobrado; nos golpes, é a desculpa para pedir dinheiro.
 - **Pacote**: encomenda entregue pelos Correios ou por uma transportadora.
 - **Link**: endereço que, ao ser tocado, abre uma página da internet.

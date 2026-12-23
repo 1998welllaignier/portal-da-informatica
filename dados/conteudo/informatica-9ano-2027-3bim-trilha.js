@@ -397,7 +397,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Muito humano:</strong> criatividade, <strong>empatia</strong> (cuidar das pessoas), trabalho em equipe."
+     "h": "<strong>Muito humano:</strong> criatividade, <strong>empatia</strong> (colocar-se no lugar do outro), trabalho em equipe."
     },
     {
      "t": "p",

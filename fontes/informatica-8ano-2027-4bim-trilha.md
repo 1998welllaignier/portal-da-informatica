@@ -29,7 +29,7 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 **Objetivo:** saber quais informações são dados pessoais.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-**Dado pessoal** é uma informação que diz **quem você é**. Quem engana as pessoas para pegar os dados delas é um **golpista**.
+**Dado pessoal** é uma informação sobre você: diz **quem você é** ou **onde encontrar você**. Quem engana as pessoas para pegar os dados delas é um **golpista**.
 | Dado pessoal | Exemplo |
 | 🧑 Nome completo | Ana Souza Lima |
 | 🏠 Endereço | Rua das Flores, 10 |
@@ -37,7 +37,7 @@ Neste bimestre você vai cumprir **6 missões**. Se sobrar aula, tem **2 missõe
 
 Antes de dar um dado, pergunte: **quem está pedindo? Para quê?** Não dou o meu telefone para qualquer pessoa.
 ### 📖 O que significa?
-- **Dado pessoal**: informação que diz quem você é.
+- **Dado pessoal**: informação que diz quem você é ou onde encontrar você.
 - **Privacidade**: decidir o que os outros sabem de você.
 ### 🌎 Onde eu uso isso?
 - Num **cadastro**.
@@ -47,7 +47,7 @@ Antes de dar um dado, pergunte: **quem está pedindo? Para quê?** Não dou o me
 2. ( ) A localização é um dado pessoal.
 3. ( ) Dou o meu telefone para qualquer pessoa.
 ### 🧠 Resumo da Aula
-**Dado pessoal** diz quem você é: nome, endereço, localização. Antes de dar: **quem pede? Para quê?**
+**Dado pessoal** diz quem você é ou onde encontrar você: nome, endereço, localização. Antes de dar: **quem pede? Para quê?**
 **Palavras-chave:** dado pessoal · privacidade
 
 ## 🔐 Missão 2 – Dados sensíveis e LGPD
@@ -134,7 +134,7 @@ Em **Configurações**: conta **privada**, localização **desligada**, mensagen
 | 👥 Público | Para quem? | Os avós |
 | 🧩 Tarefas | Quem faz o quê? | Escrever, desenhar |
 
-No guia, use **exemplos inventados**: nada de dados reais.
+No guia, use **exemplos inventados**: nada de dados reais. **Cada um** da equipe faz uma tarefa.
 ### 📖 O que significa?
 - **Guia**: material com dicas.
 - **Público**: para quem é o guia.

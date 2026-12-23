@@ -108,7 +108,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     pratica: [
       { id: "m3-sim-zip", tipo: "sim_pc", titulo: "🗜️ Simulador: compacte, descompacte e ache arquivos",
         enunciado: "<p>No <strong>computador de mentira</strong>, compacte uma pasta em <strong>.zip</strong>, descompacte o .zip que um colega mandou e ache um arquivo pela pesquisa. O <strong>Bit</strong> confere cada passo.</p>",
-        abertas: ["exp"], inicioPasta: "Downloads",
+        abertas: ["exp"], inicioPasta: "Downloads", taxaZip: 0.95,
         pastas: {
           "Downloads": [{ nome: "Trabalho de Ciências", tipo: "pasta" }, { nome: "video-da-festa", ext: "mp4", kb: 48600 }, { nome: "foto-da-turma", ext: "jpg", kb: 3200, figura: "🧑‍🤝‍🧑" }, { nome: "fotos-da-excursao", ext: "zip", kb: 9800, tem: [{ nome: "cachoeira", ext: "jpg", kb: 4100, figura: "🏞️" }, { nome: "onibus", ext: "jpg", kb: 3900, figura: "🚌" }, { nome: "lanche", ext: "jpg", kb: 3500, figura: "🥪" }] }],
           "Trabalho de Ciências": [{ nome: "capa", ext: "docx", kb: 820 }, { nome: "pesquisa-planetas", ext: "docx", kb: 1450 }, { nome: "cartaz", ext: "pptx", kb: 2600 }],
@@ -116,14 +116,14 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         },
         passos: [
           { faca: "Ative as <b>Extensões</b> e olhe a coluna <b>Tamanho</b>. Clique <b>uma vez</b> no arquivo <b>maior</b> da pasta.", ok: "clique:arq:video-da-festa*", onde: "exp:ext", erros: { "clique:arq:*": "Esse não é o maior. Compare a coluna Tamanho: MB é maior que KB!" } },
-          { faca: "A pasta <b>Trabalho de Ciências</b> é grande para mandar ao professor. Clique nela com o <b>botão direito</b> e escolha <b>Compactar</b> (no Windows 10: Enviar para › Pasta compactada).", ok: "compactar:arq:Trabalho de Ciências", onde: "arq:Trabalho de Ciências", dica: "No Windows 11 o menu diz <b>Compactar para arquivo ZIP</b>; no Windows 10, <b>Enviar para › Pasta compactada</b>." },
-          { faca: "Apareceu o <b>Trabalho de Ciências.zip</b> 🗜️: compare o tamanho dele com os arquivos lá de dentro (2,6 MB + 1,4 MB + 820 KB). Dê <b>duplo clique</b> no .zip para ver o que tem dentro.", ok: "/^abrir:arq:trabalho de ci.ncias(\\.zip)?$/", onde: "arq:Trabalho de Ciências.zip" },
+          { faca: "A pasta <b>Trabalho de Ciências</b> tem vários arquivos para mandar ao professor. Clique nela com o <b>botão direito</b> e escolha <b>Compactar</b> (no Windows 10: Enviar para › Pasta compactada).", ok: "compactar:arq:Trabalho de Ciências", onde: "arq:Trabalho de Ciências", dica: "No Windows 11 o menu diz <b>Compactar para arquivo ZIP</b>; no Windows 10, <b>Enviar para › Pasta compactada</b>." },
+          { faca: "Apareceu o <b>Trabalho de Ciências.zip</b> 🗜️: compare o tamanho dele com os arquivos lá de dentro (2,5 MB + 1,4 MB + 820 KB). Dê <b>duplo clique</b> no .zip para ver o que tem dentro.", ok: "/^abrir:arq:trabalho de ci.ncias(\\.zip)?$/", onde: "arq:Trabalho de Ciências.zip" },
           { faca: "Feche essa janela no <b>X</b>.", ok: "fechar:jan:ver", onde: "jan:ver:fechar" },
           { faca: "Um colega mandou <b>fotos-da-excursao.zip</b>. Para usar as fotos, descompacte: <b>botão direito</b> nele › <b>Extrair Tudo...</b>", ok: "extrair:arq:fotos-da-excursao*", onde: "arq:fotos-da-excursao.zip" },
           { faca: "Onde está a <b>receita-de-bolo</b>? Use a <b>pesquisa</b> 🔍 do Explorador: digite <b>bolo</b> e aperte <b>Enter</b>.", ok: "/^buscar:.*bolo/", onde: "exp:busca" },
           { faca: "Achou! Abra a <b>receita-de-bolo</b> com <b>duplo clique</b>.", ok: "/^abrir:arq:receita-de-bolo/", onde: "arq:receita-de-bolo.txt" }
         ],
-        fimMsg: "Você compactou uma pasta (o .zip ficou menor), descompactou outro .zip e achou um arquivo pela pesquisa!",
+        fimMsg: "Você compactou uma pasta (o .zip juntou tudo num arquivo só e ficou um pouco menor), descompactou outro .zip e achou um arquivo pela pesquisa!",
         explicacao: "Compactar junta arquivos num só .zip e diminui o tamanho, bom para mandar pela internet. Descompactar (Extrair Tudo) tira os arquivos do .zip. A pesquisa 🔍 do Explorador acha um arquivo pelo nome." },
       { id: "m3-pratica-1", tipo: "bits", titulo: "Fale a língua do computador: números com lâmpadas", robo: {"paineis": ["💡 Outro número: o 6"], "passos": [{"fala": "Olha como eu escrevo o número <b>6</b> com as lâmpadas que valem 8, 4, 2 e 1:", "painel": 0, "titulo": "Quero o 6"}, {"fala": "A de 8 é maior que 6: fica <b>apagada</b> (0).", "painel": 0, "linha": "8 → apagada (0)"}, {"fala": "A de 4 cabe: acendo (1). Falta 6 − 4 = 2.", "painel": 0, "linha": "4 → acesa (1) · falta 2"}, {"fala": "A de 2 completa: acendo (1). Falta 0.", "painel": 0, "linha": "2 → acesa (1) · falta 0"}, {"fala": "A de 1 fica apagada (0). Soma: 4 + 2 = 6!", "painel": 0, "linha": "1 → apagada (0) · bits 0110", "marca": true, "espera": 3000}], "fim": "Agora é a sua vez: comece pela lâmpada maior e veja quanto falta. 💪"},
         enunciado: "<p>Cada lâmpada é um <strong>bit</strong>: <strong>acesa = 1</strong>, <strong>apagada = 0</strong>. Cada lâmpada vale um número (8, 4, 2 e 1). Acenda as lâmpadas certas para a <strong>soma</strong> dar o número pedido e clique em <strong>Pronto!</strong></p>",
@@ -153,11 +153,11 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { id: "m3-sim-espaco", tipo: "sim_pc", titulo: "💾 Simulador: o computador está sem espaço!",
         enunciado: "<p>O computador de mentira está cheio. Descubra quem ocupa mais espaço olhando a coluna <strong>Tamanho</strong> e libere espaço. O <strong>Bit</strong> ajuda.</p>",
         abertas: ["exp"], inicioPasta: "Downloads",
-        pastas: { "Downloads": [{ nome: "bilhete", ext: "txt", kb: 1 }, { nome: "foto-do-gato", ext: "jpg", kb: 2800, figura: "🐱" }, { nome: "filme-da-festa", ext: "mp4", kb: 2400000 }, { nome: "filme-da-festa (copia)", ext: "mp4", kb: 2400000 }, { nome: "musica", ext: "mp3", kb: 4200 }] },
+        pastas: { "Downloads": [{ nome: "bilhete", ext: "txt", kb: 1 }, { nome: "foto-do-gato", ext: "jpg", kb: 2800, figura: "🐱" }, { nome: "filme-da-festa", ext: "mp4", kb: 2400000 }, { nome: "filme-da-festa - Cópia", ext: "mp4", kb: 2400000 }, { nome: "musica", ext: "mp3", kb: 4200 }] },
         passos: [
           { faca: "Ligue as <b>Extensões</b> (botão lá em cima, à direita).", ok: "extensoes:sim", onde: "exp:ext" },
-          { faca: "Olhe a coluna <b>Tamanho</b>: KB é pequeno, MB é médio, GB é grande. Clique <b>uma vez</b> no arquivo <b>menor</b>.", ok: "clique:arq:bilhete*", onde: "arq:bilhete.txt", erros: { "clique:arq:*": "Esse não é o menor. O menor tem o tamanho em <b>KB</b> com número pequeno." } },
-          { faca: "Tem um filme <b>repetido</b>, a <b>(copia)</b>, gastando 2,3 GB à toa! Clique nele com o <b>botão direito</b> e escolha <b>Excluir</b>.", ok: "excluir:arq:filme-da-festa (copia)*", onde: "arq:filme-da-festa (copia).mp4", erros: { "excluir:arq:*": "Ops! Esse não é a cópia. Abra a Lixeira, restaure o arquivo e exclua o que tem <b>(copia)</b> no nome." } }
+          { faca: "Olhe a coluna <b>Tamanho</b>: KB é pequeno e MB é maior. Clique <b>uma vez</b> no arquivo <b>menor</b>.", ok: "clique:arq:bilhete*", onde: "arq:bilhete.txt", erros: { "clique:arq:*": "Esse não é o menor. O menor tem o tamanho em <b>KB</b> com número pequeno." } },
+          { faca: "Tem um filme <b>repetido</b>, o que tem <b>Cópia</b> no nome, gastando 2343,8 MB (cerca de 2,3 GB) à toa! Clique nele com o <b>botão direito</b> e escolha <b>Excluir</b>.", ok: "excluir:arq:filme-da-festa - Cópia*", onde: "arq:filme-da-festa - Cópia.mp4", erros: { "excluir:arq:*": "Ops! Esse não é a cópia. Abra a Lixeira, restaure o arquivo e exclua o que tem <b>Cópia</b> no nome." } }
         ],
         fimMsg: "Você liberou 2,3 GB apagando só a cópia repetida. Olhar o tamanho ajuda a cuidar do espaço!",
         explicacao: "Do menor para o maior: KB, MB, GB, TB. Vídeos ocupam muito espaço; arquivos repetidos gastam espaço à toa." },
@@ -231,8 +231,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         categorias: [{ id: "B", rot: "👍 Boa" }, { id: "R", rot: "👎 Ruim" }],
         itens: [{ t: "Uma pasta para cada matéria", c: "B" }, { t: "Tudo solto na Área de Trabalho", c: "R" }, { t: "2027-ciencias-planetas", c: "B" }, { t: "documento1, documento2…", c: "R" }, { t: "Pasta Fotos › 2027 › Passeio", c: "B" }],
         explicacao: "Pastas por matéria, nomes que dizem o que é e subpastas organizam." },
-      { tipo: "ordenar", titulo: "Da pasta maior para a menor",
-        robo: BIT("🗂️ Outro exemplo", [["Escola › 2027 › Matemática › frações.docx", "maior → menor"], ["A pasta de fora guarda as de dentro.", "fora → dentro", true]]),
+      { tipo: "ordenar", titulo: "De fora para dentro: as pastas e o arquivo",
+        robo: BIT("🗂️ Outro exemplo", [["Escola › 2027 › Matemática › frações.docx", "o caminho"], ["A pasta de fora guarda as de dentro.", "fora → dentro", true]]),
         enunciado: "<p>Coloque do <strong>mais de fora</strong> para o <strong>mais de dentro</strong>.</p>",
         itens: ["📁 Fotos", "📁 2027", "📁 Passeio", "🖼️ cachoeira.jpg"],
         explicacao: "Fotos › 2027 › Passeio › cachoeira.jpg." }
@@ -344,8 +344,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 A campanha de coleta da escola",
-        enunciado: "<p>A escola faz uma campanha de coleta. Para cada item que os alunos trouxeram, decida.</p>",
-        app: "♻️ Campanha", botoes: [{ id: "S", rot: "✅ Vai para a coleta" }, { id: "N", rot: "🚫 Não é eletrônico" }],
+        enunciado: "<p>A escola faz uma campanha de coleta de lixo eletrônico. Para cada item que os alunos trouxeram, decida.</p>",
+        app: "♻️ Campanha", botoes: [{ id: "S", rot: "✅ Vai para a coleta de eletrônicos" }, { id: "N", rot: "🚫 Não é eletrônico" }],
         itens: [{ de: "Ana", t: "Celular antigo quebrado", c: "S" }, { de: "Léo", t: "Garrafa PET", c: "N", why: "É plástico comum, vai para a reciclagem de plástico." },
           { de: "Bia", t: "Pilhas gastas do relógio", c: "S" }, { de: "Caio", t: "Mouse estragado", c: "S" }, { de: "Duda", t: "Caderno velho", c: "N", why: "É papel." }],
         okMsg: "Campanha separada do jeito certo! ♻️",
@@ -514,7 +514,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     Q("m2", "O caminho", [{ p: "O computador onde o site fica guardado é o:", opcoes: ["Servidor", "Roteador", "Provedor"], certo: 0 }, { p: "Os continentes se ligam pela internet por:", opcoes: ["Cabos submarinos", "Cartas", "Rádio de pilha"], certo: 0 }]), pega("m2"),
     Q("m3", "Bits e bytes", [{ p: "Um byte tem:", opcoes: ["8 bits", "2 bits", "1000 bits"], certo: 0 }, { p: "Juntar vários arquivos num .zip menor é:", opcoes: ["Compactar", "Excluir", "Imprimir"], certo: 0 }]), pega("m3"),
     Q("m4", "Metadados", [{ p: "Informações sobre o arquivo (data, tamanho, tipo) são os:", opcoes: ["Metadados", "Pacotes", "Bits"], certo: 0 }, { p: "Uma pasta dentro de outra é uma:", opcoes: ["Subpasta", "Extensão", "Película"], certo: 0 }]), pega("m4"),
-    Q("m5", "Consumo consciente", [{ p: "Trocar um aparelho que ainda funciona, só porque ficou velho, é:", opcoes: ["Obsolescência", "Backup", "Reciclagem"], certo: 0 }, { p: "O calor faz com a bateria:", opcoes: ["Estraga", "Melhora", "Nada"], certo: 0 }]), pega("m5"),
+    Q("m5", "Consumo consciente", [{ p: "Trocar um aparelho que ainda funciona, só porque ficou velho, é:", opcoes: ["Obsolescência", "Backup", "Reciclagem"], certo: 0 }, { p: "O que o calor faz com a bateria?", opcoes: ["Estraga", "Melhora", "Nada"], certo: 0 }]), pega("m5"),
     Q("m6", "Lixo eletrônico", [{ p: "O lugar certo para pilhas gastas é:", opcoes: ["O ponto de coleta", "O lixo comum", "O fogo"], certo: 0 }, { p: "Usar de novo é:", opcoes: ["Reutilizar", "Recusar", "Repensar"], certo: 0 }]), pega("m6"),
     Q("m7", "Ética no grupo", [{ p: "A foto da tela é o:", opcoes: ["Print", "Backup", "Pacote"], certo: 0 }, { p: "Se alguém for ofendido no grupo:", opcoes: ["Apoio e conto a um adulto", "Rio e repasso", "Ofendo também"], certo: 0 }]), pega("m7"),
     Q("m8", "Backup", [{ p: "A cópia de segurança dos arquivos é o:", opcoes: ["Backup", "Print", "Provedor"], certo: 0 }, { p: "Na regra 3-2-1, uma cópia fica:", opcoes: ["Longe de casa", "No mesmo pen drive", "Em lugar nenhum"], certo: 0 }]), pega("m8")
@@ -592,8 +592,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
   A.m3.aplicar = [
     msg("🛠️ Na vida real: qual medida combina?", "💾 Armazenamento", [["K", "📄 KB"], ["M", "🖼️ MB"], ["G", "🎬 GB"], ["T", "🗄️ TB"]],
       "Use a tabela das medidas: qual medida combina com cada coisa?",
-      [["Uma foto do celular (3)", "M", "Foto: 2 a 5 MB."], ["Um filme (2)", "G", "Filme: 1 a 3 GB."], ["Um texto curto (alguns)", "K", "Texto curto: alguns KB."],
-        ["Um HD grande (1)", "T", "HD grande: 1 ou 2 TB."], ["Um pen drive (32)", "G", "Pen drive: 16, 32 ou 64 GB."]],
+      [["Uma foto do celular (3 …?)", "M", "Foto: 2 a 5 MB."], ["Um filme (2 …?)", "G", "Filme: 1 a 3 GB."], ["Um texto curto (alguns …?)", "K", "Texto curto: alguns KB."],
+        ["Um HD grande (1 …?)", "T", "HD grande: 1 ou 2 TB."], ["Um pen drive (32 …?)", "G", "Pen drive: 16, 32 ou 64 GB."]],
       "Medidas no lugar! 💾", "Do menor para o maior: bit, byte, KB, MB, GB, TB."),
     VIDA(
       ["O celular da Lia está cheio. O que libera mais espaço?", ["Apagar vídeos que ela não usa", "Apagar uma mensagem curta", "Mudar o papel de parede"], "Vídeos ocupam <b>muito mais</b> que fotos e mensagens."],
@@ -630,7 +630,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       [["passeio.jpg", "N", "Nome e extensão."], ["3 MB", "T", "Tamanho."], ["Criado em 12/09/2027", "C", "Data de criação."], ["Modificado em 15/09/2027", "M", "Data de modificação."], ["Curionópolis, PA", "L", "Local onde a foto foi tirada."]],
       "Metadados descobertos! 🏷️", "Metadados são dados sobre os dados."));
   mais("m4", "turbo",
-    rota("🗂️ Monte o caminho da pasta", "A foto do passeio fica em <b>Fotos › 2027 › Passeio</b>. Coloque as pastas na ordem, da maior para a menor.",
+    rota("🗂️ Monte o caminho da pasta", "A foto do passeio fica em <b>Fotos › 2027 › Passeio</b>. Coloque as pastas e o arquivo na ordem, do mais de fora para o mais de dentro.",
       [["📁", "Fotos"], ["📁", "2027"], ["📁", "Passeio"], ["🖼️", "passeio.jpg"]],
       "Arquivo encontrado! 🗂️", "Pastas são como gavetas: dentro da pasta Fotos fica a subpasta 2027, e dentro dela a subpasta Passeio."));
 
@@ -676,9 +676,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       [["Pilha gasta", "E", "Pilha é lixo eletrônico."], ["Casca de banana", "L", "Não é eletrônico."], ["Carregador quebrado", "E", "É eletrônico."], ["Fone estragado", "E", "É eletrônico."], ["Papel de bala", "L", "Não é eletrônico."]],
       "Lixo bem separado! ♻️", "Aparelhos, pilhas e baterias vão para o ponto de coleta."));
   mais("m6", "turbo",
-    mem("🧩 Jogo da memória dos 5 Rs", [["🤔 Repensar", "Pensar antes de comprar"], ["🙅 Recusar", "Dizer não ao que não é necessário"], ["📉 Reduzir", "Usar menos e fazer durar"],
+    mem("🧩 Jogo da memória: os 5 Rs e o perigo do fogo", [["🤔 Repensar", "Pensar antes de comprar"], ["🙅 Recusar", "Dizer não ao que não é necessário"], ["📉 Reduzir", "Usar menos e fazer durar"],
       ["🔁 Reutilizar", "Doar, consertar, usar de outro jeito"], ["♻️ Reciclar", "Levar ao ponto de coleta"], ["🔥 Queimar", "Solta fumaça tóxica"]],
-      "Os 5 Rs cuidam do planeta."));
+      "Os 5 Rs cuidam do planeta. Queimar não é um R: solta fumaça tóxica."));
 
   /* ---------- M7 · ética no grupo ---------- */
   A.m7.gancho = { html: "<p>📲 Às 2 da manhã, o celular da Bia apitou 30 vezes: era o grupo da turma, cheio de figurinhas e um print de uma conversa particular de um colega.</p><p>🤔 O que deu errado nesse grupo? Que combinados fariam falta?</p>" };
@@ -709,7 +709,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     msg("🛠️ Na vida real: onde guardar a cópia?", "💾 Backup", [["P", "💾 Pen drive ou HD externo"], ["N", "☁️ Nuvem"], ["O", "🖥️ Outro computador"]],
       "Use a tabela do 💡 Para começar: qual lugar combina com cada situação?",
       [["Quero acessar as fotos de qualquer lugar", "N", "A nuvem acessa de qualquer lugar."], ["Na casa não tem internet", "P", "Pen drive ou HD externo não precisa de internet."],
-        ["Quero a cópia longe de casa", "N", "A nuvem fica longe de casa."], ["Tenho o computador da casa da tia", "O", "Fica longe do original."]],
+        ["Quero a cópia guardada em servidores na internet", "N", "A nuvem guarda em servidores na internet."], ["Tenho o computador da casa da tia", "O", "Fica longe do original."]],
       "Cópia segura! 💾", "Backup é uma cópia guardada em outro lugar, nunca no mesmo pen drive do original."),
     VIDA(
       ["A Carol fez uma viagem com muitas fotos. Quando fazer o backup?", ["Logo depois da viagem", "Só quando o celular quebrar", "Nunca"], "Sempre que tiver <b>arquivos novos importantes</b>."],

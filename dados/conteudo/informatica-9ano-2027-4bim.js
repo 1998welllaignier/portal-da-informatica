@@ -290,7 +290,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Se a sua imagem for exposta:</strong> o primeiro passo é guardar as provas: <strong>não apague as provas</strong> (guarde prints e links), <strong>peça para retirar</strong>, <strong>denuncie</strong> na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado) e <strong>conte para um adulto de confiança</strong>."
+     "h": "<strong>Se a sua imagem for exposta:</strong> o primeiro passo é guardar as provas. Faça nesta ordem: 1) <strong>não apague as provas</strong> (guarde prints e links); 2) <strong>peça para retirar</strong>; 3) <strong>denuncie</strong> na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado); 4) <strong>conte para um adulto de confiança</strong>."
     }
    ],
    "termos": [
@@ -334,7 +334,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     "Para menores de idade, a autorização é dos pais ou responsáveis.",
     "Se a minha imagem for exposta, o primeiro passo é apagar as provas.",
     "Print da conversa particular de alguém não pode ser publicado sem autorização.",
-    "Se a pessoa disser não, posso cortar ela da imagem."
+    "Se a pessoa disser não, posso tirar a pessoa da imagem."
    ],
    "resumo": {
     "texto": "O **direito de imagem** exige **autorização** para publicar foto, vídeo ou voz (para menores, dos **responsáveis**). Pergunte antes; se for não, não poste ou corte. Se a sua imagem for **exposta**: guarde **prints**, peça para retirar, **denuncie** e conte para um adulto.",
@@ -617,7 +617,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>É sério:</strong> fazer um deepfake de um colega, mesmo “de brincadeira”, desrespeita o <strong>direito de imagem</strong>, é <strong>cyberbullying</strong> e pode ser <strong>crime</strong>. Nas eleições, o <strong>TSE proíbe</strong> deepfake na propaganda."
+     "h": "<strong>É sério:</strong> fazer um deepfake de um colega, mesmo “de brincadeira”, desrespeita o <strong>direito de imagem</strong>, é <strong>cyberbullying</strong> e pode ser <strong>crime</strong>. Nas eleições, o <strong>TSE</strong> (Tribunal Superior Eleitoral) <strong>proíbe</strong> deepfake na propaganda."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Pode:</strong> usar a IA para criar uma imagem inventada (uma paisagem, um desenho), desde que você <strong>avise que usou IA</strong>. O problema é imitar uma pessoa real para enganar ou zombar."
     },
     {
      "t": "p",
@@ -648,6 +652,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
      "termo": "Vítima",
      "rotulo": "<strong>Vítima</strong>",
      "def": "quem sofre o dano."
+    },
+    {
+     "termo": "Cyberbullying",
+     "rotulo": "<strong>Cyberbullying</strong>",
+     "def": "humilhar, ameaçar ou perseguir alguém de propósito pela internet (redes, grupos, jogos)."
     },
     {
      "termo": "Link",
@@ -791,7 +800,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     "Cronograma é o plano do que fica pronto em cada data.",
     "No projeto, posso usar fotos de colegas sem autorização.",
     "Decompor o projeto em tarefas deixa o trabalho mais fácil.",
-    "Imagens da internet podem ser usadas sem crédito."
+    "Qualquer imagem da internet pode ser usada sem crédito."
    ],
    "resumo": {
     "texto": "O plano do projeto tem **tema**, **público**, **formato**, **tarefas**, **cronograma** e **fontes e créditos**. **Decompor** em tarefas, cada uma com um responsável, deixa tudo mais fácil. Sem dados pessoais; imagens só próprias ou com crédito.",
@@ -836,11 +845,15 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
        "Fica mais fácil de entender"
       ],
       [
+       "🔢 Siga a ordem: equipe e tema → guia → fontes e créditos → perguntas e feedback",
+       "A turma acompanha melhor"
+      ],
+      [
        "⏱️ Respeite o tempo combinado",
        "Todas as equipes apresentam"
       ],
       [
-       "📚 Mostre as fontes e os créditos no fim",
+       "📚 Mostre as fontes e os créditos no fim, antes das perguntas",
        "É respeitar quem criou"
       ]
      ]
@@ -1112,7 +1125,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     {
      "termo": "Dado pessoal",
      "rotulo": "<strong>Dado pessoal</strong>",
-     "def": "informação que identifica você (endereço, telefone, documentos)."
+     "def": "informação que identifica você (nome completo, endereço, telefone, documentos). No portfólio, só o primeiro nome pode aparecer."
     }
    ],
    "ondeUso": {

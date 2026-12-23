@@ -38,7 +38,7 @@ O lugar certo é o **ponto de coleta**. Lixo comum e fogo: errado. Antes de doar
 ### 📖 O que significa?
 - **Lixo eletrônico**: aparelhos jogados fora, como celular e pilha.
 - **Ponto de coleta**: lugar que recebe aparelhos velhos para reciclar.
-- **Reciclagem**: usar o material de novo.
+- **Reciclagem**: transformar o material velho em material novo.
 ### 🌎 Onde eu uso isso?
 - Com o **celular quebrado** da família.
 - Com as **pilhas gastas**.
@@ -214,10 +214,10 @@ As páginas da internet são escritas em **HTML**.
 - Na **página da equipe**.
 ### ✅ Perguntas rápidas
 1. ( ) As páginas são escritas em HTML.
-2. ( ) A tag <h1> faz um título.
-3. ( ) A tag <a> faz uma imagem.
+2. ( ) A tag h1 faz um título.
+3. ( ) A tag a faz uma imagem.
 ### 🧠 Resumo da Aula
-**HTML** usa **tags**: <h1> título, <p> texto, <a> **link**.
+**HTML** usa **tags**: h1 título, p texto, a **link**.
 **Palavras-chave:** HTML · tag · link
 
 ## 🔁 Revisão para a prova

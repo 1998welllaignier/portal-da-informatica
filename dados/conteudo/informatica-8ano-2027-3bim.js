@@ -652,7 +652,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
       [
        "🗑️ Apagar a conta",
        "“Você pode excluir sua conta em Configurações.”",
-       "Mostra se dá para sair e levar os dados embora"
+       "Mostra se dá para sair e apagar os seus dados"
       ],
       [
        "🔄 Mudanças",
@@ -1203,7 +1203,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
    "alertas": [],
    "vf": [
     "O feed mostra tudo na ordem em que foi postado.",
-    "Assistir um vídeo até o fim faz o algoritmo mostrar mais vídeos parecidos.",
+    "Assistir a um vídeo até o fim faz o algoritmo mostrar mais vídeos parecidos.",
     "“Não tenho interesse” ajuda a mostrar menos daquele assunto.",
     "O algoritmo costuma querer que você fique mais tempo no aplicativo.",
     "Não dá para influenciar o que aparece no feed."

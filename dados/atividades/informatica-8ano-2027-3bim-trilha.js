@@ -66,7 +66,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim-trilha", {
         explicacao: "Fontes diferentes e o outro lado." },
       { tipo: "ligar", titulo: "Passo 2 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
-        pares: [{ a: "Bolha", b: "Só mostra o parecido" }, { a: "Viés", b: "Acreditar mais no que já pensamos" }, { a: "Feed", b: "Lista de posts" }],
+        pares: [{ a: "Bolha", b: "Só mostra o parecido" }, { a: "Viés", b: "Puxa o pensamento para um lado" }, { a: "Feed", b: "Lista de posts" }],
         explicacao: "Bolha, viés e feed." },
       { tipo: "escolha", titulo: "Passo 3 · Na bolha parece que…",
         perguntas: [{ p: "Na bolha, parece que:", opcoes: ["Todo mundo pensa igual", "Ninguém concorda"], certo: 0 }],

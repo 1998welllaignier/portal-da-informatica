@@ -186,7 +186,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Privacidade</strong> é o direito de decidir o que os outros sabem sobre você. Num cadastro, informe só o necessário: para avisar um ganhador, basta um contato (e-mail ou telefone). A <strong>senha</strong> nunca se informa a ninguém."
+     "h": "<strong>Privacidade</strong> é o direito de decidir o que os outros sabem sobre você. Num cadastro, informe só o necessário: para avisar um ganhador, bastam o nome e um contato (e-mail ou telefone). A <strong>senha</strong> nunca se informa a ninguém."
     }
    ],
    "termos": [
@@ -320,7 +320,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "Quem fiscaliza a LGPD é a <strong>ANPD</strong> (Autoridade Nacional de Proteção de Dados). Para dados de <strong>crianças</strong>, a lei exige a autorização de um dos <strong>pais ou responsáveis</strong>."
+     "h": "Quem fiscaliza a LGPD é a <strong>ANPD</strong> (Agência Nacional de Proteção de Dados). Para dados de <strong>crianças</strong> (menores de 12 anos), a lei exige a autorização de um dos <strong>pais ou responsáveis</strong>."
     },
     {
      "t": "p",
@@ -462,6 +462,16 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
      "termo": "Invasão",
      "rotulo": "<strong>Invasão</strong>",
      "def": "quando outra pessoa entra na sua conta sem permissão."
+    },
+    {
+     "termo": "Senha forte",
+     "rotulo": "<strong>Senha forte</strong>",
+     "def": "senha longa e difícil de adivinhar, que mistura letras, números e símbolos, sem o seu nome nem a sua data de nascimento."
+    },
+    {
+     "termo": "Verificação em duas etapas",
+     "rotulo": "<strong>Verificação em duas etapas</strong>",
+     "def": "depois da senha, a conta pede também um <strong>código</strong> (um número que chega ao celular ou aparece num aplicativo). Sem o código, ninguém entra."
     }
    ],
    "ondeUso": {
@@ -593,7 +603,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     "Silenciar avisa a pessoa que você silenciou."
    ],
    "resumo": {
-    "texto": "Em **Configurações de privacidade**, escolha: conta **privada**, marcações e mensagens **só de quem você aceita**, **localização desligada**, não aparecer na busca pelo telefone. **Revise** depois das atualizações. **Bloquear** impede contato; **silenciar** só esconde os posts.",
+    "texto": "Em **Configurações de privacidade**, escolha: conta **privada**, marcações **só de quem você segue** (ou de ninguém), mensagens **só de amigos**, **localização desligada**, não aparecer na busca pelo telefone. **Revise** depois das atualizações. **Bloquear** impede contato; **silenciar** só esconde os posts.",
     "chaves": [
      "configurações de privacidade",
      "conta privada",
@@ -648,6 +658,10 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
        "A apostila, sites oficiais"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "h": "<strong>A ordem do plano:</strong> tema → público → formato → tarefas → fontes. Na Missão 6, a equipe apresenta o guia."
     },
     {
      "t": "p",
@@ -919,7 +933,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     {
      "termo": "Wi-Fi",
      "rotulo": "<strong>Wi-Fi</strong>",
-     "def": "rede sem fio: liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet)."
+     "def": "rede sem fio, que liga o celular e o computador ao roteador pelo ar, sem cabo (e, pelo roteador, à internet)."
     },
     {
      "termo": "Aplicativo",
@@ -939,7 +953,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
    "vf": [
     "A foto pode guardar nos metadados o lugar onde foi tirada.",
     "Localização em tempo real mostra onde você está agora.",
-    "Check-in num post diz para todos onde você está.",
+    "Check-in num post diz a quem vê o post onde você está.",
     "Desligar a localização da câmera ajuda a proteger.",
     "Cookies são biscoitos que o computador come."
    ],
@@ -1015,7 +1029,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     {
      "termo": "Falsa central",
      "rotulo": "<strong>Falsa central</strong>",
-     "def": "golpista que finge ser atendente de uma empresa."
+     "def": "golpe em que o golpista finge ser atendente de uma empresa (banco, loja)."
     },
     {
      "termo": "Taxa",

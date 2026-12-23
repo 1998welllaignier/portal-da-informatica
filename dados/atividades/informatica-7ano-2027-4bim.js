@@ -140,7 +140,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
         enunciado: "<p>A equipe Verde escreveu o roteiro. Para cada linha, decida se está boa ou se precisa consertar.</p>",
         app: "📝 Roteiro", botoes: [{ id: "B", rot: "👍 Está boa" }, { id: "C", rot: "🔧 Precisa consertar" }],
         itens: [{ de: "Cena 1", t: "Celular velho na gaveta · “Você tem um desses em casa?” · 10 s", c: "B" },
-          { de: "Cena 2", t: "Rosto do colega Lucas, que não foi perguntado", c: "C", why: "Precisa de autorização." },
+          { de: "Cena 2", t: "Rosto do colega Lucas, sem pedir autorização a ele", c: "C", why: "Precisa de autorização." },
           { de: "Cena 3", t: "Música famosa baixada da internet, sem crédito", c: "C", why: "Música própria ou livre, com crédito." },
           { de: "Cena 4", t: "Nome da equipe e créditos · “Cuide do planeta!” · 10 s", c: "B" }],
         okMsg: "Roteiro consertado! 📝",
@@ -556,7 +556,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
   mais("m3", "turbo",
     perg("⏱️ O tempo do roteiro", "Use a tabela do roteiro do 💡 Para começar (10 s, 20 s, 20 s, 10 s).",
       ["Quanto tempo o vídeo tem ao todo?", ["60 segundos (1 minuto)", "40 segundos", "2 minutos"], "10 + 20 + 20 + 10 = <b>60 s</b>."],
-      ["Qual cena é a mais curta?", ["A abertura e o fim (10 s cada)", "O problema", "A solução"], "Abertura e fim: <b>10 s</b> cada."],
+      ["Quais cenas são as mais curtas?", ["A abertura e o fim (10 s cada)", "O problema", "A solução"], "Abertura e fim: <b>10 s</b> cada."],
       ["O limite do projeto é…", ["Até 1 minuto", "Até 10 minutos", "Sem limite"], "Produto digital de <b>até 1 minuto</b>."]));
 
   /* ---------- M4 · gravar e montar ---------- */

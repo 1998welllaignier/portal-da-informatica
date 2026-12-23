@@ -67,7 +67,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         explicacao: "Laboratório e Wi-Fi gratuito ajudam." },
       { tipo: "ligar", titulo: "Passo 2 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
-        pares: [{ a: "Acesso", b: "Ter aparelho e internet" }, { a: "Wi-Fi", b: "Internet sem fio" }, { a: "Desigualdade digital", b: "Nem todos têm o mesmo acesso" }],
+        pares: [{ a: "Acesso", b: "Ter aparelho e internet" }, { a: "Wi-Fi", b: "Rede sem fio que liga ao roteador" }, { a: "Desigualdade digital", b: "Nem todos têm o mesmo acesso" }],
         explicacao: "Acesso, Wi-Fi e desigualdade digital." },
       { tipo: "escolha", titulo: "Passo 3 · Todos iguais?",
         perguntas: [{ p: "Todo mundo tem o mesmo acesso à tecnologia?", opcoes: ["Não", "Sim"], certo: 0 }],

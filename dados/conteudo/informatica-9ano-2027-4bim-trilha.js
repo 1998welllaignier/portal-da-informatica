@@ -169,7 +169,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
    "alertas": [],
    "vf": [
     "Quem cria a obra é o autor.",
-    "CC BY pode ser usada com crédito.",
+    "Obra com licença CC BY pode ser usada dando o crédito.",
     "Plágio é dar crédito."
    ],
    "resumo": {
@@ -393,12 +393,17 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
     {
      "termo": "Deepfake",
      "rotulo": "<strong>Deepfake</strong>",
-     "def": "vídeo ou áudio falso feito com IA."
+     "def": "vídeo, foto ou áudio falso feito com IA."
     },
     {
      "termo": "IA",
      "rotulo": "<strong>IA</strong>",
      "def": "inteligência artificial."
+    },
+    {
+     "termo": "Cyberbullying",
+     "rotulo": "<strong>Cyberbullying</strong>",
+     "def": "humilhar ou ameaçar alguém pela internet."
     },
     {
      "termo": "Link",

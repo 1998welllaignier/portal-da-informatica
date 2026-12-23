@@ -314,7 +314,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim-trilha", {
     VIDA(["“Fazer 10 polichinelos” é uma…", ["Repetição", "Seleção"], "Fazer várias vezes é <b>repetição</b>."], ["“Se chover, guarda-chuva; senão, boné” é uma…", ["Seleção", "Repetição"], "Escolher um caminho é <b>seleção</b>."])
   ];
   A.m3.aplicar = [
-    blk("🛠️ Na vida real: o placar do jogo", "<p>O placar começa em 0. O time fez um gol de <b>5</b> pontos e outro de <b>3</b>. Falta o segundo número: troque o <b>0</b> do segundo “alterar” por <b>3</b> e rode.</p>",
+    blk("🛠️ Na vida real: o placar do jogo", "<p>O placar começa em 0. No jogo, você ganhou <b>5</b> pontos na primeira fase e <b>3</b> na segunda. Falta o segundo número: troque o <b>0</b> do segundo “alterar” por <b>3</b> e rode.</p>",
       ["mostrar", "texto", "numero", "variavel"], [["definir", "pontos", 0], ["mudar", "pontos", 5], ["mudar", "pontos", 0], ["mostrar", v("pontos")]], ["8"], [["definir", "pontos", 0], ["mudar", "pontos", 5], ["mudar", "pontos", 3], ["mostrar", v("pontos")]],
       "Clique no 0 do segundo “alterar pontos por” e digite 3.", "0 + 5 + 3 = 8: a variável pontos guardou o placar."),
     VIDA(["Variável é…", ["Uma caixinha com nome que guarda um valor", "Um botão"], "É uma <b>caixinha com nome</b>."], ["“alterar pontos por 5” faz…", ["Somar 5 aos pontos", "Apagar os pontos"], "<b>Soma</b> 5 ao valor."])
@@ -333,11 +333,11 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim-trilha", {
     VIDA(["Na lista [maçã, uva, caju], o item 1 é…", ["maçã", "caju"], "A posição 1 é <b>maçã</b>."], ["Uma lista guarda…", ["Vários valores", "Um valor só"], "A lista guarda <b>vários valores</b>."])
   ];
   A.m6.aplicar = [
-    blk("🛠️ Na vida real: o placar do basquete", "<p>Cada <b>🏀 cesta</b> vale 2 pontos, mas o programa está somando 1. Troque o <b>1</b> por <b>2</b> e rode. O portal vai apertar a cesta 2 vezes.</p>",
+    blk("🛠️ Na vida real: o placar do basquete", "<p>Cada <b>🏀 cesta comum</b> vale 2 pontos, mas o programa está somando 1. Troque o <b>1</b> por <b>2</b> e rode. O portal vai apertar a cesta 2 vezes.</p>",
       ["mostrar", "texto", "numero", "variavel", "evento"], [["definir", "pontos", 0], ["quando", "cesta", [["mudar", "pontos", 1], ["mostrar", v("pontos")]]]], ["2", "4"],
       [["definir", "pontos", 0], ["quando", "cesta", [["mudar", "pontos", 2], ["mostrar", v("pontos")]]]],
       "Clique no 1 do “alterar pontos por” e digite 2.", "A cesta é o evento; o “quando” diz o que fazer.", { eventos: [["🏀 cesta", "cesta"]], disparos: ["cesta", "cesta"] }),
-    VIDA(["Apertar um botão é um…", ["Evento", "Gaveta"], "É um <b>evento</b>."], ["O bloco ⚡ quando diz…", ["O que fazer quando o evento acontece", "A cor do botão"], "Diz <b>o que fazer</b> quando o evento acontece."])
+    VIDA(["Apertar um botão é um…", ["Evento", "Programa"], "É um <b>evento</b>."], ["O bloco ⚡ quando diz…", ["O que fazer quando o evento acontece", "A cor do botão"], "Diz <b>o que fazer</b> quando o evento acontece."])
   ];
   A.m7.aplicar = [
     blk("🛠️ Na vida real: o bug do recado", "<p>O recado devia ser <b>Oi!</b> e depois <b>Tchau!</b>, mas saiu ao contrário. Arraste o “mostrar Oi!” para <b>cima</b> e rode.</p>",

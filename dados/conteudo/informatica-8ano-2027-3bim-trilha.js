@@ -346,7 +346,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
     {
      "termo": "Viés",
      "rotulo": "<strong>Viés</strong>",
-     "def": "tendência de acreditar mais no que já pensamos."
+     "def": "tendência que puxa o nosso pensamento para um lado. Um exemplo é acreditar mais no que já pensamos."
     },
     {
      "termo": "Feed",
@@ -398,7 +398,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim-trilha", {
       [
        "📋 Dados coletados",
        "“Coletamos nome e localização.”",
-       "Mostra o que você entrega"
+       "Mostra o que você entrega (a localização pede atenção)"
       ],
       [
        "🤝 Compartilhamento",

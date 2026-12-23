@@ -929,7 +929,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Som:</strong> o microfone transforma o som em números medindo a onda muitas vezes por segundo. Cada medida é uma <strong>amostra</strong>. Num arquivo de música comum são <strong>44.100 amostras por segundo</strong>. Mais amostras = som mais fiel e arquivo maior."
+     "h": "<strong>Som:</strong> o microfone transforma o som em eletricidade, e o computador (ou o celular) mede essa onda muitas vezes por segundo, guardando cada medida como um número. Cada medida é uma <strong>amostra</strong>. Num arquivo de música comum são <strong>44.100 amostras por segundo</strong>. Mais amostras = som mais fiel e arquivo maior."
     },
     {
      "t": "p",
@@ -1077,20 +1077,20 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
     "itens": [
      "Em <strong>todo site</strong> que você abre.",
      "Para criar a <strong>página da equipe</strong> com o vídeo do projeto.",
-     "Ao clicar com o botão direito e escolher <strong>“Exibir código-fonte”</strong>."
+     "Ao clicar com o botão direito e escolher <strong>“Ver código-fonte da página”</strong> (o nome muda um pouco de um navegador para outro)."
     ],
     "reflexao": ""
    },
    "alertas": [],
    "vf": [
     "Páginas da internet são escritas em HTML.",
-    "A tag <h1> faz um título grande.",
-    "A tag </p> abre um parágrafo.",
-    "A tag <a> faz um link.",
+    "A tag h1 faz um título grande.",
+    "A tag /p (com a barra) abre um parágrafo.",
+    "A tag a faz um link.",
     "O texto alternativo descreve a imagem para quem não enxerga."
    ],
    "resumo": {
-    "texto": "Páginas são escritas em **HTML**, com **tags** entre < e >: **<h1>** título, **<p>** parágrafo, **<img>** imagem, **<a>** **link**. Tag abre (<p>) e fecha (</p>). O **navegador** mostra a página. Imagens com **texto alternativo**.",
+    "texto": "Páginas são escritas em **HTML**, com **tags** entre os sinais de menor e maior: **h1** título, **p** parágrafo, **img** imagem, **a** **link**. A tag p abre o parágrafo e a tag /p fecha. O **navegador** mostra a página. Imagens com **texto alternativo**.",
     "chaves": [
      "HTML",
      "tag",

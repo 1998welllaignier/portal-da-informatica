@@ -104,7 +104,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
    "comecar": [
     {
      "t": "p",
-     "h": "<strong>Dado pessoal</strong> é uma informação que diz <strong>quem você é</strong>. Quem engana as pessoas para pegar os dados delas é um <strong>golpista</strong>."
+     "h": "<strong>Dado pessoal</strong> é uma informação sobre você: diz <strong>quem você é</strong> ou <strong>onde encontrar você</strong>. Quem engana as pessoas para pegar os dados delas é um <strong>golpista</strong>."
     },
     {
      "t": "tabela",
@@ -136,7 +136,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     {
      "termo": "Dado pessoal",
      "rotulo": "<strong>Dado pessoal</strong>",
-     "def": "informação que diz quem você é."
+     "def": "informação que diz quem você é ou onde encontrar você."
     },
     {
      "termo": "Privacidade",
@@ -158,7 +158,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     "Dou o meu telefone para qualquer pessoa."
    ],
    "resumo": {
-    "texto": "**Dado pessoal** diz quem você é: nome, endereço, localização. Antes de dar: **quem pede? Para quê?**",
+    "texto": "**Dado pessoal** diz quem você é ou onde encontrar você: nome, endereço, localização. Antes de dar: **quem pede? Para quê?**",
     "chaves": [
      "dado pessoal",
      "privacidade"
@@ -411,7 +411,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "No guia, use <strong>exemplos inventados</strong>: nada de dados reais."
+     "h": "No guia, use <strong>exemplos inventados</strong>: nada de dados reais. <strong>Cada um</strong> da equipe faz uma tarefa."
     }
    ],
    "termos": [

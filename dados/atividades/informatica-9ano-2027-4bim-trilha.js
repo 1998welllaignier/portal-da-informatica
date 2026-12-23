@@ -33,7 +33,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Leitura lateral", b: "Pesquisar em outros sites" }, { a: "Sátira", b: "Notícia de humor" }], explicacao: "Leitura lateral e sátira." },
       E("Passo 2 · Leitura lateral", "Na leitura lateral, eu pesquiso:", ["Em outras abas", "Só no site suspeito"], "Em outras abas."),
       E("Passo 3 · Sátira", "Sátira é:", ["Notícia de humor", "Sempre verdade"], "Notícia de humor."),
-      { tipo: "classificar", titulo: "Passo 2 · Para que foi espalhada?", enunciado: "<p>Veja a tabela <strong>Propósito · A pista</strong>.</p>", categorias: [{ id: "I", rot: "📰 Informar" }, { id: "D", rot: "💰 Dinheiro" }, { id: "G", rot: "🎣 Golpe" }, { id: "R", rot: "😂 Rir" }], itens: [{ t: "Aviso da escola com data e site oficial", c: "I" }, { t: "“VOCÊ NÃO VAI ACREDITAR!!!” (clique aqui)", c: "D" }, { t: "“Ganhou um prêmio! Mande seus dados”", c: "G" }, { t: "Perfil de humor inventa recreio de 3 horas", c: "R" }], explicacao: "Informar tem fonte; dinheiro vem do clique; golpe pede dados; humor é para rir." }
+      { tipo: "classificar", titulo: "Passo 4 · Para que foi espalhada?", enunciado: "<p>Veja a tabela <strong>Propósito · A pista</strong>.</p>", categorias: [{ id: "I", rot: "📰 Informar" }, { id: "D", rot: "💰 Dinheiro" }, { id: "G", rot: "🎣 Golpe" }, { id: "R", rot: "😂 Rir" }], itens: [{ t: "Aviso da escola com data e site oficial", c: "I" }, { t: "“VOCÊ NÃO VAI ACREDITAR!!!” (clique aqui)", c: "D" }, { t: "“Ganhou um prêmio! Mande seus dados”", c: "G" }, { t: "Perfil de humor inventa recreio de 3 horas", c: "R" }], explicacao: "Informar tem fonte; dinheiro vem do clique; golpe pede dados; humor é para rir." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Sátira é sempre verdade", opcoes: ["Sátira é sempre verdade", "Sátira é humor"], certo: "Sátira é humor" } }]
   },
@@ -41,7 +41,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
     pratica: [{ tipo: "sinais", titulo: "Sinais de deepfake", enunciado: "<p>Veja a tabela <strong>Sinal · O que observar</strong>. Marque <strong>só</strong> os sinais.</p>",
       opcoes: [{ t: "Boca não acompanha a fala", certo: true }, { t: "Voz de robô", certo: true }, { t: "Presente fácil por link", certo: true }, { t: "Vídeo com som", certo: false }], explicacao: "Boca, voz e promessa fácil." }],
     basico: [
-      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Deepfake", b: "Vídeo ou áudio falso feito com IA" }, { a: "IA", b: "Inteligência artificial" }], explicacao: "Deepfake e IA." },
+      { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Deepfake", b: "Vídeo, foto ou áudio falso feito com IA" }, { a: "IA", b: "Inteligência artificial" }], explicacao: "Deepfake e IA." },
       E("Passo 2 · Deepfake de colega", "Fazer deepfake de um colega é:", ["Cyberbullying", "Brincadeira sem problema"], "Cyberbullying."),
       E("Passo 3 · O link", "Vídeo de famoso dando presente por link. Eu:", ["Não clico", "Clico logo"], "Não clique.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é brincadeira sem problema", opcoes: ["é brincadeira sem problema", "é cyberbullying"], certo: "é cyberbullying" } }]

@@ -47,7 +47,7 @@ Quem cria uma obra é o **autor**.
 - Ao usar **imagens da internet**.
 ### ✅ Perguntas rápidas
 1. ( ) Quem cria a obra é o autor.
-2. ( ) CC BY pode ser usada com crédito.
+2. ( ) Obra com licença CC BY pode ser usada dando o crédito.
 3. ( ) Plágio é dar crédito.
 ### 🧠 Resumo da Aula
 Respeite o **autor**: com ©, peça **autorização**; com **CC BY**, dê **crédito**. **Plágio** é copiar e dizer que é seu.
@@ -123,8 +123,9 @@ Se a sua foto for exposta: **guarde as provas** e **conte para um adulto**.
 
 Deepfake de colega é **cyberbullying**. Vídeo com presente fácil por link? Eu **não clico**. E você? **Não clica** também!
 ### 📖 O que significa?
-- **Deepfake**: vídeo ou áudio falso feito com IA.
+- **Deepfake**: vídeo, foto ou áudio falso feito com IA.
 - **IA**: inteligência artificial.
+- **Cyberbullying**: humilhar ou ameaçar alguém pela internet.
 - **Link**: endereço que leva a uma página.
 ### 🌎 Onde eu uso isso?
 - Em **golpes** com voz de famoso.

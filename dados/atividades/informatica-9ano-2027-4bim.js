@@ -127,7 +127,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       { tipo: "ordenar", titulo: "A pausa dos 3 passos",
         itens: ["Pare: não compartilhe na hora", "Pesquise: leitura lateral e fonte original", "Decida: compartilhe só se for verdade"],
         explicacao: "Pare → pesquise → decida." },
-      { tipo: "ligar", titulo: "Cada técnica e o que ela faz",
+      { tipo: "ligar", titulo: "Cada termo e o seu significado",
         pares: [{ a: "↔️ Leitura lateral", b: "Abrir outras abas e pesquisar sobre o site e a notícia" }, { a: "🔙 Fonte original", b: "Procurar quem disse primeiro" }, { a: "Desinformação", b: "Informação falsa ou enganosa que se espalha" }],
         explicacao: "Leitura lateral, fonte original e desinformação." },
       { tipo: "escolha", titulo: "Verdade ou fake?",
@@ -240,8 +240,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         itens: [{ t: "Desenho feito pela própria equipe", c: "S" }, { t: "Foto de um colega sem autorização", c: "N" }, { t: "Imagem CC BY com crédito", c: "S" }, { t: "O telefone de um aluno no slide", c: "N" }],
         explicacao: "Imagens próprias ou com crédito: pode. Fotos sem autorização e dados pessoais: não." },
       { tipo: "ordenar", titulo: "As etapas do projeto",
-        itens: ["Escolher o tema e o público", "Dividir as tarefas", "Montar o cronograma", "Produzir com fontes e créditos", "Apresentar"],
-        explicacao: "Tema e público → tarefas → cronograma → produzir → apresentar." },
+        itens: ["Escolher o tema e o público", "Dividir as tarefas e montar o cronograma", "Produzir com fontes e créditos", "Apresentar"],
+        explicacao: "Tema e público → tarefas e cronograma → produzir → apresentar." },
       { tipo: "escolha", titulo: "Decompor",
         perguntas: [
           { p: "Dividir o projeto em tarefas pequenas, cada uma com um responsável, é:", opcoes: ["Decompor", "Plagiar", "Expor"], certo: 0 },
@@ -270,7 +270,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       { v: true, why: "É a definição." },
       { v: false, corrigir: { trecho: "posso usar fotos de colegas sem autorização", opcoes: ["posso usar fotos de colegas sem autorização", "não posso usar fotos de colegas sem autorização"], certo: "não posso usar fotos de colegas sem autorização" }, why: "Direito de imagem." },
       { v: true, why: "Decompor ajuda." },
-      { v: false, corrigir: { trecho: "podem ser usadas sem crédito", opcoes: ["podem ser usadas sem crédito", "precisam de crédito ou autorização"], certo: "precisam de crédito ou autorização" }, why: "Direito autoral." }
+      { v: false, corrigir: { trecho: "Qualquer imagem da internet pode ser usada sem crédito", opcoes: ["Qualquer imagem da internet pode ser usada sem crédito", "Imagem da internet precisa de crédito ou autorização"], certo: "Imagem da internet precisa de crédito ou autorização" }, why: "Direito autoral." }
     ]
   },
 
@@ -295,8 +295,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Feedback: algo bom + sugestão. Rubrica: os critérios." },
       { tipo: "sinais", titulo: "O que mostrar no último slide?",
         enunciado: "<p>Marque <strong>só</strong> o que combina com o último slide.</p>",
-        opcoes: [{ t: "As fontes das informações", certo: true }, { t: "Os créditos das imagens", certo: true }, { t: "Os nomes da equipe", certo: true }, { t: "O telefone de cada um", certo: false, why: "Dado pessoal não vai na apresentação." }],
-        explicacao: "Fontes, créditos e nomes da equipe; dados pessoais, não." }
+        opcoes: [{ t: "As fontes das informações", certo: true }, { t: "Os créditos das imagens", certo: true }, { t: "O telefone de cada um", certo: false, why: "Dado pessoal não vai na apresentação." }],
+        explicacao: "Fontes e créditos; dados pessoais, não." }
     ],
     desafio: [
       { tipo: "tabela", titulo: "🟡 Avalie o slide com a rubrica",
@@ -496,7 +496,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     ["Quem cria uma música ou um texto é o…", ["Autor", "Provedor", "Servidor"], "É o <b>autor</b>."],
     ["Dizer o nome de quem criou a imagem que você usou é dar o…", ["Crédito", "Vírus", "Download"], "É dar o <b>crédito</b>."])];
   A.m1.aplicar = [
-    msg("🛠️ Na vida real: posso usar na feira?", "🎵 Obras para o vídeo", [["S", "✅ Posso usar"], ["C", "📝 Só com crédito"], ["N", "🚫 Só com autorização do autor"]],
+    msg("🛠️ Na vida real: posso usar na feira?", "🎵 Obras para o vídeo", [["S", "✅ Posso usar livremente"], ["C", "📝 Só com crédito"], ["N", "🚫 Só com autorização do autor"]],
       "Use a tabela “Situação da obra · Posso usar?”.",
       [["Música de cantor famoso: “© Todos os direitos reservados”", "N", "Só com autorização do autor."], ["Um conto de Machado de Assis (domínio público)", "S", "Domínio público: livremente."],
         ["Foto com licença CC BY", "C", "Sim, dando o crédito."], ["Um desenho que você mesmo fez", "S", "Você é o autor."], ["Imagem achada na internet com ©", "N", "Estar na internet não significa ser livre."]],
@@ -557,8 +557,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       "Pausa feita! ⏸️", "Pare, pesquise e decida."));
   mais("m3", "turbo",
     mem("🧩 Jogo da memória da checagem", [["Leitura lateral", "Pesquisar em outras abas"], ["Fonte original", "Quem disse primeiro"], ["Fora de contexto", "Real, mas de outro ano ou lugar"],
-      ["Editado", "Cortado para mudar o sentido"], ["Sátira", "Humor compartilhado como verdade"], ["Desinformação", "Conteúdo que engana"]],
-      "Pare, pesquise e decida."));
+      ["Editado", "Cortado para mudar o sentido"], ["Sátira", "Humor que imita notícia"], ["Desinformação", "Conteúdo que engana"]],
+      "Leitura lateral, fonte original, fora de contexto, editado, sátira e desinformação."));
 
   /* ---------- M4 · deepfakes ---------- */
   A.m4.gancho = { html: "<p>🎥 Apareceu um vídeo de um jogador famoso dizendo: “Estou dando 100 celulares! Clique no link”. A voz era igualzinha… mas a boca não acompanhava a fala.</p><p>🤔 Era ele mesmo? Como um vídeo assim é feito?</p>" };
@@ -641,7 +641,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     VIDA(
       ["A pergunta de ouro é…", ["Quem ganha se eu acreditar e compartilhar isso?", "Quantas curtidas tem?", "É bonito?"], "<b>Quem ganha</b> se eu acreditar e compartilhar?"],
       ["Títulos como “O número 7 vai te chocar!” são…", ["Caça-cliques", "Fontes originais", "Créditos"], "São <b>caça-cliques</b>."],
-      ["É um golpe para vender um produto falso. Você…", ["Não compra, não compartilha e conversa com um adulto", "Compra para testar", "Compartilha para avisar comprando"], "<b>Não comprar, não compartilhar e conversar com um adulto</b>."])
+      ["É um golpe para vender um produto falso. Você…", ["Não compra, não compartilha e conversa com um adulto", "Compra para testar", "Compra e compartilha com os amigos"], "<b>Não comprar, não compartilhar e conversar com um adulto</b>."])
   ];
   mais("m7", "desafio",
     sin("🎣 Caça-cliques", "Marque só os títulos que são <b>caça-cliques</b>.",
@@ -651,7 +651,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
   /* 🔎 conferida à mão (10/12/2026): o 3º título é aplicação da regra “Como reconhecer” do Para começar */
   A.m7.desafio[A.m7.desafio.length - 1].autonomia = { ok: ["“O que ela fez depois vai te deixar sem palavras!”"], onde: "💡 Para começar: A economia da atenção › Como reconhecer (promete choque ou surpresa e esconde o que aconteceu)" };
   mais("m7", "turbo",
-    mem("🧩 Jogo da memória dos motivos", [["💰 Dinheiro", "Cliques geram propaganda"], ["🗳️ Política", "Atacar ou favorecer um candidato"], ["😠 Ódio", "Humilhar uma pessoa ou grupo"],
+    mem("🧩 Jogo da memória: como cada um ganha", [["💰 Dinheiro", "Cliques geram propaganda"], ["🗳️ Política", "Atacar ou favorecer um candidato"], ["😠 Ódio", "Humilhar uma pessoa ou grupo"],
       ["😂 Humor", "Piada que vira “verdade”"], ["🤷 Engano", "Ninguém ganha: acreditou e repassou"], ["Economia da atenção", "Atenção vira dinheiro"]],
       "Quem ganha se eu acreditar?"));
 

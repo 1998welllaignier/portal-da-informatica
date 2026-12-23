@@ -87,7 +87,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         robo: BIT("🔎 A pergunta", [["Isso me ajuda a saber se o site é o verdadeiro e se a conversa é cifrada? Então confiro.", "nome + https ✔"], ["A cor do site não prova nada.", "cor → não prova", true]]),
         enunciado: "<p>Marque <strong>só</strong> o que vale conferir.</p>",
         opcoes: [{ t: "Se tem https e o cadeado", certo: true }, { t: "O nome do site, letra por letra", certo: true }, { t: "Digitar o endereço eu mesmo, em vez de clicar no link", certo: true },
-          { t: "Se o site é bonito e colorido", certo: false, why: "Site falso também pode ser bonito." }, { t: "Se o link veio de um número desconhecido", certo: false, why: "Isso não é motivo para confiar; é motivo para desconfiar." }],
+          { t: "Se o site é bonito e colorido", certo: false, why: "Site falso também pode ser bonito." }, { t: "Se o link veio de um número desconhecido, então pode digitar", certo: false, why: "Isso não é motivo para confiar; é motivo para desconfiar." }],
         explicacao: "Confira https e cadeado, o nome do site e prefira digitar o endereço." },
       { tipo: "ligar", titulo: "Cada parte e o que ela é",
         pares: [{ a: "http://", b: "Cartão-postal: dados abertos" }, { a: "https://", b: "Carta lacrada: dados cifrados" }, { a: "🔒", b: "Mostra que a conversa é cifrada" }, { a: "S do HTTPS", b: "Secure, “seguro”" }],
@@ -268,7 +268,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     turbo: [
       { tipo: "ordenar", titulo: "🔴 Antes de postar, em ordem",
-        enunciado: "<p>Coloque em ordem o que fazer antes de postar. A resposta está no 💡 Para começar.</p>",
+        enunciado: "<p>Coloque em ordem o que fazer antes de postar: primeiro escreva, depois leia, depois faça as três perguntas do 💡 Para começar.</p>",
         itens: ["Escrever a mensagem", "Ler antes de enviar", "Perguntar: é verdade? É gentil? É necessário?", "Se tudo for “sim”, postar"],
         explicacao: "Escrever → ler → as três perguntas → postar só se tudo for “sim”." }
     ],
@@ -367,7 +367,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     desafio: [
       { tipo: "classificar", modo: "tabela", titulo: "🟡 Wi-Fi público ou dados móveis?",
-        enunciado: "<p>Para cada tarefa, escolha a conexão mais segura. Use a tabela <strong>Atitude · Por quê</strong>.</p>",
+        enunciado: "<p>Para cada tarefa, decida: pode ser no Wi-Fi público (com o nome certo da rede) ou é melhor usar os dados móveis? Use a tabela <strong>Atitude · Por quê</strong>.</p>",
         dicas: ["O que é importante vai pelos dados móveis."],
         colunaItem: "Tarefa", colunaResp: "Melhor usar…",
         categorias: [{ id: "W", rot: "📶 Pode ser o Wi-Fi público" }, { id: "D", rot: "📱 Dados móveis" }],
@@ -397,7 +397,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         colunaItem: "Frase", colunaResp: "É…",
         categorias: [{ id: "A", rot: "✅ Argumento" }, { id: "P", rot: "❌ Ataque pessoal" }],
         itens: [{ t: "“Eu discordo, porque o passeio fica caro para muita gente.”", c: "A" }, { t: "“Você só fala besteira.”", c: "P" },
-          { t: "“Entendi o seu ponto, mas penso diferente.”", c: "A" }, { t: "“Cala a boca, ninguém te perguntou.”", c: "P" }],
+          { t: "“Entendi o seu ponto, mas penso diferente, porque a quadra fica longe para muita gente.”", c: "A" }, { t: "“Cala a boca, ninguém te perguntou.”", c: "P" }],
         explicacao: "Argumento fala da ideia e dá motivo; ataque pessoal ofende a pessoa." }
     ],
     basico: [
@@ -425,7 +425,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do debate",
-        enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 📖 O que significa?."],
+        enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 📖 O que significa? e o objetivo da missão."],
         palavras: ["DEBATE", "ARGUMENTO", "FONTE", "OPINIAO", "RESPEITO"],
         pistas: ["Conversa com opiniões diferentes", "Motivo da sua opinião", "De onde veio a informação", "O que cada um pensa (sem acento)", "Criticar a ideia, não a pessoa, é ter…"], tam: 10,
         explicacao: "Debate, argumento, fonte, opinião e respeito." }
@@ -524,7 +524,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     msg("🛠️ Na vida real: qual protocolo está trabalhando?", "🌐 Protocolos", [["H", "🌐 HTTP"], ["S", "🔒 HTTPS"], ["I", "🏠 IP"], ["W", "📶 Wi-Fi"], ["B", "🎧 Bluetooth"]],
       "Em cada situação, qual protocolo está trabalhando?",
       [["O fone sem fio toca a música do celular", "B", "Aparelhos pertinho: Bluetooth."], ["O celular entra na rede sem fio da escola", "W", "Rede sem fio: Wi-Fi."],
-        ["O navegador pede a página do site e recebe a página", "H", "Pedir e receber páginas: HTTP."], ["Você entra no portal e os dados viajam cifrados (embaralhados)", "S", "Dados cifrados: HTTPS."],
+        ["O navegador pede a página de um site antigo, sem o S no endereço, e recebe a página", "H", "Pedir e receber páginas: HTTP."], ["Você entra no portal e os dados viajam cifrados (embaralhados)", "S", "Dados cifrados: HTTPS."],
         ["Os dados chegam ao aparelho certo pelo endereço dele", "I", "Endereço de cada aparelho: IP."]],
       "Mandou bem! 🌐", "Cada protocolo é um conjunto de regras combinadas para os aparelhos conversarem."),
     VIDA(
@@ -695,7 +695,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     msg("🛠️ Na vida real: argumento ou ataque pessoal?", "💬 Comentários", [["A", "✅ Argumento (ataca a ideia)"], ["P", "❌ Ataque pessoal"]],
       "Cada comentário critica a ideia ou ataca a pessoa?",
       [["Eu discordo, porque o jogo fica lento com tantos jogadores.", "A", "Dá um motivo sobre a ideia."], ["Você não sabe nada, seu burro.", "P", "Ataca a pessoa."],
-        ["Entendi o seu ponto, mas penso diferente.", "A", "Respeita e discorda."], ["Ninguém liga para o que você fala.", "P", "Ataca a pessoa."], ["Li no jornal da cidade que a praça vai reabrir.", "A", "Dá a fonte da informação."]],
+        ["Entendi o seu ponto, mas penso diferente, porque a quadra fica longe para muita gente.", "A", "Respeita, discorda e dá um motivo."], ["Ninguém liga para o que você fala.", "P", "Ataca a pessoa."], ["Acho melhor esperar, porque li no jornal da cidade que a praça vai reabrir.", "A", "Dá um motivo e a fonte da informação."]],
       "Debate de respeito! 🤝", "Critique a ideia, não a pessoa. Dê um motivo e, se puder, a fonte."),
     VIDA(
       ["No debate, enquanto o outro fala, você…", ["Ouve até o fim", "Interrompe", "Grita mais alto"], "<b>Ouvir até o fim</b> e esperar a vez."],

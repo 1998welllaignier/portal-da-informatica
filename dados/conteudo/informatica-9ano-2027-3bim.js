@@ -653,7 +653,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
     },
     {
      "t": "p",
-     "h": "<strong>O que continua muito humano:</strong> <strong>criatividade</strong>, <strong>empatia</strong> (cuidar de pessoas), <strong>comunicação</strong>, <strong>trabalho em equipe</strong> e <strong>resolver problemas novos</strong>."
+     "h": "<strong>O que continua muito humano:</strong> <strong>criatividade</strong>, <strong>empatia</strong> (colocar-se no lugar do outro), <strong>comunicação</strong>, <strong>trabalho em equipe</strong> e <strong>resolver problemas novos</strong>."
     },
     {
      "t": "p",
@@ -728,6 +728,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
      "termo": "Habilidade",
      "rotulo": "<strong>Habilidade</strong>",
      "def": "algo que a pessoa sabe fazer bem."
+    },
+    {
+     "termo": "Empatia",
+     "rotulo": "<strong>Empatia</strong>",
+     "def": "colocar-se no lugar do outro, entender o que ele sente."
     },
     {
      "termo": "Impacto socioeconômico",
@@ -844,7 +849,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
       },
       {
        "nivel": 0,
-       "h": "A IA que conversa (o <strong>chatbot</strong>) pode <strong>inventar</strong> uma resposta errada com toda a certeza. Por isso, <strong>sempre confira</strong> em outras fontes: a IA <strong>também erra, então preciso</strong> conferir."
+       "h": "A IA que conversa (o <strong>chatbot</strong>) pode <strong>inventar</strong> uma resposta errada com toda a certeza. Por isso, <strong>sempre confira</strong> em outras fontes. Pense assim: “a IA <strong>também erra, então preciso</strong> conferir”."
       }
      ]
     },
@@ -1321,7 +1326,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-3bim", {
      "linhas": [
       [
        "🔎 Conferir na <strong>Justiça Eleitoral</strong> e nas agências de checagem",
-       "São as fontes sobre as regras da eleição"
+       "A Justiça Eleitoral informa as regras; as agências de checagem conferem se a notícia é verdadeira"
       ],
       [
        "⏸️ Desconfiar do que dá <strong>raiva</strong> ou <strong>medo</strong>",

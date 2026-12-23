@@ -102,7 +102,7 @@ Pergunte: **quem** escreveu, **quando**, e se **outras fontes** confirmam. Desco
 **Para furar a bolha:** seguir **fontes diferentes** e procurar o **outro lado**.
 ### 📖 O que significa?
 - **Bolha**: a rede só mostra o que é parecido com o que você curte.
-- **Viés**: tendência de acreditar mais no que já pensamos.
+- **Viés**: tendência que puxa o nosso pensamento para um lado. Um exemplo é acreditar mais no que já pensamos.
 - **Feed**: a lista de posts da rede social.
 ### 🌎 Onde eu uso isso?
 - No **feed** de vídeos.
@@ -121,7 +121,7 @@ Na **bolha**, parece que todos pensam igual. Para furar: **fontes diferentes** e
 ### 💡 Para começar
 Clicar em **“Li e aceito”** é aceitar um **contrato**: os **termos de uso**. Eles **falam dos meus dados**: o que coletam e com quem compartilham.
 | O que procurar | Exemplo de frase nos termos | Por que importa |
-| 📋 Dados coletados | “Coletamos nome e localização.” | Mostra o que você entrega |
+| 📋 Dados coletados | “Coletamos nome e localização.” | Mostra o que você entrega (a localização pede atenção) |
 | 🤝 Compartilhamento | “Podemos compartilhar com parceiros.” | Outras empresas recebem os seus dados |
 | 🗑️ Apagar a conta | “Você pode excluir sua conta.” | Dá para sair |
 
