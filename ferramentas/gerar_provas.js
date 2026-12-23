@@ -15,7 +15,8 @@ function carregar(aid) {
   vm.runInContext(fs.readFileSync(path.join(RAIZ, "dados/atividades", aid + ".js"), "utf8"), ctx);
   return { C: P.conteudo[aid], A: P.atividades[aid] };
 }
-const limpa = s => String(s).replace(/<[^>]+>/g, "").replace(/\*\*/g, "").trim();
+// 23/12/2026: texto puro (a prova mostra com esc): tira as tags de verdade e desfaz &lt; &gt; &amp;
+const limpa = s => String(s).replace(/<[^>]+>/g, "").replace(/\*\*/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
 for (const [aid, porMissao] of Object.entries(spec)) {
   const { C, A } = carregar(aid);
   const questoes = [], missoes = [];

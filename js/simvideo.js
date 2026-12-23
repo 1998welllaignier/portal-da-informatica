@@ -395,7 +395,7 @@
           k = Math.min(k, (innerHeight - (cheia ? 0 : 80) - (card ? card.offsetHeight : 90) - 40) / 600);
           if (cheia) { const cab = atv.querySelector(".atv-cab"); k = Math.min(k, (innerHeight - (cab ? cab.offsetHeight : 50) - (card ? card.offsetHeight : 90) - 30) / 600);
             if (card) requestAnimationFrame(() => { const d = card.getBoundingClientRect().top - atv.getBoundingClientRect().top - (cab ? cab.offsetHeight : 50) - 4; if (Math.abs(d) > 2) atv.scrollTop += d; }); }
-          k = Math.max(0.45, k); mold.style.width = (1000 * k) + "px"; mold.style.margin = "0 auto"; tela.style.transform = `scale(${k})`; mold.style.height = (600 * k) + "px"; };
+          k = Math.max(Math.min(0.45, mold.parentElement.clientWidth / 1000), k); /* 23/12/2026: no celular não passa da largura da tela */ mold.style.width = (1000 * k) + "px"; mold.style.margin = "0 auto"; tela.style.transform = `scale(${k})`; mold.style.height = (600 * k) + "px"; };
         ajusta(); if (!c._rz) { c._rz = () => { const m = c.querySelector(".sw-moldura"); if (m && c.isConnected) draw(); }; addEventListener("resize", () => { clearTimeout(c._rzt); c._rzt = setTimeout(c._rz, 120); }); } if (window.ResizeObserver) { if (c._ro) c._ro.disconnect(); c._ro = new ResizeObserver(ajusta); c._ro.observe(mold.parentElement); }
         if (P.winui) P.winui.ligar(c, ui.wu, draw);
         const sc2 = c.querySelector("#sv-tlsc"); if (sc2) sc2.scrollLeft = scl;

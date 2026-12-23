@@ -123,7 +123,8 @@ def parse_vf(lines):
     for ln in lines:
         m = re.match(r"^\s*(?:- |\d+\. )\(\s*\)\s*(.*)$", ln)
         if m:
-            itens.append(m.group(1).strip())
+            # 23/12/2026: escapado como o resto (uma "tag <h1>" no texto não vira HTML de verdade); ** continua
+            itens.append(html.escape(m.group(1).strip(), quote=False))
     return itens
 
 
@@ -135,7 +136,7 @@ def parse_resumo(lines):
         if ln.startswith("**Palavras-chave:**"):
             chaves = [c.strip() for c in ln.split("**", 2)[2].split("·")]
         else:
-            texto.append(ln.strip())
+            texto.append(html.escape(ln.strip(), quote=False))
     return {"texto": " ".join(texto), "chaves": chaves}
 
 

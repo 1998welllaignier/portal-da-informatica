@@ -24,7 +24,8 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // textos das apostilas (conteúdo do professor): aceitam HTML simples e **negrito**
   const md = s => String(s == null ? "" : s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  const semTags = s => String(s == null ? "" : s).replace(/<[^>]+>/g, "").replace(/\*\*/g, "");
+  // 23/12/2026: tira as tags de verdade e desfaz &lt; &gt; &amp; (texto escapado na apostila, ex.: "a tag &lt;h1&gt;"), para o esc() mostrar certo
+  const semTags = s => String(s == null ? "" : s).replace(/<[^>]+>/g, "").replace(/\*\*/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   const h = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.,;:!?"'“”]/g, " ").replace(/\s+/g, " ").trim();
   const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };

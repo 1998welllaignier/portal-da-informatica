@@ -363,10 +363,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     "O se serve para repetir.",
     "A condição é uma pergunta de sim ou não.",
     "Um bloco embaixo do repita, fora dele, aparece uma vez só.",
-    "10 > 5 é verdadeiro."
+    "10 &gt; 5 é verdadeiro."
    ],
    "resumo": {
-    "texto": "O **repita** faz os blocos de dentro várias vezes (**repetição**). O **se … faça … senão** escolhe um caminho (**seleção**) pela **condição**, que é **verdadeira** ou **falsa**. Dentro do repita repete; fora, uma vez só. Comparações: =, >, <, ≥.",
+    "texto": "O **repita** faz os blocos de dentro várias vezes (**repetição**). O **se … faça … senão** escolhe um caminho (**seleção**) pela **condição**, que é **verdadeira** ou **falsa**. Dentro do repita repete; fora, uma vez só. Comparações: =, &gt;, &lt;, ≥.",
     "chaves": [
      "repetição",
      "seleção",
@@ -984,11 +984,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     "Prever é dizer o resultado antes de rodar.",
     "Bug é um erro no programa.",
     "Definir x para 2 e repetir 3 vezes “alterar x por 2” deixa x com 8.",
-    "Para a nota 5 passar, a comparação deve ser nota > 5.",
+    "Para a nota 5 passar, a comparação deve ser nota &gt; 5.",
     "Depurar é achar e consertar o erro."
    ],
    "resumo": {
-    "texto": "**Prever**: seguir os blocos de cima para baixo anotando os valores (**rastrear**). **Depurar**: achar e consertar o **bug**. Erros comuns: **ordem trocada**, **número errado**, bloco **fora do lugar** e **comparação errada** (> em vez de ≥).",
+    "texto": "**Prever**: seguir os blocos de cima para baixo anotando os valores (**rastrear**). **Depurar**: achar e consertar o **bug**. Erros comuns: **ordem trocada**, **número errado**, bloco **fora do lugar** e **comparação errada** (&gt; em vez de ≥).",
     "chaves": [
      "prever",
      "depurar",

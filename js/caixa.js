@@ -12,7 +12,7 @@
   "use strict";
   const P = window.PORTAL = window.PORTAL || {};
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const semTags = s => String(s || "").replace(/<[^>]+>/g, "");
+  const semTags = s => String(s || "").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   let bt = null, cx = null, aba = "calc", balao = null, mao = null;
   const tiraBalao = () => { if (balao) { balao.remove(); balao = null; } };

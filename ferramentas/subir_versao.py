@@ -18,6 +18,14 @@ O que faz:
 import re, subprocess, sys, datetime, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 23/12/2026: --help (ou qualquer opção desconhecida) só mostra o uso, sem trocar nada
+_desconhecidas = [x for x in sys.argv[1:] if x not in ("--ver", "--versoes")]
+if _desconhecidas:
+    print(__doc__)
+    if any(x not in ("-h", "--help") for x in _desconhecidas):
+        print("❌ Opção desconhecida:", " ".join(_desconhecidas), "— nada foi trocado.")
+        sys.exit(2)
+    sys.exit(0)
 ver = "--ver" in sys.argv
 
 def git(*a):

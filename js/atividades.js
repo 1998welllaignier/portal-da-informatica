@@ -206,10 +206,10 @@
       let marcas = {}, liberadas = st.liberadas || {};
       const frase = (it, i) => {
         if (!it.corrigir || !liberadas[i]) return md(it.t);
-        const k = it.t.indexOf(it.corrigir.trecho);
+        const pl = semTags(it.t), k = pl.indexOf(it.corrigir.trecho); // 23/12/2026: compara com o texto puro (a apostila guarda "&gt;")
         if (k < 0) return md(it.t);
         const sel = `<select class="corr-sel" data-i="${i}" aria-label="Escolha a palavra que deixa a frase verdadeira"><option value="">— escolha —</option>${it.corrigir.opcoes.map(o => `<option ${st.corr[i] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
-        return esc(it.t.slice(0, k)) + sel + esc(it.t.slice(k + it.corrigir.trecho.length));
+        return P.util.esc(pl.slice(0, k)) + sel + P.util.esc(pl.slice(k + it.corrigir.trecho.length));
       };
       const draw = () => {
         c.innerHTML = `<ol class="vf-lista">${at.itens.map((it, i) => `<li class="vf-item ${marcas[i] || ""}">

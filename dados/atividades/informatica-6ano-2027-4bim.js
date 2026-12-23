@@ -157,7 +157,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         passos: [
           { faca: "Ligue as <b>Extensões</b> (botão lá em cima, à direita).", ok: "extensoes:sim", onde: "exp:ext" },
           { faca: "Olhe a coluna <b>Tamanho</b>: KB é pequeno e MB é maior. Clique <b>uma vez</b> no arquivo <b>menor</b>.", ok: "clique:arq:bilhete*", onde: "arq:bilhete.txt", erros: { "clique:arq:*": "Esse não é o menor. O menor tem o tamanho em <b>KB</b> com número pequeno." } },
-          { faca: "Tem um filme <b>repetido</b>, o que tem <b>Cópia</b> no nome, gastando 2343,8 MB (cerca de 2,3 GB) à toa! Clique nele com o <b>botão direito</b> e escolha <b>Excluir</b>.", ok: "excluir:arq:filme-da-festa - Cópia*", onde: "arq:filme-da-festa - Cópia.mp4", erros: { "excluir:arq:*": "Ops! Esse não é a cópia. Abra a Lixeira, restaure o arquivo e exclua o que tem <b>Cópia</b> no nome." } }
+          { faca: "Tem um filme <b>repetido</b>, o que tem <b>Cópia</b> no nome, gastando cerca de 2,3 GB à toa! Clique nele com o <b>botão direito</b> e escolha <b>Excluir</b>.", ok: "excluir:arq:filme-da-festa - Cópia*", onde: "arq:filme-da-festa - Cópia.mp4", erros: { "excluir:arq:*": "Ops! Esse não é a cópia. Abra a Lixeira, restaure o arquivo e exclua o que tem <b>Cópia</b> no nome." } }
         ],
         fimMsg: "Você liberou 2,3 GB apagando só a cópia repetida. Olhar o tamanho ajuda a cuidar do espaço!",
         explicacao: "Do menor para o maior: KB, MB, GB, TB. Vídeos ocupam muito espaço; arquivos repetidos gastam espaço à toa." },

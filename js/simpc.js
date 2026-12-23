@@ -52,6 +52,8 @@
 .sp-fala .r{margin-top:6px;font-size:.95rem;border-radius:8px;padding:6px 10px;display:none}.sp-fala .r.ok{display:block;background:#14532d;color:#bbf7d0}.sp-fala .r.erro{display:block;background:#7f1d1d;color:#fecaca}
 .sp-bts{display:flex;flex-direction:column;gap:6px;flex:none}.sp-bts button{background:#facc15;color:#0f172a;border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:.9rem}
 .sp-bts button.sec{background:rgba(255,255,255,.15);color:#fff}
+/* 23/12/2026: no celular (360 px) os botões descem para baixo da fala, em vez de vazar para o lado */
+.sp-guia{flex-wrap:wrap}.sp-fala{flex:1 1 180px;overflow-wrap:break-word}.sp-fala span{min-width:0}
 .sp-prog{display:flex;gap:4px;margin-top:8px}.sp-prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.sp-prog i.ok{background:#4ade80}.sp-prog i.at{background:#facc15}
 .sp.sp-foco{position:fixed;inset:0;z-index:9000;background:#0b1220;padding:10px 14px;display:flex;flex-direction:column;overflow:hidden}
 .sp.sp-foco .sp-guia{margin:0 0 8px;flex:none;align-items:center}.sp.sp-foco .sp-bts{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:46%}
@@ -64,6 +66,7 @@ body.sp-travado{overflow:hidden}
 .sp-cartao .sp-bit b{font-size:2.3rem;font-weight:900}.sp-cartao .sp-bit .emo{position:absolute;left:-18px;top:-16px;font-size:20px;background:#fff;border:3px solid #1c1f22;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
 .sp-cartao .sp-fala .q{display:none}
 .sp-cartao .sp-fala .f{display:flex;align-items:center;gap:16px;font-size:1.45rem;line-height:1.25;margin:0}
+.sp-cartao .sp-fala .f{flex-wrap:wrap;row-gap:8px}.sp-cartao .sp-fala .f>span:last-child{flex:1 1 150px}
 .sp-cartao .spc-gest{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid #1c1f22;border-radius:14px;padding:6px 10px 8px;box-shadow:3px 3px 0 #1c1f22}
 .sp-cartao .spc-gest .gs-mouse{width:78px;height:76px}.sp-cartao .spc-gest .gs-rot{display:block;font-size:.85rem}.sp-cartao .spc-gest .gs-k{min-width:40px;height:40px;font-size:1rem}
 .sp-cartao .spc-t{font-weight:700}.sp-cartao .spc-t b,.sp-cartao .sp-fala .f b{color:#1c1f22;background:#fde047;padding:0 5px;border-radius:6px}
@@ -177,7 +180,7 @@ body.sp-travado{overflow:hidden}
   };
   const ICEXT = { txt: "📄", docx: "📘", pdf: "📕", jpg: "🖼️", png: "🖼️", webp: "🖼️", mp3: "🎵", mp4: "🎬", zip: "🗜️", exe: "⚙️", pptx: "📙", xlsx: "📗" };
   const TIPOEXT = { txt: "Documento de Texto", docx: "Documento do Word", pdf: "Documento PDF", jpg: "Arquivo JPG", png: "Arquivo PNG", webp: "Arquivo WEBP", mp3: "Arquivo MP3", mp4: "Arquivo MP4", zip: "Pasta compactada (zip)", exe: "Aplicativo", pptx: "Apresentação", xlsx: "Planilha" };
-  const tam = f => { const k = f.kb || 0; return k >= 1024 ? (k / 1024).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(k)) + " KB"; };
+  const tam = f => { const k = f.kb || 0; return k >= 1048576 ? (k / 1048576).toFixed(1).replace(".", ",") + " GB" : k >= 1024 ? (k / 1024).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(k)) + " KB"; }; // 23/12/2026: GB acima de 1024 MB, como o Windows
   const BASEPASTAS = ["Área de Trabalho", "Documentos", "Downloads", "Imagens", "Músicas", "Vídeos"];
   const PICP = { "Área de Trabalho": "🖥️", Documentos: "📄", Downloads: "⬇️", Imagens: "🖼️", Músicas: "🎵", Vídeos: "🎬" };
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
