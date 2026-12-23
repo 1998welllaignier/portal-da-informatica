@@ -29,7 +29,7 @@ O professor nunca precisa saber de onde veio cada técnica. Se ele não estiver 
 4. **Amostra** de 20–30 s da parte mais difícil (sempre que houver estilo novo ou mundo novo).
 5. **Tempos das palavras**: `python3 ferramentas/animacao/alinhar.py <pasta>` (gera `palavras.js`; cada trecho entre pausas é transcrito pelo Whisper e preso ao roteiro). O `tempos.py` (por sílabas) ficou só de reserva: no vídeo da formatura (13/12/2026) ele deixou a legenda até 6 s fora da fala nos capítulos longos, e o professor reprovou. **Conferência obrigatória antes de entregar:** sortear 8 palavras no meio dos capítulos longos e ouvir (Whisper) o que a voz diz no tempo marcado.
 6. **Cenas** em `ferramentas/animacao/videos/<nome>/cenas.js` (copiar de `ferramentas/animacao/modelo/`). **Tudo** é marcado pela palavra falada: `wt(cena, "palavra")`.
-7. **Montagem com conferências**: `bash ferramentas/animacao/montar.sh <pasta> [--de X --ate Y] [--vinheta "MISSÃO 2" "TÍTULO" "6º ANO"]`
+7. **Montagem com conferências**: `bash ferramentas/animacao/montar.sh <pasta> [--de X --ate Y] [--vinheta "MISSÃO 2" "TÍTULO" "6º ANO"]` (a vinheta oficial, desde 23/12/2026, é "O circuito", 10 s)
    (verificador de legenda/selo/etapa → imagem → música e efeitos → voz → congelamentos, telas pretas, volume → folha de contato).
 8. **Olhar** a folha de contato e os quadros-chave (seção 8). **Júri independente** em vídeo importante (seção 8.3).
 9. Entregar por **cartão de arquivo no chat** (MP4 + `POSTAR.txt`, pasta "SUBIR dd-mm - Video …" do scratchpad; o professor anexa na 🏭 Produção), regra 44 do `PADRAO-VIDEOS-2D.md`. Quando for troca de vídeo, com o **antes × depois** se ele pedir. Nada substitui o vídeo atual no portal nem no YouTube sem o "sim" do professor.

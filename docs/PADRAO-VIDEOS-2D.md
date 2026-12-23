@@ -28,7 +28,7 @@
 
 ### 🎨 Tela
 17. **Abertura "digna de Oscar":** mini cena do próprio mundo + título + subtítulo do problema em amarelo + faixa "Prof. Welington Laignier".
-18. **Vinheta de entrada** (pixel art, 10 s, o professor e o Byte) antes de todo vídeo de missão. **Não há vinheta de saída:** a finalização é o **cartão final** ("AGORA É COM VOCÊS!" + faixa com o nome do professor + personagens acenando) (decisão do professor, 20/12/2026).
+18. **Vinheta de entrada** antes de todo vídeo de missão: desde 23/12/2026 é a **"O circuito"** (10 s, ver ⚡ abaixo); antes era a pixel art com o professor e o Byte. **Não há vinheta de saída:** a finalização é o **cartão final** ("AGORA É COM VOCÊS!" + faixa com o nome do professor + personagens acenando) (decisão do professor, 20/12/2026).
 19. **Selo** no canto de cima à direita: só "Prof. Welington Laignier" e "Informática · Nº ano", centralizados, com folga dos dois lados, **sem o "W"** (20/12/2026). Só o selo do `nucleo.js`.
 20. **Etiqueta da etapa** no canto de cima à esquerda.
 21. **Legenda de uma linha**, acendendo na palavra exata (`alinhar.py`), forma escrita certa das siglas, **que nunca cobre nada**. Nada importante abaixo de y = 940 (faixa da legenda), embaixo do selo ou da etapa.
@@ -202,7 +202,14 @@ Em 25/11/2026 a varredura achou 30 vídeos de 2027 abaixo do padrão (9 a 10 cen
 
 Piloto no padrão completo: `ferramentas/video2d/2027-8ano-m4/` (13 cenas, câmera, palco em camadas, plateia que reage).
 
-## 🎮 Vinheta de entrada (aprovada em 25/11/2026: versão de 10 s)
+## ⚡ Vinheta de entrada OFICIAL desde 23/12/2026: "O circuito" (10 s) — decisão do professor, "até que eu decida mudar"
+Placa de circuito no escuro; faíscas douradas correm pelas trilhas e acendem, de cima para baixo, "💻 PORTAL DA INFORMÁTICA", a missão, as letras do título (a faísca passa embaixo delas), o ano e o nome do professor; a placa pulsa e tudo vira luz dourada. Música própria sintetizada (pulso eletrônico + arpejo que sobe com as letras). Só o texto muda em cada vídeo (título longo encolhe a letra sozinho).
+- Gerar sozinha: `bash ferramentas/animacao/vinhetas/gerar.sh circuito "MISSÃO 2" "TÍTULO" "6º ANO" vinheta.mp4 [video.mp4 final.mp4]`.
+- No vídeo: `montar.sh … --vinheta "MISSÃO 2" "TÍTULO" "6º ANO"` já cola a oficial. A pixel antiga continua disponível com `--vinheta-pixel` (só se o professor pedir).
+- Também existem, prontas e não usadas: "A turma chega", "O portal abre" e o "napolitano" (as três juntas) em `ferramentas/animacao/vinhetas/` (o professor viu as quatro; escolheu o circuito).
+- Os vídeos 01–13 já feitos continuam com a pixel (não se refaz vídeo só por causa da vinheta).
+
+## 🎮 Vinheta pixel (a antiga: de 25/11 a 23/12/2026; hoje só com --vinheta-pixel)
 Antes de todo vídeo de missão: o Prof. Welington em pixel art (o do jogo Byte) corre numa mini fase pegando chips com placar, bate no bloco ?, o balão escreve “BEM-VINDO À MISSÃO!” letra por letra, missão e título digitados (acentos desenhados ponto a ponto), o Byte chega e os dois comemoram, START! e a tela se desfaz em quadradinhos. Música e efeitos de 8 bits do jogo. `python3 ferramentas/video2d/vinheta/gerar_vinheta.py "MISSÃO 6" "TÍTULO" "8º ANO · 1º BIM. 2027" vinheta.mp4 [video.mp4 final.mp4]` — é colada ANTES do vídeo, então a voz e a legenda do vídeo não mudam.
 
 ### Selo do professor (26/11/2026)

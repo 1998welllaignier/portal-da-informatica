@@ -64,10 +64,11 @@ function chipTexto(s, x, y, tam, k, corOn) {
   g.font = `900 ${tam}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = k > 0 ? corOn : "rgba(52,211,153,.35)"; g.globalAlpha = .18 + .82 * cl(k * 2); g.fillText(espacoLargo(s), 0, 2); g.restore();
 }
 function titulo(t) {
+  const TAM = VN.titulo.length > 20 ? 100 : 124; // título longo (2 linhas): letra um pouco menor, para não encostar na MISSÃO
   // apagado (só o contorno verde) e, por cima, aceso até onde a faísca já passou (recorte em x)
-  g.save(); g.globalAlpha = .28; tituloGrande(VN.titulo, 960, Y_TIT, 124, 1500, "rgba(16,64,52,.95)", "rgba(52,211,153,.6)"); g.restore(); // apagado bem fraquinho: a surpresa é acender
+  g.save(); g.globalAlpha = .28; tituloGrande(VN.titulo, 960, Y_TIT + (TAM < 124 ? 12 : 0), TAM, 1500, "rgba(16,64,52,.95)", "rgba(52,211,153,.6)"); g.restore(); // apagado bem fraquinho: a surpresa é acender
   const xf = xFaisca(t); if (xf < 0) return;
-  g.save(); g.beginPath(); g.rect(0, 0, Math.min(W, xf + 20), H); g.clip(); g.shadowColor = OURO; g.shadowBlur = 34 + 14 * Math.sin(t * 8); tituloGrande(VN.titulo, 960, Y_TIT, 124, 1500); g.restore();
+  g.save(); g.beginPath(); g.rect(0, 0, Math.min(W, xf + 20), H); g.clip(); g.shadowColor = OURO; g.shadowBlur = 34 + 14 * Math.sin(t * 8); tituloGrande(VN.titulo, 960, Y_TIT + (TAM < 124 ? 12 : 0), TAM, 1500); g.restore();
 }
 function nome(t, k) { const fx = seg(t, TRILHAS[3].t0 + TRILHAS[3].dur, TRILHAS[3].t0 + TRILHAS[3].dur + .8); // o brilho passa pelo nome
   g.save(); g.translate(960, 905); g.font = `900 58px ${F}`; const w = g.measureText("Prof. Welington Laignier").width + 120;
