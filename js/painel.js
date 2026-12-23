@@ -758,7 +758,7 @@
       "<b>🗓️ Horários</b>: o dia, o começo e o fim da aula de cada turma (de segunda a sexta), ➕ turma nova e 🗑️ tirar turma. O horário novo vale <b>a partir da data que você escolhe</b>; antes dela, nada muda (Diário e notas continuam iguais). Linha vermelha = horário que bate ou fim antes do começo. ⭐ Voltar ao horário de antes desfaz o último 💾. Os computadores dos alunos pegam o horário novo sozinhos. Tirar turma não apaga alunos, notas nem Diário.",
       "<b>💾 Cópia de segurança</b> (em 📅 Ano letivo): todos os dados do portal em dois arquivos, no seu Drive (🤖 sozinha toda semana) ou baixados no computador.",
       "<b>📅 Ano letivo e aulas</b>: 🗓️ escolhe o <b>bimestre em uso</b> (o que os alunos veem e o que o painel usa; os outros ficam guardados), liga/desliga o ▶️ “tarefas só depois de Iniciar a aula” e começa um ano novo.",
-      "<b>🎨 Tema</b>: decoração do portal por época do ano. Lá dentro, a caixinha <b>📚 Leitura obrigatória</b> liga ou desliga o relógio de 1 min 30 s e o desafio da janela de curiosidades; desmarcada, libera na hora quem está com a janela aberta."]],
+      "<b>🎨 Tema</b>: decoração do portal por época do ano. Lá dentro, a caixinha <b>📚 Leitura obrigatória</b> liga ou desliga o desafio da janela de curiosidades (não tem mais espera de 1 min 30 s); desmarcada, libera na hora quem está com a janela aberta."]],
     importar: ["Colocar as listas de alunos no portal.", [
       "Cole a lista da turma (um nome por linha). Cada aluno ganha um código de 4 números.",
       "Imprima os cartões com os códigos para entregar aos alunos."]],
@@ -1514,7 +1514,7 @@
       <p class="erro" id="tm-e" hidden></p>
       <div class="row-btns"><button type="button" class="btn" id="tm-ok">Salvar</button><button class="btn btn-sec" value="x">Fechar</button></div>
       <details class="pp-tema-reset"><summary>🔄 Refazer a janela do tema para uma turma inteira</summary>
-        <p class="ajuda">Apaga o “já viu” das curiosidades e do desafio do relógio: na próxima entrada com o código, a janela abre de novo para todos da turma escolhida. Pontos e tarefas não mudam. Para um aluno só, use o ⚙️ ao lado do nome dele.</p>
+        <p class="ajuda">Apaga o “já viu” das curiosidades e do desafio: na próxima entrada com o código, a janela abre de novo para todos da turma escolhida. Pontos e tarefas não mudam. Para um aluno só, use o ⚙️ ao lado do nome dele.</p>
         <div class="row-btns"><label>Turma <select id="tm-rt">${turmasDeAula().map(x => `<option value="${x.id}" ${x.id === escolherTurma(null, turmasDeAula()) ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
         <button type="button" class="btn btn-sec" id="tm-reset">🔄 Refazer para esta turma</button></div></details></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => dlg.remove());
@@ -1523,10 +1523,10 @@
       try { await db().collection("config").doc("tema").set({ visual: on }, { merge: true }); if (P.visual) P.visual.aplicar(on); toast(on ? "✨ Visual novo ligado: os alunos veem ao abrir ou recarregar a página." : "↩️ Visual de antes: os alunos veem ao abrir ou recarregar a página."); }
       catch (err) { ev.target.checked = !on; toast("Não foi possível: " + (err.message || err)); } };
     dlg.querySelector("#tm-obr").onchange = async ev => { const obr = ev.target.checked;
-      try { await db().collection("config").doc("tema").set({ leituraLivre: !obr }, { merge: true }); toast(obr ? "📚 Leitura do tema obrigatória de novo (relógio + desafio na primeira entrada)." : "🔓 Leitura do tema liberada: quem está com a janela aberta já pode fechar, e ela não abre mais sozinha."); }
+      try { await db().collection("config").doc("tema").set({ leituraLivre: !obr }, { merge: true }); toast(obr ? "📚 Leitura do tema obrigatória de novo (desafio na primeira entrada)." : "🔓 Leitura do tema liberada: quem está com a janela aberta já pode fechar, e ela não abre mais sozinha."); }
       catch (err) { ev.target.checked = !obr; toast("Não foi possível: " + (err.message || err)); } };
     dlg.querySelector("#tm-reset").onclick = async () => { const tid = dlg.querySelector("#tm-rt").value;
-      if (!await P.confirmar(`Refazer a janela do tema para toda a turma ${nomeTurma(tid)}? Na próxima entrada, cada aluno vê de novo as curiosidades com o relógio e o desafio.`, "Sim, refazer")) return;
+      if (!await P.confirmar(`Refazer a janela do tema para toda a turma ${nomeTurma(tid)}? Na próxima entrada, cada aluno vê de novo as curiosidades e o desafio.`, "Sim, refazer")) return;
       try { const q = await db().collection("progresso").where("turma", "==", tid).get(); const ds = q.docs.filter(d => /_temas$/.test(d.id));
         await Promise.all(ds.map(d => d.ref.delete())); toast(`🔄 Pronto: ${ds.length} aluno(s) do ${nomeTurma(tid)} vão ver a janela do tema de novo ao entrar.`); }
       catch (err) { await P.aviso("Não foi possível refazer: " + (err.message || err)); } };
@@ -2150,7 +2150,7 @@
           <button class="btn btn-sec" type="button" data-x="turma">🔀 Mudar de turma</button>
           ${(P.turma(a.turma) || {}).livre ? `<button class="btn btn-sec" type="button" data-x="serie">🎓 Mudar a série (Agregados) · hoje: ${esc((cat().series.find(y => y.id === a.serie) || { nome: "sem série" }).nome)}</button>` : ""}
           <button class="btn btn-sec" type="button" data-x="outra">🏫 Frequenta a aula de outra turma (sempre)</button>
-          <button class="btn btn-sec" type="button" data-x="temas">🎉 Refazer a janela do tema (curiosidades + desafio do relógio)</button>
+          <button class="btn btn-sec" type="button" data-x="temas">🎉 Refazer a janela do tema (curiosidades + desafio)</button>
           <button class="btn btn-sec" type="button" data-x="teste">${a.teste ? "🧪 Voltar a ser aluno comum" : "🧪 Marcar como aluno de teste (não conta na presença, no diário, nas notas e nos relatórios)"}</button>
           <!-- 🧍 "Deixar montar o avatar de novo" saiu em 01/12/2026 (obsoleto, pergunta do professor): o aluno troca o visual sozinho no lobby (🎨 Trocar meu visual) e menino/menina tem o botão ↔️ Corrigir acima -->
           <button class="btn btn-sec" type="button" data-x="ativo">${a.ativo ? "⛔ Desativar (saiu da escola)" : "✅ Reativar"}</button>
@@ -2189,9 +2189,9 @@
             { const sx = sexoDe(a); if (sx && !sexoProf[a.id]) await db().collection("config").doc("liberar_" + a.turma).set({ sexoProf: { [a.id]: sx.v } }, { merge: true }).catch(() => {}); }   // 👦👧 o menino/menina não se perde ao refazer o avatar
             await db().collection("progresso").doc(a.id + "_avatar").delete(); await P.aviso(`Pronto! ${a.nome.split(" ")[0]} pode sair e entrar de novo com o código: o portal abre a tela de montar o avatar. Os pontos e as tarefas não mudam.`); }
           if (x === "temas") { // 🎉 19/11/2026: o aluno entrou, a janela do tema deu errado e ele ficou sem fazer: apaga o "já viu" para abrir de novo
-            if (!await P.confirmar(`Fazer ${a.nome} ver de novo a janela do tema (as curiosidades com o relógio e o desafio)? Na próxima entrada com o código, ela abre outra vez. Os pontos e as tarefas não mudam.`, "Sim, refazer")) return;
+            if (!await P.confirmar(`Fazer ${a.nome} ver de novo a janela do tema (as curiosidades e o desafio)? Na próxima entrada com o código, ela abre outra vez. Os pontos e as tarefas não mudam.`, "Sim, refazer")) return;
             await db().collection("progresso").doc(a.id + "_temas").delete();
-            await P.aviso(`Pronto! Peça para ${a.nome.split(" ")[0]} clicar em Sair e entrar de novo com o código: a janela do tema abre outra vez, com o relógio e o desafio.`); }
+            await P.aviso(`Pronto! Peça para ${a.nome.split(" ")[0]} clicar em Sair e entrar de novo com o código: a janela do tema abre outra vez, com o desafio.`); }
           if (x === "atipico") { await db().collection("alunos").doc(a.id).update({ atipico: !a.atipico }); }
           if (x === "apoio") { const v = await P.perguntar("Apoios para este aluno na aula (aparecem na Tela da aula, só para você):", a.apoio || ""); if (v === null) return; await db().collection("alunos").doc(a.id).update({ apoio: v.trim() }); }
           if (x === "trilha") {

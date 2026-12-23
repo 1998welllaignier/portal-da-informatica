@@ -270,7 +270,7 @@ body.sp-travado{overflow:hidden}
       /* ---------- desenho ---------- */
       c.innerHTML = `<div class="sp${at.barra === "classica" ? "" : " sp-cartao"}"><div class="sp-guia"><div class="sp-bit" aria-hidden="true">🤖</div><div class="sp-fala"><div class="q"></div><div class="f"></div><div class="r" aria-live="polite"></div><div class="sp-prog"></div></div>
         <div class="sp-bts"><button type="button" class="onde">💡 Mostre onde</button><button type="button" class="sec rec">↺ Recomeçar</button><button type="button" class="sec foco">⛶ Tela cheia</button></div></div>
-        <div class="sp-moldura sp${st.so}"><div class="sp-tela" tabindex="0"></div>${st.status ? "" : `<div class="sp-iniciar"><button type="button">▶ Começar o simulador<small>${!st.demoVisto && at.demo !== false ? "🎬 primeiro um vídeo curtinho · ✋ depois é a sua vez" : "só funciona em tela cheia"}</small></button></div>`}</div></div>`;
+        <div class="sp-moldura sp${st.so}"><div class="sp-tela" tabindex="0"></div>${st.status ? "" : `<div class="sp-iniciar"><button type="button">▶ Começar o simulador<small>${!st.demoVisto && at.demo !== false ? "✋ você já começa · 🎬 “Ver como faz” mostra o passo a passo" : "só funciona em tela cheia"}</small></button></div>`}</div></div>`;
       const G = c.querySelector(".sp-guia"), bit = G.querySelector(".sp-bit"), q = G.querySelector(".q"), fEl = G.querySelector(".f"), rEl = G.querySelector(".r"), prog = G.querySelector(".sp-prog");
       const mold = c.querySelector(".sp-moldura"), tela = c.querySelector(".sp-tela");
       /* ⛶ modo tela cheia (19/11/2026, pedido do professor): enquanto o aluno faz o simulador, ele ocupa a tela inteira,

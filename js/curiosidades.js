@@ -1,5 +1,6 @@
 /* 📚 Curiosidades das datas comemorativas: quando um tema está no ar, cada aluno vê UMA VEZ por período
-   (na primeira aula em que entrar) uma janela com curiosidades da data. O botão de fechar só libera depois de 1 min 30 s.
+   (na primeira aula em que entrar) uma janela com curiosidades da data. 23/12/2026 (pedido do professor): sem a espera de 1 min 30 s;
+   o 🎮 desafio continua obrigatório (o aluno lê e, quando estiver pronto, toca no desafio).
    Fica registrado em progresso/<aluno>_temas (vistos["<tema>-<ano>"]). Depois, o aluno pode reabrir pela faixa (📚 Saiba mais), sem tempo. */
 (function () {
   const P = window.PORTAL = window.PORTAL || {};
@@ -109,10 +110,10 @@
         <div class="cur-grade">${c.itens.map(([ic, t, x, foto, leg], i) => `<article class="cur-card${foto ? " com-foto" : ""}" style="--d:${i * .15}s">${foto ? `<figure class="cur-foto"><img src="${foto}" alt="${esc(leg || t)}" loading="lazy"><figcaption>${esc(leg || "")}</figcaption></figure>` : ""}<span class="cur-ic">${ic}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`).join("")}</div>
         <div class="row-btns cur-bts"><button type="button" class="btn btn-grande" id="cur-ok"></button></div>`;
       document.body.appendChild(d); d.showModal(); d.tabIndex = -1; d.focus(); d.scrollTop = 0; requestAnimationFrame(() => { d.scrollTop = 0; });
-      const b = d.querySelector("#cur-ok"); let r = comTempo ? SEG : 0, iv = null;
+      const b = d.querySelector("#cur-ok"); let r = 0, iv = null; // 23/12/2026: sem relógio (era comTempo ? SEG : 0); o desafio continua
       // 🎮 no primeiro acesso, se o tema tem desafio, a saída é um joguinho sobre os cartões (js/desafios.js)
       let fase = comTempo && P.temDesafio && P.temDesafio(tema) ? "desafio" : "livre";
-      if (fase === "desafio") d.querySelector(".cur-topo").insertAdjacentHTML("beforeend", `<div class="cur-aviso"><b>📖 Leia os cartões com calma.</b> Quando o tempo acabar, vem um <b>🎮 desafio</b> sobre o que está aqui: só quem leu consegue resolver! Venceu o desafio? Aí você entra na tarefa do dia. 🚀</div>`);
+      if (fase === "desafio") d.querySelector(".cur-topo").insertAdjacentHTML("beforeend", `<div class="cur-aviso"><b>📖 Leia os cartões com calma.</b> Quando estiver pronto, toque em <b>🎮 Desafio para entrar</b>: ele é sobre o que está aqui, só quem leu consegue resolver! Venceu o desafio? Aí você entra na tarefa do dia. 🚀</div>`);
       const pinta = () => { b.disabled = r > 0; b.innerHTML = r > 0 ? `⏳ Leia com calma… ${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}` : fase === "desafio" ? "🎮 Desafio para entrar!" : fase === "feito" ? "✔ Entrar na apostila" : "✔ Li e aprendi!"; };
       pinta(); if (r > 0) iv = setInterval(() => { r--; pinta(); if (r <= 0) clearInterval(iv); }, 1000);
       /* 🔓 01/12/2026 (pedido do professor): no 🎨 Tema do painel, "Leitura obrigatória" desligada → a janela aberta agora libera na hora
