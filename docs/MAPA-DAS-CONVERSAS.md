@@ -26,7 +26,7 @@ Motivo: estava uma bagunça. O 🎬 vídeo ficava pronto na nuvem e não chegava
 - **Quem põe na fila:** a 🏭 Produção 2.0, quando o professor anexa o vídeo aprovado (com o texto de postagem da 🎬): grava o MP4 na pasta, acrescenta o bloco no `POSTAR-TODOS.txt` e anota em `docs/VIDEOS-A-POSTAR.md`.
 - **Quando posta:** só quando o professor der o comando ("posta a fila"). A fila pode passar de 10.
 - **Como posta:** o navegador do app Claude **não consegue abrir a janela de arquivos do Windows** (testado em 23/12). Então: o professor faz **um clique** (YouTube Studio → Criar → Enviar vídeos → Selecionar arquivos → pasta `VIDEOS PARA O YOUTUBE` → Ctrl + A → Abrir) e diz "subi"; a 🏭 abre cada rascunho no Studio (navegador do app no PC de casa), preenche tudo pelo `POSTAR-TODOS.txt`, deixa Não listado, liga cada id em `P.videosMissao` e manda os links ao professor numa lista.
-- O YouTube trava depois de uns 10 envios no mesmo dia (28/11/2026): o que faltar sobe no dia seguinte.
+- O YouTube trava pelo limite diário (28/11/2026: ~10; 23/12/2026: 6 passaram). Quando sobrar vídeo, a 🏭 cria uma **pasta nova só com os que faltam** (`Downloads\YOUTUBE - FALTAM SUBIR (N videos)`), para o professor não ter de escolher arquivo por arquivo, cancela no Studio o envio que travou, marca dia e hora da próxima tentativa no placar e passa ao professor o texto do lembrete para o Duet.
 - Depois de postar, a 🏭 avisa quais arquivos já podem ir para a lixeira (nada é apagado sem o OK dele) e a fila recomeça do 01.
 
 ## 🔄 Conversa velha pesou? Abra uma nova (regra do professor, 18/12/2026)
