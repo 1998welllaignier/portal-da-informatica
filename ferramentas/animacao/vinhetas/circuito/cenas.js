@@ -7,11 +7,11 @@ const OURO = "#fbbf24", OURO2 = "255,214,90";
 const Y_TIT = 450, Y_TRI = 615;
 const TRILHAS = [
   // acende de cima para baixo: PORTAL (4) → MISSÃO (1) → título (0, a principal, passa embaixo das letras) → ANO (2) → nome (3)
-  { p: [[-40, 860], [150, 860], [150, Y_TRI], [1790, Y_TRI]], t0: .62, dur: 1.75 },
-  { p: [[-40, 275], [90, 275], [90, 335], [700, 335], [700, 275], [760, 275]], t0: .3, dur: .5 },
-  { p: [[1500, Y_TRI], [1500, 705], [1135, 705]], t0: 2.1, dur: .4 },
-  { p: [[1790, Y_TRI], [1790, 905], [1395, 905]], t0: 2.4, dur: .45 },
-  { p: [[-40, 60], [300, 60], [300, 115], [470, 115]], t0: .04, dur: .45 } ];
+  { p: [[-40, 860], [150, 860], [150, Y_TRI], [1790, Y_TRI]], t0: 1.5, dur: 2.9 },
+  { p: [[-40, 275], [90, 275], [90, 335], [700, 335], [700, 275], [760, 275]], t0: .75, dur: .75 },
+  { p: [[1500, Y_TRI], [1500, 705], [1135, 705]], t0: 4.1, dur: .6 },
+  { p: [[1790, Y_TRI], [1790, 905], [1395, 905]], t0: 4.75, dur: .7 },
+  { p: [[-40, 60], [300, 60], [300, 115], [470, 115]], t0: .05, dur: .7 } ];
 /** as pontas das trilhas encostam na borda de cada etiqueta (a largura muda com o texto de cada vídeo) */
 function pontas() {
   const larg = (s, tam) => { g.font = `900 ${tam}px ${F}`; return g.measureText(espacoLargo(s)).width + tam * 1.3; };
@@ -20,7 +20,7 @@ function pontas() {
   const pm = TRILHAS[1].p; pm[pm.length - 2][0] = pm[pm.length - 1][0] - 60; pm[pm.length - 3][0] = pm[pm.length - 1][0] - 60;
   fim(TRILHAS[2], 960 + larg(VN.serie, 42) / 2 + 2);
   g.font = `900 58px ${F}`; fim(TRILHAS[3], 960 + (g.measureText("Prof. Welington Laignier").width + 120) / 2 + 2); }
-const T_PULSO = 3.15, T_JUNTA = 4.6;
+const T_PULSO = 6.1, T_JUNTA = 8.9; // 10 s (pedido do professor: com calma)
 function compr(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
 function noPonto(p, d) { for (let i = 1; i < p.length; i++) { const s = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d <= s) { const k = d / s; return [lerp(p[i - 1][0], p[i][0], k), lerp(p[i - 1][1], p[i][1], k)]; } d -= s; } return p[p.length - 1]; }
 function avanco(tr, t) { return eio(seg(t, tr.t0, tr.t0 + tr.dur)) * compr(tr.p); }
@@ -79,7 +79,7 @@ CENAS[0] = { chip: "",
   sons() { const s = [[.02, "zum"], [TRILHAS[0].t0, "whoosh"]]; TRILHAS.forEach((tr, i) => { if (i) s.push([tr.t0, "tec"]); s.push([tr.t0 + tr.dur, i === 3 ? "sino" : "ding"]); });
     return s.concat([[T_PULSO, "festa"], [T_JUNTA, "whoosh"]]); },
   draw(t) {
-    const pulso = seg(t, T_PULSO, T_PULSO + 1.1), kj = eio(seg(t, T_JUNTA, FIM)); g.setTransform(1, 0, 0, 1, 0, 0);
+    const pulso = seg(t, T_PULSO, T_PULSO + 1.6), kj = eio(seg(t, T_JUNTA, FIM)); g.setTransform(1, 0, 0, 1, 0, 0);
     pontas(); g.translate(960, 470); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .12 * kj + .1 * (1 - eout(seg(t, 0, 1.1))); /* começa um pouco mais perto e abre (nada parado no início) */ g.scale(z, z); g.translate(-960, -470);
     placa(t, pulso);
     TRILHAS.forEach(tr => trilha(tr, t));

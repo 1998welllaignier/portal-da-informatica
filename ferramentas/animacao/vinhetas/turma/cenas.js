@@ -8,9 +8,9 @@ const LEO = { camisa: "#16a34a", cabelo: "#1c1310", tipo: "curto", pele: "#a86b4
 const RAFA = { camisa: "#7c3aed", cabelo: "#1c1310", tipo: "curto", pele: "#f1c7a0", calca: "#334155" };
 // [personagem, peça, lado de onde vem (-1 esquerda, +1 direita), x final, quando começa a correr]
 // quem entra primeiro vai mais longe (para o meio): ninguém passa por cima de ninguém
-const TURMA = [[LARA, "🖱️", -1, 750, .0], [KAUA, "⌨️", 1, 1170, .2], [DUDA, "🧩", -1, 500, .4], [CAIO, "📱", 1, 1420, .6], [LEO, "📶", -1, 250, .8], [RAFA, "💾", 1, 1670, 1.0]];
-const CHAO = 810, ESC = .56, CORRE = .85;
-const T_JOGA = 2.1, T_CARTAO = 2.3, T_TIT = 2.75, T_PROF = 3.3, T_NOME = 3.8, T_FESTA = 4.05, T_ENTRA = 5.75;
+const TURMA = [[LARA, "🖱️", -1, 750, .0], [KAUA, "⌨️", 1, 1170, .35], [DUDA, "🧩", -1, 500, .7], [CAIO, "📱", 1, 1420, 1.05], [LEO, "📶", -1, 250, 1.4], [RAFA, "💾", 1, 1670, 1.75]];
+const CHAO = 810, ESC = .56, CORRE = 1.1, PASSO_J = .14, VOO = .7; // 10 s (pedido do professor: com calma)
+const T_JOGA = 3.45, T_CARTAO = 3.75, T_TIT = 4.45, T_PROF = 5.4, T_NOME = 6.1, T_FESTA = 6.6, T_ENTRA = 9.4;
 // onde cada peça gruda no cartão (cantos e meio dos lados)
 const VAGA = [[-575, -160], [575, -160], [-640, 30], [640, 30], [-575, 170], [575, 170]];
 const MAOS = [];   // onde estão as mãos de cada um neste quadro (a peça vai entre as mãos)
@@ -39,7 +39,7 @@ function aluno(n, t, soRiscos) {
   const [cfg, , lado, xf, t0] = TURMA[n]; if (t < t0) return; const [x, k] = posAluno(n, t), correndo = k < 1;
   if (soRiscos) { if (correndo) riscosVelocidade(x - lado * 40, CHAO - 60, lado > 0 ? 0 : Math.PI, 1 - k, t); return; } // os riscos vão antes de todos (não passam por cima de ninguém)
   const P = pose(t, [[0, "animada"], [t0 + CORRE, "feliz"]]);
-  if (correndo || t < T_JOGA + n * .07 + .14) { /* braços para cima até a peça sair das mãos */ P.bd = [2.75, .25]; P.be = [2.75, .25]; P.dy = correndo ? -Math.abs(Math.sin(t * 8.5)) * 46 : P.dy; } // sobe e desce a cada passo // braços para cima segurando a peça
+  if (correndo || t < T_JOGA + n * PASSO_J + .14) { /* braços para cima até a peça sair das mãos */ P.bd = [2.75, .25]; P.be = [2.75, .25]; P.dy = correndo ? -Math.abs(Math.sin(t * 8.5)) * 46 : P.dy; } // sobe e desce a cada passo // braços para cima segurando a peça
   P.incl += correndo ? -lado * .1 : 0; P.ox = correndo ? -lado : P.ox;
   sombra(x, CHAO + 92, ESC);
   personagem(cfg, x, CHAO, ESC, P, t, null, { passo: correndo ? Math.sin(t * 17) * 3.4 : 0 }); // pernas abrindo de verdade na corrida
@@ -48,15 +48,15 @@ function aluno(n, t, soRiscos) {
 /** a peça: em cima da cabeça → voa para o cartão → gruda (adesivo) */
 function peca(n, t) {
   const [, e, , , t0] = TURMA[n]; if (t < t0) return;
-  const tj = T_JOGA + n * .07, kv = seg(t, tj, tj + .5), [vx, vy] = VAGA[n];
-  const pos = tt => { const [mx, my] = MAOS[n] || posAluno(n, tt), k2 = eout(seg(tt, tj, tj + .5)); /* sai das mãos rápido e pousa devagar */
+  const tj = T_JOGA + n * PASSO_J, kv = seg(t, tj, tj + VOO), [vx, vy] = VAGA[n];
+  const pos = tt => { const [mx, my] = MAOS[n] || posAluno(n, tt), k2 = eout(seg(tt, tj, tj + VOO)); /* sai das mãos rápido e pousa devagar */
     const x1 = CX + vx, y1 = CY + vy; return [lerp(mx, x1, k2), lerp(my, y1, k2) - Math.sin(k2 * Math.PI) * 220]; }; // arco saindo da mão de quem jogou
-  const z = kv < 1 ? 1 + .25 * Math.sin(kv * Math.PI) : 1 + .3 * Math.sin(Math.PI * seg(t, tj + .5, tj + .75)) * (1 - seg(t, tj + .5, tj + .75));
+  const z = kv < 1 ? 1 + .25 * Math.sin(kv * Math.PI) : 1 + .3 * Math.sin(Math.PI * seg(t, tj + VOO, tj + VOO + .3)) * (1 - seg(t, tj + VOO, tj + VOO + .3));
   ((desenha) => { const [x, y] = pos(t); desenha(x, y); })((x, y) => { if (kv >= 1) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 62 * z, 0, 7); g.fill(); g.stroke(); }
     emo(e, x, y, 78 * z, kv >= 1 ? Math.sin(t * 2 + n) * .08 : kv * 6.28); });
 }
 function cartao(t) {
-  const k = seg(t, T_CARTAO, T_CARTAO + .45); if (k <= 0) return; const z = back(k), fl = Math.sin(t * 1.6) * 6 * seg(t, T_FESTA, T_FESTA + .5);
+  const k = seg(t, T_CARTAO, T_CARTAO + .6); if (k <= 0) return; const z = back(k), fl = Math.sin(t * 1.6) * 6 * seg(t, T_FESTA, T_FESTA + .5);
   g.save(); g.translate(CX, CY + fl); g.scale(z, z); g.rotate(-.012 + Math.sin(t * 1.1) * .006);
   g.fillStyle = "rgba(30,42,74,.25)"; rr(-CW / 2 + 12, -CH / 2 + 16, CW, CH, 44); g.fill();
   g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 9; rr(-CW / 2, -CH / 2, CW, CH, 44); g.fill(); g.stroke();
@@ -83,7 +83,7 @@ function nome(t) {
   txt("Prof. Welington Laignier", 0, 3, 54, 900, YEL); g.restore(); // azul-marinho com letra amarela: destaca do chão amarelo
 }
 CENAS[0] = { chip: "",
-  sons() { const s = []; TURMA.forEach(([, , , , t0], n) => { s.push([t0, "whoosh"]); s.push([t0 + CORRE - .05, "pop"]); s.push([T_JOGA + n * .07, "voa"]); s.push([T_JOGA + n * .07 + .5, "pop"]); });
+  sons() { const s = []; TURMA.forEach(([, , , , t0], n) => { s.push([t0, "whoosh"]); s.push([t0 + CORRE - .05, "pop"]); s.push([T_JOGA + n * PASSO_J, "voa"]); s.push([T_JOGA + n * PASSO_J + VOO, "pop"]); });
     return s.concat([[.3, "pop"], [T_CARTAO, "whoosh"], [T_TIT, "ding"], [T_PROF + .1, "sino"], [T_NOME, "pop"], [T_FESTA, "festa"], [T_ENTRA, "whoosh"]]); },
   draw(t) {
     const kz = ein(seg(t, T_ENTRA, FIM)), z = 1 + 0 * kz; /* sem zoom no fim: a faixa do nome não passa por cima de ninguém */ g.setTransform(1, 0, 0, 1, 0, 0);

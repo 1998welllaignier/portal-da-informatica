@@ -1,1 +1,1 @@
-window.VINHETA = Object.assign({ dur: 6.6 }, window.VINHETA || {}); // duração desta vinheta (s)
+window.VINHETA = Object.assign({ dur: 10 }, window.VINHETA || {}); // duração desta vinheta (s)

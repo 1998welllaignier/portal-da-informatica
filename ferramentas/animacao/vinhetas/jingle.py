@@ -50,24 +50,25 @@ def turma(d):
 def portal(d):
     out = np.zeros(int(SR * (d + 2)))
     # 0–1,3 s: zumbido elétrico e crescendo (a tela ligando)
-    t = tt(1.6); sw = np.sin(2 * np.pi * (55 + 30 * t) * t) * .25 + np.sin(2 * np.pi * 110 * t) * .08
+    t = tt(2.0); sw = np.sin(2 * np.pi * (55 + 30 * t) * t) * .25 + np.sin(2 * np.pi * 110 * t) * .08
     poe(out, 0, sw * np.linspace(0, 1, len(t)) ** 2 * env(len(t), .05, .3))
     # 1,25–2,9 s: órbita = arpejo brilhante rápido sobre um pad
-    for i, m in enumerate([72, 76, 79, 84, 79, 76] * 6):
-        tt0 = 1.25 + i * .085
-        if tt0 < 2.95: poe(out, tt0, tom(m + (i // 6) * 2 % 5, .2, "sino", .14))
-    for m in (60, 64, 67, 71): poe(out, 1.2, tom(m, 2.2, "serra", .02, .6, .5))
+    for i, m in enumerate([72, 76, 79, 84, 79, 76] * 8):
+        tt0 = 1.75 + i * .1
+        if tt0 < 3.1: poe(out, tt0, tom(m + (i // 6) * 2 % 5, .22, "sino", .14))
+    for m in (60, 64, 67, 71): poe(out, 1.7, tom(m, 2.4, "serra", .02, .6, .5))
     # subida até o clarão do logo
-    t = tt(.5); poe(out, 2.85, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, len(t))) / SR) * .15 * np.linspace(0, 1, len(t)))
+    t = tt(.8); poe(out, 3.2, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, len(t))) / SR) * .15 * np.linspace(0, 1, len(t)))
     # 3,35 s: acorde grande (o portal aparece) + bumbo + prato
-    for m in (48, 60, 64, 67, 72, 76): poe(out, 3.35, tom(m, 2.0, "serra" if m < 60 else "sino", .07 if m < 60 else .17, .01, 1.2))
-    poe(out, 3.35, bumbo()); poe(out, 3.35, prato())
+    for m in (48, 60, 64, 67, 72, 76): poe(out, 4.0, tom(m, 2.4, "serra" if m < 60 else "sino", .07 if m < 60 else .17, .01, 1.4))
+    poe(out, 4.0, bumbo()); poe(out, 4.0, prato())
     # 4,25 s em diante: batida leve e melodia curta (o cartão e o professor)
     b = 60 / 120
-    for i in range(int((d - 4.25) / b) + 1):
-        t0 = 4.25 + i * b; poe(out, t0, bumbo() * .6); poe(out, t0 + b / 2, chimbal())
+    for i in range(int((d - 5.6) / b) + 1):
+        t0 = 5.6 + i * b; poe(out, t0, bumbo() * .6); poe(out, t0 + b / 2, chimbal())
         if i % 2 == 1: poe(out, t0, caixa() * .5)
-    for i, m in enumerate([76, 79, 84, 83, 84]): poe(out, 4.55 + i * .25, tom(m, .3, "sino", .2))
+    for i, m in enumerate([76, 79, 84, 83, 84, 0, 79, 84]):
+        if m: poe(out, 5.95 + i * .3, tom(m, .35, "sino", .2))
     for m in (60, 64, 67, 72): poe(out, d - .9, tom(m, 1.0, "sino", .16))
     poe(out, d - .9, prato() * .7)
     return out
@@ -82,13 +83,14 @@ def circuito(d):
         if i % 2 == 1: poe(out, t0, chimbal())
     # arpejo subindo junto com a faísca (0,1–2,1 s): cada nota uma letra acendendo
     esc = [69, 72, 76, 79, 81, 84, 88, 91]
-    for i in range(16): poe(out, .12 + i * .125, tom(esc[i % 8] + 12 * (i // 8), .16, "pluck", .16))
+    for i in range(16): poe(out, 1.9 + i * .16, tom(esc[i % 8] + 12 * (i // 8), .18, "pluck", .16))
+    for i, m in enumerate([81, 76, 72, 69]): poe(out, .05 + i * .2, tom(m, .2, "pluck", .1))  # o PORTAL e a MISSÃO acendendo
     # zaps elétricos nas ramificações
-    for t0 in (.55, 1.78, 2.12, 2.4):
+    for t0 in (.05, .75, 4.1, 4.75):
         z = tt(.12); poe(out, t0, np.sin(2 * np.pi * np.cumsum(np.linspace(2400, 600, len(z))) / SR) * np.exp(-z * 30) * .2)
     # pulso da placa: acorde + prato
-    for m in (57, 64, 69, 72, 76): poe(out, 3.15, tom(m, 1.5, "sino", .15, .01, .9))
-    poe(out, 3.15, prato())
+    for m in (57, 64, 69, 72, 76): poe(out, 6.1, tom(m, 2.0, "sino", .15, .01, 1.2))
+    poe(out, 6.1, prato())
     t = tt(.9); poe(out, d - .95, np.sin(2 * np.pi * np.cumsum(np.linspace(200, 2000, len(t))) / SR) * .12 * np.linspace(0, 1, len(t)))
     return out
 

@@ -3,7 +3,7 @@
    a tela vira o PORTAL DA INFORMÁTICA (letras-janela), a câmera entra na tela e aparece o cartão da missão
    com o professor. 7 s. */
 const CENAS = [];
-const T_LIGA = .7, T_SAI = 1.1, T_VOLTA = 1.6, T_LOGO = 2.42, T_ENTRA = 3.25, T_CARTAO = 3.53, T_PROF = 3.85;
+const T_LIGA = 1.1, T_SAI = 1.75, T_VOLTA = 3.05, T_LOGO = 4.0, T_ENTRA = 5.6, T_CARTAO = 5.95, T_PROF = 6.5; // 10 s (pedido do professor: com calma)
 const MX = 960, MY = 470, MW = 760, MH = 450;   // o monitor
 const ICONES = ["🖱️", "⌨️", "📶", "🧩", "🔒", "☁️", "🤖", "🌐", "💾", "📱"];
 
@@ -83,7 +83,7 @@ CENAS[0] = { chip: "",
     const luz = seg(t, T_LIGA + .2, T_LIGA + .8);
     ceu(t, luz);
     ICONES.forEach((_, i) => icone(i, t, false));   // os de trás
-    monitor(t, seg(t, .05, T_LIGA), seg(t, T_LIGA, T_LIGA + .5), () => {
+    monitor(t, seg(t, .05, T_LIGA), seg(t, T_LIGA, T_LIGA + .7), () => {
       // dentro da tela: grade andando e, depois, o logo
       g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 2; for (let x = MX - MW / 2 + ((t * 40) % 40); x < MX + MW / 2; x += 40) { g.beginPath(); g.moveTo(x, MY - MH / 2); g.lineTo(x, MY + MH / 2); g.stroke(); }
       for (let y = MY - MH / 2 + ((t * 40) % 40); y < MY + MH / 2; y += 40) { g.beginPath(); g.moveTo(MX - MW / 2, y); g.lineTo(MX + MW / 2, y); g.stroke(); }
