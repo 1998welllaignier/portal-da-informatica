@@ -10,7 +10,7 @@ Junto com este arquivo valem: `docs/VIDEOS-A-POSTAR.md` (o que falta subir e o q
 - **O arquivo:** fica numa pasta `SUBIR dd-mm - …` no Downloads do professor (pasta `VER …` = ainda não aprovado).
 - **Nunca** digite senha nem código de verificação: se o Google pedir login, pare e peça ao professor. **Nunca** mexa nas configurações do canal, **nunca** apague vídeo antigo (nem versões anteriores).
 
-- **Em lote:** os vídeos esperam na pasta `Downloads\FILA YOUTUBE` e sobem em lote quando o professor manda ("posta a fila") (regra em `docs/MAPA-DAS-CONVERSAS.md`, "Fila do YouTube").
+- **Em lote:** os vídeos esperam na pasta `Downloads\VIDEOS PARA O YOUTUBE` (só MP4) e sobem quando o professor manda ("posta a fila"). O professor faz o clique de selecionar os arquivos (o navegador do app não abre a janela do Windows); a 🏭 preenche os detalhes. Regra em `docs/MAPA-DAS-CONVERSAS.md`.
 
 ## 1. Visibilidade (regra do professor)
 | Situação | Visibilidade |
