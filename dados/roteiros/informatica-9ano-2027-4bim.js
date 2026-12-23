@@ -41,7 +41,7 @@
         { fala: "Não: o direito de imagem exige autorização. Para menores de idade, dos responsáveis." },
         { acao: "Escreva no quadro: pergunte antes · respeite o não · se for exposto, guarde as provas." }
       ],
-      onde: { pergunta: "Já postaram uma foto de vocês que vocês não queriam?", fechamento: "Pedir para retirar, denunciar e contar a um adulto. Guardar as provas primeiro.", dica: "Lembre que a escola pede autorização de imagem às famílias." },
+      onde: { pergunta: "Já postaram uma foto de vocês que vocês não queriam?", fechamento: "Guardar as provas primeiro. Depois: contar a um adulto, pedir para retirar e denunciar.", dica: "Lembre que a escola pede autorização de imagem às famílias." },
       demonstracao: "No projetor, faça a prática: decida com a turma o que pode publicar.",
       atencao: ["Não use fotos reais de alunos nos exemplos.", "Acolha com cuidado se alguém relatar exposição real; encaminhe à coordenação."],
       perguntas: [{ p: "Foto em lugar público pode?", r: "Depende: a pessoa em destaque precisa autorizar." }, { p: "E print de conversa?", r: "Conversa particular não se publica sem autorização." }],

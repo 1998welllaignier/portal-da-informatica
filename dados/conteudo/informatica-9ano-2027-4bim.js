@@ -286,11 +286,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Como pedir:</strong> “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, <strong>não poste</strong>: você escolhe outra foto ou tira o colega (ou a colega) da imagem."
+     "h": "<strong>Como pedir:</strong> “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, <strong>não poste</strong>: você escolhe outra foto ou tira o colega (ou a colega) da imagem. <strong>Entre colegas</strong>, perguntar a cada um basta para o grupo de amigos; numa <strong>publicação oficial</strong> (site da escola, propaganda, concurso), quem autoriza são os <strong>pais ou responsáveis</strong>."
     },
     {
      "t": "p",
-     "h": "<strong>Se a sua imagem for exposta:</strong> o primeiro passo é guardar as provas. Faça nesta ordem: 1) <strong>não apague as provas</strong> (guarde prints e links); 2) <strong>peça para retirar</strong>; 3) <strong>denuncie</strong> na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado); 4) <strong>conte para um adulto de confiança</strong>."
+     "h": "<strong>Se a sua imagem for exposta:</strong> o primeiro passo é guardar as provas. Faça nesta ordem: 1) <strong>não apague as provas</strong> (guarde prints e links); 2) <strong>conte para um adulto de confiança</strong>; 3) <strong>peça para retirar</strong>; 4) <strong>denuncie</strong> na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado)."
     }
    ],
    "termos": [
@@ -337,7 +337,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
     "Se a pessoa disser não, posso tirar a pessoa da imagem."
    ],
    "resumo": {
-    "texto": "O **direito de imagem** exige **autorização** para publicar foto, vídeo ou voz (para menores, dos **responsáveis**). Pergunte antes; se for não, não poste ou corte. Se a sua imagem for **exposta**: guarde **prints**, peça para retirar, **denuncie** e conte para um adulto.",
+    "texto": "O **direito de imagem** exige **autorização** para publicar foto, vídeo ou voz (para menores, dos **responsáveis**). Pergunte antes; se for não, não poste ou corte. Se a sua imagem for **exposta**: guarde **prints**, conte para um adulto, peça para retirar e **denuncie**.",
     "chaves": [
      "direito de imagem",
      "autorização",
@@ -736,7 +736,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim", {
       [
        "📅 <strong>Cronograma</strong>",
        "Quando fica pronta cada parte?",
-       "Aula 1: plano · Aula 2: produção · Aula 3: apresentação"
+       "Aula 1 (Missão 5): plano e começo da produção · Aula 2 (Missão 6): termina e apresenta"
       ],
       [
        "📚 <strong>Fontes e créditos</strong>",

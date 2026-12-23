@@ -78,8 +78,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     basico: [
       { tipo: "ordenar", titulo: "A minha imagem foi exposta: o que fazer, em ordem?",
         enunciado: "<p>Use o 💡 Para começar.</p>",
-        itens: ["Não apagar as provas (guardar prints e links)", "Pedir para retirar", "Denunciar na plataforma", "Contar para um adulto de confiança"],
-        explicacao: "Provas → pedir para retirar → denunciar → contar para um adulto." },
+        itens: ["Não apagar as provas (guardar prints e links)", "Contar para um adulto de confiança", "Pedir para retirar", "Denunciar na plataforma"],
+        explicacao: "Provas → contar para um adulto → pedir para retirar → denunciar." },
       { tipo: "ligar", titulo: "Cada termo e o seu significado",
         pares: [{ a: "Direito de imagem", b: "Decidir se a sua imagem pode ser publicada" }, { a: "Autorização", b: "A permissão da pessoa" }, { a: "Expor", b: "Mostrar alguém de um jeito que prejudica" }, { a: "Denunciar", b: "Avisar a plataforma" }],
         explicacao: "Direito de imagem, autorização, expor e denunciar." },
@@ -262,8 +262,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         enunciado: "<p>Coloque cada etapa na aula certa, como no exemplo do cronograma.</p>",
         dicas: ["Releia a linha Cronograma da tabela."],
         colunas: ["Etapa", "Aula"],
-        linhas: [["Fazer o plano", { op: ["Aula 1", "Aula 2", "Aula 3"], r: "Aula 1" }], ["Produzir o guia", { op: ["Aula 1", "Aula 2", "Aula 3"], r: "Aula 2" }], ["Apresentar", { op: ["Aula 1", "Aula 2", "Aula 3"], r: "Aula 3" }]],
-        explicacao: "Aula 1: plano · Aula 2: produção · Aula 3: apresentação." }
+        linhas: [["Fazer o plano", { op: ["Aula 1", "Aula 2"], r: "Aula 1" }], ["Começar a produzir o guia", { op: ["Aula 1", "Aula 2"], r: "Aula 1" }], ["Apresentar", { op: ["Aula 1", "Aula 2"], r: "Aula 2" }]],
+        explicacao: "Aula 1 (Missão 5): plano e começo da produção · Aula 2 (Missão 6): termina e apresenta." }
     ],
     vf: [
       { v: true, why: "O guia é para o 6º ano." },
@@ -525,13 +525,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       "Respeito à imagem! 📸", "Ninguém pode publicar a sua foto, o seu vídeo ou a sua voz sem a sua autorização."),
     VIDA(
       ["A foto do Caio já foi postada. Qual é o primeiro passo?", ["Guardar as provas (prints e links)", "Apagar tudo correndo", "Postar outra foto"], "Primeiro, <b>guarde as provas</b>."],
-      ["Depois de guardar as provas, ele…", ["Pede para retirar, denuncia na plataforma e conta para um adulto", "Responde com ofensas", "Fica quieto para sempre"], "<b>Pedir para retirar, denunciar e contar para um adulto</b>."],
+      ["Depois de guardar as provas, ele…", ["Conta para um adulto, pede para retirar e denuncia na plataforma", "Responde com ofensas", "Fica quieto para sempre"], "<b>Contar para um adulto, pedir para retirar e denunciar</b>."],
       ["Um colega da foto da turma disse “não posta”. Você…", ["Escolhe outra foto ou tira o colega da imagem", "Posta assim mesmo", "Posta e marca ele"], "Escolha <b>outra foto</b> ou corte."])
   ];
   mais("m2", "desafio",
     rota("🛡️ Minha imagem foi exposta", "Coloque <b>na ordem</b> o que fazer se a sua imagem for exposta.",
-      [["📸", "Guardar as provas (prints e links)"], ["✋", "Pedir para retirar"], ["🚩", "Denunciar na plataforma"], ["🧑‍🏫", "Contar para um adulto de confiança"]],
-      "Você sabe se proteger! 🛡️", "Guardar provas, pedir para retirar, denunciar e contar para um adulto."));
+      [["📸", "Guardar as provas (prints e links)"], ["🧑‍🏫", "Contar para um adulto de confiança"], ["✋", "Pedir para retirar"], ["🚩", "Denunciar na plataforma"]],
+      "Você sabe se proteger! 🛡️", "Guardar provas, contar para um adulto, pedir para retirar e denunciar."));
   mais("m2", "turbo",
     sin("🙋 Pedindo do jeito certo", "Marque só as atitudes <b>certas</b> antes de postar uma foto com outras pessoas.",
       ["Perguntar: “Posso postar essa foto em que você aparece?”", "Na foto da turma, perguntar se todos concordam", "Se alguém disser não, escolher outra foto"],
@@ -589,7 +589,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     msg("🛠️ Na vida real: qual parte do plano?", "📋 Plano do projeto", [["T", "🎯 Tema"], ["P", "👥 Público"], ["F", "🖼️ Formato"], ["K", "🧩 Tarefas"], ["C", "📅 Cronograma"], ["N", "📚 Fontes e créditos"]],
       "Cada decisão é qual parte do plano?",
       [["Como criar senhas fortes", "T", "Sobre o que é: tema."], ["Alunos do 6º ano", "P", "Para quem: público."], ["Cartaz digital", "F", "Como vai ser: formato."], ["Ana pesquisa, Leo escreve", "K", "Quem faz o quê: tarefas."],
-        ["Aula 1: plano · Aula 2: produção", "C", "Quando: cronograma."], ["Imagem CC BY com crédito", "N", "Fontes e créditos."]],
+        ["Aula 1: plano · Aula 2: apresentação", "C", "Quando: cronograma."], ["Imagem CC BY com crédito", "N", "Fontes e créditos."]],
       "Plano completo! 📋", "Tema, público, formato, tarefas, cronograma e fontes."),
     VIDA(
       ["Dividir o projeto grande em tarefas pequenas, cada uma com um responsável, é…", ["Decompor", "Plagiar", "Desistir"], "É <b>decompor</b>."],
@@ -598,7 +598,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
   ];
   mais("m5", "desafio",
     rota("📅 O cronograma", "Coloque as aulas do cronograma <b>na ordem</b>.",
-      [["1️⃣", "Aula 1: plano"], ["2️⃣", "Aula 2: produção"], ["3️⃣", "Aula 3: apresentação"]],
+      [["1️⃣", "Aula 1: fazer o plano"], ["2️⃣", "Aula 1: começar a produção"], ["3️⃣", "Aula 2: terminar e apresentar"]],
       "Cronograma no lugar! 📅", "Plano, produção e apresentação."));
   mais("m5", "turbo",
     sin("✅ Regras do projeto", "Marque só o que segue as <b>regras do projeto</b>.",

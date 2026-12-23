@@ -105,8 +105,8 @@ O **direito de imagem** garante que **ninguém** pode publicar a sua foto, o seu
 | Vídeo da apresentação da escola, com a autorização das famílias | ✅ Sim |
 | Áudio de um colega, publicado sem ele saber | ❌ Não |
 
-**Como pedir:** “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, **não poste**: você escolhe outra foto ou tira o colega (ou a colega) da imagem.
-**Se a sua imagem for exposta:** o primeiro passo é guardar as provas. Faça nesta ordem: 1) **não apague as provas** (guarde prints e links); 2) **peça para retirar**; 3) **denuncie** na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado); 4) **conte para um adulto de confiança**.
+**Como pedir:** “Posso postar essa foto em que você aparece?”. Foto da turma toda? Pergunto se todos concordam. Se a resposta for não, **não poste**: você escolhe outra foto ou tira o colega (ou a colega) da imagem. **Entre colegas**, perguntar a cada um basta para o grupo de amigos; numa **publicação oficial** (site da escola, propaganda, concurso), quem autoriza são os **pais ou responsáveis**.
+**Se a sua imagem for exposta:** o primeiro passo é guardar as provas. Faça nesta ordem: 1) **não apague as provas** (guarde prints e links); 2) **conte para um adulto de confiança**; 3) **peça para retirar**; 4) **denuncie** na plataforma (denunciar é avisar a plataforma sobre um conteúdo errado).
 ### 📖 O que significa?
 - **Direito de imagem**: direito de decidir se a sua foto, vídeo ou voz podem ser publicados.
 - **Autorização**: a permissão da pessoa (ou dos responsáveis, se for menor de idade).
@@ -129,7 +129,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Print da conversa particular de alguém não pode ser publicado sem autorização.
 5. ( ) Se a pessoa disser não, posso tirar a pessoa da imagem.
 ### 🧠 Resumo da Aula
-O **direito de imagem** exige **autorização** para publicar foto, vídeo ou voz (para menores, dos **responsáveis**). Pergunte antes; se for não, não poste ou corte. Se a sua imagem for **exposta**: guarde **prints**, peça para retirar, **denuncie** e conte para um adulto.
+O **direito de imagem** exige **autorização** para publicar foto, vídeo ou voz (para menores, dos **responsáveis**). Pergunte antes; se for não, não poste ou corte. Se a sua imagem for **exposta**: guarde **prints**, conte para um adulto, peça para retirar e **denuncie**.
 **Palavras-chave:** direito de imagem · autorização · expor · print · denunciar
 
 ## 🔍 Missão 3 – Verdade ou fake?
@@ -253,7 +253,7 @@ O seu **projeto de conclusão** do Ensino Fundamental: um **guia digital para o 
 | 👥 **Público** | Para quem é? | Alunos do 6º ano |
 | 🖼️ **Formato** | Como vai ser? | Apresentação de slides, cartaz digital ou vídeo curto |
 | 🧩 **Tarefas** | Quem faz o quê? | Ana pesquisa, Leo escreve, Bia desenha, Caio apresenta |
-| 📅 **Cronograma** | Quando fica pronta cada parte? | Aula 1: plano · Aula 2: produção · Aula 3: apresentação |
+| 📅 **Cronograma** | Quando fica pronta cada parte? | Aula 1 (Missão 5): plano e começo da produção · Aula 2 (Missão 6): termina e apresenta |
 | 📚 **Fontes e créditos** | De onde veio cada informação e imagem? | Apostila, site oficial, imagem CC BY com crédito |
 
 **Decompor:** um projeto grande fica fácil quando é dividido em **tarefas pequenas**, cada uma com um responsável.
