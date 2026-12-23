@@ -6,7 +6,7 @@ const OURO = "#fbbf24", OURO2 = "255,214,90";
 // trilhas: [pontos], quando a faísca entra, quanto tempo leva
 const Y_TIT = 450, Y_TRI = 615;
 const TRILHAS = [
-  { p: [[-40, 860], [150, 860], [150, Y_TRI], [1790, Y_TRI]], t0: .12, dur: 2.0 },            // a principal: passa embaixo do título
+  { p: [[-40, 860], [150, 860], [150, Y_TRI], [1790, Y_TRI]], t0: .04, dur: 2.05 },            // a principal: passa embaixo do título
   { p: [[150, Y_TRI], [150, 275], [720, 275]], t0: .55, dur: .6 },                          // sobe pela esquerda até a MISSÃO (sem cruzar o título)
   { p: [[1500, Y_TRI], [1500, 705], [1135, 705]], t0: 1.78, dur: .45 },                       // desce até o ANO
   { p: [[1790, Y_TRI], [1790, 905], [1395, 905]], t0: 2.12, dur: .5 },                        // desce até o nome do professor
@@ -70,7 +70,7 @@ CENAS[0] = { chip: "",
     return s.concat([[T_PULSO, "festa"], [T_JUNTA, "whoosh"]]); },
   draw(t) {
     const pulso = seg(t, T_PULSO, T_PULSO + 1.1), kj = eio(seg(t, T_JUNTA, FIM)); g.setTransform(1, 0, 0, 1, 0, 0);
-    g.translate(960, 540); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .25 * kj; g.scale(z, z); g.translate(-960, -540);
+    g.translate(960, 540); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .25 * kj + .1 * (1 - eout(seg(t, 0, 1.1))); // começa um pouco mais perto e abre (nada parado no início) g.scale(z, z); g.translate(-960, -540);
     placa(t, pulso);
     TRILHAS.forEach(tr => trilha(tr, t));
     chipTexto("💻 PORTAL DA INFORMÁTICA", 960, 115, 46, acende(TRILHAS[4], t), "#fde68a");

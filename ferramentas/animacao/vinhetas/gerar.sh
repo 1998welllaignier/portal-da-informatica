@@ -19,7 +19,7 @@ TMP=$(mktemp -d)
 node "$AQUI/sons.cjs" "$PAG/index.html" > "$TMP/sons.json"
 (cd "$MG" && MG_CHROME=${MG_CHROME:-/usr/bin/google-chrome} MG_GPU_ARGS="--no-sandbox" node harness/render.mjs "demos/anim-v/vinhetas/$IDEIA" --noaudio --workers ${WORKERS:-4} --out "$TMP/mudo.mp4" | tail -1)
 python3 "$AQUI/jingle.py" "$IDEIA" "$DUR" "$TMP/sons.json" "$TMP/som.wav"
-ffmpeg -loglevel error -y -i "$TMP/mudo.mp4" -i "$TMP/som.wav" -filter_complex "[1:a]alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100[a]" \
+ffmpeg -loglevel error -y -i "$TMP/mudo.mp4" -i "$TMP/som.wav" -filter_complex "[1:a]alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,alimiter=limit=0.8:level=false[a]" \
   -map 0:v -map "[a]" -c:v libx264 -crf 16 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest "$TMP/vin.mp4"
 if [ -n "$VID" ]; then
   ffmpeg -loglevel error -y -i "$TMP/vin.mp4" -i "$VID" -filter_complex "[0:v]fps=30,setsar=1[v0];[1:v]fps=30,setsar=1[v1];[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][ac];[ac]alimiter=limit=0.84:level=false[a]" \
