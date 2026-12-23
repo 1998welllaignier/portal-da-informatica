@@ -118,7 +118,7 @@ function sala(t, cam) {
   camCamada(cam[0], cam[1], cam[2], t, 1); g.fillStyle = "#a16207"; g.fillRect(-2000, 800, 6000, 1400); g.fillStyle = "#854d0e"; g.fillRect(-2000, 796, 6000, 10);
 }
 /** placa de regra / definição em cartão branco no topo */
-function placa(s, x, y, k, tam, cor, corT) { pilula(s, x, y, k, cor || "#fff", tam || 40, corT || NAVY); }
+function placa(s, x, y, k, cor, tam, corT) { pilula(s, x, y, k, cor || "#fff", tam || 40, corT || NAVY); }
 
 /* ================= cena 0 — ABERTURA ================= */
 CENAS[0] = { chip: "",
@@ -180,14 +180,14 @@ CENAS[3] = { chip: "O AEROPORTO",
   sons() { return [[INI[3] + .05, "voa"], [wt(3, "aeroporto"), "sino"], [wt(3, "dado"), "ding"], [wt(3, "nome"), "pop"], [wt(3, "numero"), "pop"], [wt(3, "foto"), "pop"], [wt(3, "iguais"), "tique"], [wt(3, "cartao"), "carimbo"], [wt(3, "tipo"), "ding"]]; },
   draw(t) {
     const tAe = wt(3, "aeroporto"), tDa = wt(3, "dado"), tIn = wt(3, "informacao"), tNo = wt(3, "nome"), tNu = wt(3, "numero"), tFo = wt(3, "foto"), tIg = wt(3, "iguais"), tPa = wt(3, "passageiro"), tCa = wt(3, "cartao"), tTi = wt(3, "tipo"), tPo = wt(3, "pode");
-    const cam = camAt(t, pullback(INI[3] + .2, 2, [1800, 600, 1.6], [1800, 520, .62], INI[3]).concat([[tPa - .4, 1800, 520, .62], [tPa + .1, 1100, 600, 1.05], [FIMC[3], 1150, 600, 1.08]]));
+    const cam = camAt(t, pullback(INI[3] + .2, 2, [1500, 640, 1.6], [1500, 560, .8], INI[3]).concat([[tPa - .4, 1500, 560, .8], [tPa + .1, 1100, 600, 1.05], [FIMC[3], 1150, 600, 1.08]]));
     aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, seg(t, tAe - .3 + i * .12, tAe + i * .12)));
     const pas = [["Ana", "texto"], ["12", "numero"], ["📷", "imagem"], ["22/06", "data"], ["sim", "logico"]];
-    pas.forEach(([v, tp], i) => { const k = seg(t, [tNo, tNu, tFo, tIg, tIg + .3][i] - .3, [tNo, tNu, tFo, tIg, tIg + .3][i] + .5); if (k <= 0) return; passageiro(lerp(600, 1100 + i * 170, eout(k)), 760, .7, TIPO[tp].cor, v, t, k < 1, i); });
+    pas.forEach(([v, tp], i) => { const k = seg(t, [tNo, tNu, tFo, tIg, tIg + .3][i] - .3, [tNo, tNu, tFo, tIg, tIg + .3][i] + .5); if (k <= 0) return; passageiro(lerp(500, 1000 + i * 170, eout(k)), 760, .8, TIPO[tp].cor, v, t, k < 1, i); });
     tela();
     palavraMascara("DADO", 960, 170, seg(t, tDa - .1, tDa + .5) * (1 - seg(t, tPa - .4, tPa - .1)), 100, "uma informação: nome, número, foto…");
-    cartaoEmbarque(960, 300, .9, "Ana", "texto", seg(t, tCa - .2, tCa + .3) * (1 - seg(t, FIMC[3] - .5, FIMC[3] - .2)), -.03);
+    cartaoEmbarque(960, 420, .9, "Ana", "texto", seg(t, tCa - .2, tCa + .3) * (1 - seg(t, FIMC[3] - .5, FIMC[3] - .2)), -.03);
     palavraMascara("TIPO DE DADO", 960, 120 + 0, seg(t, tTi - .1, tTi + .5) * (1 - seg(t, FIMC[3] - .5, FIMC[3] - .2)), 70, "diz o que o computador pode fazer");
     caua(1780, 900, .4, [[INI[3], "maravilhada"], [tCa - .05, "explicando"]], t);
     lara(140, 900, .4, [[INI[3], "maravilhada"], [tIg - .05, "curiosa"]], t);
