@@ -7,15 +7,15 @@
 const CENAS = [];
 const OURO = "#fbbf24", OURO2 = "255,214,90";
 // ---------- tempos ----------
-const T_MON = 1.45, T_LIGA = 2.35, T_SAI = 3.0, T_VOLTA = 3.95, T_LOGO = 4.45, T_PALCO = 5.0, T_ENTRA = 5.3, T_DENTRO = 5.9;
-const CORRE = .8, T_CARTAO = 6.25, T_TIT = 6.65, T_JOGA = 7.55, PASSO_J = .1, VOO = .55, T_PROF = 7.85, T_NOME = 8.3, T_FESTA = 8.6;
+const T_MON = 1.1, T_LIGA = 1.95, T_SAI = 2.5, T_VOLTA = 3.2, T_LOGO = 3.65, T_PALCO = 5.4, T_ENTRA = 5.45, T_DENTRO = 6.0; // o logo fica cheio de 4,1 a 5,15 s
+const CORRE = .75, T_CARTAO = 6.85, T_TIT = 7.25, T_JOGA = 7.1, PASSO_J = .07, VOO = .55, T_PROF = 7.95, T_NOME = 8.35, T_FESTA = 8.6; // o cartão só desce depois que a turma parou
 // ---------- ATO 1: a placa e as trilhas que desenham o monitor ----------
 const MX = 960, MY = 470, MW = 760, MH = 450;
 const TRILHAS = [
-  { p: [[-40, 180], [260, 180], [260, MY], [MX - MW / 2, MY]], t0: .08, dur: 1.3 },
-  { p: [[1960, 900], [1660, 900], [1660, MY], [MX + MW / 2, MY]], t0: .25, dur: 1.3 },
-  { p: [[700, -40], [700, 130], [MX - 140, 130], [MX - 140, MY - MH / 2]], t0: .45, dur: 1.0 },
-  { p: [[1240, 1120], [1240, 990], [MX + 60, 990], [MX + 60, MY + MH / 2 + 88]], t0: .55, dur: 1.0 } ];
+  { p: [[-40, 180], [260, 180], [260, MY], [MX - MW / 2, MY]], t0: -.45, dur: 1.5 }, /* já começa correndo no quadro 0 */
+  { p: [[1960, 900], [1660, 900], [1660, MY], [MX + MW / 2, MY]], t0: -.3, dur: 1.45 },
+  { p: [[700, -40], [700, 130], [MX - 140, 130], [MX - 140, MY - MH / 2]], t0: .1, dur: .95 },
+  { p: [[1240, 1120], [1240, 990], [MX + 60, 990], [MX + 60, MY + MH / 2 + 88]], t0: .2, dur: .9 } ];
 function compr(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
 function noPonto(p, d) { for (let i = 1; i < p.length; i++) { const s = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d <= s) { const k = d / s; return [lerp(p[i - 1][0], p[i][0], k), lerp(p[i - 1][1], p[i][1], k)]; } d -= s; } return p[p.length - 1]; }
 function caminho(p, ate) { g.beginPath(); g.moveTo(p[0][0], p[0][1]); let d = 0; for (let i = 1; i < p.length; i++) { const s = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d + s >= ate) { const [x, y] = noPonto(p, ate); g.lineTo(x, y); break; } g.lineTo(p[i][0], p[i][1]); d += s; } }
@@ -83,11 +83,11 @@ const DUDA = { camisa: "#ec4899", cabelo: "#1c1310", tipo: "longo", pele: "#8a55
 const LEO = { camisa: "#16a34a", cabelo: "#1c1310", tipo: "curto", pele: "#a86b45", calca: "#1e3a8a" };
 const RAFA = { camisa: "#7c3aed", cabelo: "#1c1310", tipo: "curto", pele: "#f1c7a0", calca: "#334155" };
 // quem entra primeiro vai mais longe (para o meio): ninguém passa por cima de ninguém
-const TURMA = [[LARA, "🖱️", -1, 750, 5.75], [KAUA, "⌨️", 1, 1170, 5.92], [DUDA, "🧩", -1, 500, 6.09], [CAIO, "📱", 1, 1420, 6.26], [LEO, "📶", -1, 250, 6.43], [RAFA, "💾", 1, 1670, 6.6]];
+const TURMA = [[LARA, "🖱️", -1, 750, 5.45], [KAUA, "⌨️", 1, 1170, 5.57], [DUDA, "🧩", -1, 500, 5.69], [CAIO, "📱", 1, 1420, 5.81], [LEO, "📶", -1, 250, 5.93], [RAFA, "💾", 1, 1670, 6.05]];
 const CHAO = 810, ESC = .56;
-const VAGA = [[-575, -160], [575, -160], [-640, 30], [640, 30], [-575, 170], [575, 170]];
+const VAGA = [[-575, 170], [575, 170], [-640, 30], [640, 30], [-575, -160], [575, -160]]; // de baixo para cima, do mesmo lado de quem joga
 const MAOS = [];
-const CX = 960, CY = 312, CW = 1240, CH = 400;
+const CX = 960, CY = 292, CW = 1240, CH = 400;
 function palco(t) {
   const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#60a5fa"); gr.addColorStop(.55, "#bae6fd"); gr.addColorStop(1, "#e0f2fe"); g.fillStyle = gr; g.fillRect(-400, -400, W + 800, H + 800);
   for (let i = 0; i < 14; i++) { const x = (hash(i) * 2400 + t * (30 + hash(i + 3) * 50)) % 2400 - 240, y = 90 + hash(i + 9) * 620 + Math.sin(t * 1.3 + i) * 18, r = 18 + hash(i + 5) * 46;
@@ -115,24 +115,24 @@ function aluno(n, t, soRiscos) {
 function peca(n, t) {
   const [, e, , , t0] = TURMA[n]; if (t < t0) return;
   const tj = T_JOGA + n * PASSO_J, kv = seg(t, tj, tj + VOO), [vx, vy] = VAGA[n];
-  const [mx, my] = MAOS[n] || posAluno(n, t), k2 = eout(kv), x1 = CX + vx, y1 = CY + vy, x = lerp(mx, x1, k2), y = lerp(my, y1, k2) - Math.sin(k2 * Math.PI) * 200; /* arco saindo da mão de quem jogou */
+  const [mx, my] = MAOS[n] || posAluno(n, t), x1 = CX + vx, y1 = CY + vy, x = lerp(mx, x1, eout(kv)), y = lerp(my, y1, ein(kv)); /* anda de lado por baixo do cartão e sobe pela borda: não passa pelo título */
   const z = kv < 1 ? 1 + .25 * Math.sin(kv * Math.PI) : 1 + .3 * Math.sin(Math.PI * seg(t, tj + VOO, tj + VOO + .3)) * (1 - seg(t, tj + VOO, tj + VOO + .3));
   if (kv >= 1) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 62 * z, 0, 7); g.fill(); g.stroke(); }
   emo(e, x, y, 78 * z, kv >= 1 ? Math.sin(t * 2 + n) * .08 : kv * 6.28);
 }
 function cartao(t) {
   const k = seg(t, T_CARTAO, T_CARTAO + .55); if (k <= 0) return; const y = lerp(-320, CY, back(k)), fl = Math.sin(t * 1.6) * 6 * seg(t, T_FESTA, T_FESTA + .5);
-  g.save(); g.translate(CX, y + fl); g.rotate(-.012 + Math.sin(t * 1.1) * .006);
+  const pf = 1 + .05 * Math.sin(Math.PI * seg(t, 9.55, 9.85)); g.save(); g.translate(CX, y + fl); g.scale(pf, pf); g.rotate(-.012 + Math.sin(t * 1.1) * .006); // pulinho na batida final
   g.fillStyle = "rgba(30,42,74,.25)"; rr(-CW / 2 + 12, -CH / 2 + 16, CW, CH, 44); g.fill();
   g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 9; rr(-CW / 2, -CH / 2, CW, CH, 44); g.fill(); g.stroke();
   g.strokeStyle = "#ffd23f"; g.lineWidth = 6; g.setLineDash([22, 16]); g.lineDashOffset = -t * 40; rr(-CW / 2 + 22, -CH / 2 + 22, CW - 44, CH - 44, 30); g.stroke(); g.setLineDash([]);
   pilula(VN.missao, 0, -CH / 2 + 78, seg(t, T_CARTAO + .1, T_CARTAO + .4), NAVY, 44, YEL);
   // título: apagado e a faísca dourada o acende da esquerda para a direita (o circuito de volta, no cartão)
   const kt = seg(t, T_TIT, T_TIT + .8);
-  if (kt > 0) { g.save(); g.globalAlpha = .22 * cl(kt * 6); tituloGrande(VN.titulo, 0, 22, 112, CW - 190, "#cbd5e1", "#94a3b8"); g.restore();
+  if (kt > 0) { g.save(); g.globalAlpha = .1 * cl(kt * 6); tituloGrande(VN.titulo, 0, 22, 112, CW - 190, "#e2e8f0", "#cbd5e1"); g.restore(); /* quase invisível: quem mostra é a faísca */
     const xf = lerp(-CW / 2 + 40, CW / 2 - 40, eio(kt));
     g.save(); g.beginPath(); g.rect(-CW / 2, -CH / 2, xf + CW / 2, CH); g.clip(); g.shadowColor = OURO; g.shadowBlur = 18 * (1 - seg(t, T_TIT + .8, T_TIT + 1.6)); tituloGrande(VN.titulo, 0, 22, 112, CW - 190); g.restore();
-    if (kt < 1) { brilho(xf, 90, 90, 1, t, OURO2); g.fillStyle = "#fff"; g.beginPath(); g.arc(xf, 90, 12, 0, 7); g.fill(); }
+    if (kt < 1) { brilho(xf, 22, 120, 1, t, OURO2); g.fillStyle = "#fff"; g.beginPath(); g.arc(xf, 22, 14, 0, 7); g.fill(); for (let q = 0; q < 6; q++) { const an = hash(q + Math.floor(t * 30)) * 6.28, r = 18 + hash(q + 4 + Math.floor(t * 30)) * 34; g.strokeStyle = "rgba(255,247,214,.8)"; g.lineWidth = 3; g.beginPath(); g.moveTo(xf, 22); g.lineTo(xf + Math.cos(an) * r, 22 + Math.sin(an) * r); g.stroke(); } }
     g.strokeStyle = OURO; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(-CW / 2 + 130, CH / 2 - 92); g.lineTo(Math.min(xf, CW / 2 - 130), CH / 2 - 92); g.stroke(); }
   pilula(VN.serie, 0, CH / 2 - 46, seg(t, T_TIT + .75, T_TIT + 1.05), "#2563eb", 34, "#fff");
   g.restore();
