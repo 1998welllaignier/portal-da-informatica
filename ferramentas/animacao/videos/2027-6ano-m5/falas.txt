@@ -6,7 +6,7 @@ O Cauã coçou a cabeça: o problema não é a conta, é o tipo do dado. Vamos e
 
 Lá dentro, parece um aeroporto. Tudo o que o computador guarda é dado: uma informação, como um nome, um número ou uma foto. Mas os dados não são todos iguais. Cada passageiro tem um cartão de embarque com o seu tipo de dado, e o tipo diz o que o computador pode fazer com ele.
 
-Portão um: texto. São letras, números e símbolos que não servem para conta, como um nome ou Rua das Flores. Com texto, o computador junta, procura letras e põe em ordem alfabética.
+Portão um: texto. São letras, números e símbolos que não servem para conta, como o nome ou Rua das Flores. Com texto, o computador junta, procura letras e põe em ordem alfabética.
 
 Portão dois: número. Doze, três vírgula cinco, cento e cinquenta. Número serve para contar, medir e fazer contas, como somar e tirar a média.
 
