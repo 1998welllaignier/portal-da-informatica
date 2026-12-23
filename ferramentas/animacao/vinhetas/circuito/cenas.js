@@ -6,11 +6,20 @@ const OURO = "#fbbf24", OURO2 = "255,214,90";
 // trilhas: [pontos], quando a faísca entra, quanto tempo leva
 const Y_TIT = 450, Y_TRI = 615;
 const TRILHAS = [
-  { p: [[-40, 860], [150, 860], [150, Y_TRI], [1790, Y_TRI]], t0: .04, dur: 2.05 },            // a principal: passa embaixo do título
-  { p: [[150, Y_TRI], [150, 275], [720, 275]], t0: .55, dur: .6 },                          // sobe pela esquerda até a MISSÃO (sem cruzar o título)
-  { p: [[1500, Y_TRI], [1500, 705], [1135, 705]], t0: 1.78, dur: .45 },                       // desce até o ANO
-  { p: [[1790, Y_TRI], [1790, 905], [1395, 905]], t0: 2.12, dur: .5 },                        // desce até o nome do professor
-  { p: [[150, 275], [150, 115], [470, 115]], t0: 2.4, dur: .45 } ];                         // e acende o PORTAL lá em cima
+  // acende de cima para baixo: PORTAL (4) → MISSÃO (1) → título (0, a principal, passa embaixo das letras) → ANO (2) → nome (3)
+  { p: [[-40, 860], [150, 860], [150, Y_TRI], [1790, Y_TRI]], t0: .62, dur: 1.75 },
+  { p: [[-40, 275], [90, 275], [90, 335], [700, 335], [700, 275], [760, 275]], t0: .3, dur: .5 },
+  { p: [[1500, Y_TRI], [1500, 705], [1135, 705]], t0: 2.1, dur: .4 },
+  { p: [[1790, Y_TRI], [1790, 905], [1395, 905]], t0: 2.4, dur: .45 },
+  { p: [[-40, 60], [300, 60], [300, 115], [470, 115]], t0: .04, dur: .45 } ];
+/** as pontas das trilhas encostam na borda de cada etiqueta (a largura muda com o texto de cada vídeo) */
+function pontas() {
+  const larg = (s, tam) => { g.font = `900 ${tam}px ${F}`; return g.measureText(espacoLargo(s)).width + tam * 1.3; };
+  const fim = (tr, x) => { tr.p[tr.p.length - 1][0] = x; };
+  fim(TRILHAS[4], 960 - larg("💻 PORTAL DA INFORMÁTICA", 46) / 2 - 2); fim(TRILHAS[1], 960 - larg(VN.missao, 50) / 2 - 2);
+  const pm = TRILHAS[1].p; pm[pm.length - 2][0] = pm[pm.length - 1][0] - 60; pm[pm.length - 3][0] = pm[pm.length - 1][0] - 60;
+  fim(TRILHAS[2], 960 + larg(VN.serie, 42) / 2 + 2);
+  g.font = `900 58px ${F}`; fim(TRILHAS[3], 960 + (g.measureText("Prof. Welington Laignier").width + 120) / 2 + 2); }
 const T_PULSO = 3.15, T_JUNTA = 4.6;
 function compr(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
 function noPonto(p, d) { for (let i = 1; i < p.length; i++) { const s = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d <= s) { const k = d / s; return [lerp(p[i - 1][0], p[i][0], k), lerp(p[i - 1][1], p[i][1], k)]; } d -= s; } return p[p.length - 1]; }
@@ -51,11 +60,11 @@ function chipTexto(s, x, y, tam, k, corOn) {
   g.fillStyle = "#0f172a"; g.strokeStyle = k > 0 ? corOn : "rgba(52,211,153,.4)"; g.lineWidth = 6; rr(-w / 2, -h / 2, w, h, 14); g.fill(); g.stroke();
   g.fillStyle = "rgba(148,163,184,.6)"; for (let n = 0; n < Math.floor(w / 40); n++) { g.fillRect(-w / 2 + 20 + n * 40, -h / 2 - 10, 10, 10); g.fillRect(-w / 2 + 20 + n * 40, h / 2, 10, 10); } // perninhas do chip
   if (k > 0) { g.shadowColor = corOn; g.shadowBlur = 30 * k; }
-  g.font = `900 ${tam}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = k > 0 ? corOn : "rgba(52,211,153,.35)"; g.globalAlpha = .35 + .65 * cl(k * 2); g.fillText(espacoLargo(s), 0, 2); g.restore();
+  g.font = `900 ${tam}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = k > 0 ? corOn : "rgba(52,211,153,.35)"; g.globalAlpha = .18 + .82 * cl(k * 2); g.fillText(espacoLargo(s), 0, 2); g.restore();
 }
 function titulo(t) {
   // apagado (só o contorno verde) e, por cima, aceso até onde a faísca já passou (recorte em x)
-  g.save(); g.globalAlpha = .9; tituloGrande(VN.titulo, 960, Y_TIT, 124, 1500, "rgba(16,64,52,.95)", "rgba(52,211,153,.45)"); g.restore();
+  g.save(); g.globalAlpha = .28; tituloGrande(VN.titulo, 960, Y_TIT, 124, 1500, "rgba(16,64,52,.95)", "rgba(52,211,153,.6)"); g.restore(); // apagado bem fraquinho: a surpresa é acender
   const xf = xFaisca(t); if (xf < 0) return;
   g.save(); g.beginPath(); g.rect(0, 0, Math.min(W, xf + 20), H); g.clip(); g.shadowColor = OURO; g.shadowBlur = 34 + 14 * Math.sin(t * 8); tituloGrande(VN.titulo, 960, Y_TIT, 124, 1500); g.restore();
 }
@@ -66,11 +75,11 @@ function nome(t, k) { const fx = seg(t, TRILHAS[3].t0 + TRILHAS[3].dur, TRILHAS[
   if (fx > 0 && fx < 1) { g.save(); rr(-w / 2, -48, w, 96, 48); g.clip(); const x = lerp(-w / 2 - 120, w / 2 + 120, fx); const gs = g.createLinearGradient(x - 80, 0, x + 80, 0); gs.addColorStop(0, "rgba(255,255,255,0)"); gs.addColorStop(.5, "rgba(255,255,255,.75)"); gs.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gs; g.fillRect(-w / 2, -48, w, 96); g.restore(); }
   g.restore(); }
 CENAS[0] = { chip: "",
-  sons() { const s = [[.08, "zum"], [TRILHAS[0].t0, "whoosh"]]; TRILHAS.forEach((tr, i) => { if (i) s.push([tr.t0, "tec"]); s.push([tr.t0 + tr.dur, i === 3 ? "sino" : "ding"]); });
+  sons() { const s = [[.02, "zum"], [TRILHAS[0].t0, "whoosh"]]; TRILHAS.forEach((tr, i) => { if (i) s.push([tr.t0, "tec"]); s.push([tr.t0 + tr.dur, i === 3 ? "sino" : "ding"]); });
     return s.concat([[T_PULSO, "festa"], [T_JUNTA, "whoosh"]]); },
   draw(t) {
     const pulso = seg(t, T_PULSO, T_PULSO + 1.1), kj = eio(seg(t, T_JUNTA, FIM)); g.setTransform(1, 0, 0, 1, 0, 0);
-    g.translate(960, 540); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .25 * kj + .1 * (1 - eout(seg(t, 0, 1.1))); /* começa um pouco mais perto e abre (nada parado no início) */ g.scale(z, z); g.translate(-960, -540);
+    pontas(); g.translate(960, 470); const z = 1 + .12 * Math.sin(Math.PI * pulso) * .3 + .12 * kj + .1 * (1 - eout(seg(t, 0, 1.1))); /* começa um pouco mais perto e abre (nada parado no início) */ g.scale(z, z); g.translate(-960, -470);
     placa(t, pulso);
     TRILHAS.forEach(tr => trilha(tr, t));
     chipTexto("💻 PORTAL DA INFORMÁTICA", 960, 115, 46, acende(TRILHAS[4], t), "#fde68a");
@@ -79,6 +88,6 @@ CENAS[0] = { chip: "",
     chipTexto(VN.serie, 960, 705, 42, acende(TRILHAS[2], t), "#93c5fd");
     nome(t, acende(TRILHAS[3], t));
     // pulso final: anel de luz saindo do centro
-    if (pulso > 0 && pulso < 1) { g.strokeStyle = `rgba(${OURO2},${(1 - pulso) * .7})`; g.lineWidth = 18 * (1 - pulso); g.beginPath(); g.arc(960, 540, pulso * 1400, 0, 7); g.stroke(); }
-    g.setTransform(1, 0, 0, 1, 0, 0); clarao(t, FIM, .5, "#fde68a"); /* "tudo vira luz": clarão dourado curto no fim */
+    if (pulso > 0 && pulso < 1) { g.strokeStyle = `rgba(${OURO2},${(1 - pulso) * .32})`; g.lineWidth = 18 * (1 - pulso); g.beginPath(); g.arc(960, 540, pulso * 1400, 0, 7); g.stroke(); }
+    g.setTransform(1, 0, 0, 1, 0, 0); { const kl = seg(t, FIM - .5, FIM - .1); if (kl > 0) { g.fillStyle = `rgba(253,230,138,${eio(kl)})`; g.fillRect(0, 0, W, H); } } /* "tudo vira luz": chega no dourado cheio e segura os últimos quadros */
   } };

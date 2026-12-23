@@ -3,7 +3,7 @@
    a tela vira o PORTAL DA INFORMÁTICA (letras-janela), a câmera entra na tela e aparece o cartão da missão
    com o professor. 7 s. */
 const CENAS = [];
-const T_LIGA = .7, T_SAI = 1.15, T_VOLTA = 2.2, T_LOGO = 2.65, T_ENTRA = 3.5, T_CARTAO = 3.78, T_PROF = 4.15;
+const T_LIGA = .7, T_SAI = 1.12, T_VOLTA = 1.85, T_LOGO = 2.68, T_ENTRA = 3.5, T_CARTAO = 3.78, T_PROF = 4.1;
 const MX = 960, MY = 470, MW = 760, MH = 450;   // o monitor
 const ICONES = ["🖱️", "⌨️", "📶", "🧩", "🔒", "☁️", "🤖", "🌐", "💾", "📱"];
 
@@ -49,7 +49,7 @@ function logoNaTela(t) { // PORTAL DA INFORMÁTICA com letras-janela (dentro das
   const k = seg(t, T_LOGO, T_LOGO + .5); if (k <= 0) return;
   letraJanela("PORTAL", MX, MY - 60, 150, k, (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#fde047"); gr.addColorStop(1, "#fb923c"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h);
     c2.fillStyle = "rgba(255,255,255,.28)"; for (let i = -2; i < 12; i++) { const x = i * 90 + ((tt * 160) % 90); c2.beginPath(); c2.moveTo(x, 0); c2.lineTo(x + 40, 0); c2.lineTo(x - 20, h); c2.lineTo(x - 60, h); c2.fill(); } }, t); // letras lisas, só um brilho correndo dentro
-  palavraMascara("DA INFORMÁTICA", MX, MY + 95, seg(t, T_LOGO + .2, T_LOGO + .7), 72);
+  { const kd = seg(t, T_LOGO + .2, T_LOGO + .6); if (kd > 0) { g.save(); g.globalAlpha = kd; tituloGrande("DA INFORMÁTICA", MX, MY + 95 + (1 - eout(kd)) * 40, 72, MW - 80); g.restore(); } } // entra inteiro, subindo com fade
 }
 function cartao(t) {
   const k = seg(t, T_CARTAO, T_CARTAO + .5); if (k <= 0) return; const y = lerp(-300, 330, back(k)); // desce com uma sobra só
@@ -64,12 +64,12 @@ function cartao(t) {
   g.restore();
 }
 function profFaixa(t) {
-  const k = seg(t, T_PROF, T_PROF + .5); if (k <= 0) return;
-  // o professor sobe pela direita, acenando, e a faixa com o nome entra pela esquerda
+  const k = seg(t, T_PROF, T_PROF + .6); if (k <= 0) return;
+  // o professor entra pela direita, acenando, e a faixa com o nome entra pela esquerda
   const P = pose(t, [[T_PROF, "animada"], [T_PROF + .9, "feliz"]]); if (t < T_PROF + .9) P.bd = [2.6 + Math.sin(t * 9) * .3, .3];
   brilho(1540, 800, 320, .7 * k, t, "125,211,252");
   g.fillStyle = "rgba(7,13,34,.3)"; g.beginPath(); g.ellipse(1540, 1018, 70 * k, 13 * k, 0, 0, 7); g.fill();
-  personagem(PROF, 1540, lerp(1400, 905, back(k)), .74, P, t, null, { passo: 0 });
+  personagem(PROF, lerp(2150, 1540, eout(k)), 905, .74, P, t, null, { passo: k < 1 ? Math.sin(t * 16) * 3 : 0 }); // entra correndo pela direita, já de corpo inteiro
   const kf = seg(t, T_PROF + .15, T_PROF + .6), x = lerp(-700, 860, back(kf));
   g.save(); g.translate(x, 900); /* a faixa do nome perto do professor */ g.font = `900 56px ${F}`; const w = g.measureText("Prof. Welington Laignier").width + 120;
   g.fillStyle = "rgba(7,13,34,.35)"; rr(-w / 2 + 8, -46 + 10, w, 92, 46); g.fill(); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-w / 2, -46, w, 92, 46); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 0, 3, 56, 900, NAVY); g.restore();
@@ -94,7 +94,7 @@ CENAS[0] = { chip: "",
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (kE > .55) { g.fillStyle = `rgba(37,99,235,${seg(kE, .55, .72)})`; g.fillRect(0, 0, W, H); /* cobre rápido: sem PORTAL fantasma */ // dentro da tela: o fundo azul do portal
       const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#1d4ed8"); gr.addColorStop(1, "#6d28d9"); g.globalAlpha = seg(kE, .55, .72); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-      for (let i = 0; i < 12; i++) { const x = 150 + (hash(i) * 1620 + t * 40 * (1 + hash(i + 2))) % 1620, /* ícones de fundo sempre inteiros na tela */ y = 120 + hash(i + 5) * 840; g.globalAlpha = .18 * seg(kE, .55, 1); emo(ICONES[i % ICONES.length], x, y, 70 + hash(i + 8) * 50, Math.sin(t + i) * .3); } g.globalAlpha = 1; }
+      [[120, 120], [1800, 110], [110, 620], [1810, 560], [600, 1010], [1250, 1020], [330, 840], [1200, 620]].forEach(([x, y], i) => { g.globalAlpha = .16 * seg(kE, .55, 1); emo(ICONES[i % ICONES.length], x + Math.sin(t * .8 + i) * 18, y + Math.cos(t * .7 + i) * 14, 92, Math.sin(t + i) * .2); }); g.globalAlpha = 1; } // ícones de fundo em lugares fixos, longe dos textos
     cartao(t); profFaixa(t);
     // fim: corta na batida (sem clarão)
   } };

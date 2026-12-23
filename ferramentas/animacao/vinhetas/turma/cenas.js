@@ -39,11 +39,11 @@ function aluno(n, t, soRiscos) {
   const [cfg, , lado, xf, t0] = TURMA[n]; if (t < t0) return; const [x, k] = posAluno(n, t), correndo = k < 1;
   if (soRiscos) { if (correndo) riscosVelocidade(x - lado * 40, CHAO - 60, lado > 0 ? 0 : Math.PI, 1 - k, t); return; } // os riscos vão antes de todos (não passam por cima de ninguém)
   const P = pose(t, [[0, "animada"], [t0 + CORRE, "feliz"]]);
-  if (correndo || t < T_JOGA + .15) { P.bd = [2.75, .25]; P.be = [2.75, .25]; P.dy = correndo ? -Math.abs(Math.sin(t * 16)) * 22 : P.dy; } // braços para cima segurando a peça
+  if (correndo || t < T_JOGA + .15) { P.bd = [2.75, .25]; P.be = [2.75, .25]; P.dy = correndo ? -Math.abs(Math.sin(t * 8.5)) * 46 : P.dy; } // sobe e desce a cada passo // braços para cima segurando a peça
   P.incl += correndo ? -lado * .1 : 0; P.ox = correndo ? -lado : P.ox;
   sombra(x, CHAO + 92, ESC);
-  personagem(cfg, x, CHAO, ESC, P, t, null, { passo: correndo ? Math.sin(t * 17) * 2.4 : 0 }); // pernas abrindo de verdade na corrida
-  const [ax, ay] = maoDe(P, 1, x, CHAO, ESC), [bx, by] = maoDe(P, -1, x, CHAO, ESC); MAOS[n] = [(ax + bx) / 2, Math.min(ay, by) - 18];
+  personagem(cfg, x, CHAO, ESC, P, t, null, { passo: correndo ? Math.sin(t * 17) * 3.4 : 0 }); // pernas abrindo de verdade na corrida
+  const [ax, ay] = maoDe(P, 1, x, CHAO, ESC), [bx, by] = maoDe(P, -1, x, CHAO, ESC); MAOS[n] = [(ax + bx) / 2, Math.min(Math.min(ay, by) - 30, CHAO + P.dy * ESC - 255)]; // acima da cabeça, com folga
 }
 /** a peça: em cima da cabeça → voa para o cartão → gruda (adesivo) */
 function peca(n, t) {
@@ -71,7 +71,7 @@ function cartao(t) {
   g.restore();
 }
 function professor(t) {
-  const k = seg(t, T_PROF, T_PROF + .55); if (k <= 0) return; const y = lerp(1250, CHAO, eout(k)); // sobe sem passar do ponto (não cobre o cartão)
+  const k = seg(t, T_PROF, T_PROF + .55); if (k <= 0) return; const y = lerp(1250, CHAO - 170 * (.68 - ESC), eout(k)); // sobe sem passar do ponto; pés na mesma linha das crianças
   const P = pose(t, [[T_PROF, "animada"], [T_FESTA, "feliz"]]); if (t < T_FESTA) { P.bd = [2.6 + Math.sin(t * 9) * .3, .3]; }
   sombra(CX, CHAO + 100, .68 * k); brilho(CX, CHAO - 130, 330, seg(t, T_PROF + .2, T_PROF + .6), t);
   personagem(PROF, CX, y, .68, P, t, null, { passo: 0 });
@@ -86,7 +86,7 @@ CENAS[0] = { chip: "",
   sons() { const s = []; TURMA.forEach(([, , , , t0], n) => { s.push([t0, "whoosh"]); s.push([t0 + CORRE - .05, "pop"]); s.push([T_JOGA + n * .07, "voa"]); s.push([T_JOGA + n * .07 + .5, "pop"]); });
     return s.concat([[.3, "pop"], [T_CARTAO, "whoosh"], [T_TIT, "ding"], [T_PROF + .1, "sino"], [T_NOME, "pop"], [T_FESTA, "festa"], [T_ENTRA, "whoosh"]]); },
   draw(t) {
-    const kz = ein(seg(t, T_ENTRA, FIM)), z = 1 + .5 * kz; g.setTransform(1, 0, 0, 1, 0, 0);
+    const kz = ein(seg(t, T_ENTRA, FIM)), z = 1 + .18 * kz; g.setTransform(1, 0, 0, 1, 0, 0);
     g.translate(CX, CY); g.scale(z, z); g.translate(-CX, -CY + 60 * kz); // no fim, a câmera mergulha no cartão
     fundo(t);
     { // enquanto a turma chega: o nome do portal no alto (depois o cartão da missão toma o lugar)
