@@ -101,6 +101,7 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 
 > 🖥️ **Regra de ouro 5 — Simulador primeiro, computador de verdade só em último caso (definida pelo professor em 20/11/2026)**
 > O que a BNCC pede ou exige de prática no computador é ensinado nos **simuladores ultrarrealistas do portal**, com **correção automática** (o professor não precisa conferir aluno por aluno) e em tela cheia. Tarefa no computador de verdade (sair do portal → checklist → voltar) só existe quando **nenhum simulador consegue fazer o papel**; antes disso, o Claude cria no simulador a função que faltar, com o mesmo realismo do Windows 10/11.
+> **Atualização (23/12/2026, professor): tudo é feito pelo portal.** A tarefa “sair do portal e fazer no computador” (tipo `pc`) é de antes dos simuladores e está **aposentada**: não crie tarefa desse tipo. O que faltar (até editor de vídeo) vira simulador no portal.
 
 
 ## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
@@ -282,6 +283,7 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 
 > 🖥️ **Regra de ouro 5 — Simulador primeiro, computador de verdade só em último caso (definida pelo professor em 20/11/2026)**
 > O que a BNCC pede ou exige de prática no computador é ensinado nos **simuladores ultrarrealistas do portal**, com **correção automática** (o professor não precisa conferir aluno por aluno) e em tela cheia. Tarefa no computador de verdade (sair do portal → checklist → voltar) só existe quando **nenhum simulador consegue fazer o papel**; antes disso, o Claude cria no simulador a função que faltar, com o mesmo realismo do Windows 10/11.
+> **Atualização (23/12/2026, professor): tudo é feito pelo portal.** A tarefa “sair do portal e fazer no computador” (tipo `pc`) é de antes dos simuladores e está **aposentada**: não crie tarefa desse tipo. O que faltar (até editor de vídeo) vira simulador no portal.
 
 
 ## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
