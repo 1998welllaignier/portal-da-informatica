@@ -1,0 +1,33 @@
+# 🗺️ Mapa do vídeo · 7º ano · Missão 5 · Decompor e reaproveitar: a festa que parecia impossível!
+
+**Mundo (uma frase):** o pedido “organizem a festa da turma” chega como uma **Caixa-Montanha** gigante, embrulhada para presente, que ninguém consegue mover; quando a Duda decompõe o problema, a caixa se abre em **quatro caixas menores** que cada grupo carrega; e, no editor, a parte que se repete vira uma **caixinha de música roxa** (o bloco **refrão**) que é montada uma vez só e toca sempre que é chamada.
+
+**Personagens fixos da série (7º):** **Caio** (cabelo curto, herói; aqui cuida da música) e **Duda** (cabelo longo, a da ideia; aqui é quem propõe decompor). A turma aparece como figurantes sem nome (grupos 1 a 4).
+**Arco de emoção:** turma animada → frustrada (a caixa não se mexe) → Duda com a ideia (lâmpada) → aliviados → Caio cansado (copiar e colar) → curioso → maravilhado (mudou num lugar, mudou em todos) → orgulhosos na festa.
+**Regra do jogo (regra 8):** na cena 2, a etiqueta da Caixa-Montanha mostra **4 vagas tracejadas** (as partes da festa); elas se enchem na cena 3 e acendem ✓ uma a uma até a festa pronta (cena 11).
+
+Texto conferido com a fonte (`fontes/informatica-7ano-2027-1bim.md`, Missão 5 inteira: Para começar, O que significa?, Onde eu uso isso?, Resumo e Perguntas rápidas) e com os blocos reais do editor (`js/blocos.js` + `lib/blockly/pt-br.js`: gaveta 🧩 Meus blocos, bloco roxo “para faça algo”, o bloco de chamar com o nome dado, “mostrar na tela”) em **23/12/2026**. Exemplos iguais aos da apostila e das tarefas (festa com decoração, comida, música e brincadeiras para os grupos 1 a 4; refrão “la la la”; o refrão que muda para “oba, oba” num lugar só).
+
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Abertura de Oscar | Pátio da escola; uma caixa de presente cai do céu e cresce até virar montanha, fazendo sombra na turma; **DECOMPOR E REAPROVEITAR** com o laço da caixa dentro das letras; subtítulo amarelo “UM PROBLEMA DO TAMANHO DE UMA MONTANHA!”; faixa “Prof. Welington Laignier” | track matte no título · parallax |
+| 1 | A turma ganhou uma missão… nem se mexeu! | T2 Problema | Personagem atuando | Bilhete “Organizem a festa da turma!”; a Caixa-Montanha pousa; todos empurram juntos, balões de fala sobrepostos; a caixa não anda nem um milímetro; câmera fecha no Caio suado | parallax · som de esforço e de “tum” |
+| 2 | A Duda teve uma ideia… uma de cada vez | T5 Conceito | Personagem → Adesivo | Duda com a lâmpada; a palavra **DECOMPOR** cai; uma tesoura gigante desenha linhas tracejadas na caixa; a etiqueta da caixa mostra 4 vagas tracejadas | mask reveal em DECOMPOR |
+| 3 | A caixa abriu e virou quatro caixas menores… grupo quatro | T5 Classificação | Adesivo | A caixa se desmonta em 4 caixas com ícone e etiqueta: 🎈 decoração (grupo 1), 🍰 comida (grupo 2), 🎵 música (grupo 3), 🎮 brincadeiras (grupo 4); cada uma ocupa a sua vaga | split text nas 4 partes · glow na parte falada |
+| 4 | Cada grupo levou a sua parte… ficando prontas | T5 Conceito | Isométrico 2.5D | Vista de cima do pátio: 4 grupos levam as caixas para 4 cantos; cada canto se arruma (balões, mesa, caixa de som, jogos); a palavra **COLABORAR** | mask reveal em COLABORAR · deslizar |
+| 5 | No programa é igual… Que trabalheira! | T2 Problema (2º) | Blocos do editor redesenhados em código | Match cut: a caixa “música” vira a área branca do editor; Caio empilha verso 1, la la la, la la la, verso 2, la la la, la la la; a pilha cresce e passa da tela; Caio cansado | match cut (1/2) · som de encaixe repetido |
+| 6 | Quando uma parte se repete… fazer tudo outra vez | T5 Conceito | Adesivo | Os la la la repetidos voam e se juntam numa **caixinha de música roxa** com nome; as palavras **BLOCO PRÓPRIO** (= função ou procedimento) e **REAPROVEITAR** | mask reveal em BLOCO PRÓPRIO e REAPROVEITAR |
+| 7 | No editor, abra a gaveta Meus blocos… nasceu | T7 Como fazer no computador | Blocos do editor | A gaveta 🧩 Meus blocos abre; o bloco roxo “para faça algo” sai; o nome muda letra a letra para “refrão”; dois “mostrar na tela la la la” encaixam dentro; o bloco “refrão” aparece na gaveta | glow no bloco falado · encaixe com mola |
+| 8 | Chamar o bloco é usar… a música saiu inteira! | T7 | Blocos do editor | Programa curto: verso 1 · refrão · verso 2 · refrão; ▶ Rodar; a cada “refrão”, uma setinha pula para dentro do bloco roxo e volta; a telinha de saída mostra as 6 linhas | glow em cada chamada · ding no fim · pullback (1/2) |
+| 9 | De repente, a turma mudou a letra… onde ele é chamado! | T12 Surpresa → solução | Blocos do editor + personagem | Bilhete “o refrão agora é oba, oba!”; Caio se assusta (câmera no rosto); ele troca o texto só dentro do bloco roxo; as duas saídas mudam juntas para oba, oba; Caio maravilhado | holofote no bloco roxo · glow nas duas saídas |
+| 10 | Essas são as vantagens… cada colega cria um bloco | T5 Lista | Adesivo | 4 adesivos colam um por fala: ✂️ mais curto · 🛠️ conserta num lugar só · 👀 mais fácil de ler · 👥 dá para dividir o trabalho | split text na lista |
+| 11 | No dia da festa… Missão cumprida! | T14 Vitória (ecoa a cena 1) | Isométrico + personagem feliz | As 4 partes se juntam no pátio; a música toca com o refrão; as 4 vagas da etiqueta acendem ✓; Caio e Duda comemoram, confete | confete · pullback (2/2) · parallax |
+| 12 | Onde eu uso isso?… sem escrever de novo | T15 Onde eu uso | Adesivos do dia a dia | 3 adesivos com mini cena: trabalho em grupo (introdução, pesquisa, cartaz); fábrica de carros (motor, porta, pintura); botão “compartilhar” aparecendo igual em três aplicativos diferentes | wipe na entrada |
+| 13 | Agora é com vocês… | T16 Chamada final | Cartão final | Cartão com “Prof. Welington Laignier” em destaque; Caio e Duda acenando | — |
+
+**Contagem dos efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0. **Câmera:** aproximar (1, 9), afastar (8, 11), passear na tela grande (2, 3, 6, 10), vista de cima deslizando (4, 11), plano assinatura (cena 5: a caixa “música” vira o editor).
+**Termos e onde são explicados:** decompor (2) · colaborar (4) · bloco próprio, função, procedimento (6) · reaproveitar e reutilizar (6) · gaveta Meus blocos e o bloco “para faça algo” (7) · chamar e executar (8) · conserto num lugar só (9) · as 4 vantagens (10).
+**Pronúncia:** só “la la la” (falado, sem cantar) e o nome do bloco “para faça algo”.
+
+**O que eu não tenho certeza (para o professor):**
+1. Na tela, o bloco criado aparece como “para refrão” (é o “para faça algo” com o nome trocado), igual ao portal. A voz diz “bloco roxo para faça algo” porque é o nome que a apostila usa.
