@@ -33,10 +33,10 @@
 
 **C. Para o gabarito do Drive (recado ao 📐):** 7 questões de múltipla escolha mudaram direto em `dados/provas/`.
 
-**D. ⚠️ Decisões do professor (não mudei sozinho):**
-1. **6º 3bim M4 · "parâmetro":** o material chama de parâmetro a variável **nome** definida fora do bloco. Em programação, parâmetro é a entrada do próprio bloco. (a) manter, como ideia simplificada para 11 anos; (b) trocar por "valor que muda"; (c) usar o parâmetro de verdade do editor (refaz as atividades da M4).
-2. **9º 4bim M2 · foto do grupo:** "todos disseram pode postar → ✅ Sim" logo depois de ensinar que, para menor de idade, quem autoriza são os pais. Sugestão: "Entre colegas, pergunte a cada um; para uma publicação oficial (site da escola, concurso), quem autoriza são os pais ou responsáveis."
-3. **9º 4bim M2 · ordem se a imagem for exposta:** hoje é provas → pedir para retirar → denunciar → contar para um adulto. Pôr "conte para um adulto" em 2º?
-4. **9º 4bim M5 · cronograma "Aula 1 plano · Aula 2 produção · Aula 3 apresentação":** o bimestre só tem M5 (planejar) e M6 (apresentar). Ajustar para 2 aulas?
-5. **8º LGPD:** "a lei exige a autorização de um dos pais" (letra do art. 14). A ANPD admite outras bases legais no melhor interesse da criança. Trocar para "em geral, a lei exige"?
-6. **7º 3bim · nomes fora da turma fixa** (julia2014, pedro, Duda como vítima de montagem, Mia): se algum for de aluno real, trocar.
+**D. ✅ Decisões do professor (aprovadas em 23/12/2026: "Pode fazer as alterações que você sugeriu. Eu aprovo"):**
+1. **6º 3bim M4 · "parâmetro":** fica como está (ideia simplificada para 11 anos).
+2. **9º 4bim M2 · foto do grupo:** entrou "Entre colegas, perguntar a cada um basta para o grupo de amigos; numa publicação oficial (site da escola, propaganda, concurso), quem autoriza são os pais ou responsáveis."
+3. **9º 4bim M2 · se a imagem for exposta:** nova ordem: guardar as provas → **contar para um adulto** → pedir para retirar → denunciar (texto, resumo, 3 atividades e roteiro).
+4. **9º 4bim M5 · cronograma:** "Aula 1 (Missão 5): plano e começo da produção · Aula 2 (Missão 6): termina e apresenta" (tabela, atividades do Turbo, Desafio e Na vida real).
+5. **8º LGPD:** "em geral, a lei exige a autorização de um dos pais" (3º e 4º bim).
+6. **7º 3bim · montagem para zombar:** a vítima ficou sem nome ("uma colega"), para não correr o risco de ser o nome de um aluno de verdade. Os outros nomes ficaram.

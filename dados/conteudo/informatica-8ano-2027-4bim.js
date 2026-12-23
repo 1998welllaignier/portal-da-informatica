@@ -320,7 +320,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "Quem fiscaliza a LGPD é a <strong>ANPD</strong> (Agência Nacional de Proteção de Dados). Para dados de <strong>crianças</strong> (menores de 12 anos), a lei exige a autorização de um dos <strong>pais ou responsáveis</strong>."
+     "h": "Quem fiscaliza a LGPD é a <strong>ANPD</strong> (Agência Nacional de Proteção de Dados). Para dados de <strong>crianças</strong> (menores de 12 anos), em geral a lei exige a autorização de um dos <strong>pais ou responsáveis</strong>."
     },
     {
      "t": "p",

@@ -87,7 +87,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       { tipo: "escolha", titulo: "LGPD e ANPD",
         perguntas: [
           { p: "Quem fiscaliza a LGPD?", opcoes: ["A ANPD", "A escola", "O time do bairro"], certo: 0 },
-          { p: "Para usar dados de crianças (menores de 12 anos), a lei exige:", opcoes: ["A autorização de um dos pais ou responsáveis", "Só a vontade da empresa", "Nada"], certo: 0 }],
+          { p: "Para usar dados de crianças (menores de 12 anos), em geral a lei exige:", opcoes: ["A autorização de um dos pais ou responsáveis", "Só a vontade da empresa", "Nada"], certo: 0 }],
         explicacao: "A ANPD fiscaliza; dados de crianças pedem a autorização de um dos pais ou responsáveis." }
     ],
     desafio: [

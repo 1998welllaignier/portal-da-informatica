@@ -115,7 +115,7 @@ Alguns dados pessoais são ainda mais delicados: os **dados sensíveis**. Se for
 | 🗑️ Apagar | Excluir dados que não são mais necessários |
 | ↩️ Retirar o consentimento | Desistir da autorização que deu |
 
-Quem fiscaliza a LGPD é a **ANPD** (Agência Nacional de Proteção de Dados). Para dados de **crianças** (menores de 12 anos), a lei exige a autorização de um dos **pais ou responsáveis**.
+Quem fiscaliza a LGPD é a **ANPD** (Agência Nacional de Proteção de Dados). Para dados de **crianças** (menores de 12 anos), em geral a lei exige a autorização de um dos **pais ou responsáveis**.
 **Um aplicativo pediu um dado sensível de que não precisa?** Você não informa e conversa com um adulto.
 ### 📖 O que significa?
 - **Dado sensível**: dado pessoal mais delicado, como saúde, religião ou biometria.

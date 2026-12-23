@@ -643,12 +643,12 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
       "Jogador gente boa! 💚", "Empatia é se colocar no lugar do outro, também no jogo."));
 
   /* ---------- M6 · cyberbullying ---------- */
-  A.m6.gancho = { html: "<p>🖼️ No grupo da turma, alguém postou uma montagem com a foto da Duda para zombar. Várias pessoas riram e repassaram. A Duda não quis mais ir à escola.</p><p>🤔 Isso é “só brincadeira”? O que cada pessoa do grupo poderia ter feito?</p>" };
+  A.m6.gancho = { html: "<p>🖼️ No grupo da turma, alguém postou uma montagem com a foto de uma colega para zombar. Várias pessoas riram e repassaram. A colega não quis mais ir à escola.</p><p>🤔 Isso é “só brincadeira”? O que cada pessoa do grupo poderia ter feito?</p>" };
   A.m6.aplicar = [
     msg("🛠️ Na vida real: você é o espectador", "👀 Você viu a montagem", [["A", "✅ Ajuda"], ["P", "❌ Piora"]],
-      "Você viu a montagem da Duda no grupo. Cada atitude ajuda ou piora?",
+      "Você viu a montagem da colega no grupo. Cada atitude ajuda ou piora?",
       [["Curtir e repassar a montagem", "P", "Espalha a humilhação."], ["Não curtir nem repassar", "A", "Não alimenta o cyberbullying."],
-        ["Mandar uma mensagem de apoio para a Duda", "A", "Apoiar o colega."], ["Avisar um adulto de confiança", "A", "É o que o espectador pode fazer."], ["Rir no grupo para não ficar de fora", "P", "Também machuca."]],
+        ["Mandar uma mensagem de apoio para a colega", "A", "Apoiar o colega."], ["Avisar um adulto de confiança", "A", "É o que o espectador pode fazer."], ["Rir no grupo para não ficar de fora", "P", "Também machuca."]],
       "Você fez a diferença! 💪", "O espectador não curte nem repassa, apoia o colega e avisa um adulto."),
     VIDA(
       ["O que o <b>alvo</b> deve fazer?", ["Não responder com ofensa, guardar prints, bloquear, denunciar e contar a um adulto", "Responder com mais ofensas", "Apagar a própria conta e não contar a ninguém"], "Guardar <b>prints</b>, bloquear, denunciar e contar a um adulto de confiança."],
