@@ -78,7 +78,9 @@
         onEstado && onEstado({ liga: valeHoje ? x.liga !== false : true, meta: valeHoje ? x.meta || null : null, danca: x.danca || "vitoria", lobby: valeHoje ? x.lobby || null : null, partidas: valeHoje ? x.partidas || {} : {}, grupos: valeHoje ? x.grupos || {} : {}, praca: valeHoje ? x.praca || null : null, hoje: valeHoje });
         const evs = valeHoje ? x.eventos || [] : [];
         // na 1ª leitura, o que já aconteceu antes de eu entrar só é marcado como visto (não pipoca tudo de novo na tela)
-        evs.forEach(e => { if (vistos.has(e.id)) return; vistos.add(e.id); if (!primeira && onEvento) onEvento(e, e.de === eu || e.para === eu); });
+        evs.forEach(e => { if (vistos.has(e.id)) return; vistos.add(e.id); if (!onEvento) return;
+          if (!primeira) onEvento(e, e.de === eu || e.para === eu);
+          else if ((e.ac === "pfim" || e.ac === "gfim") && Date.now() - (e.em || 0) < 5 * 60000) onEvento(e, e.de === eu || e.para === eu, true); });   // 23/12/2026: a partida acabou enquanto o PC recarregava: os pontos ainda entram
         primeira = false;
       }, () => {});
     } catch (e) {}
@@ -89,7 +91,13 @@
   // processa os pedidos novos de todos os alunos e publica os eventos; chamado a cada mudança no progresso da turma
   function carteiro(turmaId) {
     const db = N().app(0).db, ref = db.collection("config").doc("juntos_" + turmaId), refSeg = db.collection("prof").doc("praca_" + turmaId);
-    let estado = null, carregando = null, gravando = Promise.resolve(), relogio = null, vivoPub = 0;
+    let estado = null, carregando = null, gravando = Promise.resolve(), relogio = null, vivoPub = 0, segUlt = "";
+    // 👑 23/12/2026: só UM painel manda (ex.: notebook + PC da sala, os dois na aba Aula). Vale o aberto por último; o outro fica quieto e só volta se o outro parar.
+    const SRV = novoId(), SRV_DESDE = Date.now(); let passivo = false, checadoEm = 0;
+    const checarLider = () => { if (Date.now() - checadoEm < 10000) return; checadoEm = Date.now();
+      ref.get().then(sn => { const x = sn.exists ? sn.data() : {}, o = x.srv || {}, vivoOutro = Date.now() - (x.atualizado || 0) < 90000;
+        if (o.id && o.id !== SRV && o.desde > SRV_DESDE && vivoOutro) { if (!passivo) console.warn("🎮 outro painel assumiu o servidor da turma; este fica quieto"); passivo = true; }
+        else if (passivo && (!vivoOutro || o.id === SRV)) { passivo = false; carregando = null; estado = null; carregar(); } }).catch(() => {}); };
     const PR0 = () => ({ cfg: cfgPraca(null), quem: {}, conv: {}, convEm: {}, espera: {}, rec: {}, pares: {}, vit: {}, jog: {}, esc: {}, gsala: {}, gsalaEm: {}, chaves: {} });
     const novo = (d, x) => ({ dia: d, liga: x.liga !== false, eventos: [], vistos: {}, tocas: {}, ultFig: {}, ultDanca: {}, danca: x.danca || "vitoria", lobby: P.ajustes.lobby(), meta: null, partidas: {}, grupos: {}, pr: PR0() });
     const carregar = () => carregando || (carregando = ref.get().then(sn => {
@@ -104,9 +112,13 @@
     // o que vai para a tela dos alunos: as escolhas secretas do pedra, papel e tesoura NUNCA saem daqui antes de os dois escolherem
     const pracaPub = () => { const r = estado.pr; return { cfg: r.cfg, quem: Object.entries(r.quem).map(([id, q]) => ({ id, n: q.n, av: q.av || null, st: q.st, onde: q.onde })),
       espera: r.espera, gsala: r.gsala, gsalaEm: r.gsalaEm, vit: r.vit, jog: r.jog, vivoEm: P.relogio.agora(), _p: { rec: r.rec, pares: r.pares } }; };
-    const publicar = () => { const e = estado; vivoPub = Date.now(); gravando = gravando.then(() => ref.set({ dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, grupos: e.grupos, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
+    // ⚡ 23/12/2026: no máximo 1 gravação por segundo (antes era 1 por jogada de cada aluno; com 30 alunos o Firebase grátis não aguentava). Vai sempre o estado mais novo.
+    let pubTimer = null, pubProm = null, pubUlt = 0;
+    const publicar = () => { if (passivo) return Promise.resolve(); const falta = 1000 - (Date.now() - pubUlt); if (falta <= 0 && !pubTimer) return publicarJa();
+      if (!pubTimer) pubProm = new Promise(ok => { pubTimer = setTimeout(() => { pubTimer = null; ok(publicarJa()); }, Math.max(0, falta)); }); return pubProm; };
+    const publicarJa = () => { if (passivo || !estado) return Promise.resolve(); const e = estado; vivoPub = pubUlt = Date.now(); gravando = gravando.then(() => ref.set({ srv: { id: SRV, desde: SRV_DESDE }, dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, grupos: e.grupos, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
     const guardarSegredo = () => { const e = {}; Object.values(estado.partidas).concat(Object.values(estado.grupos)).forEach(m => { if (!m.fim && (MJ[m.jogo] || GR[m.jogo]) && estado.pr.esc[m.id]) e[m.id] = estado.pr.esc[m.id]; });
-      const dados = JSON.parse(JSON.stringify({ dia: estado.dia, esc: e })); gravando = gravando.then(() => refSeg.set(dados).catch(err => console.warn("praça segredo", err))); };
+      const dados = JSON.parse(JSON.stringify({ dia: estado.dia, esc: e })), txt = JSON.stringify(dados); if (txt === segUlt || passivo) return; segUlt = txt; gravando = gravando.then(() => refSeg.set(dados).catch(err => console.warn("praça segredo", err))); };
     const evento = ev => { estado.eventos.push(Object.assign({ id: novoId(), em: Date.now() }, ev)); };
 
     /* ---------- 🎲 Praça das Mesas: as mesas (partidas) ---------- */
@@ -126,7 +138,8 @@
       [a, b].forEach(id => { Object.keys(r.espera).forEach(j => { if (r.espera[j] === id) delete r.espera[j]; }); delete r.conv[id]; tirarDasSalas(id); });
       evento({ ac: "pinicio", de: m.a, para: m.b, jogo, nome: m.na, dados: { pid, nb: m.nb } });
       // só as 12 mesas mais novas ficam guardadas (as que já acabaram saem primeiro)
-      const ks = Object.keys(estado.partidas).sort((x, y) => estado.partidas[x].em - estado.partidas[y].em); while (ks.length > 12) { const k = ks.find(z => estado.partidas[z].fim) || ks[0]; delete estado.partidas[k]; ks.splice(ks.indexOf(k), 1); }
+      const ks = Object.keys(estado.partidas).sort((x, y) => estado.partidas[x].em - estado.partidas[y].em); while (ks.length > 12) { const k = ks.find(z => estado.partidas[z].fim); if (!k) break;   // 23/12/2026: partida em andamento nunca é apagada
+        delete estado.partidas[k]; ks.splice(ks.indexOf(k), 1); }
       return m;
     }
     function fecharMesa(m, venc, mot, nivel) {
@@ -195,7 +208,7 @@
     }
     // ⏱️ o relógio do servidor: quem não joga a tempo perde a vez; 3 vezes seguidas = sai da mesa (o colega vence)
     function tick() {
-      if (!estado) return; const agora = Date.now(), agoraS = P.relogio.agora(), r = estado.pr; let mudou = false;
+      checarLider(); if (!estado || passivo) return; const agora = Date.now(), agoraS = P.relogio.agora(), r = estado.pr; let mudou = false;
       Object.values(estado.partidas).forEach(m => { if (m.fim || !m.prazo || agoraS < m.prazo) return; mudou = true;
         if (m.jogo === "ppt") return resolverPpt(m, true);
         if (MJ[m.jogo]) { const x = MJ[m.jogo].tempo && MJ[m.jogo].tempo(m, r.esc[m.id] || (r.esc[m.id] = {}), agoraS, r.cfg); if (x) { const sg = seguir(m, x); if (MJ[m.jogo].segredo && !m.fim) guardarSegredo(); return sg; } }
@@ -230,7 +243,7 @@
       G.novo(g, r.esc[gid] = {}, P.relogio.agora(), r.cfg); g.prazo = P.relogio.agora() + (g.pz || r.cfg.tempo * 1000); if (G.maos) G.maos(g, r.esc[gid], r.chaves);
       estado.grupos[gid] = g; guardarSegredo();
       evento({ ac: "ginicio", de: g.js[0], jogo, nome: g.ns.join(", "), dados: { gid, js: g.js } });
-      const ks = Object.keys(estado.grupos).sort((x, y) => estado.grupos[x].em - estado.grupos[y].em); while (ks.length > 6) { const k = ks.find(z => estado.grupos[z].fim) || ks[0]; delete estado.grupos[k]; ks.splice(ks.indexOf(k), 1); }
+      const ks = Object.keys(estado.grupos).sort((x, y) => estado.grupos[x].em - estado.grupos[y].em); while (ks.length > 6) { const k = ks.find(z => estado.grupos[z].fim); if (!k) break; delete estado.grupos[k]; ks.splice(ks.indexOf(k), 1); }
       return g;
     }
     function fecharGrupo(g, ven, mot) {
@@ -313,7 +326,7 @@
     function lerPresenca(prog, nomes, avs) {
       const r = estado.pr, d = hoje(), q = {};
       prog.forEach(p => { if (p.tipo !== "juntos" || p.dia !== d || !p.praca || !p.praca.st || p.praca.dia !== d) return;
-        if (P.relogio.agora() - (p.praca.em || 0) > 30 * 60000) return;
+        if (P.relogio.agora() - (p.praca.em || 0) > 5 * 60000) return;   // 23/12/2026: o aluno avisa "estou aqui" a cada 2 min; sumiu 5 min = saiu
         q[p.alunoId] = { n: (nomes && nomes[p.alunoId]) || p.nome || "", av: (avs && avs[p.alunoId]) || null, st: p.praca.st === "dnd" ? "dnd" : "livre", onde: p.praca.onde === "jogos" ? "jogos" : "espera" };
         if (typeof p.praca.k === "string" && /^[0-9a-f]{8,40}$/.test(p.praca.k)) r.chaves[p.alunoId] = p.praca.k; });   // 🔐 a chave da mão secreta (nunca vai para o documento dos alunos)
       const antes = JSON.stringify(r.quem); r.quem = q;
@@ -326,7 +339,7 @@
     }
 
     async function processar(prog, nomeDe, avDe) {
-      await carregar(); const d = hoje(); if (estado.dia !== d) { const c = estado.pr.cfg; estado = novo(d, estado); estado.pr.cfg = c; }
+      if (passivo) return; await carregar(); if (passivo || !estado) return; const d = hoje(); if (estado.dia !== d) { const c = estado.pr.cfg; estado = novo(d, estado); estado.pr.cfg = c; }
       let mudou = lerPresenca(prog, nomeDe, avDe);
       prog.forEach(p => {
         if (p.tipo !== "juntos" || p.dia !== d || !Array.isArray(p.fila)) return;
@@ -384,7 +397,7 @@
       Object.keys(estado.pr.gsala).forEach(j => { estado.pr.gsala[j].filter(id => (estado.pr.quem[id] || {}).onde !== "jogos").forEach(tirarDasSalas); }); if (n) await publicar(); }
     const mesas = () => estado ? Object.values(estado.partidas).concat(Object.values(estado.grupos || {})) : [];
     const parar = () => { clearInterval(relogio); relogio = null; };
-    return { processar, ligar, ligada, meta, danca, lobby, praca, encerrar, tirarDaFila, largada, mesas, parar, _tick: tick };
+    return { processar, ligar, ligada, meta, danca, lobby, praca, encerrar, tirarDaFila, largada, mesas, parar, _tick: tick, passivo: () => passivo };
   }
 
   P.juntos = { entrar, carteiro, FIGS, limLobby, limPraca, REL_PONTOS, JOGOS, PONTOS, CFG_PADRAO, cfgPraca, venceuVelha, venceuLig4 };

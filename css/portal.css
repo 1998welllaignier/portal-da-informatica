@@ -4271,3 +4271,6 @@ html.vn .ij-fase[data-k="★"] { order: 9; }
    (faixa da vez, nomes, fim da partida, "Você sabia?", tutorial, jogadores do squad, pódio do projetor). Regra: caixa clara = letra escura. */
 .pr-tela .pr-faixa,.pr-tela .pr-nm,.pr-tela .pr-fim,.pr-tela .pr-sabia,.pr-tela .pr-tut,.pr-tela .pr-guia-fala,.pr-tela .gm-jog,.pr-proj ol li{color:#0f172a}
 .pr-tela .pr-fim h2{color:#0c2a4a}.pr-tela .pr-fim .pr-pts{color:#92400e}
+
+/* ⏸️ 23/12/2026: aviso dentro da partida quando o servidor (painel do professor) para de responder */
+.pr-off{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:30;max-width:min(92%,620px);background:#fef3c7;color:#78350f;border:3px solid #f59e0b;border-radius:16px;padding:12px 18px;font-size:1.05rem;text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}

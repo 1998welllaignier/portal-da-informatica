@@ -44,11 +44,13 @@
     vigia.observe(document.body, { childList: true });
     cheiaOn();
     // 🔌 o servidor (painel do professor) só existe na aula: sem ele, as mesas ficam fechadas
-    const T = J.entrar({ turma: ctx.turma, ids: ctx.ids, nomes: ctx.nomes, onEvento: (e, meu) => { try { evento(e, meu); } catch (x) { console.warn("praça", x); } }, onEstado: x => { st = x; try { pintar(); } catch (e) { console.warn("praça", e); } } });
+    const T = J.entrar({ turma: ctx.turma, ids: ctx.ids, nomes: ctx.nomes, onEvento: (e, meu, velho) => { try { evento(e, meu, velho); } catch (x) { console.warn("praça", x); } }, onEstado: x => { st = x; try { pintar(); } catch (e) { console.warn("praça", e); } } });
     // 🔐 chave secreta desta tela (Mesa grande): só vai no documento do próprio aluno; a mão do dominó chega cifrada com ela
     const chave = (() => { if (!GRP._c) return ""; const k = "praca:chave:" + eu + ":" + P.nuvem.hoje(); let v = ""; try { v = sessionStorage.getItem(k) || ""; } catch (e) {} if (!/^[0-9a-f]{8,40}$/.test(v)) { v = GRP._c.novaChave(); try { sessionStorage.setItem(k, v); } catch (e) {} } return v; })();
     const presenca = () => T.praca(Object.assign({ st: dnd ? "dnd" : "livre", onde: ctx.onde === "jogos" ? "jogos" : "espera" }, chave ? { k: chave } : {}));
     presenca();
+    const ivPres = setInterval(() => { if (vivo) presenca(); }, 120000);   // 23/12/2026: "ainda estou aqui" a cada 2 min (sem isso, o painel tirava o aluno depois de 30 min)
+    const aoFechar = () => fechar(); window.addEventListener("pagehide", aoFechar);   // fechou a aba ou o PC: sai na hora (não vira fantasma na sala)
     const cfg = () => J.cfgPraca(st.praca && st.praca.cfg);
     const servidorOn = () => !!(st.hoje && st.praca && P.relogio.agora() - (st.praca.vivoEm || 0) < 150000);
     const aberta = () => { const c = cfg(); return servidorOn() && st.liga && c.liga && (c.onde === "ambos" || c.onde === ctx.onde); };
@@ -354,20 +356,23 @@
       if (feedGrupo && agora - feedGrupo.em < 8000 && linhas[0] && linhas[0] === feedGrupo.l) { [n1, n2].forEach(n => { if (!feedGrupo.ns.includes(n)) feedGrupo.ns.push(n); }); feedGrupo.em = agora; const ns = feedGrupo.ns;
         feedGrupo.l.html = `🎮 <b>${ns.slice(0, 2).map(esc).join("</b>, <b>")}</b>${ns.length > 2 ? ` e <b>+${ns.length - 2}</b>` : ""} entraram nas salas`; repintarFeed(); return; }
       feed(`🎮 <b>${esc(n1)}</b> e <b>${esc(n2)}</b> entraram numa sala`); feedGrupo = { em: agora, ns: [n1, n2], l: linhas[0] }; }
-    function evento(e, meu) {
+    function evento(e, meu, velho) {
       const jogo = mesaDef(e.jogo), dd = e.dados || {};
+      if (velho) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar && creditar(e.id)) ctx.ganhar(pts, corpo); return; }   // partida que acabou enquanto o PC recarregava
       if (e.ac === "convite" && e.para === eu && jogo) {
         if (ativaDe(eu)) return T.enviar("recusa", { para: e.de, jogo: e.jogo });
         mostrarConvite(e); return; }
       if (e.ac === "recusa" && e.para === eu && jogo) { if (aguardo && aguardo.id === e.de) aguardo = null; feed(`🙂 <b>${esc(e.nome || "O colega")}</b> não pode agora. Tente outro colega!`); pintar(); return; }
       if (e.ac === "ginicio") { if ((dd.js || []).includes(eu)) { aguardo = null; tirarConvite(); } else feed(`🛡️ <b>${esc(e.nome || "")}</b> começaram uma partida ${esc((jogo || {}).da || "")}`); return; }
-      if (e.ac === "gfim") { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".gm-jogs") || corpo); if (dd.res) feed(`🏆 ${esc(dd.res)}!`); return; }
+      if (e.ac === "gfim") { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar && creditar(e.id)) ctx.ganhar(pts, corpo.querySelector(".gm-jogs") || corpo); if (dd.res) feed(`🏆 ${esc(dd.res)}!`); return; }
       if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); } else feedSentou(e.nome || "", dd.nb || ""); return; }
-      if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
+      if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar && creditar(e.id)) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
       if (e.ac === "pfim" && jogo && dd.coop) { if (dd.res) feed(`${dd.nivel === 2 ? "🏆" : "🤝"} <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> ${esc(dd.res)}${dd.nivel === 2 ? "!" : ""}`); return; }   // 🤝 cooperativo: o time aparece junto
       if (e.ac === "pfim" && jogo && dd.mot !== "encerrada" && dd.mot !== "largada") { feed(dd.venc ? `🏆 <b>${esc(e.nome || "")}</b> venceu ${esc(jogo.no)}!` : `🤝 <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> empataram ${esc(jogo.no)}`); return; }
       if (e.ac === "fig" && e.para === eu) balao("dir", e.fig);
     }
+    // 🔒 cada fim de partida dá pontos uma vez só (mesmo se o PC recarregar e o aviso chegar de novo)
+    function creditar(id) { const k = "praca:pts:" + eu + ":" + P.nuvem.hoje(); let l = []; try { l = JSON.parse(localStorage.getItem(k) || "[]"); } catch (x) {} if (l.includes(id)) return false; l = l.concat([id]).slice(-60); try { localStorage.setItem(k, JSON.stringify(l)); } catch (x) {} return true; }
     function tirarConvite() { if (convite) { convite.remove(); convite = null; } }
     function mostrarConvite(e) {
       tirarConvite(); const jg = mesaDef(e.jogo), div = document.createElement("div"), sur = !!(e.dados || {}).sur; div.className = "pr-convite" + (sur ? " surpresa" : "");
@@ -390,9 +395,14 @@
     const bSair = tela.querySelector(".pr-sair");
     bSair.onclick = () => { const m = minhaMesa(), sai = () => { fechar(); if (ctx.sair) ctx.sair(); };
       if (m && !m.fim) return dobro(bSair, "✕ Sair no meio da partida? Toque de novo", sai); sai(); };
+    // ⏸️ 23/12/2026: o relógio da vez passou do fim e nada aconteceu = o servidor (o painel do professor) parou. Avisa dentro da partida, em vez de deixar o relógio parado em 0 s.
+    const ivOff = setInterval(() => { if (!box.isConnected) return clearInterval(ivOff); const gg = minhaGrupo(), m = gg && !gg.fim ? gg : minhaMesa();
+      const off = !!(m && !m.fim && m.prazo && P.relogio.agora() > m.prazo + 10000); let bo = tela.querySelector(".pr-off");
+      if (off && !bo) { bo = document.createElement("div"); bo.className = "pr-off"; bo.setAttribute("role", "status"); bo.innerHTML = "⏸️ <b>O computador do professor parou de responder.</b> Espere um pouquinho: a partida continua quando ele voltar."; tela.appendChild(bo); }
+      else if (!off && bo) bo.remove(); }, 1000);
     pintar();
     function fechar() {
-      if (!vivo) return; vivo = false; clearInterval(iv); try { vigia.disconnect(); } catch (e) {} if (pararBanco) { pararBanco(); pararBanco = null; }
+      if (!vivo) return; vivo = false; clearInterval(iv); clearInterval(ivPres); clearInterval(ivOff); window.removeEventListener("pagehide", aoFechar); try { vigia.disconnect(); } catch (e) {} if (pararBanco) { pararBanco(); pararBanco = null; }
       try { T.enviar("sai", { dados: { o: "praca" } }); T.praca(null); } catch (e) {} try { T.sair(); } catch (e) {} cheiaOff(); tirarConvite();
     }
     return fechar;
