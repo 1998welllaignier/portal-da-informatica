@@ -3,7 +3,7 @@
    a tela vira o PORTAL DA INFORMÁTICA (letras-janela), a câmera entra na tela e aparece o cartão da missão
    com o professor. 7 s. */
 const CENAS = [];
-const T_LIGA = .7, T_SAI = 1.12, T_VOLTA = 1.85, T_LOGO = 2.68, T_ENTRA = 3.5, T_CARTAO = 3.78, T_PROF = 4.1;
+const T_LIGA = .7, T_SAI = 1.1, T_VOLTA = 1.6, T_LOGO = 2.42, T_ENTRA = 3.25, T_CARTAO = 3.53, T_PROF = 3.85;
 const MX = 960, MY = 470, MW = 760, MH = 450;   // o monitor
 const ICONES = ["🖱️", "⌨️", "📶", "🧩", "🔒", "☁️", "🤖", "🌐", "💾", "📱"];
 
@@ -58,7 +58,7 @@ function cartao(t) {
   g.fillStyle = "#fff"; g.strokeStyle = "#1d4ed8"; g.lineWidth = 10; rr(-CW / 2, -CH / 2, CW, CH, 44); g.fill(); g.stroke();
   const gr = g.createLinearGradient(-CW / 2, 0, CW / 2, 0); gr.addColorStop(0, "#2563eb"); gr.addColorStop(1, "#7c3aed"); g.fillStyle = gr; rr(-CW / 2, -CH / 2, CW, 92, [44, 44, 0, 0]); g.fill();
   txt(VN.missao, 0, -CH / 2 + 48, 50, 900, "#fff");
-  const kt = seg(t, T_CARTAO + .1, T_CARTAO + .55);
+  const kt = seg(t, T_CARTAO, T_CARTAO + .4); // o título já vem com o cartão
   if (kt > 0) { g.save(); g.beginPath(); g.rect(-CW / 2 + 20, -CH / 2 + 96, CW - 40, 190); g.clip(); g.translate(0, (1 - EASE.mola(cl(kt * 1.1))) * 180); tituloGrande(VN.titulo, 0, 20, 108, CW - 160); g.restore(); }
   pilula(VN.serie, 0, CH / 2 - 48, seg(t, T_CARTAO + .55, T_CARTAO + .9), "#1d4ed8", 34, "#fff");
   g.restore();
@@ -75,7 +75,7 @@ function profFaixa(t) {
   g.fillStyle = "rgba(7,13,34,.35)"; rr(-w / 2 + 8, -46 + 10, w, 92, 46); g.fill(); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-w / 2, -46, w, 92, 46); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 0, 3, 56, 900, NAVY); g.restore();
 }
 CENAS[0] = { chip: "",
-  sons() { const s = [[.05, "zum"], [T_LIGA, "bip"], [T_LIGA + .25, "ding"], [T_SAI, "whoosh"], [T_SAI + .6, "voa"], [T_VOLTA, "desce"], [T_LOGO, "festa"], [T_ENTRA, "whoosh"], [T_CARTAO, "pop"], [T_CARTAO + .3, "ding"], [T_PROF, "sino"], [T_PROF + .2, "pop"]];
+  sons() { const s = [[.05, "zum"], [T_LIGA, "bip"], [T_LIGA + .25, "ding"], [T_SAI, "whoosh"], [T_SAI + .6, "voa"], [T_VOLTA, "desce"], [T_LOGO - .04, "ding"], [T_LOGO, "festa"], [T_ENTRA, "whoosh"], [T_CARTAO, "pop"], [T_CARTAO + .3, "ding"], [T_PROF, "sino"], [T_PROF + .2, "pop"]];
     ICONES.forEach((_, i) => s.push([T_SAI + i * .05, "toque"])); return s; },
   draw(t) {
     const kE = eio(seg(t, T_ENTRA, T_CARTAO + .1)); // a câmera entra na tela do monitor

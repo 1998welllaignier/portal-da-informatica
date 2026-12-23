@@ -32,6 +32,7 @@ function placa(t, pulso) {
   const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#04261e"); gr.addColorStop(1, "#06182e"); g.fillStyle = gr; g.fillRect(-300, -300, W + 600, H + 600);
   // trilhas finas de fundo (decoração da placa), acendem na onda do pulso
   for (let i = 0; i < 46; i++) { const x0 = hash(i) * W, y0 = hash(i + 50) * H, dx = (hash(i + 7) > .5 ? 1 : -1) * (80 + hash(i + 9) * 260), dy = (hash(i + 3) > .5 ? 1 : -1) * (60 + hash(i + 4) * 200);
+    if (Math.max(y0, y0 + dy) > Y_TIT - 140 && Math.min(y0, y0 + dy) < Y_TIT + 140 && x0 + Math.max(0, dx) > 180 && x0 + Math.min(0, dx) < 1740) continue; // nenhuma trilha fina cruza o título
     const dist = Math.hypot(x0 - 960, y0 - 540), onda = pulso > 0 ? Math.max(0, 1 - Math.abs(dist - pulso * 1400) / 180) : 0;
     g.strokeStyle = onda > 0 ? `rgba(${OURO2},${.25 + .65 * onda})` : "rgba(52,211,153,.13)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + dx, y0); g.lineTo(x0 + dx, y0 + dy); g.stroke();
     g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(x0, y0, 7, 0, 7); g.fill(); g.beginPath(); g.arc(x0 + dx, y0 + dy, 7, 0, 7); g.fill(); }
@@ -70,8 +71,8 @@ function titulo(t) {
 }
 function nome(t, k) { const fx = seg(t, TRILHAS[3].t0 + TRILHAS[3].dur, TRILHAS[3].t0 + TRILHAS[3].dur + .8); // o brilho passa pelo nome
   g.save(); g.translate(960, 905); g.font = `900 58px ${F}`; const w = g.measureText("Prof. Welington Laignier").width + 120;
-  g.fillStyle = k > 0 ? YEL : "#0f172a"; g.strokeStyle = k > 0 ? NAVY : "rgba(52,211,153,.4)"; g.lineWidth = 7; if (k > 0) { g.shadowColor = OURO; g.shadowBlur = 40 * k; } rr(-w / 2, -48, w, 96, 48); g.fill(); g.stroke(); g.shadowBlur = 0;
-  txt("Prof. Welington Laignier", 0, 3, 58, 900, k > 0 ? NAVY : "rgba(52,211,153,.45)");
+  g.fillStyle = k > 0 ? YEL : "#0f172a"; g.strokeStyle = k > 0 ? NAVY : "rgba(52,211,153,.22)"; g.lineWidth = 7; if (k > 0) { g.shadowColor = OURO; g.shadowBlur = 40 * k; } rr(-w / 2, -48, w, 96, 48); g.fill(); g.stroke(); g.shadowBlur = 0;
+  txt("Prof. Welington Laignier", 0, 3, 58, 900, k > 0 ? NAVY : "rgba(52,211,153,.16)"); // apagado tão fraco quanto o resto
   if (fx > 0 && fx < 1) { g.save(); rr(-w / 2, -48, w, 96, 48); g.clip(); const x = lerp(-w / 2 - 120, w / 2 + 120, fx); const gs = g.createLinearGradient(x - 80, 0, x + 80, 0); gs.addColorStop(0, "rgba(255,255,255,0)"); gs.addColorStop(.5, "rgba(255,255,255,.75)"); gs.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gs; g.fillRect(-w / 2, -48, w, 96); g.restore(); }
   g.restore(); }
 CENAS[0] = { chip: "",
