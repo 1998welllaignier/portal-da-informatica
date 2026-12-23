@@ -113,17 +113,17 @@ def napolitano(d):
     t = tt(.9); poe(out, 1.9, (np.sin(2 * np.pi * 110 * t) * .12 + np.sin(2 * np.pi * 55 * t) * .2) * np.linspace(0, 1, len(t)) * env(len(t), .05, .2))
     for m in (60, 64, 67, 71): poe(out, 2.0, tom(m, 1.8, "serra", .02, .5, .5))
     for i, m in enumerate([72, 76, 79, 84, 79, 76] * 3):
-        tt0 = 2.5 + i * .045
-        if tt0 < 3.25: poe(out, tt0, tom(m, .16, "sino", .13))
-    t = tt(.45); poe(out, 3.2, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, len(t))) / SR) * .14 * np.linspace(0, 1, len(t)))
-    for m in (48, 60, 64, 67, 72, 76): poe(out, 3.65, tom(m, 1.8, "serra" if m < 60 else "sino", .07 if m < 60 else .17, .01, 1.2))
-    poe(out, 3.65, bumbo()); poe(out, 3.65, prato() * .8)
-    for i, m in enumerate([76, 79, 84, 79]): poe(out, 4.3 + i * .22, tom(m, .3, "sino", .12))  # brilho enquanto o logo fica na tela
-    t = tt(.6); poe(out, 5.4, np.sin(2 * np.pi * np.cumsum(np.linspace(200, 1800, len(t))) / SR) * .13 * np.linspace(0, 1, len(t)))  # o mergulho na tela
+        tt0 = 2.45 + i * .04
+        if tt0 < 2.98: poe(out, tt0, tom(m, .16, "sino", .13))
+    t = tt(.45); poe(out, 2.95, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, len(t))) / SR) * .14 * np.linspace(0, 1, len(t)))
+    for m in (48, 60, 64, 67, 72, 76): poe(out, 3.4, tom(m, 1.8, "serra" if m < 60 else "sino", .07 if m < 60 else .17, .01, 1.2))
+    poe(out, 3.4, bumbo()); poe(out, 3.4, prato() * .8)
+    for i, m in enumerate([76, 79, 84, 79]): poe(out, 4.05 + i * .22, tom(m, .3, "sino", .12))  # brilho enquanto o logo fica na tela
+    t = tt(.6); poe(out, 5.15, np.sin(2 * np.pi * np.cumsum(np.linspace(200, 1800, len(t))) / SR) * .13 * np.linspace(0, 1, len(t)))  # o mergulho na tela
     # ATO 3 · turma: festa (bumbo, palmas, baixo saltitante e sininho)
     bt = 60 / 128; prog = [[55, 59, 62], [62, 66, 69], [64, 67, 71], [60, 64, 67]]; mel = [79, 81, 83, 86, 83, 81, 79, 74, 76, 79, 81, 79, 83, 81, 79, 0]
-    for i in range(int((d - 6.0) / bt) + 1):
-        t0 = 6.0 + i * bt; ac = prog[(i // 4) % 4]
+    for i in range(int((d - 5.75) / bt) + 1):
+        t0 = 5.75 + i * bt; ac = prog[(i // 4) % 4]
         poe(out, t0, bumbo() * (.9 if i % 2 == 0 else .55))
         if i % 2 == 1: poe(out, t0, palma())
         poe(out, t0 + bt / 2, chimbal())
@@ -132,7 +132,7 @@ def napolitano(d):
             for m in ac: poe(out, t0, tom(m, 4 * bt, "sen", .07, .05, .4))
         m = mel[i % 16]
         if m and i >= 1: poe(out, t0, tom(m, bt * .9, "sino", .22))
-    poe(out, 8.6, prato())
+    poe(out, 8.55, prato())
     for m in (67, 71, 74, 79): poe(out, 9.55, tom(m, .9, "sino", .2))
     poe(out, 9.55, bumbo()); poe(out, 9.55, prato() * .6)  # batida final
     return out

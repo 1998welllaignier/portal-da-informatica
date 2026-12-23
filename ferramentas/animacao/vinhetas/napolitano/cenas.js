@@ -7,8 +7,8 @@
 const CENAS = [];
 const OURO = "#fbbf24", OURO2 = "255,214,90";
 // ---------- tempos ----------
-const T_MON = 1.1, T_LIGA = 1.95, T_SAI = 2.5, T_VOLTA = 3.2, T_LOGO = 3.65, T_PALCO = 5.4, T_ENTRA = 5.45, T_DENTRO = 6.0; // o logo fica cheio de 4,1 a 5,15 s
-const CORRE = .75, T_CARTAO = 6.85, T_TIT = 7.25, T_JOGA = 7.1, PASSO_J = .07, VOO = .55, T_PROF = 7.95, T_NOME = 8.35, T_FESTA = 8.6; // o cartão só desce depois que a turma parou
+const T_MON = 1.1, T_LIGA = 1.95, T_SAI = 2.45, T_VOLTA = 2.95, T_LOGO = 3.4, T_PALCO = 5.15, T_ENTRA = 5.2, T_DENTRO = 5.75; // o logo fica cheio de 3,85 a 4,9 s
+const CORRE = .75, T_CARTAO = 6.6, T_TIT = 6.9, T_JOGA = 7.72, PASSO_J = .06, VOO = .5, T_PROF = 7.9, T_NOME = 8.3, T_FESTA = 8.55; // o cartão só desce depois que a turma parou; as peças só saem depois que a faísca acendeu o título
 // ---------- ATO 1: a placa e as trilhas que desenham o monitor ----------
 const MX = 960, MY = 470, MW = 760, MH = 450;
 const TRILHAS = [
@@ -83,7 +83,7 @@ const DUDA = { camisa: "#ec4899", cabelo: "#1c1310", tipo: "longo", pele: "#8a55
 const LEO = { camisa: "#16a34a", cabelo: "#1c1310", tipo: "curto", pele: "#a86b45", calca: "#1e3a8a" };
 const RAFA = { camisa: "#7c3aed", cabelo: "#1c1310", tipo: "curto", pele: "#f1c7a0", calca: "#334155" };
 // quem entra primeiro vai mais longe (para o meio): ninguém passa por cima de ninguém
-const TURMA = [[LARA, "🖱️", -1, 750, 5.45], [KAUA, "⌨️", 1, 1170, 5.57], [DUDA, "🧩", -1, 500, 5.69], [CAIO, "📱", 1, 1420, 5.81], [LEO, "📶", -1, 250, 5.93], [RAFA, "💾", 1, 1670, 6.05]];
+const TURMA = [[LARA, "🖱️", -1, 750, 5.2], [KAUA, "⌨️", 1, 1170, 5.32], [DUDA, "🧩", -1, 500, 5.44], [CAIO, "📱", 1, 1420, 5.56], [LEO, "📶", -1, 250, 5.68], [RAFA, "💾", 1, 1670, 5.8]];
 const CHAO = 810, ESC = .56;
 const VAGA = [[-575, 170], [575, 170], [-640, 30], [640, 30], [-575, -160], [575, -160]]; // de baixo para cima, do mesmo lado de quem joga
 const MAOS = [];
@@ -110,12 +110,12 @@ function aluno(n, t, soRiscos) {
   P.incl += correndo ? -lado * .1 : 0; P.ox = correndo ? -lado : P.ox;
   sombra(x, CHAO + 92, ESC);
   personagem(cfg, x, CHAO, ESC, P, t, null, { passo: correndo ? Math.sin(t * 17) * 3.4 : 0 });
-  const [ax, ay] = maoDe(P, 1, x, CHAO, ESC), [bx, by] = maoDe(P, -1, x, CHAO, ESC); MAOS[n] = [(ax + bx) / 2, Math.min(Math.min(ay, by) - 30, CHAO + P.dy * ESC - 255)];
+  const [ax, ay] = maoDe(P, 1, x, CHAO, ESC), [bx, by] = maoDe(P, -1, x, CHAO, ESC); MAOS[n] = [(ax + bx) / 2, Math.min(Math.min(ay, by) - 40, CHAO + P.dy * ESC - 280)]; // peça bem acima da cabeça
 }
 function peca(n, t) {
   const [, e, , , t0] = TURMA[n]; if (t < t0) return;
   const tj = T_JOGA + n * PASSO_J, kv = seg(t, tj, tj + VOO), [vx, vy] = VAGA[n];
-  const [mx, my] = MAOS[n] || posAluno(n, t), x1 = CX + vx, y1 = CY + vy, x = lerp(mx, x1, eout(kv)), y = lerp(my, y1, ein(kv)); /* anda de lado por baixo do cartão e sobe pela borda: não passa pelo título */
+  const [mx, my] = MAOS[n] || posAluno(n, t), x1 = CX + vx, y1 = CY + vy, x = lerp(mx, x1, eout(kv)) + Math.sign(vx) * 60 * (1 - seg(kv, .82, 1)), y = lerp(my, y1, ein(kv)); /* anda de lado por baixo do cartão e sobe pela borda: não passa pelo título */
   const z = kv < 1 ? 1 + .25 * Math.sin(kv * Math.PI) : 1 + .3 * Math.sin(Math.PI * seg(t, tj + VOO, tj + VOO + .3)) * (1 - seg(t, tj + VOO, tj + VOO + .3));
   if (kv >= 1) { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 62 * z, 0, 7); g.fill(); g.stroke(); }
   emo(e, x, y, 78 * z, kv >= 1 ? Math.sin(t * 2 + n) * .08 : kv * 6.28);
