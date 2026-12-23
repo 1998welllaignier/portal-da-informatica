@@ -1,0 +1,107 @@
+"""🎵 Música própria de cada vinheta nova (sintetizada aqui mesmo, sem arquivos de terceiros) + os efeitos da página.
+uso: python3 jingle.py <turma|portal|circuito> <duração> sons.json saida.wav
+Cada vinheta tem a sua cara: turma = festa alegre (palmas, baixo saltitante, sininho); portal = abertura de
+programa (crescendo, brilho e um acorde grande quando a tela vira o portal); circuito = eletrônica com pulso e
+arpejo subindo, como a faísca correndo."""
+import json, sys, os, numpy as np
+from scipy.io import wavfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from audio import SR, tt, env, lp, bp, nota, ruido, fx  # os mesmos efeitos dos vídeos
+
+def tom(m, d, forma="sen", vol=.3, a=.005, r=.15):
+    t = tt(d); f = nota(m)
+    if forma == "sen": y = np.sin(2 * np.pi * f * t)
+    elif forma == "quad": y = np.sign(np.sin(2 * np.pi * f * t)) * .6
+    elif forma == "serra": y = 2 * (t * f % 1) - 1
+    elif forma == "sino": y = (np.sin(2 * np.pi * f * t) + .4 * np.sin(2 * np.pi * f * 2.01 * t) + .2 * np.sin(2 * np.pi * f * 3.98 * t)) * np.exp(-t * 4)
+    elif forma == "pluck": y = (2 * (t * f % 1) - 1) * np.exp(-t * 9)
+    return y * env(len(t), a, min(r, d * .9)) * vol
+def poe(out, t0, x):
+    s = int(t0 * SR); e = min(len(out), s + len(x))
+    if e > s: out[s:e] += x[:e - s]
+def bumbo(): t = tt(.35); return np.sin(2 * np.pi * (50 + 120 * np.exp(-t * 30)) * t) * np.exp(-t * 9) * .9
+def caixa(): n = ruido(.2); return (bp(n, 1200, 7000) * .6 + np.sin(2 * np.pi * 190 * tt(.2)) * .4) * np.exp(-tt(.2) * 22) * .6
+def palma(): n = ruido(.18); return bp(n, 900, 4500) * (np.exp(-tt(.18) * 40) + .5 * np.exp(-np.maximum(0, tt(.18) - .012) * 40) * (tt(.18) > .012)) * .7
+def chimbal(): n = ruido(.06); return bp(n, 7000, 14000) * np.exp(-tt(.06) * 70) * .35
+def prato(): n = ruido(1.6); return bp(n, 3000, 15000) * np.exp(-tt(1.6) * 2.4) * .45
+
+def turma(d):
+    out = np.zeros(int(SR * (d + 2))); bpm = 128; b = 60 / bpm
+    # I–V–vi–IV em Sol, com baixo saltitante, palmas no 2 e 4, sininho na melodia
+    prog = [[55, 59, 62], [62, 66, 69], [64, 67, 71], [60, 64, 67]]
+    mel = [79, 81, 83, 86, 83, 81, 79, 74, 76, 79, 81, 79, 83, 81, 79, 0]
+    nbeats = int(d / b) + 1
+    for i in range(nbeats):
+        t0 = i * b; ac = prog[(i // 4) % 4]
+        poe(out, t0, bumbo() * (.9 if i % 2 == 0 else .55))
+        if i % 2 == 1: poe(out, t0, palma())
+        poe(out, t0 + b / 2, chimbal())
+        poe(out, t0, tom(ac[0] - 12, b * .45, "pluck", .5)); poe(out, t0 + b / 2, tom(ac[0], b * .4, "pluck", .3))
+        if i % 4 == 0:
+            for m in ac: poe(out, t0, tom(m, 4 * b, "sen", .07, .05, .4))
+        m = mel[i % 16]
+        if m and i >= 2: poe(out, t0, tom(m, b * .9, "sino", .22))
+    # final: acorde grande e prato quando a câmera mergulha no cartão
+    tf = d - .9
+    poe(out, tf, prato())
+    for m in (67, 71, 74, 79): poe(out, tf, tom(m, 1.2, "sino", .2))
+    return out
+
+def portal(d):
+    out = np.zeros(int(SR * (d + 2)))
+    # 0–1,3 s: zumbido elétrico e crescendo (a tela ligando)
+    t = tt(1.6); sw = np.sin(2 * np.pi * (55 + 30 * t) * t) * .25 + np.sin(2 * np.pi * 110 * t) * .08
+    poe(out, 0, sw * np.linspace(0, 1, len(t)) ** 2 * env(len(t), .05, .3))
+    # 1,25–2,9 s: órbita = arpejo brilhante rápido sobre um pad
+    for i, m in enumerate([72, 76, 79, 84, 79, 76] * 6):
+        tt0 = 1.25 + i * .085
+        if tt0 < 2.95: poe(out, tt0, tom(m + (i // 6) * 2 % 5, .2, "sino", .14))
+    for m in (60, 64, 67, 71): poe(out, 1.2, tom(m, 2.2, "serra", .02, .6, .5))
+    # subida até o clarão do logo
+    t = tt(.5); poe(out, 2.85, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 1400, len(t))) / SR) * .15 * np.linspace(0, 1, len(t)))
+    # 3,35 s: acorde grande (o portal aparece) + bumbo + prato
+    for m in (48, 60, 64, 67, 72, 76): poe(out, 3.35, tom(m, 2.0, "serra" if m < 60 else "sino", .07 if m < 60 else .17, .01, 1.2))
+    poe(out, 3.35, bumbo()); poe(out, 3.35, prato())
+    # 4,25 s em diante: batida leve e melodia curta (o cartão e o professor)
+    b = 60 / 120
+    for i in range(int((d - 4.25) / b) + 1):
+        t0 = 4.25 + i * b; poe(out, t0, bumbo() * .6); poe(out, t0 + b / 2, chimbal())
+        if i % 2 == 1: poe(out, t0, caixa() * .5)
+    for i, m in enumerate([76, 79, 84, 83, 84]): poe(out, 4.55 + i * .25, tom(m, .3, "sino", .2))
+    for m in (60, 64, 67, 72): poe(out, d - .9, tom(m, 1.0, "sino", .16))
+    poe(out, d - .9, prato() * .7)
+    return out
+
+def circuito(d):
+    out = np.zeros(int(SR * (d + 2))); b = 60 / 124
+    # pulso eletrônico: baixo em colcheias (quadrada filtrada) + bumbo no tempo
+    for i in range(int(d / (b / 2)) + 1):
+        t0 = i * b / 2; m = [45, 45, 52, 45, 48, 45, 52, 55][i % 8]
+        poe(out, t0, lp(tom(m, b / 2 * .9, "quad", .22, .003, .05), 900))
+        if i % 2 == 0 and t0 > .1: poe(out, t0, bumbo() * .7)
+        if i % 2 == 1: poe(out, t0, chimbal())
+    # arpejo subindo junto com a faísca (0,1–2,1 s): cada nota uma letra acendendo
+    esc = [69, 72, 76, 79, 81, 84, 88, 91]
+    for i in range(16): poe(out, .12 + i * .125, tom(esc[i % 8] + 12 * (i // 8), .16, "pluck", .16))
+    # zaps elétricos nas ramificações
+    for t0 in (.55, 1.78, 2.12, 2.4):
+        z = tt(.12); poe(out, t0, np.sin(2 * np.pi * np.cumsum(np.linspace(2400, 600, len(z))) / SR) * np.exp(-z * 30) * .2)
+    # pulso da placa: acorde + prato
+    for m in (57, 64, 69, 72, 76): poe(out, 3.15, tom(m, 1.5, "sino", .15, .01, .9))
+    poe(out, 3.15, prato())
+    t = tt(.9); poe(out, d - .95, np.sin(2 * np.pi * np.cumsum(np.linspace(200, 2000, len(t))) / SR) * .12 * np.linspace(0, 1, len(t)))
+    return out
+
+if __name__ == "__main__":
+    ideia, d, sons, saida = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4]
+    mus = {"turma": turma, "portal": portal, "circuito": circuito}[ideia](d)
+    mus = mus / (np.max(np.abs(mus)) + 1e-9) * .55
+    efe = np.zeros(len(mus))
+    for t0, tipo in json.load(open(sons)):
+        x = fx(tipo) * .45; s = int(t0 * SR); e = min(len(efe), s + len(x))
+        if e > s: efe[s:e] += x[:e - s]
+    mix = (mus + efe)[:int(SR * d)]
+    fade = int(SR * .25); mix[-fade:] *= np.linspace(1, 0, fade)
+    mix = np.clip(mix / (np.max(np.abs(mix)) + 1e-9) * .9, -1, 1)
+    wavfile.write(saida, SR, (np.stack([mix, mix], 1) * 32767).astype(np.int16))
+    print("ok", ideia, round(d, 2), "s")
