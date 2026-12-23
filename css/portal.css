@@ -4266,3 +4266,8 @@ html.vn .ij-fase[data-k="★"] { order: 9; }
 .pr-mesinhas,.pr-breve,.pr-banco{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
 .pr-aba{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
 .pr-aba.on{background:#14b8a6;color:#04201d}
+
+/* 🩹 23/12/2026: caixas claras dentro do Servidor (fundo escuro) herdavam a letra clara da tela e ficavam ilegíveis
+   (faixa da vez, nomes, fim da partida, "Você sabia?", tutorial, jogadores do squad, pódio do projetor). Regra: caixa clara = letra escura. */
+.pr-tela .pr-faixa,.pr-tela .pr-nm,.pr-tela .pr-fim,.pr-tela .pr-sabia,.pr-tela .pr-tut,.pr-tela .pr-guia-fala,.pr-tela .gm-jog,.pr-proj ol li{color:#0f172a}
+.pr-tela .pr-fim h2{color:#0c2a4a}.pr-tela .pr-fim .pr-pts{color:#92400e}
