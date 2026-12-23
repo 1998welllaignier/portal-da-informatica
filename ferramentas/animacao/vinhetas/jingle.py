@@ -17,6 +17,7 @@ def tom(m, d, forma="sen", vol=.3, a=.005, r=.15):
     elif forma == "pluck": y = (2 * (t * f % 1) - 1) * np.exp(-t * 9)
     return y * env(len(t), a, min(r, d * .9)) * vol
 def poe(out, t0, x):
+    if t0 < 0: x = x[int(-t0 * SR):]; t0 = 0  # som que "começou antes" do quadro 0: entra já andando
     s = int(t0 * SR); e = min(len(out), s + len(x))
     if e > s: out[s:e] += x[:e - s]
 def bumbo(): t = tt(.35); return np.sin(2 * np.pi * (50 + 120 * np.exp(-t * 30)) * t) * np.exp(-t * 9) * .9
@@ -142,6 +143,7 @@ if __name__ == "__main__":
     mus = mus / (np.max(np.abs(mus)) + 1e-9) * .55
     efe = np.zeros(len(mus))
     for t0, tipo in json.load(open(sons)):
+        if t0 < 0: continue  # efeito marcado antes do quadro 0 (faísca que já vinha correndo)
         x = fx(tipo) * .45; s = int(t0 * SR); e = min(len(efe), s + len(x))
         if e > s: efe[s:e] += x[:e - s]
     mix = (mus + efe)[:int(SR * d)]
