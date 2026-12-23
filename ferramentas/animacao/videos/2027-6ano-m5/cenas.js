@@ -281,7 +281,7 @@ CENAS[8] = { chip: "IMAGEM · SOM · VÍDEO",
     PLACA = 1; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, i === foco ? 1 : i > 3 && ((i === 4 && t > tIm) || (i === 5 && t > tSo) || (i === 6 && t > tVi)) ? .35 : 0));
     tela();
-    textoNaFala(t, [["IMAGEM", tIm], ["·", tSo - .1], ["SOM", tSo], ["·", tVi - .1], ["VÍDEO", tVi]], 960, 160, 84);
+    textoNaFala(t, [["IMAGEM", tIm], ["·", tSo - .1], ["SOM", tSo], ["·", tVi - .1], ["VÍDEO", tVi]], 960, 210, 76);
     /* imagem: recortar e mudar o tamanho */
     const kI = surge(t, tIm + .2); cartaoBranco(400, 560, 480, 400, kI, -.02, () => { txt("🖼️ imagem", 0, -160, 34, 900, TIPO.imagem.cor); const z = 1 - .35 * seg(t, tTa, tTa + .5), r = seg(t, tRe, tRe + .5); g.save(); g.scale(z, z); g.fillStyle = "#bae6fd"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -100, 300, 200, 12); g.fill(); g.stroke(); g.fillStyle = "#facc15"; g.beginPath(); g.arc(80, -50, 30, 0, 7); g.fill(); g.fillStyle = "#16a34a"; g.beginPath(); g.moveTo(-150, 100); g.lineTo(-40, -20); g.lineTo(60, 100); g.fill(); if (r > 0) { g.setLineDash([12, 8]); g.strokeStyle = VERM; g.lineWidth = 5; g.strokeRect(-150 + 40 * r, -100 + 30 * r, 300 - 80 * r, 200 - 60 * r); g.setLineDash([]); } g.restore(); txt(t > tTa ? "mudar o tamanho" : t > tRe ? "recortar" : "mostrar", 0, 165, 30, 800, NAVY); });
     /* som: tocar e mudar o volume */
