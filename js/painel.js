@@ -923,7 +923,7 @@
   /* 🏁 finalizar a aula: grava o pódio (config/podio_<turma>, que os alunos leem) e fecha as tarefas até o fim da aula */
   async function carregarSerie(t) { await Promise.all(cat().apostilas.filter(a => a.serie === t.serie.id && P.doPeriodo(a)).map(a => P.carregarApostila(a.id).catch(() => null))); }
   /* 👑 rei da sala: o painel (placar ou ao vivo aberto) grava quem está em 1º lugar em config/rei_<turma>, que a tela do aluno lê */
-  const reiGravado = {};
+  const reiGravado = {}, reiPend = {}, reiT = {};
   function marcarRei(rk) { const rs = P.podio.reis(rk); rk.forEach(e => { e.rei = rs.includes(e); }); return rs; }
   // também grava a posição e os pontos de cada um (só os códigos internos, sem nomes): a tela do aluno mostra "você está em Nº lugar"
   // ▶️ só grava algo da aula (rei, pódio, fechamento automático) se a aula foi INICIADA hoje (14/11/2026):
@@ -949,10 +949,22 @@
     else { const rs = marcarRei(rk), grupos = rs.map(e => ({ ids: e.ids, titulo: P.podio.tituloRei(e.avatares) })), lista = rk.map(e => ({ ids: e.ids, pos: e.pos, pontos: e.pontos, nomes: e.nomes, missao: e.missao || 0, extra: e.espera || 0 }));   // 🏆 20/11/2026: nomes OFICIAIS (como no projetor) para o placar na tela do aluno
       chave = N.hoje() + "|" + JSON.stringify(lista);
       dados = { dia: N.hoje(), congelado: false, ids: [].concat(...grupos.map(g => g.ids)), grupos, lista, total: rk.length, mid: rk.mid || "", em: Date.now() }; }
-    if (reiGravado[t.id] === chave) return; reiGravado[t.id] = chave;
+    if (reiGravado[t.id] === chave) return;
     // 🏫 também na turma de quem veio de outra turma para esta aula: assim eles veem a posição e o placar
     const alvo = [...new Set([t.id, ...(outras || [])])];
-    try { await Promise.all(alvo.map(id => db().collection("config").doc("rei_" + id).set(dados, { merge: true }))); } catch (e) { reiGravado[t.id] = null; console.warn("rei", e); }
+    /* 💰 23/12/2026 (cota do Firebase grátis): antes gravava a cada ponto de qualquer aluno (e os 30 alunos liam de novo),
+       e em dobro com o placar e o 🔴 Ao vivo abertos. Agora: no máximo a cada 15 s por turma, sempre com a posição mais nova;
+       as abas do mesmo computador combinam pelo localStorage (só uma grava). O “congelado” (fim da aula) vai na hora. */
+    reiPend[t.id] = { dados, chave, alvo };
+    const lsK = "rei-pub:" + t.id, ls = () => { try { return JSON.parse(localStorage.getItem(lsK) || "null") || {}; } catch (e) { return {}; } };
+    const vai = async () => { reiT[t.id] = null; const pd = reiPend[t.id]; if (!pd) return; reiPend[t.id] = null;
+      const u = ls(); if (u.chave === pd.chave) { reiGravado[t.id] = pd.chave; return; }
+      reiGravado[t.id] = pd.chave; try { localStorage.setItem(lsK, JSON.stringify({ chave: pd.chave, em: Date.now() })); } catch (e) {}
+      try { await Promise.all(pd.alvo.map(id => db().collection("config").doc("rei_" + id).set(pd.dados, { merge: true }))); } catch (e) { reiGravado[t.id] = null; try { localStorage.removeItem(lsK); } catch (e2) {} console.warn("rei", e); } };
+    if (congelado) { clearTimeout(reiT[t.id]); return vai(); }
+    if (reiT[t.id]) return;
+    const falta = 15000 - (Date.now() - (ls().em || 0));
+    if (falta <= 0) return vai(); reiT[t.id] = setTimeout(vai, falta);
   }
   async function finalizarAula(t, alunos, prog, mid) {
     _ini[t.id] = null;

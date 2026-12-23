@@ -219,7 +219,7 @@
     a.classList.add("on"); clearTimeout(avTm); avTm = setTimeout(() => a.classList.remove("on"), 1800); }
   document.addEventListener("keydown", e => { if (A.cx && A.cx.isConnected && e.key !== "Escape") { e.preventDefault(); e.stopPropagation(); } }, true);
   function fecharAluno() {
-    clearInterval(A.iv); clearInterval(A.hb); clearTimeout(A.vigia); A.iv = A.hb = null; try { A.player && A.player.destroy && A.player.destroy(); } catch (e) {} A.player = null; A.vid = null; A.pronto = false;
+    clearInterval(A.iv); clearInterval(A.hb); clearTimeout(A.vigia); A.iv = A.hb = null; A.gravMud = null; try { A.player && A.player.destroy && A.player.destroy(); } catch (e) {} A.player = null; A.vid = null; A.pronto = false;
     if (P.lousa && P.lousa.receberEspelho) P.lousa.receberEspelho(null, () => null);
     if (A.cx) { A.cx.remove(); A.cx = null; A.st = null; } A.chave = ""; document.body.classList.remove("pc-travado"); P.leituraAtiva = false;
   }
@@ -232,7 +232,7 @@
       // 🔒 o aluno não mexe em nada: cliques fora das respostas da pergunta só mostram um aviso; teclas não fazem nada
       A.cx.addEventListener("pointerdown", e => { if (e.target.closest(".pc-op:not(:disabled), .pc-falha button")) return; e.preventDefault(); e.stopPropagation(); avisoAluno(); }, true);
       const s0 = sessaoAluno(); medir(P.nuvem.app(0).db.collection("progresso").doc(s0.alunoIds[0] + "_palco"), { alunoId: s0.alunoIds[0], turma: s0.turma, tipo: "palco" });
-      clearInterval(A.hb); A.hb = setInterval(() => gravarAluno({}), 15000); }
+      clearInterval(A.hb); A.hb = setInterval(() => gravarAluno({}), 60000); }   // 💰 23/12/2026: “estou aqui” a cada 1 min (era 15 s; o professor considera fora só depois de 3 min)
     document.body.classList.add("pc-travado"); P.leituraAtiva = d.momento === "leitura";
     const meusPts = (d.rev || d.cor) ? (s.alunoIds || []).reduce((a, id) => a + ((d.xp || {})[id] || 0), 0) : 0;   // ⭐ 28/11/2026: no Trem, os pontos do aluno na mesma barra (uma linha só)
     A.cx.querySelector(".pc-al-txt").innerHTML = (d.momento === "video" ? "<b>📺 Vídeo da turma</b>" : d.cor && d.momento === "leitura" ? "<b>⚔️ Revanche da Prova</b>" : d.rev ? "<b>🚂 Trem da Revisão</b>" : "<b>📖 Leitura guiada</b>") + (d.cor && d.cor.rev && d.momento === "leitura" ? ` <span class="pc-al-pts">⭐ seus pontos na revanche: <b>${meusPts}</b></span>` : d.rev ? ` <span class="pc-al-pts">⭐ seus pontos na revisão: <b>${meusPts}</b></span>` : "");
@@ -241,7 +241,8 @@
     else { if (A.player) { try { A.player.destroy(); } catch (e) {} A.player = null; A.vid = null; clearInterval(A.iv); clearTimeout(A.vigia); vbox.innerHTML = ""; }
       vbox.hidden = true; A.cx.querySelector(".pc-falha").hidden = true; A.st.hidden = false; await leituraAluno(d, s); }
     if (P.vinheta) { const vn = d.vinheta; if (vn && vn.tipo === d.momento) P.vinheta.mostrar(A.cx, vn, agora, { som: false }); else P.vinheta.parar(A.cx); }   // 🎬📖 vinhetinha (sem som: os PCs dos alunos não têm áudio)
-    gravarAluno({});
+    // 💰 23/12/2026 (cota do Firebase): grava só quando mudou a sessão, o momento ou o trecho (antes: a cada mudança da tela do professor e a cada 20 s)
+    const mud = [d.turmaAula, d.sessao, d.momento, d.slide || 0].join("|"); if (mud !== A.gravMud) { A.gravMud = mud; gravarAluno({}); }
   }
   /* 🌟 MODO HELENA NA LEITURA GUIADA (27/11/2026, aprovado pelo professor: "tudo A")
      Montado sozinho a partir das palavras difíceis da missão que têm figura ou foto (dados/termos-imagens.js), então vale
@@ -488,9 +489,10 @@
     medir(db().collection("prof").doc("relogio"));
 
     /* ---- gravar: Firebase (alunos) + BroadcastChannel (projetor, no mesmo computador) ---- */
-    let passoUlt = "";
+    let passoUlt = "", xpOk = false;
     const publico = () => { const o = JSON.parse(JSON.stringify(d)); delete o.perguntas; return o; };
     function salvar(semPintar) {
+      if (!xpOk) { if (!semPintar) pintar(); return; }   // 🛟 espera juntar os pontos de hoje antes de gravar a 1ª vez
       const passo = d.momento + d.slide; if (passo !== passoUlt) { passoUlt = passo; if (P.lousa && P.lousa.limparPincel) P.lousa.limparPincel(); }
       if (d.termo && d.termo.slide !== d.slide) d.termo = null;
       d.vivoEm = agora(); const o = publico();
@@ -499,12 +501,17 @@
       if (P.podio && P.podio.setBonus) alvo.forEach(id => P.podio.setBonus(id, hoje(), d.xp));
       if (!semPintar) pintar();
     }
+    /* 💰 23/12/2026 (cota do Firebase): o “✋ Responderam x de y” muda a cada resposta. Vai na hora para o projetor
+       (BroadcastChannel) e para a tela do professor; para a nuvem, no máximo a cada 5 s (antes: 1 gravação + 30 leituras por resposta). */
+    let leveT = null;
+    function salvarLeve() { if (BC) BC.postMessage({ tipo: "estado", turma: t.id, d: publico(), off: offset }); pintar();
+      if (!leveT) leveT = setTimeout(() => { leveT = null; if (cx.isConnected) salvar(true); }, 5000); }
     if (BC) BC.addEventListener("message", onBC);
     function onBC(e) { const m = e.data || {}; if (m.turma !== t.id) return;
       if (m.tipo === "pede") BC.postMessage({ tipo: "estado", turma: t.id, d: publico(), off: offset });
       if (m.tipo === "telao" && pend && m.ativo) { const pp = pend; pend = null; telaoInfo = m; irAgora(pp.momento, pp.o2, true); }   // 📽️ o professor clicou na janela do projetor: agora sim, valendo
       if (m.tipo === "telao") { const antes = telaoInfo && telaoInfo.v ? telaoInfo.v.estado + telaoInfo.v.mudo : null; telaoInfo = m; if (doisTelas && d.momento === "video" && m.v && m.vid === (d.video || {}).vid) { publicarVideo(m.v); if (antes !== m.v.estado + m.v.mudo) pintar(); else pintarRemoto(); } } }
-    const hb = setInterval(() => { if (!cx.isConnected) return clearInterval(hb); salvar(true); }, 20000);
+    const hb = setInterval(() => { if (!cx.isConnected) return clearInterval(hb); salvar(true); }, 60000);   // 💰 23/12/2026: a cada 1 min (era 20 s); o aluno só solta depois de 3 min sem notícia
     const ivOn = setInterval(() => { if (!cx.isConnected) return clearInterval(ivOn); contar(); if (!doisTelas || d.momento !== "video") relatorio(); }, 2000);
     addEventListener("beforeunload", sairUnload);
     function sairUnload() { try { if (d.momento === "leitura" || d.momento === "video") sessionStorage.setItem(RK, JSON.stringify({ em: Date.now(), d })); } catch (e) {}
@@ -524,7 +531,8 @@
       const sl = M && M.slides[d.slide]; const rvQ = sl && sl.t === "cp" && sl.k === "q" && d.cor && d.cor.rev;
       if (d.momento !== "leitura" || !sl || (sl.t !== "pergunta" && !rvQ) || (d.perg && d.perg.slide === d.slide && d.perg.revelada)) return;
       const k = d.sessao + "_" + d.slide, rs = on.filter(a => (((docP(a.id) || {}).resp) || {})[k] != null);
-      if (!d.perg || d.perg.slide !== d.slide || d.perg.resp !== rs.length || d.perg.total !== on.length) { d.perg = { slide: d.slide, revelada: false, resp: rs.length, total: on.length }; salvar(); }
+      if (!d.perg || d.perg.slide !== d.slide) { d.perg = { slide: d.slide, revelada: false, resp: rs.length, total: on.length }; salvar(); }
+      else if (d.perg.resp !== rs.length || d.perg.total !== on.length) { d.perg = { slide: d.slide, revelada: false, resp: rs.length, total: on.length }; salvarLeve(); }   // 💰 23/12/2026
       // ✅ todos os que estão online responderam: mostra a certa sozinha (1,5 s depois, para a última resposta chegar)
       if (on.length && rs.length >= on.length && !d._auto) { d._auto = d.slide; setTimeout(() => { if (d.momento === "leitura" && d.slide === d._auto && !(d.perg && d.perg.revelada)) (rvQ ? revelarCp : revelar)(); d._auto = null; }, 1500); }
     }
@@ -855,8 +863,13 @@
           <td>${!x.on ? "⚪ não entrou" : d.momento === "espera" ? "🟢 na sala de espera" : x.falhou && d.momento === "video" ? "😕 vídeo não abriu" : x.junto ? "🟢 acompanhando" : "🟡 abrindo…"}${x.saiu ? ` <small>🖥️ saiu ${x.saiu}×</small>` : ""}</td>${perg ? `<td>${x.r == null ? "…" : d.perg && d.perg.revelada ? (x.r === sl.q.certa ? "✅" : "❌") : "✔"}</td>` : ""}<td>${x.xp ? "⭐ +" + x.xp : ""}</td>${tirar ? `<td><button type="button" class="pc-tirar" data-fora-tirar="${esc(x.a.id)}" title="🚪 Tirar ${esc(nomeCurto(x.a.nome))} da aula (foi embora, comportamento…)" aria-label="Tirar ${esc(nomeCurto(x.a.nome))} da aula">🚪</button></td>` : ""}</tr>`).join("")}</tbody></table>${P.foraAula ? P.foraAula.bloco(t.id) : ""}`;
     }
     aberto = { ir, fechar, restaurar, minimizar, d: () => d, cx, pintar };
-    Promise.all([tr, avP.catch(() => {})]).then(() => { if (op.momento && op.momento !== "espera") ir(op.momento, op); });
-    salvar(); contar();
+    /* 🛟 23/12/2026: reabrir a Aula ao vivo no mesmo dia (F5, outro computador, voltar depois do vídeo) zerava os pontos da
+       leitura (a aula nova gravava xp: {} por cima). Agora, antes da 1ª gravação, junta os pontos e os leitores de hoje. */
+    const xpP = db().collection("config").doc("palco_" + t.id).get().then(sn => { const o = sn.exists ? sn.data() : null;
+      if (o && o.dia === hoje()) { Object.entries(o.xp || {}).forEach(([id, v]) => { d.xp[id] = Math.max(d.xp[id] || 0, v || 0); }); if (o.aid === d.aid && o.mid === d.mid) d.lidos = Object.assign({}, o.lidos || {}, d.lidos || {}); /* leitores: só se for o mesmo texto */ } })
+      .catch(() => {}).then(() => { xpOk = true; });
+    Promise.all([tr, avP.catch(() => {}), xpP]).then(() => { if (op.momento && op.momento !== "espera") ir(op.momento, op); });
+    xpP.then(() => { if (cx.isConnected) { salvar(); contar(); } });
     return aberto;
   }
 

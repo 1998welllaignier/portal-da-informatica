@@ -97,12 +97,17 @@
   const canal = "BroadcastChannel" in window ? new BroadcastChannel("portal-lousa") : null;
   let espPend = false, espelhou = false, nuvemT = null, nuvemUlt = 0, nuvemDado = null;
   const desloca = (o, dx, dy) => { const c = Object.assign({}, o); if (c.pts) c.pts = c.pts.map(p => [p[0] + dx, p[1] + dy]); if (c.a) c.a = [c.a[0] + dx, c.a[1] + dy]; if (c.b) c.b = [c.b[0] + dx, c.b[1] + dy]; if (c.x != null) c.x += dx; if (c.y != null) c.y += dy; return c; };
-  function paraNuvem(dado) {   // grava para os alunos, com freio (no máximo a cada 500 ms)
+  /* 💰 23/12/2026 (cota do Firebase grátis): para os alunos vai só o RISCO (o 🔴 laser fica no projetor, pelo BroadcastChannel),
+     no máximo a cada 1,5 s e só quando o desenho mudou. Antes: o desenho inteiro 2× por segundo, também parado com o laser. */
+  let nuvemChave = "";
+  function paraNuvem(dado) {
     const L = P.leituraAtual; if (!L || !L.turmas || !P.nuvem || !P.nuvem.app) return;
+    if (dado && dado.laser) { dado = Object.assign({}, dado); delete dado.laser; }
+    const ch = JSON.stringify(dado) + "|" + (L.sessao || ""); if (ch === nuvemChave) return; nuvemChave = ch;
     nuvemDado = dado; if (nuvemT) return;
     const vai = () => { nuvemT = null; nuvemUlt = Date.now(); const dd = { j: JSON.stringify(nuvemDado), em: Date.now(), sessao: L.sessao || null };   // em texto: o Firebase não aceita lista dentro de lista (os pontos do traço)
       L.turmas.forEach(id => { try { P.nuvem.app(0).db.collection("config").doc("lousaLeitura_" + id).set(dd).catch(() => {}); } catch (e) {} }); };
-    const falta = 500 - (Date.now() - nuvemUlt); if (falta <= 0) vai(); else nuvemT = setTimeout(vai, falta);
+    const falta = 1500 - (Date.now() - nuvemUlt); if (falta <= 0) vai(); else nuvemT = setTimeout(vai, falta);
   }
   function espelhar() {
     if (espPend) return; espPend = true;
