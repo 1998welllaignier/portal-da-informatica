@@ -29,5 +29,5 @@ Estimativas para 30 alunos; ainda vou **medir** numa aula simulada com contador 
 ### ✅ O que está bem feito
 Vídeo sincronizado sem gravações repetidas; aluno solto sozinho em até 3 min quando o professor some; F5 do professor retoma de onde parou; quadro de status desliga ouvintes ao trocar de turma; trava usa a hora do servidor; “Sair” envia tudo antes de sair.
 
-## Parte 1 — Funciona? · Parte 3 — Aparência · Parte 4 — Situações da sala
+## Parte 1 — Funciona? · Parte 3 — Aparência · Parte 4 — Situações da sala · Parte 5 — Painel de controle da aula (um botão liga/desliga com estado à vista)
 _(a fazer: aula simulada com painel e alunos robôs, fotos, e cada situação testada)_
