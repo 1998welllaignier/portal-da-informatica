@@ -17,11 +17,11 @@ const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", cesar = (w, n) => w.split("").map(c => 
   const pgDe = id => id === T.ALUNOS[0].id ? a0 : a1, cabe = async p => p.evaluate(() => { const t = document.querySelector(".pr-tab-mesa").getBoundingClientRect(); return t.left >= 0 && t.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
   const sentar = async (j, sel) => { for (const p of al) { await p.locator(`.pr-mesa[data-m="${j}"]`).click(); await p.locator(".pr-sentar").click(); await espera(1500); } return ate(async () => await a0.locator(sel).count() >= 1 && await a1.locator(sel).count() >= 1); };
   const voltar = async () => { for (const p of al) { const o = p.locator(".pr-outra"); if (await o.count()) await o.click(); } await espera(600); };
-  await a0.locator('.pr-chip[data-f="juntos"]').click(); await espera(300);
-  conf(await a0.locator(".pr-mesa").count() === 4 && /juntos/i.test(await a0.locator(".pr-grade").innerText()), "filtro 🤝 Juntos: as 4 mesas cooperativas, com o selo “juntos”");
+  // 23/12/2026: a fileira de filtros saiu (entrada simples); as 4 cooperativas continuam com o selo “juntos”
+  conf(await a0.locator('.pr-mesa .pr-selo.verde').count() === 4, "as 4 salas cooperativas aparecem com o selo “🤝 juntos”");
   await a0.locator('.pr-mesa[data-m="cifra"]').click(); await espera(300);
   conf(/mesmo lado/.test(await a0.locator(".pr-regras").innerText()) && /todas as mensagens chegaram certas/.test(await a0.locator(".pr-regras").innerText()), "a mesa explica os pontos do time e a missão");
-  await a0.screenshot({ path: DIR + "/coop-praca.png" }); await a0.locator('.pr-chip[data-f="todos"]').click();
+  await a0.screenshot({ path: DIR + "/coop-praca.png" });
 
   // 🔐 MENSAGEM SECRETA
   conf(await sentar("cifra", ".cf"), "🔐 os dois sentam na Mensagem secreta");

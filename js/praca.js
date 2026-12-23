@@ -44,11 +44,13 @@
     vigia.observe(document.body, { childList: true });
     cheiaOn();
     // 🔌 o servidor (painel do professor) só existe na aula: sem ele, as mesas ficam fechadas
-    const T = J.entrar({ turma: ctx.turma, ids: ctx.ids, nomes: ctx.nomes, onEvento: (e, meu) => { try { evento(e, meu); } catch (x) { console.warn("praça", x); } }, onEstado: x => { st = x; try { pintar(); } catch (e) { console.warn("praça", e); } } });
+    const T = J.entrar({ turma: ctx.turma, ids: ctx.ids, nomes: ctx.nomes, onEvento: (e, meu, velho) => { try { evento(e, meu, velho); } catch (x) { console.warn("praça", x); } }, onEstado: x => { st = x; try { pintar(); } catch (e) { console.warn("praça", e); } } });
     // 🔐 chave secreta desta tela (Mesa grande): só vai no documento do próprio aluno; a mão do dominó chega cifrada com ela
     const chave = (() => { if (!GRP._c) return ""; const k = "praca:chave:" + eu + ":" + P.nuvem.hoje(); let v = ""; try { v = sessionStorage.getItem(k) || ""; } catch (e) {} if (!/^[0-9a-f]{8,40}$/.test(v)) { v = GRP._c.novaChave(); try { sessionStorage.setItem(k, v); } catch (e) {} } return v; })();
     const presenca = () => T.praca(Object.assign({ st: dnd ? "dnd" : "livre", onde: ctx.onde === "jogos" ? "jogos" : "espera" }, chave ? { k: chave } : {}));
     presenca();
+    const ivPres = setInterval(() => { if (vivo) presenca(); }, 120000);   // 23/12/2026: "ainda estou aqui" a cada 2 min (sem isso, o painel tirava o aluno depois de 30 min)
+    const aoFechar = () => fechar(); window.addEventListener("pagehide", aoFechar);   // fechou a aba ou o PC: sai na hora (não vira fantasma na sala)
     const cfg = () => J.cfgPraca(st.praca && st.praca.cfg);
     const servidorOn = () => !!(st.hoje && st.praca && P.relogio.agora() - (st.praca.vivoEm || 0) < 150000);
     const aberta = () => { const c = cfg(); return servidorOn() && st.liga && c.liga && (c.onde === "ambos" || c.onde === ctx.onde); };
@@ -101,14 +103,15 @@
           return `<button type="button" class="pr-mesa${escG === x.id ? " on" : ""}" data-g="${x.id}"><span class="pr-tampo"><span class="pr-mic">${x.icTx || x.ic}</span><b>${esc(x.nome)}</b>
             <span class="pr-tags"><i class="pr-selo lar">${x.dur}</i><i class="pr-selo azul">👥 ${x.min} a ${x.max}</i></span></span><span class="pr-lug">${jog ? `<i class="ocup">🎮 ${jog} jogando</i>` : ""}<i class="vago">${n ? `🎮 ${n} de ${x.max} na sala` : "🟢 sala vazia"}</i></span></button>`; }).join("")}
 </div>
-        ${md ? `<div class="pr-escolha"><div><h3>${md.icTx || md.ic} Squad ${esc(md.da)}</h3>
-          <p>De <b>${md.min} a ${md.max}</b> colegas. Entre e espere: a partida começa sozinha quando a sala enche, ou ${c.gAuto || 45} segundos depois de ter ${md.min} na sala. Quem está na sala também pode tocar em ▶️ <b>Começar agora</b>.</p>
+        ${md ? `<div class="pr-escolha pr-sheet" data-j="${md.id}"><span class="pr-mic" aria-hidden="true">${md.icTx || md.ic}</span>
+          <div class="ps-tx"><h3>${euSent ? "Você está na sala!" : "Squad " + esc(md.da)}</h3>
+            <p class="ps-sub">${euSent ? (sent.length < md.min ? `Falta <b>${md.min - sent.length} colega${md.min - sent.length === 1 ? "" : "s"}</b>. Espere aqui.` : `Já são <b>${sent.length}</b>! Começa sozinho quando a sala encher, ou toque em <b>▶️ Começar agora</b>.`) : `De <b>${md.min} a ${md.max}</b> colegas. Toque em <b>🎮 Entrar</b> e espere a turma chegar.`}</p>
+            <p class="pr-regras">${pv ? `🏆 quem vence <b>+${pv}</b> · 💪 jogou até o fim <b>+${pf}</b>` : "🎈 Hoje é <b>só por diversão</b>."}</p>
+            <details class="pr-mais"><summary>ℹ️ Mais regras</summary>A partida começa sozinha quando a sala enche, ou ${c.gAuto || 45} segundos depois de ter ${md.min} na sala.${pv ? ` 🤝 Empate na frente: <b>+${pe}</b> para cada. Quem sai no meio: 0.` : ""}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</details>
+            <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
           <div class="gm-cadeiras">${Array.from({ length: md.max }, (_, i) => { const id = sent[i]; return `<div class="gm-cad${id ? " ocupada" : ""}"><span class="pr-av">${id ? avSvg(pessoa(id).av, 54) : "👤"}</span><small>${id ? esc(id === eu ? "você" : pessoa(id).n) : "lugar vago"}</small></div>`; }).join("")}</div>
-          <p class="pr-regras"><b>Como ganhar pontos:</b> ${pv ? `🏆 quem vence <b>+${pv}</b> · 🤝 empate na frente <b>+${pe}</b> para cada · 💪 quem jogou até o fim <b>+${pf}</b> (quem sai no meio: 0)` : "🎈 Hoje as salas são <b>só por diversão</b> (não valem pontos)."}<br>⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.</p>
-          <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
-          <div class="pr-bts">${euSent ? `<p class="pr-aguardo">⏳ Você está na sala. ${sent.length < md.min ? "Esperando mais um colega…" : `Já são ${sent.length}!`}</p>
-            <button type="button" class="btn btn-ok gm-comeca" ${sent.length >= md.min ? "" : "disabled"}>▶️ Começar agora (${sent.length} jogador${sent.length === 1 ? "" : "es"})</button><button type="button" class="btn btn-sec pr-levantar">✕ Sair da sala</button>`
-            : `<button type="button" class="btn btn-ok gm-sentar" ${ok && sent.length < md.max ? "" : "disabled"}>🎮 Entrar na sala ${esc(md.da)}</button>`}</div></div>` : `<p class="pr-vazio">Nenhum squad aberto hoje.</p>`}</div>
+          <div class="pr-bts">${euSent ? `<button type="button" class="btn btn-ok gm-comeca" ${sent.length >= md.min ? "" : "disabled"}>▶️ Começar agora (${sent.length})</button><button type="button" class="btn btn-sec pr-levantar">✕ Sair da sala</button>`
+            : `<button type="button" class="btn btn-ok gm-sentar" ${ok && sent.length < md.max ? "" : "disabled"}>🎮 Entrar</button>`}</div></div>` : `<p class="pr-vazio">Nenhum squad aberto hoje.</p>`}</div>
         <div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed" aria-live="polite"></div></div></div>`;
       ligarAbas(); repintarFeed();
       corpo.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { escG = b.dataset.g; pintar(); if (cfg().tutorial === "auto" && !tutVisto(escG)) tutorial(escG); });
@@ -167,15 +170,16 @@
         <div class="pr-grade">${lista.map(x => { const n = (gs[x.id] || []).length, jog = ativas.filter(g => g.jogo === x.id).length;
           return `<button type="button" class="pr-mesa${escC === x.id ? " on" : ""}" data-c="${x.id}"><span class="pr-tampo"><span class="pr-mic">${x.icTx || x.ic}</span><b>${esc(x.nome)}</b>
             <span class="pr-tags"><i class="pr-selo lar">${x.dur}</i><i class="pr-selo azul">👥 a turma toda</i>${GRP[x.id].coop ? `<i class="pr-selo verde">🤝 juntos</i>` : ""}</span></span><span class="pr-lug">${jog ? `<i class="ocup">🎉 jogando agora</i>` : ""}<i class="vago">${n ? `🙋 ${n} na sala` : "🟢 sala vazia"}</i></span></button>`; }).join("")}</div>
-        ${md ? `<div class="pr-escolha"><div><h3>${md.icTx || md.ic} Sala ${esc(md.da)}</h3>
-          <p>A turma toda joga junto. Quando tiver <b>${md.min} ou mais</b> na sala, começa a contagem de <b>${c.crConta || 30} segundos</b>: quem entrar até o fim joga. Quem está na sala também pode tocar em ▶️ <b>Começar agora</b>.</p>
-          ${resta != null ? `<p class="cr-conta" aria-live="polite">⏳ Começa em <b class="cr-conta-n">${resta}</b> s</p>` : ""}
+        ${md ? `<div class="pr-escolha pr-sheet" data-j="${md.id}"><span class="pr-mic" aria-hidden="true">${md.icTx || md.ic}</span>
+          <div class="ps-tx"><h3>${euSent ? "Você está na sala!" : esc(md.nome)}</h3>
+            <p class="ps-sub">${euSent ? (sent.length < md.min ? `Falta <b>${md.min - sent.length} colega</b> para o relógio começar.` : `<b>${sent.length} colegas</b> já entraram. Começa quando o relógio chegar a zero.`) : `A turma toda joga junto. Toque em <b>🎉 Entrar</b>: com ${md.min} ou mais na sala, o relógio começa.`}</p>
+            <p class="pr-regras">${pv ? (G && G.coop ? `🤝 todos do mesmo lado · 🏆 ${G.meta} <b>+${pv}</b> para todos` : `🏆 quem fizer mais ⭐ <b>+${pv}</b> · 💪 jogou até o fim <b>+${pf}</b>`) : "🎈 Hoje é <b>só por diversão</b>."}</p>
+            <details class="pr-mais"><summary>ℹ️ Mais regras</summary>Quando tiver ${md.min} ou mais na sala, começa a contagem de ${c.crConta || 30} segundos: quem entrar até o fim joga. Quem está na sala também pode tocar em ▶️ Começar agora.${pv ? (G && G.coop ? ` 👍 Em parte: <b>+${pe}</b>.` : ` 🤝 Empate no 1º lugar: <b>+${pe}</b> para cada.`) + " Quem sai no meio: 0." : ""}</details>
+            <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
           <div class="cr-sala">${sent.length ? sent.map(id => `<span class="cr-sala-p${id === eu ? " eu" : ""}"><span class="pr-av">${avSvg(pessoa(id).av, 40)}</span><small>${esc(id === eu ? "você" : pessoa(id).n)}</small></span>`).join("") : `<p class="pr-vazio">Ninguém na sala ainda. Seja o primeiro!</p>`}</div>
-          <p class="pr-regras"><b>Como ganhar pontos:</b> ${pv ? (G && G.coop ? `🤝 a turma joga <b>do mesmo lado</b>: 🏆 ${G.meta} <b>+${pv}</b> para todos · 👍 em parte <b>+${pe}</b> · 💪 jogou até o fim <b>+${pf}</b> (quem sai no meio: 0)` : `🏆 quem fizer mais ⭐ <b>+${pv}</b> · 🤝 empate no 1º lugar <b>+${pe}</b> para cada · 💪 quem jogou até o fim <b>+${pf}</b> (quem sai no meio: 0)`) : "🎈 Hoje o evento é <b>só por diversão</b> (não vale pontos)."}</p>
-          <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
-          <div class="pr-bts">${euSent ? `<p class="pr-aguardo">⏳ Você está na sala. ${sent.length < md.min ? "Esperando mais um colega…" : `Já são ${sent.length}!`}</p>
-            <button type="button" class="btn btn-ok gm-comeca" ${sent.length >= md.min ? "" : "disabled"}>▶️ Começar agora (${sent.length})</button><button type="button" class="btn btn-sec pr-levantar">✕ Sair da sala</button>`
-            : `<button type="button" class="btn btn-ok gm-sentar" ${ok ? "" : "disabled"}>🎉 Entrar na sala ${esc(md.da)}</button>`}</div></div>` : `<p class="pr-vazio">Nenhum jogo do evento aberto hoje.</p>`}</div>
+          ${resta != null ? `<p class="cr-conta" aria-live="polite"><span class="ps-cn">Começa em</span> <b class="cr-conta-n">${resta}</b> <span class="ps-cn">s</span></p>` : ""}
+          <div class="pr-bts">${euSent ? `<button type="button" class="btn btn-ok gm-comeca" ${sent.length >= md.min ? "" : "disabled"}>▶️ Começar agora (${sent.length})</button><button type="button" class="btn btn-sec pr-levantar">✕ Sair da sala</button>`
+            : `<button type="button" class="btn btn-ok gm-sentar" ${ok ? "" : "disabled"}>🎉 Entrar</button>`}</div></div>` : `<p class="pr-vazio">Nenhum jogo do evento aberto hoje.</p>`}</div>
         <div class="pr-mural"><span class="pr-selo azul">Mural</span><div class="pr-feed" aria-live="polite"></div></div></div>`;
       ligarAbas(); repintarFeed();
       corpo.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { escC = b.dataset.c; pintar(); if (cfg().tutorial === "auto" && !tutVisto(escC)) tutorial(escC); });
@@ -202,20 +206,23 @@
       const fechada = !ok ? `<div class="pr-fechada">${!servidorOn() ? "🎮 <b>As salas estão fechadas agora.</b> Elas abrem na hora da aula, quando o professor libera. Enquanto isso, o 👤 Solo está aberto para você jogar sozinho." : !st.liga ? "⏸️ <b>O professor pausou os jogos com os colegas por um momento.</b> Enquanto isso, o 👤 Solo está aberto." : !c.liga ? "🎮 <b>Hoje as salas não vão abrir.</b> O 👤 Solo está aberto para você jogar sozinho." : ctx.onde === "jogos" ? "🎮 <b>Hoje as salas abrem só na sala de espera</b>, antes da aula começar." : "🎮 <b>Hoje as salas abrem só para quem terminar o Básico</b> da missão. Capriche!"}</div>` : "";
       corpo.innerHTML = cabAbas() + `<div class="pr-mesinhas">
         <div class="pr-esq">
-          <div class="pr-filtros">Mostrar: ${FILTROS.map(([k, n]) => `<button type="button" class="pr-chip${filtro === k ? " on" : ""}" data-f="${k}">${n}</button>`).join("")}</div>
+          
           ${fechada}
           <div class="pr-grade">${lista.map(x => { const jog = mesas.filter(m => m.jogo === x.id).length, quemE = esp[x.id];
             return `<button type="button" class="pr-mesa${escolhida === x.id ? " on" : ""}" data-m="${x.id}"><span class="pr-tampo"><span class="pr-mic">${x.ic}</span><b>${esc(x.nome)}</b>
               <span class="pr-tags"><i class="pr-selo ${x.tipo.includes("rapido") ? "azul" : "lar"}">${x.dur}</i><i class="pr-selo ${x.coop ? "verde" : "roxo"}">${x.coop ? "🤝 juntos" : "⚔️ " + (x.id === "ppt" ? "melhor de " + (c.ppt === 5 ? 5 : 3) : "contra")}</i></span></span>
               <span class="pr-lug">${jog ? `<i class="ocup">🎮 ${jog} jogando</i>` : ""}${quemE && quemE !== eu ? `<i class="vago">⏳ ${esc(nomeQ(quemE))} esperando</i>` : quemE === eu ? `<i class="vago">⏳ você está esperando</i>` : `<i class="vago">🟢 lugar vago</i>`}</span></button>`; }).join("") || `<p class="pr-vazio">${filtro === "juntos" ? "🤝 Os jogos de fazer <b>juntos</b> (cooperativos) estão fechados agora." : "Nenhuma sala desse tipo aberta hoje."}</p>`}</div>
-          ${md ? `<div class="pr-escolha"><div><h3>${md.ic} Sala ${esc(md.da)}</h3>
-            <p>${eS && eS !== eu ? `🎮 <b>Jogue com ${esc(nomeQ(eS))}</b>, que já está esperando, ou chame um colega livre da lista.` : eS === eu ? `⏳ <b>Você está esperando um parceiro.</b> Quem tocar em "Entrar" nesta sala joga com você.` : `Chame um colega <b>livre</b> da lista ou entre e espere: o primeiro que chegar joga com você.`}</p>
-            <p class="pr-regras"><b>Como ganhar pontos:</b> ${md.coop ? pontosCoop(md.id) : pontosTx()}${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `<br>🔁 Com o <b>mesmo colega</b>, os pontos valem inteiros nas ${J.limPraca(cfg()).pares} primeiras partidas; depois, a metade. Varie de parceiro!` : ""}<br>${md.tutTempo || `⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.`}</p>
-            <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
+          ${md ? `<div class="pr-escolha pr-sheet" data-j="${md.id}"><span class="pr-mic" aria-hidden="true">${md.ic}</span>
+            <div class="ps-tx"><h3>${eS === eu ? "Você está na sala!" : esc(md.nome)}</h3>
+              <p class="ps-sub">${eS === eu ? `Falta <b>1 colega</b>. Assim que alguém entrar, <b>o jogo começa sozinho</b>.` : eS ? `<b>${esc(nomeQ(eS))}</b> está esperando um parceiro. Toque em <b>🎮 Jogar com ${esc(nomeQ(eS))}</b>!` : `Toque em <b>🎮 Entrar</b> e espere um colega, ou chame alguém da lista.`}</p>
+              <p class="pr-regras">${md.coop ? pontosCoop(md.id) : pontosTx()}</p>
+              <details class="pr-mais"><summary>ℹ️ Mais regras</summary>${c.dupla === "metade" && (J.PONTOS[c.pts] || [1])[0] ? `🔁 Com o <b>mesmo colega</b>, os pontos valem inteiros nas ${J.limPraca(cfg()).pares} primeiras partidas; depois, a metade. Varie de parceiro!<br>` : ""}${md.tutTempo || `⏱️ Você tem <b>${c.tempo} segundos</b> na sua vez; se o tempo acabar, você perde a vez.`}</details>
+              <button type="button" class="pr-link pr-como" data-como="${md.id}">❓ Como joga</button></div>
+            <div class="ps-lug">${[eS || null, null].map(id => id ? `<span class="ps-l ok"><span class="pr-av">${avSvg((q.find(x => x.id === id) || {}).av, 46)}</span><small>${esc(id === eu ? "você" : nomeQ(id))}</small></span>` : `<span class="ps-l"><span class="ps-e">${eS ? "⏳" : "👤"}</span><small>${eS ? "esperando…" : "lugar vago"}</small></span>`).join("")}</div>
             <div class="pr-bts">${aguardo ? `<p class="pr-aguardo">📨 Esperando ${esc(aguardo.n)} responder…</p>` : ""}
-              ${eS && eS !== eu ? `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🎮 Jogar com ${esc(nomeQ(eS))}</button>` : eS === eu ? `<button type="button" class="btn btn-sec pr-levantar">✕ Parar de esperar</button>` : `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🎮 Entrar e esperar um parceiro</button>`}
-              <button type="button" class="btn pr-chamar" ${ok && alvo && !aguardo ? "" : "disabled"}>📨 ${alvo ? "Chamar " + esc((colegas.find(x => x.id === alvo) || {}).n || "") : "Chamar um colega"}</button>
-              ${alvo ? "" : `<p class="pr-passos">👉 <b>Para jogar com um colega:</b> 1️⃣ escolha a sala · 2️⃣ toque no <b>nome de um colega livre</b> na lista ao lado · 3️⃣ toque em <b>📨 Chamar</b> e espere o colega aceitar.</p>`}</div></div>` : ""}
+              ${eS && eS !== eu ? `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🎮 Jogar com ${esc(nomeQ(eS))}</button>` : eS === eu ? `<button type="button" class="btn btn-sec pr-levantar">✕ Sair da sala</button>` : `<button type="button" class="btn btn-ok pr-sentar" ${ok ? "" : "disabled"}>🎮 Entrar</button>`}
+              ${eS === eu ? "" : `<button type="button" class="btn pr-chamar" ${ok && alvo && !aguardo ? "" : "disabled"}>📨 ${alvo ? "Chamar " + esc((colegas.find(x => x.id === alvo) || {}).n || "") : "Chamar um colega"}</button>
+              ${alvo ? "" : `<p class="pr-dica">📨 Para chamar: toque no <b>nome de um colega</b> ao lado.</p>`}`}</div></div>` : ""}
         </div>
         <aside class="pr-col"><span class="pr-selo roxo">Colegas no servidor · ${colegas.length}</span>
           <div class="pr-lista">${colegas.length ? colegas.map(x => `<button type="button" class="pr-cl${alvo === x.id ? " sel" : ""}" data-c="${esc(x.id)}" ${x.s === "livre" ? "" : "disabled"}><span class="pr-av">${avSvg(x.av, 46)}</span><b>${esc(x.n)}</b><span class="pr-st ${corSt[x.s][0]}">${esc(x.txt)}</span></button>`).join("") : `<p class="pr-vazio">Ninguém mais no servidor ainda. Chame os colegas! 😉</p>`}</div>
@@ -354,20 +361,23 @@
       if (feedGrupo && agora - feedGrupo.em < 8000 && linhas[0] && linhas[0] === feedGrupo.l) { [n1, n2].forEach(n => { if (!feedGrupo.ns.includes(n)) feedGrupo.ns.push(n); }); feedGrupo.em = agora; const ns = feedGrupo.ns;
         feedGrupo.l.html = `🎮 <b>${ns.slice(0, 2).map(esc).join("</b>, <b>")}</b>${ns.length > 2 ? ` e <b>+${ns.length - 2}</b>` : ""} entraram nas salas`; repintarFeed(); return; }
       feed(`🎮 <b>${esc(n1)}</b> e <b>${esc(n2)}</b> entraram numa sala`); feedGrupo = { em: agora, ns: [n1, n2], l: linhas[0] }; }
-    function evento(e, meu) {
+    function evento(e, meu, velho) {
       const jogo = mesaDef(e.jogo), dd = e.dados || {};
+      if (velho) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar && creditar(e.id)) ctx.ganhar(pts, corpo); return; }   // partida que acabou enquanto o PC recarregava
       if (e.ac === "convite" && e.para === eu && jogo) {
         if (ativaDe(eu)) return T.enviar("recusa", { para: e.de, jogo: e.jogo });
         mostrarConvite(e); return; }
       if (e.ac === "recusa" && e.para === eu && jogo) { if (aguardo && aguardo.id === e.de) aguardo = null; feed(`🙂 <b>${esc(e.nome || "O colega")}</b> não pode agora. Tente outro colega!`); pintar(); return; }
       if (e.ac === "ginicio") { if ((dd.js || []).includes(eu)) { aguardo = null; tirarConvite(); } else feed(`🛡️ <b>${esc(e.nome || "")}</b> começaram uma partida ${esc((jogo || {}).da || "")}`); return; }
-      if (e.ac === "gfim") { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".gm-jogs") || corpo); if (dd.res) feed(`🏆 ${esc(dd.res)}!`); return; }
+      if (e.ac === "gfim") { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar && creditar(e.id)) ctx.ganhar(pts, corpo.querySelector(".gm-jogs") || corpo); if (dd.res) feed(`🏆 ${esc(dd.res)}!`); return; }
       if (e.ac === "pinicio") { if (e.de === eu || e.para === eu) { aguardo = null; tirarConvite(); } else feedSentou(e.nome || "", dd.nb || ""); return; }
-      if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
+      if (e.ac === "pfim" && (e.de === eu || e.para === eu)) { const pts = (dd.pts || {})[eu]; if (pts > 0 && ctx.ganhar && creditar(e.id)) ctx.ganhar(pts, corpo.querySelector(".pr-lado.esq") || corpo); }
       if (e.ac === "pfim" && jogo && dd.coop) { if (dd.res) feed(`${dd.nivel === 2 ? "🏆" : "🤝"} <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> ${esc(dd.res)}${dd.nivel === 2 ? "!" : ""}`); return; }   // 🤝 cooperativo: o time aparece junto
       if (e.ac === "pfim" && jogo && dd.mot !== "encerrada" && dd.mot !== "largada") { feed(dd.venc ? `🏆 <b>${esc(e.nome || "")}</b> venceu ${esc(jogo.no)}!` : `🤝 <b>${esc(e.nome || "")}</b> e <b>${esc(dd.nb || "")}</b> empataram ${esc(jogo.no)}`); return; }
       if (e.ac === "fig" && e.para === eu) balao("dir", e.fig);
     }
+    // 🔒 cada fim de partida dá pontos uma vez só (mesmo se o PC recarregar e o aviso chegar de novo)
+    function creditar(id) { const k = "praca:pts:" + eu + ":" + P.nuvem.hoje(); let l = []; try { l = JSON.parse(localStorage.getItem(k) || "[]"); } catch (x) {} if (l.includes(id)) return false; l = l.concat([id]).slice(-60); try { localStorage.setItem(k, JSON.stringify(l)); } catch (x) {} return true; }
     function tirarConvite() { if (convite) { convite.remove(); convite = null; } }
     function mostrarConvite(e) {
       tirarConvite(); const jg = mesaDef(e.jogo), div = document.createElement("div"), sur = !!(e.dados || {}).sur; div.className = "pr-convite" + (sur ? " surpresa" : "");
@@ -390,9 +400,14 @@
     const bSair = tela.querySelector(".pr-sair");
     bSair.onclick = () => { const m = minhaMesa(), sai = () => { fechar(); if (ctx.sair) ctx.sair(); };
       if (m && !m.fim) return dobro(bSair, "✕ Sair no meio da partida? Toque de novo", sai); sai(); };
+    // ⏸️ 23/12/2026: o relógio da vez passou do fim e nada aconteceu = o servidor (o painel do professor) parou. Avisa dentro da partida, em vez de deixar o relógio parado em 0 s.
+    const ivOff = setInterval(() => { if (!box.isConnected) return clearInterval(ivOff); const gg = minhaGrupo(), m = gg && !gg.fim ? gg : minhaMesa();
+      const off = !!(m && !m.fim && m.prazo && P.relogio.agora() > m.prazo + 10000); let bo = tela.querySelector(".pr-off");
+      if (off && !bo) { bo = document.createElement("div"); bo.className = "pr-off"; bo.setAttribute("role", "status"); bo.innerHTML = "⏸️ <b>O computador do professor parou de responder.</b> Espere um pouquinho: a partida continua quando ele voltar."; tela.appendChild(bo); }
+      else if (!off && bo) bo.remove(); }, 1000);
     pintar();
     function fechar() {
-      if (!vivo) return; vivo = false; clearInterval(iv); try { vigia.disconnect(); } catch (e) {} if (pararBanco) { pararBanco(); pararBanco = null; }
+      if (!vivo) return; vivo = false; clearInterval(iv); clearInterval(ivPres); clearInterval(ivOff); window.removeEventListener("pagehide", aoFechar); try { vigia.disconnect(); } catch (e) {} if (pararBanco) { pararBanco(); pararBanco = null; }
       try { T.enviar("sai", { dados: { o: "praca" } }); T.praca(null); } catch (e) {} try { T.sair(); } catch (e) {} cheiaOff(); tirarConvite();
     }
     return fechar;
