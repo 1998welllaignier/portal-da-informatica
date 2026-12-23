@@ -30,6 +30,7 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(",");
 const ORDEM = ["texto", "numero", "data", "logico", "imagem", "som", "video"];
 const GX = i => 380 + i * 470;               /* x do portão i no mundo do aeroporto */
 const GY = 620;                               /* chão dos portões */
+let PLACA = 1;                                /* as cenas apagam as placas dos portões quando um título grande está no alto */
 
 /* ---------------- o aeroporto ---------------- */
 function nuvem(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.arc(55, -20, 60, 0, 7); g.arc(115, 0, 48, 0, 7); g.arc(55, 18, 50, 0, 7); g.fill(); g.restore(); }
@@ -63,7 +64,7 @@ function portao(i, t, on) {
   g.fillStyle = on > .5 ? "#fef9c3" : "#94a3b8"; rr(x - 104, y - 300, 208, 300, 10); g.fill();
   /* a placa some quando passa por baixo do selo, da etapa ou da legenda (câmera passeando) */
   const m = g.getTransform(), fz = zonaLivre(m.a * x + m.c * (y - 385) + m.e, m.b * x + m.d * (y - 385) + m.f, 150 * m.a, 50 * m.d);
-  g.save(); g.globalAlpha *= fz; g.fillStyle = tp.cor; rr(x - 150, y - 430, 300, 92, 20); g.fill(); g.stroke();
+  g.save(); g.globalAlpha *= fz * PLACA; g.fillStyle = tp.cor; rr(x - 150, y - 430, 300, 92, 20); g.fill(); g.stroke();
   txt("PORTÃO " + (i + 1), x, y - 404, 26, 900, "#fff"); txtFit(tp.nome, x, y - 366, 260, 40, 900, "#fff"); g.restore();
   if (on > 0) { g.save(); g.globalAlpha = on; for (let k = 0; k < 3; k++) { g.fillStyle = Math.floor(t * 4 + k) % 3 === 0 ? YEL : "#fff"; g.beginPath(); g.arc(x - 60 + k * 60, y - 440, 9, 0, 7); g.fill(); } g.restore(); }
 }
@@ -125,7 +126,7 @@ CENAS[0] = { chip: "",
   sons() { return [[.05, "whoosh"], [.35, "voa"], [wt(0, "dados") - .1, "ding"], [wt(0, "conta") - .1, "pop"], [wt(0, "sentido"), "misterio"]]; },
   draw(t) {
     const cam = camAt(t, [[0, 960, 600, .82], [FIMC[0], 980, 560, .9, "out"]]);
-    aeroporto(t, cam);
+    PLACA = 1; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, i < 4 ? .6 : 0));
     ORDEM.forEach((tp, i) => passageiro(((t * 260 + i * 330) % 3400) - 300, 760, .55, TIPO[tp].cor, TIPO[tp].nome.toLowerCase(), t, true, i));
     tela();
@@ -180,11 +181,11 @@ CENAS[3] = { chip: "O AEROPORTO",
   sons() { return [[INI[3] + .05, "voa"], [wt(3, "aeroporto"), "sino"], [wt(3, "dado"), "ding"], [wt(3, "nome"), "pop"], [wt(3, "numero"), "pop"], [wt(3, "foto"), "pop"], [wt(3, "iguais"), "tique"], [wt(3, "cartao"), "carimbo"], [wt(3, "tipo"), "ding"]]; },
   draw(t) {
     const tAe = wt(3, "aeroporto"), tDa = wt(3, "dado"), tIn = wt(3, "informacao"), tNo = wt(3, "nome"), tNu = wt(3, "numero"), tFo = wt(3, "foto"), tIg = wt(3, "iguais"), tPa = wt(3, "passageiro"), tCa = wt(3, "cartao"), tTi = wt(3, "tipo"), tPo = wt(3, "pode");
-    const cam = camAt(t, pullback(INI[3] + .2, 2, [1500, 640, 1.6], [1500, 560, .8], INI[3]).concat([[tPa - .4, 1500, 560, .8], [tPa + .1, 1100, 600, 1.05], [FIMC[3], 1150, 600, 1.08]]));
-    aeroporto(t, cam);
+    const cam = camAt(t, pullback(INI[3] + .2, 2, [1500, 640, 1.6], [1500, 430, .8], INI[3]).concat([[tPa - .4, 1500, 430, .8], [tPa + .1, 1100, 600, 1.05], [FIMC[3], 1150, 600, 1.08]]));
+    PLACA = 1 - seg(t, tDa - .4, tDa); aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, seg(t, tAe - .3 + i * .12, tAe + i * .12)));
     const pas = [["Ana", "texto"], ["12", "numero"], ["📷", "imagem"], ["22/06", "data"], ["sim", "logico"]];
-    pas.forEach(([v, tp], i) => { const k = seg(t, [tNo, tNu, tFo, tIg, tIg + .3][i] - .3, [tNo, tNu, tFo, tIg, tIg + .3][i] + .5); if (k <= 0) return; passageiro(lerp(500, 1000 + i * 170, eout(k)), 760, .8, TIPO[tp].cor, v, t, k < 1, i); });
+    pas.forEach(([v, tp], i) => { const k = seg(t, [tNo, tNu, tFo, tIg, tIg + .3][i] - .3, [tNo, tNu, tFo, tIg, tIg + .3][i] + .5); if (k <= 0) return; passageiro(lerp(500, 1000 + i * 190, eout(k)), 760, 1, TIPO[tp].cor, v, t, k < 1, i); });
     tela();
     palavraMascara("DADO", 960, 170, seg(t, tDa - .1, tDa + .5) * (1 - seg(t, tPa - .4, tPa - .1)), 100, "uma informação: nome, número, foto…");
     cartaoEmbarque(960, 420, .9, "Ana", "texto", seg(t, tCa - .2, tCa + .3) * (1 - seg(t, FIMC[3] - .5, FIMC[3] - .2)), -.03);
@@ -198,7 +199,7 @@ function cenaPortao(t, k, idx, extras) {
   const tPo = wt(k, "Portao"), xg = GX(idx);
   const camAnt = idx > 0 ? GX(idx - 1) : GX(0) - 300;
   const cam = camAt(t, [[INI[k], camAnt + 120, 470, .95], [tPo + .1, xg + 120, 470, .95], [FIMC[k], xg + 160, 470, .97]]);
-  aeroporto(t, cam);
+  PLACA = 1; aeroporto(t, cam);
   ORDEM.forEach((_, i) => portao(i, t, i === idx ? seg(t, tPo - .2, tPo + .3) : 0));
   extras && extras.mundo && extras.mundo(t);
   tela();
@@ -277,7 +278,7 @@ CENAS[8] = { chip: "IMAGEM · SOM · VÍDEO",
     const tIm = wt(8, "Imagem"), tRe = wt(8, "recortar"), tTa = wt(8, "tamanho"), tSo = wt(8, "Som"), tTo = wt(8, "tocar"), tVo = wt(8, "volume"), tVi = wt(8, "video"), tTo2 = wt(8, "tocar", 1), tPa = wt(8, "pausar"), tAv = wt(8, "avancar");
     const foco = t < tSo - .2 ? 4 : t < tVi - .2 ? 5 : 6;
     const cam = camAt(t, [[INI[8], GX(3) + 160, 470, .95], [tIm - .1, GX(4) + 120, 470, .95], [tSo - .2, GX(5) + 120, 470, .95], [tVi - .2, GX(6) + 120, 470, .95], [FIMC[8], GX(6) + 150, 470, .97]]);
-    aeroporto(t, cam);
+    PLACA = 1; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, i === foco ? 1 : i > 3 && ((i === 4 && t > tIm) || (i === 5 && t > tSo) || (i === 6 && t > tVi)) ? .35 : 0));
     tela();
     textoNaFala(t, [["IMAGEM", tIm], ["·", tSo - .1], ["SOM", tSo], ["·", tVi - .1], ["VÍDEO", tVi]], 960, 160, 84);
@@ -297,7 +298,7 @@ CENAS[9] = { chip: "TELEFONE É TEXTO!",
   draw(t) {
     const tEr = wt(9, "erro"), tTe = wt(9, "telefone"), tCe = wt(9, "CEP"), tCo = wt(9, "Codigo"), tPa = wt(9, "parecem"), tTx = wt(9, "texto"), tNi = wt(9, "Ninguem"), tUs = wt(9, "usado"), tAl = wt(9, "algarismos");
     const cam = camAt(t, [[INI[9], GX(1) + 230, 470, .9], [tTx - .4, GX(0) + 300, 470, .9], [FIMC[9], GX(0) + 300, 480, .92]]);
-    aeroporto(t, cam);
+    PLACA = 1; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, i === 1 ? seg(t, tTe - .2, tTe + .2) * (1 - seg(t, tPa, tPa + .3)) : i === 0 ? seg(t, tTx - .2, tTx + .2) : 0));
     /* telefone e CEP tentam o portão NÚMERO e são mandados ao portão TEXTO */
     const ida = eio(seg(t, tPa + .1, tTx + .2));
@@ -319,7 +320,7 @@ CENAS[10] = { chip: "LISTA",
   draw(t) {
     const tMu = wt(10, "muitos"), tCo = wt(10, "colecoes"), tLi = wt(10, "lista"), tMe = wt(10, "mesmo"), tOr = wt(10, "ordem"), tFi = wt(10, "fila"), tCh = wt(10, "chamada"), tCp = wt(10, "compras");
     const cam = camAt(t, [[INI[10], 1300, 520, .85], [tLi - .2, 1300, 560, .95], [FIMC[10], 1350, 560, 1]]);
-    aeroporto(t, cam);
+    PLACA = 1; aeroporto(t, cam);
     portao(2, t, .8);
     /* a fila de embarque: dados do mesmo tipo, um depois do outro, numerados */
     const fila = ["Bia", "Téo", "Nina", "Rafa", "Lia"];
@@ -401,7 +402,7 @@ CENAS[14] = { chip: "",
   sons() { return [[INI[14] + .1, "whoosh"], [wt(14, "portal"), "festa"]]; },
   draw(t) {
     const cam = camAt(t, [[INI[14], 1300, 520, .9], [FIM, 1300, 520, .86]]);
-    aeroporto(t, cam);
+    PLACA = 1; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, .5));
     tela();
     lara(640, 880, .62, [[INI[14], "feliz"]], t); caua(1280, 880, .6, [[INI[14], "animada"]], t);
