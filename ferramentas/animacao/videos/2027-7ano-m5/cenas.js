@@ -33,12 +33,12 @@ CENAS[0] = { chip: "",
   sons() { return [[.05, "whoosh"], [.3, "desce"], [wt(0, "reaproveitar") - .1, "ding"], [wt(0, "festa"), "festa"]]; },
   draw(t) {
     const cam = camAt(t, [[0, 960, 620, .85], [FIMC[0], 960, 580, .92, "out"]]);
-    patio(t, cam); caixaPresente(960, 600, .6 + .25 * seg(t, 0, 1.5), "#ef4444", "#fde047", t, Math.sin(t * 2) * .03);
+    patio(t, cam); caixaPresente(960, 730, .36 + .2 * seg(t, 0, 1.5), "#ef4444", "#fde047", t, Math.sin(t * 2) * .03);
     tela();
     palavra("DECOMPOR E", 960, 150, seg(t, .1, .5), 64);
     letraJanela("REAPROVEITAR", 960, 300, 150, seg(t, .2, .8), (c2, w, h, tt) => { c2.fillStyle = "#ef4444"; c2.fillRect(0, 0, w, h); c2.fillStyle = "#fde047"; c2.fillRect(0, h * .42, w, h * .16); for (let i = 0; i < 6; i++) c2.fillRect(((i * .2 + tt * .08) % 1.2) * w - 20, 0, 24, h); }, t);
     palavraMascara("A FESTA QUE PARECIA IMPOSSÍVEL!", 960, 450, seg(t, wt(0, "festa") - .3, wt(0, "festa") + .4), 56);
-    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 820, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 864, 46, 900, NAVY); g.restore();
+    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 836, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 880, 46, 900, NAVY); g.restore();
   } };
 
 /* ================= cena 1 — A CAIXA-MONTANHA ================= */
@@ -52,7 +52,7 @@ CENAS[1] = { chip: "A CAIXA-MONTANHA",
     const em = t > tEm ? Math.sin(t * 18) * 6 : 0;
     caio(420 + em, 880, .6, [[INI[1], "animada"], [tGi - .05, "surpresa"], [tEm - .05, "foco"], [tMe - .05, "preocupada"]], t);
     duda(620 + em, 880, .58, [[INI[1], "feliz"], [tGi - .05, "surpresa"], [tEm - .05, "foco"], [tMe - .05, "pensando"]], t);
-    if (t > tFa && t < tMe + .5) { ["bora!", "empurra!", "eu acho que…", "não, assim!"].forEach((s, i) => balao(s, 300 + i * 220, 330 + (i % 2) * 70, 1, i % 2 ? 1 : -1)); }
+    if (t > tFa && t < tMe - .1) { ["bora!", "empurra!", "eu acho que…", "não, assim!"].forEach((s, i) => balao(s, 300 + i * 220, 330 + (i % 2) * 70, 1, i % 2 ? 1 : -1)); }
     tela();
     pilula("organizem a festa da turma!", 960, 190, seg(t, tMi - .1, tMi + .3) * (1 - seg(t, tGi - .3, tGi)), "#fff", 40, NAVY);
     pilula("e a caixa nem se mexeu!", 960, 190, seg(t, tMe - .1, tMe + .3), "#fecaca", 40, "#991b1b");
@@ -107,11 +107,11 @@ CENAS[5] = { chip: "NO PROGRAMA",
   sons() { return [[wt(5, "programa"), "whoosh"], [wt(5, "refrao"), "ding"], [wt(5, "copiou"), "tec"], [wt(5, "trabalheira"), "desce"]]; },
   draw(t) {
     const tPg = wt(5, "programa"), tCa = wt(5, "Caio"), tRe = wt(5, "refrao"), tV1 = wt(5, "verso"), tCo = wt(5, "copiou"), tTr = wt(5, "trabalheira");
-    const cam = camAt(t, [[INI[5], 960, 540, 1], [tTr - .2, 960, 600, 1.1], [FIMC[5], 960, 600, 1.12]]);
+    const cam = camAt(t, [[INI[5], 960, 540, 1], [tTr - .2, 960, 560, 1.04], [FIMC[5], 960, 560, 1.05]]);
     telaGrandeFundo(t, cam, "#f5f3ff");
     const linhas = [["mostrar", "verso 1"], ["mostrar", "la la la"], ["mostrar", "la la la"], ["mostrar", "verso 2"], ["mostrar", "la la la"], ["mostrar", "la la la"]];
-    g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(560, 180, 1100, 760, 20); g.fill(); g.stroke();
-    linhas.forEach(([a, b], i) => bloco(640, 230 + i * 100, [a + " na tela", { s: b, tipo: "txt" }], seg(t, tV1 - .2 + i * .45, tV1 + .1 + i * .45), t, { cor: COR_BLOCO.mostrar, brilho: b === "la la la" && t > tCo ? pisca(t, tCo, FIMC[5]) * .6 : 0 }));
+    g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(560, 230, 1100, 640, 20); g.fill(); g.stroke();
+    linhas.forEach(([a, b], i) => bloco(640, 270 + i * 94, [a + " na tela", { s: b, tipo: "txt" }], seg(t, tV1 - .2 + i * .45, tV1 + .1 + i * .45), t, { cor: COR_BLOCO.mostrar, brilho: b === "la la la" && t > tCo ? pisca(t, tCo, FIMC[5]) * .6 : 0 }));
     caio(300, 880, .6, [[INI[5], "animada"], [tCo - .05, "foco"], [tTr - .05, "triste"]], t);
     tela();
     pilula("o refrão se repete", 1110, 160, seg(t, tRe - .1, tRe + .3) * (1 - seg(t, tTr - .3, tTr)), YEL, 40);
@@ -126,7 +126,7 @@ CENAS[6] = { chip: "BLOCO PRÓPRIO",
     const cam = camAt(t, [[INI[6], 960, 540, 1], [FIMC[6], 960, 540, 1.02]]);
     telaGrandeFundo(t, cam, "#f5f3ff");
     const junta = eio(seg(t, tRp, tPr));
-    [0, 1, 2, 3].forEach(i => { const x0 = 400 + (i % 2) * 300, y0 = 420 + Math.floor(i / 2) * 200; g.save(); g.globalAlpha *= 1 - junta * .9; bloco(lerp(x0, 820, junta), lerp(y0, 520, junta), ["mostrar na tela", { s: "la la la", tipo: "txt" }], 1, t, { cor: COR_BLOCO.mostrar }); g.restore(); });
+    [0, 1, 2, 3].forEach(i => { const x0 = 400 + (i % 2) * 300, y0 = 420 + Math.floor(i / 2) * 200; g.save(); g.globalAlpha *= 1 - junta; bloco(lerp(x0, 820, junta), lerp(y0, 520, junta), ["mostrar na tela", { s: "la la la", tipo: "txt" }], 1, t, { cor: COR_BLOCO.mostrar }); g.restore(); });
     const kb = seg(t, tPr - .3, tPr + .2); if (kb > 0) { g.save(); g.translate(960, 560); g.scale(back(cl(kb)), back(cl(kb))); g.fillStyle = ROXO_B; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-260, -150, 520, 300, 30); g.fill(); g.stroke(); emoji("🎵", -170, -60, 80); txt("refrão", 40, -60, 64, 900, "#fff"); g.fillStyle = "rgba(255,255,255,.9)"; rr(-210, 10, 420, 100, 16); g.fill(); txt("la la la, la la la", 0, 60, 34, 800, NAVY); g.restore(); }
     const kc = seg(t, tCh - .1, tCh + .3); if (kc > 0) { [[-420, "chamar"], [420, "chamar"]].forEach(([dx, s]) => { g.save(); g.globalAlpha *= kc; setaTracejada(960 + dx, 820, 960 + dx * .5, 720, kc, t); pilula(s, 960 + dx, 840, 1, YEL, 32); g.restore(); }); }
     tela();
@@ -209,8 +209,8 @@ CENAS[11] = { chip: "MISSÃO CUMPRIDA",
     const cam = camAt(t, pullback(tMe - .3, 2, [960, 600, 1.3], [960, 540, .95], INI[11]));
     patio(t, cam);
     for (let i = 0; i < 12; i++) { g.strokeStyle = NAVY; g.lineWidth = 3; g.beginPath(); g.moveTo(100 + i * 160, 300); g.lineTo(180 + i * 160, 330); g.stroke(); g.fillStyle = ["#f472b6", "#fde047", "#60a5fa"][i % 3]; g.beginPath(); g.moveTo(140 + i * 160, 316); g.lineTo(170 + i * 160, 326); g.lineTo(150 + i * 160, 370); g.fill(); }
-    PARTES.forEach((p, i) => caixinha(p, 400 + i * 380, 620, .85, seg(t, tJu - .2 + i * .2, tJu + .2 + i * .2), t, t > tJu + .4 + i * .2));
-    caio(700, 880, .58, [[INI[11], "feliz"], [tCu - .05, "orgulhosa"]], t, 0); duda(1220, 880, .58, [[INI[11], "animada"], [tCu - .05, "feliz"]], t, 0);
+    PARTES.forEach((p, i) => caixinha(p, 400 + i * 380, 500, .85, seg(t, tJu - .2 + i * .2, tJu + .2 + i * .2), t, t > tJu + .4 + i * .2));
+    caio(880, 900, .48, [[INI[11], "feliz"], [tCu - .05, "orgulhosa"]], t, 0); duda(1050, 900, .48, [[INI[11], "animada"], [tCu - .05, "feliz"]], t, 0);
     if (t > tJu) for (let i = 0; i < 6; i++) { g.save(); g.globalAlpha = .7; txt(i % 2 ? "♪" : "♫", 960 + Math.sin(t * 2 + i) * 300, 700 - ((t * 80 + i * 60) % 300), 50, 900, "#7c3aed"); g.restore(); }
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 180, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
@@ -241,7 +241,7 @@ CENAS[13] = { chip: "",
     const cam = camAt(t, [[INI[13], 960, 560, .95], [FIM, 960, 580, 1]]);
     patio(t, cam);
     tela();
-    const ka = seg(t, v + .8, FIM); if (ka > 0) { const y = lerp(1000, 560, eout(ka)); PARTES.forEach((p, i) => caixinha(p, 1400 + (i - 1.5) * 110, y - 200 - (i % 2) * 40, .45, 1, t, true)); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 5; rr(1240, y - 40, 320, 80, 16); g.fill(); g.stroke(); txt("MISSÃO 5 ✓", 1400, y + 2, 38, 900, NAVY); }
+    const ka = seg(t, v + .8, FIM); if (ka > 0) { const y = lerp(1100, 720, eout(ka)); PARTES.forEach((p, i) => caixinha(p, 1400 + (i - 1.5) * 110, y - 200 - (i % 2) * 40, .45, 1, t, true)); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 5; rr(1240, y - 40, 320, 80, 16); g.fill(); g.stroke(); txt("MISSÃO 5 ✓", 1400, y + 2, 38, 900, NAVY); }
     const corre = eio(seg(t, v + 2.4, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 70;
     caio(lerp(480, 760, corre), 880 - pulo, .62, [[INI[13], "feliz"], [tPo - .05, "animada"], [v + .5, "maravilhada"], [tBate - .1, "feliz"]], t, corre > 0 && corre < 1 ? 1 : 0);
     virado(lerp(1040, 1000, corre) + 0, () => duda(lerp(1040, 1000, corre), 880 - pulo, .6, [[INI[13], "animada"], [v + .5, "maravilhada"], [tBate - .1, "feliz"]], t, 0));
