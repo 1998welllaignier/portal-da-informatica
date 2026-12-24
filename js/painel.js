@@ -530,7 +530,7 @@
           ${P.musica ? ch("musica", e.musica, "🎵 Música ambiente", "neste computador") : ""}
           <p class="ms-acs">${ac("placar", "🏆 Placar no projetor", "Abre o placar numa aba nova, para projetar")}${ac("vivo", "🔴 Ao vivo", "Quem está fazendo o quê, quem precisa de atenção")}</p></div>
       </div>
-      <div class="ms-pe"><span class="ms-dentro" data-ms-dentro>${esc(((saEstado() || { S: [] }).S.find(x => x.k === "dentro") || {}).txt || "👥 Dentro agora: contando…")}</span>
+      <div class="ms-pe"><span class="ms-dentro" data-ms-dentro></span>
         ${fo ? `<span>🚪 ${fo} fora da aula <small>(↩️ na 🎤 Aula ao vivo, na sala de espera ou no 🔴 Ao vivo)</small></span>` : ""}
         ${P.visitante && P.visitante.liga() ? ac("visitante", "🎟️ Chegou aluno de outra turma") : ""}</div>`;
   }
@@ -539,7 +539,8 @@
     const e = mesaEstado(); const mostra = !!(e && !e.fora);
     box.hidden = !mostra; document.body.classList.toggle("com-mesa", mostra && /^#\/painel\/aula(\/|$)/.test(location.hash));
     if (!mostra) return;
-    const html = mesaHtml(e); if (html !== box._html) { box._html = html; box.innerHTML = html; }
+    const html = mesaHtml(e); if (html !== box._html) { box._html = html; box.innerHTML = html; }   // só redesenha quando uma chave muda (redesenhar à toa engolia o toque do professor)
+    const dt = box.querySelector("[data-ms-dentro]"), txt = ((saEstado() || { S: [] }).S.find(x => x.k === "dentro") || {}).txt || "👥 Dentro agora: contando…"; if (dt && dt.textContent !== txt) dt.textContent = txt;
   }
   async function mesaSoltarTela() {   // desliga o que estiver na tela de todos (uma coisa só de cada vez)
     const ab = P.palco && P.palco.aberto(); if (ab) { try { await ab.fechar(true); } catch (e) {} }

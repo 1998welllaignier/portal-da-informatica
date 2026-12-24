@@ -10,7 +10,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js"); con
     // o "estou aqui" real só vem do servidor: apaga a ajuda do "entrou hoje", que escondia o defeito
     await pr.evaluate(async n => { for (let i = 1; i <= n; i++) await window.PORTAL.nuvem.db().collection("progresso").doc("sim" + i + "_entrada").delete(); }, al.length);
     await esp(9000); await T.fecharJanelas(pr);
-    const status = (await pr.locator(".pp-status").innerText()).replace(/\s+/g, " "); R[k] = { status: status.slice(0, 700) };
+    const status = (await pr.locator(".pp-status").innerText() + " " + await pr.locator(".pp-mesa:not([hidden])").innerText().catch(() => "")).replace(/\s+/g, " "); R[k] = { status: status.slice(0, 700) };
     C[k + "_dentro"] = new RegExp("Dentro agora: " + al.length + " de").test(status);
     const errado = Math.abs(prof) >= 2 * MIN; C[k + "_aviso"] = /relógio deste computador está 10 min adiantado/.test(status) === errado;
     if (errado) { await pr.screenshot({ path: "/tmp/relogio-aviso.png" }); const h0 = await pr.evaluate(() => location.hash);

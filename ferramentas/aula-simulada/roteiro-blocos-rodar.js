@@ -39,7 +39,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   // 🔴 no painel do professor: o Ao vivo mostra quem está errando muito nos blocos
   await a.waitForTimeout(3000);
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500); await T.fecharJanelas(prof);
-  await prof.locator("button", { hasText: "Ao vivo" }).first().click(); await prof.waitForTimeout(4000);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="vivo"], #pp-vivo:visible').first().click(); await prof.waitForTimeout(4000);
   const at = await prof.locator(".pp-vivo-dlg .pv-atencao").innerText().catch(() => "");
   await prof.locator(".pp-vivo-dlg .pv-atencao").screenshot({ path: "/tmp/blocos-aovivo.png" }).catch(() => {});
   R.professorVeNoAoVivo = /Errando muito nos blocos/.test(at); if (!R.professorVeNoAoVivo) console.log("atenção:", at.slice(0, 300));

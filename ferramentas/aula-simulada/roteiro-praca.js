@@ -101,10 +101,10 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   conf(/ponto seu/.test(await a1.locator(".pr-ppt-ult").innerText().catch(() => "")), "✊ pedra quebra ✌️ tesoura: ponto de quem escolheu pedra");
   void segredo;
   // 7) desligar a praça no painel: as mesas fecham
-  await prof.locator('[data-pc="liga"][data-v="false"]').click(); await espera(5000);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="praca"][aria-checked="true"], [data-pc="liga"][data-v="false"]:visible').first().click(); await espera(5000);
   conf(/encerrou/.test(await a1.locator(".pr-fim").innerText().catch(() => "")), "🎲 praça desligada no painel: as mesas abertas encerram");
   const g = (await T.loja())["config/geral"] || {};
   conf(g.praca && g.praca.liga === false && g.praca.tempo === 15, "a escolha do painel fica salva (config/geral.praca)");
-  await prof.locator('[data-pc="liga"][data-v="true"]').click(); await espera(1500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="praca"][aria-checked="false"], [data-pc="liga"][data-v="true"]:visible').first().click(); await espera(1500);
   const erros = [prof, proj, ...al].flatMap(p => p.erros || []); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));
   console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); await b.close(); process.exit(falhas ? 1 : 0); })();
