@@ -232,7 +232,7 @@ CENAS[8] = { chip: "O CAMINHO",
     tela();
     palavraMascara("CAMINHO", 960, 150, seg(t, tCm - .1, tCm + .5), 90);
     const caminho = [["Documentos", tDo], ["›", tEs - .1], ["Escola", tEs], ["›", tIn - .1], ["Informática", tIn], ["›", tTb - .1], ["trabalho.docx", tTb]];
-    g.save(); g.globalAlpha *= seg(t, tDo - .3, tDo) ; g.fillStyle = "rgba(255,255,255,.92)"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(330, 232, 1260, 92, 46); g.fill(); g.stroke(); g.restore(); textoNaFala(t, caminho, 960, 278, 50, YEL);
+    g.save(); g.globalAlpha *= seg(t, tDo - .3, tDo) ; g.fillStyle = "rgba(255,255,255,.92)"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(300, 232, 1320, 92, 46); g.fill(); g.stroke(); g.restore(); textoNaFala(t, caminho, 960, 278, 42, YEL);
     pilula("caixa dentro de caixa!", 1250, 470, seg(t, tCx - .1, tCx + .3), YEL, 46);
     virado(1790, () => caua(1790, 900, .44, [[INI[8], "pensando"], [tCm - .05, "curiosa"], [tCx - .05, "maravilhada"]], t));
   } };
