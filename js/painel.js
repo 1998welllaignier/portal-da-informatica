@@ -1013,6 +1013,13 @@
     // 🎡 Aula ao vivo aberta e recolhida (⬇ Ir ao painel): a roleta das Ferramentas usa a mesma lista da aula (antes, o botão não fazia nada)
     if (qual === "roleta" && P.palco && P.palco.aberto() && rolPalco) { if (rolPalco.tid === t.id) return rolPalco.rol(); return toast("A 🎤 Aula ao vivo aberta é do " + nomeTurma(rolPalco.tid) + ". Escolha essa turma ou feche a Aula ao vivo."); }
     if (document.querySelector(".pc-prof, .lgc, .lgc-escolha, .rl-cobre")) return;
+    /* 🖱️ 23/12/2026: duplo clique em “Abrir a Aula ao vivo” criava um 2º ouvinte do progresso da turma (a proteção acima só
+       vale depois de 1 a 3 s de carga). Agora a 2ª chamada espera a 1ª terminar. */
+    if (abrindoFerr) return; abrindoFerr = true; setTimeout(() => { abrindoFerr = false; }, 8000);
+    try { return await ferramentaLeitura2(t, qual, op); } finally { abrindoFerr = false; }
+  }
+  let abrindoFerr = false;
+  async function ferramentaLeitura2(t, qual, op) {
     const modo = modoTelas(); let jan0 = null;
     if (qual !== "roleta" && modo === "3") jan0 = window.open("#/telao/" + t.id, "telao-" + t.id, "popup,width=1280,height=720");   // 2 telas: abre a janela do projetor já no clique (o navegador bloqueia se abrir depois)
     await carregarSerie(t);
@@ -1033,7 +1040,7 @@
       const midL = hjL.fixo ? hjL.mid : missaoDaTurmaHoje(prog, hjL.mid);
       let juntas = [], revisaL = []; try { const sh = await db().collection("config").doc("hoje_" + t.id).get(); const hd = sh.exists ? sh.data() : {}; if (hd.dia === N.hoje()) { juntas = hd.junto || []; revisaL = hd.revisa || []; } } catch (e) {}
       if (midL === "rv" && !revisaL.length) revisaL = await revisaDaTurma(t);   // 🚂 Trem da Revisão: as estações = missões que a turma viu
-      if (!P.palco) return toast("Aula ao vivo indisponível.");
+      if (!P.palco) { try { u1(); } catch (e) {} return toast("Aula ao vivo indisponível."); }
       // 🧾 correção comentada (29/11/2026): se a turma já fez a prova deste bimestre, leva o resultado de cada questão (só números)
       let correcao = null; try { const sp = await db().collection("provas").where("turma", "==", t.id).get();
         const docs = sp.docs.map(x => x.data()).filter(x => x.tentativa === 1 && P.aidDoPeriodo(x.aid));
@@ -1486,8 +1493,11 @@
           b.textContent = "✅ liberado: peça para ele entrar de novo"; toast("🔓 Entrada liberada: o aluno digita o código de novo no computador novo; o antigo sai sozinho."); }
         catch (e) { b.disabled = false; toast("Não foi possível liberar: " + (e.message || e)); } });
     };
-    let unsub0 = null;
+    let unsub0 = null, gerT = 0;
+    /* 🧹 23/12/2026: fechar a janela durante o “Carregando…” ou trocar de turma rápido deixava um ouvinte ligado para sempre
+       (lendo o progresso da turma até recarregar a página). Agora cada carga confere se ainda é a mais nova e a janela está aberta. */
     const carregarT = async () => {
+      const ger = ++gerT, velho = () => ger !== gerT || !dlg.isConnected || !dlg.open;
       if (unsub) { unsub(); unsub = null; } if (unsub0) { unsub0(); unsub0 = null; }
       dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Carregando…</p>`;
       const t = turmas.find(x => x.id === tid);
@@ -1495,6 +1505,7 @@
       await P.carregarApostila(ap.id); await carregarSerie(t); const C = P.conteudo[ap.id], mid = (await missaoSugerida(t, C)) || C.missoes[0].id;
       const PART = await participantes(t), alunos = PART.alunos;   // 👥 todos que participam desta aula (18/11/2026)
       let fixo = false; try { const hh = await db().collection("config").doc("hoje_" + t.id).get(); fixo = hh.exists && hh.data().dia === N.hoje() && hh.data().mid === mid; } catch (e) {}
+      if (velho()) return;
       estado = { t, alunos, prog: [], C, mid, midPadrao: mid, fixo, aid: ap.id };
       botaoFinalizar(dlg.querySelector("#pv-fim"), tid);
       const uB = [...new Set([t.id, ...(PART.turmasProg || [])])].map(id => P.podio.ouvirBonus(id, () => { if (estado && estado.t.id === tid) pinta(); }));   // ⭐ XP da leitura guiada (igual ao placar)

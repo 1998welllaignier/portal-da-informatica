@@ -238,9 +238,9 @@
           dupla: s.alunoIds.length > 1 ? s.alunoIds.filter(x => x !== alunoId) : [],
           // 🏆 26/11/2026: o XP da missão exatamente como a barra do aluno mostra; o placar, o Ao vivo e o pódio usam este número
           ...(xpVisto != null ? { xp: xpVisto } : {}),
+          ...(okB && m.id !== "rc" ? { basicoOkEm: { [dia]: Date.now() } } : {}),   // 💰 23/12/2026: no mesmo envio (antes era uma 2ª gravação a cada resposta)
           dias: { [dia]: Date.now() }, atualizado: Date.now()
         }), { merge: true });
-        if (okB && m.id !== "rc") await ref.set({ basicoOkEm: { [dia]: Date.now() } }, { merge: true });
       }
       enviados[chave] = assinatura;
       N.ultimoEnvio = Date.now();
