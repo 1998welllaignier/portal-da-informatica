@@ -215,7 +215,7 @@ CENAS[10] = { chip: "COMBINADOS",
     pilula("👂 ouvir a ideia do outro", 560, 700, seg(t, tOu - .1, tOu + .3), YEL, 38);
     pilula("🤝 o erro é da dupla", 1360, 700, seg(t, tEr - .1, tEr + .3), YEL, 38);
     tela();
-    palavraMascara("COMBINADOS DA DUPLA", 960, 170, seg(t, tCb - .1, tCb + .5), 80);
+    palavraMascara("COMBINADOS DA DUPLA", 960, 185, seg(t, tCb - .1, tCb + .5), 66);
   } };
 
 /* ================= cena 11 — O POUSO ================= */

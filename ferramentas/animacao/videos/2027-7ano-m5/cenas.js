@@ -148,7 +148,7 @@ CENAS[7] = { chip: "MEUS BLOCOS",
     [0, 1].forEach(i => bloco(670, 400 + i * 100, ["mostrar na tela", { s: "la la la", tipo: "txt" }], seg(t, tLa - .2 + i * .4, tLa + .2 + i * .4), t, { cor: COR_BLOCO.mostrar }));
     if (t > tNa) visto(1180, 300, 36, seg(t, tNa, tNa + .3));
     tela();
-    palavraMascara("PARA FAÇA ALGO", 1150, 170, seg(t, tRo - .1, tRo + .5) * (1 - seg(t, tNa - .4, tNa - .1)), 70, "o bloco roxo da gaveta Meus blocos");
+    palavraMascara("PARA FAÇA ALGO", 1100, 185, seg(t, tRo - .1, tRo + .5) * (1 - seg(t, tNa - .4, tNa - .1)), 60, "o bloco roxo da gaveta Meus blocos");
     pilula("o bloco refrão nasceu!", 1150, 170, seg(t, tNa - .1, tNa + .3), YEL, 44);
     caio(1700, 900, .46, [[INI[7], "foco"], [tNa - .05, "feliz"]], t);
   } };
@@ -241,7 +241,7 @@ CENAS[13] = { chip: "",
     const cam = camAt(t, [[INI[13], 960, 560, .95], [FIM, 960, 580, 1]]);
     patio(t, cam);
     tela();
-    const ka = seg(t, v + .8, FIM); if (ka > 0) { const y = lerp(1100, 720, eout(ka)); PARTES.forEach((p, i) => caixinha(p, 1400 + (i - 1.5) * 110, y - 200 - (i % 2) * 40, .45, 1, t, true)); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 5; rr(1240, y - 40, 320, 80, 16); g.fill(); g.stroke(); txt("MISSÃO 5 ✓", 1400, y + 2, 38, 900, NAVY); }
+    const ka = seg(t, v + .8, FIM); if (ka > 0) { const y = lerp(870, 720, eout(ka)); g.save(); g.globalAlpha *= seg(ka, 0, .25); PARTES.forEach((p, i) => caixinha(p, 1400 + (i - 1.5) * 110, y - 200 - (i % 2) * 40, .45, 1, t, true)); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 5; rr(1240, y - 40, 320, 80, 16); g.fill(); g.stroke(); txt("MISSÃO 5 ✓", 1400, y + 2, 38, 900, NAVY); g.restore(); }
     const corre = eio(seg(t, v + 2.4, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 70;
     caio(lerp(480, 760, corre), 880 - pulo, .62, [[INI[13], "feliz"], [tPo - .05, "animada"], [v + .5, "maravilhada"], [tBate - .1, "feliz"]], t, corre > 0 && corre < 1 ? 1 : 0);
     virado(lerp(1040, 1000, corre) + 0, () => duda(lerp(1040, 1000, corre), 880 - pulo, .6, [[INI[13], "animada"], [v + .5, "maravilhada"], [tBate - .1, "feliz"]], t, 0));

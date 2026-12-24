@@ -201,7 +201,7 @@ CENAS[8] = { chip: "TESTAR",
 
 /* --------- cenas 9 e 10: o método do detetive (4 vagas) --------- */
 function temposMetodo() { return [wt(9, "um"), wt(9, "dois"), wt(10, "tres"), wt(10, "quatro")]; }
-function metodo(t, x, y, s, ativo) { const q = temposMetodo(), P = [["▶", "rodar"], ["⚖️", "comparar"], ["🔍", "achar o bloco"], ["☝️", "mudar uma coisa só e testar"]];
+function metodo(t, x, y, s, ativo) { const q = temposMetodo(), P = [["▶", "rodar"], ["⚖️", "comparar"], ["🔍", "achar o bloco"], ["🎯", "mudar uma coisa só e testar"]];
   g.save(); g.translate(x, y); g.scale(s, s); P.forEach(([e, n], i) => { const cx = -510 + i * 340; if (t < q[i] - .25) { g.save(); g.strokeStyle = "rgba(30,42,74,.4)"; g.lineWidth = 5; g.setLineDash([14, 10]); rr(cx - 150, -100, 300, 200, 22); g.stroke(); g.restore(); txt(String(i + 1), cx, 0, 60, 900, "rgba(30,42,74,.3)"); return; }
     const k = seg(t, q[i] - .25, q[i] + .2); g.save(); g.translate(cx, 0); g.scale(back(cl(k)), back(cl(k))); if (i === ativo) brilho(0, 0, 170, .8, t); g.fillStyle = i === ativo ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -100, 300, 200, 22); g.fill(); g.stroke();
     g.fillStyle = YEL; g.beginPath(); g.arc(-110, -64, 26, 0, 7); g.fill(); g.stroke(); txt(String(i + 1), -110, -62, 30, 900, NAVY); emoji(i === 3 ? "1️⃣" : e, 0, -20, 60); txtFit(n, 0, 60, 270, 28, 900, NAVY); g.restore(); }); g.restore(); }
@@ -216,7 +216,7 @@ CENAS[9] = { chip: "O MÉTODO DO DETETIVE",
     metodo(t, 960, 380, .9, t < q[1] ? 0 : 1);
     const kc = seg(t, tLi - .2, tLi + .2); if (kc > 0) cartaoBranco(960, 720, 1000, 260, kc, -.01, () => { ["pulo", "pulo"].forEach((s, i) => txt((i + 1) + " " + ["pulo", "pulo"][i], -360, -60 + i * 60, 30, 800, NAVY, "left")); ["pulo", "Tchau"].forEach((s, i) => txt((i + 1) + " " + s, 140, -60 + i * 60, 30, 800, i === 1 ? "#b91c1c" : NAVY, "left")); g.fillStyle = `rgba(239,68,68,${.25 + .2 * Math.sin(t * 6)})`; rr(-400, -24, 800, 52, 10); g.fill(); txt("esperado", -280, -110, 24, 900, "#15803d"); txt("obtido", 220, -110, 24, 900, "#b91c1c"); const kp = seg(t, tPo - .1, tPo + .3); g.save(); g.globalAlpha *= kp; txt("o portal mostra a linha diferente", 0, 90, 28, 900, "#7c3aed"); g.restore(); });
     tela();
-    palavraMascara("O MÉTODO DO DETETIVE", 960, 170, seg(t, tDe - .1, tDe + .5), 72, "quatro passos");
+    palavraMascara("O MÉTODO DO DETETIVE", 960, 185, seg(t, tDe - .1, tDe + .5), 62, "quatro passos");
     virado(1790, () => duda(1790, 900, .42, [[INI[9], "explicando"], [tPo - .05, "feliz"]], t));
   } };
 
@@ -307,5 +307,5 @@ CENAS[14] = { chip: "",
     confete(t, tCl, 960, 560);
   } };
 
-comTransicoes(CENAS, { 1: "cortina", 3: "iris", 4: "wipe", 7: "cortina", 11: "iris", 12: "wipe", 13: "cortina", 14: "iris" });
+comTransicoes(CENAS, { 1: "cortina", 3: "iris", 4: "wipe", 5: "iris", 7: "cortina", 11: "iris", 12: "wipe", 13: "cortina", 14: "iris" });
 iniciarVideo(CENAS);

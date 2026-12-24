@@ -64,15 +64,17 @@ CENAS[1] = { chip: "A INSCRIÇÃO",
   sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "acabar"), "tique"], [wt(1, "dedo"), "tec"], [wt(1, "teclado"), "tec"], [wt(1, "tela"), "tec"], [wt(1, "minuscula"), "alerta"]]; },
   draw(t) {
     const tIn = wt(1, "inscricao"), tAc = wt(1, "acabar"), tDe = wt(1, "dedo"), tOl = wt(1, "olha"), tPr = wt(1, "procura"), tTe = wt(1, "tela"), tNo = wt(1, "nome"), tMi = wt(1, "minuscula");
-    const cam = camAt(t, [[INI[1], 960, 540, 1], [tNo - .3, 1150, 400, 1.3], [FIMC[1], 1150, 400, 1.32]]);
+    const cam = camAt(t, [[INI[1], 960, 540, 1], [tNo - 1, 960, 540, 1], [tNo - .3, 1150, 400, 1.3], [FIMC[1], 1150, 400, 1.32]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     relogio(1700, 200, 70, t, true);
     const nome = t < tNo ? "l".repeat(0) + "lara".slice(0, Math.floor(seg(t, tDe, tNo) * 4)) : "lara";
     formulario(1150, 440, .95, nome + (Math.sin(t * 8) > 0 && t < tNo ? "|" : ""), "", 0, t);
     if (t > tMi - .1) brilho(1100, 335, 160, pisca(t, tMi, FIMC[1]), t, "248,113,113");
     /* o teclado com um dedo só e a cabeça indo e voltando */
+    g.save(); g.globalAlpha *= 1 - seg(t, tNo - 1, tNo - .7);
     teclado(330, 640, 62, k => (t > tDe && Math.floor(t * 2) % 4 === ["L", "A", "R", "A"].indexOf(k)) ? 1 : 0, null, false);
     lara(170, 900, .56, [[INI[1], "preocupada"], [tDe - .05, "foco"], [tMi - .05, "confusa"]], t);
+    g.restore();
     tela();
     placa("um dedo só: olha o teclado… olha a tela…", 760, 190, seg(t, tOl - .1, tOl + .3) * (1 - seg(t, tNo - .3, tNo)), "#fff", 36, NAVY);
     placa("tudo em minúscula!", 1150, 190, seg(t, tMi - .1, tMi + .3), "#fecaca", 40, "#991b1b");
@@ -83,12 +85,14 @@ CENAS[2] = { chip: "O ACENTO",
   sons() { return [[wt(2, "letra"), "tec"], [wt(2, "acento", 1), "tec"], [wt(2, "caiu"), "alerta"], [wt(2, "relogio"), "tique"]]; },
   draw(t) {
     const tLe = wt(2, "letra"), tAc = wt(2, "acento", 1), tCa = wt(2, "caiu"), tRe = wt(2, "relogio");
-    const cam = camAt(t, [[INI[2], 960, 540, 1], [tCa - .2, 960, 500, 1.1], [tRe - .1, 400, 640, 2.1], [FIMC[2], 400, 640, 2.12]]);
+    const cam = camAt(t, [[INI[2], 960, 540, 1], [tCa - .2, 960, 500, 1.1], [tRe - .6, 960, 500, 1.1], [tRe - .1, 400, 640, 2.1], [FIMC[2], 400, 640, 2.12]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const tk = (rot, x, k, ap) => { if (k <= 0) return; g.save(); g.translate(x, 470 + 16 * ap); g.scale(back(cl(k)), back(cl(k))); g.fillStyle = "#94a3b8"; rr(-90, -76, 180, 170, 22); g.fill(); g.fillStyle = "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-90, -90, 180, 170, 22); g.fill(); g.stroke(); txt(rot, 0, -6, 96, 900, NAVY); g.restore(); };
+    g.save(); g.globalAlpha *= 1 - seg(t, tRe - .6, tRe - .4);
     tk("E", 880, seg(t, tLe - .2, tLe + .2), pisca(t, tLe, tLe + .3)); txt("1º", 880, 330, 44, 900, "#991b1b");
     tk("´", 1280, seg(t, tAc - .2, tAc + .2), pisca(t, tAc, tAc + .3)); txt("2º", 1280, 330, 44, 900, "#991b1b");
     const kr = seg(t, tAc + .2, tAc + .5); if (kr > 0) { cartaoBranco(1080, 720, 560, 160, kr, -.02, () => { txt("e", -60, 0, 90, 900, NAVY); g.save(); g.translate(30 + Math.sin(t * 3) * 10, -30 + Math.sin(t * 2) * 8); txt("´", 0, 0, 90, 900, "#991b1b"); g.restore(); txt("✗", 170, 0, 80, 900, "#991b1b"); }); holofote(990, 690, 200, seg(t, tCa - .1, tCa + .3) * (1 - seg(t, tRe - .3, tRe)) * .22); }
+    g.restore();
     relogio(1700, 200, 70, t, true);
     lara(400, 880, .62, [[INI[2], "foco"], [tCa - .05, "confusa"], [tRe - .05, "triste"]], t);
     tela();

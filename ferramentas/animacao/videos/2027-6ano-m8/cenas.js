@@ -48,7 +48,7 @@ CENAS[0] = { chip: "",
     const cam = camAt(t, [[0, 960, 560, .9], [FIMC[0], 960, 540, .96, "out"]]);
     mansao(t, cam); estante(960, 610, .75, .5 + .5 * Math.sin(t * 1.5), t);
     tela();
-    letraJanela("ATALHOS", 960, 230, 200, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde68a"); gr.addColorStop(1, "#fb923c"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { c2.fillStyle = "#fde047"; c2.globalAlpha = .4 + .6 * Math.abs(Math.sin(tt * 3 + i)); c2.fillRect(i * w / 9 + 6, h * .6, w / 9 - 12, h * .25); } c2.globalAlpha = 1; }, t);
+    letraJanela("ATALHOS", 960, 250, 170, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde68a"); gr.addColorStop(1, "#fb923c"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { c2.fillStyle = "#fde047"; c2.globalAlpha = .4 + .6 * Math.abs(Math.sin(tt * 3 + i)); c2.fillRect(i * w / 9 + 6, h * .6, w / 9 - 12, h * .25); } c2.globalAlpha = 1; }, t);
     palavraMascara("AS PASSAGENS SECRETAS DO TECLADO!", 960, 420, seg(t, wt(0, "passagens") - .3, wt(0, "passagens") + .4), 54);
     const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 820, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 864, 46, 900, NAVY); g.restore();
   } };
@@ -172,7 +172,7 @@ CENAS[7] = { chip: "O COFRE ESCONDIDO",
     if (sai > 0 && sai < 1) { g.fillStyle = "#dbeafe"; g.strokeStyle = NAVY; g.lineWidth = 4; const x = lerp(960, 1620, sai), y = lerp(440, 700, sai); rr(x - 90, y - 34, 180, 68, 12); g.fill(); g.stroke(); txt("cópia", x, y + 2, 28, 900, "#1d4ed8"); }
     if (entra >= 1 && sai <= 0) { brilho(960, 440, 120, .7, t); emoji("📄", 960, 440, 90); }
     tela();
-    palavraMascara("ÁREA DE TRANSFERÊNCIA", 960, 170, seg(t, tAr - .1, tAr + .5), 70, "o lugar escondido onde fica o que foi copiado ou recortado");
+    palavraMascara("ÁREA DE TRANSFERÊNCIA", 960, 185, seg(t, tAr - .1, tAr + .5), 60, "o lugar escondido onde fica o que foi copiado ou recortado");
     pilula("entre copiar e colar, onde fica?", 960, 170, seg(t, tOn - .1, tOn + .3) * (1 - seg(t, tAr - .4, tAr - .1)), "#fff", 40, NAVY);
     caua(160, 900, .46, [[INI[7], "curiosa"], [tEs - .05, "maravilhada"]], t);
   } };
