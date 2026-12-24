@@ -83,7 +83,7 @@ CENAS[2] = { chip: "A NAVE",
   draw(t) {
     const tNa = wt(2, "nave"), tRo = wt(2, "rodopia"), tPg = wt(2, "programacao"), tDu = wt(2, "duas");
     if (t < tNa - .2) { const cam = camAt(t, [[INI[2], 960, 600, 1.52], [tNa - 1, 960, 600, 1.52], [tNa - .2, 960, 460, 4]]); salaInfo(t, cam); tela(); return; }
-    const cam = camAt(t, [[tNa - .2, 960, 540, 1.3], [tNa + .6, 960, 540, 1], [FIMC[2], 960, 540, 1.02]]);
+    const cam = camAt(t, [[tNa - .2, 960, 540, 1.3], [tNa + .6, 960, 540, 1], [FIMC[2], 960, 575, 1.07]]);
     ceu(t, cam);
     const giro = t > tRo - .3 && t < tPg - .2 ? (t - tRo) * 5 : 0, kN = 1 - seg(t, tPg - .3, tPg);
     if (kN > 0) { g.save(); g.globalAlpha *= kN; nave(960, 600, .9, t, { rot: giro }, () => { caio(140, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); duda(40, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); }); g.restore(); if (giro) riscosVelocidade(960, 600, giro, 1, t); }
@@ -259,7 +259,7 @@ CENAS[13] = { chip: "",
   sons() { const v = FIM_VOZ; return [[INI[13] + .1, "whoosh"], [wt(13, "duplas") - .1, "pop"], [wt(13, "portal") - .2, "pop"], [v + .45, "click"], [v + .5, "fecho"], [v + .8, "zum"], [v + 3.15, "festa"], [v + 3.2, "pop"]]; },
   draw(t) {
     const v = FIM_VOZ, tDu = wt(13, "duplas"), tPo = wt(13, "portal"), tCl = v + .5, tBate = v + 3.2;
-    const cam = camAt(t, [[INI[13], 960, 560, .95], [FIM, 960, 580, 1]]);
+    const cam = camAt(t, [[INI[13], 960, 560, .95], [FIM, 960, 580, 1], [FIM + 6, 960, 600, 1.05]]);
     ceu(t, cam); g.fillStyle = "#166534"; g.fillRect(-800, 900, 3600, 800);
     const voa = eio(seg(t, v + .8, v + 2.6));
     nave(lerp(1500, 2400, voa), lerp(700, 260, voa), .5, t, { rot: -.15 * voa, fogo: voa > 0 }, () => { if (t < v + 2.3) { caio(120, 100, .34, [[INI[13], "feliz"]], t); duda(-160, 100, .34, [[INI[13], "animada"]], t); } g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-260, 150, 520, 90, 18); g.fill(); g.stroke(); txt("MISSÃO 6 ✓", 0, 196, 52, 900, NAVY); });
