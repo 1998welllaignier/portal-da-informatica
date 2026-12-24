@@ -1,0 +1,29 @@
+Fractais: a parte parece o todo!
+
+Na trilha da mata, o Léo resolveu desenhar uma samambaia para o mural da escola, folhinha por folhinha. Desenhou dez, vinte, cinquenta… e o galho não acabava nunca!
+
+A Bia chegou com a sua lupa e aproximou um galho. Surpresa: cada folhinha parecia uma samambaia inteira, só que menor! E, aproximando mais, de novo a mesma forma!
+
+Essas formas se chamam fractais. Fractal é uma figura em que cada parte, ampliada, se parece com a figura inteira. E essa qualidade de a parte ser parecida com o todo tem nome: autossemelhança.
+
+O brócolis também é assim: cada pedacinho parece um brócolis pequeno. Já uma bola lisa não é fractal: aproxime um pedaço e ele não parece a bola inteira.
+
+E como se faz um fractal? Com recursão: a mesma regra repetida dentro de si mesma, em tamanhos cada vez menores. Cada vez que a regra é aplicada de novo, em tamanho menor, é um nível. Também se diz iteração.
+
+O mais famoso é o triângulo de Sierpinski, descrito em mil novecentos e quinze pelo matemático polonês Sierpinski. No nível zero, é um triângulo só. No nível um, ele é dividido em quatro triângulos menores, e o do meio é tirado: ficam três.
+
+No nível dois, cada um dos três vira três menores: nove. No nível três, vinte e sete. No nível quatro, oitenta e um! A cada nível, o número de triângulos pintados multiplica por três.
+
+Mas o desenho continua para sempre? Num desenho de verdade, a gente para num nível: é o caso base, a condição de parada. A tela não consegue mostrar triângulos menores que um ponto.
+
+Agora, a árvore fractal. Um tronco se divide em dois galhos. Cada galho se divide em dois galhos menores, e assim por diante. No nível um, são dois galhos novos. No nível dois, quatro. No nível três, oito. No nível quatro, dezesseis. Aqui, a cada nível, o número dobra: multiplica por dois.
+
+Quando o número de peças cresce sempre pela mesma conta, vezes dois ou vezes três, a gente diz que ele multiplica a cada nível. Aí fica fácil prever: no nível cinco do triângulo, são duzentos e quarenta e três.
+
+No editor, o bloco crescer chama a si mesmo. Se o nível for menor que quatro, ele sobe um nível, dobra os galhos, mostra na tela e chama crescer de novo. No nível quatro, para: é o caso base. E aparece: dois, quatro, oito, dezesseis galhos.
+
+O Léo trocou o desenho folha por folha pela regra: um galho que vira galhos menores, nível por nível, até o caso base. A samambaia do mural ficou pronta! Missão cumprida!
+
+Onde eu uso isso? Na natureza: samambaia, brócolis romanesco, raios, flocos de neve e rios vistos de cima. Nos jogos e nos filmes, montanhas e árvores são criadas por computador com fractais. E as antenas de celular podem ter forma de fractal, para captar sinais de vários tamanhos.
+
+Agora é com vocês: abram a Missão 8 no portal e descubram a regra dos fractais!
