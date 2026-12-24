@@ -64,7 +64,7 @@ function quadroRegras(t, x, y, s, tempos, ativa) {
   REGRAS.forEach(([e, r], i) => { const cx = -690 + i * 230, q = tempos[i];
     if (q == null || t < q - .25) { g.save(); g.strokeStyle = "rgba(30,42,74,.45)"; g.lineWidth = 5; g.setLineDash([14, 10]); rr(cx - 100, -110, 200, 220, 22); g.stroke(); g.restore(); return; }
     const k = seg(t, q - .25, q + .2), on = i === ativa; g.save(); g.translate(cx, 0); g.scale(back(cl(k)), back(cl(k))); if (on) brilho(0, 0, 150, .8, t);
-    g.fillStyle = on ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-100, -110, 200, 220, 22); g.fill(); g.stroke(); emoji(e, 0, -36, 70); txtFit(r, 0, 60, 180, 28, 900, NAVY); g.restore(); });
+    g.fillStyle = on ? "#fef9c3" : "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-100, -110, 200, 220, 22); g.fill(); g.stroke(); emoji(e, 0, -40, 70); const pl = r.split(" "); if (pl.length > 1 && r.length > 11) { const m = Math.ceil(pl.length / 2); txtFit(pl.slice(0, m).join(" "), 0, 48, 186, 30, 900, NAVY); txtFit(pl.slice(m).join(" "), 0, 82, 186, 30, 900, NAVY); } else txtFit(r, 0, 60, 186, 32, 900, NAVY); g.restore(); });
   g.restore();
 }
 
@@ -89,14 +89,14 @@ CENAS[1] = { chip: "NO GRUPO DA TURMA",
   sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "perdeu"), "sumiu"], [wt(1, "escreveu"), "tec"], [wt(1, "horrivel"), "alerta"], [wt(1, "foto"), "foto"], [wt(1, "triste"), "desce"]]; },
   draw(t) {
     const tPe = wt(1, "perdeu"), tBr = wt(1, "Bravo"), tEs = wt(1, "escreveu"), tMa = wt(1, "maiusculas"), tHo = wt(1, "horrivel"), tFo = wt(1, "foto"), tPd = wt(1, "pedir"), tLa = wt(1, "Lara", 1), tTr = wt(1, "triste");
-    const cam = camAt(t, [[INI[1], 960, 540, 1], [tHo - .3, 760, 500, 1.15], [tLa - .4, 1300, 520, 1.1], [tTr - .1, 1380, 600, 2.1], [FIMC[1], 1380, 600, 2.15]]);
+    const cam = camAt(t, [[INI[1], 960, 540, 1], [tHo - .3, 760, 500, 1.15], [tLa - .4, 1200, 520, 1.05], [tTr - .1, 1380, 760, 2.0], [FIMC[1], 1380, 760, 2.05]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     caua(420, 880, .64, [[INI[1], "triste"], [tBr - .05, "preocupada"], [tEs - .05, "foco"], [tHo - .05, "confusa"]], t);
     celular(760, 520, 1.05, () => { g.fillStyle = "#7c3aed"; g.fillRect(-104, -196, 208, 50); tz("grupo da turma", 0, -170, 20, 900, "#fff");
       const k1 = seg(t, tHo - .3, tHo); if (k1 > 0) { g.save(); g.translate(0, -90); g.scale(back(cl(k1)) * (1 + .05 * Math.sin(t * 20) * (t < tFo ? 1 : 0)), back(cl(k1))); g.fillStyle = "#fecaca"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, -40, 192, 80, 14); g.fill(); g.stroke(); txt("QUE TIME", 0, -14, 26, 900, "#991b1b"); txt("HORRÍVEL!", 0, 16, 26, 900, "#991b1b"); g.restore(); }
-      const k2 = seg(t, tFo - .2, tFo + .3); if (k2 > 0) { g.save(); g.globalAlpha *= k2; g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, 0, 192, 150, 14); g.fill(); g.stroke(); g.fillStyle = "#86efac"; g.fillRect(-84, 12, 168, 110); g.fillStyle = "#8b5cf6"; g.beginPath(); g.ellipse(10, 90, 30, 14, .6, 0, 7); g.fill(); txt("sem pedir", 0, 136, 16, 900, "#991b1b"); g.restore(); } });
+      const k2 = seg(t, tFo - .2, tFo + .3); if (k2 > 0) { g.save(); g.globalAlpha *= k2; g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, 0, 192, 150, 14); g.fill(); g.stroke(); g.fillStyle = "#86efac"; g.fillRect(-84, 12, 168, 110); g.strokeStyle = "#fff"; g.lineWidth = 3; g.strokeRect(-70, 24, 140, 86); g.beginPath(); g.moveTo(0, 24); g.lineTo(0, 110); g.stroke(); g.save(); g.translate(14, 78); g.rotate(1.1); g.fillStyle = "#7c3aed"; rr(-10, -22, 20, 40, 6); g.fill(); g.fillStyle = "#8a5534"; g.beginPath(); g.arc(0, -32, 11, 0, 7); g.fill(); g.fillStyle = "#1c1310"; g.beginPath(); g.arc(0, -36, 11, Math.PI, 0); g.fill(); g.restore(); txt("💥", -34, 60, 26, 900, NAVY); txt("sem pedir", 0, 136, 16, 900, "#991b1b"); g.restore(); } });
     if (t > tHo - .1 && t < tFo) brilho(760, 430, 170, pisca(t, tHo, tFo), t, "248,113,113");
-    janelaPessoa(1380, 520, 1.4, t > tTr - .2 ? "triste" : "neutro", t, seg(t, tLa - .6, tLa - .2));
+    const kL = seg(t, tLa - .6, tLa - .2); if (kL > 0) { g.save(); g.globalAlpha *= kL; virado(1380, () => lara(1380, 960, .72, [[INI[1], "surpresa"], [tTr - .2, "triste"]], t)); g.restore(); }
     tela();
     pilula("tudo em maiúsculas", 760, 200, seg(t, tMa - .1, tMa + .3) * (1 - seg(t, tFo - .3, tFo)), "#fecaca", 40, "#991b1b");
   } };
@@ -109,9 +109,9 @@ CENAS[2] = { chip: "A CIDADE DOS BALÕES",
     const cam = camAt(t, pullback(tBa - .3, 2.2, [700, 420, 1.6], [960, 520, .9], INI[2]).concat([[tAt - .2, 960, 520, .9], [tGe - .2, 1100, 470, 1.2], [FIMC[2], 1100, 470, 1.22]]));
     cidade(t, cam);
     const voo = eio(seg(t, tBa, tJa + .4));
-    const alvos = [[640, 470], [1000, 400], [1330, 470], [1640, 420]];
-    alvos.forEach(([x, y], i) => { const k = seg(t, tJa - .2 + i * .25, tJa + .2 + i * .25); janelaPessoa(x, y, .6, t > tSe - .1 ? ["triste", "susto", "triste", "susto"][i] : "neutro", t, .001 + k); });
-    const bx = lerp(200, 1000, voo), by = lerp(420, 260, voo) - Math.sin(Math.PI * voo) * 60; balaoAr(bx, by, .8, "#ef4444", "QUE TIME HORRÍVEL!", t, 0);
+    const alvos = [[640, 470], [1000, 470], [1330, 470], [1640, 420]];
+    alvos.forEach(([x, y], i) => { const k = seg(t, tJa - .2 + i * .25, tJa + .2 + i * .25); janelaPessoa(x, y, .6, t > Math.min(tSe - .1, tJa + .6 + i * .25) ? ["triste", "susto", "triste", "susto"][i] : "neutro", t, .001 + k); });
+    const bx = lerp(430, 1000, voo), by = lerp(420, 220, voo) - Math.sin(Math.PI * voo) * 60; balaoAr(bx, by, .8, "#ef4444", "QUE TIME HORRÍVEL!", t, 0);
     if (voo > 0 && voo < 1) riscosVelocidade(bx - 120, by, 0, .8, t, "rgba(255,255,255,.8)");
     tela();
     placa("atrás de cada janela tem gente de verdade", 960, 190, seg(t, tGe - .1, tGe + .3), YEL, 42);
@@ -193,14 +193,14 @@ CENAS[7] = { chip: "SENHA",
     const tp = temposRegras(), tSe = wt(7, "senha"), tCh = wt(7, "chave"), tAm = wt(7, "amigo"), tFo = wt(7, "forte"), tNa = wt(7, "Nada"), tUm = wt(7, "um"), tJu = wt(7, "Junte"), tMe = wt(7, "meio");
     const cam = camAt(t, [[INI[7], 960, 540, 1], [FIMC[7], 960, 540, 1.02]]);
     telaGrandeFundo(t, cam, "#ede9fe");
-    quadroRegras(t, 960, 300, .7, tp, 5);
+    quadroRegras(t, 960, 290, .8, tp, 5);
     /* a chave de casa, guardada no bolso */
     const kc = surge(t, tCh, tFo); cartaoBranco(960, 650, 900, 300, kc, -.01, () => { emoji("🔑", -280, -10, 140); txt("é só sua", 80, -40, 60, 900, NAVY); txt("nem o melhor amigo pega", 80, 40, 34, 800, "#7c3aed"); if (t > tAm) visto(330, -60, 32, 1, true); });
     /* o medidor de força */
     const km = seg(t, tFo - .2, tFo + .3); if (km > 0) cartaoBranco(960, 650, 1100, 320, km, .01, () => { txt("senha forte: comprida + maiúsculas + minúsculas + números + símbolos", 0, -110, 26, 800, NAVY);
       const fracas = [["123456", tUm], ["nome", tNa + .3], ["time", tNa + .7]]; fracas.forEach(([s2, q], i) => { const k = seg(t, q - .1, q + .3); g.save(); g.globalAlpha *= .2 + .8 * k; pilula(s2, -380 + i * 190, -20, 1, "#fecaca", 30, "#991b1b"); g.restore(); });
-      const nivel = t < tJu ? .2 : .2 + .8 * eio(seg(t, tJu, tMe + .3)); g.fillStyle = "#e2e8f0"; rr(-420, 50, 840, 40, 20); g.fill(); g.fillStyle = nivel > .7 ? VERDE : nivel > .4 ? "#f59e0b" : VERM; rr(-420, 50, 840 * nivel, 40, 20); g.fill();
-      if (t > tJu) { g.save(); g.globalAlpha *= seg(t, tJu, tJu + .4); txt("Pipoca#Lua7Bicicleta", 0, 130, 40, 900, VERDE); g.restore(); } });
+      const nivel = t < tJu ? .2 : .2 + .8 * eio(seg(t, tJu, tJu + 1.2)); if (nivel > .95) { pilula("forte ✓", 330, -20, seg(t, tJu + 1.2, tJu + 1.5), "#bbf7d0", 30, "#14532d"); } g.fillStyle = "#e2e8f0"; rr(-420, 50, 840, 40, 20); g.fill(); g.fillStyle = nivel > .7 ? VERDE : nivel > .4 ? "#f59e0b" : VERM; rr(-420, 50, 840 * nivel, 40, 20); g.fill();
+      if (t > tJu + .9) { g.save(); g.globalAlpha *= seg(t, tJu + .9, tJu + 1.3); txt("Pipoca#Lua7Bicicleta", -90, 130, 40, 900, VERDE); g.restore(); pilula("exemplo: não use esta!", 330, 130, seg(t, tJu + 1.6, tJu + 2), "#fecaca", 26, "#991b1b"); } });
     holofote(960, 780, 320, seg(t, tMe - .2, tMe + .2) * .22);
     tela();
     palavraMascara("SENHA", 960, 160, seg(t, tSe - .1, tSe + .5) * (1 - seg(t, tFo - .4, tFo - .1)), 90);
@@ -214,7 +214,7 @@ CENAS[8] = { chip: "CUIDADO!",
     const tp = temposRegras(), tDa = wt(8, "Dados"), tDe = wt(8, "desconhecido"), tPe = wt(8, "perigo"), tPa = wt(8, "pare"), tCo = wt(8, "conte"), tSo = wt(8, "sozinho");
     const cam = camAt(t, [[INI[8], 960, 540, 1], [tCo - .4, 960, 540, 1], [tCo + .2, 1100, 560, 1.08], [FIMC[8], 1100, 560, 1.1]]);
     cidade(t, cam);
-    const kd = surge(t, tDa, tDe); cartaoBranco(960, 420, 1200, 300, kd, -.01, () => { txt("dados pessoais", 0, -100, 44, 900, "#7c3aed"); ["nome completo", "endereço", "telefone", "escola", "onde estou agora"].forEach((s2, i) => pilula(s2, -460 + i * 230, 10, seg(t, tDa + .2 + i * .25, tDa + .5 + i * .25), "#ede9fe", 28, NAVY)); txt("não vão para quem você não conhece", 0, 100, 32, 900, "#991b1b"); });
+    const kd = surge(t, Math.min(tDa, FIMC[7] + .8), tDe); cartaoBranco(960, 420, 1200, 300, kd, -.01, () => { txt("dados pessoais", 0, -100, 44, 900, "#7c3aed"); ["nome completo", "endereço", "telefone", "escola", "onde estou agora"].forEach((s2, i) => pilula(s2, -460 + i * 230, 10, seg(t, tDa + .2 + i * .25, tDa + .5 + i * .25), "#ede9fe", 28, NAVY)); txt("não vão para quem você não conhece", 0, 100, 32, 900, "#991b1b"); });
     const kb = seg(t, tDe - .2, tDe + .3) * (1 - seg(t, tPa, tPa + .4)); if (kb > 0) { balaoAr(1250, 320, .8, "#64748b", "", t, 0, kb); ["foto?", "endereço?", "segredo dos adultos?"].forEach((s2, i) => pilula(s2, 1250, 470 + i * 70, seg(t, tDe + i * .35, tDe + .3 + i * .35) * kb, "#e2e8f0", 30, NAVY)); holofote(1250, 400, 280, kb * .22); }
     const kp = seg(t, tPe - .1, tPe + .3) * (1 - seg(t, tCo - .3, tCo)); if (kp > 0) { g.save(); g.translate(700, 520); g.scale(back(cl(kp)), back(cl(kp))); g.fillStyle = "#fde047"; g.strokeStyle = NAVY; g.lineWidth = 7; g.beginPath(); g.moveTo(0, -120); g.lineTo(130, 100); g.lineTo(-130, 100); g.closePath(); g.fill(); g.stroke(); txt("!", 0, 30, 120, 900, NAVY); txt("PERIGO", 0, 150, 44, 900, "#991b1b"); g.restore(); }
     caua(lerp(420, 1000, eio(seg(t, tCo, tCo + 1.2))), 880, .62, [[INI[8], "curiosa"], [tDe - .05, "preocupada"], [tPa - .05, "foco"], [tSo - .05, "feliz"]], t, t > tCo && t < tCo + 1.2 ? 1 : 0);
@@ -235,7 +235,7 @@ CENAS[9] = { chip: "GOLPE!",
     if (quebra < 1) { brilho(960, 420, 260, .9, t); balaoAr(960, 400, 1.4 * (1 - .2 * quebra), "#facc15", "", t, 0); }
     else { g.save(); g.globalAlpha *= 1 - seg(t, tGo + .3, tGo + .8); g.fillStyle = "#facc15"; for (let i = 0; i < 8; i++) { const a = i / 8 * 7, d = 60 + 200 * seg(t, tGo + .3, tGo + .8); g.beginPath(); g.arc(960 + Math.cos(a) * d, 400 + Math.sin(a) * d, 26, 0, 7); g.fill(); } g.restore(); }
     if (t > tGo) glitch(t, tGo, .25, .5);
-    [["VOCÊ GANHOU! 🎁", tPr, 640, 300], ["SÓ HOJE! ⏰", tPs, 1290, 300], ["MANDE O CÓDIGO 🔢", tSe, 960, 600]].forEach(([s2, q, x, y]) => { const k = seg(t, q - .1, q + .3) * (1 - seg(t, tCl - .3, tCl)); if (k > 0) { pilula(s2, x, y, k, "#fef9c3", 36, "#92400e"); g.save(); g.translate(x + 150, y - 40); g.strokeStyle = NAVY; g.lineWidth = 7; g.globalAlpha *= k; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.stroke(); g.beginPath(); g.moveTo(22, 22); g.lineTo(46, 46); g.stroke(); g.restore(); } });
+    [["VOCÊ GANHOU! 🎁", tPr, 640, 300], ["SÓ HOJE! ⏰", tPs, 1290, 300], ["MANDE O CÓDIGO 🔢", tSe, 960, 600]].forEach(([s2, q, x, y]) => { const k = seg(t, q - .1, q + .3) * (1 - seg(t, tCl - .3, tCl)); if (k > 0) { pilula(s2, x, y, k, "#fef9c3", 36, "#92400e"); g.save(); g.font = `900 36px ${F}`; g.translate(x + g.measureText(s2).width / 2 + 70, y - 34); g.strokeStyle = NAVY; g.lineWidth = 7; g.globalAlpha *= k; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.stroke(); g.beginPath(); g.moveTo(22, 22); g.lineTo(46, 46); g.stroke(); g.restore(); } });
     const kn = seg(t, tCl - .2, tCl + .3); if (kn > 0) cartaoBranco(960, 700, 1200, 220, kn, -.01, () => { [["🔗✂", "não clique no link", tCl], ["🤐", "não responda", tRe], ["🙋", "conte a um adulto", tCo]].forEach(([e, s2, q], i) => { const k = seg(t, q - .1, q + .3); g.save(); g.globalAlpha *= .2 + .8 * k; emoji(e, -440 + i * 400, -30, 60); txt(s2, -440 + i * 400, 50, 30, 900, NAVY); g.restore(); }); });
     tela();
     palavraMascara("É GOLPE!", 960, 180, seg(t, tGo - .1, tGo + .5) * (1 - seg(t, tCl - .4, tCl - .1)), 96);
@@ -250,9 +250,9 @@ CENAS[10] = { chip: "APOIE O COLEGA",
     const cam = camAt(t, [[INI[10], 960, 540, 1], [FIMC[10], 960, 540, 1.03]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const cards = [["🚫", "não compartilhe a ofensa", tCo], ["🤝", "apoie o colega", tAp], ["📸", "guarde o print", tPr], ["🚩", "denuncie", tDe]];
-    cards.forEach(([e, s2, q], i) => { const on = pisca(t, q, (cards[i + 1] || [0, 0, tPv + 1])[2]); cartaoBranco(330 + i * 420, 600, 380, 320, seg(t, q - .2, q + .2), i % 2 ? .02 : -.02, () => { if (on > 0) brilho(0, 0, 170, on, t); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(-140, -120, 30, 0, 7); g.fill(); g.stroke(); txt(String(i + 1), -140, -118, 32, 900, NAVY); emoji(e, 0, -40, 90); txtFit(s2, 0, 80, 340, 32, 900, NAVY); }); });
+    cards.forEach(([e, s2, q], i) => { const on = pisca(t, q, (cards[i + 1] || [0, 0, tPv + 1])[2]); cartaoBranco(300 + i * 400, 600, 360, 320, seg(t, q - .2, q + .2), i % 2 ? .02 : -.02, () => { if (on > 0) brilho(0, 0, 170, on, t); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(-140, -120, 30, 0, 7); g.fill(); g.stroke(); txt(String(i + 1), -140, -118, 32, 900, NAVY); emoji(e, 0, -40, 90); txtFit(s2, 0, 80, 320, 32, 900, NAVY); }); });
     tela();
-    termoIngles("print", "imprimir", "aqui: a foto da tela, que serve de prova", 960, 200, seg(t, tPr - .1, tPr + .4) * (1 - seg(t, tDe - .4, tDe - .1)));
+    termoIngles("print", "imprimir", "aqui: a foto da tela, que serve de prova", 900, 240, seg(t, tPr - .1, tPr + .4) * (1 - seg(t, tDe - .4, tDe - .1)));
     pilula("e se alguém for ofendido?", 960, 200, seg(t, tOf - .1, tOf + .3) * (1 - seg(t, tPr - .4, tPr - .1)), YEL, 44);
     pilula("avise a rede social, a escola ou um adulto", 960, 200, seg(t, tDe + .2, tDe + .6), "#fff", 38, NAVY);
     virado(1790, () => caua(1790, 900, .44, [[INI[10], "preocupada"], [tAp - .05, "explicando"], [tPv - .05, "feliz"]], t));
@@ -266,9 +266,9 @@ CENAS[11] = { chip: "MISSÃO CUMPRIDA",
     const cam = camAt(t, [[INI[11], 960, 540, 1], [tTo - .2, 960, 520, .95], [FIMC[11], 960, 520, .97]]);
     cidade(t, cam);
     const sobe = eio(seg(t, tTo, tTo + 1.4));
-    const kb = seg(t, tEs - .2, tEs + .3); if (kb > 0) { const x = lerp(700, 1100, sobe), y = lerp(540, 300, sobe); g.save(); g.translate(x, y); g.scale(back(cl(kb)), back(cl(kb))); g.fillStyle = "#dcfce7"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-300, -90, 600, 180, 26); g.fill(); g.stroke(); txt("hoje não deu, mas no próximo", 0, -40, 30, 800, NAVY); txt("jogo a gente treina junto.", 0, 0, 30, 800, NAVY); const kt = seg(t, tTo - .1, tTo + .3); g.save(); g.globalAlpha *= kt; txt("Quem topa? 🙂", 0, 50, 34, 900, "#15803d"); g.restore(); g.restore(); }
+    const kb = seg(t, tEs - .2, tEs + .3); if (kb > 0) { const x = lerp(700, 1150, sobe), y = lerp(540, 340, sobe); g.save(); g.translate(x, y); g.scale(back(cl(kb)), back(cl(kb))); g.fillStyle = "#dcfce7"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-300, -90, 600, 180, 26); g.fill(); g.stroke(); txt("hoje não deu, mas no próximo", 0, -40, 30, 800, NAVY); txt("jogo a gente treina junto.", 0, 0, 30, 800, NAVY); const kt = seg(t, tTo - .1, tTo + .3); g.save(); g.globalAlpha *= kt; txt("Quem topa? 🙂", 0, 50, 34, 900, "#15803d"); g.restore(); g.restore(); }
     [[1380, 470], [1640, 420], [640, 470]].forEach(([x, y], i) => { const k = seg(t, tTo + .6 + i * .2, tTo + .9 + i * .2); janelaPessoa(x, y, .6, k > .5 ? "feliz" : "neutro", t, .001 + k); if (k > .5) emoji("❤️", x, y - 100 - 20 * Math.sin(t * 3 + i), 50); });
-    const kf = seg(t, tFt - .2, tFt + .3) * (1 - seg(t, tCu - .3, tCu)); if (kf > 0) cartaoBranco(960, 300, 560, 200, kf, -.02, () => { g.fillStyle = "#86efac"; g.fillRect(-250, -80, 260, 160); ["🙂", "😀", "😄", "🙂"].forEach((e, i) => emoji(e, -220 + i * 60, 0, 40)); [0, 1, 2, 3].forEach(i => visto(60 + i * 50, 0, 20, seg(t, tDx - .2 + i * .1, tDx + .1 + i * .1))); });
+    const kf = seg(t, tFt - .2, tFt + .3) * (1 - seg(t, tCu - .3, tCu)); if (kf > 0) cartaoBranco(500, 330, 520, 200, kf, -.02, () => { g.fillStyle = "#86efac"; g.fillRect(-250, -80, 260, 160); ["🙂", "😀", "😄", "🙂"].forEach((e, i) => emoji(e, -220 + i * 60, 0, 40)); [0, 1, 2, 3].forEach(i => visto(60 + i * 50, 0, 20, seg(t, tDx - .2 + i * .1, tDx + .1 + i * .1))); });
     caua(380, 880, .62, [[INI[11], "triste"], [tDs - .05, "pensando"], [tRe - .05, "animada"], [tCu - .05, "orgulhosa"]], t);
     virado(1650, () => lara(1650, 880, .6, [[INI[11], "triste"], [tDs + .3, "feliz"], [tCu - .05, "orgulhosa"]], t));
     tela();
