@@ -395,5 +395,5 @@ CENAS[16] = { chip: "",
   } };
 
 /* transições do próprio meio em toda troca de cenário, em rodízio (regra 33) */
-comTransicoes(CENAS, { 1: "cortina", 3: "iris", 9: "wipe", 12: "cortina", 14: "iris", 15: "wipe", 16: "cortina" });
+comTransicoes(CENAS, { 1: "cortina", 3: "iris", 8: "cortina", 9: "wipe", 12: "cortina", 14: "iris", 15: "wipe", 16: "cortina" });
 iniciarVideo(CENAS);
