@@ -342,11 +342,11 @@ CENAS[14] = { chip: "ACHOU!",
   sons() { return [[INI[14] + .05, "whoosh"], [wt(14, "extensoes"), "zum"], [wt(14, "DOCX"), "ding"], [wt(14, "sete"), "carimbo"], [wt(14, "Renomeou"), "tec"], [wt(14, "guardou"), "voa"], [wt(14, "Escola"), "pop"], [wt(14, "nunca"), "alerta"], [wt(14, "cumprida"), "festa"]]; },
   draw(t) {
     const tEx = wt(14, "extensoes"), tDc = wt(14, "DOCX"), tSe = wt(14, "sete"), tRe = wt(14, "Renomeou"), tGu = wt(14, "guardou"), tNu = wt(14, "nunca"), tCu = wt(14, "cumprida");
-    const cam = camAt(t, [[INI[14], 960, 540, 1], [tDc - .3, 960, 540, 1], [tDc + .05, 420, 640, 2.1], [tSe + .4, 420, 640, 2.1], [tRe - .1, 960, 540, 1], [tCu - .3, 960, 540, 1], [FIMC[14], 960, 540, .97]]);
+    const cam = camAt(t, [[INI[14], 960, 540, 1], [tDc - .3, 960, 540, 1], [tDc + .05, 520, 620, 1.9], [tSe + .4, 520, 620, 1.9], [tRe - .1, 960, 540, 1], [tCu - .3, 960, 540, 1], [FIMC[14], 960, 540, .97]]);
     quarto(t, cam);
     const fileiras = [["sem título 3", ".jpg"], ["sem título 4", ".mp3"], ["sem título 7", ".docx"], ["sem título 8", ".png"]];
     const voa = eio(seg(t, tGu - .2, tGu + .8)), sai = eio(seg(t, tGu, tGu + 1));
-    fileiras.forEach(([n, e], i) => { const ehDoc = e === ".docx", x = 640 + (i % 2) * 460, y = 380 + Math.floor(i / 2) * 140; if (ehDoc && (t > tRe)) return; g.save(); if (!ehDoc && t > tDc) g.globalAlpha *= .4 * (1 - sai);
+    fileiras.forEach(([n, e], i) => { const ehDoc = e === ".docx", x = 640 + (i % 2) * 460, y = 380 + Math.floor(i / 2) * 140; if (ehDoc && (t > tRe)) return; g.save(); if (!ehDoc && t > tDc) g.globalAlpha *= .4 * (1 - sai); if (!ehDoc) g.globalAlpha *= 1 - seg(t, tDc - .35, tDc) * (1 - seg(t, tSe + .4, tRe - .1));
       etiquetaArq(n, e, x - (ehDoc ? 0 : 600 * sai), y, .72, seg(t, INI[14] + .1 + i * .1, INI[14] + .4 + i * .1), (i % 2 ? .03 : -.03), ehDoc ? pisca(t, tDc, tRe) : pisca(t, tEx, tDc) * .5); g.restore(); });
     holofote(640, 520, 300, seg(t, tDc - .1, tDc + .3) * (1 - seg(t, tRe - .2, tRe + .1)) * .22);
     if (t > tRe) { const nm = "trabalho de ciências"; etiquetaArq(nm, ".docx", lerp(640, 1320, voa), lerp(520, 560, voa) - Math.sin(Math.PI * voa) * 180, .72 * (1 - .45 * voa), 1 - seg(t, tGu + .75, tGu + .95), 0, .3); }
