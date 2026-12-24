@@ -109,6 +109,13 @@ def fx(tipo):
         for k, m in enumerate((72, 76, 79, 84)):
             t = tt(.5); x = np.sin(2 * np.pi * nota(m) * t) * np.exp(-t * 6) * .22; s = int(k * .09 * SR); out[s:s + len(x)] += x
         return out
+    if tipo == "fecho":  # 🎉 final animado (24/12/2026): o arpejo da vinheta "O circuito" subindo + acorde, para o vídeo fechar com a mesma marca da abertura
+        out = np.zeros(int(SR * 3.2)); esc = [69, 72, 76, 79, 81, 84, 88, 91]
+        for i, m in enumerate(esc):
+            t = tt(.35); x = (np.sin(2 * np.pi * nota(m) * t) + .25 * np.sin(2 * np.pi * nota(m) * 2 * t)) * np.exp(-t * 9) * .2; s0 = int(i * .09 * SR); out[s0:s0 + len(x)] += x
+        for m in (57, 64, 69, 72, 76):
+            t = tt(2.2); x = (np.sin(2 * np.pi * nota(m) * t) + .3 * np.sin(2 * np.pi * nota(m) * 3 * t)) * np.exp(-t * 1.6) * .11; s0 = int(.8 * SR); out[s0:s0 + len(x)] += x[:len(out) - s0]
+        return out
     return np.zeros(10)
 
 if __name__ == "__main__":

@@ -206,3 +206,27 @@ function comTransicoes(C, mapa, dur) {
       if (tipo === "iris") iris(kk, 960, 480, B); else if (tipo === "cortina") cortinaDiagonal(kk, B); else wipe(kk, tipo === "wipe-cima" ? "cima" : "dir", B);
     }; });
 }
+
+/* ---------- 🎉 FINAL ANIMADO (24/12/2026, pedido do professor: "o final está muito seco… algo mais animador") ----------
+   Peças do cartão final que entram DEPOIS da última fala (VIDEO.final = segundos a mais, a voz não muda).
+   Use junto com o som "fecho" (o arpejo da vinheta "O circuito"), para o vídeo abrir e fechar com a mesma marca. */
+/** setinha do mouse desenhada (nunca a mão com um dedo em pé) */
+function cursorSeta(x, y, s, aperta) { g.save(); g.translate(x, y); g.scale(s * (1 - .12 * (aperta || 0)), s * (1 - .12 * (aperta || 0)));
+  g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; g.lineJoin = "round"; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 62); g.lineTo(16, 48); g.lineTo(28, 74); g.lineTo(40, 68); g.lineTo(28, 43); g.lineTo(48, 42); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+/** estrelinhas que estouram de um ponto (clique, toca-aqui); t0 = instante do estouro */
+function estouro(x, y, t, t0, cor) { const d = t - t0; if (d < 0 || d > .8) return; const k = d / .8; g.save(); g.globalAlpha *= 1 - k;
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, r1 = 30 + 140 * eout(k), r0 = 20 + 90 * eout(k); g.strokeStyle = i % 2 ? (cor || YEL) : "#fff"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.stroke(); }
+  g.restore(); }
+/** o botão da missão no portal: aparece (k), pulsa e é clicado pela setinha em tClique (estoura e some depois) */
+function botaoMissao(texto, x, y, k, t, tClique, cor) {
+  if (k <= 0) return; const ap = seg(t, tClique - .05, tClique + .08) * (1 - seg(t, tClique + .12, tClique + .3)), some = seg(t, tClique + .35, tClique + .6);
+  if (some >= 1) return; const z = back(cl(k)) * (1 + .05 * Math.sin(t * 7) * (t < tClique ? 1 : 0)) * (1 - .1 * ap) * (1 + .4 * some);
+  g.save(); g.globalAlpha *= 1 - some; g.translate(x, y); g.scale(z, z); g.font = `900 64px ${F}`; const w = g.measureText(texto).width + 150;
+  if (t > tClique - .6) brilho(0, 0, w * .7, .8, t);
+  g.fillStyle = "#0f172a"; rr(-w / 2 + 8, -52 + 12, w, 104, 52); g.fill();
+  g.fillStyle = cor || "#22c55e"; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-w / 2, -52 + 8 * ap, w, 104, 52); g.fill(); g.stroke();
+  txt("▶ " + texto, 0, 4 + 8 * ap, 64, 900, "#fff"); g.restore();
+  /* a setinha chega por baixo, à direita, e clica */
+  const ch = seg(t, tClique - .7, tClique - .1); if (ch > 0 && some < .5) cursorSeta(lerp(x + 520, x + 90, eout(ch)), lerp(y + 300, y + 10, eout(ch)), 1.2, ap);
+  estouro(x, y, t, tClique);
+}
