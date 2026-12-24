@@ -209,7 +209,10 @@
   function provaDoAluno(id, aid) { const k = id + "_" + aid + "_1"; if (!(k in provasCache)) provasCache[k] = db().collection("provas").doc(k).get().then(x => x.exists ? x.data() : null).catch(() => null); return provasCache[k]; }
   function ativoAluno() {
     const s = sessaoAluno(); if (!s || !s.nuvem || /^#\/(painel|prova|telao)/.test(location.hash)) return null;
-    for (const [t, d] of Object.entries(A.docs)) if (d && d.dia === hoje() && d.sessao && (d.momento === "video" || d.momento === "leitura") && Date.now() - (A.receb[t] || 0) < VELHO) return Object.assign({ turmaAula: t }, d);
+    for (const [t, d] of Object.entries(A.docs)) if (d && d.dia === hoje() && d.sessao && (d.momento === "video" || d.momento === "leitura") && Date.now() - (A.receb[t] || 0) < VELHO
+      /* 🔓 23/12/2026: se o painel do professor desligou de repente, o aviso velho prendia de novo por 3 min a cada recarga.
+         Agora também confere quando o professor deu notícia pela última vez (só com o relógio deste PC já medido). */
+      && !(melhorRtt < Infinity && d.vivoEm && agora() - d.vivoEm > VELHO)) return Object.assign({ turmaAula: t }, d);
     return null;
   }
   function gravarAluno(extra) { const s = sessaoAluno(), d = ativoAluno(); if (!s || !d) return;
@@ -489,7 +492,10 @@
     medir(db().collection("prof").doc("relogio"));
 
     /* ---- gravar: Firebase (alunos) + BroadcastChannel (projetor, no mesmo computador) ---- */
-    let passoUlt = "", xpOk = false;
+    let passoUlt = "", xpOk = false, outraViva = false, unDono = null, viMeu = false, cedeu = false; const meus = new Set([d.sessao]); const abertaEm = Date.now();
+    function ceder(naoAbriu) { if (cedeu) return; cedeu = true; xpOk = false; d.momento = "espera";   // sai sem gravar nada (quem manda agora é a outra tela)
+      if (!naoAbriu && P.toast) P.toast("👥 A Aula ao vivo foi aberta em outra tela. Esta fechou para não atrapalhar.");
+      fechar(true); }
     const publico = () => { const o = JSON.parse(JSON.stringify(d)); delete o.perguntas; return o; };
     function salvar(semPintar) {
       if (!xpOk) { if (!semPintar) pintar(); return; }   // 🛟 espera juntar os pontos de hoje antes de gravar a 1ª vez
@@ -523,6 +529,9 @@
       /* 02/12/2026 (8º B): o aluno que está acompanhando o palco (ping do doc "palco") também conta como "entrou" — antes a tabela dizia "0 de 32 entraram · 8 acompanhando" e o 🎡 sorteio ficava sem ninguém */
       const pp = pr.find(p => p.tipo === "palco" && p.alunoId === a.id && p.dia === hoje()); if (pp && ag - ms(pp.ping) < 180000) return true;
       /* e, como na 🚦 sala de espera do painel, quem tem "entrada" hoje (o sinal da sessão às vezes não chega) */
+      /* 🚪 23/12/2026: mas só nos primeiros 10 min da Aula ao vivo e se ele não tocou em Sair (sinal 0). Antes valia o dia todo:
+         quem já tinha ido embora contava como “na sala”, o “todos responderam” nunca chegava e a 🎡 roleta sorteava ausentes. */
+      if (Date.now() - abertaEm > 10 * 60000 || (s2 && s2.ping === 0)) return false;
       return pr.some(p => p.tipo === "entrada" && p.alunoId === a.id && p.dias && p.dias[hoje()]); }); };
     const docP = id => ctx.getProg().find(p => p.tipo === "palco" && p.alunoId === id && p.dia === hoje() && p.sessao === d.sessao);
     function contar() {
@@ -716,6 +725,7 @@
       if (P.lousa && P.lousa.fechar && P.lousa.estado && P.lousa.estado().modo) P.lousa.fechar();
       if (BC) BC.removeEventListener("message", onBC); removeEventListener("beforeunload", sairUnload);
       if (jan && !jan.closed) try { jan.close(); } catch (e) {}
+      try { unDono && unDono(); } catch (e) {} unDono = null;
       P.leituraAtual = null; document.body.classList.remove("pc-aberto", "pc-mini", "pc-2t"); if (pilula) pilula.remove(); cx.remove(); aberto = null;
     }
 
@@ -866,9 +876,17 @@
     /* 🛟 23/12/2026: reabrir a Aula ao vivo no mesmo dia (F5, outro computador, voltar depois do vídeo) zerava os pontos da
        leitura (a aula nova gravava xp: {} por cima). Agora, antes da 1ª gravação, junta os pontos e os leitores de hoje. */
     const xpP = db().collection("config").doc("palco_" + t.id).get().then(sn => { const o = sn.exists ? sn.data() : null;
+      outraViva = !!(o && o.dia === hoje() && o.sessao && o.sessao !== d.sessao && (o.momento === "leitura" || o.momento === "video") && agora() - (o.vivoEm || 0) < 90000);
       if (o && o.dia === hoje()) { Object.entries(o.xp || {}).forEach(([id, v]) => { d.xp[id] = Math.max(d.xp[id] || 0, v || 0); }); if (o.aid === d.aid && o.mid === d.mid) d.lidos = Object.assign({}, o.lidos || {}, d.lidos || {}); /* leitores: só se for o mesmo texto */ } })
-      .catch(() => {}).then(() => { xpOk = true; });
-    Promise.all([tr, avP.catch(() => {}), xpP]).then(() => { if (op.momento && op.momento !== "espera") ir(op.momento, op); });
+      .catch(() => {}).then(async () => {
+        /* 👥 23/12/2026: duas telas com a Aula ao vivo brigavam (o slide pulava, respostas se perdiam). Se outra tela está com a
+           aula aberta agora, pergunta; ao abrir aqui, a outra percebe e sai sozinha (sem gravar por cima). */
+        if (outraViva && P.confirmar && !(await P.confirmar("👥 A Aula ao vivo desta turma já está aberta em outra tela (outra aba ou outro computador). Abrir aqui e fechar a outra?", "Sim, abrir aqui"))) { ceder(true); return; }
+        xpOk = true;
+        try { unDono = db().collection("config").doc("palco_" + t.id).onSnapshot(sn => { const o = sn.exists ? sn.data() : null; if (!o) return;
+          meus.add(d.sessao); if (meus.has(o.sessao)) { viMeu = true; return; }
+          if (viMeu && o.dia === hoje() && o.vivoEm) ceder(); }, () => {}); } catch (e) {} });
+    Promise.all([tr, avP.catch(() => {}), xpP]).then(() => { if (!cedeu && op.momento && op.momento !== "espera") ir(op.momento, op); });
     xpP.then(() => { if (cx.isConnected) { salvar(); contar(); } });
     return aberto;
   }

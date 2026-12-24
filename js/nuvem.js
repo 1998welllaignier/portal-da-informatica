@@ -52,7 +52,9 @@
     await app(0).auth.setPersistence(on ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION).catch(() => null);
   };
 
-  const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  /* 🕐 23/12/2026: o “dia” vem da hora certa (P.relogio, medida com o servidor), não só do Windows: num PC com a data errada
+     (bateria do relógio fraca), o aluno ficava “aguardando o professor iniciar” a aula toda e aparecia como faltou. */
+  const hoje = () => { const d = new Date(P.relogio && P.relogio.agora ? P.relogio.agora() : Date.now()); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   N.hoje = hoje;
   const restaurados = {}, enviados = {}, jaOk = {};
   const limpo = o => JSON.parse(JSON.stringify(o == null ? null : o));
