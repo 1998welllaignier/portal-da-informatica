@@ -190,7 +190,7 @@ CENAS[6] = { chip: "REGRAS DA NETIQUETA",
 CENAS[7] = { chip: "SENHA",
   sons() { return [[wt(7, "senha"), "ding"], [wt(7, "chave"), "pop"], [wt(7, "forte"), "ding"], [wt(7, "Nada"), "alerta"], [wt(7, "Junte"), "pop"], [wt(7, "meio"), "festa"]]; },
   draw(t) {
-    const tp = temposRegras(), tSe = wt(7, "senha"), tCh = wt(7, "chave"), tAm = wt(7, "amigo"), tFo = wt(7, "forte"), tNa = wt(7, "Nada"), tUm = wt(7, "um", 2), tJu = wt(7, "Junte"), tMe = wt(7, "meio");
+    const tp = temposRegras(), tSe = wt(7, "senha"), tCh = wt(7, "chave"), tAm = wt(7, "amigo"), tFo = wt(7, "forte"), tNa = wt(7, "Nada"), tUm = wt(7, "um"), tJu = wt(7, "Junte"), tMe = wt(7, "meio");
     const cam = camAt(t, [[INI[7], 960, 540, 1], [FIMC[7], 960, 540, 1.02]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     quadroRegras(t, 960, 300, .7, tp, 5);
