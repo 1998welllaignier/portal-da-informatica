@@ -92,7 +92,7 @@ CENAS[1] = { chip: "NO GRUPO DA TURMA",
     const cam = camAt(t, [[INI[1], 960, 540, 1], [tHo - .3, 760, 500, 1.15], [tLa - .4, 1300, 520, 1.1], [tTr - .1, 1380, 600, 2.1], [FIMC[1], 1380, 600, 2.15]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     caua(420, 880, .64, [[INI[1], "triste"], [tBr - .05, "preocupada"], [tEs - .05, "foco"], [tHo - .05, "confusa"]], t);
-    celular(760, 520, 1.05, () => { g.fillStyle = "#7c3aed"; g.fillRect(-104, -196, 208, 50); txt("grupo da turma", 0, -170, 20, 900, "#fff");
+    celular(760, 520, 1.05, () => { g.fillStyle = "#7c3aed"; g.fillRect(-104, -196, 208, 50); tz("grupo da turma", 0, -170, 20, 900, "#fff");
       const k1 = seg(t, tHo - .3, tHo); if (k1 > 0) { g.save(); g.translate(0, -90); g.scale(back(cl(k1)) * (1 + .05 * Math.sin(t * 20) * (t < tFo ? 1 : 0)), back(cl(k1))); g.fillStyle = "#fecaca"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, -40, 192, 80, 14); g.fill(); g.stroke(); txt("QUE TIME", 0, -14, 26, 900, "#991b1b"); txt("HORRÍVEL!", 0, 16, 26, 900, "#991b1b"); g.restore(); }
       const k2 = seg(t, tFo - .2, tFo + .3); if (k2 > 0) { g.save(); g.globalAlpha *= k2; g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, 0, 192, 150, 14); g.fill(); g.stroke(); g.fillStyle = "#86efac"; g.fillRect(-84, 12, 168, 110); g.fillStyle = "#8b5cf6"; g.beginPath(); g.ellipse(10, 90, 30, 14, .6, 0, 7); g.fill(); txt("sem pedir", 0, 136, 16, 900, "#991b1b"); g.restore(); } });
     if (t > tHo - .1 && t < tFo) brilho(760, 430, 170, pisca(t, tHo, tFo), t, "248,113,113");
@@ -139,7 +139,7 @@ CENAS[3] = { chip: "NÃO TEM VOLTA",
 CENAS[4] = { chip: "NETIQUETA",
   sons() { return [[wt(4, "netiqueta"), "ding"], [wt(4, "net"), "pop"], [wt(4, "etiqueta"), "pop"], [wt(4, "maneiras"), "festa"]]; },
   draw(t) {
-    const tNt = wt(4, "netiqueta"), tNe = wt(4, "net", 1), tEt = wt(4, "etiqueta", 1), tBo = wt(4, "boas");
+    const tNt = wt(4, "netiqueta"), tNe = wt(4, "net", 1), tEt = wt(4, "etiqueta"), tBo = wt(4, "boas");
     const cam = camAt(t, [[INI[4], 960, 540, 1], [FIMC[4], 960, 540, 1.04]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const kN = seg(t, tNe - .1, tNe + .3), kE = seg(t, tEt - .1, tEt + .3), junta = eio(seg(t, tBo - .5, tBo + .2));
