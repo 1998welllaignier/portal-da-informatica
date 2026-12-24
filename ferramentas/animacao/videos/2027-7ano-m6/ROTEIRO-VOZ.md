@@ -56,7 +56,6 @@ E os combinados da dupla. Falar com respeito: acho que esse bloco vai dentro do 
 [orgulhoso, comemorando no fim]
 No fim, rodaram o programa: Cardápio de hoje, arroz, feijão, frango, suco. A nave pousou certinho na cantina, e cada um sabia explicar cada bloco. Missão cumprida!
 
-(pausa de 2 segundos)
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? No carro, o motorista dirige, e quem está ao lado olha o mapa: piloto e navegador. Num jogo cooperativo, um ataca, e o outro cuida da vida do time. E, nas empresas de tecnologia, programar em dupla ajuda a errar menos e a ensinar quem está começando.
 

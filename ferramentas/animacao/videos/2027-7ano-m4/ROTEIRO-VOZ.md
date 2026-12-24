@@ -62,7 +62,6 @@ Por que uma coisa só? O Caio, com pressa, mudou tudo de uma vez e… o robô pa
 [concentrado, depois comemorando no fim]
 Então ele desfez tudo e foi com calma. Esperado: pulo, pulo, pulo, Tchau. Obtido: pulo, Tchau. A diferença começou na linha dois! O responsável era o mostrar Tchau, dentro do repita. O Caio tirou o bloco para fora, testou de novo, e o Parafuso acertou. Missão cumprida!
 
-(pausa de 2 segundos)
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Quando um aplicativo atualiza com correções de erros, foi alguém depurando: achou e consertou os bugs. Quando a receita dá errado, você pensa: muito sal? Pouco tempo no forno? E, nos jogos, os testadores jogam muitas vezes procurando bugs antes de lançar.
 

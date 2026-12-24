@@ -57,7 +57,6 @@ Essas são as vantagens do bloco próprio. O programa fica mais curto, porque a 
 [orgulhoso, comemorando no fim]
 No dia da festa, as quatro partes se juntaram: decoração, comida, música e brincadeiras. A caixa que parecia uma montanha virou a melhor festa da turma. Missão cumprida!
 
-(pausa de 2 segundos)
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Num trabalho em grupo, cada um faz uma parte: introdução, pesquisa, cartaz. Isso é decompor. Na fábrica de carros, cada setor monta uma parte: motor, porta, pintura. E o botão compartilhar é um bloco pronto que muitos aplicativos reaproveitam, sem escrever de novo.
 
