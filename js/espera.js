@@ -620,6 +620,10 @@
     const salvarAviso = async mud => { const c = Object.assign(P.avisoSemana.cfg(geral.aviso), mud); geral.aviso = c; await db.collection("config").doc("geral").set({ aviso: c }, { merge: true }).catch(() => {}); desenhar(); };
     const salvarPraca = async mud => { const c = Object.assign(pracaCfg(), mud); geral.praca = c;
       await db.collection("config").doc("geral").set({ praca: c }, { merge: true }).catch(() => {}); if (carteiro) await carteiro.praca(c).catch(() => {}); desenhar(); };
+    /* 🎛️ 24/12/2026: a Mesa da aula (painel.js) usa estes mesmos comandos (um jeito só de ligar e desligar cada coisa) */
+    P.espera.ctl = { tid: t.id, interacoes: () => salaLiga, praca: () => pracaCfg(), salvarPraca, vivo: () => box.isConnected,
+      ligarInteracoes: async v => { if (!carteiro) return; await carteiro.ligar(v); salaLiga = !!v; desenhar(); },
+      largada: () => { if (carteiro) carteiro.largada().catch(() => {}); } };
     const ligarGavetas = () => {
       box.querySelectorAll(".es-gav").forEach(d => { if (abertas.has(d.dataset.g)) d.open = true; d.addEventListener("toggle", () => { if (d.open) abertas.add(d.dataset.g); else abertas.delete(d.dataset.g); if (d.open && d.dataset.g === "mesas") pintarMesas(); }); });
       box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const k = b.dataset.pc, v = JSON.parse(b.dataset.v); b.disabled = true;

@@ -676,3 +676,7 @@ html.vn .pr-mesa[data-g] .pr-mic > *,html.vn .pr-mesa[data-c] .pr-mic > *,html.v
 
 /* 🩹 23/12/2026 (achado pelo verificar-telas.js): no bloco escuro "Sua próxima missão", o "feito" do anel ficava escuro sobre azul-marinho */
 html.vn .bt-hoje .anel .meio i { color: rgba(255,255,255,.88); }
+
+/* 🎛️ 24/12/2026: com a Mesa da aula na tela, o quadro de status mostra só os avisos (os sinais já estão nas chaves) */
+html.vn body.com-mesa .painel-prof .pp-status .pp-st-sinais.bento-p, body.com-mesa .painel-prof .pp-status .pp-st-sinais { display: none !important; }
+html.vn .pp-mesa .ms-top h2, .pp-mesa .ms-top h2 { color: #fff !important; }

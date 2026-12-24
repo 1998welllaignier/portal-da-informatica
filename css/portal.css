@@ -4300,3 +4300,38 @@ html.vn .pr-sheet>.pr-mic{width:84px!important;height:84px!important;margin:0!im
 .pr-sheet .cr-conta{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100px;height:100px;flex:0 0 auto;border-radius:50%;border:8px solid #14b8a6;background:#fff;padding:0;margin:0;line-height:1;color:#0c2a4a}
 .pr-sheet .cr-conta .cr-conta-n{font-size:2.2rem}.pr-sheet .ps-cn{font-size:.7rem;font-weight:700}
 @media (max-width:700px){.pr-mesinhas{padding-bottom:300px}.pr-sheet{flex-wrap:wrap;gap:8px;padding:12px 14px;max-height:50vh}html.vn .pr-sheet>.pr-mic,.pr-sheet>.pr-mic,.pr-sheet .pr-regras,.pr-sheet .pr-mais,.pr-sheet .pr-dica,.pr-sheet .pr-como{display:none!important}.pr-sheet .pr-bts .btn-ok{font-size:1.1rem;padding:10px 16px}.pr-sheet .ps-tx{flex-basis:100%}.pr-sheet h3{font-size:1.2rem}.pr-sheet .pr-bts{min-width:0;flex:1 1 100%}.ps-l{width:70px;height:78px}.pr-sheet .cr-conta{width:76px;height:76px;border-width:6px}}
+
+/* 🎛️ MESA DA AULA (24/12/2026, desenho aprovado pelo professor: chaves estilo iPhone, verde = ligado) */
+.pp-mesa { margin: 12px 0; background: linear-gradient(160deg, #0f3b52, #134e5e); border-radius: 22px; padding: 14px 16px 16px; box-shadow: 0 8px 24px #0003; color: #0f2a3d; }
+.pp-mesa[hidden] { display: none; }
+.ms-top { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; color: #fff; margin-bottom: 12px; }
+.ms-top h2 { font-size: 1.3rem; margin: 0; color: #fff; }
+.ms-rel { margin-left: auto; background: #ffffff1f; padding: 6px 14px; border-radius: 999px; font-weight: 600; }
+.ms-top .ms-ac[data-ms="finalizar"] { background: #dc2626; color: #fff; border-color: #dc2626; font-size: .95rem; padding: 8px 16px; }
+.ms-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+@media (max-width: 1100px) { .ms-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .ms-grid { grid-template-columns: 1fr; } }
+.ms-g { background: #fff; border-radius: 16px; padding: 12px 14px; }
+.ms-g h3 { font-size: 1rem; margin: 0 0 2px; }
+.ms-s { margin: 0 0 8px; font-size: .8rem; color: #557; }
+.ms-it { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 12px; margin: 5px 0; background: #f3f6fa; border: 1px solid transparent; font: inherit; font-size: .95rem; color: inherit; cursor: pointer; }
+.ms-it:hover, .ms-it:focus-visible { border-color: #94a3b8; }
+.ms-it.on { background: #dcfce7; }
+.ms-it.ms-ocupado { opacity: .6; cursor: progress; }
+.ms-t { flex: 1; min-width: 0; } .ms-t b { font-weight: 600; display: block; } .ms-t small { display: block; color: #567; font-size: .76rem; }
+.ms-est { font-size: .72rem; font-weight: 800; width: 62px; text-align: center; color: #64748b; }
+.ms-it.on .ms-est { color: #15803d; }
+.ms-sw { width: 52px; height: 28px; border-radius: 999px; background: #cbd5e1; position: relative; flex: none; transition: background .2s; }
+.ms-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: left .2s; }
+.ms-it.on .ms-sw { background: #16a34a; } .ms-it.on .ms-sw::after { left: 27px; }
+.ms-acs { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-ac { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 6px 10px; font: inherit; font-size: .85rem; font-weight: 600; color: #1e1b4b; cursor: pointer; }
+.ms-ac:hover, .ms-ac:focus-visible { background: #e0e7ff; }
+.ms-info { margin: 8px 0 0; font-size: .85rem; padding: 6px 10px; border-radius: 10px; background: #f8fafc; } .ms-info.on { background: #fef3c7; }
+.ms-pe { background: #fff; border-radius: 16px; padding: 10px 14px; margin-top: 12px; display: flex; gap: 8px 18px; align-items: center; flex-wrap: wrap; font-size: .92rem; }
+.ms-dentro { font-weight: 700; }
+/* com a Mesa na tela, os mesmos comandos não aparecem em outro lugar da aba Aula (um lugar só para cada coisa) */
+body.com-mesa #pp-fim, body.com-mesa #pp-vivo, body.com-mesa #pp-placar, body.com-mesa #tc-bt,
+body.com-mesa .pp-cx-bts > button:not(.gav), body.com-mesa label.pp-auto:has([data-hj="trav"]),
+body.com-mesa .es-prof .es-largada, body.com-mesa .es-prof .es-aovivo, body.com-mesa .es-prof .es-sala-liga, body.com-mesa .es-prof .es-vis,
+body.com-mesa .es-prof .es-pc-lin:has([data-pc="liga"]), body.com-mesa .pp-status .pp-st-sinais { display: none !important; }

@@ -560,7 +560,8 @@
     mudarModo, entrarProva, sairProva, get modo() { return modo; },
     estilos: Object.fromEntries(Object.entries(ESTILOS).map(([k, v]) => [k, v.nome])), trocarEstilo, renderizar, get estilo() { return estilo; },
     abafar(ms) { abafarAte = Math.max(abafarAte, Date.now() + (ms || 2000)); avisarCalar(ms || 2000); aplicar(); setTimeout(aplicar, (ms || 2000) + 60); },
-    get ligada() { return ligada; }, AMB
+    get ligada() { return ligada; }, AMB,
+    alternar() { const b = document.querySelector(".mus-liga"); if (b) b.click(); }   // 🎛️ Mesa da aula (24/12/2026): o mesmo ▶ Ligar / ⏸ Desligar do 🎵
   };
   setTimeout(pintar, 1500); setInterval(pintar, 3000);
 })();

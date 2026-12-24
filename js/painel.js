@@ -328,7 +328,7 @@
   function saLigar(tid) {
     saParar(); SA.tid = tid; const t = turmasDeAula().find(x => x.id === tid); if (!t) return;
     const c = db().collection("config"), ok = () => saPintar(), erro = () => {};
-    ["hoje", "palco", "tela", "prova", "liberar"].forEach(k => SA.unsubs.push(c.doc(k + "_" + tid).onSnapshot(sn => { SA.d[k] = sn.exists ? sn.data() : null; ok(); }, erro)));
+    ["hoje", "palco", "tela", "prova", "liberar", "sala"].forEach(k => SA.unsubs.push(c.doc(k + "_" + tid).onSnapshot(sn => { SA.d[k] = sn.exists ? sn.data() : null; ok(); }, erro)));
     SA.unsubs.push(c.doc("geral").onSnapshot(sn => { const g = sn.exists ? sn.data() : {}; P.ajustes.aplicar(g); SA.d.geral = g; SA.cfg = Object.assign({}, SA_PADRAO, g.statusAula || {}); ok(); }, erro));
     SA.unsubs.push(db().collection(DIARIO).doc(tid).onSnapshot(sn => { SA.T = sn.exists ? sn.data() : {}; ok(); }, erro));
     if (P.foraAula) P.foraAula.ouvir(tid, saPintar);   // 🚪 quem foi tirado da aula
@@ -452,11 +452,149 @@
     // 🔑 a linha 🚨 Se precisar acompanha a aula (antes ficava com o texto de quando a aba abriu)
     try { const em = document.querySelector(".painel-prof .pp-emerg"), tE = em && em.dataset.turma === SA.tid && turmasDeAula().find(x => x.id === SA.tid);
       if (tE && SA.d.geral && SA.d.hoje !== undefined && SA.d.liberar !== undefined) { const tx = tarefasTurma(tE, SA.d.geral, SA.d.liberar || {}, SA.d.hoje || {}).txt, sp = em.querySelector(".st"); if (sp.textContent !== tx) sp.textContent = tx; } } catch (e) {}
+    try { mesaPintar(); } catch (e) { console.warn("mesa", e); }
     if (!SA.box || !SA.box.isConnected) return;
     if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; medirTopo(); return; }
     const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
     const html = saHtml(e, !!SA.cfg.mini, false);
     if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (SA.cfg.mini ? " mini" : ""); SA.box.innerHTML = html; medirTopo(); }
+  }
+  /* ============================================================
+     🎛️ MESA DA AULA (24/12/2026, pedido e desenho aprovados pelo professor: "um painel de controle da aula… ligar ou desligar
+     no mesmo botão… uma coisa só possa ser ligada se estiver desligada… nunca em dois lugares")
+     Aparece na aba 🎤 Aula depois do ▶️ Iniciar (e some no dia de prova). Cada coisa é UMA chave (verde = LIGADO, cinza = DESLIGADO)
+     que liga e desliga no mesmo lugar; o estado vem do Firebase (o mesmo do 📊 quadro de status), então vale também se outra tela mudar.
+       📽️ Na tela de todos (só uma de cada vez: ligar uma desliga a outra; desligar = a turma volta para a missão):
+          🎬 vídeo da missão e 📖 leitura guiada (🎤 Aula ao vivo, js/palco.js) · 🔗 vídeo do YouTube, ⬜ quadro e 🖥️ minha tela (📡 js/sala.js)
+       🔑 Tarefas e regras: 🏁 tarefas abertas (ligar = largada; desligar = a turma volta para a 🚦 sala de espera, tarefas fechadas),
+          🔒 só a missão de hoje, 🖥️ tela cheia obrigatória, ♾️ laboratório · 📝 valendo nota só mostra (escolhe-se no ▶️ Iniciar)
+       🏆 Placar e 🎮 jogos: 🎮 Servidor da turma, 🎉 interações, 🎵 música · ações: 🏆 placar no projetor, 🔴 Ao vivo
+       Faixa de baixo: 👥 quem está dentro, 🚪 fora da aula (↩️), 🎟️ aluno de outra turma, 🏁 Finalizar.
+     As mesmas chaves/botões que existiam espalhados (🧰 barra de ferramentas, 🖥️ tela cheia, 🔒 travar, 🏆/🔴/🏁 do topo) ficam
+     escondidos na aba Aula enquanto a Mesa aparece (body.com-mesa).
+     ============================================================ */
+  const MESA = { box: null, t: null, u: null, ocupado: false };
+  function mesaMontar(el, t, u) {
+    MESA.t = t; MESA.u = u;
+    if (!MESA.box) { MESA.box = document.createElement("section"); MESA.box.className = "pp-mesa"; MESA.box.setAttribute("aria-label", "Mesa da aula"); MESA.box.addEventListener("click", mesaClique); }
+    const ferr = el.querySelector("#pp-ferr"); (ferr || el.querySelector("#aula")).before(MESA.box);
+    MESA.box._html = ""; mesaPintar();
+  }
+  function mesaTelaAgora(tid) {   // o que está na tela de todos agora: video | leitura | youtube | quadro | espelho | ""
+    const hoje = N.hoje(), ab = P.palco && P.palco.aberto(), PL = SA.d.palco || {}, SL = SA.d.sala || {};
+    const mAb = ab && ab.d && ab.d() ? ab.d().momento : null;
+    const mo = mAb != null ? mAb : (PL.dia === hoje && P.relogio.agora() - saMs(PL.vivoEm || PL.em) < 180000 ? PL.momento : null);
+    if (mo === "video" || mo === "leitura") return mo;
+    const PR = P.sala && P.sala._PR, vivo = SL.dia === hoje && SL.modo && (PR && PR.t === tid || P.relogio.agora() - (+SL.vivoEm || 0) < 180000);
+    if (vivo) return SL.modo === "video" ? "youtube" : SL.modo;
+    return "";
+  }
+  function mesaEstado() {
+    const t = MESA.t; if (!t || SA.tid !== t.id) return null;
+    const hoje = N.hoje(), H = SA.d.hoje || {}, g = SA.d.geral, PV = SA.d.prova || {}, TL = SA.d.tela || {};
+    if (!g || SA.d.hoje === undefined || SA.d.liberar === undefined) return null;   // ainda lendo
+    const ini = H.dia === hoje && H.iniciadaDia === hoje, provaOn = !!(PV.aberta && PV.dia === hoje && (!PV.ate || PV.ate > Date.now()));
+    if (!ini || provaOn) return { fora: true };
+    const tf = tarefasTurma(t, g, SA.d.liberar || {}, H), ctl = P.espera && P.espera.ctl && P.espera.ctl.tid === t.id && P.espera.ctl.vivo() ? P.espera.ctl : null;
+    const pc = P.juntos && P.juntos.cfgPraca ? P.juntos.cfgPraca(g.praca) : { liga: true };
+    const AV = H.avaliativa && H.avaliativa.dia === hoje;
+    const C = P.conteudo && H.aid && P.conteudo[H.aid], mi = C && (C.missoes || []).find(x => x.id === H.mid);
+    return { t, H, tela: mesaTelaAgora(t.id), tarefas: tf.c === "on", tarefasTxt: tf.txt, espera: !!H.espera, largada: !!H.largadaEm,
+      travar: !!H.travar, missao: mi ? (mi.icone ? mi.icone + " " : "") + mi.titulo : (H.titulo || H.mid || "—"), cheia: !!(TL.cheia && TL.dia === hoje),
+      lab: P.ajustes.v("lab") !== false, av: !!AV, praca: pc.liga !== false, ctl, inter: ctl ? ctl.interacoes() : null,
+      musica: !!(P.musica && P.musica.ligada), ini: H.iniciadaEm ? saHm(saMs(H.iniciadaEm)) : "" };
+  }
+  function mesaHtml(e) {
+    const ch = (k, on, tit, sub, extra) => `<button type="button" class="ms-it${on ? " on" : ""}${extra || ""}" data-ms="${k}" role="switch" aria-checked="${on}"><span class="ms-t"><b>${tit}</b><small>${sub}</small></span><span class="ms-est">${on ? "LIGADO" : "DESLIG."}</span><span class="ms-sw" aria-hidden="true"></span></button>`;
+    const ac = (k, r, tit) => `<button type="button" class="ms-ac" data-ms="${k}"${tit ? ` title="${esc(tit)}"` : ""}>${r}</button>`;
+    const fo = P.foraAula ? Object.keys(P.foraAula.lista(e.t.id)).length : 0;
+    return `<div class="ms-top"><h2>🎛️ Mesa da aula · ${esc(nomeTurma(e.t.id))}</h2><span class="ms-rel">▶️ Iniciada${e.ini ? " às " + e.ini : ""}</span>${ac("finalizar", "🏁 Finalizar a aula", "As tarefas fecham e o pódio aparece no placar e na tela dos alunos")}</div>
+      <div class="ms-grid">
+        <div class="ms-g"><h3>📽️ Na tela de todos</h3><p class="ms-s">Só uma de cada vez: ligar uma desliga a outra. Desligar = a turma volta para a missão.</p>
+          ${ch("video", e.tela === "video", "🎬 Vídeo da missão", "no projetor e em todos os computadores, juntos")}
+          ${ch("leitura", e.tela === "leitura", "📖 Leitura guiada", "slides, roleta e perguntas relâmpago")}
+          ${ch("youtube", e.tela === "youtube", "🔗 Vídeo do YouTube", "cola o link e passa para todos")}
+          ${ch("quadro", e.tela === "quadro", "⬜ Quadro para a turma", "você risca e aparece em todos")}
+          ${ch("espelho", e.tela === "espelho", "🖥️ Minha tela", "sua tela (ou uma janela) em todos")}
+          <p class="ms-acs">${ac("palco", "🎤 Aula ao vivo", "Sala de espera ao vivo, vídeo, leitura, ⚔️ Revanche, 🚂 Trem e 📢 aviso")}${ac("roleta", "🎡 Roleta", "Sorteia um aluno em todas as telas")}</p></div>
+        <div class="ms-g"><h3>🔑 Tarefas e regras</h3><p class="ms-s">O que o aluno pode fazer agora.</p>
+          ${ch("tarefas", e.tarefas, "🏁 Tarefas abertas", e.tarefas ? (e.espera ? "a largada foi dada · desligar volta à 🚦 sala de espera" : "desligar leva a turma à 🚦 sala de espera") : e.espera && !e.largada ? "🚦 turma na sala de espera · ligar = dar a largada" : esc(e.tarefasTxt.replace(/^[^ ]+ /, "")))}
+          ${ch("travar", e.travar, "🔒 Só a missão de hoje", esc(e.missao))}
+          ${ch("cheia", e.cheia, "🖥️ Tela cheia obrigatória", "quem sair fica travado até voltar")}
+          ${ch("lab", e.lab, "♾️ Laboratório", "treino sem fim depois do Básico (todas as turmas)")}
+          <p class="ms-info${e.av ? " on" : ""}">📝 Valendo nota: <b>${e.av ? "sim, aula avaliativa" : "não"}</b> <small>(escolhe-se no ▶️ Iniciar)</small></p></div>
+        <div class="ms-g"><h3>🏆 Placar e 🎮 jogos</h3><p class="ms-s">Diversão e motivação.</p>
+          ${ch("praca", e.praca, "🎮 Servidor da turma", "jogos em grupo para quem terminou o Básico")}
+          ${e.inter == null ? "" : ch("inter", e.inter, "🎉 Interações", "figurinhas, toca aqui e jogos juntos")}
+          ${P.musica ? ch("musica", e.musica, "🎵 Música ambiente", "neste computador") : ""}
+          <p class="ms-acs">${ac("placar", "🏆 Placar no projetor", "Abre o placar numa aba nova, para projetar")}${ac("vivo", "🔴 Ao vivo", "Quem está fazendo o quê, quem precisa de atenção")}</p></div>
+      </div>
+      <div class="ms-pe"><span class="ms-dentro" data-ms-dentro>${esc(((saEstado() || { S: [] }).S.find(x => x.k === "dentro") || {}).txt || "👥 Dentro agora: contando…")}</span>
+        ${fo ? `<span>🚪 ${fo} fora da aula <small>(↩️ na 🎤 Aula ao vivo, na sala de espera ou no 🔴 Ao vivo)</small></span>` : ""}
+        ${P.visitante && P.visitante.liga() ? ac("visitante", "🎟️ Chegou aluno de outra turma") : ""}</div>`;
+  }
+  function mesaPintar() {
+    const box = MESA.box; if (!box || !box.isConnected) { document.body.classList.remove("com-mesa"); return; }
+    const e = mesaEstado(); const mostra = !!(e && !e.fora);
+    box.hidden = !mostra; document.body.classList.toggle("com-mesa", mostra && /^#\/painel\/aula(\/|$)/.test(location.hash));
+    if (!mostra) return;
+    const html = mesaHtml(e); if (html !== box._html) { box._html = html; box.innerHTML = html; }
+  }
+  async function mesaSoltarTela() {   // desliga o que estiver na tela de todos (uma coisa só de cada vez)
+    const ab = P.palco && P.palco.aberto(); if (ab) { try { await ab.fechar(true); } catch (e) {} }
+    const PR = P.sala && P.sala._PR;
+    if (PR && PR.t) { if (P.lousa && P.lousa.estado && P.lousa.estado().modo === "quadro") P.lousa.fechar(); else await P.sala.parar(); }
+    else { const SL = SA.d.sala || {}; if (SL.modo && MESA.t) await db().collection("config").doc("sala_" + MESA.t.id).set({ modo: null, dia: N.hoje(), sessao: null }).catch(() => {}); }   // aberta em outro computador
+  }
+  async function mesaClique(ev) {
+    const b = ev.target.closest("[data-ms]"); if (!b || MESA.ocupado) return;
+    const k = b.dataset.ms, e = mesaEstado(); if (!e || e.fora) return; const t = e.t, on = b.classList.contains("on");
+    const hRef = db().collection("config").doc("hoje_" + t.id), rot = nomeTurma(t.id);
+    MESA.ocupado = true; b.classList.add("ms-ocupado");
+    try {
+      if (["video", "leitura", "youtube", "quadro", "espelho"].includes(k)) {
+        if (on) { await mesaSoltarTela(); toast("⏹ A turma voltou para a missão."); }
+        else {
+          let vid = "";
+          if (k === "youtube") { const l = prompt("🔗 Cole aqui o link do vídeo do YouTube:"); if (!l) return; const m = l.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || l.trim().match(/^([\w-]{11})$/); vid = m && m[1]; if (!vid) return toast("Esse link não parece do YouTube."); }
+          const ab = P.palco && P.palco.aberto();
+          if ((k === "video" || k === "leitura") && ab) { const PR = P.sala && P.sala._PR; if (PR && PR.t) await mesaSoltarTela(); ab.ir(k); }   // a Aula ao vivo já aberta só troca de momento
+          else { if (e.tela) await mesaSoltarTela();
+            if (k === "video" || k === "leitura") await ferramentaLeitura(t, k);
+            else if (k === "youtube") await P.sala.passarVideo(t.id, vid, "Vídeo do YouTube", rot);
+            else if (k === "quadro") await P.sala.quadroTurma(t.id, rot);
+            else await P.sala.espelhar(t.id, rot); }
+        }
+      } else if (k === "tarefas") {
+        if (on) { if (!await P.confirmar("🚦 Fechar as tarefas e mandar a turma de volta para a sala de espera?\n\nO que já foi feito fica guardado. Para abrir de novo, ligue a chave (é a largada).", "🚦 Sim, fechar")) return;
+          await hRef.set({ espera: true, largadaEm: 0 }, { merge: true }); toast("🚦 Tarefas fechadas: a turma está na sala de espera."); }
+        else { const lib = SA.d.liberar || {}, fechada = lib.fechadaAte && lib.fechadaAte > Date.now();
+          if (!await P.confirmar("🏁 Abrir as tarefas agora (dar a largada)? Cada aluno vai para a missão e faz no próprio ritmo.", "🏁 Sim, valendo!")) return;
+          if (fechada) await db().collection("config").doc("liberar_" + t.id).set({ fechadaAte: 0 }, { merge: true });
+          if (e.espera && !e.largada) { await hRef.set({ largadaEm: Date.now() }, { merge: true }); if (e.ctl) e.ctl.largada(); const ab = P.palco && P.palco.aberto(); if (ab) ab.fechar(true); }
+          else if (!e.espera) await hRef.set({ espera: false }, { merge: true });
+          toast("🏁 Largada! As tarefas estão abertas."); }
+      } else if (k === "travar") {
+        await hRef.set({ travar: !on }, { merge: true }); if (e.H.mid) await registrarMissaoDoDia(t.id, { mid: e.H.mid, titulo: e.H.titulo || e.H.mid, travar: !on }).catch(() => {});
+        toast(!on ? "🔒 Travado só na missão de hoje." : "🔓 Destravado: o aluno pode abrir outras missões.");
+      } else if (k === "cheia") {
+        await db().collection("config").doc("tela_" + t.id).set({ cheia: !on, dia: N.hoje(), em: Date.now() }, { merge: true });
+        toast(!on ? "🖥️ Tela cheia obrigatória LIGADA: quem sair da tela cheia fica com a apostila travada até voltar." : "🖥️ Tela cheia não é mais obrigatória.");
+      } else if (k === "lab") {
+        await db().collection("config").doc("geral").set({ ajustes: { lab: !on } }, { merge: true }); toast(!on ? "♾️ Laboratório ligado." : "♾️ Laboratório desligado (os pontos já ganhos continuam).");
+      } else if (k === "praca") {
+        if (e.ctl) await e.ctl.salvarPraca({ liga: !on }); else await db().collection("config").doc("geral").set({ praca: Object.assign({}, (SA.d.geral || {}).praca || {}, { liga: !on }) }, { merge: true });
+        toast(!on ? "🎮 Servidor da turma ligado." : "🎮 Servidor da turma desligado.");
+      } else if (k === "inter") { if (e.ctl) { await e.ctl.ligarInteracoes(!on); toast(!on ? "🎉 Interações ligadas" : "🔕 Interações desligadas: figurinhas e jogos juntos pausados"); } }
+      else if (k === "musica") { P.musica.alternar(); }
+      else if (k === "palco") await ferramentaLeitura(t, "palco");
+      else if (k === "roleta") await ferramentaLeitura(t, "roleta");
+      else if (k === "placar") window.open("#/painel/placar/" + t.id, "_blank");
+      else if (k === "vivo") await abrirAoVivo();
+      else if (k === "finalizar") await finalizarAgora();
+      else if (k === "visitante") { if (await P.visitante.abrir(t)) setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 300); }
+    } catch (err) { toast("Não deu: " + (err.message || err)); }
+    finally { MESA.ocupado = false; b.classList.remove("ms-ocupado"); setTimeout(mesaPintar, 300); }
   }
   /* ============================================================
      🚦 BOTÕES FORA DA HORA (04/12/2026; item 5 da fila: P8, P14 e P19 de docs/PROBLEMAS-DO-PAINEL.md)
@@ -4078,6 +4216,7 @@
     } });
     pintarIndice();
     montarCaixa(el, t, cxPain);
+    try { mesaMontar(el, t, u); } catch (e) { console.warn("mesa", e); }   // 🎛️ Mesa da aula (24/12/2026)
     medirTopo();
   }
 
