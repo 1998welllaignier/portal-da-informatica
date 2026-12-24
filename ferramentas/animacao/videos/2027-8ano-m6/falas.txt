@@ -1,0 +1,31 @@
+Recursão: o problema dentro do problema!
+
+Noite de estreia no cinema! A fila do Léo é enorme e faz curva no quarteirão. Ele quer saber em que posição está. Tentou contar as cabeças, mas, com tanta curva, perdeu a conta duas vezes!
+
+Enquanto isso, a Bia mostrou a lembrança que ganhou: uma matrioska, a boneca russa. Dentro dela, tem uma boneca igual, só que menor. Dentro dessa, outra menor… até a última, que não abre.
+
+Isso é recursão: resolver um problema usando uma versão menor dele mesmo. Abrir a matrioska é abrir uma boneca e fazer a mesma coisa com a de dentro. E aquilo que usa recursão é recursivo.
+
+Toda recursão tem duas partes. O passo recursivo é a parte que repete o mesmo problema, um pouco menor, chegando mais perto do fim. O caso base, também chamado de condição de parada, é o caso mais simples, resolvido direto, que faz a recursão parar. Na matrioska, é a bonequinha que não abre.
+
+O Léo arregalou os olhos: a fila é uma matrioska! Ele perguntou para quem estava na frente: qual é a sua posição? Essa pessoa fez a mesma pergunta para a da frente dela, e assim por diante.
+
+A pergunta andou até o primeiro da fila, que respondeu direto: sou o um! Esse é o caso base. Aí, cada um somou um e devolveu a resposta para trás: dois, três, quatro… até chegar no Léo: quarenta e dois!
+
+E se não tivesse caso base? No saguão do cinema, dois espelhos ficam um de frente para o outro: imagem dentro de imagem, que parece não ter fim. Recursão sem caso base é assim: nunca para!
+
+O filme começa com uma contagem regressiva, e ela também pode ser recursiva. Para contar a partir de um número n: se n for zero, mostre Fogo! e pare. Esse é o caso base. Senão, mostre n e conte a partir de n menos um. Esse é o passo recursivo.
+
+Contar a partir de três: mostra três e conta a partir de dois. Mostra dois e conta a partir de um. Mostra um e conta a partir de zero. Zero é o caso base: Fogo!
+
+Em programação, um conjunto de blocos com nome, que pode ser chamado, é uma função. E recursão é uma função que chama a si mesma. No editor, a função é um bloco próprio, na gaveta Meus blocos.
+
+Lá, o bloco para contar usa a variável n, que guarda o número, e tem um se, com senão. Se n for igual a zero, mostrar na tela Fogo! Senão, mostrar na tela n, alterar n por menos um e chamar o bloco contar, ele mesmo. Embaixo, definir n para três e o bloco contar. Rode o programa e aparece: três, dois, um, Fogo!
+
+Mas, se alguém esquece o se, o contar chama a si mesmo sem parar, igual aos espelhos. É o caso base que faz o programa terminar.
+
+O Léo entrou com a Bia, a luz apagou, e o telão contou: três, dois, um, Fogo! O foguete do filme decolou. Missão cumprida!
+
+Onde eu uso isso? Nas pastas do computador. Pasta é o lugar onde guardamos arquivos, como uma gaveta, e uma pasta pode ter outras pastas dentro, que têm pastas dentro… Para contar todos os arquivos, o computador pode usar recursão. E também nos fractais, como a samambaia, em que cada galho parece uma samambaia menor.
+
+Agora é com vocês: abram a Missão 6 no portal e achem o caso base!

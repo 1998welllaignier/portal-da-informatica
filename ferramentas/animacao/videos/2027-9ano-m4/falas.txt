@@ -1,0 +1,31 @@
+Programar com grafos e árvores!
+
+A Júlia desenhou a escola como um grafo: os lugares são os vértices, as bolinhas, e os corredores são as arestas, as linhas que ligam dois lugares. Ela quer que o programa conte quantos corredores saem do Pátio. Mostrou o desenho para ele. E nada! Para ele, desenho é só um monte de riscos.
+
+Para o computador usar um grafo, a gente precisa representar o grafo. Representar é guardar uma coisa do mundo, como um mapa ou uma árvore, num formato que o computador entende.
+
+Vamos entrar na memória do computador. Lá, cada lugar da escola ganha uma caixa de correio, e dentro dela vai a lista dos seus vizinhos. Vizinho é o vértice ligado diretamente a outro por uma aresta.
+
+Na caixa do Pátio: Portão, Cantina, Informática e Biblioteca. Na caixa do Portão, só o Pátio. Na da Informática, Pátio e Biblioteca. Esse jeito de guardar um grafo é a lista de vizinhos, também chamada de lista de adjacência, porque adjacente quer dizer vizinho.
+
+E olha só: o grau de um vértice, que é o número de arestas que saem dele, é só o tamanho da lista de vizinhos. A lista do Pátio tem quatro nomes: grau quatro!
+
+No editor de blocos, as caixas de correio viram uma ficha chamada vizinhos. Ficha é um conjunto de dados com nome, dividido em campos. Cada campo tem o nome de um lugar, e o seu valor é uma lista: vários itens guardados em ordem, com um nome só.
+
+A Júlia montou: na ficha vizinhos, o campo Pátio vale criar lista com Portão, Cantina, Informática e Biblioteca. Depois, mostrar na tela o tamanho de campo Pátio da ficha vizinhos. Rodou e apareceu: quatro!
+
+E para mostrar os vizinhos, um por um? O bloco para cada item percorre a lista e guarda um vizinho de cada vez numa variável. Variável é um espaço com nome na memória, que guarda um valor que pode mudar. Com a lista do Pátio, aparecem os quatro, um embaixo do outro.
+
+Agora, o Rafa quer programar a árvore de decisão que adivinha o objeto: perguntas de sim ou não, em que cada resposta leva a um galho, até a decisão final, na folha. Ele empilhou os blocos se, senão, um embaixo do outro. Rodou e apareceram duas respostas: Teclado e Cadeira!
+
+A Júlia explicou: na árvore, um galho sai de dentro do outro. Por isso, a árvore de decisão vira se, senão dentro de se, senão. Isso se chama se aninhado: um bloco se colocado dentro de outro se, como os galhos de uma árvore.
+
+A pergunta da raiz, é eletrônico, é o primeiro se. Cada galho tem outro se dentro: tem tela, ou serve para escrever. E as folhas, as decisões finais, são os blocos mostrar: Monitor, Teclado, Lápis e Cadeira.
+
+As respostas ficam em variáveis, como tela, que guarda verdadeiro ou falso: as duas respostas de uma pergunta de sim ou não no programa. Com eletrônico verdadeiro e tela falso, apareceu uma resposta só: Teclado!
+
+O grafo virou lista de vizinhos, e a árvore virou se aninhado. Agora o computador entende os dois. Missão cumprida!
+
+Onde eu uso isso? A rede social guarda, para cada pessoa, a lista de amigos, que são os vizinhos, e conta quantos você tem: é o grau. O jogo guarda o mapa das salas como lista de vizinhos: de cada sala, para onde dá para ir. E o atendimento automático do telefone é um programa de se dentro de se.
+
+Agora é com vocês: abram a Missão 4 no portal e guardem o grafo da escola!

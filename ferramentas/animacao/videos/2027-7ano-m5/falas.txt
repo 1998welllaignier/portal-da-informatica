@@ -1,0 +1,27 @@
+Decompor e reaproveitar: a festa que parecia impossível!
+
+A turma ganhou uma missão: organizar a festa da turma. O pedido chegou numa caixa gigante, do tamanho de uma montanha. Todo mundo empurrou ao mesmo tempo, todo mundo falou ao mesmo tempo… e a caixa nem se mexeu!
+
+A Duda teve uma ideia: problema grande assusta, então vamos decompor. Decompor é dividir um problema grande em partes menores, que dá para resolver uma de cada vez.
+
+A caixa abriu e virou quatro caixas menores: a decoração ficou com o grupo um, a comida com o grupo dois, a música com o grupo três e as brincadeiras com o grupo quatro.
+
+Cada grupo levou a sua parte. Isso é colaborar: trabalhar junto, cada um fazendo uma parte do mesmo projeto. E, uma por uma, as caixas foram ficando prontas.
+
+No programa é igual. O Caio ficou com a música da festa, no editor de blocos. A música tem refrão: verso um, la la la, la la la, verso dois, la la la, la la la. Ele copiou os mesmos blocos de novo e de novo. Que trabalheira!
+
+Quando uma parte se repete, a gente cria um bloco nosso, com nome: o bloco próprio, também chamado de função ou procedimento. Ele é escrito uma vez só e chamado quando precisar. Isso é reaproveitar, ou reutilizar: usar de novo uma parte pronta, em vez de fazer tudo outra vez.
+
+No editor, abra a gaveta Meus blocos. Pegue o bloco roxo para faça algo e troque o nome para refrão. Dentro dele, coloque la la la, la la la. Pronto: o bloco refrão nasceu.
+
+Chamar o bloco é usar o bloco no programa. Agora o programa fica assim: verso um, refrão, verso dois, refrão. Cada vez que o refrão é chamado, os blocos de dentro dele são executados. O Caio rodou, e a música saiu inteira!
+
+De repente, a turma mudou a letra: o refrão agora é oba, oba! Sem o bloco próprio, o Caio teria que mudar em cada lugar. Com ele, mudou dentro do refrão uma vez só… e a mudança valeu em todos os lugares onde ele é chamado!
+
+Essas são as vantagens do bloco próprio. O programa fica mais curto, porque a parte repetida é escrita uma vez só. O conserto é feito num lugar só. O programa fica mais fácil de ler, porque o nome do bloco diz o que ele faz. E dá para dividir o trabalho: cada colega cria um bloco.
+
+No dia da festa, as quatro partes se juntaram: decoração, comida, música e brincadeiras. A caixa que parecia uma montanha virou a melhor festa da turma. Missão cumprida!
+
+Onde eu uso isso? Num trabalho em grupo, cada um faz uma parte: introdução, pesquisa, cartaz. Isso é decompor. Na fábrica de carros, cada setor monta uma parte: motor, porta, pintura. E o botão compartilhar é um bloco pronto que muitos aplicativos reaproveitam, sem escrever de novo.
+
+Agora é com vocês: abram a Missão 5 no portal e dividam para conquistar!

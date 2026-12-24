@@ -1,0 +1,29 @@
+Depurar: a caça aos bugs!
+
+O Caio programou o robô Parafuso para a feira de ciências: três pulos e, no final, um tchau. Mas, na hora da apresentação, a telinha do robô mostrou: pulo, Tchau, pulo, Tchau, pulo, Tchau! A turma riu, e o Caio ficou vermelho.
+
+Calma, Caio! Todo programador erra, até os profissionais. Um erro no programa se chama bug, que em inglês quer dizer inseto. E achar e consertar o erro é depurar. Em inglês, debug: tirar o inseto.
+
+Por que inseto? Em mil novecentos e quarenta e sete, uma mariposa ficou presa dentro de um computador e causou uma falha. A equipe colou a mariposa no caderno de anotações, e o nome bug ficou famoso.
+
+Vamos entrar na cabeça do Parafuso. Lá dentro, o programa é uma estufa, e cada bloco é um canteiro. Os bugs se escondem nos canteiros. E o Caio tem um álbum com seis lugares, um para cada tipo de bug mais comum.
+
+Primeiro, a ordem trocada: o mostrar fim veio antes do repita, e os passos saem fora de ordem. Segundo, o bloco no lugar errado: o fim dentro do repita aparece três vezes. Terceiro, o número errado: repita quatro vezes, quando eram três.
+
+Quarto, a condição trocada: se a nota for menor que cinco, mostrar passou. O programa escolhe o caminho errado! Quinto, o valor errado: mostrar Tachu, em vez de Tchau.
+
+O sexto é o mais teimoso: a repetição sem fim, também chamada de laço infinito. O bloco repita enquanto, da gaveta Enquanto, repete os blocos de dentro enquanto a condição for verdadeira. Repita enquanto a variável n for menor ou igual a três. Mas, se nada lá dentro muda o n, a condição nunca fica falsa, e o programa não para! O conserto: colocar lá dentro o alterar n por um.
+
+Mas como caçar um bug? Primeiro, é preciso testar: rodar o programa para ver se ele faz o que devia. O que ele devia mostrar é o resultado esperado. O que ele mostrou de verdade é o resultado obtido.
+
+Agora, o método do detetive, em quatro passos. Passo um: rodar. Aperte o rodar e veja o que aparece. Passo dois: comparar o obtido com o esperado. Em que linha começou a diferença? O portal ajuda: ele diz qual linha saiu diferente.
+
+Passo três: achar o bloco responsável por aquela linha. Passo quatro: mudar uma coisa só e testar de novo.
+
+Por que uma coisa só? O Caio, com pressa, mudou tudo de uma vez e… o robô parou de pular! Quem muda tudo junto não sabe o que resolveu o problema, nem o que estragou.
+
+Então ele desfez tudo e foi com calma. Esperado: pulo, pulo, pulo, Tchau. Obtido: pulo, Tchau. A diferença começou na linha dois! O responsável era o mostrar Tchau, dentro do repita. O Caio tirou o bloco para fora, testou de novo, e o Parafuso acertou. Missão cumprida!
+
+Onde eu uso isso? Quando um aplicativo atualiza com correções de erros, foi alguém depurando: achou e consertou os bugs. Quando a receita dá errado, você pensa: muito sal? Pouco tempo no forno? E, nos jogos, os testadores jogam muitas vezes procurando bugs antes de lançar.
+
+Agora é com vocês, caçadores de bugs: abram a Missão 4 no portal!

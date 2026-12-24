@@ -1,0 +1,27 @@
+O placar do quiz: o programa que conta os pontos!
+
+A Duda criou um quiz para a turma. Quiz, em inglês, é um jogo de perguntas e respostas. O dela tem quatro perguntas, com as alternativas A, B, C e D. Mas ela corrigia tudo na mão, resposta por resposta. Com a turma inteira, ia demorar a aula toda!
+
+O Caio teve uma ideia: um programa que confere as respostas e conta os pontos. Ele usa duas listas do mesmo tamanho, como dois trens parados lado a lado. O trem dourado é o gabarito, a lista das respostas certas. O outro trem é a lista respostas, do jogador.
+
+No gabarito: B, A, D, C. Nas respostas: B, C, D, C. Cada vagão tem a sua posição: um, dois, três e quatro.
+
+Para corrigir, o programa vai comparar posição por posição. Comparar é verificar se dois valores são iguais ou diferentes, ou qual é o maior. Aqui, a pergunta é: o vagão do gabarito é igual ao vagão das respostas?
+
+O Caio tentou contar os acertos de cabeça e se perdeu no meio. Falta um lugar para guardar a conta! Para isso existe o contador: uma variável que começa em zero e aumenta de um em um, para contar alguma coisa, como acertos, passos ou moedas.
+
+Quem faz o contador andar é o bloco alterar por um, da gaveta Variáveis. Ele soma um ao valor da variável. Alterar acertos por um: o zero vira um.
+
+Agora, o programa. Primeiro: definir acertos para zero. Segundo: definir i para um. O i guarda a posição que estamos conferindo, como a lanterna do fiscal, parada no vagão um.
+
+Terceiro: repita quatro vezes. Lá dentro, se o item i do gabarito for igual ao item i das respostas, faça alterar acertos por um. Depois, alterar i por um, para a lanterna ir ao próximo vagão. Quarto: mostrar na tela os acertos.
+
+Na primeira vez, o Caio esqueceu o alterar i por um. A lanterna ficou parada no vagão um, e o programa conferiu a mesma posição quatro vezes. Deu quatro acertos, mas o certo eram três! Ele colocou o bloco de volta e rodou de novo.
+
+Vagão um: B e B, acertou! Acertos: um. Vagão dois: A e C, errou, e nada muda. Vagão três: D e D, acertou: dois. Vagão quatro: C e C, acertou: três!
+
+E a tela mostra o placar: três! Agora, o programa corrige o quiz da turma inteira num piscar de olhos, e a Duda ainda ganhou tempo para criar mais perguntas. Missão cumprida!
+
+Onde eu uso isso? Nos jogos de perguntas on-line, o placar confere cada resposta e conta os pontos assim. Na prova do portal, o programa compara as suas respostas com o gabarito. E o contador de passos do celular soma um a cada passo.
+
+Agora é com vocês: abram a Missão 8 no portal e montem o seu placar!
