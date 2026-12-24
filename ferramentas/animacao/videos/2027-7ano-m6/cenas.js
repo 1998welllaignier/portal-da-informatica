@@ -21,7 +21,7 @@ const COR_PARA = "#5ba55b", COR_LISTA = "#745ba5";
 const PARADAS = ["planejar", "montar", "testar", "trocar"], ROTA_Y = 836;
 
 /* ---------------- peças do mundo ---------------- */
-function ceu(t, cam) { fundoCor("#0b1437", "#1e3a8a"); camCamada(cam[0], cam[1], cam[2], t, .3); for (let i = 0; i < 90; i++) { const x = hash(i) * 2600 - 340, y = hash(i + 50) * 1200 - 60, r = 1.5 + hash(i + 9) * 3; g.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.sin(t * 2 + i)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+function ceu(t, cam) { fundoCor("#0b1437", "#1e3a8a"); camCamada(cam[0], cam[1], cam[2], t, .3); for (let i = 0; i < 90; i++) { const x = hash(i) * 2600 - 340, y = hash(i + 50) * 1200 - 60, r = 1.5 + hash(i + 9) * 3; g.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.sin(t * 2 + i)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } for (let m = 0; m < 2; m++) { const tm = t + m * 1.3, cic = (tm % 2.6) / 2.6, n = Math.floor(tm / 2.6) + m * 50, sx = hash(n + 300) * 1700 + 100, sy = hash(n + 400) * 300 + 40; if (cic < .55) { const k = cic / .55, x = sx + k * 520, y = sy + k * 190; const gr = g.createLinearGradient(x - 160, y - 58, x, y); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(1, `rgba(255,255,255,${.8 * Math.sin(Math.PI * k)})`); g.strokeStyle = gr; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 160, y - 58); g.lineTo(x, y); g.stroke(); } }
   camCamada(cam[0], cam[1], cam[2], t, 1); }
 /** a nave vista de lado: banco da frente (x+120) e banco de trás (x-140). o = { rot, fogo } */
 function nave(x, y, s, t, o, dentro) { o = o || {}; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s);
@@ -90,7 +90,7 @@ CENAS[2] = { chip: "A NAVE",
     tela();
     if (giro) { pilula("2 comandantes no mesmo controle", 960, 190, 1, "#fecaca", 38, "#991b1b"); }
     palavraMascara("PROGRAMAÇÃO EM DUPLA", 960, 220, seg(t, tPg - .1, tPg + .5), 80);
-    [["👥", "2 pessoas"], ["💻", "1 computador"], ["🎭", "2 papéis"]].forEach(([e, s], i) => cartaoBranco(520 + i * 440, 600, 360, 300, seg(t, tDu - .2 + i * .6, tDu + .2 + i * .6), i % 2 ? .02 : -.02, () => { emoji(e, 0, -40, 100); txt(s, 0, 90, 44, 900, NAVY); }));
+    [["👥", "2 pessoas"], ["💻", "1 computador"], ["🎭", "2 papéis"]].forEach(([e, s], i) => cartaoBranco(520 + i * 440, 600 + Math.sin(t * 1.8 + i * 1.3) * 8, 360, 300, seg(t, tDu - .2 + i * .6, tDu + .2 + i * .6), i % 2 ? .02 : -.02, () => { emoji(e, 0, -40, 100); txt(s, 0, 90, 44, 900, NAVY); }));
   } };
 
 /* ================= cena 3 — O PILOTO ================= */
