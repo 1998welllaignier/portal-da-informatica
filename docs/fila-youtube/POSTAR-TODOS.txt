@@ -1,4 +1,4 @@
-FILA DO YOUTUBE — instruções de todos os vídeos desta pasta
+FILA DO YOUTUBE — textos de todos os vídeos. Os MP4 ficam no PC de casa, na pasta Downloads\YOUTUBE - PARA SUBIR (só vídeos). Regra: docs/MAPA-DAS-CONVERSAS.md, "Fila do YouTube".
 (Todos: Playlist da série e do bimestre · "Sim, é conteúdo para crianças" · Não listado)
 
 01 · 01-8o-ano-M1-Listas.mp4  (versão de 19/12, 18h59)
@@ -68,7 +68,7 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 3º bimestre 2027
 
-08 · 08-7o-ano-2bim-M7-Mapa-em-grafo.mp4
+✅ NO AR 23/12 · X2q30Kv1KsM · 08 · 08-7o-ano-2bim-M7-Mapa-em-grafo.mp4
 TÍTULO: 7º ano · 2º bim. 2027 · Missão 7: Mapa de Curionópolis em grafo | Prof. Welington Laignier
 DESCRIÇÃO:
 O Caio precisava explicar a um visitante como ir da Escola até a Rodoviária, aqui em Curionópolis, mas falar rua por rua deixou todo mundo perdido. Então a Duda teve uma ideia: transformar a cidade num grafo!
@@ -85,7 +85,7 @@ Depois do vídeo, abra a Missão 7 no Portal da Informática e monte o grafo da 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 2º bimestre 2027
 
-09 · 09-7o-ano-M1-Programar-com-blocos.mp4  (SUBSTITUI o vídeo antigo do 7º 1º bim M1 — refeito no modelo novo)
+✅ NO AR 23/12 · 92H7J4kA4D0 · 09 · 09-7o-ano-M1-Programar-com-blocos.mp4  (SUBSTITUI o vídeo antigo do 7º 1º bim M1 — refeito no modelo novo)
 TÍTULO: 7º ano · 1º bim. 2027 · Missão 1: Programar com blocos | Prof. Welington Laignier
 DESCRIÇÃO:
 O Caio quis criar um joguinho para a turma, o Pulo do Caio, e mandou o computador "fazer um jogo aí". Nada aconteceu! A Duda explica: é preciso falar a língua do computador, e a nossa língua são blocos que se encaixam.
@@ -105,7 +105,7 @@ Depois do vídeo, abra a Missão 1 no Portal da Informática e monte os seus blo
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
 
-11 · 11-6o-ano-M3-Hardware-e-software.mp4  (SUBSTITUI o vídeo antigo do 6º 1º bim M3 — refeito no modelo novo)
+✅ NO AR 23/12 · 8t_wXLLyigA · 11 · 11-6o-ano-M3-Hardware-e-software.mp4  (SUBSTITUI o vídeo antigo do 6º 1º bim M3 — refeito no modelo novo)
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 3: Hardware e software | Prof. Welington Laignier
 DESCRIÇÃO:
 O celular do Kauã travou no meio do jogo e ele quase jogou o aparelho na cama! A Lara perguntou: isso é problema de hardware ou de software? Para entender, a turma imagina o computador como uma banda.
@@ -124,7 +124,7 @@ Depois do vídeo, abra a Missão 3 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-10 · 10-6o-ano-M1-Primeiros-passos.mp4  (VERSÃO FINAL, voz v4 · aprovado pelo professor · SUBSTITUI o vídeo antigo do 6º 1º bim M1)
+✅ NO AR 23/12 · _SBhaLdNuD8 · 10 · 10-6o-ano-M1-Primeiros-passos.mp4  (VERSÃO FINAL, voz v4 · aprovado pelo professor · SUBSTITUI o vídeo antigo do 6º 1º bim M1)
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 1: Primeiros passos | Prof. Welington Laignier
 DESCRIÇÃO:
 A Lara abriu o jogo da escola, clicou num botãozinho no canto da janela e... a janela sumiu! Será que apagou tudo? O Kauã mostra as ferramentas do computador até ela descobrir onde a janela foi parar.
@@ -143,7 +143,7 @@ Depois do vídeo, abra a Missão 1 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-12 · 12-7o-ano-M2-Listas-no-programa.mp4  (aprovado pelo professor · SUBSTITUI o vídeo antigo do 7º 1º bim M2, 4Uu1LKUF-YY)
+✅ NO AR 23/12 · pS1N-HgrfAk · 12 · 12-7o-ano-M2-Listas-no-programa.mp4  (aprovado pelo professor · SUBSTITUI o vídeo antigo do 7º 1º bim M2, 4Uu1LKUF-YY)
 TÍTULO: 7º ano · 1º bim. 2027 · Missão 2: Listas no programa | Prof. Welington Laignier
 DESCRIÇÃO:
 Na festa da escola, a Duda ficou responsável pela barraca de frutas da turma. Ela começou criando uma variável para cada fruta... até descobrir que eram 19 alunos! A saída é a LISTA: uma variável só, com vários itens em ordem.
@@ -161,7 +161,7 @@ Depois do vídeo, abra a Missão 2 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
 
-13 · 13-6o-ano-M2-Entrada-processamento-e-saida.mp4  (SUBSTITUI o vídeo antigo do 6º 1º bim M2, oLgO5Zz0Bbg · refeito com a voz nova)
+✅ NO AR 23/12 · eiVGGKJl_Sg · 13 · 13-6o-ano-M2-Entrada-processamento-e-saida.mp4  (SUBSTITUI o vídeo antigo do 6º 1º bim M2, oLgO5Zz0Bbg · refeito com a voz nova)
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 2: Entrada, processamento e saída | Prof. Welington Laignier
 DESCRIÇÃO:
 A Lara digitou 2 + 3 na calculadora e, num piscar de olhos, apareceu 5 na tela. Mas o que aconteceu lá dentro? Ela entra no computador, que parece uma cidade, e segue a viagem da informação.
@@ -177,6 +177,25 @@ Neste vídeo:
 • onde eu uso isso: caixa do mercado, celular e urna eletrônica
 
 Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+
+14 · 14-6o-ano-M5-Tipos-de-dados.mp4  (aprovado pelo professor)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 5: Tipos de dados | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara montou a tabela do campeonato de queimada e pediu para o computador somar tudo o que era número. Apareceu a soma dos telefones: um número gigante! Por quê? Vamos entrar no Aeroporto dos Dados, onde cada dado tem o seu cartão de embarque.
+
+Neste vídeo:
+• dado e tipo de dado
+• texto, número, data e lógico (verdadeiro ou falso, o booleano)
+• imagem, som e vídeo
+• telefone e CEP parecem números, mas são texto
+• coleções: a lista e a tabela (linhas e colunas)
+• onde eu uso isso: cadastro da loja, tabela do campeonato e playlist
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027

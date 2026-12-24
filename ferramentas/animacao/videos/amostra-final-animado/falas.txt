@@ -1,0 +1,29 @@
+Tipos de dados: a conta que não fazia sentido!
+
+A Lara montou no computador a tabela do campeonato de queimada: o nome, a idade, os pontos e o telefone de cada jogador. Depois, pediu para o computador somar tudo o que era número. E apareceu a soma dos telefones: um número gigante! Para que serve isso?
+
+O Cauã coçou a cabeça: o problema não é a conta, é o tipo do dado. Vamos entrar e ver como os dados viajam lá dentro!
+
+Lá dentro, parece um aeroporto. Tudo o que o computador guarda é dado: uma informação, como um nome, um número ou uma foto. Mas os dados não são todos iguais. Cada passageiro tem um cartão de embarque com o seu tipo de dado, e o tipo diz o que o computador pode fazer com ele.
+
+Portão um: texto. São letras, números e símbolos que não servem para conta, como o nome ou Rua das Flores. Com texto, o computador junta, procura letras e põe em ordem alfabética.
+
+Portão dois: número. Doze, três vírgula cinco, cento e cinquenta. Número serve para contar, medir e fazer contas, como somar e tirar a média.
+
+Portão três: data. Com ela, o computador conta quantos dias faltam e vê o que vem antes. A data aparece de vários jeitos: completa, com o ano; sem o ano, como a prova no dia vinte e dois do seis; ou com o mês por extenso, como três de maio. Tem dia e mês? É data.
+
+Portão quatro: lógico. Ele só pode ser verdadeiro ou falso, sim ou não. Também se chama booleano, por causa de George Boole, um matemático inglês. Com ele, o computador decide: se veio à aula, marca presença.
+
+E mais três portões. Imagem, como foto e desenho: dá para mostrar, recortar e mudar o tamanho. Som, como música e áudio de mensagem: dá para tocar e mudar o volume. E vídeo, como filme e aula gravada: dá para tocar, pausar e avançar.
+
+Aí a Lara entendeu o erro! O telefone e o CEP, o Código de Endereçamento Postal, que ajuda a achar o endereço nas entregas, parecem números, mas são texto. Ninguém soma dois telefones! Se o dado é usado em contas, é número. Se é só um nome feito de algarismos, é texto.
+
+E quando há muitos dados juntos? A gente organiza em coleções. A primeira é a lista: vários dados do mesmo tipo, um depois do outro, em ordem. Como a fila de embarque, a lista de chamada ou a lista de compras.
+
+A segunda é a tabela. Olha o mapa dos assentos do avião: linhas deitadas e colunas em pé! Na tabela, cada linha é uma coisa, e cada coluna é uma informação. Como no boletim: o aluno, a nota e as faltas.
+
+A Lara voltou para a tabela do campeonato: uma linha para cada jogador e uma coluna para cada informação. O nome é texto, a idade e os pontos são números, e o telefone virou texto. A soma dos telefones sumiu, e o total dos pontos apareceu certinho. Missão cumprida!
+
+Onde eu uso isso? No cadastro da loja, o nome é texto, a idade é número, o nascimento é data, e aceita receber ofertas é verdadeiro ou falso. A tabela do campeonato tem uma linha por time e colunas de pontos, vitórias e gols. E a playlist, a lista de músicas, é uma lista mesmo: uma música depois da outra, em ordem.
+
+Agora é com vocês: abram a Missão 5 no portal!

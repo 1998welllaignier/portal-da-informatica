@@ -32,6 +32,9 @@ if [ ! -f "$MG/harness/render.mjs" ]; then
 rm -rf "$MG/demos/animacao"; mkdir -p "$MG/demos/animacao/videos"
 ( cd "$AQUI" && find . -maxdepth 1 -type f -exec cp {} "$MG/demos/animacao/" \; ); cp -r "$AQUI/fontes" "$MG/demos/animacao/fontes"; cp -r "$PASTA" "$MG/demos/animacao/videos/$NOME"; rm -rf "$MG/demos/animacao/videos/$NOME/out"
 FIM=$(node -e "const s=require('fs').readFileSync('$PASTA/palavras.js','utf8');console.log(s.match(/FIM=([0-9.]+)/)[1])")
+# 🎉 final animado (24/12/2026): VIDEO.final no index.html = segundos de animação depois da última fala
+EXTRA=$(grep -o 'final: *[0-9.]*' "$PASTA/index.html" | grep -o '[0-9.]*$' || true); EXTRA=${EXTRA:-0}
+FIM=$(python3 -c "print(round($FIM + $EXTRA, 3))")
 DE=${DE:-0}; ATE=${ATE:-$FIM}
 mkdir -p "$PASTA/out"; TMP=$(mktemp -d)
 # 1b) 📏 regras do cardápio (20/12/2026): efeitos, personagem, som, transições, mão, texto datado
@@ -43,7 +46,7 @@ if [ $PULA = 0 ]; then (cd "$MG" && node demos/animacao/verificar.mjs "demos/ani
 # 4) som (20/12: alimiter com level=false; o padrão "level" reamplificava até 0 dB e o pico passava de 0 dBTP; volume acertado com loudnorm em −15 LUFS, pico −1,5 dBTP): efeitos e música sintetizados + a voz, cortados no mesmo trecho
 node "$AQUI/sons.js" "$PASTA" > "$TMP/sons.json"; python3 "$AQUI/audio.py" "$TMP/sons.json" "$FIM" "$TMP/fundo.wav" >/dev/null
 ffmpeg -loglevel error -y -ss "$DE" -to "$ATE" -i "$PASTA/voz/voz.mp3" -ss "$DE" -to "$ATE" -i "$TMP/fundo.wav" -i "$TMP/mudo.mp4" \
-  -filter_complex "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0[v];[v][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100[a]" \
+  -filter_complex "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad[v];[v][1:a]amix=inputs=2:normalize=0:duration=shortest,alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100[a]" \
   -map 2:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest "$TMP/final.mp4"
 if [ ${#VIN[@]} = 3 ]; then
   if [ "$VINHETA_OFICIAL" = pixel ]; then python3 "$AQUI/../video2d/vinheta/gerar_vinheta.py" "${VIN[0]}" "${VIN[1]}" "${VIN[2]}" "$TMP/vin.mp4" >/dev/null

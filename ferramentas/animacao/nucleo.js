@@ -51,6 +51,9 @@ window.conferir = () => { const out = [], cruza = (a, b) => a.x1 < b.x2 && a.x2 
   } return out; };
 
 /* ---------------- tempo: cenas e palavras ---------------- */
+/* 🎉 FINAL ANIMADO (24/12/2026, pedido do professor: "o final está muito seco"): VIDEO.final = segundos de animação e
+   música DEPOIS da última fala (a voz não muda). FIM_VOZ guarda o fim da voz; FIM passa a ser o fim do vídeo. */
+window.FIM_VOZ = FIM; FIM = FIM + (+VID.final || 0);
 const NC = FALAS.length;
 const INI = [], FIMC = [];
 for (let k = 0; k < NC; k++) INI.push(k ? (CORTES[k - 1][0] + CORTES[k - 1][1]) / 2 : 0);   // a cena começa no meio da pausa
