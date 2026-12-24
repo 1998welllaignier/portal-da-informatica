@@ -92,9 +92,11 @@ CENAS[1] = { chip: "NO GRUPO DA TURMA",
     const cam = camAt(t, [[INI[1], 960, 540, 1], [tHo - .3, 760, 500, 1.15], [tLa - .4, 1200, 520, 1.05], [tTr - .1, 1380, 760, 2.0], [FIMC[1], 1380, 760, 2.05]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     caua(420, 880, .64, [[INI[1], "triste"], [tBr - .05, "preocupada"], [tEs - .05, "foco"], [tHo - .05, "confusa"]], t);
+    g.save(); g.globalAlpha *= 1 - seg(t, tLa - .5, tLa - .1);
     celular(760, 520, 1.05, () => { g.fillStyle = "#7c3aed"; g.fillRect(-104, -196, 208, 50); tz("grupo da turma", 0, -170, 20, 900, "#fff");
       const k1 = seg(t, tHo - .3, tHo); if (k1 > 0) { g.save(); g.translate(0, -90); g.scale(back(cl(k1)) * (1 + .05 * Math.sin(t * 20) * (t < tFo ? 1 : 0)), back(cl(k1))); g.fillStyle = "#fecaca"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, -40, 192, 80, 14); g.fill(); g.stroke(); txt("QUE TIME", 0, -14, 26, 900, "#991b1b"); txt("HORRÍVEL!", 0, 16, 26, 900, "#991b1b"); g.restore(); }
       const k2 = seg(t, tFo - .2, tFo + .3); if (k2 > 0) { g.save(); g.globalAlpha *= k2; g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-96, 0, 192, 150, 14); g.fill(); g.stroke(); g.fillStyle = "#86efac"; g.fillRect(-84, 12, 168, 110); g.strokeStyle = "#fff"; g.lineWidth = 3; g.strokeRect(-70, 24, 140, 86); g.beginPath(); g.moveTo(0, 24); g.lineTo(0, 110); g.stroke(); g.save(); g.translate(14, 78); g.rotate(1.1); g.fillStyle = "#7c3aed"; rr(-10, -22, 20, 40, 6); g.fill(); g.fillStyle = "#8a5534"; g.beginPath(); g.arc(0, -32, 11, 0, 7); g.fill(); g.fillStyle = "#1c1310"; g.beginPath(); g.arc(0, -36, 11, Math.PI, 0); g.fill(); g.restore(); txt("💥", -34, 60, 26, 900, NAVY); txt("sem pedir", 0, 136, 16, 900, "#991b1b"); g.restore(); } });
+    g.restore();
     if (t > tHo - .1 && t < tFo) brilho(760, 430, 170, pisca(t, tHo, tFo), t, "248,113,113");
     const kL = seg(t, tLa - .6, tLa - .2); if (kL > 0) { g.save(); g.globalAlpha *= kL; virado(1380, () => lara(1380, 960, .72, [[INI[1], "surpresa"], [tTr - .2, "triste"]], t)); g.restore(); }
     tela();
