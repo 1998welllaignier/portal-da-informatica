@@ -1256,6 +1256,11 @@
           <span class="cmat-txt"><b class="ij-mat-tit">O material da Sala de Informática</b>
             <span>O que os alunos estudam, com qual material e como ele trabalha <b>as 42 habilidades e os 3 eixos da BNCC Computação</b>. Com relatório em PDF.</span></span>
           <span class="cmat-ir ij-btn pix">Conhecer o material</span></a>
+        ${P.jogosEspera ? `<a class="card-material ij-material ij-jogar pix-s" href="#/jogar">
+          <span class="cmat-ic" aria-hidden="true">🎮</span>
+          <span class="cmat-txt"><b class="ij-mat-tit">Jogos do portal</b>
+            <span>Os jogos de Informática dos alunos, para qualquer pessoa jogar, sem código. Abre fora do horário das aulas.</span></span>
+          <span class="cmat-ir ij-btn pix">Jogar agora</span></a>` : ""}
       </div>
     </section>`);
     P.ligarVideoCartao(el);
@@ -1548,6 +1553,39 @@
   /* 🎮 SALA DE JOGOS (25/11/2026, pedido do professor): começou no 5º ano e agora aparece para todas as séries, na lista de missões. Os alunos
      jogam TODOS os jogos da Sala de espera, a qualquer hora, sem contar pontos de aula. Os recordes e o progresso dos jogos
      (ex.: as fases do Byte) ficam no mesmo lugar da Sala de espera: progresso/<aluno>_espera.recordes. */
+  /* 🎮 JOGOS PARA CONVIDADOS (24/12/2026, sugestão aprovada pelo professor): os jogos de sozinho, sem código, para qualquer pessoa,
+     direto da página inicial (#/jogar). Rodam só no aparelho: nada vai para o Firebase (recorde e nome ficam no navegador).
+     Para não virar fuga da aula: fechado no horário de qualquer aula do catálogo (15 min antes até 15 min depois) e quando o
+     professor fecha a 🎮 Sala de jogos fora da aula (⚙️ Configurar › Ajustes da aula). Os jogos em grupo continuam só com código. */
+  function horaDeAula() {
+    const z = new Date(Date.now() + (new Date().getTimezoneOffset() - 180) * 60000), dia = z.getDay(), m = z.getHours() * 60 + z.getMinutes(), dur = cat().duracaoAula || 75;
+    const hm = x => { const [h, mm] = String(x || "").split(":").map(Number); return h * 60 + (mm || 0); };
+    return cat().series.some(se => (se.turmas || []).some(t => !t.arquivada && t.aula && t.aula.dia === dia && m >= hm(t.aula.ini) - 15 && m <= hm(t.aula.ini) + dur + 15));
+  }
+  async function telaConvidado() {
+    barra(`<span>🎮 Jogos do portal</span>`);
+    if (!P.jogosEspera) { location.replace("#/"); return; }
+    let fechada = false; try { if (P.ajustes && P.nuvem && P.nuvem.pronto) { const g = await Promise.race([P.nuvem.db().collection("config").doc("geral").get().then(x => x.exists ? x.data() : {}), new Promise(r => setTimeout(() => r(null), 3000))]);
+      if (g) { P.ajustes.aplicar(g); fechada = P.ajustes.v("salaFora") === false; } } } catch (e) {}   // 1 leitura; sem internet ou sem permissão, abre
+    if (horaDeAula() || fechada) {
+      mount(`<section class="tela jogos5"><nav class="migalhas"><a href="#/">Início</a> › 🎮 Jogos do portal</nav>
+        <div class="painel"><h1>🎮 Jogos do portal</h1><p>${fechada ? "Os jogos estão fechados por enquanto." : "Agora é horário de aula de Informática, então os jogos sem código ficam fechados."} Volte mais tarde! 😉</p>
+        <p class="ajuda">Aluno: entre com o seu código e faça a missão de hoje. Quem termina ganha os jogos.</p><p><a class="btn" href="#/">⬅️ Voltar ao início</a></p></div></section>`);
+      return;
+    }
+    const LS = "portal:convidado", ler = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } }, gravar = o => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(ler(), o))); } catch (e) {} };
+    const eu = ler();
+    mount(`<section class="tela jogos5"><nav class="migalhas"><a href="#/">Início</a> › 🎮 Jogos do portal</nav>
+      <header class="jogos5-topo"><h1>🎮 Jogos do portal</h1><p>Escolha um jogo, veja como se joga e tente bater o seu recorde. Seu recorde fica guardado só neste aparelho.</p>
+        <p><label>Seu nome: <input type="text" id="cv-nome" maxlength="20" value="${esc(eu.nome || "")}" placeholder="Convidado"></label></p></header>
+      <div class="painel jogos5-box"></div></section>`);
+    const box = document.querySelector(".jogos5-box"), nm = document.getElementById("cv-nome");
+    nm.onchange = () => gravar({ nome: nm.value.trim() });
+    const op = { turma: "", serie: "", todos: true, ganhar: () => {}, recordes: Object.assign({}, eu.recordes || {}), eu: [], avatar: null, convidado: true,
+      salvarRecorde: (id, v) => { const r = ler().recordes || {}; r[id] = Math.max(r[id] || 0, v || 0); gravar({ recordes: r }); } };
+    Object.defineProperty(op, "nome", { get: () => nm.value.trim() || "Convidado" });
+    P.jogosEspera.abrir(box, op);
+  }
   async function telaJogos5() {
     const s = sess.get(); if (!s) return telaInicio();
     if (!P.jogosEspera) { location.replace("#/apostilas"); return; }   // 🎮 desde 25/11/2026 aberta para todas as séries (antes só o 5º ano), a pedido do professor
@@ -2462,6 +2500,7 @@
       if (!hs.length) return telaInicio();
       const [r, a1, a2, a3] = hs;
       if (r === "serie") { const se = serie(a1); if (se && se.oculta && cat().series.some(x => x.agregados)) { location.replace("#/serie/ag"); return; } return telaSerie(a1); }   // 🎒 5º ano → Agregados (endereço antigo salvo no navegador)
+      if (r === "jogar") return await telaConvidado();   // 🎮 24/12/2026: jogos de sozinho sem código (convidados)
       if (r === "historia") { if (!P.historia) return telaInicio(); return await P.historia.abrir(mount, a1, a2, a3); }
       if (r === "apresentar") { if (!P.apresentacao) return telaInicio(); return await P.apresentacao.abrir(mount, a1, a2); }
       // 👀 Visualização do professor (botão no painel, aba Aula): a apostila exatamente como o aluno vê,
