@@ -46,9 +46,9 @@ CENAS[0] = { chip: "",
   sons() { return [[.05, "whoosh"], [.6, "misterio"], [wt(0, "passagens") - .2, "zum"], [wt(0, "teclado"), "ding"]]; },
   draw(t) {
     const cam = camAt(t, [[0, 960, 560, .9], [FIMC[0], 960, 540, .96, "out"]]);
-    mansao(t, cam); estante(960, 470, 1, .5 + .5 * Math.sin(t * 1.5), t);
+    mansao(t, cam); estante(960, 610, .75, .5 + .5 * Math.sin(t * 1.5), t);
     tela();
-    letraJanela("ATALHOS", 960, 230, 200, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#3b0764"); gr.addColorStop(1, "#1e1b4b"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { c2.fillStyle = "#fde047"; c2.globalAlpha = .4 + .6 * Math.abs(Math.sin(tt * 3 + i)); c2.fillRect(i * w / 9 + 6, h * .6, w / 9 - 12, h * .25); } c2.globalAlpha = 1; }, t);
+    letraJanela("ATALHOS", 960, 230, 200, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde68a"); gr.addColorStop(1, "#fb923c"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { c2.fillStyle = "#fde047"; c2.globalAlpha = .4 + .6 * Math.abs(Math.sin(tt * 3 + i)); c2.fillRect(i * w / 9 + 6, h * .6, w / 9 - 12, h * .25); } c2.globalAlpha = 1; }, t);
     palavraMascara("AS PASSAGENS SECRETAS DO TECLADO!", 960, 420, seg(t, wt(0, "passagens") - .3, wt(0, "passagens") + .4), 54);
     const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 820, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 864, 46, 900, NAVY); g.restore();
   } };
@@ -108,11 +108,11 @@ CENAS[4] = { chip: "CTRL + Z",
   sons() { return [[wt(4, "socorro"), "alerta"], [wt(4, "Z"), "tec"], [wt(4, "desfaz"), "ding"], [wt(4, "volta"), "whoosh"], [wt(4, "voltou"), "festa"]]; },
   draw(t) {
     const tSc = wt(4, "socorro"), tZ = wt(4, "Z"), tDf = wt(4, "desfaz"), tOp = wt(4, "Ops"), tVo = wt(4, "voltou");
-    const cam = camAt(t, [[INI[4], 960, 540, 1], [tVo - .1, 760, 600, 1.4], [FIMC[4], 760, 600, 1.42]]);
+    const cam = camAt(t, [[INI[4], 960, 540, 1], [tVo - .1, 900, 620, 1.25], [FIMC[4], 900, 620, 1.27]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const volta = eio(seg(t, tOp, tOp + .8));
-    janelaTexto(1300, 470, 620, 420, "trabalho", [[1, 0, volta, "#c4b5fd"], [.95, 0, volta, "#c4b5fd"], [.6, 0, volta, "#c4b5fd"], null, [.9], [.4]], { cor: "#dbeafe" });
-    if (volta > 0 && volta < 1) { g.save(); g.strokeStyle = "#fde047"; g.lineWidth = 6; g.setLineDash([12, 10]); g.beginPath(); g.arc(1300, 420, 160, -Math.PI * 2 * volta, 0, true); g.stroke(); g.restore(); }
+    janelaTexto(1300, 540, 620, 420, "trabalho", [[1, 0, volta, "#c4b5fd"], [.95, 0, volta, "#c4b5fd"], [.6, 0, volta, "#c4b5fd"], null, [.9], [.4]], { cor: "#dbeafe" });
+    if (volta > 0 && volta < 1) { g.save(); g.strokeStyle = "#fde047"; g.lineWidth = 6; g.setLineDash([12, 10]); g.beginPath(); g.arc(1300, 490, 160, -Math.PI * 2 * volta, 0, true); g.stroke(); g.restore(); }
     atalho("Ctrl", "Z", 560, 470, seg(t, tZ - .3, tZ + .1), pisca(t, tZ, tZ + .4));
     caua(560, 880, .6, [[INI[4], "assustada"], [tZ - .05, "foco"], [tVo - .05, "feliz"]], t);
     tela();
@@ -128,8 +128,8 @@ CENAS[5] = { chip: "SELECIONAR",
     const cam = camAt(t, [[INI[5], 960, 540, 1], [FIMC[5], 960, 540, 1.03]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const s1 = seg(t, tMa, tAz + .3), s2 = seg(t, tTu - .2, tTu + .3);
-    janelaTexto(1180, 480, 900, 460, "pesquisa", [[1, Math.max(s1, s2)], [.92, Math.max(seg(s1, .3, 1), s2)], [.97, s2], [.7, s2], null, [.9, s2], [.8, s2]]);
-    if (s1 > 0 && s1 < 1) cursorSeta(lerp(760, 1580, s1), 410 + 40 * seg(s1, .5, 1), 1, 1);
+    janelaTexto(1250, 550, 860, 440, "pesquisa", [[1, Math.max(s1, s2)], [.92, Math.max(seg(s1, .3, 1), s2)], [.97, s2], [.7, s2], null, [.9, s2], [.8, s2]]);
+    if (s1 > 0 && s1 < 1) cursorSeta(lerp(870, 1620, s1), 480 + 40 * seg(s1, .5, 1), 1, 1);
     atalho("Ctrl", "A", 380, 680, seg(t, tCt - .3, tCt + .1), pisca(t, tTu, tTu + .4), 180);
     const ka = seg(t, tAl - .1, tAl + .3); if (ka > 0) termoIngles("all", "tudo", "o A do Ctrl + A", 400, 420, ka);
     tela();

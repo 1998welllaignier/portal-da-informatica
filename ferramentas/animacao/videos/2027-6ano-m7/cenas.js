@@ -50,13 +50,13 @@ CENAS[0] = { chip: "",
   draw(t) {
     const cam = camAt(t, [[0, 960, 600, .85], [FIMC[0], 960, 560, .92, "out"]]);
     salao(t, cam);
-    teclado(260, 560, 116, k => BASE.includes(k) ? .5 + .5 * Math.sin(t * 3 + BASE.indexOf(k)) : 0, null, true);
-    BASE.forEach((k, i) => { const [x, y] = posTecla(k, 260, 560, 116); dancarino(x, y - 20, 1, CORES[i], t, i, Math.abs(Math.sin(t * 4 + i))); });
+    teclado(330, 520, 104, k => BASE.includes(k) ? .5 + .5 * Math.sin(t * 3 + BASE.indexOf(k)) : 0, null, true);
+    BASE.forEach((k, i) => { const [x, y] = posTecla(k, 330, 520, 104); dancarino(x, y - 20, 1, CORES[i], t, i, Math.abs(Math.sin(t * 4 + i))); });
     tela();
     palavra("DIGITAÇÃO SEM MEDO:", 960, 150, seg(t, .1, .5), 58);
-    letraJanela("BAILE", 960, 330, 210, seg(t, .2, .8), (c2, w, h, tt) => { c2.fillStyle = "#312e81"; c2.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { c2.fillStyle = CORES[i]; c2.beginPath(); c2.arc(((i * .13 + tt * .1) % 1.1) * w, h * (.5 + .2 * Math.sin(tt * 4 + i)), h * .1, 0, 7); c2.fill(); } }, t);
+    letraJanela("BAILE", 960, 330, 210, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#fde68a"); gr.addColorStop(1, "#f9a8d4"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { c2.fillStyle = CORES[i]; c2.beginPath(); c2.arc(((i * .13 + tt * .1) % 1.1) * w, h * (.5 + .2 * Math.sin(tt * 4 + i)), h * .1, 0, 7); c2.fill(); } }, t);
     palavraMascara("DOS DEZ DEDOS!", 960, 470, seg(t, wt(0, "dez") - .2, wt(0, "dez") + .5), 64);
-    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 830, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 874, 46, 900, NAVY); g.restore();
+    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 852, 800, 80, 40); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 894, 46, 900, NAVY); g.restore();
   } };
 
 /* ================= cena 1 — UM DEDO SÓ ================= */
@@ -71,8 +71,8 @@ CENAS[1] = { chip: "A INSCRIÇÃO",
     formulario(1150, 440, .95, nome + (Math.sin(t * 8) > 0 && t < tNo ? "|" : ""), "", 0, t);
     if (t > tMi - .1) brilho(1100, 335, 160, pisca(t, tMi, FIMC[1]), t, "248,113,113");
     /* o teclado com um dedo só e a cabeça indo e voltando */
-    teclado(240, 760, 62, k => (t > tDe && Math.floor(t * 2) % 4 === ["L", "A", "R", "A"].indexOf(k)) ? 1 : 0, null, false);
-    lara(380, 880, .62, [[INI[1], "preocupada"], [tDe - .05, "foco"], [tMi - .05, "confusa"]], t);
+    teclado(330, 640, 62, k => (t > tDe && Math.floor(t * 2) % 4 === ["L", "A", "R", "A"].indexOf(k)) ? 1 : 0, null, false);
+    lara(170, 900, .56, [[INI[1], "preocupada"], [tDe - .05, "foco"], [tMi - .05, "confusa"]], t);
     tela();
     placa("um dedo só: olha o teclado… olha a tela…", 760, 190, seg(t, tOl - .1, tOl + .3) * (1 - seg(t, tNo - .3, tNo)), "#fff", 36, NAVY);
     placa("tudo em minúscula!", 1150, 190, seg(t, tMi - .1, tMi + .3), "#fecaca", 40, "#991b1b");
@@ -86,9 +86,9 @@ CENAS[2] = { chip: "O ACENTO",
     const cam = camAt(t, [[INI[2], 960, 540, 1], [tCa - .2, 960, 500, 1.1], [tRe - .1, 400, 640, 2.1], [FIMC[2], 400, 640, 2.12]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const tk = (rot, x, k, ap) => { if (k <= 0) return; g.save(); g.translate(x, 470 + 16 * ap); g.scale(back(cl(k)), back(cl(k))); g.fillStyle = "#94a3b8"; rr(-90, -76, 180, 170, 22); g.fill(); g.fillStyle = "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-90, -90, 180, 170, 22); g.fill(); g.stroke(); txt(rot, 0, -6, 96, 900, NAVY); g.restore(); };
-    tk("E", 760, seg(t, tLe - .2, tLe + .2), pisca(t, tLe, tLe + .3)); txt("1º", 760, 330, 44, 900, "#991b1b");
-    tk("´", 1160, seg(t, tAc - .2, tAc + .2), pisca(t, tAc, tAc + .3)); txt("2º", 1160, 330, 44, 900, "#991b1b");
-    const kr = seg(t, tAc + .2, tAc + .5); if (kr > 0) { cartaoBranco(960, 720, 560, 160, kr, -.02, () => { txt("e", -60, 0, 90, 900, NAVY); g.save(); g.translate(30 + Math.sin(t * 3) * 10, -30 + Math.sin(t * 2) * 8); txt("´", 0, 0, 90, 900, "#991b1b"); g.restore(); txt("✗", 170, 0, 80, 900, "#991b1b"); }); holofote(990, 690, 200, seg(t, tCa - .1, tCa + .3) * (1 - seg(t, tRe - .3, tRe)) * .22); }
+    tk("E", 880, seg(t, tLe - .2, tLe + .2), pisca(t, tLe, tLe + .3)); txt("1º", 880, 330, 44, 900, "#991b1b");
+    tk("´", 1280, seg(t, tAc - .2, tAc + .2), pisca(t, tAc, tAc + .3)); txt("2º", 1280, 330, 44, 900, "#991b1b");
+    const kr = seg(t, tAc + .2, tAc + .5); if (kr > 0) { cartaoBranco(1080, 720, 560, 160, kr, -.02, () => { txt("e", -60, 0, 90, 900, NAVY); g.save(); g.translate(30 + Math.sin(t * 3) * 10, -30 + Math.sin(t * 2) * 8); txt("´", 0, 0, 90, 900, "#991b1b"); g.restore(); txt("✗", 170, 0, 80, 900, "#991b1b"); }); holofote(990, 690, 200, seg(t, tCa - .1, tCa + .3) * (1 - seg(t, tRe - .3, tRe)) * .22); }
     relogio(1700, 200, 70, t, true);
     lara(400, 880, .62, [[INI[2], "foco"], [tCa - .05, "confusa"], [tRe - .05, "triste"]], t);
     tela();
@@ -273,10 +273,10 @@ CENAS[13] = { chip: "MISSÃO CUMPRIDA",
     const cam = camAt(t, [[INI[13], 960, 540, 1], [FIMC[13], 960, 540, 1.02]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const nome = t > tSh ? "Lara" : "", msg = "é a minha inscrição!".slice(0, Math.floor(seg(t, tAc, tTi + .5) * 20));
-    formulario(1180, 420, .9, nome, msg, t > tEn ? 1 : 0, t);
+    formulario(1180, 520, .9, nome, msg, t > tEn ? 1 : 0, t);
     relogio(1700, 190, 60, t, false);
     teclado(160, 680, 56, k => (k === "Shift" && pisca(t, tSh, tAc)) || (k === "´" && pisca(t, tAc, tCc)) || (k === "Ç" && pisca(t, tCc, tTi)) || (k === "~" && pisca(t, tTi, tEn)) ? 1 : (BASE.includes(k) ? seg(t, tBa - .2, tBa + .3) * .5 : 0), null, t > tRi - .2);
-    if (t > tEn) visto(1430, 600, 40, seg(t, tEn, tEn + .3));
+    if (t > tEn) visto(1430, 700, 40, seg(t, tEn, tEn + .3));
     lara(260, 880, .55, [[INI[13], "foco"], [tEn - .05, "feliz"], [tCu - .05, "orgulhosa"]], t);
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 180, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);

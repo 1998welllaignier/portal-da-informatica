@@ -50,7 +50,7 @@ CENAS[0] = { chip: "",
     tela();
     letraJanela("DEPURAR", 960, 250, 190, seg(t, .2, .8), (c2, w, h, tt) => { c2.fillStyle = "#dcfce7"; c2.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { c2.fillStyle = "#92400e"; c2.fillRect(i * w / 9, h * .7, w / 9 - 10, h * .3); c2.fillStyle = "#22c55e"; c2.beginPath(); c2.ellipse(i * w / 9 + w / 18, h * .62, w / 40, h * .14, Math.sin(tt * 2 + i) * .3, 0, 7); c2.fill(); } }, t);
     palavraMascara("A CAÇA AOS BUGS!", 960, 420, seg(t, wt(0, "caca") - .3, wt(0, "caca") + .4), 66);
-    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 540, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 584, 46, 900, NAVY); g.restore();
+    const kf = eout(seg(t, .4, 1)); g.save(); g.globalAlpha = kf; g.translate(0, (1 - kf) * 40); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(560, 846, 800, 84, 42); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 890, 46, 900, NAVY); g.restore();
   } };
 
 /* ================= cena 1 — O ROBÔ NA FEIRA ================= */

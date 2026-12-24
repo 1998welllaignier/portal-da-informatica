@@ -143,8 +143,8 @@ CENAS[4] = { chip: "NETIQUETA",
     const cam = camAt(t, [[INI[4], 960, 540, 1], [FIMC[4], 960, 540, 1.04]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const kN = seg(t, tNe - .1, tNe + .3), kE = seg(t, tEt - .1, tEt + .3), junta = eio(seg(t, tBo - .5, tBo + .2));
-    cartaoBranco(lerp(560, 760, junta), 560, 520, 300, kN, -.02, () => { txt("net", 0, -50, 100, 900, "#2563eb"); txt("em inglês: rede", 0, 60, 34, 800, NAVY); });
-    cartaoBranco(lerp(1360, 1160, junta), 560, 520, 300, kE, .02, () => { txt("etiqueta", 0, -50, 90, 900, "#7c3aed"); txt("regras de boa educação", 0, 60, 30, 800, NAVY); });
+    cartaoBranco(lerp(560, 690, junta), 560, 520, 300, kN, -.02, () => { txt("net", 0, -50, 100, 900, "#2563eb"); txt("em inglês: rede", 0, 60, 34, 800, NAVY); });
+    cartaoBranco(lerp(1360, 1230, junta), 560, 520, 300, kE, .02, () => { txt("etiqueta", 0, -50, 90, 900, "#7c3aed"); txt("regras de boa educação", 0, 60, 30, 800, NAVY); });
     if (kN > 0 && kE > 0 && junta < .5) txt("+", 960, 560, 110, 900, NAVY);
     tela();
     palavraMascara("NETIQUETA", 960, 200, seg(t, tNt - .1, tNt + .5), 100, junta > .5 ? "as boas maneiras da internet" : "");
@@ -164,7 +164,7 @@ CENAS[5] = { chip: "REGRAS DA NETIQUETA",
     const at = t < tp[1] ? 0 : t < tp[2] ? 1 : 2; quadroRegras(t, 960, 380, .95, tp, at);
     /* a demonstração da regra falada, embaixo */
     const kG = surge(t, tGr, tp[2]); cartaoBranco(960, 720, 900, 200, kG, -.01, () => { txt("OI, TUDO BEM?", -200, -10, 50, 900, "#991b1b"); txt("=", 40, -10, 50, 900, NAVY); emoji("📢", 150, -10, 70); txt("parece grito!", 330, -10, 36, 900, "#991b1b"); });
-    const kP = surge(t, tPo); cartaoBranco(960, 720, 900, 200, kP, .01, () => { txt("POSTAR", -260, -10, 56, 900, "#7c3aed"); txt("= publicar mensagem, foto ou vídeo", 120, -10, 32, 800, NAVY); });
+    const kP = surge(t, tPo); cartaoBranco(960, 720, 900, 200, kP, .01, () => { txt("POSTAR", -410, -10, 56, 900, "#7c3aed", "left"); txt("= publicar mensagem, foto ou vídeo", -150, -10, 32, 800, NAVY, "left"); });
     tela();
     textoNaFala(t, [["respeito", tp[0]], ["·", tp[1] - .1], ["sem gritar", tp[1]], ["·", tp[2] - .1], ["pense antes", tp[2]]], 960, 180, 60);
     lara(150, 900, .44, [[INI[5], "explicando"], [tGr - .05, "surpresa"], [tPu - .05, "explicando"]], t);
@@ -179,7 +179,7 @@ CENAS[6] = { chip: "REGRAS DA NETIQUETA",
     telaGrandeFundo(t, cam, "#ede9fe");
     const at = t < tp[4] ? 3 : 4; quadroRegras(t, 960, 380, .95, tp, at);
     const kA = surge(t, tp[3] + .2, tp[4]); cartaoBranco(960, 720, 900, 220, kA, -.01, () => { txt("“Posso postar essa foto?”", -110, -40, 40, 900, NAVY); const kd = seg(t, tDe - .1, tDe + .3); g.save(); g.globalAlpha *= .2 + .8 * kd; pilula("sim", -200, 50, 1, "#bbf7d0", 34, "#14532d"); pilula("não", 0, 50, 1, "#fecaca", 34, "#991b1b"); txt("a pessoa decide", 260, 50, 32, 900, "#7c3aed"); g.restore(); });
-    const kB = surge(t, tBo); cartaoBranco(960, 720, 900, 220, kB, .01, () => { const u = seg(t, tEn, tEn + 1.2); for (let i = 0; i < 1 + Math.floor(u * 4); i++) { g.save(); g.translate(-330 + i * 120, -10); g.scale(.4, .4); g.fillStyle = "#94a3b8"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.ellipse(0, 0, 70, 82, 0, 0, 7); g.fill(); g.stroke(); txt("?!", 0, 0, 60, 900, "#fff"); g.restore(); }
+    const kB = surge(t, tBo); cartaoBranco(960, 720, 900, 220, kB, .01, () => { const u = seg(t, tEn, tEn + 1.2); for (let i = 0; i < 1 + Math.floor(u * 4); i++) { g.save(); g.translate(-390 + i * 95, -10); g.scale(.4, .4); g.fillStyle = "#94a3b8"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.ellipse(0, 0, 70, 82, 0, 0, 7); g.fill(); g.stroke(); txt("?!", 0, 0, 60, 900, "#fff"); g.restore(); }
       txt("boato = notícia falsa", 240, -30, 36, 900, "#991b1b"); txt("engana e machuca", 240, 26, 30, 800, NAVY); });
     tela();
     textoNaFala(t, [["peça permissão", tp[3]], ["·", tp[4] - .1], ["não espalhe boato", tp[4]]], 960, 180, 60);
