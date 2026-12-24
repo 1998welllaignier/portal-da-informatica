@@ -36,9 +36,8 @@ PORTAL.registrarAtividades("ID-DA-APOSTILA", {
       { tipo: "aberta", titulo: "Explique...", linhas: 3, criterios: ["Critério 1"], exemplo: "Exemplo de resposta",
         exigir: ["palavra"], detector: { palavras: ["ofensa"], msg: "Troque por palavras respeitosas." } },
 
-      /* TAREFA NO COMPUTADOR (fora do portal): o aluno marca os passos; use "conferir" para a correção automática.
-         O Paint NÃO é mais usado: cartaz e desenho são feitos no próprio portal (tipo "cartaz"). */
-      { tipo: "pc", titulo: "No computador", programa: "Bloco de Notas", passos: ["Passo 1", "Passo 2"], conferir: [{ rot: "O que apareceu?", re: "resposta", dica: "Pista" }] },
+      /* 🚫 TAREFA NO COMPUTADOR DE VERDADE (tipo "pc") APOSENTADA (professor, 23/12/2026): tudo é feito pelo portal.
+         Prática de computador = simuladores (sim_windows, sim_pc, explorador_pastas, sim_video, cartaz…). Não use "pc". */
 
       /* OUTROS TIPOS DISPONÍVEIS (veja exemplos nas apostilas prontas):
          escolha (perguntas com explicação) · sinais (marcar todos os corretos) · senha (medidor de senha forte)
