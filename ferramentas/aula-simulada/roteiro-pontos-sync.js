@@ -12,7 +12,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   const fazer = (a, cfg) => a.evaluate(([aid, mid, cfg]) => { const P = window.PORTAL, pr = P.getProg(aid); const pages = P.montarMissao(aid, mid).pages, iB = pages.findIndex(p => p.id === "basico"); let n = 0;
     pages.forEach((p, i) => { if (p.id === "lab" || (cfg.ate === "basico" && i > iB)) return; pr.visitas[mid + "/" + p.id] = 1;
       (p.atividades || []).forEach(x => { if (x.opcional) return; n++; if (cfg.metade && n % 2) return; pr.atv[x.id] = { tentativas: n % 3 === 0 ? 1 : 0, dicas: 0, r2: 1, status: "certo", quando: Date.now() + n }; }); });
-    if (cfg.lab) pr.atv[mid + "-lab"] = { ac: 30, tot: 34, xp: cfg.lab, seq: 2, rec: 12, validos: 28, hist: [1, 1, 0, 1] };
+    if (cfg.lab) pr.atv[mid + "-lab"] = { ac: 30, tot: 34, xp: cfg.lab, seq: 2, rec: 12, validos: 28, hist: [1, 1, 0, 1], xpIni: { dia: (P.nuvem && P.nuvem.hoje ? P.nuvem.hoje() : new Date().toISOString().slice(0, 10)), xp: 0 } };   // 24/12/2026: o laboratório anota com quanto começou o dia (jogou tudo hoje)
     P.setProg(aid, pr); }, [aid, mid, cfg]);
   await fazer(al[0], { lab: 345 }); await fazer(al[1], { ate: "basico", metade: true });
   await al[0].waitForTimeout(5000);

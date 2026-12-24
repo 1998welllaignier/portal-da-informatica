@@ -399,8 +399,10 @@
     if (!ln) { ln = document.createElement("p"); ln.className = "xp-placar"; box.appendChild(ln); }
     /* 🏆 24/12/2026: o placar chega pelo painel com alguns segundos de atraso; a parte da missão usa o número da barra logo acima
        (o mesmo que vai para o placar), para os dois não ficarem diferentes enquanto o placar não atualiza. */
-    const xpLoc = +box.dataset.xp || 0, mis = Math.max(mp.missao || 0, xpLoc), tot = mis + (mp.extra || 0);
-    ln.innerHTML = `🏆 No placar da aula: <b>${tot} pts</b>${mp.extra ? `<small>⚡ ${mis} da missão + 🚦📖 ${mp.extra} da sala de espera e da leitura</small>` : ""}`;
+    const xpLoc = +box.dataset.xp || 0, hojeS = P.nuvem && P.nuvem.hoje ? P.nuvem.hoje() : "";
+    let mis = mp.missao || 0; if (hojeS) try { mis = P.podio.xpDoDia(trilhaAtual.aid, trilhaAtual.mid, getProg(trilhaAtual.aid).atv, hojeS, xpLoc); } catch (e) {}   // 🏆 24/12/2026: só o que fez hoje (decisão do professor)
+    const tot = mis + (mp.extra || 0);
+    ln.innerHTML = `🏆 No placar da aula: <b>${tot} pts</b><small>⚡ ${mis} da missão hoje${mp.extra ? ` + 🚦📖 ${mp.extra} da sala de espera e da leitura` : ""}</small>`;
   }
   function getProg(aid) { const k = progressoKey(aid); return (k && store.get(k, null)) || { visitas: {}, atv: {}, atualizado: 0 }; }
   // ⚡ XP da missão (a barra): é a base do placar; o placar soma ainda 🚦 sala de espera e 📖 leitura guiada (24/11/2026)
@@ -2012,7 +2014,7 @@
       verificar: null, resolver: null,
       concluir(status, msg) {
         st.status = (status === "certo" && (st.dicas > 0 || st.viuResolucao)) ? "ajuda" : status;
-        st.quando = Date.now(); salvar(); mostrarStatus(); atualizarAjuda();
+        st.quando = P.relogio && P.relogio.agora ? P.relogio.agora() : Date.now(); salvar(); mostrarStatus(); atualizarAjuda();   // 🕐 24/12/2026: hora certa (o placar separa o que foi feito hoje)
         // 🔥 sequência de acertos de primeira (a cada 3 seguidas, +20 XP)
         let fogo = ""; try { if (st.r2 && st.status === "certo" && !st.tentativas && P.podio && P.podio.sequencia) { const q = P.podio.sequencia(getProg(aid).atv);
           if (q.atual >= 2) fogo = ` <span class="atv-fogo">🔥 ${q.atual} de primeira seguidas!${q.atual % 3 === 0 && q.bonus <= 100 ? " +20 XP" : ""}</span>`; } } catch (e) {}

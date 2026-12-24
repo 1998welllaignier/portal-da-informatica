@@ -1463,7 +1463,7 @@
       // 🏆 24/11/2026: o número grande é o MESMO do placar (missão + sala de espera + leitura guiada); embaixo, de onde veio cada parte
       // 🏆 24/12/2026: fora do placar de hoje = 0, como no placar (antes mostrava o XP antigo da missão como se fosse de hoje)
       const xpCel = (xm, xa) => { if (!xa || !xa.pontos) return xm ? `<b>0</b> pts<small> · ⚡ ${xm} da missão em outros dias</small>` : `<b>0</b> pts`;
-        const dupla = xa.ids && xa.ids.length > 1, partes = [`⚡ ${xa.missao} da missão`];
+        const dupla = xa.ids && xa.ids.length > 1, partes = [`⚡ ${xa.missao} da missão hoje`];
         if (xa.pEsp) partes.push(`🚦 ${xa.pEsp} da sala de espera`); if (xa.pLei) partes.push(`📖 ${xa.pLei} da leitura guiada`);
         return `<b>${xa.pontos}</b> pts <small>${xa.pos}º lugar no placar${dupla ? " (dupla)" : ""}</small><small class="pv-xp-de">${partes.join(" + ")}</small>`; };
       const fr = (v, rot, cls) => { const [f, tt] = v || [0, 0]; if (!tt) return ""; const ok = f === tt;

@@ -416,7 +416,7 @@
     const okEm = (p.basicoOkEm || {})[hoje];
     // 🏆 26/11/2026: se o aluno gravou o XP que a barra dele mostra (p.xp), vale esse número: o placar fica igual ao computador do aluno
     //    (mesmo na 🔁 Revisão, em que a missão do aluno tem só as missões que a turma estudou). Documento antigo: calcula aqui.
-    return { pontos: xpDe(p, atv), okB: !!p.basicoOk, okEm: okEm || null, bonusOk: bonusDe(mm, atv).ok };
+    return { pontos: xpDoDia(p.aid, p.mid, atv, hoje, xpDe(p, atv)), okB: !!p.basicoOk, okEm: okEm || null, bonusOk: bonusDe(mm, atv).ok };
   }
   // ⚡ XP da missão (0 a 1000, + até 150 do ⭐ Bônus relâmpago): é a base do placar e do pódio (somam-se a sala de espera e a leitura guiada)
   /* 🎲 Contra o chute (20/11/2026, pedido do professor): nas tarefas novas (st.r2), acertou de 1ª = pontos inteiros,
@@ -432,6 +432,15 @@
     let atual = 0, bonus = 0; l.forEach(st => { if (st.status === "certo" && !(st.tentativas || 0) && !(st.dicas || 0)) { atual++; if (atual % 3 === 0) bonus += 20; } else atual = 0; });
     return { atual, bonus: Math.min(100, bonus) };
   }
+  /* 🏆 24/12/2026 (decisão do professor: “para valer, todos têm que fazer a mesma coisa no mesmo dia”): no placar da aula, a missão
+     vale só o que o aluno fez HOJE. Cada tarefa guarda quando foi feita (st.quando); o XP de hoje = XP da missão − o que ela já
+     valia só com as tarefas de antes de hoje. A barra ⚡ da missão continua mostrando o total (o progresso dele na missão). */
+  const diaDe = ts => { const d = new Date(ts); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function antesDeHoje(atv, hoje) { const o = {}; Object.entries(atv || {}).forEach(([k, st]) => {
+      // ♾️ laboratório: o total soma todos os dias; vale o que ele tinha no começo de hoje (xpIni)
+      if (/-lab$/.test(k) && st) { o[k] = st.xpIni && st.xpIni.dia === hoje ? Object.assign({}, st, { xp: st.xpIni.xp }) : st; return; }
+      if (!(st && st.quando && diaDe(st.quando) === hoje)) o[k] = st; }); return o; }
+  function xpDoDia(aid, mid, atv, hoje, total) { const t = total != null ? total : xpDoc(aid, mid, atv); return Math.max(0, t - xpDoc(aid, mid, antesDeHoje(atv, hoje))); }
   function xpDe(p, atv) { return p && typeof p.xp === "number" && isFinite(p.xp) && p.xp >= 0 ? Math.round(p.xp) : xpDoc(p.aid, p.mid, atv); }
   /* 🧾 26/11/2026 (pedido do professor): de onde vem cada ponto da barra do aluno. A soma das partes é SEMPRE o xpDoc
      (o roteiro-pontos-sync confere). */
@@ -576,5 +585,5 @@
   function sortear(sexo) { const n = k => Math.floor(Math.random() * k);
     return Object.assign({}, PADRAO, { tipo: sexo === "m" || sexo === "f" ? sexo : OPC.tipo[n(2)][0], pele: n(PELE.length), cabelo: OPC.cabelo[n(OPC.cabelo.length)][0], corCabelo: n(4) }); }
   P.avatar = { ESCOLA, svg, editor, fluxoLogin, daSessao, PADRAO, sortear, garantirSexo, garantirUm, perguntarSexo };
-  P.podio = { setBonus, ouvirBonus, ranking, pontosDoc, xpDoc, xpDe, xpPartes, sequencia, linhaPlacar, podioHTML, confete, nomeCurto, MED, coroa, reis, tituloRei };
+  P.podio = { setBonus, ouvirBonus, ranking, pontosDoc, xpDoc, xpDe, xpDoDia, xpPartes, sequencia, linhaPlacar, podioHTML, confete, nomeCurto, MED, coroa, reis, tituloRei };
 })();

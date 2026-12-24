@@ -481,7 +481,7 @@
   function gravar(aid, mid, c, status, tentativas, naTrilha) {
     const p = P.getProg(aid); p.atv = p.atv || {};
     const k = chave(mid, c); if (p.atv[k] && p.atv[k].status && p.atv[k].status !== "descanso") return;   // vale a primeira resposta
-    p.atv[k] = { status, tentativas: tentativas || 0, quando: Date.now(), hz: 1, ...(naTrilha ? { so: 1 } : {}) };
+    p.atv[k] = { status, tentativas: tentativas || 0, quando: P.relogio && P.relogio.agora ? P.relogio.agora() : Date.now(), hz: 1, ...(naTrilha ? { so: 1 } : {}) };
     P.setProg(aid, p);
   }
 

@@ -1492,6 +1492,8 @@
           const rapido = Date.now() - liberaEm < 1500;
           c.querySelectorAll(".lab-op").forEach(x => { x.disabled = true; if (+x.dataset.k === q.certo) x.classList.add("certa"); }); if (!ok) b.classList.add("errada");
           let msg = "", ganho = 0, combo0 = st.seq;
+          // 🏆 24/12/2026: com quantos pontos o laboratório começou o dia (o placar da aula conta só o que ele ganhou hoje)
+          { const dH = P.nuvem && P.nuvem.hoje ? P.nuvem.hoje() : ""; if (dH && (!st.xpIni || st.xpIni.dia !== dH)) st.xpIni = { dia: dH, xp: st.xp || 0 }; }
           if (ok) { st.ac++; st.seq++; if (st.seq > st.rec) st.rec = st.seq; rapidos = 0; } else { st.seq = 0; if (rapido) rapidos++; else rapidos = 0; voltar.push({ q: Object.assign({}, q, { volta: false }), em: desde }); }
           st.hist.push(ok ? 1 : 0); st.hist = st.hist.slice(-10); const pr = precisao();
           if (calmo) { if (ok && st.xp < 150) { ganho = Math.min(PT[0], 150 - st.xp); st.xp += ganho; } }
