@@ -62,7 +62,6 @@ O Caio já ia consertar em cada lugar, mas a Duda avisou: conserta lá dentro, u
 [orgulhoso, comemorando no fim]
 Quatro carimbos de resolvido! Corrigir é isso: mudar o programa para ele fazer o que devia. E o museu amanheceu com todos os programas funcionando. Missão cumprida!
 
-(pausa de 2 segundos)
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? O mecânico testa uma peça de cada vez até achar o defeito do carro. O médico faz perguntas e exames, que são pistas, até descobrir a doença. E, na conta de matemática errada, você refaz passo a passo para achar onde errou.
 

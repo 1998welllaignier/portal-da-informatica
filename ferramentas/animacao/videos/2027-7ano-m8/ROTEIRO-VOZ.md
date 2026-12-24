@@ -58,7 +58,6 @@ Vagão um: B e B, acertou! Acertos: um. Vagão dois: A e C, errou, e nada muda. 
 [orgulhoso, comemorando no fim]
 E a tela mostra o placar: três! Agora, o programa corrige o quiz da turma inteira num piscar de olhos, e a Duda ainda ganhou tempo para criar mais perguntas. Missão cumprida!
 
-(pausa de 2 segundos)
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Nos jogos de perguntas on-line, o placar confere cada resposta e conta os pontos assim. Na prova do portal, o programa compara as suas respostas com o gabarito. E o contador de passos do celular soma um a cada passo.
 
