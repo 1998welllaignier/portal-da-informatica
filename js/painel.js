@@ -581,10 +581,19 @@
       return () => cb && FORA.cbs.delete(cb); },
     lista(tid) { const hj = N.hoje(), f = FORA.docs[tid] || {}; const r = {}; Object.keys(f).forEach(id => { if (f[id] && f[id].dia === hj) r[id] = f[id]; }); return r; },
     ids(tid) { return new Set(Object.keys(this.lista(tid))); },
+    /* 🏆 24/12/2026 (pedido do professor: tirar da aula = sair também do ranking): quem está 🚪 fora some do placar, do 👑 rei, do 🔴 Ao vivo
+       e do pódio enquanto estiver fora. Os pontos NÃO são apagados: ↩️ Trazer de volta e ele reaparece com tudo. Dupla: sai só quem foi tirado. */
+    filtrar(rk, tid) { const fo = this.ids(tid); if (!fo.size || !rk) return rk;
+      const out = []; rk.forEach(e => { const k = e.ids.map((x, i) => i).filter(i => !fo.has(e.ids[i])); if (!k.length) return;
+        out.push(k.length === e.ids.length ? e : Object.assign({}, e, { ids: k.map(i => e.ids[i]), nomes: k.map(i => e.nomes[i]), avatares: k.map(i => e.avatares[i]) })); });
+      out.forEach((e, i) => { e.pos = i > 0 && out[i - 1].pontos === e.pontos && out[i - 1].okEm === e.okEm ? out[i - 1].pos : i + 1; });
+      out.mid = rk.mid; return out; },
+    /* lê a lista uma vez (para quem não está ouvindo, como o 🏁 Finalizar) */
+    async carregar(tid) { if (FORA.uns[tid]) return; try { const sn = await db().collection("config").doc("hoje_" + tid).get(); FORA.docs[tid] = ((sn.exists ? sn.data() : {}) || {}).fora || {}; } catch (e) {} },
     async perguntar(t, a) {
       const daTurma = a.turma === t.id && !a.visitante, curto = esc((a.nome || "").split(" ").slice(0, 2).join(" ")), pedeMot = FORA.cfg.motivo !== false;
       const dlg = h(`<dialog class="pp-dlg pp-fora-dlg"><form method="dialog"><h2>🚪 Tirar ${curto} da aula?</h2>
-        <p class="ajuda">O painel para de esperar a resposta ${a.sexo === "F" ? "dela" : "dele"} na leitura e ${a.sexo === "F" ? "ela" : "ele"} sai da contagem da aula e da roleta. Os pontos já feitos continuam. Dá para trazer de volta.</p>
+        <p class="ajuda">O painel para de esperar a resposta ${a.sexo === "F" ? "dela" : "dele"} na leitura e ${a.sexo === "F" ? "ela" : "ele"} sai da contagem da aula, da roleta, do placar, do 🔴 Ao vivo e do pódio. Os pontos ficam guardados: com ↩️ Trazer de volta, ${a.sexo === "F" ? "ela" : "ele"} volta com tudo.</p>
         ${pedeMot ? `<fieldset><legend>Motivo</legend>${Object.keys(FORA_MOT).map((k, i) => `<label class="pp-fora-op"><input type="radio" name="mot" value="${k}" ${i ? "" : "checked"}> ${FORA_MOT[k]}<br><small>${k === "embora" ? "A tela fica parada com “Você saiu da aula”." : k === "comportamento" && FORA.cfg.comportTela !== false ? "Retirado da sala: a tela para e fica anotado no diário e na ficha." : "As tarefas travam até você trazer de volta."}</small></label>`).join("")}</fieldset>` : ""}
         ${daTurma ? `<fieldset><legend>Na ✅ Chamada de hoje</legend><label class="pp-fora-op"><input type="radio" name="ch" value="P" checked> ✅ Presente (saiu mais cedo)</label><label class="pp-fora-op"><input type="radio" name="ch" value="F"> ❌ Falta</label></fieldset>`
           : `<p class="ajuda">${a.agregado ? "🎒 Agregado" : "🏫 Aluno de outra turma"}: não entra na chamada desta turma.</p>`}
@@ -972,7 +981,8 @@
     await carregarSerie(t);
     const hoje = N.hoje();
     try { const sn = await db().collection("config").doc("palco_" + t.id).get(); const d = sn.exists ? sn.data() : null; if (d && d.dia) P.podio.setBonus(t.id, d.dia, d.xp); } catch (e) {}   // ⭐ XP da leitura guiada entra no pódio mesmo sem o placar aberto
-    const rk = P.podio.ranking(alunos, prog, mid, hoje, t.id);
+    await P.foraAula.carregar(t.id);   // 🚪 quem foi tirado da aula não sobe ao pódio
+    const rk = P.foraAula.filtrar(P.podio.ranking(alunos, prog, mid, hoje, t.id), t.id);
     await publicarRei(t, rk);
     const ranking = rk.map(e => ({ ids: e.ids, nomes: e.nomes, pontos: e.pontos, pos: e.pos, avatares: e.avatares.map(a => a || null), trilha: !!e.trilha }));
     await db().collection("config").doc("podio_" + t.id).set({ dia: hoje, mid, finalizadaEm: Date.now(), ranking });
@@ -1338,7 +1348,7 @@
       // a missão do placar é a que a turma está fazendo de verdade hoje (se a turma ainda está na M1, conta a M1), a não ser que o professor tenha fixado a missão do dia
       const m2 = hj.fixo ? mid : missaoDaTurmaHoje(prog, mid);
       if (m2 !== mid) { mid = m2; const mi = C.missoes.find(x => x.id === mid) || {}; el.querySelector("#pl-h1").textContent = `${mi.icone || ""} ${mi.titulo || SIG(mid)}`; }
-      const rk = P.podio.ranking(alunos, prog, mid, N.hoje(), t.id);
+      const rk = P.foraAula.filtrar(P.podio.ranking(alunos, prog, mid, N.hoje(), t.id), t.id);
       publicarRei(t, rk, false, PART.turmasProg);
       const reiAgora = rk.filter(e => e.rei).map(e => e.ids.join("+")).join(",");
       if (reiAgora && reiAntes !== null && reiAgora !== reiAntes) So && So.coroa(); reiAntes = reiAgora;
@@ -1359,7 +1369,8 @@
     // 🎤 23/11/2026: a leitura guiada mora na Aula ao vivo do painel (não no placar)
     { const bl = el.querySelector("#pl-leitura"); if (bl) bl.remove(); }
     // ⭐ XP da leitura guiada de hoje entra no placar (mesmo se o placar for reaberto)
-    const u3 = P.podio.ouvirBonus(t.id, () => pintarPlacar());   // ⭐ XP da leitura guiada de hoje (o mesmo para placar, painel ao vivo e pódio)
+    const u3 = P.podio.ouvirBonus(t.id, () => pintarPlacar());
+    const u5 = P.foraAula.ouvir(t.id, () => pintarPlacar());   // 🚪 tirou / trouxe de volta: o placar se ajusta na hora   // ⭐ XP da leitura guiada de hoje (o mesmo para placar, painel ao vivo e pódio)
     const pintaTelas = () => { const tres = modoTelas() === "3"; ["#pl-leitura", "#pl-roleta", "#pl-fim"].forEach(s => { const b = el.querySelector(s); if (b) b.hidden = tres || (s === "#pl-roleta" && !repet); }); };
     let repet = false; config().then(g => { repet = (g.statusAula || {}).repetidos === true; pintaTelas(); }).catch(() => {});   // 🔁 P39: a roleta do placar só volta pelo ⚙️ do 📊 Status
     pintaTelas(); addEventListener("storage", e => { if (e.key === "portal:telas" && document.body.contains(el)) pintaTelas(); });
@@ -1384,7 +1395,7 @@
     const u2 = db().collection("config").doc("podio_" + t.id).onSnapshot(sn => { const d = sn.exists ? sn.data() : null;
       pod = d && d.dia === N.hoje() ? d : null; if (pod && pod.finalizadaEm !== jaVi) { jaVi = pod.finalizadaEm; mostrarPodio(); } });
     const iv = setInterval(() => {
-      if (!document.body.contains(el)) { clearInterval(iv); u1(); u2(); try { u3(); u4(); } catch (e) {} return; }
+      if (!document.body.contains(el)) { clearInterval(iv); u1(); u2(); try { u5(); u3(); u4(); } catch (e) {} return; }
       const ph = el.querySelector("#pl-hora"); if (ph) ph.textContent = "🕒 " + horaAgora();
       const rel = relogio(), r = el.querySelector("#pl-rel");
       if (rel.fora) r.innerHTML = `<span class="pl-r-txt">Fora do horário da aula</span>`;
@@ -1422,7 +1433,8 @@
       if (!estado.fixo) { const m2 = missaoDaTurmaHoje(prog, estado.midPadrao); if (m2 !== mid) { estado.mid = m2; return pinta(); } }
       const missao = C.missoes.find(x => x.id === mid) || {};
       // 👑 rei da sala (mesma pontuação do placar); nos últimos 5 min não muda (placar congelado)
-      const rk = P.podio.ranking(alunos, prog, mid, hoje, t.id), congelado = ini != null && t.aula.dia === dia && m >= fim - 5 && m < fim;
+      const tirados = P.foraAula.lista(t.id);   // 🚪 24/12/2026: quem foi tirado da aula sai da tabela e do placar (fica no bloco “🚪 Fora da aula”, com ↩️)
+      const rk = P.foraAula.filtrar(P.podio.ranking(alunos, prog, mid, hoje, t.id), t.id), congelado = ini != null && t.aula.dia === dia && m >= fim - 5 && m < fim;
       if (!congelado) publicarRei(t, rk); else { marcarRei(rk); publicarRei(t, rk, true); }
       const reisV = rk.filter(e => e.rei), ehRei = new Set([].concat(...reisV.map(e => e.ids)));
       const linhas = alunos.map(a => {
@@ -1437,7 +1449,7 @@
         const rodadas = Object.entries(blHoje).reduce((t, [id, n]) => (pmAtv[id] && pmAtv[id].status) ? t : Math.max(t, +n || 0), 0);   // a tarefa já acertada sai do aviso
         return { a, entrou, pm, ult, outra, saidas, rodadas };
       });
-      const dentro = linhas.filter(x => x.entrou).sort((x, y) => x.a.nome.localeCompare(y.a.nome, "pt-BR")), fora = linhas.filter(x => !x.entrou);
+      const dentro = linhas.filter(x => x.entrou && !tirados[x.a.id]).sort((x, y) => x.a.nome.localeCompare(y.a.nome, "pt-BR")), fora = linhas.filter(x => !x.entrou);
       // ⭐ XP e posição de cada aluno (mesma pontuação do placar) e ⚠️ quem precisa de atenção (14/11/2026)
       const xp = {}; rk.forEach(e => (e.ids || []).forEach(id => { xp[id] = e; }));
       const metade = ini != null && t.aula.dia === dia && m - ini > durT(t) / 2;
@@ -1484,11 +1496,16 @@
           const xm = pm ? (typeof pm.xp === "number" ? P.podio.xpDe(pm, atvA) : P.podio.xpDoc(aid, mid, atvA)) : 0;   // 26/11/2026: o número que o aluno vê
           // 💻 em qual computador da sala o aluno está (número dado ao PC pelo atalho ?pc=N; 20/11/2026)
           const sS = prog.find(q => q.tipo === "sessao" && q.alunoId === a.id), pcN = sS && /^PC\d+$/.test(sS.pc || "") && msT(sS.ping) >= ini0.getTime() ? sS.pc.slice(2) : "";
-          return `<tr class="${okB ? "feito" : par ? "parado" : "fazendo"}"><td data-rot="Aluno">${ehRei.has(a.id) ? `<span class="pv-coroa" title="Rei da sala: 1º lugar">${P.podio.coroa(22)}</span>` : ""}${a.atipico ? "🧩 " : ""}${esc(a.nome)}${pcN ? ` <span class="pv-pc" title="Computador da sala onde este aluno entrou">💻 PC ${esc(pcN)}</span>` : ""}${a.trilha ? " 👣" : ""}${tagTurma(a, estado.t)}${saidas ? ` <span class="pv-tela" title="Saiu da tela cheia ${saidas} vez(es) hoje">🖥️ saiu ${saidas}×</span>` : ""}${chutes >= 2 ? ` <span class="pv-tela pv-chute" title="Erros rápidos demais (menos de 4 segundos) nesta missão: sinal de chute">🎲 ${chutes} chutes</span>` : ""}${outra ? `<br><small>está na ${esc(rotMis(C, outra.mid))}</small>` : ""}</td><td data-rot="🏆 Pontos (placar)" class="pv-xp">${xpCel(xm, xa)}</td><td data-rot="Entrou">${hhmm(entrou)}</td>
+          return `<tr class="${okB ? "feito" : par ? "parado" : "fazendo"}"><td data-rot="Aluno">${ehRei.has(a.id) ? `<span class="pv-coroa" title="Rei da sala: 1º lugar">${P.podio.coroa(22)}</span>` : ""}${a.atipico ? "🧩 " : ""}${esc(a.nome)}${pcN ? ` <span class="pv-pc" title="Computador da sala onde este aluno entrou">💻 PC ${esc(pcN)}</span>` : ""}${a.trilha ? " 👣" : ""}${P.foraAula.cfg().liga !== false ? ` <button type="button" class="es-tirar" data-fora-tirar="${esc(a.id)}" title="🚪 Tirar da aula (sai também do placar; dá para trazer de volta)" aria-label="Tirar da aula">🚪</button>` : ""}${tagTurma(a, estado.t)}${saidas ? ` <span class="pv-tela" title="Saiu da tela cheia ${saidas} vez(es) hoje">🖥️ saiu ${saidas}×</span>` : ""}${chutes >= 2 ? ` <span class="pv-tela pv-chute" title="Erros rápidos demais (menos de 4 segundos) nesta missão: sinal de chute">🎲 ${chutes} chutes</span>` : ""}${outra ? `<br><small>está na ${esc(rotMis(C, outra.mid))}</small>` : ""}</td><td data-rot="🏆 Pontos (placar)" class="pv-xp">${xpCel(xm, xa)}</td><td data-rot="Entrou">${hhmm(entrou)}</td>
             <td class="pv-bars" data-rot="Progresso">${fr(p.leitura, "📖 Leitura", "l")}${fr(p.basico, "🟢 Básico", "b")}${fr(p.desafio, "🟡 Desafio", "d")}${fr(p.turbo, "🔴 Turbo", "t")}${!pm ? "<small>—</small>" : ""}</td>
             <td data-rot="Situação">${sit}</td><td data-rot="Última atividade">${par ? "😴 " : ""}há ${Math.max(0, Math.round((agora - ult) / 60000))} min</td></tr>`; }).join("")}</tbody></table></div>`
         : `<p class="ajuda">Nenhum aluno desta turma entrou hoje ainda.</p>`}
+        ${Object.keys(tirados).length ? P.foraAula.bloco(t.id) : ""}
         ${fora.length ? `<details class="pv-fora"><summary>👀 Alunos que faltaram (${fora.length}) · clique para ver</summary><p>${fora.map(x => esc(x.a.nome)).join(" · ")}</p></details>` : ""}`;
+      // 🚪 / ↩️ / ⚙️ direto no 🔴 Ao vivo (24/12/2026)
+      dlg.querySelector("#pv-c").onclick = ev => { const b = ev.target.closest("[data-fora-tirar],[data-fora-volta],[data-fora-cfg]"); if (!b || !estado) return; ev.preventDefault(); ev.stopPropagation();
+        const tt = estado.t; if (b.dataset.foraCfg != null) return P.foraAula.ajustes(); if (b.dataset.foraVolta) return P.foraAula.voltar(tt, b.dataset.foraVolta);
+        const al = estado.alunos.find(x => x.id === b.dataset.foraTirar); if (al) P.foraAula.perguntar(tt, al); };
       dlg.querySelectorAll("[data-lib-sessao]").forEach(b => b.onclick = async () => { b.disabled = true;
         try { await db().collection("config").doc("liberar_" + b.dataset.turma).set({ sessaoLivre: { [b.dataset.libSessao]: firebase.firestore.FieldValue.serverTimestamp() } }, { merge: true });
           b.textContent = "✅ liberado: peça para ele entrar de novo"; toast("🔓 Entrada liberada: o aluno digita o código de novo no computador novo; o antigo sai sozinho."); }
@@ -1514,6 +1531,7 @@
       estado = { t, alunos, prog: [], C, mid, midPadrao: mid, fixo, aid: hjM.aid || ap.id };
       botaoFinalizar(dlg.querySelector("#pv-fim"), tid);
       const uB = [...new Set([t.id, ...(PART.turmasProg || [])])].map(id => P.podio.ouvirBonus(id, () => { if (estado && estado.t.id === tid) pinta(); }));   // ⭐ XP da leitura guiada (igual ao placar)
+      uB.push(P.foraAula.ouvir(t.id, () => { if (estado && estado.t.id === tid) pinta(); }));   // 🚪 tirou / trouxe de volta
       unsub0 = () => uB.forEach(f => f());
       unsub = ouvirProg(PART.turmasProg, async lista => { if (estado && estado.t.id === tid) { estado.prog = lista; await carregarAids(estado.prog); pinta(); } },
         err => { dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Não foi possível acompanhar ao vivo: ${esc(err.message || err)}</p>`; });
