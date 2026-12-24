@@ -28,7 +28,7 @@ function nave(x, y, s, t, o, dentro) { o = o || {}; g.save(); g.translate(x, y);
   if (o.fogo) { g.fillStyle = "#fb923c"; g.beginPath(); g.moveTo(-430, -20); g.lineTo(-560 - 40 * Math.sin(t * 30), 30); g.lineTo(-430, 80); g.fill(); g.fillStyle = "#fde047"; g.beginPath(); g.moveTo(-430, 5); g.lineTo(-500 - 20 * Math.sin(t * 34), 30); g.lineTo(-430, 55); g.fill(); }
   g.fillStyle = "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 8; g.beginPath(); g.moveTo(-430, -60); g.quadraticCurveTo(-200, -120, 250, -90); g.quadraticCurveTo(470, -60, 470, 40); g.quadraticCurveTo(470, 120, 250, 130); g.lineTo(-430, 130); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = "#ef4444"; g.beginPath(); g.moveTo(-380, 130); g.lineTo(-460, 230); g.lineTo(-250, 130); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-380, -60); g.lineTo(-470, -170); g.lineTo(-260, -76); g.fill(); g.stroke();
-  if (dentro) dentro();
+  if (dentro) { g.save(); g.translate(0, -40); dentro(); g.restore(); g.save(); g.beginPath(); g.rect(-440, 50, 920, 200); g.clip(); g.fillStyle = "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 8; g.beginPath(); g.moveTo(-430, -60); g.quadraticCurveTo(-200, -120, 250, -90); g.quadraticCurveTo(470, -60, 470, 40); g.quadraticCurveTo(470, 120, 250, 130); g.lineTo(-430, 130); g.closePath(); g.fill(); g.stroke(); g.restore(); g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.moveTo(-400, 50); g.lineTo(440, 50); g.stroke(); }
   g.fillStyle = "rgba(186,230,253,.45)"; g.beginPath(); g.moveTo(-300, -80); g.quadraticCurveTo(0, -330, 330, -84); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke();
   g.restore(); }
 /** o manche do piloto: um mouse em cima de um teclado */
@@ -37,7 +37,7 @@ function mapaEstrelas(x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); 
 function lupa(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = NAVY; g.lineWidth = 12; g.beginPath(); g.moveTo(26, 26); g.lineTo(70, 70); g.stroke(); g.fillStyle = "rgba(186,230,253,.7)"; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 40, 0, 7); g.fill(); g.stroke(); g.restore(); }
 /** rota do painel: 4 paradas tracejadas; acesas até n (fração na última) */
 function rota(x, y, w, n, t, todasOk) { g.save(); g.setLineDash([22, 16]); g.lineDashOffset = -t * 30; g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.stroke(); g.restore();
-  PARADAS.forEach((p, i) => { const cx = x + i * w / 3, on = cl(n - i); g.fillStyle = on > 0 ? `rgba(253,224,71,${.4 + .6 * on})` : "#1e293b"; g.strokeStyle = "#fff"; g.lineWidth = 5; g.beginPath(); g.arc(cx, y, 34, 0, 7); g.fill(); g.stroke(); txt(String(i + 1), cx, y + 2, 34, 900, on > 0 ? NAVY : "#94a3b8"); tz(p, cx, y + 64, 30, 900, on > 0 ? "#fde047" : "#cbd5e1"); if (todasOk) visto(cx + 30, y - 30, 18, todasOk); }); }
+  PARADAS.forEach((p, i) => { const cx = x + i * w / 3, on = cl(n - i); g.fillStyle = on > 0 ? `rgba(253,224,71,${.4 + .6 * on})` : "#1e293b"; g.strokeStyle = "#fff"; g.lineWidth = 5; g.beginPath(); g.arc(cx, y, 34, 0, 7); g.fill(); g.stroke(); txt(String(i + 1), cx, y + 2, 34, 900, on > 0 ? NAVY : "#94a3b8"); tz(p, cx, y + 64, 30, 900, on > 0 ? "#fde047" : "#fff"); if (todasOk) visto(cx + 30, y - 30, 18, todasOk); }); }
 /** o painel grande da nave (fundo das cenas 6 a 10) */
 function painel(t, cam, n) { telaGrandeFundo(t, cam, "#0f172a"); for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.arc(hash(i) * 1920, hash(i + 3) * 1080, 2, 0, 7); g.fill(); }
   g.fillStyle = "#1e293b"; g.strokeStyle = "#475569"; g.lineWidth = 4; rr(240, 786, 1440, 140, 24); g.fill(); g.stroke(); rota(420, ROTA_Y, 1080, n, t); }
@@ -48,7 +48,7 @@ CENAS[0] = { chip: "",
   draw(t) {
     const cam = camAt(t, [[0, 960, 600, .86], [FIMC[0], 960, 560, .93, "out"]]);
     ceu(t, cam); const sobe = eout(seg(t, .2, 2.2));
-    nave(960 + 40 * Math.sin(t), lerp(1100, 700, sobe), .7, t, { rot: -.05, fogo: true }, () => { caio(140, 110, .3, [[0, "animada"]], t); duda(-150, 110, .3, [[0, "feliz"]], t); });
+    nave(960 + 40 * Math.sin(t), lerp(1100, 640, sobe), .7, t, { rot: -.05, fogo: true }, () => { caio(140, 110, .3, [[0, "animada"]], t); duda(-150, 110, .3, [[0, "feliz"]], t); });
     tela();
     letraJanela("PROGRAMAR EM DUPLA", 960, 230, 128, seg(t, .2, .8), (c2, w, h, tt) => { const gr = c2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#7dd3fc"); gr.addColorStop(1, "#c4b5fd"); c2.fillStyle = gr; c2.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { c2.fillStyle = i % 3 ? "#fde047" : "#fff"; c2.beginPath(); c2.arc(((hash(i) * w + tt * 40) % w), hash(i + 7) * h, 2 + hash(i + 2) * 4, 0, 7); c2.fill(); } }, t);
     palavraMascara("PILOTO E NAVEGADOR!", 960, 380, seg(t, wt(0, "piloto") - .3, wt(0, "piloto") + .4), 60);
@@ -82,7 +82,7 @@ CENAS[2] = { chip: "A NAVE",
   sons() { return [[INI[2] + .1, "whoosh"], [wt(2, "nave"), "zum"], [wt(2, "rodopia"), "voa"], [wt(2, "programacao"), "ding"]]; },
   draw(t) {
     const tNa = wt(2, "nave"), tRo = wt(2, "rodopia"), tPg = wt(2, "programacao"), tDu = wt(2, "duas");
-    if (t < tNa - .2) { const cam = camAt(t, [[INI[2], 960, 600, 1.52], [tNa - .2, 960, 460, 4]]); salaInfo(t, cam); tela(); return; }
+    if (t < tNa - .2) { const cam = camAt(t, [[INI[2], 960, 600, 1.52], [tNa - 1, 960, 600, 1.52], [tNa - .2, 960, 460, 4]]); salaInfo(t, cam); tela(); return; }
     const cam = camAt(t, [[tNa - .2, 960, 540, 1.3], [tNa + .6, 960, 540, 1], [FIMC[2], 960, 540, 1.02]]);
     ceu(t, cam);
     const giro = t > tRo - .3 && t < tPg - .2 ? (t - tRo) * 5 : 0, kN = 1 - seg(t, tPg - .3, tPg);
@@ -118,7 +118,7 @@ CENAS[4] = { chip: "NAVEGADOR",
     palavraMascara("NAVEGADOR", 960, 190, seg(t, tNv - .1, tNv + .5) * (1 - seg(t, tRe - .4, tRe - .1)), 96, "a pessoa que guia a nave");
     const ki = seg(t, tIn - .2, tIn + .2) * (1 - seg(t, tGu, tGu + .3)); if (ki > 0) cartaoBranco(1500, 420, 320, 260, ki, .03, () => { g.fillStyle = "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-120, -90, 240, 150, 10); g.fill(); g.stroke(); g.fillStyle = "#3b82f6"; g.beginPath(); g.arc(0, -15, 46, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, -15, 20, 46, 0, 0, 7); g.moveTo(-46, -15); g.lineTo(46, -15); g.stroke(); txt("não é este!", 0, 100, 30, 900, "#991b1b"); visto(110, -90, 30, seg(t, tIn, tIn + .3), true); });
     [["📜", "lê o enunciado", tLe], ["🔍", "confere cada bloco", tCo]].forEach(([e, s, tt], i) => pilula(e + " " + s, 1460, 340 + i * 100, seg(t, tt - .1, tt + .3) * (1 - seg(t, tRe - .3, tRe)), "#fff", 36, NAVY));
-    const kr = seg(t, tRe - .1, tRe + .3); if (kr > 0) { holofote(960, 560, 280, kr * .24); cartaoBranco(960, 560, 520, 340, kr, -.02, () => { txt("REGRA", 0, -120, 40, 900, "#991b1b"); g.save(); g.translate(0, 10); g.fillStyle = "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.ellipse(0, 0, 50, 70, 0, 0, 7); g.fill(); g.stroke(); g.restore(); visto(80, -40, 40, seg(t, tRe + .2, tRe + .5), true); txt("o navegador não pega o mouse!", 0, 130, 32, 900, NAVY); }); }
+    const kr = seg(t, tRe - .1, tRe + .3); if (kr > 0) { holofote(960, 330, 300, kr * .24); cartaoBranco(960, 330, 680, 300, kr, -.02, () => { txt("REGRA", 0, -110, 40, 900, "#991b1b"); g.save(); g.translate(0, -10); g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -60); g.quadraticCurveTo(10, -90, 40, -95); g.stroke(); g.fillStyle = "#f8fafc"; g.lineWidth = 6; g.beginPath(); g.ellipse(0, 0, 42, 60, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-42, -10); g.lineTo(42, -10); g.moveTo(0, -60); g.lineTo(0, -10); g.stroke(); g.restore(); visto(80, -40, 40, seg(t, tRe + .2, tRe + .5), true); txt("o navegador não pega o mouse!", 0, 110, 36, 900, NAVY); }); }
   } };
 
 /* ================= cena 5 — REVEZAR ================= */
@@ -172,16 +172,17 @@ CENAS[8] = { chip: "3 · TESTAR",
     const tTe = wt(8, "testar"), tRo = wt(8, "rodar", 1), tEr = wt(8, "erro"), tQu = wt(8, "quatro"), tDe = wt(8, "dentro"), tAc = wt(8, "Achado"), tCs = wt(8, "consertado");
     const cam = camAt(t, [[INI[8], 960, 540, 1], [FIMC[8], 960, 540, 1.02]]);
     painel(t, cam, 2 + seg(t, tTe - .1, tTe + .3));
-    g.fillStyle = "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(150, 230, 1000, 530, 24); g.fill(); g.stroke();
+    g.fillStyle = "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(150, 230, 1120, 530, 24); g.fill(); g.stroke();
     const sai = eio(seg(t, tAc - .3, tAc + .5)), errado = t < tAc;
     const yL = lerp(290, 390, sai), yP = lerp(390, 490, sai);
-    bloco(200, yL, ["criar lista", { s: "cardápio", tipo: "var" }], 1, t, { cor: COR_LISTA });
+    bloco(200, yL, ["criar lista", { s: "cardápio", tipo: "var" }, "com", { s: "arroz, feijão, frango, suco", tipo: "txt" }], 1, t, { cor: COR_LISTA });
     bloco(200, yP, ["para cada item na lista", { s: "cardápio", tipo: "var" }], 1, t, { cor: COR_PARA });
     g.fillStyle = COR_PARA; g.strokeStyle = NAVY; g.lineWidth = 5; rr(200, yP + 84, 34, 690 - yP - 84, 0); g.fill(); g.stroke(); rr(200, 690, 320, 36, [0, 0, 14, 14]); g.fill(); g.stroke();
     bloco(250, 590, ["mostrar na tela", { s: "item", tipo: "var" }], 1, t, { cor: COR_BLOCO.mostrar });
     bloco(lerp(250, 200, sai), lerp(490, 290, sai), ["mostrar na tela", { s: "Cardápio de hoje:", tipo: "txt" }], 1, t, { cor: COR_BLOCO.mostrar, brilho: pisca(t, tDe, tAc) });
-    if (errado && t > tRo) { telaSaida(1220, 230, 560, 530, ["Cardápio de hoje:", "arroz", "Cardápio de hoje:", "feijão", "Cardápio de hoje:", "frango"], (t - tRo) * 1.6, t); }
-    if (!errado && t > tCs - .4) telaSaida(1220, 230, 560, 530, ["Cardápio de hoje:", "arroz", "feijão", "frango", "suco"], (t - tCs + .4) * 1.6, t);
+    const saida = (L, n, ruim) => { g.fillStyle = "#0f172a"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(1300, 230, 480, 530, 22); g.fill(); g.stroke(); txt("📺 Tela do programa", 1324, 262, 24, 800, "#93c5fd", "left"); L.forEach((s2, i) => { if (i < n) txt(s2, 1330, 312 + i * 54, 34, 900, ruim && ruim(i) ? "#fca5a5" : "#fde68a", "left"); }); };
+    if (errado && t > tRo) saida(["Cardápio de hoje:", "arroz", "Cardápio de hoje:", "feijão", "Cardápio de hoje:", "frango", "Cardápio de hoje:", "suco"], Math.floor((t - tRo) * 4) + 1, i => i % 2 === 0 && t > tQu - .2);
+    if (!errado && t > tCs - .4) saida(["Cardápio de hoje:", "arroz", "feijão", "frango", "suco"], Math.floor((t - tCs + .4) * 4) + 1);
     if (t > tDe - .2 && t < tAc) holofote(560, 540, 300, seg(t, tDe - .2, tDe + .2) * .24);
     tela();
     palavraMascara("TESTAR", 960, 170, seg(t, tTe - .1, tTe + .5) * (1 - seg(t, tEr - .4, tEr - .1)), 86, "rodar depois de cada parte");
@@ -221,7 +222,7 @@ CENAS[10] = { chip: "COMBINADOS",
 /* ================= cena 11 — O POUSO ================= */
 function cantina(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = "#fde68a"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(260, -130); g.lineTo(520, 0); g.lineTo(260, 130); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = "#f97316"; g.beginPath(); g.moveTo(0, 0); g.lineTo(260, 130); g.lineTo(260, 330); g.lineTo(0, 200); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#c2410c"; g.beginPath(); g.moveTo(520, 0); g.lineTo(260, 130); g.lineTo(260, 330); g.lineTo(520, 200); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(60, 80); g.lineTo(200, 150); g.lineTo(200, 210); g.lineTo(60, 140); g.closePath(); g.fill(); g.stroke(); g.save(); g.transform(1, .5, 0, 1, 0, 0); txt("CANTINA", 130, 112, 30, 900, NAVY); g.restore(); g.restore(); }
+  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(60, 80); g.lineTo(200, 150); g.lineTo(200, 210); g.lineTo(60, 140); g.closePath(); g.fill(); g.stroke(); txt("CANTINA", 130, 150, 28, 900, NAVY); g.restore(); }
 CENAS[11] = { chip: "MISSÃO CUMPRIDA",
   sons() { return [[wt(11, "rodaram"), "click"], [wt(11, "pousou"), "desce"], [wt(11, "explicar"), "ding"], [wt(11, "cumprida"), "festa"]]; },
   draw(t) {
@@ -246,7 +247,7 @@ CENAS[12] = { chip: "ONDE EU USO ISSO?",
     telaGrandeFundo(t, cam, "#e0f2fe");
     cartaoBranco(480, 500, 440, 520, seg(t, tCr - .1, tCr + .4), -.02, () => { txt("🚗 no carro", 0, -210, 32, 900, NAVY); emoji("🚗", 0, -60, 150); pilula("dirige = piloto", 0, 90, 1, "#dbeafe", 30, NAVY); pilula("olha o mapa = navegador", 0, 170, 1, YEL, 28); });
     cartaoBranco(960, 500, 440, 520, seg(t, tJo - .1, tJo + .4), .02, () => { txt("🎮 jogo cooperativo", 0, -210, 32, 900, NAVY); emoji("⚔️", -80, -60, 110); emoji("💚", 80, -60, 110); pilula("um ataca", 0, 90, 1, "#fee2e2", 30, NAVY); pilula("o outro cuida do time", 0, 170, 1, "#dcfce7", 28, NAVY); });
-    cartaoBranco(1440, 500, 440, 520, seg(t, tEm - .1, tEm + .4), -.02, () => { txt("🏢 empresas de tecnologia", 0, -210, 28, 900, NAVY); emoji("👩‍💻", -60, -60, 110); emoji("👨‍💻", 60, -60, 110); pilula("erra menos", 0, 90, 1, "#dcfce7", 30, NAVY); pilula("ensina quem começa", 0, 170, 1, YEL, 28); });
+    cartaoBranco(1440, 500, 440, 520, seg(t, tEm - .1, tEm + .4), -.02, () => { txt("🏢 empresas de tecnologia", 0, -210, 28, 900, NAVY); emoji("👥", -70, -60, 110); emoji("💻", 70, -50, 100); pilula("erra menos", 0, 90, 1, "#dcfce7", 30, NAVY); pilula("ensina quem começa", 0, 170, 1, YEL, 28); });
     tela();
     palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[12] + .1, INI[12] + .5) * (1 - seg(t, tCr - .4, tCr)), 76);
   } };
