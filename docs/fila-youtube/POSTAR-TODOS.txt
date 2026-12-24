@@ -180,3 +180,22 @@ Depois do vídeo, abra a Missão 2 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
+
+
+14 · 14-6o-ano-M5-Tipos-de-dados.mp4  (aprovado pelo professor; está na pasta SUBIR 24-12 - Video 14 6o ano M5 Tipos de dados)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 5: Tipos de dados | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara montou a tabela do campeonato de queimada e pediu para o computador somar tudo o que era número. Apareceu a soma dos telefones: um número gigante! Por quê? Vamos entrar no Aeroporto dos Dados, onde cada dado tem o seu cartão de embarque.
+
+Neste vídeo:
+• dado e tipo de dado
+• texto, número, data e lógico (verdadeiro ou falso, o booleano)
+• imagem, som e vídeo
+• telefone e CEP parecem números, mas são texto
+• coleções: a lista e a tabela (linhas e colunas)
+• onde eu uso isso: cadastro da loja, tabela do campeonato e playlist
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
