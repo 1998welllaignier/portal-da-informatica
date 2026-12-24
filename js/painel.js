@@ -972,7 +972,7 @@
     await carregarSerie(t);
     const hoje = N.hoje();
     try { const sn = await db().collection("config").doc("palco_" + t.id).get(); const d = sn.exists ? sn.data() : null; if (d && d.dia) P.podio.setBonus(t.id, d.dia, d.xp); } catch (e) {}   // ⭐ XP da leitura guiada entra no pódio mesmo sem o placar aberto
-    const rk = P.podio.ranking(alunos, prog, mid, hoje);
+    const rk = P.podio.ranking(alunos, prog, mid, hoje, t.id);
     await publicarRei(t, rk);
     const ranking = rk.map(e => ({ ids: e.ids, nomes: e.nomes, pontos: e.pontos, pos: e.pos, avatares: e.avatares.map(a => a || null), trilha: !!e.trilha }));
     await db().collection("config").doc("podio_" + t.id).set({ dia: hoje, mid, finalizadaEm: Date.now(), ranking });
@@ -1338,7 +1338,7 @@
       // a missão do placar é a que a turma está fazendo de verdade hoje (se a turma ainda está na M1, conta a M1), a não ser que o professor tenha fixado a missão do dia
       const m2 = hj.fixo ? mid : missaoDaTurmaHoje(prog, mid);
       if (m2 !== mid) { mid = m2; const mi = C.missoes.find(x => x.id === mid) || {}; el.querySelector("#pl-h1").textContent = `${mi.icone || ""} ${mi.titulo || SIG(mid)}`; }
-      const rk = P.podio.ranking(alunos, prog, mid, N.hoje());
+      const rk = P.podio.ranking(alunos, prog, mid, N.hoje(), t.id);
       publicarRei(t, rk, false, PART.turmasProg);
       const reiAgora = rk.filter(e => e.rei).map(e => e.ids.join("+")).join(",");
       if (reiAgora && reiAntes !== null && reiAgora !== reiAntes) So && So.coroa(); reiAntes = reiAgora;
@@ -1422,7 +1422,7 @@
       if (!estado.fixo) { const m2 = missaoDaTurmaHoje(prog, estado.midPadrao); if (m2 !== mid) { estado.mid = m2; return pinta(); } }
       const missao = C.missoes.find(x => x.id === mid) || {};
       // 👑 rei da sala (mesma pontuação do placar); nos últimos 5 min não muda (placar congelado)
-      const rk = P.podio.ranking(alunos, prog, mid, hoje), congelado = ini != null && t.aula.dia === dia && m >= fim - 5 && m < fim;
+      const rk = P.podio.ranking(alunos, prog, mid, hoje, t.id), congelado = ini != null && t.aula.dia === dia && m >= fim - 5 && m < fim;
       if (!congelado) publicarRei(t, rk); else { marcarRei(rk); publicarRei(t, rk, true); }
       const reisV = rk.filter(e => e.rei), ehRei = new Set([].concat(...reisV.map(e => e.ids)));
       const linhas = alunos.map(a => {
@@ -1461,7 +1461,8 @@
         ? `<div class="pv-atencao"><p class="pv-at-tit">⚠️ Precisam de atenção agora</p>${atencao.tela.length ? `<p><b>🖥️ Saíram da tela cheia hoje:</b> ${nomesTela}</p>` : ""}${atencao.bloq.length ? `<p><b>🔐 Tentaram entrar com um código que já estava aberto em outro computador:</b> ${atencao.bloq.map(x => `${esc(x.a.nome.split(" ").slice(0, 2).join(" "))} (${hhmm(msT(x.b.em))}, tentou no ${esc(/^PC\d+$/.test(x.b.pc || "") ? "💻 PC " + x.b.pc.slice(2) : "computador " + (x.b.pc || "?"))}${/^PC\d+$/.test(x.b.pcDono || "") ? `, código aberto no 💻 PC ${esc(x.b.pcDono.slice(2))}` : ""}) <button type="button" class="btn btn-peq" data-lib-sessao="${esc(x.a.id)}" data-turma="${esc(x.a.turma || t.id)}" title="Use quando o próprio aluno trocou de computador: o computador antigo sai e o novo entra">🔓 Liberar entrada</button>`).join(" · ")}<br><small>Se o aluno está no computador certo e outra pessoa tentou entrar com o código dele, não libere.</small></p>` : ""}${atencao.chute.length ? `<p><b>🎲 Parecem estar chutando</b> (muitos erros rápidos demais): ${atencao.chute.map(x => esc(x.a.nome.split(" ").slice(0, 2).join(" ")) + ` (${x.chutes}×)`).join(", ")}</p>` : ""}${atencao.blocos.length ? `<p><b>🧱 Errando muito nos blocos</b> (5 ou mais ▶️ Rodar errados na mesma tarefa, sem acertar ainda; pode ser bom ir ajudar): ${atencao.blocos.map(x => esc(x.a.nome.split(" ").slice(0, 2).join(" ")) + ` (${x.rodadas}×)`).join(", ")}</p>` : ""}${atencao.parados.length ? `<p><b>😴 Parados há mais de 10 min:</b> ${nomesA(atencao.parados)}</p>` : ""}${atencao.semComecar.length ? `<p><b>🚫 Entraram, mas não começaram a missão:</b> ${nomesA(atencao.semComecar)}</p>` : ""}${atencao.atras.length ? `<p><b>🐢 Atrasados</b> (passou da metade da aula e fizeram menos da metade do Básico): ${nomesA(atencao.atras)}</p>` : ""}</div>`
         : (dentro.length ? `<div class="pv-atencao ok"><p class="pv-at-tit">✅ Ninguém precisa de atenção agora</p></div>` : "");
       // 🏆 24/11/2026: o número grande é o MESMO do placar (missão + sala de espera + leitura guiada); embaixo, de onde veio cada parte
-      const xpCel = (xm, xa) => { if (!xa || !xa.pontos) return xm ? `<b>${xm}</b> pts` : `<b>0</b> pts`;
+      // 🏆 24/12/2026: fora do placar de hoje = 0, como no placar (antes mostrava o XP antigo da missão como se fosse de hoje)
+      const xpCel = (xm, xa) => { if (!xa || !xa.pontos) return xm ? `<b>0</b> pts<small> · ⚡ ${xm} da missão em outros dias</small>` : `<b>0</b> pts`;
         const dupla = xa.ids && xa.ids.length > 1, partes = [`⚡ ${xa.missao} da missão`];
         if (xa.pEsp) partes.push(`🚦 ${xa.pEsp} da sala de espera`); if (xa.pLei) partes.push(`📖 ${xa.pLei} da leitura guiada`);
         return `<b>${xa.pontos}</b> pts <small>${xa.pos}º lugar no placar${dupla ? " (dupla)" : ""}</small><small class="pv-xp-de">${partes.join(" + ")}</small>`; };
@@ -1502,11 +1503,15 @@
       dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Carregando…</p>`;
       const t = turmas.find(x => x.id === tid);
       const ap = cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a) && !a.oculta && !a.trilha) || cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a));
-      await P.carregarApostila(ap.id); await carregarSerie(t); const C = P.conteudo[ap.id], mid = (await missaoSugerida(t, C)) || C.missoes[0].id;
+      await P.carregarApostila(ap.id); await carregarSerie(t);
+      /* 🏆 24/12/2026: a mesma missão do placar (missaoDeHoje: a que o professor escolheu hoje, inclusive aula especial “ae”).
+         Antes o Ao vivo usava a missão sugerida e, se fosse outra, mostrava pontos e posições diferentes do placar
+         (e o 🏁 daqui fazia o pódio dessa outra missão). */
+      const hjM = await missaoDeHoje(t), C = hjM.C, mid = hjM.mid;
       const PART = await participantes(t), alunos = PART.alunos;   // 👥 todos que participam desta aula (18/11/2026)
-      let fixo = false; try { const hh = await db().collection("config").doc("hoje_" + t.id).get(); fixo = hh.exists && hh.data().dia === N.hoje() && hh.data().mid === mid; } catch (e) {}
+      const fixo = !!hjM.fixo;
       if (velho()) return;
-      estado = { t, alunos, prog: [], C, mid, midPadrao: mid, fixo, aid: ap.id };
+      estado = { t, alunos, prog: [], C, mid, midPadrao: mid, fixo, aid: hjM.aid || ap.id };
       botaoFinalizar(dlg.querySelector("#pv-fim"), tid);
       const uB = [...new Set([t.id, ...(PART.turmasProg || [])])].map(id => P.podio.ouvirBonus(id, () => { if (estado && estado.t.id === tid) pinta(); }));   // ⭐ XP da leitura guiada (igual ao placar)
       unsub0 = () => uB.forEach(f => f());

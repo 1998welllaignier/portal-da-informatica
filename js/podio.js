@@ -464,7 +464,9 @@
      que mostra pontos ouve o registro da Aula ao vivo da turma (config/palco_<turma>.xp) por esta função. */
   const bonusT = {}, ouvintesB = {};
   function setBonus(turma, dia, porId) { bonusT[turma] = { dia, porId: Object.assign({}, porId || {}) }; }
-  function bonusHoje(hoje) { const r = {}; Object.values(bonusT).forEach(b => { if (b.dia === hoje) Object.entries(b.porId).forEach(([k, v]) => { r[k] = (r[k] || 0) + (+v || 0); }); }); return r; }
+  /* 🏆 24/12/2026: com a turma, lê só o palco_ da turma da aula (o mapa xp já traz os visitantes). Antes somava todas as turmas
+     que a janela tinha ouvido: com turmas juntas a leitura contava 2× no Ao vivo e no pódio (1× no placar do projetor). */
+  function bonusHoje(hoje, turma) { const r = {}; (turma ? [bonusT[turma]].filter(Boolean) : Object.values(bonusT)).forEach(b => { if (b.dia === hoje) Object.entries(b.porId).forEach(([k, v]) => { r[k] = (r[k] || 0) + (+v || 0); }); }); return r; }
   function ouvirBonus(turma, aoMudar) {
     if (!turma || !P.nuvem || !P.nuvem.app) return () => {};
     let o = ouvintesB[turma];
@@ -476,13 +478,13 @@
   }
   const nomeCurto = n => { const p = String(n || "").trim().split(/\s+/); return p.length > 1 ? p[0] + " " + p[p.length - 1][0] + "." : p[0] || "?"; };
   /* ranking da missão do dia. alunos = cadastro da turma; prog = documentos de progresso da turma */
-  function ranking(alunos, prog, mid, hoje) {
+  function ranking(alunos, prog, mid, hoje, turma) {
     const porId = {}; alunos.forEach(a => { porId[a.id] = a; });
     const ent = {}, av = {}; prog.forEach(p => { if (p.tipo === "entrada" && p.dias && p.dias[hoje]) ent[p.alunoId] = p.dias[hoje]; if (p.tipo === "avatar") av[p.alunoId] = p.avatar; });
     // 🚦 Sala de espera (20/11/2026): quem entra cedo e espera no lugar sai na frente (aquecimento sem teto desde 28/11/2026 + avatar 10)
     const esp = {}; prog.forEach(p => { if (p.tipo === "espera" && p.dia === hoje) esp[p.alunoId] = (p.pontos || 0) + Math.min(20, p.avatarBonus || 0); });
     const docs = {}; prog.forEach(p => { if (p.mid === mid && p.dias && p.dias[hoje] && porId[p.alunoId]) { const o = docs[p.alunoId]; if (!o || (p.atualizado || 0) > (o.atualizado || 0)) docs[p.alunoId] = p; } });
-    const B = bonusHoje(hoje);
+    const B = bonusHoje(hoje, turma);
     const vistos = new Set(), out = [];
     Object.keys(ent).concat(Object.keys(docs)).forEach(id => {
       if (vistos.has(id) || !porId[id]) return;

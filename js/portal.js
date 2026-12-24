@@ -397,7 +397,10 @@
     const ok = mp && !mp.congelado && mp.pontos != null && (!mp.mid || mp.mid === trilhaAtual.mid);
     if (!ok) { if (ln) ln.remove(); return; }
     if (!ln) { ln = document.createElement("p"); ln.className = "xp-placar"; box.appendChild(ln); }
-    ln.innerHTML = `🏆 No placar da aula: <b>${mp.pontos} pts</b>${mp.extra ? `<small>⚡ ${mp.missao || 0} da missão + 🚦📖 ${mp.extra} da sala de espera e da leitura</small>` : ""}`;
+    /* 🏆 24/12/2026: o placar chega pelo painel com alguns segundos de atraso; a parte da missão usa o número da barra logo acima
+       (o mesmo que vai para o placar), para os dois não ficarem diferentes enquanto o placar não atualiza. */
+    const xpLoc = +box.dataset.xp || 0, mis = Math.max(mp.missao || 0, xpLoc), tot = mis + (mp.extra || 0);
+    ln.innerHTML = `🏆 No placar da aula: <b>${tot} pts</b>${mp.extra ? `<small>⚡ ${mis} da missão + 🚦📖 ${mp.extra} da sala de espera e da leitura</small>` : ""}`;
   }
   function getProg(aid) { const k = progressoKey(aid); return (k && store.get(k, null)) || { visitas: {}, atv: {}, atualizado: 0 }; }
   // ⚡ XP da missão (a barra): é a base do placar; o placar soma ainda 🚦 sala de espera e 📖 leitura guiada (24/11/2026)
@@ -778,13 +781,14 @@
   // 👑 rei da sala: o painel do professor grava quem está em 1º lugar (config/rei_<turma>); quem é ganha a coroinha na barra de cima
   let reiUnsub = null, reiTurma = null, reiEu = null, minhaPos = null, esperaPos = 0, bolha = null, bolhaTo = null;
   // ⭐ bolha que aparece e some: "+N pontos" na hora; a posição chega logo depois (o painel do professor recalcula o placar)
-  function posTxt(mp) { return mp.congelado ? `🤫 Placar congelado: a sua posição aparece no pódio!` : `${mp.dupla ? "Vocês estão" : "Você está"} em <b>${mp.pos}º lugar</b> de ${mp.total} · ${mp.pontos} pts`; }
+  // 24/12/2026: na bolha logo depois de ganhar pontos, sem o total (o placar ainda não somou o que acabou de entrar: mostrava o número velho)
+  function posTxt(mp, semPts) { return mp.congelado ? `🤫 Placar congelado: a sua posição aparece no pódio!` : `${mp.dupla ? "Vocês estão" : "Você está"} em <b>${mp.pos}º lugar</b> de ${mp.total}${semPts ? "" : ` · ${mp.pontos} pts`}`; }
   function bolhaPontos(ganho) {
-    esperaPos = Date.now() + 15000;
+    esperaPos = Date.now() + 25000;   // o placar atualiza no máximo a cada 15 s (24/12/2026)
     if (!bolha || !bolha.isConnected) { bolha = h(`<div class="pts-bolha" role="status"><b class="pts-mais"></b><span class="pts-pos"></span></div>`); document.body.appendChild(bolha); }
     bolha.classList.remove("sai"); bolha.classList.remove("pula"); void bolha.offsetWidth; bolha.classList.add("pula");
     bolha.querySelector(".pts-mais").textContent = `+${ganho} XP!`;
-    const pos = bolha.querySelector(".pts-pos"); pos.innerHTML = minhaPos ? posTxt(minhaPos) : ""; pos.hidden = !minhaPos;
+    const pos = bolha.querySelector(".pts-pos"); pos.innerHTML = minhaPos ? posTxt(minhaPos, true) : ""; pos.hidden = !minhaPos;
     segura(4500);
   }
   function segura(ms) { clearTimeout(bolhaTo); bolhaTo = setTimeout(() => { if (bolha) { bolha.classList.add("sai"); setTimeout(() => { if (bolha && bolha.classList.contains("sai")) { bolha.remove(); bolha = null; } }, 700); } }, ms); }
