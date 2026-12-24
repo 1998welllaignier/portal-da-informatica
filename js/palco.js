@@ -467,8 +467,8 @@
        pelo vídeo toca primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho. Controle: js/espera.js (gaveta 📢). */
     let AV = null;
     const avP = !P.avisoSemana ? Promise.resolve() : Promise.all([db().collection("config").doc("geral").get(), db().collection("config").doc("hoje_" + t.id).get()]).then(([g, hj]) => {
-      const c = P.avisoSemana.cfg(g.exists ? g.data().aviso : null), hd = hj.exists ? hj.data() : null, vid = P.avisoSemana.vid(c, t.serie && t.serie.id);
-      if (!P.avisoSemana.vale(c) || P.avisoSemana.tocado(hd)) return;
+      const c = P.avisoSemana.deHoje(g.exists ? g.data() : {}, t.id, t.serie && t.serie.id), hd = hj.exists ? hj.data() : null;   // 📢 24/12/2026: avisos programados por turma
+      if (!c || P.avisoSemana.tocado(hd)) return; const vid = P.avisoSemana.vid(c, t.serie && t.serie.id);
       AV = { vid, video: c.video !== false && !!vid, feito: false, cadeia: false }; d.aviso = P.avisoSemana.texto(c, t.serie && t.serie.id);
       if (d.momento === "espera") { salvar(true); pintar(); } }).catch(() => {});
     const marcarAviso = () => { if (!AV || AV.feito) return; AV.feito = true; d.aviso = null;

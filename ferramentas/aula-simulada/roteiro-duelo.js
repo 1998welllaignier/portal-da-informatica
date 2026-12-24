@@ -16,7 +16,7 @@ async function cena(b, nAl, duelo, fn, extra) {
   const prof = await T.professor(b, "#/painel/aula/9A");
   const al = []; for (let i = 0; i < nAl; i++) al.push(await T.aluno(b, i));
   await prof.waitForTimeout(1500);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await bt(prof, "Começar pela leitura"); await prof.waitForTimeout(2000);
   for (const pg of al) await pg.evaluate(async id => { const app = window.PORTAL.nuvem.app(0); await app.db.collection("progresso").doc(id + "_sessao").set({ ping: Date.now() }, { merge: true }); }, pg.aluno.id);
   // cada um com o avatar escolhido, menos o último (para conferir o avatar padrão no lugar da letra)

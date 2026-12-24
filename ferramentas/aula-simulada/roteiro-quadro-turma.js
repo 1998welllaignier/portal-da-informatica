@@ -5,7 +5,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true } });
   const al = await T.aluno(b, 0); await al.waitForTimeout(2000); await T.fecharJanelas(al);
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500);
-  const bt = prof.locator(".pp-cx-b", { hasText: "Quadro para a turma" });
+  const bt = prof.locator('.pp-mesa:not([hidden]) [data-ms="quadro"], .pp-cx-b:visible:has-text("Quadro para a turma")').first();
   console.log("botão ⬜ Quadro para a turma na barra:", await bt.count());
   await bt.click(); await prof.waitForTimeout(1500);
   const cv = prof.locator(".lousa-quadro canvas").last(); const bb = await cv.boundingBox();

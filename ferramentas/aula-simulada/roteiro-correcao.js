@@ -15,7 +15,7 @@ let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") +
   const prof = await T.professor(b, "#/painel/aula/9A");
   const al = [await T.aluno(b, 0), await T.aluno(b, 1), await T.aluno(b, 3)];
   await prof.waitForTimeout(1500);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(3500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(3500);
   conf(await tem(prof, "Começar a Revanche da Prova") === 1, "sala de espera mostra ⚔️ Começar a Revanche da Prova");
   conf(await tem(prof, "➕ rounds") === 1 && await tem(prof, "Responder de novo (revanche): ligado") === 1 && await tem(prof, "Pistas: ligadas") === 1 && await tem(prof, "Automático: ligado") === 1, "controles: rounds, revanche, pistas, automático");
   await bt(prof, "Automático: ligado"); await prof.waitForTimeout(500);

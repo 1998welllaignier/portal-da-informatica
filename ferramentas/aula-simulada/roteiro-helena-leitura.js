@@ -16,7 +16,7 @@ const bt = (pg, txt) => pg.locator(".pc-b", { hasText: txt }).first().click();
       await app.db.collection("progresso").doc(als[i].id + "_sessao").set({ alunoId: als[i].id, turma: "9A", tipo: "sessao", ping: Date.now(), uid: app.auth.currentUser.uid }, { merge: true }); } }, [B1, C1]);
   await du.goto(T.BASE + "/#/espera"); await du.reload(); await du.waitForTimeout(2000);
   await prof.waitForTimeout(1500); const R = { cartao: null };
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await bt(prof, "Começar pela leitura"); await prof.waitForTimeout(3000);
   for (let n = 0; n < 14; n++) {
     await du.waitForTimeout(1500);

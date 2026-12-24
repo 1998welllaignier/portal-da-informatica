@@ -7,7 +7,7 @@ const bt = (pg, txt) => pg.locator(".pc-b", { hasText: txt }).first().click();
   const prof = await T.professor(b, "#/painel/aula/9A");
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i));
   await prof.waitForTimeout(1500);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await bt(prof, "Começar pela leitura"); await prof.waitForTimeout(2500);
   for (let k = 0; k < 8; k++) { const s = await prof.locator(".pc-st").innerText(); if (/Pergunta/.test(s)) break; await bt(prof, "Próximo"); await prof.waitForTimeout(800); }
   await al[0].locator(".pc-op").nth(0).click(); await al[1].locator(".pc-op").nth(1).click(); await al[2].locator(".pc-op").nth(0).click();

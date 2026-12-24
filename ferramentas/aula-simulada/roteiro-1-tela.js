@@ -8,7 +8,7 @@ const px = pg => pg.evaluate(() => { const c = document.querySelector("canvas.lo
   const prof = await T.professor(b, "#/painel/aula/9A");
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i));
   await prof.waitForTimeout(1500);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await sh(prof, "1-prof-espera");
   console.log("status:", await prof.locator(".pc-st").innerText());
   await bt(prof, "Começar pela leitura"); await prof.waitForTimeout(2500);

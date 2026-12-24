@@ -502,7 +502,7 @@
     return { t, H, tela: mesaTelaAgora(t.id), tarefas: tf.c === "on", tarefasTxt: tf.txt, espera: !!H.espera, largada: !!H.largadaEm,
       travar: !!H.travar, missao: mi ? (mi.icone ? mi.icone + " " : "") + mi.titulo : (H.titulo || H.mid || "—"), cheia: !!(TL.cheia && TL.dia === hoje),
       lab: P.ajustes.v("lab") !== false, av: !!AV, praca: pc.liga !== false, ctl, inter: ctl ? ctl.interacoes() : null,
-      musica: !!(P.musica && P.musica.ligada), ini: H.iniciadaEm ? saHm(saMs(H.iniciadaEm)) : "" };
+      musica: !!(P.musica && P.musica.ligada), aviso: P.avisoSemana ? P.avisoSemana.deHoje(g, t.id, t.serie && t.serie.id) : null, avisoTocado: !!(P.avisoSemana && P.avisoSemana.tocado(H)), ini: H.iniciadaEm ? saHm(saMs(H.iniciadaEm)) : "" };
   }
   function mesaHtml(e) {
     const ch = (k, on, tit, sub, extra) => `<button type="button" class="ms-it${on ? " on" : ""}${extra || ""}" data-ms="${k}" role="switch" aria-checked="${on}"><span class="ms-t"><b>${tit}</b><small>${sub}</small></span><span class="ms-est">${on ? "LIGADO" : "DESLIG."}</span><span class="ms-sw" aria-hidden="true"></span></button>`;
@@ -516,6 +516,7 @@
           ${ch("youtube", e.tela === "youtube", "🔗 Vídeo do YouTube", "cola o link e passa para todos")}
           ${ch("quadro", e.tela === "quadro", "⬜ Quadro para a turma", "você risca e aparece em todos")}
           ${ch("espelho", e.tela === "espelho", "🖥️ Minha tela", "sua tela (ou uma janela) em todos")}
+          ${e.aviso ? ch("aviso", !e.avisoTocado, "📢 Aviso de hoje", e.avisoTocado ? "já passou nesta aula (ligar = tocar de novo)" : esc(e.aviso.faixa) + (e.aviso.video ? " · toca antes do vídeo" : ""), " ms-aviso") : ""}
           <p class="ms-acs">${ac("palco", "🎤 Aula ao vivo", "Sala de espera ao vivo, vídeo, leitura, ⚔️ Revanche, 🚂 Trem e 📢 aviso")}${ac("roleta", "🎡 Roleta", "Sorteia um aluno em todas as telas")}</p></div>
         <div class="ms-g"><h3>🔑 Tarefas e regras</h3><p class="ms-s">O que o aluno pode fazer agora.</p>
           ${ch("tarefas", e.tarefas, "🏁 Tarefas abertas", e.tarefas ? (e.espera ? "a largada foi dada · desligar volta à 🚦 sala de espera" : "desligar leva a turma à 🚦 sala de espera") : e.espera && !e.largada ? "🚦 turma na sala de espera · ligar = dar a largada" : esc(e.tarefasTxt.replace(/^[^ ]+ /, "")))}
@@ -574,6 +575,8 @@
           if (e.espera && !e.largada) { await hRef.set({ largadaEm: Date.now() }, { merge: true }); if (e.ctl) e.ctl.largada(); const ab = P.palco && P.palco.aberto(); if (ab) ab.fechar(true); }
           else if (!e.espera) await hRef.set({ espera: false }, { merge: true });
           toast("🏁 Largada! As tarefas estão abertas."); }
+      } else if (k === "aviso") {
+        await hRef.set({ avisoEm: on ? Date.now() : 0 }, { merge: true }); toast(on ? "📢 Aviso pulado nesta aula." : "📢 O aviso volta a tocar antes do vídeo.");
       } else if (k === "travar") {
         await hRef.set({ travar: !on }, { merge: true }); if (e.H.mid) await registrarMissaoDoDia(t.id, { mid: e.H.mid, titulo: e.H.titulo || e.H.mid, travar: !on }).catch(() => {});
         toast(!on ? "🔒 Travado só na missão de hoje." : "🔓 Destravado: o aluno pode abrir outras missões.");
@@ -4261,7 +4264,7 @@
   }
 
   /* -------- Importar alunos (lista colada ou arquivo) -------- */
-  const subConfig = k => `<div class="painel pp-barra"><span class="pp-missoes">${[["importar", "📥 Importar alunos"], ["ano", "📅 Ano letivo e aulas"], ["horarios", "🗓️ Horários"], ["ajustes", "🎛️ Ajustes da aula"]].map(([x, r]) => `<a class="pp-mis ${x === k ? "atual" : ""}" href="#/painel/${x}">${r}</a>`).join("")}<button class="btn btn-sec btn-peq" type="button" id="cfg-tema">🎨 Tema do portal (decoração por época)</button></span></div>`;
+  const subConfig = k => `<div class="painel pp-barra"><span class="pp-missoes">${[["importar", "📥 Importar alunos"], ["ano", "📅 Ano letivo e aulas"], ["horarios", "🗓️ Horários"], ["ajustes", "🎛️ Ajustes da aula"], ["avisos", "📢 Avisos"]].map(([x, r]) => `<a class="pp-mis ${x === k ? "atual" : ""}" href="#/painel/${x}">${r}</a>`).join("")}<button class="btn btn-sec btn-peq" type="button" id="cfg-tema">🎨 Tema do portal (decoração por época)</button></span></div>`;
   async function telaImportar(u) {
     const turmas = turmasDeAula().filter(t => !t.tirada);   // 🗓️ a turma tirada dos horários não recebe alunos novos (os antigos ficam guardados)
     const cfg = await config();
@@ -4376,6 +4379,54 @@
   }
 
   /* -------- 🎛️ Ajustes da aula (08/12/2026): pontos, jogos, vinhetas, visto e tolerância (js/ajustes.js) -------- */
+  /* -------- 📢 AVISOS PROGRAMADOS (24/12/2026, desenho aprovado pelo professor): cada aviso tem a faixa, o vídeo do YouTube
+     (opcional), de que dia a que dia vale e para quem (todas as turmas, séries ou turmas marcadas). Na aula, toca sozinho antes
+     do vídeo da missão, uma vez por aula; a faixa some depois. O primeiro da lista que vale para a turma é o do dia.
+     Dados: config/geral.avisos (regra em P.avisoSemana.deHoje, js/espera.js). Pular só hoje: chave 📢 na 🎛️ Mesa da aula. -------- */
+  async function telaAvisos(u) {
+    const el = tela(topo(u, "config") + subConfig("avisos") + `<div class="painel" id="av-box"><p class="ajuda">Carregando…</p></div>`);
+    ligarSair(el);
+    const box = el.querySelector("#av-box"), g = await config(), turmas = turmasDeAula().filter(t => !t.tirada);
+    const series = [...new Map(turmas.map(t => [String(t.serie.id), t.serie.nome || t.serie.id + "º ano"])).entries()];
+    let L = (Array.isArray(g.avisos) ? g.avisos : []).map(a => Object.assign({}, a)), mudou = false;
+    const hj = N.hoje(), dBR = d => d ? d.split("-").reverse().join("/") : "", AV = P.avisoSemana;
+    const quem = a => a.para === "series" ? (a.series || []).map(x => (series.find(y => y[0] === String(x)) || [x, x + "º"])[1]).join(", ") || "nenhuma série marcada"
+      : a.para === "turmas" ? (a.turmas || []).map(nomeTurma).join(", ") || "nenhuma turma marcada" : "todas as turmas";
+    const situ = a => a.liga === false ? "⚪ desligado" : a.ate && hj > a.ate ? "⏹ já passou" : a.de && hj < a.de ? `🗓️ começa ${dBR(a.de)}` : "🟢 valendo hoje";
+    const pintar = () => {
+      box.innerHTML = `<h2>📢 Avisos programados</h2>
+        <p class="ajuda">O aviso <b>toca sozinho antes do vídeo da missão</b>, uma vez por aula, nas turmas e nos dias que você escolher. Até tocar, aparece uma faixa na tela dos alunos e no projetor. Se dois avisos valerem para a mesma turma no mesmo dia, toca o de cima. Para pular o aviso numa aula: chave 📢 na 🎛️ Mesa da aula.</p>
+        ${L.length ? "" : `<p class="ajuda">Nenhum aviso programado ainda.</p>`}
+        ${L.map((a, i) => `<fieldset class="av-card" data-i="${i}"><legend>📢 Aviso ${i + 1} · ${situ(a)}</legend>
+          <p><label>✏️ Texto da faixa<br><input type="text" class="av-in" data-k="faixa" maxlength="160" style="width:100%" value="${esc(a.faixa || "")}" placeholder="Ex.: 📢 Semana que vem tem prova! Revise a missão em casa."></label></p>
+          <p><label>🎬 Vídeo do YouTube (opcional; cole o link)<br><input type="text" class="av-in" data-k="vid" style="width:100%" value="${esc(a.vid || "")}" placeholder="https://youtu.be/…"></label>
+            ${a.vid && !AV.idVid(a.vid) ? `<br><small class="erro">⚠️ Esse link não parece do YouTube.</small>` : ""}</p>
+          <p><label><input type="checkbox" class="av-in" data-k="video" ${a.video !== false ? "checked" : ""}> Tocar o vídeo do aviso antes do vídeo da missão</label></p>
+          <p>🗓️ <label>De <input type="date" class="av-in" data-k="de" value="${esc(a.de || "")}"></label> <label>até <input type="date" class="av-in" data-k="ate" value="${esc(a.ate || "")}"></label></p>
+          <p>👥 Para: ${[["todas", "Todas as turmas"], ["series", "Séries"], ["turmas", "Turmas"]].map(([v, r]) => `<label><input type="radio" name="av-para-${i}" class="av-para" value="${v}" ${(a.para || "todas") === v ? "checked" : ""}> ${r}</label>`).join(" ")}</p>
+          ${a.para === "series" ? `<p class="av-esc">${series.map(([id, n]) => `<label><input type="checkbox" class="av-ser" value="${esc(id)}" ${(a.series || []).map(String).includes(id) ? "checked" : ""}> ${esc(n)}</label>`).join(" ")}</p>` : ""}
+          ${a.para === "turmas" ? `<p class="av-esc">${turmas.map(t => `<label><input type="checkbox" class="av-tur" value="${esc(t.id)}" ${(a.turmas || []).includes(t.id) ? "checked" : ""}> ${esc(nomeTurma(t.id))}</label>`).join(" ")}</p>` : ""}
+          <p class="ajuda">Vale para: <b>${esc(quem(a))}</b>${a.de || a.ate ? ` · ${a.de ? "de " + dBR(a.de) : ""}${a.ate ? " até " + dBR(a.ate) : ""}` : " · sem data (vale até você desligar)"}</p>
+          <p class="row-btns"><label><input type="checkbox" class="av-in" data-k="liga" ${a.liga !== false ? "checked" : ""}> Ligado</label>
+            ${i ? `<button type="button" class="btn btn-sec btn-peq" data-av-sobe="${i}" title="Passa na frente (vale mais)">⬆️ Subir</button>` : ""}
+            <button type="button" class="btn btn-sec btn-peq" data-av-apaga="${i}">🗑️ Apagar</button></p></fieldset>`).join("")}
+        <p class="row-btns"><button type="button" class="btn btn-sec" id="av-novo">➕ Novo aviso</button><button type="button" class="btn btn-ok" id="av-salvar" ${mudou ? "" : "disabled"}>💾 Salvar</button>${mudou ? `<span class="ajuda">⚠️ Há mudanças não salvas.</span>` : ""}</p>`;
+      box.querySelectorAll(".av-card").forEach(f => { const a = L[+f.dataset.i];
+        f.querySelectorAll(".av-in").forEach(x => x.onchange = () => { a[x.dataset.k] = x.type === "checkbox" ? x.checked : x.value.trim(); mudou = true; pintar(); });
+        f.querySelectorAll(".av-para").forEach(x => x.onchange = () => { a.para = x.value; mudou = true; pintar(); });
+        f.querySelectorAll(".av-ser").forEach(x => x.onchange = () => { a.series = [...f.querySelectorAll(".av-ser:checked")].map(y => y.value); mudou = true; pintar(); });
+        f.querySelectorAll(".av-tur").forEach(x => x.onchange = () => { a.turmas = [...f.querySelectorAll(".av-tur:checked")].map(y => y.value); mudou = true; pintar(); }); });
+      box.querySelectorAll("[data-av-apaga]").forEach(b => b.onclick = async () => { if (!await P.confirmar("Apagar este aviso?", "🗑️ Apagar")) return; L.splice(+b.dataset.avApaga, 1); mudou = true; pintar(); });
+      box.querySelectorAll("[data-av-sobe]").forEach(b => b.onclick = () => { const i = +b.dataset.avSobe; [L[i - 1], L[i]] = [L[i], L[i - 1]]; mudou = true; pintar(); });
+      box.querySelector("#av-novo").onclick = () => { L.push({ id: "av" + Date.now().toString(36), liga: true, faixa: "", vid: "", video: true, de: hj, ate: "", para: "todas", series: [], turmas: [] }); mudou = true; pintar(); };
+      box.querySelector("#av-salvar").onclick = async () => {
+        const ruim = L.find(a => a.liga !== false && (!a.faixa && !a.vid || a.vid && !AV.idVid(a.vid) || a.de && a.ate && a.ate < a.de || a.para === "series" && !(a.series || []).length || a.para === "turmas" && !(a.turmas || []).length));
+        if (ruim) return P.aviso(`Confira o 📢 Aviso ${L.indexOf(ruim) + 1}: precisa de texto ou vídeo, link do YouTube válido, a data “até” depois do “de” e pelo menos uma série/turma marcada.`);
+        try { await db().collection("config").doc("geral").set({ avisos: L }, { merge: true }); mudou = false; pintar(); toast("📢 Avisos salvos."); }
+        catch (e) { P.aviso("Não deu para salvar: " + (e.message || e)); } };
+    };
+    pintar();
+  }
   async function telaAjustes(u) {
     if (P.jogosEspera) await P.jogosEspera.lerLiberados();   // os jogos soltos antes da estreia também aparecem na lista
     const el = tela(topo(u, "config") + subConfig("ajustes") + `<div class="painel" id="aj-box"></div>`);
@@ -4631,6 +4682,7 @@
         if (sub === "ano") return await telaAno(u);
         if (sub === "ajustes") return await telaAjustes(u);
         if (sub === "horarios") return await telaHorarios(u);   // 🗓️ 17/12/2026
+        if (sub === "avisos") return await telaAvisos(u);   // 📢 24/12/2026
         return await telaTurmas(u, sub === "turma" ? arg : null);
       } catch (err) {
         console.error(err);

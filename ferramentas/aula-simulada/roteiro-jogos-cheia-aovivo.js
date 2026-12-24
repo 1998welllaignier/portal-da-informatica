@@ -13,7 +13,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   R.deNovoEmTelaCheia = await al.evaluate(() => !!document.fullscreenElement);
   // professor abre a Aula ao vivo pelo vídeo
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2000);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await prof.locator(".pc-b", { hasText: "Começar pelo vídeo" }).first().click().catch(() => {}); await prof.waitForTimeout(3000);
   await prof.locator(".pc-b", { hasText: "Play" }).first().click().catch(() => {}); await prof.waitForTimeout(5000);
   R.videoAluno = await al.evaluate(() => { const c = document.querySelector(".pc-aluno"); return c ? "aparece; tela cheia do jogo: " + !!(document.fullscreenElement && document.fullscreenElement.classList.contains("jg-fs")) : "NÃO APARECEU"; });

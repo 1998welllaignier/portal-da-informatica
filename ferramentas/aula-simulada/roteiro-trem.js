@@ -14,7 +14,7 @@ let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") +
   await prof.evaluate(() => { window.PORTAL.videosRevisao = { "informatica-9ano-4bim": { m1: "AAAAAAAAAA1", m2: "AAAAAAAAAA2" } }; });
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i));
   await prof.waitForTimeout(1500);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   conf(await tem(prof, "Começar o Trem da Revisão") === 1, "sala de espera mostra 🚂 Começar o Trem da Revisão");
   conf(await tem(prof, "Trem da Revisão: ligado") === 1, "controle liga/desliga aparece");
   await bt(prof, "Trem da Revisão: ligado"); await prof.waitForTimeout(800);

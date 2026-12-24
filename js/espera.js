@@ -33,7 +33,20 @@
     vale: c => { c = P.avisoSemana.cfg(c); return !!(c.liga && (!c.ate || P.nuvem.hoje() <= c.ate)); },
     tocado: h => !!(h && h.dia === P.nuvem.hoje() && h.avisoEm),
     texto: (c, serie) => { c = P.avisoSemana.cfg(c); return String(serie) === "9" && c.faixa9 ? c.faixa9 : c.faixa; },
-    vid: (c, serie) => { c = P.avisoSemana.cfg(c); const v = String(serie) === "9" && c.vid9 ? c.vid9 : c.vid; return /^[\w-]{11}$/.test(v || "") ? v : ""; }
+    vid: (c, serie) => { c = P.avisoSemana.cfg(c); const v = String(serie) === "9" && c.vid9 ? c.vid9 : c.vid; return /^[\w-]{11}$/.test(v || "") ? v : ""; },
+    /* 📢 AVISOS PROGRAMADOS (24/12/2026, pedido e desenho aprovados pelo professor): vários avisos em config/geral.avisos =
+       [{ id, liga, faixa, vid (link ou código do YouTube), video (tocar antes do vídeo da missão), de, ate (AAAA-MM-DD),
+          para: "todas" | "series" | "turmas", series: ["6", …], turmas: ["9A", …] }]. Criados em ⚙️ Configurar › 📢 Avisos.
+       O primeiro da lista que vale hoje para a turma é o da aula (toca uma vez por aula, antes do vídeo; a faixa some depois).
+       Sem nenhum programado, vale o aviso antigo (geral.aviso, um só para todas as turmas). Devolve a config pronta ou null. */
+    idVid: v => { const m = String(v || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || String(v || "").trim().match(/^([\w-]{11})$/); return m ? m[1] : ""; },
+    paraTurma: (a, turma, serie) => a.para === "series" ? (a.series || []).map(String).includes(String(serie)) : a.para === "turmas" ? (a.turmas || []).includes(turma) : true,
+    deHoje(g, turma, serie, dia) {
+      const hj = dia || P.nuvem.hoje(), L = Array.isArray(g && g.avisos) ? g.avisos : [];
+      const a = L.find(x => x && x.liga !== false && (x.faixa || x.vid) && (!x.de || hj >= x.de) && (!x.ate || hj <= x.ate) && P.avisoSemana.paraTurma(x, turma, serie));
+      if (a) { const vid = P.avisoSemana.idVid(a.vid); return { liga: true, id: a.id, ate: a.ate || "", video: a.video !== false && !!vid, faixa: a.faixa || "📢 Aviso do professor", faixa9: "", vid, vid9: "" }; }
+      const c = P.avisoSemana.cfg(g && g.aviso); return P.avisoSemana.vale(c) ? c : null;
+    }
   };
   const hoje = () => N().hoje();
   const TETO = Infinity, ponto = () => P.ajustes.v("jogoPt"), bonusAvatar = () => P.ajustes.v("avatarPt");   // 🎛️ ⭐ 5 e 10 (⚙️ Configurar › Ajustes da aula) · ♾️ sem teto desde 28/11/2026
@@ -473,7 +486,7 @@
     // 📢 faixa do aviso da semana: aparece até o professor tocar o vídeo do aviso
     let avisoCfg = null; const faixaAv = el.querySelector(".es-aviso-semana");
     const pintarAviso = () => { if (!faixaAv) return; const ok = avisoCfg && P.avisoSemana.vale(avisoCfg) && !P.avisoSemana.tocado(h); faixaAv.hidden = !ok; if (ok) faixaAv.textContent = P.avisoSemana.texto(avisoCfg, s.serie); };
-    N().app(0).db.collection("config").doc("geral").get().then(x => { avisoCfg = P.avisoSemana.cfg(x.exists ? x.data().aviso : null); pintarAviso(); }).catch(() => {});
+    N().app(0).db.collection("config").doc("geral").get().then(x => { avisoCfg = P.avisoSemana.deHoje(x.exists ? x.data() : {}, tAula, s.serie); pintarAviso(); }).catch(() => {});
     try { unsub = N().app(0).db.collection("config").doc("hoje_" + tAula).onSnapshot(sn => { const x = sn.exists ? sn.data() : {};
       const iniHoje = x.dia === d && x.iniciadaDia === d;
       if (iniHoje && !valendo(x)) return sair();
@@ -605,18 +618,13 @@
       const et = b.querySelector(".es-enc-todas"); if (et) et.onclick = () => { et.disabled = true; carteiro.encerrar().then(() => { P.toast && P.toast("⏹ Todas as salas encerradas (+ pontos de participação)"); pintarMesas(); }); };
       b.querySelectorAll("[data-enc]").forEach(x => x.onclick = () => { x.disabled = true; carteiro.encerrar(x.dataset.enc).then(() => pintarMesas()); }); };
     // 📢 gaveta do aviso da semana (faixa no lobby + vídeo do aviso antes do vídeo da aula)
-    const gavetaAviso = () => { if (!P.avisoSemana) return ""; const c = P.avisoSemana.cfg(geral.aviso), vale = P.avisoSemana.vale(c), tocou = P.avisoSemana.tocado(h), pd = P.avisoSemana.PADRAO;
-      const op = (k, v, n) => `<button type="button" class="es-pc-op${c[k] === v ? " on" : ""}" data-av="${k}" data-v='${JSON.stringify(v)}'>${n}${pd[k] === v ? " ⭐" : ""}</button>`;
-      return gav("aviso", "📣 Avisos para os alunos · 📢 da semana", !c.liga ? "desligado" : !vale ? `encerrado (valia até ${c.ate.split("-").reverse().join("/")})` : tocou ? `✅ o vídeo do aviso já passou hoje (${fmt(h.avisoEm)}); a faixa saiu do lobby` : `faixa no lobby até tocar o aviso · vale até ${c.ate.split("-").reverse().join("/")}`,
-        `<p class="ajuda">A faixa aparece no lobby (tela dos alunos e projetor) até você tocar o vídeo do aviso. Com "vídeo antes" ligado, o 🎬 Começar pelo vídeo passa primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho. ⭐ = padrão.</p>
-        <div class="es-pc-lin"><span>📢 Aviso</span>${op("liga", true, "Ligado")}${op("liga", false, "Desligado")}</div>
-        <div class="es-pc-lin"><span>🎬 Vídeo do aviso antes do vídeo da aula</span>${op("video", true, "Sim")}${op("video", false, "Não")}</div>
-        <div class="es-pc-lin"><span>🗓️ Vale até</span><input type="date" class="es-av-in" data-k="ate" value="${esc(c.ate)}"></div>
-        <div class="es-pc-lin"><span>✏️ Texto da faixa</span><input type="text" class="es-av-in es-av-txt" data-k="faixa" value="${esc(c.faixa)}" maxlength="160"></div>
-        <div class="es-pc-lin"><span>✏️ Texto do 9º ano</span><input type="text" class="es-av-in es-av-txt" data-k="faixa9" value="${esc(c.faixa9)}" maxlength="160"></div>
-        <div class="es-pc-lin"><span>🎬 Vídeo (6º ao 8º) · 9º ano</span><input type="text" class="es-av-in" data-k="vid" value="${esc(c.vid)}" maxlength="11" size="12"><input type="text" class="es-av-in" data-k="vid9" value="${esc(c.vid9)}" maxlength="11" size="12"><small>código do YouTube (11 letras)</small></div>
-        <p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-av-outros" title="Avisos de uma vez: para todos, só presenciais, só os de casa ou um aluno, com data para sumir">📣 Outros avisos (uma vez, por data, para um aluno)</button></p>
-        <p class="es-chips"><button type="button" class="btn btn-sec btn-peq es-av-salvar">💾 Salvar textos, data e vídeos</button>${tocou ? `<button type="button" class="btn btn-sec btn-peq es-av-volta">↩ Mostrar a faixa de novo nesta turma</button>` : ""}</p>`); };
+    /* 📢 24/12/2026: os avisos agora se programam em ⚙️ Configurar › 📢 Avisos (por turma, série ou todas, com datas); aqui só o de hoje.
+       Pular o aviso hoje: chave 📢 na 🎛️ Mesa da aula. */
+    const gavetaAviso = () => { if (!P.avisoSemana) return ""; const c = P.avisoSemana.deHoje(geral, t.id, t.serie && t.serie.id), tocou = P.avisoSemana.tocado(h);
+      return gav("aviso", "📣 Avisos para os alunos", !c ? "nenhum aviso programado para hoje" : tocou ? `✅ o aviso de hoje já passou (${fmt(h.avisoEm)})` : "📢 aviso de hoje: toca antes do vídeo",
+        `${c ? `<p class="ajuda">📢 <b>Hoje:</b> ${esc(c.faixa)}${c.video ? " · 🎬 com vídeo, antes do vídeo da missão" : ""}</p>` : ""}
+        <p class="es-chips"><a class="btn btn-sec btn-peq" href="#/painel/avisos">📢 Programar avisos (⚙️ Configurar › 📢 Avisos)</a>
+        <button type="button" class="btn btn-sec btn-peq es-av-outros" title="Avisos de uma vez: para todos, só presenciais, só os de casa ou um aluno, com data para sumir">📣 Outros avisos (uma vez, por data, para um aluno)</button></p>`); };
     const salvarAviso = async mud => { const c = Object.assign(P.avisoSemana.cfg(geral.aviso), mud); geral.aviso = c; await db.collection("config").doc("geral").set({ aviso: c }, { merge: true }).catch(() => {}); desenhar(); };
     const salvarPraca = async mud => { const c = Object.assign(pracaCfg(), mud); geral.praca = c;
       await db.collection("config").doc("geral").set({ praca: c }, { merge: true }).catch(() => {}); if (carteiro) await carteiro.praca(c).catch(() => {}); desenhar(); };

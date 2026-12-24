@@ -9,7 +9,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   const pr = await T.pagina(b, "prof"); await pr.goto(T.BASE + "/#/painel/aula/9A"); await pr.waitForTimeout(2500);
   for (let i = 0; i < 12; i++) { await pr.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close("nao"))); await pr.waitForTimeout(500); }
   // abre a Aula ao vivo ANTES de incluir
-  await pr.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await pr.waitForTimeout(3000);
+  await pr.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await pr.waitForTimeout(3000);
   await pr.locator(".pc-b", { hasText: "Ir ao painel" }).first().click().catch(e => console.log("ir ao painel?", e.message.slice(0, 60))); await pr.waitForTimeout(1000);
   await pr.locator(".pp-ag-bt").click(); await pr.waitForTimeout(1500);
   await pr.locator('dialog[open] input[value="q1"]').check(); await pr.locator('dialog[open] button[value="ok"]').click(); await pr.waitForTimeout(2500);

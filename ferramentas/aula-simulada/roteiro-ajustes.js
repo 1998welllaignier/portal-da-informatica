@@ -40,7 +40,7 @@ const contas = pg => pg.evaluate(async () => { const P = window.PORTAL, A = "inf
   await a1.locator('[data-op="jogos"]').click(); await a1.waitForSelector(".jg-menu"); await esp(600); const ids = await a1.locator(".jg-card").evaluateAll(l => l.map(x => x.dataset.j)); R.jogos = [nEstreados, ids];
   C.quatroJogos = ids.length === Math.min(4, nEstreados - 1); C.escondeu = !ids.includes(jogo);
   // 4) leitura: sem vinheta, pontos novos, e todas as telas mostram o que foi somado
-  const pa = await T.professor(b, "#/painel/aula/9A"); await pa.evaluate(() => localStorage.removeItem("portal:vinhetas")); await pa.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await esp(2500);
+  const pa = await T.professor(b, "#/painel/aula/9A"); await pa.evaluate(() => localStorage.removeItem("portal:vinhetas")); await pa.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await esp(2500);
   await bt(pa, "Começar pela leitura"); await esp(1500); C.semVinheta = !((await T.loja())["config/palco_9A"] || {}).vinheta && await a1.locator(".vin-ov").count() === 0; await esp(1500);
   for (let k = 0; k < 8; k++) { if (/Pergunta/.test(await pa.locator(".pc-st").innerText())) break; await bt(pa, "Próximo"); await esp(800); }
   await a0.locator(".pc-op").nth(0).click(); await a1.locator(".pc-op").nth(1).click(); await esp(5000);

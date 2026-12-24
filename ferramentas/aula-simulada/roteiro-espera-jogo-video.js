@@ -9,7 +9,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   await al.locator('.es-card[data-op="jogos"]').click(); await al.waitForTimeout(1500);
   await al.locator(".jg-card").first().click(); await al.waitForTimeout(400); await al.locator('[data-x="jogar"]').click(); await al.waitForTimeout(1500);
   console.log("jogando na sala de espera; tela cheia? (tem que ser true)", await al.evaluate(() => !!document.fullscreenElement));
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await prof.locator(".pc-b", { hasText: "Começar pelo vídeo" }).first().click(); await prof.waitForTimeout(3000);
   await prof.locator(".pc-b", { hasText: "Play" }).first().click(); await prof.waitForTimeout(4000);
   const vis = await al.evaluate(() => { const c = document.querySelector(".pc-aluno"); if (!c) return "SEM VÍDEO"; const r = c.getBoundingClientRect(); return r.width + "x" + r.height + " tela cheia do jogo: " + !!document.fullscreenElement; });

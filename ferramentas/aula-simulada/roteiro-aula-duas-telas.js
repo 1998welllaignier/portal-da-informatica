@@ -9,7 +9,7 @@ const bt = (pg, txt) => pg.locator(".pc-b", { hasText: txt }).first().click();
   const p1 = await T.professor(b, "#/painel/aula/9A");
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i));
   await p1.waitForTimeout(2000);
-  await p1.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await p1.waitForTimeout(2500);
+  await p1.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await p1.waitForTimeout(2500);
   await bt(p1, "Começar pela leitura"); await p1.waitForTimeout(2500);
   for (let j = 0; j < 10; j++) { const s = await p1.locator(".pc-st").innerText(); if (/Pergunta/.test(s)) break; await bt(p1, "Próximo"); await p1.waitForTimeout(900); }
   await p1.waitForTimeout(1500);
@@ -19,7 +19,7 @@ const bt = (pg, txt) => pg.locator(".pc-b", { hasText: txt }).first().click();
   const xp1 = (await T.loja())["config/palco_9A"].xp || {}; R.xp1 = xp1; C.ganhouPontos = Object.values(xp1).some(v => v > 0);
   // 2ª tela do professor abre a Aula ao vivo
   const p2 = await T.professor(b, "#/painel/aula/9A"); await p2.waitForTimeout(2500);
-  await p2.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await p2.waitForTimeout(2500);
+  await p2.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await p2.waitForTimeout(2500);
   const perg = await p2.locator("dialog[open]", { hasText: "já está aberta em outra tela" }).count(); C.perguntou = perg > 0;
   if (perg) await p2.locator("dialog[open] button", { hasText: "Sim, abrir aqui" }).click();
   await p2.waitForTimeout(5000);

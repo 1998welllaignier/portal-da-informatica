@@ -10,7 +10,7 @@ const yts = pg => pg.evaluate(() => (window.__ytPlayers || []).map(p => p.getCur
   await prof.evaluate(() => localStorage.setItem("portal:telas", "3"));
   const al = []; for (let i = 0; i < 2; i++) al.push(await T.aluno(b, i));
   await prof.waitForTimeout(1000);
-  const [tel] = await Promise.all([prof.context().waitForEvent("page"), prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click()]);
+  const [tel] = await Promise.all([prof.context().waitForEvent("page"), prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click()]);
   await prof.waitForTimeout(3500); await tel.setViewportSize({ width: 1280, height: 720 });
   await sh(tel, "t2-telao-espera"); await sh(prof, "t2-prof-espera");
   await tel.click(".pc-ativar"); await prof.waitForTimeout(500);

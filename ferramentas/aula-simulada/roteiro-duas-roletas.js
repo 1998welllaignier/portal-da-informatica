@@ -8,9 +8,9 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   // sala de espera: um botão só
   C.salaUmBotao = await pr.locator(".es-aovivo").count() === 1 && /Abrir a Aula ao vivo/.test(await pr.locator(".es-aovivo").innerText());
   await pr.locator(".es-prof").screenshot({ path: "/tmp/dr-sala.png" });
-  C.quadroNome = await pr.locator(".pp-cx-b", { hasText: "Quadro para a turma" }).count() === 1; C.linkSoNaAulaAoVivo = !(await pr.locator(".pp-cx-b", { hasText: "Vídeo do YouTube" }).isVisible());
+  C.quadroNome = await pr.locator('.pp-mesa:not([hidden]) [data-ms="quadro"], .pp-cx-b:visible:has-text("Quadro para a turma")').first().count() === 1; C.linkSoNaAulaAoVivo = !(await pr.locator(".pp-cx-b", { hasText: "Vídeo do YouTube" }).isVisible());
   const girar = async () => { await pr.locator(".rl-girar").click(); await esp(3000); R.girando = await al[0].locator(".rol-aluno").innerText().catch(() => ""); await esp(5500); };
-  await pr.locator(".pp-cx-b", { hasText: "Roleta" }).click(); await pr.waitForSelector(".rl-girar");
+  await pr.locator('.pp-mesa:not([hidden]) [data-ms="roleta"], .pp-cx-b:visible:has-text("Roleta")').first().click(); await pr.waitForSelector(".rl-girar");
   const cx0 = await pr.locator(".rl-caixa").innerText(); R.caixa = cx0.replace(/\s+/g, " ").slice(0, 200);
   C.semFraseDeLeitura = !/leitura|ler|leram|Duelo/i.test(cx0); C.umaRoletaSo = /Girar a roleta/.test(await pr.locator(".rl-girar").innerText()); C.quemLeuPodeSair = /de 3 online/.test(cx0) && /Na roleta: 3/.test(cx0);
   await girar(); await pr.screenshot({ path: "/tmp/dr-prof.png" }); await al[0].screenshot({ path: "/tmp/dr-aluno.png" });
@@ -23,12 +23,12 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   for (let i = 0; i < 2; i++) { await pr.locator(".rl-de-novo").click(); await pr.waitForSelector(".rl-girar"); await girar(); }
   const d2 = (await T.loja())["config/roleta_9A"]; C.ninguemRepete = new Set(d2.jaGeral).size === 3; await pr.locator(".rl-volta").click();
   // 🎤 Aula ao vivo aberta: a da leitura continua igual e não sabe dos sorteios de fora
-  await pr.locator(".es-aovivo").click(); await esp(3500); C.linkNaAulaAoVivo = await pr.locator(".pc-b", { hasText: "colar link do YouTube" }).count() === 1; await pr.locator(".pc-b", { hasText: "Começar pela leitura" }).first().click(); await esp(3000);
+  await pr.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .es-aovivo:visible').first().click(); await esp(3500); C.linkNaAulaAoVivo = await pr.locator(".pc-b", { hasText: "colar link do YouTube" }).count() === 1; await pr.locator(".pc-b", { hasText: "Começar pela leitura" }).first().click(); await esp(3000);
   await pr.locator(".pc-b", { hasText: "Sortear quem lê" }).first().click(); await pr.waitForSelector(".rl-girar");
   const cx1 = await pr.locator(".rl-caixa").innerText(); R.leitura = cx1.replace(/\s+/g, " ").slice(-200); C.leituraIgual = /Roleta da leitura/.test(cx1) && /Na roleta: 2 de 3/.test(cx1) && /já leram hoje: Ana/.test(cx1); C.dueloSoNaLeitura = /roletas/.test(await pr.locator(".rl-girar").innerText());
   await pr.locator(".rl-x").click();
   // ⬇ Ir ao painel: a 🎡 das Ferramentas funciona com a Aula ao vivo aberta
-  await pr.locator(".pc-b", { hasText: "Ir ao painel" }).first().click(); await esp(800); await pr.locator(".pp-cx-b", { hasText: "Roleta" }).click(); await esp(2500);
+  await pr.locator(".pc-b", { hasText: "Ir ao painel" }).first().click(); await esp(800); await pr.locator('.pp-mesa:not([hidden]) [data-ms="roleta"], .pp-cx-b:visible:has-text("Roleta")').first().click(); await esp(2500);
   C.funcionaComAulaAberta = await pr.locator(".rl-girar").count() === 1 && !/leitura/i.test(await pr.locator(".rl-caixa").innerText());
   await girar(); C.apareceDuranteALeitura = (await al[1].locator(".rol-aluno").innerText().catch(() => "")).includes(await pr.locator(".rl-nome h1").innerText()); await al[1].screenshot({ path: "/tmp/dr-aluno-leitura.png" }); await pr.locator(".rl-volta").click();
   C.leituraContinua = (((await T.loja())["config/palco_9A"] || {}).momento) === "leitura";

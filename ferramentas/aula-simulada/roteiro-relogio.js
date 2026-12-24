@@ -25,14 +25,14 @@ const { chromium } = require("playwright"); const T = require("./turma.js"); con
     const tp = await Promise.all([al[0], ult].map(p => p.locator(".pr-tempo").first().innerText().catch(() => ""))); R[k].tempoMesa = tp;
     C[k + "_pracaTempo"] = tp.every(x => { const n = +(x.match(/\d+/) || [99])[0]; return n > 0 && n <= 20; });
     // 🎡 roleta das Ferramentas: gira e para em todas as telas
-    await pr.locator(".pp-cx-b", { hasText: "Roleta" }).click(); await esp(2500); R[k].roleta = (await pr.locator(".rl-caixa").innerText()).replace(/\s+/g, " ").slice(-90);
+    await pr.locator('.pp-mesa:not([hidden]) [data-ms="roleta"], .pp-cx-b:visible:has-text("Roleta")').first().click(); await esp(2500); R[k].roleta = (await pr.locator(".rl-caixa").innerText()).replace(/\s+/g, " ").slice(-90);
     C[k + "_roletaTemTodos"] = new RegExp("de " + al.length + " online").test(R[k].roleta);
     if (await pr.locator(".rl-girar").count()) { await pr.locator(".rl-girar").click(); await esp(1500);
       const ang = () => Promise.all(al.map(p => p.locator(".rol-aluno .rl-svg").evaluate(x => x.style.transform).catch(() => ""))); const a1 = await ang(); await esp(700); const a2 = await ang();
       C[k + "_roletaGiraNosAlunos"] = a1.every((x, i) => x && a2[i] && x !== a2[i]); await esp(6500);
       const nome = await pr.locator(".rl-nome h1").innerText(); C[k + "_roletaNome"] = (await Promise.all(al.map(p => p.locator(".rol-aluno").innerText().catch(() => "")))).every(x => x.includes(nome)); await pr.locator(".rl-volta").click(); } else await pr.locator(".rl-x").click();
     // 📖 leitura: todos "acompanhando"
-    await pr.locator(".es-aovivo").click(); await esp(3500); await pr.locator(".pc-b", { hasText: "Começar pela leitura" }).first().click(); await esp(20000);
+    await pr.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .es-aovivo:visible').first().click(); await esp(3500); await pr.locator(".pc-b", { hasText: "Começar pela leitura" }).first().click(); await esp(20000);
     if (!(await pr.locator(".pc-prof.pc-turma-aberta").count()) && await pr.locator(".pc-fab").isVisible()) { await pr.locator(".pc-fab").click(); await esp(2500); }
     const rel = await pr.locator(".pc-rel").textContent(); R[k].leitura = rel.replace(/\s+/g, " ").slice(0, 160);
     C[k + "_entraram"] = new RegExp("✅ ?" + al.length + " de").test(rel.replace(/\s+/g, " ")); C[k + "_acompanhando"] = new RegExp("👀 ?" + al.length + " acompanhando").test(rel.replace(/\s+/g, " "));

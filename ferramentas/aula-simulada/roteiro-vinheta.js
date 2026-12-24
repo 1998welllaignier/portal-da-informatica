@@ -13,7 +13,7 @@ const tem = (pg, sel) => pg.locator(sel).count();
   await prof.evaluate(() => { localStorage.setItem("portal:telas", "3"); localStorage.removeItem("portal:vinhetas"); });
   const al = []; for (let i = 0; i < 2; i++) al.push(await T.aluno(b, i));
   await prof.waitForTimeout(1000);
-  const [tel] = await Promise.all([prof.context().waitForEvent("page"), prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click()]);
+  const [tel] = await Promise.all([prof.context().waitForEvent("page"), prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click()]);
   await prof.waitForTimeout(3000); await tel.setViewportSize({ width: 1280, height: 720 });
   // 1) clicou em 🎬, mas ainda NÃO clicou no projetor
   await bt(prof, "Começar pelo vídeo"); await prof.waitForTimeout(2500);
@@ -47,7 +47,7 @@ const tem = (pg, sel) => pg.locator(sel).count();
   await bt(prof, "Fechar a Aula ao vivo").catch(() => {}); await prof.waitForTimeout(1500);
   // 4) 1 tela: começa na hora, com vinheta, e o vídeo dá play sozinho
   await prof.evaluate(() => localStorage.setItem("portal:telas", "2")); await prof.reload(); await prof.waitForTimeout(3000); await T.fecharJanelas(prof);
-  await prof.locator(".pp-cx-b", { hasText: "Aula ao vivo" }).click(); await prof.waitForTimeout(2500);
+  await prof.locator('.pp-mesa:not([hidden]) [data-ms="palco"], .pp-cx-b:visible:has-text("Aula ao vivo")').first().click(); await prof.waitForTimeout(2500);
   await bt(prof, "Começar pelo vídeo"); await prof.waitForTimeout(2600);
   R.um_vinheta_direto = (await tem(prof, ".pc-palco-prof .vin-ov")) === 1 && (await tem(al[0], ".vin-ov")) === 1;
   await prof.waitForTimeout(8500);
