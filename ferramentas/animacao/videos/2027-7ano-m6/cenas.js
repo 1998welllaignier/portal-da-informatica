@@ -86,7 +86,7 @@ CENAS[2] = { chip: "A NAVE",
     const cam = camAt(t, [[tNa - .2, 960, 540, 1.3], [tNa + .6, 960, 540, 1], [FIMC[2], 960, 575, 1.07]]);
     ceu(t, cam);
     const giro = t > tRo - .3 && t < tPg - .2 ? (t - tRo) * 5 : 0, kN = 1 - seg(t, tPg - .3, tPg);
-    if (kN > 0) { g.save(); g.globalAlpha *= kN; nave(960, 600, .9, t, { rot: giro }, () => { caio(140, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); duda(40, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); }); g.restore(); if (giro) riscosVelocidade(960, 600, giro, 1, t); }
+    const kV = eio(seg(t, tPg - .4, tDu + .2)); if (kV < 1) { g.save(); nave(lerp(960, 2350, kV), lerp(600, 470, kV), lerp(.9, .45, kV), t, { rot: giro - .12 * kV, fogo: kV > 0 }, () => { caio(140, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); duda(40, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); }); g.restore(); if (giro) riscosVelocidade(960, 600, giro, 1, t); }
     tela();
     if (giro) { pilula("2 comandantes no mesmo controle", 960, 190, 1, "#fecaca", 38, "#991b1b"); }
     palavraMascara("PROGRAMAÇÃO EM DUPLA", 960, 220, seg(t, tPg - .1, tPg + .5), 80);
@@ -264,8 +264,8 @@ CENAS[13] = { chip: "",
     const voa = eio(seg(t, v + .8, v + 2.6));
     nave(lerp(1500, 2400, voa), lerp(700, 260, voa), .5, t, { rot: -.15 * voa, fogo: voa > 0 }, () => { if (t < v + 2.3) { caio(120, 100, .34, [[INI[13], "feliz"]], t); duda(-160, 100, .34, [[INI[13], "animada"]], t); } g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-260, 150, 520, 90, 18); g.fill(); g.stroke(); txt("MISSÃO 6 ✓", 0, 196, 52, 900, NAVY); });
     tela();
-    const corre = eio(seg(t, v + 2.3, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 70;
-    if (t > v + 2.3) { caio(lerp(520, 800, corre), 960 - pulo, .55, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0); virado(lerp(1300, 1000, corre), () => duda(lerp(1300, 1000, corre), 960 - pulo, .53, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0)); }
+    const corre = eio(seg(t, v + 1.9, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 70;
+    if (t > v + 1.9) { caio(lerp(-150, 800, corre), 960 - pulo, .55, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0); virado(lerp(2070, 1000, corre), () => duda(lerp(2070, 1000, corre), 960 - pulo, .53, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0)); }
     estouro(900, 680 - pulo, t, tBate, "#fde047"); confete(t, tBate, 900, 640);
     palavra("AGORA É COM VOCÊS!", 960, 185, seg(t, INI[13] + .1, INI[13] + .5), 70);
     const kf = eout(seg(t, INI[13] + .3, INI[13] + .9)); g.save(); g.globalAlpha = kf; g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(540, 300, 840, 92, 46); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 348, 50, 900, NAVY); g.restore();
