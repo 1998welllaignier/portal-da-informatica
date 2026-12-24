@@ -15,7 +15,7 @@ const virado = (x, desenha) => { g.save(); g.translate(x, 0); g.scale(-1, 1); g.
 const emoji = (s, x, y, tam) => { g.font = `${tam}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, x, y); };
 const pisca = (t, a, b) => seg(t, a - .1, a + .2) * (1 - seg(t, b, b + .3));
 const surge = (t, a, b) => seg(t, a - .15, a + .25) * (b == null ? 1 : 1 - seg(t, b - .3, b));
-function cartaoBranco(x, y, w, h, k, rot, dentro, cor) { adesivo(fora => { rr(-w / 2, -h / 2, w, h, 30); if (fora) return g.stroke(); g.fillStyle = cor || "#fff"; g.fill(); g.strokeStyle = NAVY; g.lineWidth = 5; g.stroke(); dentro(); }, x, y, 1, rot, k); }
+function cartaoBranco(x, y, w, h, k, rot, dentro, cor, sc) { adesivo(fora => { rr(-w / 2, -h / 2, w, h, 30); if (fora) return g.stroke(); g.fillStyle = cor || "#fff"; g.fill(); g.strokeStyle = NAVY; g.lineWidth = 5; g.stroke(); dentro(); }, x, y, sc || 1, rot, k); }
 /** texto do mundo que some sozinho quando a câmera o leva para baixo do selo, da etapa ou da legenda */
 function tz(s, x, y, tam, peso, cor, al) { g.font = `${peso} ${tam}px ${F}`; const w = g.measureText(s).width, m = g.getTransform(), cx = x + (al === "left" ? w / 2 : al === "right" ? -w / 2 : 0);
   const fz = zonaLivre(m.a * cx + m.c * y + m.e, m.b * cx + m.d * y + m.f, w / 2 * m.a, tam * .6 * m.d); if (fz <= 0) return; g.save(); g.globalAlpha *= fz; txt(s, x, y, tam, peso, cor, al); g.restore(); }
@@ -90,7 +90,8 @@ function cartaoEmbarque(x, y, s, valor, tipo, k, rot) {
 
 /* ---------------- a tabela do campeonato ---------------- */
 const COLS = [["nome", 210], ["idade", 150], ["pontos", 170], ["telefone", 300]];
-const JOG = [["Bia", "11", "8", "98765-4321"], ["Téo", "12", "5", "91234-5678"], ["Nina", "11", "7", "99887-7665"]];
+const JOG = [["Bia", "11", "8", "987654321"], ["Téo", "12", "5", "912345678"], ["Nina", "11", "7", "998877665"]];
+const TEL = ["98765-4321", "91234-5678", "99887-7665"];
 /** o: { soma: 0..1 (a linha da soma errada), estica: 0..1, tipos: 0..1, total: 0..1, luzCol: índice da coluna acesa } */
 function tabelaCamp(x, y, s, t, o) {
   o = o || {}; const W0 = COLS.reduce((a, c) => a + c[1], 0), RH = 70; g.save(); g.translate(x, y); g.scale(s, s); g.translate(-W0 / 2, 0);
@@ -98,7 +99,7 @@ function tabelaCamp(x, y, s, t, o) {
   let cx = 0; COLS.forEach(([nome, w], c) => {
     if (o.luzCol === c && o.luz > 0) { g.fillStyle = `rgba(253,224,71,${.55 * o.luz})`; g.fillRect(cx, 0, w, RH * 4); }
     g.fillStyle = "#1e3a8a"; g.fillRect(cx, 0, w, RH); tz(nome, cx + w / 2, RH / 2, 30, 900, "#fff");
-    JOG.forEach((r, i) => { g.strokeStyle = "#cbd5e1"; g.lineWidth = 2; g.strokeRect(cx, RH * (i + 1), w, RH); txtFit(r[c], cx + w / 2, RH * (i + 1.5), w - 16, 30, 800, NAVY); });
+    JOG.forEach((r, i) => { g.strokeStyle = "#cbd5e1"; g.lineWidth = 2; g.strokeRect(cx, RH * (i + 1), w, RH); if (c === 3) { if (o.telTexto) txtFit(TEL[i], cx + 16, RH * (i + 1.5), w - 30, 30, 800, NAVY, "left"); else txtFit(r[c], cx + w - 16, RH * (i + 1.5), w - 30, 30, 800, NAVY, "right"); } else txtFit(r[c], cx + w / 2, RH * (i + 1.5), w - 16, 30, 800, NAVY); });
     if (o.tipos > 0) { const tp = TIPO[c === 0 || c === 3 ? "texto" : "numero"], k = seg(o.tipos, c * .2, c * .2 + .4); if (k > 0) { g.save(); g.translate(cx + w / 2, -38); g.scale(back(k), back(k)); g.fillStyle = tp.cor; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-w / 2 + 8, -24, w - 16, 48, 24); g.fill(); g.stroke(); txtFit(tp.nome, 0, 1, w - 30, 26, 900, "#fff"); g.restore(); } }
     cx += w; });
   /* a linha da soma */
@@ -126,7 +127,7 @@ CENAS[0] = { chip: "",
   sons() { return [[.05, "whoosh"], [.35, "voa"], [wt(0, "dados") - .1, "ding"], [wt(0, "conta") - .1, "pop"], [wt(0, "sentido"), "misterio"]]; },
   draw(t) {
     const cam = camAt(t, [[0, 960, 600, .82], [FIMC[0], 980, 560, .9, "out"]]);
-    PLACA = 1; aeroporto(t, cam);
+    PLACA = .2; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, i < 4 ? .6 : 0));
     ORDEM.forEach((tp, i) => passageiro(((t * 260 + i * 330) % 3400) - 300, 760, .55, TIPO[tp].cor, TIPO[tp].nome.toLowerCase(), t, true, i));
     tela();
@@ -143,7 +144,7 @@ CENAS[1] = { chip: "A CONTA ESTRANHA",
   sons() { return [[INI[1] + .05, "whoosh"], [wt(1, "tabela"), "tec"], [wt(1, "nome"), "tec"], [wt(1, "idade"), "tec"], [wt(1, "pontos"), "tec"], [wt(1, "telefone"), "tec"], [wt(1, "somar"), "tique"], [wt(1, "apareceu"), "pop"], [wt(1, "gigante"), "alerta"]]; },
   draw(t) {
     const tTa = wt(1, "tabela"), tNo = wt(1, "nome"), tId = wt(1, "idade"), tPo = wt(1, "pontos"), tTe = wt(1, "telefone"), tSo = wt(1, "somar"), tAp = wt(1, "apareceu"), tGi = wt(1, "gigante"), tSe = wt(1, "serve");
-    const cam = camAt(t, [[INI[1], 960, 540, 1], [tAp - .4, 1320, 560, 1.3], [tSe - .5, 1320, 560, 1.3], [tSe - .2, 470, 520, 1.55]]);
+    const cam = camAt(t, [[INI[1], 960, 540, 1], [tAp - .4, 1320, 560, 1.3], [tGi - .3, 1320, 560, 1.3], [tGi + .25, 470, 680, 2.4], [FIMC[1], 470, 680, 2.45]]);
     sala(t, cam);
     monitorGrande(1180, 430, 960, 540, () => {
       g.fillStyle = "#e2e8f0"; g.fillRect(700, 160, 960, 50); tz("campeonato de queimada", 1180, 186, 28, 900, NAVY);
@@ -155,7 +156,7 @@ CENAS[1] = { chip: "A CONTA ESTRANHA",
     if (t > tGi - .1 && t < tSe) holofote(1500, 640, 240, seg(t, tGi - .1, tGi + .3) * .5);
     lara(470, 880, .62, [[INI[1], "animada"], [tSo - .05, "foco"], [tGi - .05, "surpresa"], [tSe - .05, "confusa"]], t);
     tela();
-    balao("para que serve isso?", 760, 250, seg(t, tSe - .1, tSe + .2), -1);
+    balao("para que serve isso?", 1150, 300, seg(t, tSe - .1, tSe + .2), -1);
   } };
 
 /* ================= cena 2 — O CAUÃ DESCONFIA DO TIPO ================= */
@@ -164,7 +165,7 @@ CENAS[2] = { chip: "O TIPO DO DADO",
   draw(t) {
     const tCo = wt(2, "cocou"), tPr = wt(2, "problema"), tTi = wt(2, "tipo"), tVa = wt(2, "Vamos"), tDe = wt(2, "dentro");
     const mergulho = seg(t, tVa, FIMC[2]);
-    const cam = camAt(t, [[INI[2], 470, 520, 1.3], [tPr - .3, 960, 540, 1], [tVa - .1, 1540, 560, 1.4], [FIMC[2] - .05, 1540, 560, 5]]);
+    const cam = camAt(t, [[INI[2], 470, 680, 2.45], [tCo + .2, 470, 680, 2.2], [tPr - .3, 960, 540, 1], [tVa - .1, 1540, 560, 1.4], [FIMC[2] - .05, 1540, 560, 5]]);
     sala(t, cam);
     monitorGrande(1180, 430, 960, 540, () => { g.fillStyle = "#e2e8f0"; g.fillRect(700, 160, 960, 50); tz("campeonato de queimada", 1180, 186, 28, 900, NAVY); tabelaCamp(1180, 260, .9, t, { soma: 1, estica: 1, luzCol: 3, luz: seg(t, tTi - .2, tTi + .3) }); });
     lara(330, 880, .62, [[INI[2], "confusa"], [tTi, "curiosa"]], t);
@@ -190,15 +191,18 @@ CENAS[3] = { chip: "O AEROPORTO",
     palavraMascara("DADO", 960, 170, seg(t, tDa - .1, tDa + .5) * (1 - seg(t, tPa - .4, tPa - .1)), 100, "uma informação: nome, número, foto…");
     cartaoEmbarque(960, 420, .9, "Ana", "texto", seg(t, tCa - .2, tCa + .3) * (1 - seg(t, FIMC[3] - .5, FIMC[3] - .2)), -.03);
     palavraMascara("TIPO DE DADO", 960, 120 + 0, seg(t, tTi - .1, tTi + .5) * (1 - seg(t, FIMC[3] - .5, FIMC[3] - .2)), 70, "diz o que o computador pode fazer");
-    caua(1780, 900, .4, [[INI[3], "maravilhada"], [tCa - .05, "explicando"]], t);
+    virado(1790, () => caua(1780, 900, .4, [[INI[3], "maravilhada"], [tCa - .05, "explicando"]], t));
     lara(140, 900, .4, [[INI[3], "maravilhada"], [tIg - .05, "curiosa"]], t);
   } };
 
+/** passageiros que chegam e embarcam no portão idx: cada um anda até a porta e entra (some com um bip) */
+function embarque(t, idx, lista, cor) { lista.forEach(([v, q], i) => { const k = seg(t, q - .4, q + .6), e = seg(t, q + .7 + i * .15, q + 1.2 + i * .15); if (k <= 0 || e >= 1) return;
+  const x = lerp(lerp(GX(idx) + 1300, GX(idx) + 90 + i * 130, eout(k)), GX(idx), eio(e)); g.save(); g.globalAlpha *= 1 - e; passageiro(x, 690, .7 * (1 - .3 * e), cor, v, t, k < 1 || (e > 0), i); g.restore(); if (e > 0) brilho(GX(idx), 500, 150, Math.sin(Math.PI * e), t, rgb(cor)); }); }
 /* --------- as cenas dos portões: câmera desliza de portão em portão --------- */
 function cenaPortao(t, k, idx, extras) {
   const tPo = wt(k, "Portao"), xg = GX(idx);
   const camAnt = idx > 0 ? GX(idx - 1) : GX(0) - 300;
-  const cam = camAt(t, [[INI[k], camAnt + 120, 380, .95], [tPo + .1, xg + 120, 380, .95], [FIMC[k], xg + 160, 380, .97]]);
+  const cam = camAt(t, [[INI[k], camAnt + 660, 380, .95], [tPo + .1, xg + 660, 380, .95], [FIMC[k], xg + 680, 380, .96]]);
   PLACA = 1; aeroporto(t, cam);
   ORDEM.forEach((_, i) => portao(i, t, i === idx ? seg(t, tPo - .2, tPo + .3) : 0));
   extras && extras.mundo && extras.mundo(t);
@@ -211,12 +215,12 @@ CENAS[4] = { chip: "TEXTO",
   draw(t) {
     const tTx = wt(4, "texto"), tLe = wt(4, "letras"), tNa = wt(4, "conta"), tNo = wt(4, "nome"), tRu = wt(4, "Rua"), tJu = wt(4, "junta"), tPr = wt(4, "procura"), tOr = wt(4, "ordem");
     cenaPortao(t, 4, 0, { mundo(t) {
-      [["Ana", tNo], ["Rua das Flores", tRu], ["A7#", tLe]].forEach(([v, q], i) => { const k = seg(t, q - .4, q + .6); if (k > 0) passageiro(lerp(GX(0) + 700, GX(0) - 80 + i * 150, eout(k)), 690, .7, TIPO.texto.cor, v, t, k < 1, i); });
+      embarque(t, 0, [["Ana", tNo], ["Rua das Flores", tRu], ["A7#", tLe]], TIPO.texto.cor);
     } });
     palavraMascara("TEXTO", 960, 160, seg(t, tTx - .1, tTx + .5), 96, "letras, números e símbolos que não vão para a conta");
-    const kA = surge(t, tJu); cartaoBranco(470, 560, 420, 300, kA, -.02, () => { txt("junta", 0, -110, 34, 900, TIPO.texto.cor); const u = seg(t, tJu, tJu + .8); pilula("bom", lerp(-110, -60, u), -10, 1, "#dbeafe", 34, NAVY); pilula("dia", lerp(110, 60, u), -10, 1, "#dbeafe", 34, NAVY); if (u >= 1) txt("“bom dia”", 0, 80, 34, 900, NAVY); });
-    const kB = surge(t, tPr); cartaoBranco(960, 560, 420, 300, kB, .02, () => { txt("procura letras", 0, -110, 34, 900, TIPO.texto.cor); txt("Rua das Flores", 0, -10, 36, 800, NAVY); const u = seg(t, tPr, tPr + .9); g.save(); g.translate(lerp(-130, 42, eio(u)), -10); g.strokeStyle = NAVY; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 34, 0, 7); g.stroke(); g.beginPath(); g.moveTo(24, 24); g.lineTo(52, 52); g.stroke(); g.restore(); if (u >= 1) txt("achou o F!", 0, 80, 30, 900, VERDE); });
-    const kC = surge(t, tOr); cartaoBranco(1450, 560, 420, 300, kC, -.02, () => { txt("ordem alfabética", 0, -110, 34, 900, TIPO.texto.cor); const u = eio(seg(t, tOr + .2, tOr + 1)); const nomes = ["Téo", "Bia", "Nina"], fim = [2, 0, 1]; nomes.forEach((n, i) => pilula(n, 0, lerp(-30 + i * 60, -30 + fim[i] * 60, u) , 1, "#dbeafe", 30, NAVY)); });
+    const kA = surge(t, tJu); cartaoBranco(840, 690, 420, 300, kA, -.02, () => { txt("junta", 0, -110, 34, 900, TIPO.texto.cor); const u = seg(t, tJu, tJu + .8); pilula("bom", lerp(-110, -60, u), -10, 1, "#dbeafe", 34, NAVY); pilula("dia", lerp(110, 60, u), -10, 1, "#dbeafe", 34, NAVY); if (u >= 1) txt("“bom dia”", 0, 80, 34, 900, NAVY); });
+    const kB = surge(t, tPr); cartaoBranco(1270, 690, 420, 300, kB, .02, () => { txt("procura letras", 0, -110, 34, 900, TIPO.texto.cor); txt("Rua das Flores", 0, -10, 36, 800, NAVY); const u = seg(t, tPr, tPr + .9); g.save(); g.translate(lerp(-130, 42, eio(u)), -10); g.strokeStyle = NAVY; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 34, 0, 7); g.stroke(); g.beginPath(); g.moveTo(24, 24); g.lineTo(52, 52); g.stroke(); g.restore(); if (u >= 1) txt("achou o F!", 0, 80, 30, 900, VERDE); });
+    const kC = surge(t, tOr); cartaoBranco(1700, 690, 420, 300, kC, -.02, () => { txt("ordem alfabética", 0, -110, 34, 900, TIPO.texto.cor); const u = eio(seg(t, tOr + .2, tOr + 1)); const nomes = ["Téo", "Bia", "Nina"], fim = [2, 0, 1]; nomes.forEach((n, i) => pilula(n, 0, lerp(-30 + i * 60, -30 + fim[i] * 60, u) , 1, "#dbeafe", 30, NAVY)); });
     lara(140, 900, .42, [[INI[4], "curiosa"], [tJu - .05, "animada"]], t);
   } };
 
@@ -226,12 +230,12 @@ CENAS[5] = { chip: "NÚMERO",
   draw(t) {
     const tNu = wt(5, "numero"), tDo = wt(5, "Doze"), tTr = wt(5, "tres"), tCe = wt(5, "cento"), tCo = wt(5, "contar"), tMe = wt(5, "medir"), tFa = wt(5, "contas"), tSo = wt(5, "somar"), tMd = wt(5, "media");
     cenaPortao(t, 5, 1, { mundo(t) {
-      [["12", tDo], ["3,5", tTr], ["150", tCe]].forEach(([v, q], i) => { const k = seg(t, q - .4, q + .6); if (k > 0) passageiro(lerp(GX(1) + 700, GX(1) - 80 + i * 150, eout(k)), 690, .7, TIPO.numero.cor, v, t, k < 1, i); });
+      embarque(t, 1, [["12", tDo], ["3,5", tTr], ["150", tCe]], TIPO.numero.cor);
     } });
     palavraMascara("NÚMERO", 960, 160, seg(t, tNu - .1, tNu + .5), 96, "serve para contar, medir e fazer contas");
     const cards = [["contar", "1, 2, 3…", tCo], ["medir", "📏 3,5 cm", tMe], ["somar", "12 + 150 = 162", tSo], ["média", "(8 + 6) ÷ 2 = 7", tMd]];
-    cards.forEach(([a, b, q], i) => { const k = surge(t, q); const on = pisca(t, q, (cards[i + 1] || [0, 0, FIMC[5]])[2]); cartaoBranco(330 + i * 420, 560, 380, 240, k, i % 2 ? .02 : -.02, () => { if (on > 0) brilho(0, 0, 160, on, t, rgb(TIPO.numero.cor)); txt(a, 0, -60, 38, 900, TIPO.numero.cor); txtFit(b, 0, 30, 330, 36, 900, NAVY); }); });
-    caua(1790, 900, .42, [[INI[5], "explicando"], [tSo - .05, "animada"]], t);
+    cards.forEach(([a, b, q], i) => { const k = surge(t, q); const on = pisca(t, q, (cards[i + 1] || [0, 0, FIMC[5]])[2]); cartaoBranco(790 + i * 330, 690, 380, 240, k, i % 2 ? .02 : -.02, () => { if (on > 0) brilho(0, 0, 160, on, t, rgb(TIPO.numero.cor)); txt(a, 0, -60, 38, 900, TIPO.numero.cor); txtFit(b, 0, 30, 330, 36, 900, NAVY); }, null, .82); });
+    virado(1790, () => caua(1790, 900, .42, [[INI[5], "explicando"], [tSo - .05, "animada"]], t));
   } };
 
 /* ================= cena 6 — PORTÃO 3: DATA ================= */
@@ -240,14 +244,14 @@ CENAS[6] = { chip: "DATA",
   draw(t) {
     const tDa = wt(6, "data"), tDi = wt(6, "dias"), tAn = wt(6, "antes"), tJe = wt(6, "jeitos"), tCp = wt(6, "completa"), tPv = wt(6, "prova"), tMa = wt(6, "maio"), tTe = wt(6, "Tem"), tFi = wt(6, "data", 2);
     cenaPortao(t, 6, 2);
-    palavraMascara("DATA", 960, 160, seg(t, tDa - .1, tDa + .5) * (1 - seg(t, tJe - .4, tJe - .1)), 96, "dia e mês (e às vezes o ano)");
+    palavraMascara("DATA", 960, 160, seg(t, tDa - .1, tDa + .5) * (1 - seg(t, tTe - .4, tTe - .1)), 96, "dia e mês (e às vezes o ano)");
     /* o calendário que conta os dias que faltam */
-    const kc = surge(t, tDi, tJe); cartaoBranco(700, 520, 520, 380, kc, -.02, () => { g.fillStyle = TIPO.data.cor; rr(-260, -190, 520, 80, [30, 30, 0, 0]); g.fill(); txt("📅 faltam…", 0, -150, 36, 900, "#fff"); const n = Math.max(0, 5 - Math.floor(seg(t, tDi, tDi + 1.6) * 5)); txt(String(n || 5), 0, 10, 130, 900, NAVY); txt("dias para a prova", 0, 120, 32, 800, "#475569"); });
-    const ko = surge(t, tAn, tJe); cartaoBranco(1300, 520, 460, 300, ko, .02, () => { txt("o que vem antes?", 0, -90, 34, 900, TIPO.data.cor); pilula("22/06", -100, 20, 1, "#dcfce7", 34, NAVY); txt("➜", 0, 20, 40, 900, NAVY); pilula("23/06", 100, 20, 1, "#dcfce7", 34, NAVY); });
+    const kc = surge(t, tDi, tJe); cartaoBranco(980, 680, 520, 380, kc, -.02, () => { g.fillStyle = TIPO.data.cor; rr(-260, -190, 520, 80, [30, 30, 0, 0]); g.fill(); txt("📅 faltam…", 0, -150, 36, 900, "#fff"); const n = Math.max(1, 5 - Math.floor(seg(t, tDi, tDi + 1.6) * 5)); txt(String(n), 0, 10, 130, 900, NAVY); txt("dias para a prova", 0, 120, 32, 800, "#475569"); });
+    const ko = surge(t, tAn, tJe); cartaoBranco(1560, 680, 460, 300, ko, .02, () => { txt("o que vem antes?", 0, -90, 34, 900, TIPO.data.cor); pilula("22/06", -100, 20, 1, "#dcfce7", 34, NAVY); txt("➜", 0, 20, 40, 900, NAVY); pilula("23/06", 100, 20, 1, "#dcfce7", 34, NAVY); });
     /* três jeitos de escrever */
     const jeitos = [["dia/mês/ano", "completa", tCp], ["22/06", "sem o ano", tPv], ["3 de maio", "mês por extenso", tMa]];
-    jeitos.forEach(([a, b, q], i) => { const k = surge(t, q); cartaoBranco(400 + i * 560, 540, 480, 280, k, i % 2 ? .02 : -.02, () => { txt(b, 0, -80, 30, 800, "#475569"); txtFit(a, 0, 10, 420, 60, 900, NAVY); const kd = seg(t, tFi - .1, tFi + .3); if (kd > 0) { g.save(); g.translate(130, 90); g.rotate(-.15); g.scale(back(kd), back(kd)); g.fillStyle = TIPO.data.cor; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-80, -26, 160, 52, 12); g.fill(); g.stroke(); txt("DATA ✓", 0, 2, 28, 900, "#fff"); g.restore(); } }); });
-    placa("tem dia e mês? é data!", 960, 820, seg(t, tTe - .1, tTe + .3), YEL, 40);
+    jeitos.forEach(([a, b, q], i) => { const k = surge(t, q); cartaoBranco(840 + i * 430, 690, 480, 280, k, i % 2 ? .02 : -.02, () => { txt(b, 0, -80, 30, 800, "#475569"); txtFit(a, 0, 10, 420, 60, 900, NAVY); const kd = seg(t, tFi - .1, tFi + .3); if (kd > 0) { g.save(); g.translate(130, 90); g.rotate(-.15); g.scale(back(kd), back(kd)); g.fillStyle = TIPO.data.cor; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-80, -26, 160, 52, 12); g.fill(); g.stroke(); txt("DATA ✓", 0, 2, 28, 900, "#fff"); g.restore(); } }, null, .85); });
+    placa("tem dia e mês? é data!", 960, 160, seg(t, tTe - .1, tTe + .3), YEL, 40);
     lara(140, 900, .42, [[INI[6], "explicando"], [tTe - .05, "feliz"]], t);
   } };
 
@@ -259,16 +263,16 @@ CENAS[7] = { chip: "LÓGICO",
     cenaPortao(t, 7, 3);
     palavraMascara("LÓGICO", 960, 160, seg(t, tLo - .1, tLo + .5) * (1 - seg(t, tBo - .4, tBo - .1)), 96, "só pode ser verdadeiro ou falso");
     /* a cancela: abre no verdadeiro, fecha no falso */
-    const kc = surge(t, tVe, tBo); cartaoBranco(960, 560, 760, 360, kc, -.01, () => { const abre = t < tFa ? seg(t, tVe, tVe + .4) : 1 - seg(t, tFa, tFa + .4), ab2 = t > tSi ? (Math.sin(t * 3) > 0 ? 1 : 0) : abre;
+    const kc = surge(t, tVe, tBo); cartaoBranco(1250, 690, 760, 360, kc, -.01, () => { const abre = t < tFa ? seg(t, tVe, tVe + .4) : 1 - seg(t, tFa, tFa + .4), ab2 = t > tSi ? (Math.sin(t * 3) > 0 ? 1 : 0) : abre;
       g.fillStyle = "#334155"; g.fillRect(-300, -20, 40, 160); g.save(); g.translate(-280, 0); g.rotate(-ab2 * 1.2); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(0, -16, 520, 32, 16); g.fill(); g.stroke(); for (let i = 0; i < 5; i++) { g.fillStyle = VERM; g.fillRect(30 + i * 100, -14, 50, 28); } g.restore();
-      visto(220, -100, 50, ab2, false); visto(220, -100, 50, 1 - ab2, true); txt(ab2 > .5 ? "verdadeiro · sim" : "falso · não", 140, 110, 40, 900, ab2 > .5 ? VERDE : VERM); });
+      visto(220, -100, 50, ab2, false); visto(220, -100, 50, 1 - ab2, true); txt(ab2 > .5 ? "verdadeiro · sim" : "falso · não", 140, 110, 40, 900, ab2 > .5 ? VERDE : VERM); }, null, .85);
     /* booleano, George Boole */
-    const kb = surge(t, tBo, tDe); cartaoBranco(960, 540, 820, 360, kb, .01, () => { txt("também se chama", 0, -130, 30, 800, "#475569"); txt("BOOLEANO", 0, -60, 80, 900, TIPO.logico.cor);
+    const kb = surge(t, tBo, tDe); cartaoBranco(1250, 690, 820, 360, kb, .01, () => { txt("também se chama", 0, -130, 30, 800, "#475569"); txt("BOOLEANO", 0, -60, 80, 900, TIPO.logico.cor);
       g.save(); g.translate(-250, 80); g.fillStyle = "#e0ac7e"; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#e5e7eb"; g.beginPath(); g.arc(-40, -10, 22, 0, 7); g.arc(40, -10, 22, 0, 7); g.fill(); g.fillStyle = NAVY; g.beginPath(); g.arc(-16, -4, 5, 0, 7); g.arc(16, -4, 5, 0, 7); g.fill(); g.restore();
-      txt("George Boole", 60, 70, 40, 900, NAVY); txt("matemático inglês", 60, 120, 30, 800, "#475569"); });
+      txt("George Boole", 60, 70, 40, 900, NAVY); txt("matemático inglês", 60, 120, 30, 800, "#475569"); }, null, .85);
     /* veio à aula? */
-    const kd = surge(t, tDe); cartaoBranco(960, 560, 820, 300, kd, -.01, () => { txt("o computador decide:", 0, -100, 32, 800, "#475569"); txt("veio à aula?", -170, 0, 50, 900, NAVY); visto(80, 0, 44, seg(t, tAu, tAu + .3)); txt("➜", 170, 0, 50, 900, NAVY); const kp = seg(t, tPr - .1, tPr + .3); if (kp > 0) pilula("presença", 300, 0, kp, "#bbf7d0", 36, "#14532d"); });
-    caua(1790, 900, .42, [[INI[7], "curiosa"], [tBo - .05, "explicando"], [tPr - .05, "feliz"]], t);
+    const kd = surge(t, tDe); cartaoBranco(1250, 690, 820, 300, kd, -.01, () => { txt("o computador decide:", 0, -100, 32, 800, "#475569"); txt("veio à aula?", -170, 0, 50, 900, NAVY); visto(80, 0, 44, seg(t, tAu, tAu + .3)); txt("➜", 170, 0, 50, 900, NAVY); const kp = seg(t, tPr - .1, tPr + .3); if (kp > 0) pilula("presença", 300, 0, kp, "#bbf7d0", 36, "#14532d"); }, null, .85);
+    virado(1790, () => caua(1790, 900, .42, [[INI[7], "curiosa"], [tBo - .05, "explicando"], [tPr - .05, "feliz"]], t));
   } };
 
 /* ================= cena 8 — PORTÕES 5, 6 E 7: IMAGEM, SOM E VÍDEO ================= */
@@ -277,18 +281,18 @@ CENAS[8] = { chip: "IMAGEM · SOM · VÍDEO",
   draw(t) {
     const tIm = wt(8, "Imagem"), tRe = wt(8, "recortar"), tTa = wt(8, "tamanho"), tSo = wt(8, "Som"), tTo = wt(8, "tocar"), tVo = wt(8, "volume"), tVi = wt(8, "video"), tTo2 = wt(8, "tocar", 1), tPa = wt(8, "pausar"), tAv = wt(8, "avancar");
     const foco = t < tSo - .2 ? 4 : t < tVi - .2 ? 5 : 6;
-    const cam = camAt(t, [[INI[8], GX(3) + 160, 380, .95], [tIm - .1, GX(4) + 120, 380, .95], [tSo - .2, GX(5) + 120, 380, .95], [tVi - .2, GX(6) + 120, 380, .95], [FIMC[8], GX(6) + 150, 380, .97]]);
+    const cam = camAt(t, [[INI[8], GX(3) + 660, 380, .95], [tIm - .1, GX(4) + 660, 380, .95], [tSo - .2, GX(4) + 900, 380, .95], [tVi - .2, GX(5) + 900, 380, .95], [FIMC[8], GX(5) + 920, 380, .96]]);
     PLACA = 1; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, i === foco ? 1 : i > 3 && ((i === 4 && t > tIm) || (i === 5 && t > tSo) || (i === 6 && t > tVi)) ? .35 : 0));
     tela();
     textoNaFala(t, [["IMAGEM", tIm], ["·", tSo - .1], ["SOM", tSo], ["·", tVi - .1], ["VÍDEO", tVi]], 960, 210, 76);
     /* imagem: recortar e mudar o tamanho */
-    const kI = surge(t, tIm + .2); cartaoBranco(400, 560, 480, 400, kI, -.02, () => { txt("🖼️ imagem", 0, -160, 34, 900, TIPO.imagem.cor); const z = 1 - .35 * seg(t, tTa, tTa + .5), r = seg(t, tRe, tRe + .5); g.save(); g.scale(z, z); g.fillStyle = "#bae6fd"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -100, 300, 200, 12); g.fill(); g.stroke(); g.fillStyle = "#facc15"; g.beginPath(); g.arc(80, -50, 30, 0, 7); g.fill(); g.fillStyle = "#16a34a"; g.beginPath(); g.moveTo(-150, 100); g.lineTo(-40, -20); g.lineTo(60, 100); g.fill(); if (r > 0) { g.setLineDash([12, 8]); g.strokeStyle = VERM; g.lineWidth = 5; g.strokeRect(-150 + 40 * r, -100 + 30 * r, 300 - 80 * r, 200 - 60 * r); g.setLineDash([]); } g.restore(); txt(t > tTa ? "mudar o tamanho" : t > tRe ? "recortar" : "mostrar", 0, 165, 30, 800, NAVY); });
+    const kI = surge(t, tIm + .2); cartaoBranco(830, 700, 480, 400, kI, -.02, () => { txt("🖼️ imagem", 0, -160, 34, 900, TIPO.imagem.cor); const z = 1 - .35 * seg(t, tTa, tTa + .5), r = seg(t, tRe, tRe + .5); g.save(); g.scale(z, z); g.fillStyle = "#bae6fd"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -100, 300, 200, 12); g.fill(); g.stroke(); g.fillStyle = "#facc15"; g.beginPath(); g.arc(80, -50, 30, 0, 7); g.fill(); g.fillStyle = "#16a34a"; g.beginPath(); g.moveTo(-150, 100); g.lineTo(-40, -20); g.lineTo(60, 100); g.fill(); if (r > 0) { g.setLineDash([12, 8]); g.strokeStyle = VERM; g.lineWidth = 5; g.strokeRect(-150 + 40 * r, -100 + 30 * r, 300 - 80 * r, 200 - 60 * r); g.setLineDash([]); } g.restore(); txt(t > tTa ? "mudar o tamanho" : t > tRe ? "recortar" : "mostrar", 0, 165, 30, 800, NAVY); }, null, .7);
     /* som: tocar e mudar o volume */
-    const kS = surge(t, tSo + .2); cartaoBranco(960, 560, 480, 400, kS, .02, () => { txt("🔊 som", 0, -160, 34, 900, TIPO.som.cor); emoji("🎵", -120, -20, 90); const v = .3 + .7 * seg(t, tVo - .2, tVo + .8); for (let i = 0; i < 6; i++) { const on = i / 6 < v; g.fillStyle = on ? TIPO.som.cor : "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(10 + i * 30, 40 - i * 18, 22, 20 + i * 18, 4); g.fill(); g.stroke(); } txt(t > tVo ? "mudar o volume" : "tocar", 0, 165, 30, 800, NAVY); });
+    const kS = surge(t, tSo + .2); cartaoBranco(1250, 700, 480, 400, kS, .02, () => { txt("🔊 som", 0, -160, 34, 900, TIPO.som.cor); emoji("🎵", -120, -20, 90); const v = .3 + .7 * seg(t, tVo - .2, tVo + .8); for (let i = 0; i < 6; i++) { const on = i / 6 < v; g.fillStyle = on ? TIPO.som.cor : "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 3; rr(10 + i * 30, 40 - i * 18, 22, 20 + i * 18, 4); g.fill(); g.stroke(); } txt(t > tVo ? "mudar o volume" : "tocar", 0, 165, 30, 800, NAVY); }, null, .7);
     /* vídeo: tocar, pausar e avançar */
-    const kV = surge(t, tVi + .2); cartaoBranco(1520, 560, 480, 400, kV, -.02, () => { txt("🎬 vídeo", 0, -160, 34, 900, TIPO.video.cor); g.fillStyle = "#0f172a"; rr(-170, -110, 340, 200, 14); g.fill(); const prog = seg(t, tTo2, FIMC[8]) * (t > tPa && t < tAv ? .4 : 1) + (t > tAv ? .3 : 0); g.fillStyle = "#334155"; g.fillRect(-150, 60, 300, 10); g.fillStyle = TIPO.video.cor; g.fillRect(-150, 60, 300 * Math.min(1, prog), 10);
-      const ic = t > tAv ? "⏩" : t > tPa ? "⏸" : "▶"; txt(ic, 0, -20, 80, 900, "#fff"); txt(t > tAv ? "avançar" : t > tPa ? "pausar" : "tocar", 0, 165, 30, 800, NAVY); });
+    const kV = surge(t, tVi + .2); cartaoBranco(1670, 700, 480, 400, kV, -.02, () => { txt("🎬 vídeo", 0, -160, 34, 900, TIPO.video.cor); g.fillStyle = "#0f172a"; rr(-170, -110, 340, 200, 14); g.fill(); const prog = seg(t, tTo2, FIMC[8]) * (t > tPa && t < tAv ? .4 : 1) + (t > tAv ? .3 : 0); g.fillStyle = "#334155"; g.fillRect(-150, 60, 300, 10); g.fillStyle = TIPO.video.cor; g.fillRect(-150, 60, 300 * Math.min(1, prog), 10);
+      const ic = t > tAv ? "⏩" : t > tPa ? "⏸" : "▶"; txt(ic, 0, -20, 80, 900, "#fff"); txt(t > tAv ? "avançar" : t > tPa ? "pausar" : "tocar", 0, 165, 30, 800, NAVY); }, null, .7);
     lara(140, 900, .4, [[INI[8], "animada"], [tVi - .05, "feliz"]], t);
   } };
 
@@ -319,19 +323,19 @@ CENAS[10] = { chip: "LISTA",
   sons() { return [[wt(10, "muitos"), "pop"], [wt(10, "colecoes"), "ding"], [wt(10, "lista"), "ding"], [wt(10, "fila"), "tique"], [wt(10, "chamada"), "pop"], [wt(10, "compras"), "pop"]]; },
   draw(t) {
     const tMu = wt(10, "muitos"), tCo = wt(10, "colecoes"), tLi = wt(10, "lista"), tMe = wt(10, "mesmo"), tOr = wt(10, "ordem"), tFi = wt(10, "fila"), tCh = wt(10, "chamada"), tCp = wt(10, "compras");
-    const cam = camAt(t, [[INI[10], 1300, 520, .85], [tLi - .2, 1300, 560, .95], [FIMC[10], 1350, 560, 1]]);
+    const cam = camAt(t, [[INI[10], 1000, 470, .85], [tLi - .2, 1000, 470, .9], [FIMC[10], 1040, 470, .92]]);
     PLACA = 1; aeroporto(t, cam);
-    portao(2, t, .8);
+    portao(0, t, .8);
     /* a fila de embarque: dados do mesmo tipo, um depois do outro, numerados */
     const fila = ["Bia", "Téo", "Nina", "Rafa", "Lia"];
     fila.forEach((v, i) => { const k = seg(t, tMu - .3 + i * .15, tMu + .5 + i * .15), x = lerp(2400, 700 + i * 170, eout(k)); passageiro(x, 760, .64, TIPO.texto.cor, v, t, k < 1, i); const kn = seg(t, tOr - .1 + i * .12, tOr + .2 + i * .12); if (kn > 0) { g.save(); g.translate(x, 640); g.scale(back(kn), back(kn)); g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 26, 0, 7); g.fill(); g.stroke(); txt(String(i + 1), 0, 2, 30, 900, NAVY); g.restore(); } });
     tela();
     placa("muitos dados juntos: COLEÇÕES", 960, 150, seg(t, tCo - .1, tCo + .3) * (1 - seg(t, tLi - .3, tLi)), "#fff", 44);
-    palavraMascara("LISTA", 960, 160, seg(t, tLi - .1, tLi + .5) * (1 - seg(t, tFi - .4, tFi - .1)), 100, "mesmo tipo, um depois do outro, em ordem");
+    palavraMascara("LISTA", 960, 130, seg(t, tLi - .1, tLi + .5) * (1 - seg(t, tFi - .4, tFi - .1)), 100, "mesmo tipo, um depois do outro, em ordem");
     pilula("fila de embarque", 960, 160, seg(t, tFi - .1, tFi + .3) * (1 - seg(t, tCh - .3, tCh)), YEL, 44);
     const kc = surge(t, tCh); cartaoBranco(620, 330, 420, 300, kc, -.03, () => { txt("📋 lista de chamada", 0, -110, 30, 900, NAVY); ["1. Ana", "2. Bia", "3. Caio"].forEach((s, i) => txt(s, -120, -40 + i * 50, 30, 800, NAVY, "left")); });
     const kp = surge(t, tCp); cartaoBranco(1300, 330, 420, 300, kp, .03, () => { txt("🛒 lista de compras", 0, -110, 30, 900, NAVY); ["1. arroz", "2. feijão", "3. leite"].forEach((s, i) => txt(s, -120, -40 + i * 50, 30, 800, NAVY, "left")); });
-    caua(1790, 900, .42, [[INI[10], "explicando"], [tFi - .05, "animada"]], t);
+    virado(1790, () => caua(1790, 900, .42, [[INI[10], "explicando"], [tFi - .05, "animada"]], t));
   } };
 
 /* ================= cena 11 — A TABELA: O MAPA DOS ASSENTOS ================= */
@@ -364,15 +368,15 @@ CENAS[12] = { chip: "MISSÃO CUMPRIDA",
   sons() { return [[INI[12] + .05, "whoosh"], [wt(12, "texto"), "carimbo"], [wt(12, "numeros"), "carimbo"], [wt(12, "virou"), "carimbo"], [wt(12, "sumiu"), "sumiu"], [wt(12, "total"), "ding"], [wt(12, "cumprida"), "festa"]]; },
   draw(t) {
     const tVo = wt(12, "voltou"), tLi = wt(12, "linha"), tCo = wt(12, "coluna"), tTx = wt(12, "texto"), tNu = wt(12, "numeros"), tVi = wt(12, "virou"), tSo = wt(12, "soma"), tSu = wt(12, "sumiu"), tTo = wt(12, "total"), tCe = wt(12, "certinho"), tCu = wt(12, "cumprida");
-    const cam = camAt(t, [[INI[12], 1180, 480, 1.2], [tSu - .4, 1300, 520, 1.25], [tCu - .4, 960, 540, 1]]);
+    const cam = camAt(t, [[INI[12], 1000, 500, 1], [tSu - .4, 1040, 500, 1.04], [tCu - .4, 960, 520, .98]]);
     sala(t, cam);
     const tiposK = t < tTx ? 0 : t < tNu ? .35 : t < tVi ? .65 : 1;
     monitorGrande(1180, 430, 960, 540, () => { g.fillStyle = "#e2e8f0"; g.fillRect(700, 160, 960, 50); tz("campeonato de queimada", 1180, 186, 28, 900, NAVY);
-      tabelaCamp(1180, 290, .86, t, { soma: 1 - seg(t, tSu - .1, tSu + .4), estica: 1 - seg(t, tSu - .1, tSu + .4), tipos: Math.min(tiposK, seg(t, tTx - .2, tVi + .6)), total: seg(t, tTo - .1, tTo + .3), luzCol: t < tCo ? -1 : 3, luz: pisca(t, tVi, tSo) });
+      tabelaCamp(1180, 290, .86, t, { soma: 1 - seg(t, tSu - .1, tSu + .4), estica: 1 - seg(t, tSu - .1, tSu + .4), tipos: Math.min(tiposK, seg(t, tTx - .2, tVi + .6)), total: seg(t, tTo - .1, tTo + .3), luzCol: t < tCo ? -1 : 3, luz: pisca(t, tVi, tSo), telTexto: t > tVi });
       if (t > tLi - .1 && t < tTx) { g.save(); g.globalAlpha = .5 * pisca(t, tLi, tTx - .2); g.fillStyle = YEL; g.fillRect(803, 290 + 60, 754, 60); g.restore(); } });
     if (t > tTo) visto(1500, 690, 40, seg(t, tCe - .1, tCe + .2));
-    lara(330, 880, .62, [[INI[12], "foco"], [tTx - .05, "explicando"], [tSu - .05, "surpresa"], [tTo - .05, "feliz"], [tCu - .05, "orgulhosa"]], t);
-    caua(580, 880, .6, [[INI[12], "curiosa"], [tTo - .05, "animada"], [tCu - .05, "feliz"]], t);
+    lara(300, 880, .62, [[INI[12], "foco"], [tTx - .05, "explicando"], [tSu - .05, "surpresa"], [tTo - .05, "feliz"], [tCu - .05, "orgulhosa"]], t);
+    virado(1760, () => caua(1760, 880, .6, [[INI[12], "curiosa"], [tTo - .05, "animada"], [tCu - .05, "feliz"]], t));
     brilho(1290, 690, 120, pisca(t, tTo, tCu), t);
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 160, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 220);
@@ -393,7 +397,7 @@ CENAS[13] = { chip: "ONDE EU USO ISSO?",
       [["Azul", "9", "3", "7"], ["Verde", "6", "2", "5"], ["Rosa", "3", "1", "2"]].forEach((r, i) => r.forEach((v, c) => { g.strokeStyle = "#cbd5e1"; g.lineWidth = 2; g.strokeRect(-190 + c * 95, -124 + i * 80, 95, 80); txtFit(v, -142 + c * 95, -84 + i * 80, 86, 26, 800, NAVY); })); });
     cartaoBranco(1440, 480, 440, 560, seg(t, tPl - .1, tPl + .4), -.02, () => { txt("🎧 playlist", 0, -230, 30, 900, NAVY); ["1. música A", "2. música B", "3. música C", "4. música D"].forEach((s, i) => { const on = pisca(t, tMu + i * .35, tMu + .35 + i * .35); g.fillStyle = on > .5 ? "#ccfbf1" : "#f8fafc"; g.strokeStyle = "#cbd5e1"; g.lineWidth = 3; rr(-180, -170 + i * 95, 360, 76, 12); g.fill(); g.stroke(); txt(s, -150, -132 + i * 95, 28, 800, NAVY, "left"); }); if (t > tOr) txt("uma depois da outra", 0, 225, 26, 900, TIPO.som.cor); });
     tela();
-    virado(1835, () => lara(1835, 900, .4, [[INI[13], "animada"], [tTa - .05, "curiosa"], [tPl - .05, "feliz"]], t));
+    virado(1760, () => lara(1760, 900, .4, [[INI[13], "animada"], [tTa - .05, "curiosa"], [tPl - .05, "feliz"]], t));
     palavra("ONDE EU USO ISSO?", 960, 470, seg(t, INI[13] + .1, INI[13] + .5) * (1 - seg(t, tCa - .4, tCa)), 76);
   } };
 
@@ -402,7 +406,7 @@ CENAS[14] = { chip: "",
   sons() { return [[INI[14] + .1, "whoosh"], [wt(14, "portal"), "festa"]]; },
   draw(t) {
     const cam = camAt(t, [[INI[14], 1300, 520, .9], [FIM, 1300, 520, .86]]);
-    PLACA = 1; aeroporto(t, cam);
+    PLACA = .2; aeroporto(t, cam);
     ORDEM.forEach((_, i) => portao(i, t, .5));
     tela();
     lara(640, 880, .62, [[INI[14], "feliz"]], t); caua(1280, 880, .6, [[INI[14], "animada"]], t);
