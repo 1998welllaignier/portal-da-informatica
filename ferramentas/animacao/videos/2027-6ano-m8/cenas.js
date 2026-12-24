@@ -60,9 +60,11 @@ CENAS[1] = { chip: "O TRABALHO",
     const tDi = wt(1, "digitando"), tLe = wt(1, "letra"), tEr = wt(1, "errada"), tAp = wt(1, "apagou"), tAg = wt(1, "agora");
     const cam = camAt(t, [[INI[1], 960, 540, 1], [tAp - .2, 1300, 460, 1.2], [tAg - .2, 430, 640, 2.1], [FIMC[1], 430, 640, 2.12]]);
     telaGrandeFundo(t, cam, "#ede9fe");
+    g.save(); g.globalAlpha *= 1 - seg(t, tAg - .4, tAg - .1);
     janelaTexto(760, 420, 600, 400, "pesquisa", [[1], [.92], [.97], [.7], null, [.9], [.8]]);
     const dig = seg(t, tDi, tEr), some = seg(t, tAp, tAp + .25);
     janelaTexto(1360, 420, 560, 400, "trabalho", [[1, 0, 1 - some, "#c4b5fd"], [.95, 0, 1 - some, "#c4b5fd"], [.6, 0, 1 - some, "#c4b5fd"], null, [.9 * dig], [.4 * seg(dig, .5, 1)]], { cor: "#dbeafe" });
+    g.restore();
     if (t > tAp && t < tAp + .3) glitch(t, tAp, .25, .5);
     caua(430, 880, .62, [[INI[1], "foco"], [tLe - .05, "triste"], [tAp - .05, "assustada"]], t);
     tela();
@@ -93,9 +95,9 @@ CENAS[3] = { chip: "COMO FAZER",
     const tSg = wt(3, "segure"), tCt = wt(3, "Control"), tCq = wt(3, "controle"), tAl = wt(3, "Alt"), tWi = wt(3, "Windows"), tSo = wt(3, "soltar"), tAp = wt(3, "aperte"), tSe = wt(3, "segunda");
     const cam = camAt(t, [[INI[3], 960, 540, 1], [FIMC[3], 960, 540, 1.03]]);
     mansao(t, cam);
-    tecla("Ctrl", 560, 520, 200, seg(t, tCt - .2, tCt + .2), seg(t, tSo - .2, tSo), pisca(t, tCt, tAl) > .5 ? "#fde047" : "#fef9c3"); tecla("Alt", 800, 520, 160, seg(t, tAl - .2, tAl + .2), 0, pisca(t, tAl, tWi) > .5 ? "#fde047" : "#fef9c3"); tecla("Windows", 1060, 520, 240, seg(t, tWi - .2, tWi + .2), 0, pisca(t, tWi, tSo) > .5 ? "#fde047" : "#fef9c3");
-    const kb = seg(t, tAp - .2, tAp + .2); if (kb > 0) { tecla("2ª", 1400, 520, 140, kb, pisca(t, tAp + .1, tAp + .4)); estouro(1400, 480, t, tAp + .15); }
-    const ks = seg(t, tSo - .2, tSo + .2); if (ks > 0) { g.save(); g.globalAlpha *= ks; txt("segure…", 560, 680, 40, 900, "#fde047"); txt("…e aperte", 1400, 680, 40, 900, "#fde047"); g.restore(); }
+    tecla("Ctrl", 560, 520, 200, seg(t, tCt - .2, tCt + .2), seg(t, tSo - .2, tSo), pisca(t, tCt, tAl) > .5 ? "#fde047" : "#fef9c3"); tecla("Alt", 800, 520, 160, seg(t, tAl - .2, tAl + .2), 0, pisca(t, tAl, tWi) > .5 ? "#fde047" : "#fef9c3"); tecla("Windows", 1090, 520, 290, seg(t, tWi - .2, tWi + .2), 0, pisca(t, tWi, tSo) > .5 ? "#fde047" : "#fef9c3");
+    const kb = seg(t, tAp - .2, tAp + .2); if (kb > 0) { tecla("2ª", 1460, 520, 140, kb, pisca(t, tAp + .1, tAp + .4)); estouro(1460, 480, t, tAp + .15); }
+    const ks = seg(t, tSo - .2, tSo + .2); if (ks > 0) { g.save(); g.globalAlpha *= ks; txt("segure…", 560, 680, 40, 900, "#fde047"); txt("…e aperte", 1460, 680, 40, 900, "#fde047"); g.restore(); }
     tela();
     pilula("segure a primeira tecla", 960, 180, seg(t, tSg - .1, tSg + .3) * (1 - seg(t, tCq - .3, tCq)), YEL, 44);
     pilula("Ctrl = Control = controle", 960, 180, seg(t, tCq - .1, tCq + .3) * (1 - seg(t, tSe - .3, tSe)), "#fff", 42, NAVY);
@@ -108,7 +110,7 @@ CENAS[4] = { chip: "CTRL + Z",
   sons() { return [[wt(4, "socorro"), "alerta"], [wt(4, "Z"), "tec"], [wt(4, "desfaz"), "ding"], [wt(4, "volta"), "whoosh"], [wt(4, "voltou"), "festa"]]; },
   draw(t) {
     const tSc = wt(4, "socorro"), tZ = wt(4, "Z"), tDf = wt(4, "desfaz"), tOp = wt(4, "Ops"), tVo = wt(4, "voltou");
-    const cam = camAt(t, [[INI[4], 960, 540, 1], [tVo - .1, 900, 620, 1.25], [FIMC[4], 900, 620, 1.27]]);
+    const cam = camAt(t, [[INI[4], 960, 540, 1], [tVo - .1, 960, 560, 1.06], [FIMC[4], 960, 560, 1.08]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const volta = eio(seg(t, tOp, tOp + .8));
     janelaTexto(1300, 540, 620, 420, "trabalho", [[1, 0, volta, "#c4b5fd"], [.95, 0, volta, "#c4b5fd"], [.6, 0, volta, "#c4b5fd"], null, [.9], [.4]], { cor: "#dbeafe" });
@@ -202,7 +204,7 @@ CENAS[9] = { chip: "MAIS ATALHOS",
     telaGrandeFundo(t, cam, "#ede9fe");
     const C = [["Ctrl + S", "salva", "S de save, salvar", tSa, tSv], ["Alt + Tab", "troca de janela", "Tab: tabulação", tTb, tTa], ["Windows + E", "abre o Explorador", "E de explorer, explorador", tWi, tEx]];
     C.forEach(([a, b, c, q, q2], i) => { const on = pisca(t, q, (C[i + 1] || [0, 0, 0, FIMC[9] + 1])[3]); cartaoBranco(400 + i * 560, 560, 500, 420, seg(t, q - .2, q + .2), i % 2 ? .02 : -.02, () => { if (on > 0) brilho(0, 0, 220, on, t);
-      txt(a, 0, -130, 52, 900, "#7c3aed"); txt(b, 0, -50, 34, 900, NAVY); const k2 = seg(t, q2 - .1, q2 + .3); g.save(); g.globalAlpha *= .2 + .8 * k2; txtFit(c, 0, 20, 440, 28, 800, "#475569"); g.restore();
+      txt(a, 0, -130, 52, 900, "#7c3aed"); txt(b, 0, -50, 34, 900, NAVY); const k2 = seg(t, q2 - .7, q2 - .3); g.save(); g.globalAlpha *= .2 + .8 * k2; txtFit(c, 0, 20, 440, 28, 800, "#475569"); g.restore();
       if (i === 1) { const r = (t - q) * 2; [0, 1, 2].forEach(j => { const a2 = r + j * 2.1; g.save(); g.translate(Math.cos(a2) * 90, 120 + Math.sin(a2) * 20); g.fillStyle = ["#dbeafe", "#fef9c3", "#dcfce7"][j]; g.strokeStyle = NAVY; g.lineWidth = 3; rr(-60, -36, 120, 72, 8); g.fill(); g.stroke(); g.restore(); }); }
       if (i === 2) { g.fillStyle = "#fbbf24"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-60, 90, 120, 80, 10); g.fill(); g.stroke(); }
       if (i === 0) { emoji("💾", 0, 120, 80); } }); });
@@ -215,11 +217,11 @@ CENAS[10] = { chip: "CUIDADO NO WORD",
   sons() { return [[wt(10, "Word"), "pop"], [wt(10, "sublinhado"), "alerta"], [wt(10, "Cuidado"), "alerta"], [wt(10, "salvar", 1), "tec"], [wt(10, "selecionar"), "tec"], [wt(10, "Notas"), "ding"]]; },
   draw(t) {
     const tWo = wt(10, "Word"), tCs = wt(10, "Control"), tSu = wt(10, "sublinhado"), tCu = wt(10, "Cuidado"), tS2 = wt(10, "salvar", 1), tSe = wt(10, "selecionar"), tNo = wt(10, "Notas");
-    const cam = camAt(t, [[INI[10], 960, 540, 1], [tSu - .1, 1200, 460, 1.3], [tCu - .2, 960, 540, 1], [FIMC[10], 960, 540, 1.02]]);
+    const cam = camAt(t, [[INI[10], 960, 540, 1], [tSu - .1, 1200, 520, 1.2], [tCu - .2, 960, 540, 1], [FIMC[10], 960, 540, 1.02]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     const ks = surge(t, tWo, tCu); if (ks > 0) { g.save(); g.globalAlpha *= ks; g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(800, 260, 800, 400, 14); g.fill(); g.stroke(); g.fillStyle = "#2563eb"; rr(800, 260, 800, 52, [14, 14, 0, 0]); g.fill(); tz("Word", 830, 287, 26, 900, "#fff", "left");
       txt("O meu trabalho de pesquisa", 1200, 420, 40, 800, NAVY); if (t > tSu - .1) { g.strokeStyle = NAVY; g.lineWidth = 4; g.beginPath(); g.moveTo(940, 448); g.lineTo(1460, 448); g.stroke(); } g.restore();
-      atalho("Ctrl", "S", 460, 470, seg(t, tCs - .3, tCs + .1), pisca(t, tCs, tCs + .4), 180); }
+      atalho("Ctrl", "S", 1200, 770, seg(t, tCs - .3, tCs + .1), pisca(t, tCs, tCs + .4), 160); }
     const kp = seg(t, tCu - .1, tCu + .3); if (kp > 0) cartaoBranco(960, 580, 1300, 420, kp, -.01, () => { txt("⚠️ NO WORD EM PORTUGUÊS", 0, -150, 44, 900, "#991b1b");
       [["salvar", "Ctrl + B", tS2], ["selecionar tudo", "Ctrl + T", tSe], ["Ctrl + S", "sublinha", tCu]].forEach(([a, b, q], i) => { const k = seg(t, q - .1, q + .3); g.save(); g.globalAlpha *= .2 + .8 * k; txt(a, -300, -50 + i * 80, 38, 800, NAVY); txt("=", 0, -50 + i * 80, 38, 900, NAVY); txt(b, 300, -50 + i * 80, 40, 900, "#7c3aed"); g.restore(); });
       const kn = seg(t, tNo - .1, tNo + .3); g.save(); g.globalAlpha *= kn; txt("no Bloco de Notas e no navegador: Ctrl + S salva, Ctrl + A seleciona", 0, 175, 28, 800, "#15803d"); g.restore(); });
@@ -257,9 +259,9 @@ CENAS[12] = { chip: "MISSÃO CUMPRIDA",
     mansao(t, cam);
     const seq = [["clique triplo", tTr], ["Ctrl + C", tC], ["Alt + Tab", tAl], ["Ctrl + V", tV], ["Ctrl + B", tB]];
     seq.forEach(([s2, q], i) => { const k = seg(t, q - .1, q + .2), on = pisca(t, q, (seq[i + 1] || [0, tSg])[1]); if (k <= 0) return; g.save(); g.translate(260 + i * 350, 420); g.scale(back(cl(k)) * (on > .5 ? 1.12 : 1), back(cl(k)) * (on > .5 ? 1.12 : 1)); g.fillStyle = on > .5 ? "#fde047" : "#fef9c3"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -60, 300, 120, 20); g.fill(); g.stroke(); txtFit(s2, 0, 2, 270, 40, 900, NAVY); g.restore(); if (i < 4 && t > (seq[i + 1] || [0, 0])[1] - .1) txt("›", 435 + i * 350, 420, 60, 900, "#fde047"); });
-    const kc = seg(t, tSg - .1, tSg + .3); if (kc > 0) cartaoBranco(960, 640, 420, 120, kc, -.02, () => { emoji("⏱️", -140, 0, 60); txt("poucos segundos!", 50, 0, 36, 900, "#15803d"); });
+    const kc = seg(t, tSg - .1, tSg + .3); if (kc > 0) cartaoBranco(960, 640, 500, 120, kc, -.02, () => { emoji("⏱️", -170, 0, 60); txt("poucos segundos!", 40, 0, 36, 900, "#15803d"); });
     caua(300, 880, .6, [[INI[12], "foco"], [tSg - .05, "animada"], [tCu - .05, "orgulhosa"]], t);
-    virado(1650, () => lara(1650, 880, .6, [[INI[12], "curiosa"], [tCu - .05, "feliz"]], t));
+    virado(1650, () => lara(1650, 880, .6, [[INI[12], "animada"], [tSg - .05, "feliz"], [tCu - .05, "orgulhosa"]], t));
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 180, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
   } };
@@ -272,7 +274,7 @@ CENAS[13] = { chip: "ONDE EU USO ISSO?",
     const cam = camAt(t, [[INI[13], 960, 540, 1.04], [tCe - .3, 600, 520, 1.06], [tPi - 1, 620, 520, 1.06], [tPi - .3, 960, 520, 1.06], [tAp - 1, 980, 520, 1.06], [tAp - .3, 1320, 520, 1.06], [FIMC[13] - 1.2, 960, 540, 1, "out"]]);
     telaGrandeFundo(t, cam, "#ede9fe");
     cartaoBranco(480, 480, 440, 560, seg(t, tCe - .1, tCe + .4), -.02, () => { txt("📱 tocar e segurar", 0, -230, 30, 900, NAVY); g.fillStyle = "#1e293b"; rr(-120, -180, 240, 380, 28); g.fill(); g.fillStyle = "#f8fafc"; g.fillRect(-106, -160, 212, 340); const k = seg(t, tCe + .6, tCe + 1); g.save(); g.globalAlpha *= k; g.fillStyle = "#1e293b"; rr(-90, -60, 180, 56, 12); g.fill(); txt("Copiar · Colar", 0, -32, 22, 900, "#fff"); g.restore(); txt("o mesmo atalho, em botão", 0, 230, 24, 900, "#7c3aed"); });
-    cartaoBranco(960, 480, 440, 560, seg(t, tPi - .1, tPi + .4), .02, () => { txt("📋 copiar e colar códigos", 0, -230, 26, 900, NAVY); [["código de pagamento", tPi], ["código de rastreio", tRa]].forEach(([s2, q], i) => { const k = seg(t, q - .1, q + .3); g.save(); g.globalAlpha *= .2 + .8 * k; txt(s2, 0, -120 + i * 150, 28, 800, NAVY); g.fillStyle = "#f1f5f9"; rr(-170, -90 + i * 150, 340, 50, 8); g.fill(); txt("8F3K-29QX-77PL", 0, -64 + i * 150, 24, 900, "#475569"); g.restore(); }); txt("sem erro de digitação", 0, 220, 26, 900, "#15803d"); });
+    cartaoBranco(960, 480, 440, 560, seg(t, tPi - .1, tPi + .4), .02, () => { txt("📋 copiar e colar códigos", 0, -230, 26, 900, NAVY); [["código de pagamento", tPi], ["código de rastreio", tRa]].forEach(([s2, q], i) => { const k = seg(t, q - .1, q + .3); g.save(); g.globalAlpha *= .2 + .8 * k; txt(s2, 0, -120 + i * 150, 28, 800, NAVY); g.fillStyle = "#f1f5f9"; rr(-170, -90 + i * 150, 340, 50, 8); g.fill(); txt(["8F3K-29QX-77PL-4T2M", "AB123456789BR"][i], 0, -64 + i * 150, 24, 900, "#475569"); g.restore(); }); txt("sem erro de digitação", 0, 220, 26, 900, "#15803d"); });
     cartaoBranco(1440, 480, 440, 560, seg(t, tAp - .1, tAp + .4), -.02, () => { txt("🏫 trabalho da escola", 0, -230, 28, 900, NAVY); tecla("Ctrl", -70, -40, 140, 1, pisca(t, tSa, tSa + .4), "#fef9c3"); tecla("Z", 90, -40, 100, 1, pisca(t, tSa, tSa + .4)); txt("salva o dia!", 0, 150, 40, 900, "#15803d"); });
     tela();
     virado(1760, () => caua(1760, 900, .4, [[INI[13], "animada"], [tPi - .05, "curiosa"], [tSa - .05, "feliz"]], t));

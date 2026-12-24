@@ -140,7 +140,7 @@ CENAS[5] = { chip: "CADA DEDO NO SEU LUGAR",
     salao(t, cam);
     teclado(260, 420, 116, k => { const i = BASE.indexOf(k); if (i >= 0) return pisca(t, q[i], (q[i + 1] || tPo)); if (k === " ") return pisca(t, tPo, FIMC[5]); return 0; }, null, false);
     BASE.forEach((k, i) => { const [x, y] = posTecla(k, 260, 420, 116), kk = seg(t, q[i] - .3, q[i]); if (kk <= 0) { g.save(); g.strokeStyle = "rgba(253,224,71,.6)"; g.lineWidth = 5; g.setLineDash([10, 8]); g.beginPath(); g.arc(x, y, 44, 0, 7); g.stroke(); g.restore(); return; }
-      const sx = x + (i < 4 ? -1 : 1) * 160 * (1 - eout(kk)), sy = y + 260 * (1 - eout(kk)) - Math.sin(Math.PI * kk) * 120; dancarino(sx, sy - 16, .95, CORES[i], t, i, 0); if (kk >= 1) tz(DEDOS[i], x, y + 74, 22, 900, "#fff"); });
+      const sx = x + (i < 4 ? -1 : 1) * 160 * (1 - eout(kk)), sy = y + 260 * (1 - eout(kk)) - Math.sin(Math.PI * kk) * 120; dancarino(sx, sy - 16, .95, CORES[i], t, i, 0); if (kk >= 1) pilula(DEDOS[i], x, y + 70, 1, NAVY, 20, "#fff"); });
     const kp = seg(t, tPo - .2, tPo + .3); if (kp > 0) { const [x, y] = [260 + 116 * 6, 420 + 116 * 3.45]; dancarino(x - 70, y, .9 * back(cl(kp)), "#94a3b8", t, 1, 0); dancarino(x + 70, y, .9 * back(cl(kp)), "#94a3b8", t, 2, 0); tz("polegares", x, y + 70, 24, 900, "#fff"); }
     tela();
     pilula("mão esquerda", 700, 190, seg(t, tEs - .1, tEs + .3) * (1 - seg(t, tDi - .3, tDi)), "#fff", 42, NAVY);
@@ -176,7 +176,7 @@ CENAS[7] = { chip: "O RISQUINHO",
     const [fx, fy] = posTecla("F", 260, 420, 116), [jx, jy] = posTecla("J", 260, 420, 116);
     holofote(fx, fy, 110, seg(t, tRi - .2, tRi + .2) * (1 - seg(t, tEn - .2, tEn)) * .35); holofote(jx, jy, 110, 0);
     const kz = surge(t, tSe, tEn + .8); if (kz > 0) cartaoBranco(1480, 300, 420, 260, kz, -.02, () => { txt("de lado:", 0, -90, 30, 800, "#475569"); g.fillStyle = "#f8fafc"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-150, -20, 300, 80, 12); g.fill(); g.stroke(); g.fillStyle = NAVY; rr(-30, -36, 60, 18, 8); g.fill(); txt("alto-relevo", 0, 100, 30, 900, "#7c3aed"); });
-    const enc = eio(seg(t, tEn - .3, tEn + .3)); BASE.forEach((k, i) => { const [x, y] = posTecla(k, 260, 420, 116); dancarino(x, y - 16 - 120 * (1 - enc) * (t < tEn - .3 ? 1 : 0), .95, CORES[i], t, i, 0); });
+    const enc = eio(seg(t, tEn - .3, tEn + .3)); BASE.forEach((k, i) => { const [x, y] = posTecla(k, 260, 420, 116); dancarino(x, y - 16 - 30 * Math.sin(Math.PI * enc), .95, CORES[i], t, i, 0); });
     tela();
     palavra("SEM OLHAR!", 960, 180, seg(t, tDa - .1, tDa + .3), 70);
     pilula("como achar a marca sem olhar?", 960, 180, seg(t, tOl - .2, tOl + .2) * (1 - seg(t, tRi - .3, tRi)), "#fff", 40, NAVY);
@@ -190,7 +190,7 @@ CENAS[8] = { chip: "ABNT2",
     const tAb = wt(8, "ABNT2"), tAs = wt(8, "Associacao"), tNo = wt(8, "normas", 1), tCc = wt(8, "C");
     const cam = camAt(t, [[INI[8], 960, 540, 1], [FIMC[8], 960, 540, 1.03]]);
     telaGrandeFundo(t, cam, "#ede9fe");
-    const kp = surge(t, tAs - .2, tCc - .2); cartaoBranco(960, 520, 1300, 300, kp, -.01, () => { const L = [["A", "Associação"], ["B", "Brasileira"], ["N", "de Normas"], ["T", "Técnicas"]]; L.forEach(([l, p], i) => { const x = -480 + i * 320, k = seg(t, tAs - .1 + i * .3, tAs + .2 + i * .3); g.save(); g.globalAlpha *= .25 + .75 * k; txt(l, x, -40, 110, 900, "#7c3aed"); txt(p, x, 80, 34, 900, NAVY); g.restore(); }); });
+    const kp = surge(t, Math.min(tAs - .2, tAb + .4), tCc - .2); cartaoBranco(960, 520, 1300, 300, kp, -.01, () => { const L = [["A", "Associação"], ["B", "Brasileira"], ["N", "de Normas"], ["T", "Técnicas"]]; L.forEach(([l, p], i) => { const x = -480 + i * 320, k = seg(t, tAs - .1 + i * .3, tAs + .2 + i * .3); g.save(); g.globalAlpha *= .25 + .75 * k; txt(l, x, -40, 110, 900, "#7c3aed"); txt(p, x, 80, 34, 900, NAVY); g.restore(); }); });
     const kc = seg(t, tCc - .3, tCc + .2); if (kc > 0) { teclado(500, 420, 80, k => (k === "Ç") ? .6 + .4 * Math.sin(t * 6) : (k === "L" ? .3 : 0), null, false); const [x, y] = posTecla("Ç", 500, 420, 80); brilho(x, y, 90, kc, t); }
     tela();
     palavraMascara("ABNT2", 960, 180, seg(t, tAb - .1, tAb + .5), 100, "o teclado brasileiro");
@@ -209,9 +209,9 @@ CENAS[9] = { chip: "ACENTO",
     telaGrandeFundo(t, cam, "#ede9fe");
     const fase = t < tTi ? 0 : 1, sinal = fase ? "~" : "´";
     teclaGrande(sinal, 620, 470, seg(t, tPr - .2, tPr + .2), pisca(t, tPr, tPr + .3) + pisca(t, tAg, tAg + .3) + pisca(t, tTi, tTi + .3)); txt("1", 620, 330, 50, 900, "#7c3aed");
-    teclaGrande(fase ? "A" : "E", 1000, 470, seg(t, tLe - .2, tLe + .2), pisca(t, tLe, tLe + .3) + pisca(t, tCf, tCf + .3) + pisca(t, tMa, tMa + .3)); txt("2", 1000, 330, 50, 900, "#7c3aed");
+    const qv = fase ? tV2 : tVo, iv = t < qv ? -1 : Math.min(fase ? 1 : 4, Math.floor((t - qv) / .25)); teclaGrande(iv < 0 ? (fase ? "A" : "E") : (fase ? ["A", "O"] : ["A", "E", "I", "O", "U"])[iv], 1000, 470, seg(t, tLe - .2, tLe + .2), pisca(t, tLe, tLe + .3) + pisca(t, tCf, tCf + .3) + pisca(t, tMa, tMa + .3)); txt("2", 1000, 330, 50, 900, "#7c3aed");
     txt("=", 1190, 470, 90, 900, NAVY);
-    const vs = fase ? ["ã", "õ"] : ["á", "é", "í", "ó", "ú"], q0 = fase ? tV2 : tVo; const kv = seg(t, q0 - .1, q0 + .3); if (kv > 0) vs.forEach((v, i) => { const k = seg(t, q0 + i * .25, q0 + .2 + i * .25); g.save(); g.globalAlpha *= k; txt(v, 1330 + i * 100 - (fase ? 0 : 100), 470, 90, 900, "#15803d"); g.restore(); });
+    const vs = fase ? ["ã", "õ"] : ["á", "é", "í", "ó", "ú"], q0 = fase ? tV2 : tVo; const kv = seg(t, q0 - .1, q0 + .3); if (kv > 0) vs.forEach((v, i) => { const k = seg(t, q0 + i * .25, q0 + .2 + i * .25); g.save(); g.globalAlpha *= k; txt(v, 1310 + i * 96, 470, 90, 900, "#15803d"); g.restore(); });
     const kc = surge(t, tCf - .1, tTi); if (kc > 0) cartaoBranco(800, 760, 420, 130, kc, -.02, () => txt("café", 0, 0, 64, 900, NAVY));
     const km = surge(t, tMa - .1); if (km > 0) cartaoBranco(800, 760, 420, 130, km, .02, () => txt("mãe · pão", 0, 0, 56, 900, NAVY));
     tela();
@@ -281,7 +281,8 @@ CENAS[13] = { chip: "MISSÃO CUMPRIDA",
     relogio(1700, 190, 60, t, false);
     teclado(160, 680, 56, k => (k === "Shift" && pisca(t, tSh, tAc)) || (k === "´" && pisca(t, tAc, tCc)) || (k === "Ç" && pisca(t, tCc, tTi)) || (k === "~" && pisca(t, tTi, tEn)) ? 1 : (BASE.includes(k) ? seg(t, tBa - .2, tBa + .3) * .5 : 0), null, t > tRi - .2);
     if (t > tEn) visto(1430, 700, 40, seg(t, tEn, tEn + .3));
-    lara(260, 880, .55, [[INI[13], "foco"], [tEn - .05, "feliz"], [tCu - .05, "orgulhosa"]], t);
+    BASE.forEach((k, i) => { const [x, y] = posTecla(k, 160, 680, 56); dancarino(x, y - 8, .46, CORES[i], t, i, t > tCu ? Math.abs(Math.sin(t * 5 + i)) : 0); });
+    lara(1700, 900, .5, [[INI[13], "foco"], [tEn - .05, "feliz"], [tCu - .05, "orgulhosa"]], t);
     tela();
     palavra("MISSÃO CUMPRIDA!", 960, 180, seg(t, tCu, tCu + .4), 62); confete(t, tCu, 960, 240);
   } };
