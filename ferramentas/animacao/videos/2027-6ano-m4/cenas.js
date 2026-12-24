@@ -237,16 +237,16 @@ CENAS[9] = { chip: "EXPLORADOR",
     const tEx = wt(9, "Explorador"), tWi = wt(9, "Windows"), tAm = wt(9, "amarela"), tVe = wt(9, "ver"), tAb = wt(9, "abrir"), tOr = wt(9, "organizar");
     const cam = camAt(t, [[INI[9], 960, 540, 1], [FIMC[9], 960, 540, 1.03]]);
     telaGrandeFundo(t, cam, "#dbeafe");
-    matchCut(t, INI[9] + .3, { x: 960, y: 650, w: 450, h: 330, r: 20, cor: PAPELAO }, { x: 960, y: 560, w: 1300, h: 600, r: 16, cor: "#fff" }, .6);
+    matchCut(t, INI[9] + .3, { x: 960, y: 650, w: 450, h: 330, r: 20, cor: PAPELAO }, { x: 960, y: 620, w: 1300, h: 540, r: 16, cor: "#fff" }, .6);
     const nivel = t < tAb ? 0 : t < tAb + .6 ? 1 : t < tAb + 1.2 ? 2 : 3, nomes = ["Documentos", "Escola", "Informática"];
-    janela(960, 560, 1300, 600, "Explorador de Arquivos", seg(t, INI[9] + .5, INI[9] + .9), () => {
+    janela(960, 620, 1300, 540, "Explorador de Arquivos", seg(t, INI[9] + .5, INI[9] + .9), () => {
       g.fillStyle = "#f1f5f9"; g.fillRect(-630, -230, 1260, 56); txt(["Documentos", "Documentos › Escola", "Documentos › Escola › Informática", "Documentos › Escola › Informática"][nivel], -600, -201, 30, 800, NAVY, "left");
       if (nivel < 3) [nomes[nivel], "Fotos", "Músicas"].forEach((n, i) => { pastaAmarela(-420 + i * 380, 20, 1.3, 1); txt(n, -420 + i * 380, 140, 32, 800, NAVY); if (i === 0 && pisca(t, tVe, tOr + 1)) { g.strokeStyle = "#2563eb"; g.lineWidth = 6; rr(-420 + i * 380 - 130, -100, 260, 280, 20); g.stroke(); } });
       else { etiquetaArq("trabalho", ".docx", 0, 20, 1.2, 1, 0, .6); }
     });
     const kc = seg(t, tVe - .5, tVe); if (kc > 0 && nivel < 3) setaMouse(lerp(1400, 560, eout(kc)), lerp(860, 600, eout(kc)), 1.1, pisca(t, tAb, tAb + .2) + pisca(t, tAb + .6, tAb + .8) + pisca(t, tAb + 1.2, tAb + 1.4));
     tela();
-    palavraMascara("EXPLORADOR DE ARQUIVOS", 960, 140, seg(t, tEx - .1, tEx + .5), 64, "ver, abrir e organizar pastas e arquivos");
+    palavraMascara("EXPLORADOR DE ARQUIVOS", 960, 175, seg(t, tEx - .1, tEx + .5), 58, "ver, abrir e organizar pastas e arquivos");
     const ki = seg(t, tAm - .1, tAm + .3); if (ki > 0) pastaAmarela(1620, 300, 1.2, ki);
     lara(140, 900, .42, [[INI[9], "explicando"], [tOr - .05, "feliz"]], t);
   } };
