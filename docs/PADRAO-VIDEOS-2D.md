@@ -203,7 +203,7 @@ Em 25/11/2026 a varredura achou 30 vídeos de 2027 abaixo do padrão (9 a 10 cen
 Piloto no padrão completo: `ferramentas/video2d/2027-8ano-m4/` (13 cenas, câmera, palco em camadas, plateia que reage).
 
 ## 🔁 RODÍZIO DE VINHETAS 3D (decisão do professor, 25/12/2026): cada aula abre com uma diferente
-**Regra em vigor, no lugar da vinheta única.** São 8 vinhetas toda em 3D, de 10 s, com música própria, e 8 missões por bimestre: dentro do bimestre a turma **nunca repete**. Cada série começa num ponto do circuito e, a cada bimestre, a ordem anda uma casa.
+**Regra em vigor, no lugar da vinheta única.** As 8 foram aprovadas pelo professor em 25/12/2026. São 8 vinhetas toda em 3D, de 10 s, com música própria, e 8 missões por bimestre: dentro do bimestre a turma **nunca repete**. Cada série começa num ponto do circuito e, a cada bimestre, a ordem anda uma casa.
 1. O Portal (`portal3d`) · 2. A Fábrica (`fabrica3d`) · 3. O Cubo (`cubo3d`) · 4. O Foguete (`foguete3d`) · 5. A Cidade (`cidade3d`) · 6. O Fliperama (`fliperama3d`) · 7. A Impressora 3D (`impressora3d`) · 8. O Fundo do Mar (`mar3d`)
 
 | 1º bimestre | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 |
