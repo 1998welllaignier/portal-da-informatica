@@ -1,17 +1,17 @@
 #!/bin/bash
 # 🎞️ Gera uma VINHETA NOVA de abertura (amostras de 23/12/2026; nenhuma substitui a pixel até o professor aprovar).
-# uso: bash ferramentas/animacao/vinhetas/gerar.sh <turma|portal|circuito|napolitano> "MISSÃO 2" "TÍTULO" "7º ANO" saida.mp4 [video.mp4 final.mp4]
+# uso: bash ferramentas/animacao/vinhetas/gerar.sh <turma|portal|circuito|napolitano|portal3d> "MISSÃO 2" "TÍTULO" "7º ANO" saida.mp4 [video.mp4 final.mp4]
 #   com video.mp4 e final.mp4: cola a vinheta antes do vídeo (como o --vinheta do montar.sh faz com a pixel).
 # Passos: biblioteca no mg-styles-15 (pasta própria, não briga com o montar.sh) → sons da página → imagem → música
 #         própria da vinheta (jingle.py) + efeitos → volume −15 LUFS e pico abaixo de −1 dBTP → conferências.
 set -e
 AQUI=$(cd "$(dirname "$0")" && pwd); LIB=$(cd "$AQUI/.." && pwd); MG=${MG:-/home/claude/mg-styles-15}
 IDEIA=$1; MIS=$2; TIT=$3; SER=$4; SAIDA=$5; VID=$6; FINAL=$7
-[ -d "$AQUI/$IDEIA" ] || { echo "ideia desconhecida: $IDEIA (turma, portal, circuito ou napolitano)"; exit 2; }
+[ -d "$AQUI/$IDEIA" ] || { echo "ideia desconhecida: $IDEIA (turma, portal, circuito, napolitano ou portal3d)"; exit 2; }
 bash "$LIB/../preparar_maquina.sh" --conferir >/dev/null 2>&1 || { echo "⛔ máquina não está pronta (bash ferramentas/preparar_maquina.sh)"; exit 2; }
 [ -f "$MG/harness/render.mjs" ] || { echo "⛔ falta o mg-styles-15 (rode o montar.sh uma vez)"; exit 2; }
 # trava: comentário "//" no meio de uma linha engole o código que vem depois (já quebrou a câmera do circuito em 23/12)
-if grep -nE '//[^"\x27`]*\b(g\.[a-zA-Z]+\(|txt\(|const |if \()' "$AQUI/$IDEIA/cenas.js" "$AQUI/base-depois.js" | grep -vE '^[^:]+:[0-9]+:\s*//'; then echo "⛔ comentário // no meio de uma linha com código depois (troque por /* */)"; exit 2; fi
+if [ -f "$AQUI/$IDEIA/cenas.js" ] && grep -nE '//[^"\x27`]*\b(g\.[a-zA-Z]+\(|txt\(|const |if \()' "$AQUI/$IDEIA/cenas.js" "$AQUI/base-depois.js" | grep -vE '^[^:]+:[0-9]+:\s*//'; then echo "⛔ comentário // no meio de uma linha com código depois (troque por /* */)"; exit 2; fi
 MGV="$MG/demos/anim-v"; rm -rf "$MGV"; mkdir -p "$MGV"
 ( cd "$LIB" && find . -maxdepth 1 -type f -exec cp {} "$MGV/" \; ); cp -r "$LIB/fontes" "$MGV/fontes"; cp -r "$AQUI" "$MGV/vinhetas"
 PAG="$MGV/vinhetas/$IDEIA"
@@ -19,7 +19,8 @@ node -e 'const [m,t,s]=process.argv.slice(1);process.stdout.write("window.VINHET
 DUR=$(node -e "global.window={};require('$PAG/config.js');console.log(window.VINHETA.dur)")
 TMP=$(mktemp -d)
 node "$AQUI/sons.cjs" "$PAG/index.html" > "$TMP/sons.json"
-(cd "$MG" && MG_CHROME=${MG_CHROME:-/usr/bin/google-chrome} MG_GPU_ARGS="--no-sandbox" node harness/render.mjs "demos/anim-v/vinhetas/$IDEIA" --noaudio --workers ${WORKERS:-4} --out "$TMP/mudo.mp4" | tail -1)
+GPU="--no-sandbox"; [ -f "$AQUI/$IDEIA/3d" ] && GPU="--no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist"  # vinheta toda em 3D (WebGL sem placa de vídeo)
+(cd "$MG" && MG_CHROME=${MG_CHROME:-/usr/bin/google-chrome} MG_GPU_ARGS="$GPU" node harness/render.mjs "demos/anim-v/vinhetas/$IDEIA" --noaudio --workers ${WORKERS:-4} --out "$TMP/mudo.mp4" | tail -1)
 python3 "$AQUI/jingle.py" "$IDEIA" "$DUR" "$TMP/sons.json" "$TMP/som.wav"
 ffmpeg -loglevel error -y -i "$TMP/mudo.mp4" -i "$TMP/som.wav" -filter_complex "[1:a]alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,alimiter=limit=0.8:level=false[a]" \
   -map 0:v -map "[a]" -c:v libx264 -crf 16 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest "$TMP/vin.mp4"

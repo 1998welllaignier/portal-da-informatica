@@ -137,9 +137,39 @@ def napolitano(d):
     poe(out, 9.55, bumbo()); poe(out, 9.55, prato() * .6)  # batida final
     return out
 
+def portal3d(d):
+    """O Portal em 3D: voo pelo túnel crescendo (0–2,85) → clarão e acorde grande ao atravessar → a MISSÃO cai (bumbo) →
+    arpejo subindo com as letras do título (4,0–5,45) → série e professor → confete (prato) → batida leve → acorde final"""
+    out = np.zeros(int(SR * (d + 2)))
+    t = tt(2.9); sw = np.sin(2 * np.pi * np.cumsum(np.linspace(70, 260, len(t))) / SR) * .22 + np.sin(2 * np.pi * 55 * t) * .12
+    poe(out, 0, sw * np.linspace(0, 1, len(t)) ** 1.6 * env(len(t), .05, .2))
+    for i in range(22):  # as teclas passando: um tique por objeto, cada vez mais rápido
+        tt0 = 2.85 * (1 - (1 - i / 22) ** 1.6)
+        poe(out, tt0, tom([72, 76, 79, 83][i % 4] + 12 * (i // 11), .12, "pluck", .09))
+    for m in (60, 64, 67, 71): poe(out, .6, tom(m, 2.3, "serra", .018, .9, .3))
+    t = tt(.6); poe(out, 2.3, np.sin(2 * np.pi * np.cumsum(np.linspace(400, 2200, len(t))) / SR) * .14 * np.linspace(0, 1, len(t)))
+    for m in (48, 55, 60, 64, 67, 72, 76, 79): poe(out, 2.85, tom(m, 2.2, "serra" if m < 60 else "sino", .07 if m < 60 else .15, .01, 1.3))
+    poe(out, 2.85, bumbo()); poe(out, 2.85, prato())
+    poe(out, 3.55, bumbo() * .9)
+    esc = [72, 74, 76, 79, 81, 84, 86, 88, 91]
+    for i in range(9): poe(out, 4.0 + i * .16, tom(esc[i], .3, "sino", .17))
+    poe(out, 5.65, tom(88, .5, "sino", .2)); poe(out, 5.65, tom(84, .5, "sino", .12))
+    for m in (60, 64, 67, 72): poe(out, 6.15, tom(m, 1.4, "sino", .12, .01, .8))
+    b = 60 / 120
+    for i in range(int((d - 6.85) / b) + 1):
+        t0 = 6.85 + i * b; poe(out, t0, bumbo() * .55); poe(out, t0 + b / 2, chimbal())
+        if i % 2 == 1: poe(out, t0, palma() * .5)
+    poe(out, 6.85, prato() * .8)
+    for i, m in enumerate([79, 84, 88, 86, 84, 0, 88, 91]):
+        if m: poe(out, 7.1 + i * .28, tom(m, .32, "sino", .15))
+    t = tt(.7); poe(out, d - .8, np.sin(2 * np.pi * np.cumsum(np.linspace(300, 2400, len(t))) / SR) * .12 * np.linspace(0, 1, len(t)))
+    for m in (60, 64, 67, 72, 76): poe(out, d - .55, tom(m, .9, "sino", .16))
+    poe(out, d - .55, prato() * .6)
+    return out
+
 if __name__ == "__main__":
     ideia, d, sons, saida = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4]
-    mus = {"turma": turma, "portal": portal, "circuito": circuito, "napolitano": napolitano}[ideia](d)
+    mus = {"turma": turma, "portal": portal, "circuito": circuito, "napolitano": napolitano, "portal3d": portal3d}[ideia](d)
     mus = mus / (np.max(np.abs(mus)) + 1e-9) * .55
     efe = np.zeros(len(mus))
     for t0, tipo in json.load(open(sons)):
