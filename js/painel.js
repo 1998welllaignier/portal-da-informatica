@@ -904,6 +904,7 @@
       "<b>👣 Trilha</b>: o aluno passa a abrir a apostila mais simples da série (e faz a prova da Trilha)."]],
     diario: ["O Diário de Classe: chamada, vistos, frequência, notas e registro das aulas.", [
       "<b>📄 Relatório da aula</b>: uma página por aula, pronta sozinha: quem veio, quem faltou (e se já é a 2ª falta seguida), quem precisa da sua atenção, onde a turma mais errou e quem fez a aula em outra turma. Escreva o que aconteceu se quiser. <b>🖨️ PDF</b> imprime ou salva; <b>📋 Copiar para o SIGE</b> copia o texto com conteúdo, objetivo, presentes e faltas. As presenças são as da ✅ Chamada: corrigiu lá, muda aqui.",
+      "<b>📊 Relatório da turma</b>: o bimestre inteiro numa página: presença em cada aula, como ficaram as notas, os assuntos do mais difícil para o mais fácil, quem precisa da sua atenção (e por quê) e os destaques. Em <b>Período</b> dá para ver outro bimestre do mesmo ano. Em <b>📝 Minha palavra</b>, escreva o que quiser e salve: fica guardado naquele bimestre e sai no PDF. <b>🙈 Esconder nomes</b> troca os nomes por “Aluno 1, Aluno 2…” na tela, no PDF e no texto copiado, para mostrar a alguém sem expor ninguém. A nota de cada aluno continua no 🧮 Boletim.",
       "<b>🏛️ SIGE</b> (no fim das abas do Diário): só as turmas que existem no SIGE (em 2026, o 6º ano), com o nome que elas têm lá. O SIGE lista todos os dias letivos e tem um campo só: o portal dá <b>um texto curto para cada data de aula</b>, é só abrir a mesma data lá e colar. <b>📅 A semana</b>: 📋 Copiar e ☐ Já lancei. <b>🤖 Relatório para o Claude</b>: bimestre, semestre ou ano, com as instruções e o texto de cada data; no fim, cole a lista que o Claude devolver e as aulas ficam marcadas. <b>⚙️</b>: turmas, nomes, até quando já foi lançado, tamanho do texto, frequência e notas (vêm desligadas).",
       "<b>🎟️ Aluno que fez a aula em outra turma</b>: fica escrito por extenso na ✅ Chamada e no 📝 Registro do dia em que ele faltou, e num quadro no fim da 🗓️ Frequência.",
       "<b>✅ Chamada</b>: escolha a data. O que veio do portal aparece com ⚡ (entrou com o código, concluiu o Básico, completou o Desafio ou o Turbo). Você só corrige: o que você marca vale mais que o ⚡.",
@@ -3542,7 +3543,7 @@
     if (!semTela) try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
     const t = turmas.find(x => x.id === tid) || turmas[0];
     aba = aba || "chamada";
-    const ABAS = [["chamada", "✅ Chamada"], ["aula", "📄 Relatório da aula"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];   // 🏛️ SIGE: tela própria (todas as turmas), no fim da fila
+    const ABAS = [["chamada", "✅ Chamada"], ["aula", "📄 Relatório da aula"], ["turma", "📊 Relatório da turma"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];   // 🏛️ SIGE: tela própria (todas as turmas), no fim da fila
     const el = soCalcular ? null : tela(topo(u, "diario") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
         <span class="pp-missoes">${ABAS.map(([k, r]) => `<a class="pp-mis ${k === aba ? "atual" : ""}" href="#/painel/diario/${t.id}/${k}">${r}</a>`).join("")}<a class="pp-mis" href="#/painel/sige" title="As aulas do 6º ano prontas para lançar no SIGE">🏛️ SIGE</a></span></div>
       <div id="corpo"><p class="painel">Carregando o diário…</p></div>`);
@@ -3762,6 +3763,44 @@
     /* 📄 RELATÓRIO DA AULA (25/12/2026, desenho aprovado pelo professor; substitui o relatório antigo, de copiar e colar na conversa com o Claude):
        uma página por aula, montada na hora com o que o Diário já leu (nenhuma leitura a mais): quem veio, quem faltou, quem precisa de atenção,
        onde a turma mais errou, quem fez a aula em outra turma e o que o professor escreveu. As contas de presença e visto são as do Diário. */
+    const valeConta = id => !/-lab$|-hz-|-carinhas$/.test(id);   // laboratório, linha do tempo e "como me senti" não têm acerto nem erro
+    const tituloTar = (aid, mid, id) => { let tt = id; try { P.montarMissao(aid, mid).pages.forEach(pg => (pg.atividades || []).forEach(y => { if (y.id === id) tt = P.util.semTags(y.titulo || id).replace(/\s+/g, " "); })); } catch (e) {} return tt; };
+    /* 📊 RELATÓRIO DA TURMA (25/12/2026): as contas do bimestre; quem desenha é o js/relturma.js */
+    function contasDaTurma() {
+      const pid = P.periodoAtual(), inf = P.periodoInfo(), dc = diasComChamada().filter(d => !semAula(aulas[d])), assunto = (aid, mid) => { const C = P.conteudo[aid], m = C && C.missoes.find(x => x.id === mid), tt = m ? P.util.semTags(m.titulo) : ""; const [s1, r] = / [–-] /.test(tt) ? [tt.split(/ [–-] /)[0], tt.replace(/^.*? [–-] /, "")] : ["", tt]; return m ? { sig: s1, curto: r.split(":")[0].trim() } : null; };
+      const porM = {}, porT = {}, porA = {};
+      prog.forEach(p => { if (!p.aid || !/^m\d+$/.test(p.mid || "") || !aidsBim.has(p.aid)) return; const as = assunto(p.aid, p.mid); if (!as) return;
+        let atv = {}; try { atv = typeof p.atv === "string" ? JSON.parse(p.atv) : p.atv || {}; } catch (e) {}
+        const kM = as.sig + "|" + as.curto, M = porM[kM] = porM[kM] || { ...as, ord: +p.mid.slice(1), n: 0, de1: 0, al: new Set() }, A = porA[p.alunoId] = porA[p.alunoId] || {}, AM = A[kM] = A[kM] || { ord: M.ord, n: 0, de1: 0 };
+        Object.entries(atv).forEach(([id, st]) => { if (!st || !/^(certo|ajuda)$/.test(st.status || "") || !valeConta(id)) return;
+          const ok = st.status === "certo" && !(st.tentativas || 0) && !(st.dicas || 0) ? 1 : 0; M.n++; M.de1 += ok; M.al.add(p.alunoId); AM.n++; AM.de1 += ok;
+          const T1 = porT[p.aid + "|" + p.mid + "|" + id] = porT[p.aid + "|" + p.mid + "|" + id] || { n: 0, e: 0, sig: as.sig }; T1.n++; if ((st.tentativas || 0) > 0 || st.status === "ajuda") T1.e++; }); });
+      const assuntos = Object.values(porM).filter(m => m.al.size >= 3 && m.n).map(m => ({ sig: m.sig, curto: m.curto, pct: Math.round(100 * m.de1 / m.n), ord: m.ord })).sort((x, y) => x.pct - y.pct || x.ord - y.ord);
+      const erros = Object.entries(porT).filter(([, x]) => x.n >= 3 && x.e >= 2 && x.e / x.n >= .3).sort((x, y) => y[1].e / y[1].n - x[1].e / x[1].n || y[1].n - x[1].n).slice(0, 5).map(([k, x]) => ({ t: tituloTar(...k.split("|")), sig: x.sig, n: x.n, e: x.e }));
+      const L = alunos.map(a => { const b = boletim(a.id), fr = freq(a.id), temNota = b.sit.c !== "wait"; return { a: { id: a.id, nome: a.nome }, b, fr, temNota, nota: b.final, ok: temNota && b.final >= 5, rec: temNota && b.final < 5 && b.r == null }; });
+      const tarefas = modoAv === "tarefas", teveAval = !tarefas && (L.some(x => x.b.B != null) || cron.some(c => /^Avalia/.test(c.encontro) && c.data < hoje));
+      const nAulas = dc.filter(ehAulaMissao).length, naTurma = L.filter(x => !emCasa.has(x.a.id)), atencao = [], destaques = [];
+      const maior = Math.max(...L.filter(x => x.temNota).map(x => x.nota), 0), tops = L.filter(x => x.temNota && x.nota === maior);
+      L.forEach(x => { const av = [], de = [], casa = emCasa.has(x.a.id);
+        if (x.temNota && !x.ok) av.push(`nota ${fmtN(x.nota)}${x.rec ? (x.nota >= 4 ? ` (${5 - x.nota < 1.995 ? "falta" : "faltam"} ${fmtN(5 - x.nota)} para a média)` : "") : ", mesmo com a recuperação"}`);
+        if (!x.temNota && teveAval) av.push("não fez a avaliação");
+        if (!casa && x.fr.tot >= 3 && x.fr.pct < 75) av.push(`faltou ${x.fr.f} de ${x.fr.tot} aulas (${x.fr.pct}% de frequência)`);
+        if (nAulas >= 2 && x.b.bas < nAulas / 2) av.push(x.b.bas ? `concluiu o Básico em ${x.b.bas} de ${nAulas} aulas` : `não concluiu o Básico em nenhuma das ${nAulas} aulas`);
+        if (av.length) atencao.push({ a: x.a, av, n: av.length, nota: x.temNota ? x.nota : 99 });
+        if (maior >= 7 && tops.length <= 3 && tops.includes(x)) de.push(`${tops.length > 1 ? "uma das maiores notas" : "a maior nota"} da turma (${fmtN(maior)})`);
+        if (nAulas >= 2 && x.b.ext >= 2 * nAulas) de.push("fez o Desafio e o Turbo em todas as aulas");
+        const ms = Object.values(porA[x.a.id] || {}).filter(m => m.n >= 4).sort((p, q) => p.ord - q.ord), p1 = ms[0], p2 = ms[ms.length - 1];
+        if (ms.length >= 2) { const i = Math.round(100 * p1.de1 / p1.n), f = Math.round(100 * p2.de1 / p2.n); if (f >= 70 && f - i >= 25) de.push(`melhorou: passou de ${i}% para ${f}% de acertos na 1ª tentativa`); }
+        if (de.length) destaques.push({ a: x.a, av: de }); });
+      atencao.sort((x, y) => y.n - x.n || x.nota - y.nota);
+      const somaP = naTurma.reduce((s, x) => s + x.fr.p + x.fr.j, 0), somaT = naTurma.reduce((s, x) => s + x.fr.tot, 0);
+      const abr = d => { const e = encCompleto(d) || ""; return ocorrDe(aulas[d]) ? "ninguém veio" : /^Missão \d/.test(e) ? "M" + e.match(/\d+/)[0] : /^Revis/.test(e) ? "Revisão" : /^Avalia/.test(e) ? "Aval." : /^Projeto/.test(e) ? "Projeto" : /^2ª/.test(e) ? "2ª cham." : (e.split(/ [–-] /)[0] || "Aula").slice(0, 12); };
+      return { pid, bim: inf.nome || "Bimestre", parcial: inf.fim && hoje < inf.fim ? hoje : "", tarefas, alunos: L.map(({ a, temNota, nota, ok, rec }) => ({ a, temNota, nota, ok, rec })), pct: somaT ? Math.round(100 * somaP / somaT) : 0, assuntos, erros, atencao, destaques,
+        dias: dc.map(d => { const v = naTurma.map(x => pres(d, x.a.id)); return { d, titulo: encCompleto(d) || "Aula", curto: abr(d), n: v.filter(p => p.v === "P" && !p.vis).length, tot: v.filter(p => p.v).length || naTurma.length }; }),
+        semFalta: dc.length >= 3 ? naTurma.filter(x => x.fr.tot >= 3 && !x.fr.f && !x.fr.j).map(x => x.a) : [] };
+    }
+    if ((soCalcular && soCalcular.turma) || aba === "turma" || aba === "aula") await Promise.all([...new Set(prog.map(p => p.aid))].filter(x => x && aidsBim.has(x) && !P.conteudo[x]).map(x => P.carregarApostila(x).catch(() => null)));   // os títulos das tarefas
+    if (soResumo && soCalcular.turma) return contasDaTurma();
     function contasDaAula(d) {
       const nm = a => a.nome.split(" ").slice(0, 2).join(" "), hm = ms => new Date(ms).toTimeString().slice(0, 5).replace(":", "h"), au = aulas[d] || {}, dc = diasComChamada().filter(x => x <= d);
       const G = { P: [], F: [], J: [] }; alunos.forEach(a => { const p = pres(d, a.id); if (p.v) G[p.v].push({ a, p }); });
@@ -3772,7 +3811,7 @@
         const ds = prog.filter(p => p.alunoId === a.id && p.mid && p.mid !== "rc" && p.dias && p.dias[d]), av = []; let n = 0, dicas = 0, chutes = 0;
         if (carimbo(d, a.id).v) bas++; if (extra(d, a.id).v) desafio++;
         ds.forEach(p => { let atv = {}; try { atv = typeof p.atv === "string" ? JSON.parse(p.atv) : p.atv || {}; } catch (e) {}
-          Object.entries(atv).forEach(([id, st]) => { if (!st || !st.quando || diaDe(st.quando) !== d || !/^(certo|ajuda)$/.test(st.status || "")) return; if (/-lab$|-hz-/.test(id)) return;
+          Object.entries(atv).forEach(([id, st]) => { if (!st || !st.quando || diaDe(st.quando) !== d || !/^(certo|ajuda)$/.test(st.status || "")) return; if (!valeConta(id)) return;
             n++; resp++; chutes += st.chutes || 0; if (st.dicas || st.viuResolucao) dicas++;
             const ok = st.status === "certo" && !(st.tentativas || 0) && !(st.dicas || 0); if (ok) de1++; const k = p.aid + "|" + p.mid + "|" + id, T1 = porT[k] = porT[k] || { n: 0, e: 0 }; T1.n++; if ((st.tentativas || 0) > 0 || st.status === "ajuda") T1.e++; }); });
         const p0 = ds.sort((x, y) => (y.dias[d] || 0) - (x.dias[d] || 0))[0], entrou = Math.min(...prog.filter(p => p.alunoId === a.id && p.tipo === "entrada").map(p => Math.min(...Object.keys((p.entradas || {})[d] || {}).map(Number), (p.dias || {})[d] || Infinity)), Infinity);
@@ -3786,8 +3825,7 @@
         if (!foraDoDia && isFinite(entrou) && entrou > ini + 15 * 60000 && entrou < ini + 3 * 3600000) av.push(`chegou às ${hm(entrou)}`);
         const sd = (au.saidas || {})[a.id]; if (sd) av.push(`saiu da aula às ${hm(sd.em)}${sd.motivo === "comportamento" ? " (por comportamento)" : sd.motivo === "embora" ? " (foi embora)" : ""}`);
         if (av.length) at.push({ a, av }); });
-      const err = Object.entries(porT).filter(([, x]) => x.n >= 3 && x.e >= 2 && x.e / x.n >= .3).sort((x, y) => y[1].e / y[1].n - x[1].e / x[1].n || y[1].n - x[1].n).slice(0, 5).map(([k, x]) => { const [aid, mid, id] = k.split("|"); let tt = id;
-        try { P.montarMissao(aid, mid).pages.forEach(pg => (pg.atividades || []).forEach(y => { if (y.id === id) tt = P.util.semTags(y.titulo || id).replace(/\s+/g, " "); })); } catch (e) {} return { t: tt, n: x.n, e: x.e }; });
+      const err = Object.entries(porT).filter(([, x]) => x.n >= 3 && x.e >= 2 && x.e / x.n >= .3).sort((x, y) => y[1].e / y[1].n - x[1].e / x[1].n || y[1].n - x[1].n).slice(0, 5).map(([k, x]) => ({ t: tituloTar(...k.split("|")), n: x.n, e: x.e }));
       const md = midDoDia(d), pd = aqui.length && prog.find(p => p.mid === md && p.dias && p.dias[d] && aidsSerie.has(p.aid)), aid = (au.missaoHoje && au.missaoHoje.aid) || (pd && pd.aid) || (base && base.id), C = P.conteudo[aid], m = C && C.missoes.find(x => x.id === md);
       const semP = x => P.util.semTags(String(x || "")).replace(/\s+/g, " ").trim(), bncc = m && (m.bncc || ((P.bncc || {})[aid] || {})[md]);
       return { d, au, nm, G, aqui, fora, at, err, bas, desafio, pct: resp ? Math.round(de1 / resp * 100) : null, tot: aqui.length + G.F.length + G.J.filter(x => !emCasa.has(x.a.id)).length + fora.length, faltas, titulo: encCompleto(d) || (m ? m.titulo : "Aula"), objetivo: m ? semP(m.objetivo) : "", bncc: semP(Array.isArray(bncc) ? bncc.join("; ") : bncc),
@@ -3821,15 +3859,35 @@
           <section class="ra-b ra-r"><h3>📝 O que aconteceu na aula</h3><textarea id="ra-reg" class="pp-area rel-tela" rows="3" placeholder="Escreva se quiser. Ex.: internet lenta no começo; o computador 7 travou.">${esc(R.au.registro || "")}</textarea><p class="ra-reg-txt">${esc(R.au.registro || "—").replace(/\n/g, "<br>")}</p><button type="button" class="btn btn-peq rel-tela" id="ra-salvar">💾 Salvar</button>${(L => L.length ? `<p class="ra-mini"><b>Suas observações sobre alunos:</b></p>${li(L, a => `<li><b>${esc(a.nome)}</b>: ${esc(R.au.obsAlunos[a.id])}</li>`)}` : "")(alunos.filter(a => ((R.au.obsAlunos || {})[a.id] || "").trim()))}</section></article>
         <p class="ajuda rel-tela">As presenças e os vistos são os mesmos da ✅ Chamada: corrigiu lá, muda aqui. Se o aluno refaz uma tarefa em outro dia, vale a última vez, e ela sai das contas desta aula.</p>`;
     }
+    function imprimirRel(doc, titulo) {   // 🖨️ os dois relatórios (aula e turma)
+      document.getElementById("rel-print")?.remove(); const bx = document.createElement("div"); bx.id = "rel-print"; bx.appendChild(doc.cloneNode(true)); document.body.appendChild(bx);
+      const tt = document.title, t0 = Date.now(); let feito = false; document.title = titulo; document.body.classList.add("rel-imprimindo");
+      const fim = () => { if (feito) return; if (Date.now() - t0 < 4000) { setTimeout(fim, 4000); return; } feito = true; document.body.classList.remove("rel-imprimindo"); document.title = tt; bx.remove(); removeEventListener("afterprint", fim); };
+      addEventListener("afterprint", fim); try { window.print(); } catch (e) {} setTimeout(fim, 60000);
+    }
     function ligarAula() {
       const q = x => corpo.querySelector(x), ir = d => { if (!d) return; dia = d; try { sessionStorage.setItem("painel:diario:" + t.id, dia); } catch (e) {} render(); };
       if (!q("#ra-dia")) return; q("#ra-dia").onchange = e => ir(e.target.value); corpo.querySelectorAll("[data-ra]").forEach(b => b.onclick = () => ir(b.dataset.ra));
       q("#ra-salvar").onclick = async () => { await salvarAula({ registro: q("#ra-reg").value }); toast("Registro salvo."); render(); };
       q("#ra-sige").onclick = async () => { const tx = textoSige(contasDaAula(dia)); try { await navigator.clipboard.writeText(tx); } catch (e) { const a = document.createElement("textarea"); a.value = tx; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } toast("📋 Copiado. Agora é só colar no SIGE."); };
-      q("#ra-pdf").onclick = () => { document.getElementById("rel-print")?.remove(); const bx = document.createElement("div"); bx.id = "rel-print"; bx.appendChild(q(".ra-doc").cloneNode(true)); document.body.appendChild(bx);
-        const tt = document.title, t0 = Date.now(); let feito = false; document.title = `Aula ${nomeTurma(t.id)} ${dataBR(dia).replace(/\//g, "-")}`; document.body.classList.add("rel-imprimindo");
-        const fim = () => { if (feito) return; if (Date.now() - t0 < 4000) { setTimeout(fim, 4000); return; } feito = true; document.body.classList.remove("rel-imprimindo"); document.title = tt; bx.remove(); removeEventListener("afterprint", fim); };
-        addEventListener("afterprint", fim); try { window.print(); } catch (e) {} setTimeout(fim, 60000); };
+      q("#ra-pdf").onclick = () => imprimirRel(q(".ra-doc"), `Aula ${nomeTurma(t.id)} ${dataBR(dia).replace(/\//g, "-")}`);
+    }
+    /* 📊 Relatório da turma: o bimestre em uso ou outro do mesmo ano (mesmos dados já lidos, sem ler de novo) */
+    let RT = null, rtNomes = false; const hojePid = P.periodoAtual();
+    const rtPers = () => { const ano = (P.periodoInfo(hojePid).inicio || "").slice(0, 4); return (cat().periodos || []).filter(x => x.id === hojePid || ((x.inicio || "").slice(0, 4) === ano && x.inicio <= hoje)).slice().reverse(); };
+    const rtOp = () => ({ turma: nomeTurma(t.id), periodos: rtPers(), esconder: rtNomes, palavra: RT.rasc != null ? RT.rasc : (T.palavraPor || {})[RT.pid] || "" });
+    function vTurma() { if (!RT || RT.pid === hojePid) { const rasc = RT && RT.rasc; RT = contasDaTurma(); if (rasc != null) RT.rasc = rasc; } return P.relTurma.html(RT, rtOp()); }
+    function ligarTurma() {
+      const q = x => corpo.querySelector(x), ta = q("#rt-pal");
+      q("#rt-per").onchange = async e => { const pid = e.target.value; if (RT.rasc != null && RT.rasc !== ((T.palavraPor || {})[RT.pid] || "") && !await P.confirmar("A sua palavra sobre a turma ainda não foi salva. Trocar de bimestre mesmo assim?")) { e.target.value = RT.pid; return; }
+        if (pid === hojePid) { RT = null; render(); return; }
+        e.target.disabled = true; P._periodoForca = pid; try { RT = await telaDiario(u, t.id, null, { resumo: true, turma: true, lido: [tSnap, aulasSnap, alunosTodos, progTodos, provasSnap] }); } catch (err) { toast("Não consegui somar este bimestre: " + (err.message || err)); } finally { P._periodoForca = null; } render(); };
+      q("#rt-nomes").onclick = () => { rtNomes = !rtNomes; render(); toast(rtNomes ? "🙈 Nomes escondidos na tela, no PDF e no texto copiado." : "👀 Nomes de volta."); };
+      q("#rt-copiar").onclick = async () => { const tx = P.relTurma.texto(RT, rtOp()); try { await navigator.clipboard.writeText(tx); } catch (e) { const a = document.createElement("textarea"); a.value = tx; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } toast("📋 Relatório copiado."); };
+      if (!ta) { q("#rt-pdf").disabled = q("#rt-copiar").disabled = true; return; }
+      ta.oninput = () => { RT.rasc = ta.value; q(".rt-p .ra-reg-txt").innerHTML = esc(ta.value).replace(/\n/g, "<br>"); q(".rt-p").classList.toggle("rel-tela", !ta.value.trim()); };
+      q("#rt-salvar").onclick = async () => { const v = ta.value.trim(); T.palavraPor = Object.assign({}, T.palavraPor, { [RT.pid]: v }); await salvarTurma({ palavraPor: { [RT.pid]: v } }); RT.rasc = null; toast("Sua palavra foi salva neste bimestre."); };
+      q("#rt-pdf").onclick = () => imprimirRel(q(".ra-doc"), `Turma ${nomeTurma(t.id)} ${RT.bim}`);
     }
     function vFrequencia() {
       const ds = diasComChamada();
@@ -3877,9 +3935,9 @@
         ${lidos.length ? `<details class="pp-recado-hist"><summary>📜 Histórico: já lidos (${lidos.length})</summary><ul class="pp-lb">${lidos.map(li).join("")}</ul></details>` : ""}</div>`;
     }
     function render() {
-      corpo.innerHTML = ({ chamada: vChamada, aula: vAula, frequencia: vFrequencia, boletim: vBoletim, registro: vRegistro, lembretes: vLembretes })[aba]();
+      corpo.innerHTML = ({ chamada: vChamada, aula: vAula, turma: vTurma, frequencia: vFrequencia, boletim: vBoletim, registro: vRegistro, lembretes: vLembretes })[aba]();
       const q = s => corpo.querySelector(s);
-      if (aba === "aula") ligarAula();
+      if (aba === "aula") ligarAula(); if (aba === "turma") ligarTurma();
       corpo.querySelectorAll("[data-rela]").forEach(b => b.onclick = () => { try { sessionStorage.setItem("painel:diario:" + t.id, b.dataset.rela); } catch (e) {} location.hash = `#/painel/diario/${t.id}/aula`; });
       if (aba === "chamada") {
         q("#dd").onchange = e => { dia = e.target.value || hoje; try { sessionStorage.setItem("painel:diario:" + t.id, dia); } catch (x) {} render(); };
@@ -4637,6 +4695,7 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261225-relturma", ic: "📊", titulo: "Relatório da turma no bimestre", texto: "Em 📒 Diário › 📊 Relatório da turma: presença, notas, assuntos mais difíceis, quem precisa de atenção e destaques, tudo pronto sozinho. 🙈 Esconder nomes serve para mostrar a alguém sem expor os alunos. Tem PDF e 📋 Copiar." },
     { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
     { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No 📒 Diário da turma dele fica escrito por extenso: quem faltou, em qual turma fez a aula, o que fez e como conta (na Chamada, no Registro e num quadro na Frequência). O aluno recebe um aviso explicando." },
     { id: "nov-20261225-relaula", ic: "📄", titulo: "Relatório da aula automático", texto: "Em 📒 Diário › 📄 Relatório da aula: uma página por aula com quem veio, quem faltou, quem precisa de atenção e onde a turma mais errou. Tem PDF e 📋 Copiar para o SIGE. O quadro azul de status agora fica numa linha só no Diário (▾ abre)." },

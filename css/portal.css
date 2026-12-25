@@ -1945,6 +1945,7 @@ button.tb-av:hover .avatar-svg, button.tb-av:focus-visible .avatar-svg { transfo
   @page { size: A4; margin: 12mm; }
   body.rel-imprimindo > *:not(#rel-print) { display: none !important; }
   body.rel-imprimindo #rel-print { display: block; }
+  html:has(body.rel-imprimindo), body.rel-imprimindo, html.vn body.rel-imprimindo:not(.modo-placar) { background: #fff !important; }
   #rel-print .rel-doc { box-shadow: none; margin: 0; padding: 0; max-width: none; }
   #rel-print .rel-tela { display: none !important; }
   #rel-print .rel-obs .rel-obs-txt { display: block; }
@@ -4375,6 +4376,11 @@ dialog.aviso-lido h2{margin:0 0 14px;font-size:1.5rem}
 .ra-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:760px){.ra-g{grid-template-columns:1fr}}.ra-doc .ra-b{border:1.5px solid #dde5f1;border-radius:16px;padding:14px 18px;break-inside:avoid}.ra-doc .ra-b h3{margin:0 0 8px;font-size:1.12rem}.ra-b ul{margin:0;padding-left:20px;line-height:1.6}
 .ra-doc .ra-f h3{color:#b91c1c}.ra-a{background:#fffbeb;border-color:#fcd34d!important}.ra-v{background:#f7f4ff;border-color:#c4b5fd!important}.ra-r{background:#f0fdf4;border-color:#86efac!important;margin-top:14px}
 .ra-nada{margin:0;color:#52607a}.ra-mini{margin:10px 0 0}.ra-doc .ra-reg-txt{display:none;margin:0}.ra-r .btn{margin-top:8px}
+/* 📊 Relatório da turma (js/relturma.js) */
+.rt-w{grid-column:1/-1}.rt-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.rt-m{margin:8px 0 0;color:#52607a;font-size:.95rem}.rt-2 .rt-m:first-child{margin:0 0 6px}.rt-e{background:#f0fdf4;border-color:#86efac!important}.rt-p{margin-top:14px}.rt-p .btn{margin-top:8px}
+.rt-cols{display:flex;gap:6px;align-items:flex-end;margin-top:10px;overflow-x:auto}.rt-cols>div{flex:1 0 44px;text-align:center;line-height:1.2}.rt-cols i{display:block;width:min(30px,70%);margin:3px auto 0;background:#2563eb;border-radius:4px 4px 0 0}.rt-cols span{display:block;border-top:1.5px solid #cbd5e1;padding-top:6px;font-size:.88rem}.rt-cols small{display:block;color:#52607a;overflow-wrap:anywhere}
+.rt-h{display:grid;grid-template-columns:112px 1fr 44px;gap:10px;align-items:center;margin:9px 0;line-height:1.25;font-size:.96rem}.rt-h p{margin:0}.rt-h i{display:block;height:18px;min-width:3px;background:#2563eb;border-radius:0 4px 4px 0}.rt-ass .rt-h{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}
+@media (max-width:760px){.rt-2{grid-template-columns:1fr;gap:14px}}#rel-print .rt-2{grid-template-columns:1fr 1fr;gap:18px}#rel-print .rt-doc .ra-b{padding:10px 14px}#rel-print .rt-doc .ra-frase{font-size:1.05rem}
 #rel-print .ra-doc .ra-reg-txt{display:block}#rel-print .ra-g{grid-template-columns:1fr 1fr}#rel-print .ra-n{grid-template-columns:repeat(5,1fr)}
 
 /* 🏛️ SIGE (25/12/2026): js/sige.js */
