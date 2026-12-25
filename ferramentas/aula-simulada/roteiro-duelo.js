@@ -114,9 +114,11 @@ const P2 = process.env.DUELO_PARTE === "2";
   // 6) empate: joga de novo
   await cena(b, 2, { liga: true, jogo: "ppt", tempo: 15 }, async (prof, al) => {
     await prof.locator(".rl-girar").click(); await prof.waitForTimeout(10000);
-    const J = await jogadores(al, 2); await escolher(J[0], "papel"); await escolher(J[1], "papel"); await prof.waitForTimeout(3500);
-    C.empate_msg = /empate/i.test(await prof.locator(".du-palco").innerText()); await sh(prof, "14-empate");
-    await prof.waitForTimeout(3500); C.empate_rodada2 = /rodada 2/.test(await prof.locator(".du-palco").innerText());
+    const J = await jogadores(al, 2); await escolher(J[0], "papel"); await escolher(J[1], "papel");
+    // espera o texto aparecer (com o computador cheio, um instante fixo passava antes ou depois da mensagem)
+    const aparece = (re, ms) => prof.waitForFunction(r => new RegExp(r, "i").test((document.querySelector(".du-palco") || {}).innerText || ""), re, { timeout: ms, polling: 100 }).then(() => true, () => false);
+    C.empate_msg = await aparece("empate", 15000); await sh(prof, "14-empate");
+    C.empate_rodada2 = await aparece("rodada 2", 15000); await prof.waitForTimeout(1500);
     const J2 = await jogadores(al, 2); C.empate_botoesDeNovo = J2.length === 2;
     await escolher(J2[0], "tesoura"); await escolher(J2[1], "papel"); await ateFim(prof);
     C.empate_vence = (await prof.locator(".rl-nome h1").innerText().catch(() => "")) === J2[0].aluno.nome;
