@@ -220,6 +220,8 @@
           ${provas.length ? `<div><b>${provas.map(x => x.nota.toFixed(1).replace(".", ",")).join(" / ")}</b><span>nota da prova no portal (de 0 a 5; se houver duas, a 2ª é a recuperação)</span></div>` : ""}
         </div>${tfAll.length ? `<div class="rel-barra" title="Tarefas: acertou sozinho × com dica"><i style="width:${Math.round(sozinho / tfAll.length * 100)}%"></i></div><p class="rel-leg">Verde: tarefas que acertou sozinho · cinza: com dica ou resolução</p>` : ""}</section>
         <section><h3>🗓️ Aula por aula</h3>${semReg ? `<p class="rel-leg">${semReg} dia(s) de aula da turma sem nenhum registro (sem chamada no diário e sem entrada no portal) não aparecem aqui.</p>` : ""}${R.length ? R.map(blocoDia).join("") : "<p>Nenhuma aula neste período.</p>"}</section>
+        ${(() => { const L = Object.values((prog.find(p => p.tipo === "avisos") || {}).lidos || {}).filter(x => x && x.em && x.t && dia(x.em).startsWith(ano)).sort((x, y) => x.em - y.em);   // 📣 25/12/2026: quais avisos ele leu e confirmou
+          return L.length ? `<section><h3>📣 Avisos que o aluno leu e confirmou</h3><ul>${L.map(x => `<li>${dataBR(dia(x.em))}, às ${hhmm(x.em)}: ${esc(x.t)}</li>`).join("")}</ul></section>` : ""; })()}
         <p class="rel-nota">* Tempo marcado com asterisco: a hora em que a tarefa começou passou a ser registrada em 18/11/2026; antes disso, o tempo é contado desde a tarefa anterior (ou desde a entrada no portal).<br>
           “Começou” é a hora em que a tarefa apareceu para o aluno pela primeira vez. Presença: vale a chamada do professor; sem ela, conta como presente quem entrou no portal.</p>
         <footer class="rel-ass"><div class="rel-linha"></div><p>Prof. Welington Laignier<br>Professor de Informática</p></footer>

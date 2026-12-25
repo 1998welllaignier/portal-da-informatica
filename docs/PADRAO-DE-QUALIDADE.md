@@ -104,6 +104,10 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 > **Atualização (23/12/2026, professor): tudo é feito pelo portal.** A tarefa “sair do portal e fazer no computador” (tipo `pc`) é de antes dos simuladores e está **aposentada**: não crie tarefa desse tipo. O que faltar (até editor de vídeo) vira simulador no portal.
 
 
+## 📣 REGRA: estilo oficial dos avisos (25/12/2026, aprovado pelo professor: "Ficou ótimo… o aviso no centro e tudo ao redor borrado. Perfeito… gostei desse estilo")
+- Aviso importante = **cartão branco no centro da tela, com tudo em volta borrado e escurecido**, faixa laranja no alto, título “📣 Aviso importante”, cada assunto num quadrinho creme com ícone grande, título em negrito e 1 a 3 frases curtas, e um botão verde largo **✅ Li e entendi**.
+- Já vem pronto: `P.avisoLido` / `P.avisoLidoAluno` (js/portal.js) e `dialog.aviso-lido` (css/portal.css). Não criar outro desenho de aviso. Quando avisar, uma vez só e sem trava: ver a regra 📣 no AGENTS.md.
+
 ## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
 - Pode haver mais de um botão, em lugares diferentes, para a mesma função. **Desde que todos mostrem, claramente e do mesmo jeito, se ela está ligada ou desligada.** Nunca um lugar diz "ligado" e outro diz "desligado".
 - O estado vem de **um só registro** (fonte única da verdade). Todos os botões leem esse registro.

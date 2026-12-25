@@ -372,7 +372,7 @@
       const sexo = await garantirUm(i, x.alunoId, (x.nome || "").split(" ")[0], x.turma || P.sess.get().turma);   // 👦👧 obrigatório, uma vez só
       if (sexo && anterior && anterior.tipo !== sexo) anterior = Object.assign({}, anterior, { tipo: sexo });
       // 🔒 já entrou hoje: o avatar não muda durante a aula
-      if (anterior && usadoEm === hoje) { usados.push(norm(anterior)); P.toast && P.toast(`🔒 ${(x.nome || "").split(" ")[0]}, você já montou o avatar hoje: ele não muda durante a aula.`); continue; }
+      if (anterior && usadoEm === hoje) { usados.push(norm(anterior)); if (P.avisoLidoAluno) await P.avisoLidoAluno([{ id: "avatar-dia-" + hoje, ic: "🔒", titulo: "Você já montou o avatar hoje", texto: `${(x.nome || "").split(" ")[0]}, o avatar fica assim até o fim do dia. Na próxima aula você pode mudar.` }], P.sess.get()); continue; }
       const pn = y => (y.nome || "").split(" ")[0], du = infos.length > 1;
       if (du && i > 0) P.toast && P.toast(`👥 Agora é a vez de ${pn(x)} montar o avatar!`);
       const r = await editor(mount, { nome: pn(x), anterior, sexo, segundos: du ? Math.round(segundos / 2) : segundos,  /* 4 minutos: sozinho, tudo; dupla, 2 para cada um */ dupla: du ? { vez: i + 1, outro: pn(infos[1 - i]) } : null });

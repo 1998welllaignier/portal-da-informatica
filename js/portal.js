@@ -685,11 +685,11 @@
       if (nova) {
         let ja = false; try { ja = !!sessionStorage.getItem(k); sessionStorage.setItem(k, "1"); } catch (e) {}
         if (ja || /^#\/(prova|painel)/.test(location.hash)) return;
-        toast(`🎒 Você entrou na aula do ${(turma(nova) || {}).nome || nova}! Agora você participa junto com a turma.`);
+        P.avisoLidoAluno([{ id: "agregado-" + dia + "-" + nova, ic: "🎒", titulo: `Hoje você está na aula do ${(turma(nova) || {}).nome || nova}`, texto: "Faça a missão junto com a turma. Vale pontos e pódio. Quando a aula acabar, você volta para as suas missões." }], s);
         if (P.espera && await P.espera.ativaPara(s).catch(() => null)) { location.replace("#/espera"); return; }
         const h = r.h; if (h && h.aid && h.mid && !location.hash.startsWith(`#/missao/${h.aid}/${h.mid}`)) location.replace(`#/missao/${h.aid}/${h.mid}`);
       } else if (antes) {
-        toast("🏁 A aula acabou. Você voltou para as suas missões.");
+        P.avisoLidoAluno([{ id: "agregado-fim-" + dia + "-" + antes, ic: "🏁", titulo: `A aula do ${(turma(antes) || {}).nome || antes} acabou`, texto: "Você voltou para as suas missões. O que você fez na aula ficou salvo." }], s);
         if (!/^#\/(jogos|prova)/.test(location.hash)) location.replace("#/apostilas");
       }
     } finally { agRodando = false; }
@@ -703,6 +703,9 @@
      Chamado na entrada e na conferência de 30 s (o professor pode incluir quem já estava no portal). */
   async function avisoVisita(s) {
     try { if (!s || !s.nuvem || P.agEh(s) || !P.trava || !P.trava.lib) return; const hj = P.nuvem.hoje(), lib = await P.trava.lib(s) || {};
+      // 🔓 liberação só para ele, com prazo
+      const ate = Math.min(...(s.alunoIds || []).map(x => (lib.alunos || {})[x] || 0)); if (ate > P.relogio.agora() && isFinite(ate)) { const q = new Date(ate), so = (lib.alunosMissao || {})[s.alunoIds[0]];
+        await P.avisoLidoAluno([{ id: "liberado-" + ate, ic: "🔓", titulo: "O professor liberou tarefas para você", texto: `Você pode fazer ${so ? "a missão que ele escolheu" : "as tarefas"} até ${q.toLocaleDateString("pt-BR").slice(0, 5)}, às ${String(q.getHours()).padStart(2, "0")}h${String(q.getMinutes()).padStart(2, "0")}, mesmo fora da hora da aula.` }], s); }
       const id = (s.alunoIds || []).find(x => (lib.outraDia || {})[x] === hj && (lib.outra || {})[x] && lib.outra[x] !== s.turma); if (!id) return;
       const tV = lib.outra[id], nt = x => (P.turma(x) || {}).nome || x;
       await P.avisoLidoAluno([{ id: "visita-" + hj + "-" + tV, ic: "🎟️", titulo: `Hoje você está na aula do ${nt(tV)}`,
@@ -954,7 +957,8 @@
         const ap = apostila(a1) || {}, alvo = v ? trilhaDe(ap.base || a1) : (ap.trilha && ap.base ? ap.base : null);
         if (alvo && alvo !== a1) location.replace("#/" + r + "/" + alvo + (a2 ? "/" + a2 : "") + (r === "missao" && a3 ? "/" + a3 : ""));
       }
-      toast(v ? "👣 O professor passou você para a Trilha Passo a Passo: a mesma missão, um passo de cada vez." : "📘 O professor voltou você para a apostila da turma.");
+      P.avisoLidoAluno([v ? { id: "trilha-sim-" + P.nuvem.hoje(), ic: "👣", titulo: "Agora você faz a Trilha Passo a Passo", texto: "É a mesma missão da turma, um passo de cada vez. O que você já fez continua valendo." }
+        : { id: "trilha-nao-" + P.nuvem.hoje(), ic: "📘", titulo: "Agora você faz a apostila da turma", texto: "O professor voltou você para a apostila da turma. O que você já fez continua valendo." }], sess.get());
     }, () => {}); } catch (e) {}
   }
   function ouvirRei(s) {
@@ -998,12 +1002,14 @@
   P.telaCheia = { esta: emTelaCheia, pedir: pedirTelaCheia };
   function checarTela() {
     const s = sess.get(), deve = !P.foraDoPortal && !(P.saidaFim && P.saidaFim === location.hash) && telaOn && !tcCasa && s && s.nuvem && !/^#\/painel/.test(location.hash) && !emTelaCheia() && !(P.sala && P.sala.ativa());   // 📡 a transmissão ao vivo tem o próprio bloqueio
-    if (!deve) { if (telaDlg && telaDlg.open) telaDlg.close(); return; }
+    if (!deve) { if (telaDlg && telaDlg.open) telaDlg.close();
+      if (telaOn && !tcCasa && s && s.nuvem && emTelaCheia() && !telaAvisou) { telaAvisou = true; P.avisoLidoAluno([{ id: "tela-cheia-1", ic: "🖥️", titulo: "Hoje a aula é em tela cheia", texto: "Fique na tela cheia até o fim da aula. Se você sair, a apostila para até você voltar, e o professor fica sabendo de cada saída." }], s); }
+      return; }
     if (!telaDlg) {
       telaDlg = h(`<dialog class="tela-cheia-dlg" aria-labelledby="tc-h"><div class="tc-ic">🖥️</div><h2 id="tc-h">Aula em TELA CHEIA</h2>
         <p>O professor pediu: durante a aula, o portal funciona só em <b>tela cheia</b>.</p>
         <button type="button" class="btn btn-grande btn-ok" id="tc-ok">⛶ Entrar em tela cheia</button>
-        <p class="ajuda">Se sair da tela cheia (tecla Esc), a apostila para de funcionar até você voltar.</p></dialog>`);
+        <p class="ajuda">Se sair da tela cheia (tecla Esc), a apostila para de funcionar até você voltar, <b>e o professor fica sabendo</b>.</p></dialog>`);
       telaDlg.addEventListener("cancel", e => e.preventDefault());
       telaDlg.querySelector("#tc-ok").insertAdjacentHTML("afterend", `<div class="tc-planob" hidden><p><b>😕 O navegador não deixou abrir pelo botão.</b> Faça assim:</p>
         <ol><li>Clique nos <b>⋮ três pontinhos</b> do Chrome, no canto de cima, à direita.</li><li>Na linha do <b>Zoom</b> ( − 100% + ), clique no <b>quadradinho ⛶</b> do lado.</li></ol>
@@ -1022,7 +1028,7 @@
     if (telaDlg.open && Date.now() - (+telaDlg.dataset.mexendo || 0) < 2500) return; // o aluno está clicando nela: não mexe agora
     if (!telaDlg.open || abertos[abertos.length - 1] !== telaDlg) { if (telaDlg.open) telaDlg.close(); document.body.appendChild(telaDlg); telaDlg.showModal(); }
   }
-  let telaEstava = null;
+  let telaEstava = null, telaAvisou = false;
   function contarSaida() {
     if (P.foraDoPortal) { telaEstava = false; return; }   // 🚪 saiu de propósito para uma tarefa no computador: não conta
     if (P.saidaFim && P.saidaFim === location.hash) { telaEstava = false; return; }   // 🏁 terminou a missão e saiu pelo botão do Resumo: não conta
@@ -1164,16 +1170,29 @@
         ${novos.map(x => `<div class="al-item"><span class="al-ic">${x.ic || "📣"}</span><div><b>${esc(x.titulo || "")}</b><p>${esc(x.texto || "").replace(/\n/g, "<br>")}</p></div></div>`).join("")}
         <button class="btn btn-ok btn-grande al-ok" value="ok">✅ Li e entendi</button></form>`;
       d.addEventListener("cancel", e => e.preventDefault());
-      d.addEventListener("close", () => { const ag = Date.now(); novos.forEach(x => { lidos[x.id] = ag; abertos.delete(k + x.id); }); try { localStorage.setItem(k, JSON.stringify(lidos)); } catch (e) {}
+      const erguer = () => { if (d.isConnected && d.open) { try { d.close(); d.showModal(); } catch (e) {} } };   // entrou na tela cheia com o aviso aberto: ele volta para a frente (o "close" que sobra é ignorado, porque d.open é true)
+      document.addEventListener("fullscreenchange", erguer);
+      d.addEventListener("close", () => { if (d.open) return; document.removeEventListener("fullscreenchange", erguer); const ag = Date.now(); try { Object.assign(lidos, JSON.parse(localStorage.getItem(k) || "{}")); } catch (e) {} novos.forEach(x => { lidos[x.id] = ag; abertos.delete(k + x.id); }); try { localStorage.setItem(k, JSON.stringify(lidos)); } catch (e) {}
         if (op.registrar) Promise.resolve().then(() => op.registrar(novos.map(x => x.id), ag)).catch(e => console.warn("aviso lido", e)); d.remove(); ok(true); });
       document.body.appendChild(d); try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
       setTimeout(() => { const b = d.querySelector(".al-ok"); if (b) b.focus(); }, 50);
     });
   };
-  // aluno: grava a confirmação no progresso dele (o professor vê quem leu)
-  P.avisoLidoAluno = (itens, s) => P.avisoLido(itens, { quem: ((s && s.alunoIds) || []).join("+") || "aluno", registrar: (ids, ag) => {
-    if (!s || !s.nuvem || !P.nuvem || !P.nuvem.pronto) return; const lid = {}; ids.forEach(i => { lid[i] = ag; });
-    return Promise.all((s.alunoIds || []).map((id, i) => P.nuvem.app(i).db.collection("progresso").doc(id + "_avisos").set({ alunoId: id, turma: s.turma, tipo: "avisos", lidos: lid }, { merge: true }))); } });
+  // aluno: grava a confirmação no progresso dele (o professor vê no 📄 Relatório do aluno). Os PCs da sala são de todos: por isso confere também
+  // o que ele já confirmou em outro computador (1 leitura por entrada, só quando há aviso novo neste navegador)
+  const LIDOS_SRV = {};
+  P.avisoLidoAluno = async (itens, s) => {
+    const nuvem = !!(s && s.nuvem && P.nuvem && P.nuvem.pronto && (s.alunoIds || []).length), quem = ((s && s.alunoIds) || []).join("+") || "aluno", k = quem + "|" + ((s && s.entrou) || "");
+    try { if (localStorage.getItem("portal:avisosLidos") === "0") return true; } catch (e) {}
+    let l = {}; try { l = JSON.parse(localStorage.getItem("portal:lidos:" + quem) || "{}"); } catch (e) {}
+    let novos = (itens || []).filter(x => x && x.id && !l[x.id]); if (!novos.length) return true;
+    const ref = i => P.nuvem.app(i).db.collection("progresso").doc(s.alunoIds[i] + "_avisos");
+    if (nuvem) { LIDOS_SRV[k] = LIDOS_SRV[k] || Promise.all(s.alunoIds.map((id, i) => ref(i).get().then(x => (x.exists && x.data().lidos) || {}).catch(() => ({}))));
+      const docs = await Promise.race([LIDOS_SRV[k], new Promise(r => setTimeout(() => r([]), 4000))]); if (docs.length) novos = novos.filter(x => !docs.every(d => d[x.id])); }
+    return P.avisoLido(novos, { quem, registrar: (ids, ag) => { if (!nuvem) return;
+      const lid = {}; novos.forEach(x => { if (ids.includes(x.id)) lid[x.id] = { em: ag, t: x.titulo || "" }; });
+      return Promise.all(s.alunoIds.map((id, i) => ref(i).set({ alunoId: id, turma: s.turma, tipo: "avisos", lidos: lid }, { merge: true }))); } });
+  };
   P.perguntar = (msg, valor, longo) => caixa(msg, { botoes: [["ok", "OK", "btn-ok"], ["nao", "Cancelar"]], campo: longo ? "longo" : "curto", valor });
   // 🔘 escolha com botões grandes (26/11/2026, Agregados: escolher a série): devolve o valor escolhido ou null
   P.escolher = (msg, ops) => new Promise(res => {
@@ -1428,6 +1447,7 @@
         //    avatar sem pressa, espiar a missão) até o professor dar a 🏁 largada; o avatar de 4 minutos fica para casa e outros dias
         // 📣 🎟️ 25/12/2026: hoje ele assiste à aula de outra turma → aviso lido e confirmado (vale presença e visto na turma dele)
         await avisoVisita(sess.get());
+        if (!P.agEh(sess.get())) await P.avisoLidoAluno([{ id: "regra-presenca-1", ic: "✅", titulo: "Sua presença é marcada aqui", texto: "Ela é marcada quando você entra com o SEU código. Se você faltar e depois fizer o 🟢 Básico da missão daquele dia, a falta vira justificada." }], sess.get()).catch(() => {});
         if (P.espera) { try { if (await P.espera.ativaPara(sess.get())) { location.hash = "#/espera"; return; } } catch (e) { console.warn("espera", e); } }
         // 🧍 monta o avatar (2 min); quem não salvar entra com o avatar que já tinha ou com o uniforme da escola
         // ⏱️ 25/12/2026 (varredura): quem chega com a aula já começada (depois da largada) tem 1 min e meio para o avatar, não 4 (o ✔ Pronto sai antes)
@@ -1535,6 +1555,8 @@
     barra(`<span>${esc(a.titulo)}</span>`);
     // 🏠🔓 reposição em casa (25/11/2026): 🔓 nas missões liberadas para fazer de casa e 🔒 nas que são feitas na aula
     let repo = null; if (P.trava && P.trava.repo) { try { repo = await P.trava.repo(s); } catch (e) { repo = null; } }
+    if (repo) { const nM = repo.mids.map(x => (((C.missoes || []).find(y => y.id === x) || {}).titulo || x).replace(/ –.*/, "")), q = new Date(repo.ate);
+      P.avisoLidoAluno([{ id: "repo-" + repo.mids.join("-") + "-" + repo.ate, ic: "🏠", titulo: "O professor liberou missões para você fazer de casa", texto: `${nM.join(", ")}, até ${q.toLocaleDateString("pt-BR").slice(0, 5)}. São até ${Math.round((cat().casaMinutos || 120) / 60)} horas por dia, e o vídeo da missão vem antes das tarefas.` }], s); }
     const hAG = P.agEh(s) && P.trava ? await P.trava.hoje(s).catch(() => null) : null, naAulaAG = !!(hAG && (hAG.aid === aid || hAG.aid === a.base));
     const ehAG = P.agEh(s) && !naAulaAG, abAG = ehAG ? await missaoAbertaAG(s, true) : null;   // 🎒 na aula de uma turma, sem a trava de uma por vez
     const card = mm => {
@@ -1693,7 +1715,7 @@
   async function telaJogos5() {
     const s = sess.get(); if (!s) return telaInicio();
     if (!P.jogosEspera) { location.replace("#/apostilas"); return; }   // 🎮 desde 25/11/2026 aberta para todas as séries (antes só o 5º ano), a pedido do professor
-    if (!jogosLiberadoPeloFim(s) && (await aulaAgora(s) || await salaForaFechada(s))) { location.replace("#/apostilas"); return; }   // 🔒 na hora da aula, só pelo fim da missão
+    if (!jogosLiberadoPeloFim(s) && (await aulaAgora(s) || await salaForaFechada(s))) { P.avisoLidoAluno([{ id: "jogos-basico-" + new Date().toLocaleDateString("sv-SE"), ic: "🎮", titulo: "A Sala de jogos ainda está fechada", texto: "Ela abre para você quando terminar o 🟢 Básico da missão: o botão aparece no “Resumo do que fiz”." }], s); location.replace("#/apostilas"); return; }   // 🔒 na hora da aula, só pelo fim da missão
     barra(`<span>🎮 Sala de jogos</span>`);
     const ids = s.alunoIds || [], nuvem = !!(s.nuvem && P.nuvem && P.nuvem.pronto);
     const refs = nuvem ? ids.map((id, i) => P.nuvem.app(i).db.collection("progresso").doc(id + "_espera")) : [];
@@ -1898,6 +1920,17 @@
         <p>${esc(v.sub || "Um vídeo curtinho para saber mais sobre o assunto da missão.")} Use fone ou o som do celular.</p>
         <div class="casa-player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1" title="${esc(v.nome || "Curiosidade")}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe></div></details>`)));
     } catch (e) { console.warn(e); }
+    // 📣 regras que ele precisa saber (uma vez na vida, num cartão só) e, perto do fim, que as tarefas fecham sozinhas (uma vez por aula)
+    if (s.nuvem && !s.prof && travaPre.aberta && mid !== "rc") {
+      const lim = Math.round(limiarDominio(!!a.trilha) * 100);
+      P.avisoLidoAluno([{ id: "regra-pontos-1", ic: "🎯", titulo: "Como você ganha pontos", texto: "Acertou de primeira: pontos inteiros. Na 2ª tentativa: metade. Da 3ª em diante você aprende, mas não ganha pontos. Pedir dica ou ver a resolução também diminui os pontos." },
+        a.modelo === "espiral" ? { id: "regra-visto-" + lim, ic: "✔", titulo: "Como você ganha o visto (vale nota)", texto: `Acerte pelo menos ${lim}% do 🟢 Básico. Errou? Toque em ↺ Refazer: vale a sua melhor tentativa.` } : null,
+        P.agEh(s) ? null : { id: "regra-placar-1", ic: "🏆", titulo: "O placar da aula conta só o de hoje", texto: "No placar vale o que você faz na aula de hoje. O que você fez em outros dias continua na sua barra ⚡." }].filter(Boolean), s);
+      if (travaPre.fim) { const hF = location.hash, hm = x => { const q = new Date(x); return String(q.getHours()).padStart(2, "0") + "h" + String(q.getMinutes()).padStart(2, "0"); };
+        const vf = () => { if (location.hash !== hF || !document.body.contains(corpo)) return clearInterval(ivF); const ag = P.relogio.agora(); if (ag < travaPre.fimAula - 600000 || ag > travaPre.fim) return;
+          clearInterval(ivF); P.avisoLidoAluno([{ id: "fim-aula-" + P.nuvem.hoje(), ic: "⏰", titulo: `A aula termina às ${hm(travaPre.fimAula)}`, texto: `Se o professor não encerrar antes, as tarefas fecham sozinhas às ${hm(travaPre.fim)}. O que você já fez está salvo.` }], s); };
+        const ivF = setInterval(vf, 15000); vf(); }
+    }
     // ⏳ esperando o professor iniciar a aula: confere a cada 20 s e abre sozinho, sem o aluno recarregar
     if (!trava.aberta && (trava.aguardando || trava.espera) && P.trava) {
       const hashAgora = location.hash;

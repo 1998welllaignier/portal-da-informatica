@@ -250,6 +250,9 @@
     });
     // relógio: conta até o horário-limite da turma (+ tempo extra que o professor der); quando zera, envia sozinho
     let enviando = false, ivRel = null, extraMin = 0, pausado = false; const avisos = {};
+    // 📣 25/12/2026: as regras da prova antes da 1ª questão, lidas e confirmadas (uma vez por prova)
+    if (P.avisoLidoAluno) P.avisoLidoAluno([{ id: "prova-" + aid + "-" + e.tentativa, ic: "📝", titulo: "Antes de começar a prova", texto: [e.ate ? `A prova é enviada sozinha às ${new Date(e.ate).toTimeString().slice(0, 5).replace(":", "h")}.` : "", "Você só pode enviar uma vez. Questão em branco conta como errada.",
+      "Leia com calma: responder rápido demais pausa a prova por 15 segundos.", "Fique na tela cheia: cada saída fica registrada para o professor."].filter(Boolean).join("\n") }], s);
     const hm = ms => new Date(ms).toTimeString().slice(0, 5);
     const limite = () => e.ate ? e.ate + extraMin * 60000 : null;
     const tic = () => {

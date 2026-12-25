@@ -227,7 +227,7 @@
       if (!rt.aberta) return rt.espera ? { aberta: false, espera: true, hoje: h } : rt;
       if (modoAula) {
         if (!rt.liberada && h.travar && h.mid && mid && mid !== h.mid) return { aberta: false, hoje: h };
-        return { aberta: true };
+        return rt.fim ? { aberta: true, fim: rt.fim, fimAula: rt.fim - tol() } : { aberta: true };   // fim: para o aviso "as tarefas fecham sozinhas às…" (25/12/2026)
       }
       if (h && h.travar && mid && mid !== h.mid) return { aberta: false, hoje: h };     // 📌 só a missão de hoje
       return { aberta: true }; // 🔒 trava de horário eliminada em 14/11/2026 (substituída pelo ▶️ Iniciar a aula); o código abaixo fica só de histórico

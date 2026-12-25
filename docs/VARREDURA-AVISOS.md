@@ -6,7 +6,8 @@ Levantamento feito no código em 25/12/2026 (💻 Claude Code). "Aviso hoje": ne
 ## ✅ Conserto feito em 25/12/2026
 - O aviso 🎟️ do visitante só aparece na visita de um dia (`config/liberar_<turma>.outraDia`), não para quem frequenta outra turma sempre (🏫); e chega também a quem já estava no portal.
 
-## 🔟 As 10 maiores lacunas (fazer nesta ordem)
+## ✅ FEITAS em 25/12/2026 (20261225d): as 10 maiores lacunas
+Teste: `roteiro-avisos-regras.js` e `-2.js`. O professor vê o que cada aluno confirmou no 📄 Relatório do aluno.
 1. **Tarefas fecham sozinhas** no fim do horário + 15 min (sem 🏁 Finalizar). Aluno, 10 min antes: "⏰ A aula termina às HH:MM. Depois disso as tarefas fecham sozinhas. O que você fez fica salvo." Professor (NOVIDADES): "Se não tocar em 🏁 Finalizar, as tarefas fecham sozinhas 15 min depois do fim do horário." (js/trava.js:167-172, js/ajustes.js:44)
 2. **Pontos por tentativa**: 1ª inteiro, 2ª metade, 3ª zero; dica −15%, resolução −20%. "🎯 Acertou de primeira: pontos inteiros. Na 2ª tentativa: metade. Pedir dica ou ver a resolução também diminui os pontos." (js/podio.js:424-428)
 3. **✔ Visto**: Básico precisa de 70% (Trilha 50%); vale a melhor tentativa. "✔ Para ganhar o visto, acerte pelo menos 70% do Básico. Errou? Use ↺ Refazer: vale a sua melhor tentativa." (js/portal.js:607-618)
@@ -18,7 +19,10 @@ Levantamento feito no código em 25/12/2026 (💻 Claude Code). "Aviso hoje": ne
 9. **Reposição em casa**: missões liberadas até uma data. "🏠 O professor liberou para você fazer de casa: M2, M3, até DD/MM. Até 2 horas por dia, assistindo ao vídeo antes." (js/trava.js:121-135)
 10. **🎒 Agregado incluído na aula de uma turma** (só toast). "🎒 Hoje você está na aula do 7º A: faça a missão deles. Vale pontos e pódio." E no fim: "🏁 A aula do 7º A acabou. Você voltou para as suas missões." (js/portal.js:670-692)
 
-## Outras lacunas (depois das 10)
+## Outras lacunas
+**Feitas:** avatar travado no dia, liberação individual com prazo, presença ⚡ e J🔁 (aluno e professor), 📸 dados do dia (professor).
+**Faltam:** faltou à aula avaliativa → 2ª chamada; convites do Servidor recusados 2 vezes; caixa da aula avaliativa gravar quem leu.
+
 - Avatar travado no dia (toast) → aviso 🔒 (js/podio.js:375).
 - Liberação individual até uma data: o aluno não sabe o prazo → "🔓 O professor liberou as tarefas para você até DD/MM." (js/trava.js:219-223)
 - Presença ⚡ só com o próprio código → aluno, 1 vez: "✅ Sua presença é marcada quando você entra com o SEU código." (js/painel.js:873)
