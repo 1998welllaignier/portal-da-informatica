@@ -44,13 +44,15 @@ pct >= 50 ? bom(`personagem em ${comP} de ${blocos.length} cenas (${pct}%)`) : r
 /👆|☝/.test(js) ? ruim("emoji de um dedo só em pé (👆/☝): use 👉 ou a mão de desenho apontando de lado (regra 28)") : bom("nenhuma mão com um dedo só em pé");
 
 // --- transições (regra 33): toda troca de cenário precisa de transição do próprio meio ---
-const RE_FUNDO = /\b(fundo\w*|patio|sala|quarto|telaGrandeFundo|salaAula|estudio|salaTV)\(t/;
+const RE_FUNDO = /\b(fundo\w*|patio|sala|quarto|telaGrandeFundo|salaAula|estudio|salaTV|estacao|museu)\(t/;
 const fundoDe = b => { const m = b.match(RE_FUNDO); if (m) return m[1]; // cena que desenha por uma função auxiliar (ex.: cenaSinais(4, t))
   for (const [, nome] of b.matchAll(/(\w+)\(\s*\d+\s*,\s*t\b/g)) { const i = js.indexOf("function " + nome + "("); if (i < 0) continue; const corpo = js.slice(i, js.indexOf("\nfunction ", i + 10) > 0 ? js.indexOf("\nfunction ", i + 10) : i + 4000); const f = corpo.match(RE_FUNDO); if (f) return f[1]; }
   return "?"; };
 const fundos = blocos.map(fundoDe);
+// 25/12/2026: a cena pode trocar de cenário por dentro (mergulho na tela). O que vale é: com que fundo a anterior TERMINA e com qual a próxima COMEÇA.
+const fundosFim = blocos.map((b, i) => { const L = [...b.matchAll(new RegExp(RE_FUNDO.source, "g"))]; return L.length ? L[L.length - 1][1] : fundos[i]; });
 const mapaT = (js.match(/comTransicoes\(CENAS,\s*\{([^}]*)\}/) || [, ""])[1], comMapa = new Set([...mapaT.matchAll(/(\d+)\s*:/g)].map(m => +m[1]));
-let trocas = 0, comTrans = 0; for (let i = 1; i < fundos.length; i++) if (fundos[i] !== fundos[i - 1]) { trocas++; if (comMapa.has(i) || /\b(cortinaDiagonal|iris|wipe|matchCut|clarao)\(/.test(blocos[i])) comTrans++; }
+let trocas = 0, comTrans = 0; for (let i = 1; i < fundos.length; i++) if (fundos[i] !== fundosFim[i - 1]) { trocas++; if (comMapa.has(i) || /\b(cortinaDiagonal|iris|wipe|matchCut|clarao)\(/.test(blocos[i])) comTrans++; }
 const tiposT = [...mapaT.matchAll(/:\s*"([\w-]+)"/g)].map(m => m[1]); if (tiposT.some((x, i) => i && x === tiposT[i - 1])) ruim("transição do mesmo tipo duas vezes seguidas (o rodízio é obrigatório)");
 if (process.env.DEBUG_T) console.log("fundos", fundos.map((f, i) => i + ":" + f).join(" "));
 comTrans === trocas ? bom(`transição em todas as ${trocas} trocas de cenário`) : ruim(`${trocas - comTrans} de ${trocas} trocas de cenário sem transição (corte seco): use transicao/cortinaDiagonal/iris/wipe/matchCut (regra 33)`);

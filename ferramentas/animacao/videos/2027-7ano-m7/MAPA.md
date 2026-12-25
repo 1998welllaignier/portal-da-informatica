@@ -33,3 +33,11 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-1bim.md`, Missão 7 i
 **O que eu não tenho certeza (para o professor):**
 1. No editor, o bloco do Desafio se chama “saudacao” (sem cedilha, para evitar problema de acento no nome). Na voz e na tela do vídeo ele aparece como “saudação”, que é a palavra certa; se preferir igual ao portal, troco só a legenda.
 2. A voz diz “sem idade, entre parênteses” para o aluno reconhecer a mensagem do portal; na tela aparece escrito “(sem idade)”.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos** (regra de 25/12): lanterna (0, 1, 14), lupa (2, 7, 9, 14), caderno de pistas (1, 3 a 11, 13, 14), carimbo (5, 7, 9, 11, 14), caju, uva e açaí (4, 5, 8, 9 e nas vitrines), chave inglesa e estetoscópio (13). Personagens, cenário e textos seguem em 2D.
+- **Vinheta:** O Portal (rodízio, 7º M7).
+- **Caso 2:** a tela mostra **“(sem idadee)”**, com o “e” sobrando, porque é isso que o portal escreve de verdade (`js/blocos.js`, função `campo`). A voz diz “sem idade”; o “e” é a pista que a Duda descobre na cena 7.
+- **Caso 3:** a linha 1 fica vermelha (a diferença começa nela), e as linhas 2 e 3 ficam vazias e tracejadas, com “faltaram caju e uva”.
+- **Final animado (4,4 s):** as ferramentas pulam para fora, o carimbo 3D bate **“É A SUA VEZ!”** no envelope da Missão 7 e a dupla comemora.
+- **Pullback:** ficou sem o efeito (a câmera desliza do mural para o corredor na cena 12). Match cut 1, track matte 1, glitch 1.
