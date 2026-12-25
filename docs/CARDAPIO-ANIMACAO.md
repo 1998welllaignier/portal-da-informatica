@@ -212,6 +212,8 @@ Tudo continua valendo: uma leitura de cada vez (5.1), nada congela, nada embaixo
 Legenda de uma linha, sincronizada e que nunca cobre nada · nada congela (freezedetect = 0) · termo em inglês falado em inglês, depois em português, depois explicado · regra do jogo logo no começo · nome do professor em destaque (selo + abertura + final) · cada série é uma ilha · vídeo reaproveitável (sem ano, bimestre, turma ou data dentro do vídeo) · só fatos verificados · ortografia revisada · vinheta pixel antes.
 
 ---
+- **Peças do museu dos detetives (25/12/2026, 7º M7):** `lanterna`, `lupa` (a lente é vazada: dá para desenhar o texto ampliado por baixo, centro em y −132 × escala), `carimbo`, `caderno` (capa “PISTAS”), `caju`, `uva`, `acai`, `chave` (inglesa) e `estetoscopio`.
+- **Lição do júri (25/12/2026):** a peça 3D nunca passa na frente do rosto de ninguém; o facho da lanterna é desenhado **atrás** dos personagens; no close da câmera, caderno e placas saem **inteiros** (nada de etiqueta vazia).
 
 ## 6. 🗺️ O mapa do vídeo (o que o professor aprova)
 

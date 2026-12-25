@@ -24,14 +24,15 @@ const COR_PARA = "#5ba55b", COR_LISTA = "#745ba5", ROXO_B = "#995ba5", VERM_E = 
 
 /* ================= O MUSEU ================= */
 /** corredor do museu: parede com arcos e janelas (camada do fundo) e chão brilhante. luz 0 = meia-noite, 1 = amanheceu */
-function museu(t, cam, luz, cor) {
+let ZC = 1;                                                              // zoom da cena: no close, caderno e placa saem inteiros
+function museu(t, cam, luz, cor) { ZC = cam[2];
   luz = luz || 0; const [cx, cy, z] = cam; fundoCor(mix(cor || "#29256b", "#fff3d6", luz), mix("#171340", "#fbd9a0", luz));
   camCamada(cx, cy, z, t, .55);
   for (let i = -2; i < 9; i++) { const x = i * 520 + 180;
     g.fillStyle = mix("#3a3590", "#f2c98a", luz); g.strokeStyle = mix("#14103a", "#8a5a2b", luz); g.lineWidth = 6; rr(x - 150, 120, 300, 700, [150, 150, 0, 0]); g.fill(); g.stroke();
     g.save(); rr(x - 118, 154, 236, 500, [118, 118, 10, 10]); g.fillStyle = mix("#0b1437", "#7dd3fc", luz); g.fill(); g.stroke(); g.clip();
     for (let j = 0; j < 7; j++) { const a = (1 - luz) * (.45 + .55 * Math.sin(t * (1.6 + hash(j + i * 9)) + j * 2)); if (a > 0) { g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.arc(x - 100 + hash(i * 7 + j) * 200, 190 + hash(i * 3 + j + 40) * 420, 3 + 2 * hash(j), 0, 7); g.fill(); } }
-    if ((i + 6) % 3 === (cor ? 0 : 1)) { g.fillStyle = mix("#fef3c7", "#fde047", luz); g.beginPath(); g.arc(x + 20, lerp(290, 330, luz), 52, 0, 7); g.fill(); }
+    if (i === (cor ? 0 : 1)) { g.fillStyle = mix("#fef3c7", "#fde047", luz); g.beginPath(); g.arc(x + 20, lerp(290, 330, luz), 52, 0, 7); g.fill(); }
     g.restore(); g.beginPath(); g.moveTo(x, 156); g.lineTo(x, 654); g.moveTo(x - 118, 420); g.lineTo(x + 118, 420); g.stroke(); }
   camCamada(cx, cy, z, t, 1);
   g.fillStyle = mix("#221d58", "#c98f5a", luz); g.fillRect(-1400, 770, 7000, 900); g.fillStyle = mix("#5b4fc7", "#8a5a2b", luz); g.fillRect(-1400, 760, 7000, 16);
@@ -82,7 +83,7 @@ function placar(t, atual, z) { tela(); const kz = 1 - seg(z || 1, 1.24, 1.34); i
 const CORES_CASO = ["#3b2f7a", "#0f4a5c", "#1f5138", "#5b2560"], NOMES_CASO = ["A LISTA DE FRUTAS", "A FICHA DO ALUNO", "AS TRÊS FRUTAS", "O BLOCO SAUDAÇÃO"];
 function vitrine(t, i, dentro) { const pronto = t > tCar(i); g.save(); g.fillStyle = "rgba(0,0,0,.3)"; rr(60, 150, 1200, 770, 24); g.fill();
   g.strokeStyle = NAVY; g.lineWidth = 7; g.fillStyle = "#92400e"; rr(50, 796, 1200, 112, 16); g.fill(); g.stroke(); g.fillStyle = "#b45309"; g.fillRect(56, 802, 1188, 14);
-  g.fillStyle = YEL; g.lineWidth = 5; rr(340, 822, 620, 70, 14); g.fill(); g.stroke(); tz("VITRINE " + (i + 1) + " · " + NOMES_CASO[i], 650, 859, 36, 900, NAVY);
+  { const kz = 1 - seg(ZC, 1.06, 1.14); if (kz > 0) { g.save(); g.globalAlpha *= kz; g.fillStyle = YEL; g.lineWidth = 5; rr(340, 822, 620, 70, 14); g.fill(); g.stroke(); tz("VITRINE " + (i + 1) + " · " + NOMES_CASO[i], 650, 859, 36, 900, NAVY); g.restore(); } }
   g.lineWidth = 7; g.fillStyle = "#d9a441"; rr(50, 134, 1200, 670, 26); g.fill(); g.stroke(); const gr = g.createLinearGradient(0, 150, 0, 790); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#dbe4ff"); g.fillStyle = gr; rr(70, 154, 1160, 632, 14); g.fill(); g.stroke();
   [[100, 852], [1200, 852]].forEach(([x, y], j) => { g.fillStyle = pronto ? "#22c55e" : (Math.sin(t * 7 + j) > 0 ? "#ef4444" : "#7f1d1d"); g.lineWidth = 5; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); g.stroke(); });
   g.restore(); dentro();
@@ -97,12 +98,12 @@ const X_T = 862, W_T = 346;
 function frutaMuseu(nome, rot, x, y, s, t, f, luz) { if (luz > 0) brilho(x, y, 400 * s, luz, t); g.fillStyle = "#e2e8f0"; g.strokeStyle = NAVY; g.lineWidth = 5; const yb = y + 290 * s; rr(x - 200 * s, yb, 400 * s, 60, 10); g.fill(); g.stroke(); txt(rot, x, yb + 32, 38, 900, NAVY); sombra3d(x, yb - 2, 130 * s, 1); peca3d(nome, gira(t, f), x, y - Math.abs(Math.sin(t * 1.7 + f)) * 7, s * .86); }
 const FRUTAS = [["caju", "caju"], ["uva", "uva"], ["acai", "açaí"]];
 /** página do caderno de pistas, na coluna da direita: linhas = [[etiqueta, texto1, texto2, k, cor, marca]] */
-function caderneta(t, k, linhas) { if (k <= 0) return; const e = eout(cl(k)); g.save(); g.translate(1590 + (1 - e) * 700, 346); g.rotate(.015 + Math.sin(t * .9) * .006); g.fillStyle = "rgba(0,0,0,.3)"; rr(-282, -184, 580, 390, 20); g.fill(); g.fillStyle = "#fffbeb"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-292, -196, 580, 390, 20); g.fill(); g.stroke();
+function caderneta(t, k, linhas) { const kz = 1 - seg(ZC, 1.06, 1.14); if (k <= 0 || kz <= 0) return; const e = eout(cl(k)); g.save(); g.globalAlpha *= kz; g.translate(1590 + (1 - e) * 700, 346); g.rotate(.015 + Math.sin(t * .9) * .006); g.fillStyle = "rgba(0,0,0,.3)"; rr(-282, -184, 580, 390, 20); g.fill(); g.fillStyle = "#fffbeb"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-292, -196, 580, 390, 20); g.fill(); g.stroke();
   g.strokeStyle = "#bfdbfe"; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-276, -96 + i * 50); g.lineTo(274, -96 + i * 50); g.stroke(); } tz("CADERNO DE PISTAS", 50, -152, 36, 900, "#1d4ed8");
   const H2 = 300 / Math.max(2, linhas.length); linhas.forEach(([et, a, b, kk, cor, mk], i) => { if (kk <= 0) return; const y = -106 + i * H2; g.save(); g.globalAlpha *= cl(kk * 2); g.translate((1 - eout(cl(kk))) * 60, 0); g.font = `900 30px ${F}`; const w = g.measureText(et).width + 32; g.fillStyle = cor || YEL; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-272, y, w, 42, 12); g.fill(); g.stroke(); tz(et, -272 + w / 2, y + 23, 30, 900, cor ? "#fff" : NAVY);
     if (a) txtFit(a, -272, y + 67, 540, 36, 800, NAVY, "left"); if (b) txtFit(b, -272, y + 107, 540, 36, 800, NAVY, "left"); if (mk) visto(236, y + 26, 28, mk.k, mk.nao); g.restore(); });
   peca3d("caderno", gira(t, 1), -264, -186, .25, -.12); g.restore(); }
-const XC = 1420, XD = 1740, YP = 905, SP = .58;                          // lugares fixos da dupla na coluna da direita
+const XC = 1420, XD = 1740, X1 = 1400, YP = 905, SP = .58;                          // lugares fixos da dupla na coluna da direita
 function blocoC(x, y, partes, hIn, k, t, cor, brilhoK) {
   if (k <= 0) return; const w = Math.max(blocoLargura(partes), 300), e = EASE.mola ? EASE.mola(cl(k)) : back(cl(k)); g.save(); g.translate(x, y - (1 - e) * 60); g.globalAlpha *= cl(k * 3);
   if (brilhoK > 0) brilho(w / 2, (BL_H + hIn) / 2, w * .7, brilhoK, t);
@@ -118,7 +119,7 @@ CENAS[0] = { chip: "",
   sons() { return [[.05, "misterio"], [.5, "pop"], [wt(0, "depuracao"), "ding"], [wt(0, "misterios") - .1, "zum"]]; },
   draw(t) {
     const cam = camAt(t, [[0, 900, 600, .9], [FIMC[0], 1000, 570, .97, "out"]]), ang = -.12 + Math.sin(t * 1.25 - .6) * .34;
-    museu(t, cam, 0); [240, 640, 1280, 1680].forEach((x, i) => vitrineMini(i, x, 750, .6, t, i === 2 || Math.sin(t * 2.2 + i * 1.7) > .55 ? 1 : 0));
+    museu(t, cam, 0); [240, 640, 1280, 1680].forEach((x, i) => vitrineMini(i, x, 795, .6, t, i === 2 || Math.sin(t * 2.2 + i * 1.7) > .55 ? 1 : 0));
     lanterna(330, 800, .62, ang, t, 1, 1500);
     tela();
     palavra("DESAFIOS DE", 960, 150, seg(t, .1, .5), 76, 0);
@@ -150,8 +151,9 @@ CENAS[1] = { chip: "MUSEU DOS PROGRAMAS",
     /* a dupla chega correndo e depois segue para o mural */
     const kd = eio(seg(t, tDu - .5, tDu + .7)), km = eio(seg(t, tSa - .5, tSa + .6)), anda = (kd > 0 && kd < 1) || (km > 0 && km < 1) ? 1 : 0;
     if (kd > 0) { const xd = lerp(lerp(-300, 520, kd), MURAL_X - 780, km), xc = lerp(lerp(-560, 1020, kd), MURAL_X + 780, km);
-      duda(xd, 930, .66, [[INI[1], "curiosa"], [tLa - .05, "animada"], [tSa + .4, "surpresa"], [tCa, "animada"]], t, anda); const c = () => caio(xc, 930, .66, [[INI[1], "curiosa"], [tCd - .05, "animada"], [tSa + .5, "foco"], [tCa + .3, "feliz"]], t, anda); if (km > .5) virado(xc, c); else c();
+      duda(xd, 930, .66, [[INI[1], "curiosa"], [tLa - .05, "animada"], [tSa + .4, "surpresa"], [tCa, "animada"]], t, anda);
       const kl = seg(t, tLa - .3, tLa + .2) * (1 - seg(t, tSa - .5, tSa - .2)); if (kl > 0) lanterna(xd + 236, 775, .44 * back(cl(kl)), -.05 + Math.sin(t * 2) * .16, t, seg(t, tLa, tLa + .2), 1000);
+      const c = () => caio(xc, 930, .66, [[INI[1], "curiosa"], [tCd - .05, "animada"], [tSa + .5, "foco"], [tCa + .3, "feliz"]], t, anda); if (km > .5) virado(xc, c); else c();
       const kc = seg(t, tCd - .3, tCd + .2) * (1 - seg(t, tSa - .5, tSa - .2)); if (kc > 0) peca3d("caderno", gira(t), xc + 220, 700, .42 * back(cl(kc)), -.05); }
     tela();
     const kt = surge(t, tVg - .1, tDu - .4); if (kt > 0) { holofote(960, 520, 520, .22 * kt); telefone(960, 690, 1.05 * back(cl(kt)), t, t < tQ + .2); if (t < tQ - .1) pilula("é o vigia do museu!", 960, 868, seg(t, tVg, tVg + .3), "#fff", 48, NAVY); else pilula("quatro programas quebrados!", 960, 868, seg(t, tQ - .05, tQ + .3), "#fecaca", 54, "#991b1b"); }
@@ -166,7 +168,7 @@ function cartaoPasso(t, i, x, ti, ativo) { const y = 500, w = 408, h = 480; if (
     if (i === 0) { botaoRodar(0, -60, ((t - ti) % 1.6) / .5, t); g.fillStyle = "#0f172a"; rr(-120, 20, 240, 110, 14); g.fill(); for (let j = 0; j < 3; j++) { const u = cl(((t - ti) * 1.2 + 3 - j * .5) % 3); g.fillStyle = "#fde68a"; rr(-100, 40 + j * 28, 200 * u * (.9 - j * .2), 14, 7); g.fill(); } }
     if (i === 1) { [[-94, "esperado", VERDE_E], [94, "mostrou", "#334155"]].forEach(([xx, s, c], q) => { txt(s, xx, -112, 30, 900, c); g.fillStyle = "#0f172a"; rr(xx - 84, -88, 168, 210, 14); g.fill(); for (let j = 0; j < 4; j++) { const dif = q && j === 2; if (j === 2) { g.fillStyle = `rgba(239,68,68,${.35 + .3 * Math.sin(t * 6)})`; rr(xx - 80, -76 + j * 48, 160, 42, 8); g.fill(); } g.fillStyle = dif ? "#fca5a5" : "#fde68a"; rr(xx - 64, -64 + j * 48, dif ? 60 : 122 - j * 14, 18, 9); g.fill(); } }); }
     if (i === 2) { [[COR_LISTA, 230], [COR_BLOCO.mostrar, 270], [COR_PARA, 200]].forEach(([c, ww], j) => { const xx = -140 + (j === 1 && ativo ? Math.sin(t * 22) * 4 : 0); g.fillStyle = c; g.strokeStyle = NAVY; g.lineWidth = 5; rr(xx, -112 + j * 78, ww, 66, 12); g.fill(); g.stroke(); }); besouro(80, -2, .8, t, 0); }
-    if (i === 3) { const u = Math.floor((t - ti) / .9) % 2; g.fillStyle = COR_BLOCO.mostrar; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-140, -100, 280, 80, 14); g.fill(); g.stroke(); g.fillStyle = "#fff"; rr(30, -86, 90, 52, 26); g.fill(); g.stroke(); txt(u ? "2" : "3", 75, -58, 40, 900, u ? VERDE_E : VERM_E); txt("mostrar", -52, -58, 34, 800, "#fff"); botaoRodar(0, 62, u ? ((t - ti) % .9) / .5 : 0, t); } }); }
+    if (i === 3) { const u = t - ti > 1 ? 1 : 0; g.fillStyle = COR_BLOCO.mostrar; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-140, -100, 280, 80, 14); g.fill(); g.stroke(); g.fillStyle = "#fff"; rr(30, -86, 90, 52, 26); g.fill(); g.stroke(); txt(u ? "2" : "3", 75, -58, 40, 900, u ? VERDE_E : VERM_E); txt("mostrar", -52, -58, 34, 800, "#fff"); botaoRodar(0, 62, u ? ((t - ti) % 1.3) / .5 : 0, t); } }); }
 CENAS[2] = { chip: "DEPURAR",
   sons() { return [[INI[2] + .1, "whoosh"], [wt(2, "depurar"), "ding"], [wt(2, "bug") - .1, "pop"], [wt(2, "inseto"), "zum"], [wt(2, "metodo"), "misterio"], [wt(2, "Rodar"), "click"], [wt(2, "Comparar"), "pop"], [wt(2, "linha"), "alerta"], [wt(2, "Achar", 1), "pop"], [wt(2, "mudar"), "pop"], [wt(2, "so"), "ding"]]; },
   draw(t) {
@@ -184,7 +186,7 @@ CENAS[2] = { chip: "DEPURAR",
     const km = seg(t, tMe - .3, tMe + .2); if (km > 0) { tela(); g.fillStyle = `rgba(23,14,60,${.86 * km})`; g.fillRect(0, 0, W, H); g.save(); g.globalAlpha *= km; palavraMascara("O MÉTODO DO DETETIVE", 960, 178, seg(t, wt(2, "metodo") - .2, wt(2, "metodo") + .4), 66);
       const at = t < q[1] - .2 ? 0 : t < q[2] - .2 ? 1 : t < q[3] - .2 ? 2 : 3; for (let i = 0; i < 4; i++) cartaoPasso(t, i, 270 + i * 460, q[i], i === at && t > q[0]);
       /* a lupa vai de passo em passo */
-      const xs = [270, 730, 1190, 1650]; let xl = 960, yl = 560; const ks0 = eio(seg(t, q[0] - .5, q[0])); xl = lerp(960, xs[0] + 150, ks0); yl = lerp(560, 845, ks0); for (let i = 1; i < 4; i++) { const u = eio(seg(t, q[i] - .55, q[i] + .05)); xl = lerp(xl, xs[i] + (i === 2 ? 82 : 150), u); yl = lerp(yl, i === 2 ? 498 + 60 : 845, u) - Math.sin(Math.PI * u) * 70 * (u < 1 ? 1 : 0); }
+      const xs = [270, 730, 1190, 1650]; let xl = 960, yl = 560; const ks0 = eio(seg(t, q[0] - .5, q[0])); xl = lerp(960, xs[0] + 150, ks0); yl = lerp(560, 845, ks0); for (let i = 1; i < 4; i++) { const u = eio(seg(t, q[i] - .55, q[i] + .05)); xl = lerp(xl, xs[i] + [0, 150, 82, 84][i], u); yl = lerp(yl, i === 2 ? 498 + 60 : 845, u) - Math.sin(Math.PI * u) * 70 * (u < 1 ? 1 : 0); }
       peca3d("lupa", gira(t), xl, yl + Math.sin(t * 2.4) * 8, .45 * back(cl(km)), 0);
       pilula("só depois: testar de novo!", 960, 862, seg(t, tNo - .1, tNo + .3), YEL, 46); g.restore(); }
   } };
@@ -194,12 +196,12 @@ CENAS[3] = { chip: "PISTA E HIPÓTESE",
   sons() { return [[INI[3] + .05, "whoosh"], [wt(3, "duas"), "pop"], [wt(3, "pista"), "ding"], [wt(3, "linha"), "alerta"], [wt(3, "hipotese"), "ding"], [wt(3, "palpite"), "pop"], [wt(3, "testa"), "click"], [wt(3, "mudando"), "tec"]]; },
   draw(t) {
     const tDu = wt(3, "duas"), tPi = wt(3, "pista"), tLi = wt(3, "linha"), tHi = wt(3, "hipotese"), tPa = wt(3, "palpite"), tTe = wt(3, "testa"), tMu = wt(3, "mudando");
-    const cam = camAt(t, [[INI[3], 960, 540, 1], [tPi - .4, 960, 540, 1], [tPi + .5, 700, 540, 1.12], [tHi - .7, 710, 540, 1.13], [tHi + .3, 1220, 540, 1.12], [FIMC[3], 1210, 540, 1.13]]);
+    const cam = camAt(t, [[INI[3], 960, 540, 1], [tPi - .4, 960, 540, 1], [tPi + .5, 700, 540, 1.12], [tHi - .7, 710, 540, 1.13], [tHi + .3, 985, 540, 1], [FIMC[3], 985, 540, 1.02]]);
     museu(t, cam, 0, "#1e3a6b");
     const k1 = seg(t, INI[3] + .3, INI[3] + .7), k2 = seg(t, tDu - .1, tDu + .3);
     /* PISTA: a linha diferente + o caderno */
     peca3d("caderno", gira(t), 320, 560, .82 * back(cl(k1)), -.05); quadroSaida(560, 370, 400, 310, "MOSTROU", "#334155", ["caju", "uva", "caju"], seg(t, tPi - .1, tPi + .3), 3, t, i => i === 2 ? seg(t, tLi - .1, tLi + .2) : 0);
-    etiqueta("aqui devia ser açaí", 770, 758, 770, 672, seg(t, tLi + .1, tLi + .5)); palavraMascara("PISTA", 560, 250, seg(t, tPi - .1, tPi + .5), 110);
+    { const ke = seg(t, tLi + .1, tLi + .5); if (ke > 0) { const yy = 692 + Math.sin(t * 5) * 5; g.save(); g.globalAlpha *= ke; poly([[770, yy], [796, yy + 34], [744, yy + 34]], YEL, NAVY, 5); g.restore(); pilula("aqui devia ser açaí", 770, 758, ke, YEL, 32); } } palavraMascara("PISTA", 560, 250, seg(t, tPi - .1, tPi + .5), 110);
     /* HIPÓTESE: o balão de pensamento do Caio vira um teste */
     { caio(1130, 850, .8, [[INI[3], "curiosa"], [tHi - .05, "pensando"], [tTe - .05, "animada"]], t);
       /* a mesa dos detetives, na frente dele */
@@ -207,7 +209,7 @@ CENAS[3] = { chip: "PISTA E HIPÓTESE",
       const kb = seg(t, tHi - .1, tHi + .3), vira = seg(t, tTe - .1, tTe + .3); [[1255, 520, 16], [1300, 480, 24]].forEach(([x, y, r]) => { g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 6; g.beginPath(); g.arc(x, y + Math.sin(t * 2.4 + r) * 4, r * back(cl(kb)), 0, 7); g.fill(); g.stroke(); });
       if (kb > 0) { g.save(); g.translate(1530, 520 + Math.sin(t * 1.9) * 7); g.scale(back(cl(kb)), back(cl(kb))); g.fillStyle = "#fff"; g.strokeStyle = NAVY; g.lineWidth = 7; g.beginPath(); g.ellipse(0, 0, 240, 160, 0, 0, 7); g.fill(); g.stroke();
         if (vira < .5) { g.save(); g.scale(1 - vira * 2, 1); marca("?", 0, 0, 1, t); g.restore(); if (t > tPa) txt("será aqui?", 0, 112, 36, 900, "#7c3aed"); }
-        else { g.save(); g.scale(vira * 2 - 1, 1); const nv = t > tMu + .5; g.fillStyle = COR_BLOCO.mostrar; g.lineWidth = 5; rr(-150, -96, 300, 84, 14); g.fill(); g.stroke(); txt("mostrar", -58, -52, 38, 800, "#fff"); if (nv) brilho(88, -54, 80, .9, t); g.fillStyle = "#fff"; rr(44, -82, 88, 56, 28); g.fill(); g.stroke(); txt(nv ? "2" : "3", 88, -52, 42, 900, nv ? VERDE_E : NAVY); botaoRodar(0, 66, seg(t, tMu + .9, tMu + 1.2), t); g.restore(); } g.restore(); }
+        else { g.save(); g.scale(vira * 2 - 1, 1); const nv = t > tMu + .5; g.fillStyle = COR_BLOCO.mostrar; g.lineWidth = 5; rr(-150, -96, 300, 84, 14); g.fill(); g.stroke(); txt("mostrar", -58, -52, 38, 800, "#fff"); if (nv) brilho(88, -54, 80, .9, t); g.fillStyle = "#fff"; rr(44, -82, 88, 56, 28); g.fill(); g.stroke(); txt(nv ? "3" : "1", 88, -52, 42, 900, nv ? VERDE_E : VERM_E); botaoRodar(0, 66, seg(t, tMu + .9, tMu + 1.2), t); g.restore(); } g.restore(); }
       palavraMascara("HIPÓTESE", 1400, 250, seg(t, tHi - .1, tHi + .5), 100); }
     tela(); pilula("o sinal que ajuda a achar o erro", 960, 878, surge(t, wt(3, "sinal"), tHi - .3), "#fff", 44, NAVY); pilula("o seu palpite, que você testa", 960, 878, seg(t, tPa - .1, tPa + .3), "#fff", 44, NAVY);
   } };
@@ -225,16 +227,15 @@ CENAS[4] = { chip: "CASO 1",
     vitrine(t, 0, () => caso1(t, { luz: at, pos: "3", kb: seg(t, INI[4] + .8, INI[4] + 1.2), kE: seg(t, tU - .3, tU + .1), kO: seg(t, tA - .5, tA - .1), nO: t > tA - .1 ? 1 : 0, saida: "açaí", ruim: seg(t, tA + .1, tA + .4), brilho: pisca(t, tPo, FIMC[4]) }));
     caderneta(t, seg(t, INI[4] + .4, INI[4] + 1), [["PISTA", "apareceu o item", "errado da lista", seg(t, tPi - .1, tPi + .3)], ["HIPÓTESE", "a posição", "está errada", seg(t, tHi - .1, tHi + .3), "#7c3aed"]]);
     caio(XC, YP, SP, [[INI[4], "curiosa"], [tA - .05, "surpresa"], [tPi, "foco"]], t); virado(XD, () => duda(XD, YP, SP, [[INI[4], "explicando"], [tA - .05, "confusa"], [tHi - .05, "pensando"]], t));
-    if (t < INI[4] + 1.6) { g.save(); g.globalAlpha *= 1 - seg(t, INI[4] + 1.2, INI[4] + 1.6); lanterna(1330, 700, .5, Math.PI + .5 + Math.sin(t * 3) * .1, t, 1, 1100); g.restore(); }
     placar(t, 0, cam[2]);
   } };
 CENAS[5] = { chip: "CASO 1",
   sons() { return [[wt(5, "caju"), "pop"], [wt(5, "uva"), "pop"], [wt(5, "acai"), "pop"], [wt(5, "comeca"), "ding"], [wt(5, "mudou"), "tec"], [wt(5, "rodou"), "click"], [wt(5, "uva", 1), "ding"], [tCar(0), "carimbo"], [tCar(0) + .2, "festa"]]; },
   draw(t) {
     const q = [wt(5, "caju"), wt(5, "uva"), wt(5, "acai")], tPo = wt(5, "posicao"), tPe = wt(5, "pedia"), tMu = wt(5, "dois", 1), tRo = wt(5, "rodou"), tAp = wt(5, "apareceu"), T = tCar(0);
-    const cam = camAt(t, [[INI[5], 960, 540, 1.02], [q[0] - .3, 960, 540, 1.02], [q[0] + .4, 700, 478, 1.2], [tPo - .3, 700, 478, 1.21], [tPe - .3, 700, 490, 1.16], [tMu + .1, 700, 488, 1.18], [tAp - .3, 960, 540, 1], [FIMC[5], 960, 540, 1.01]]);
+    const cam = camAt(t, [[INI[5], 960, 540, 1.02], [q[0] - .3, 960, 540, 1.02], [q[0] + .4, 760, 478, 1.2], [tPo - .3, 760, 478, 1.21], [tPe - .3, 760, 488, 1.17], [tMu + .1, 760, 486, 1.18], [tAp - .3, 960, 540, 1], [FIMC[5], 960, 540, 1.01]]);
     museu(t, cam, 0, CORES_CASO[0]); const at = t < q[0] - .1 ? -1 : t < q[1] ? 0 : t < q[2] ? 1 : t < tPo ? 2 : t > tPo && t < tPe - .3 ? 0 : t > tPe && t < tMu ? 2 : t > tMu ? 1 : -1, deu = t > tAp;
-    vitrine(t, 0, () => { caso1(t, { luz: at, num: i => seg(t, q[i] + .3, q[i] + .65), pos: t > tMu ? "2" : "3", kb: 1, brilho: pisca(t, tPe, tMu + 1), kE: 1, kO: 1, nO: t > tRo + .2 && !deu ? 0 : 1, saida: deu ? "uva" : "açaí", ruim: t < tRo ? 1 : 0, bom: seg(t, tAp, tAp + .3) }); const kr = surge(t, tRo - .35, tRo + .8); if (kr > 0) { g.save(); g.translate(1110, 684); g.scale(.9 * back(cl(kr)), .9 * back(cl(kr))); botaoRodar(0, 0, seg(t, tRo, tRo + .25), t); g.restore(); } carimbada3d(t, 0, 452, 470); });
+    vitrine(t, 0, () => { caso1(t, { luz: at, num: i => seg(t, q[i] + .3, q[i] + .65), pos: t > tMu ? "2" : "3", kb: 1, brilho: pisca(t, tPe, tMu + 1), kE: 1, kO: 1, nO: t > tRo + .2 && !deu ? 0 : 1, saida: deu ? "uva" : "açaí", ruim: t < tRo ? 1 : 0, bom: seg(t, tAp, tAp + .3) }); const kr = surge(t, tRo - .35, tRo + .8); if (kr > 0) { g.save(); g.translate(1135, 684); g.scale(.8 * back(cl(kr)), .8 * back(cl(kr))); botaoRodar(0, 0, seg(t, tRo, tRo + .25), t); g.restore(); } carimbada3d(t, 0, 452, 470); });
     caderneta(t, 1, [["PISTA", "apareceu o item", "errado da lista", 1], ["HIPÓTESE", "a posição", "está errada", 1, "#7c3aed", { k: seg(t, tAp + .2, tAp + .5) }]]);
     caio(XC, YP, SP, [[INI[5], "explicando"], [tMu - .3, "foco"], [tAp - .05, "feliz"]], t); virado(XD, () => duda(XD, YP, SP, [[INI[5], "curiosa"], [tAp, "animada"]], t));
     tela(); pilula("a posição começa no 1", 700, 880, surge(t, tPo, tPe - .1), YEL, 50);
@@ -252,63 +253,64 @@ CENAS[6] = { chip: "CASO 2",
     const tFi = wt(6, "ficha"), tId = wt(6, "idade"), tDz = wt(6, "doze"), tTe = wt(6, "tela"), tSe = wt(6, "sem"), tPi = wt(6, "Pista"), tNm = wt(6, "nome", 1), tEs = wt(6, "escrito");
     const cam = camAt(t, [[INI[6], 960, 540, 1], [FIMC[6], 960, 540, 1.02]]);
     museu(t, cam, 0, CORES_CASO[1]);
-    vitrine(t, 1, () => { fichaAluno(t, 456, 390, seg(t, tFi - .2, tFi + .2), pisca(t, tId, tTe)); bloco(100, 650, PARTES2("idadee", pisca(t, tEs, FIMC[6])), seg(t, tDz - .2, tDz + .2), t, { cor: COR_BLOCO.mostrar });
+    vitrine(t, 1, () => { fichaAluno(t, 456, 390, seg(t, INI[6] + .35, INI[6] + .75), pisca(t, tId, tTe)); bloco(100, 650, PARTES2("idadee", pisca(t, tEs, FIMC[6])), seg(t, tDz - .2, tDz + .2), t, { cor: COR_BLOCO.mostrar });
       quadroSaida(X_T, 180, W_T, 196, "ESPERADO", VERDE_E, ["12"], seg(t, tDz, tDz + .4), 1, t); quadroSaida(X_T, 400, W_T, 210, "MOSTROU", "#334155", ["(sem idadee)"], seg(t, tTe - .2, tTe + .2), t > tSe - .1 ? 1 : 0, t, () => seg(t, tSe + .1, tSe + .4)); });
     caderneta(t, seg(t, INI[6] + .5, INI[6] + 1.1), [["PISTA", "apareceu “(sem …)”", "", seg(t, tPi - .1, tPi + .3)], ["QUER DIZER", "o nome do campo está", "escrito diferente", seg(t, tNm - .1, tNm + .3), "#0f766e"]]);
-    caio(XC, YP, SP, [[INI[6], "curiosa"], [tSe - .05, "surpresa"], [tPi, "foco"]], t); virado(XD, () => duda(XD, YP, SP, [[INI[6], "explicando"], [tSe - .05, "confusa"], [tNm - .05, "explicando"]], t));
+    virado(XD, () => caio(XD, YP, SP, [[INI[6], "curiosa"], [tSe - .05, "surpresa"], [tPi, "foco"]], t)); virado(X1, () => duda(X1, YP, SP, [[INI[6], "explicando"], [tSe - .05, "confusa"], [tNm - .05, "explicando"]], t));
     placar(t, 1, cam[2]);
   } };
 CENAS[7] = { chip: "CASO 2",
   sons() { return [[INI[7] + .3, "zum"], [wt(7, "idadee"), "misterio"], [wt(7, "sobrando"), "alerta"], [wt(7, "nao"), "alerta"], [wt(7, "corrigiu"), "tec"], [wt(7, "corrigiu") + .5, "desce"], [wt(7, "apareceu") - .1, "click"], [wt(7, "doze") - .1, "ding"], [tCar(1), "carimbo"], [tCar(1) + .2, "festa"]]; },
   draw(t) {
     const tPe = wt(7, "perto"), tId = wt(7, "idadee"), tSo = wt(7, "com"), tPo = wt(7, "Por"), tNa = wt(7, "nao"), tCo = wt(7, "corrigiu"), tCai = tCo + .5, tAp = wt(7, "apareceu"), ok = t > tCai, deu = t > tAp + .1, xk = xCampo("idadee");
-    const cam = camAt(t, [[INI[7], 960, 540, 1.02], [INI[7] + .5, 960, 540, 1.02], [tPe + .5, xk, 640, 1.75], [tPo - .4, xk, 640, 1.8], [tPo + .5, 660, 478, 1.2], [tCo - .3, 660, 478, 1.21], [tCo + .3, xk, 620, 1.5], [tAp - .7, xk, 620, 1.52], [tAp, 960, 540, 1], [FIMC[7], 960, 540, 1.01]]);
+    const cam = camAt(t, [[INI[7], 960, 540, 1.02], [INI[7] + .5, 960, 540, 1.02], [tPe + .5, xk, 640, 1.75], [tPo - .4, xk, 640, 1.8], [tPo + .5, 760, 478, 1.2], [tCo - .3, 760, 478, 1.21], [tCo + .3, xk, 620, 1.5], [tAp - .7, xk, 620, 1.52], [tAp, 960, 540, 1], [FIMC[7], 960, 540, 1.01]]);
     museu(t, cam, 0, CORES_CASO[1]);
     vitrine(t, 1, () => { fichaAluno(t, 456, 390, 1, pisca(t, tPo, tCo) + pisca(t, tAp - .2, FIMC[7])); bloco(100, 650, PARTES2(ok ? "idade" : "idadee", ok ? pisca(t, tCai, tAp + .4) : 0), 1, t, { cor: COR_BLOCO.mostrar });
       quadroSaida(X_T, 180, W_T, 196, "ESPERADO", VERDE_E, ["12"], 1, 1, t); quadroSaida(X_T, 400, W_T, 210, "MOSTROU", "#334155", [deu ? "12" : "(sem idadee)"], 1, 1, t, () => deu ? 0 : 1, () => seg(t, tAp + .1, tAp + .4));
       /* o programa procura o campo e não acha */
-      const kp = surge(t, tPo + .4, tCo - .1); if (kp > 0) { g.save(); g.globalAlpha *= kp; setaTracejada(xk, 640, 470, 524, seg(t, tPo + .4, tPo + 1.2), t); visto(520, 588, 32, seg(t, tNa - .1, tNa + .2), true); g.restore(); }
+      const kp = surge(t, tPo + .4, tCo - .1); if (kp > 0) { g.save(); g.globalAlpha *= kp; setaTracejada(xk, 646, 440, 566, seg(t, tPo + .4, tPo + 1.2), t); visto(560, 612, 28, seg(t, tNa - .1, tNa + .2), true); g.restore(); }
       /* a lupa em cima do nome do campo, com o "e" sobrando */
       const kl = seg(t, tPe - .5, tPe + .2) * (1 - seg(t, tPo - .1, tPo + .3)) + seg(t, tCo - .3, tCo + .1) * (1 - seg(t, tAp - .8, tAp - .4)); if (kl > 0) { const s = 1.12 * back(cl(kl)), yy = 692 + Math.sin(t * 1.8) * 4, xx = xk + Math.sin(t * 1.1) * 5; g.save(); g.translate(xx, yy); g.scale(s, s); g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 124, 0, 7); g.fill(); g.font = `900 48px ${F}`; const w1 = g.measureText("idade").width, w2 = g.measureText("e").width, ver = seg(t, tSo - .1, tSo + .25), x0 = -(w1 + w2) / 2 - ver * 14, desl = ok ? eio(seg(t, tCai, tCai + .5)) * (w2 / 2 + 14) : 0; txt("idade", x0 + desl, 0, 48, 900, NAVY, "left"); const cai = ein(seg(t, tCai, tCai + .45)); if (cai < 1) { g.save(); g.translate(x0 + w1 + w2 / 2 + ver * 16, cai * 160); g.rotate(cai * 1.4); g.scale(1 + ver * .25, 1 + ver * .25); g.globalAlpha *= 1 - cai; txt("e", 0, 0, 48, 900, ver > 0 ? "#dc2626" : NAVY); g.restore(); } if (ver > 0 && !ok) { g.strokeStyle = "#dc2626"; g.lineWidth = 6; g.beginPath(); g.arc(x0 + w1 + w2 / 2 + 16, 1, (30 + 2.5 * Math.sin(t * 6)) * ver, 0, 7); g.stroke(); } g.restore();
         peca3d("lupa", gira(t) * .5, xx, yy + 132 * s, s, 0); }
       rodarEmVitrine(t, tAp - .15); carimbada3d(t, 1, 452, 470); });
     caderneta(t, 1, [["PISTA", "apareceu “(sem …)”", "", 1], ["QUER DIZER", "o nome do campo está", "escrito diferente", 1, "#0f766e", { k: seg(t, tAp + .3, tAp + .6) }]]);
-    caio(XC, YP, SP, [[INI[7], "curiosa"], [tAp, "feliz"]], t); virado(XD, () => duda(XD, YP, SP, [[INI[7], "foco"], [tAp - .05, "orgulhosa"]], t));
+    virado(XD, () => caio(XD, YP, SP, [[INI[7], "curiosa"], [tAp, "feliz"]], t)); virado(X1, () => duda(X1, YP, SP, [[INI[7], "foco"], [tAp - .05, "orgulhosa"]], t));
     tela(); pilula("ficha: idade   ≠   bloco: idadee", 700, 900, surge(t, tPo + .4, tCo - .2), "#fecaca", 42, "#991b1b");
     placar(t, 1, cam[2]);
   } };
-function rodarEmVitrine(t, tr) { const k = surge(t, tr - .35, tr + .7); if (k <= 0) return; g.save(); g.translate(1110, 690); g.scale(.9 * back(cl(k)), .9 * back(cl(k))); botaoRodar(0, 0, seg(t, tr, tr + .25), t); g.restore(); }
+function rodarEmVitrine(t, tr, x, y) { const k = surge(t, tr - .35, tr + .7); if (k <= 0) return; g.save(); g.translate(x || 1135, y || 690); g.scale(.8 * back(cl(k)), .8 * back(cl(k))); botaoRodar(0, 0, seg(t, tr, tr + .25), t); g.restore(); }
 
 /* ================= cenas 8 e 9 — CASO 3: o bloco fora do lugar ================= */
-function caso3(t, o) { FRUTAS.forEach(([p, n], i) => { frutaMuseu(p, n, 190 + i * 180, 266, .3, t, i * 1.3, o.luz === i ? 1 : 0); if (o.ok && o.ok(i) > 0) visto(252 + i * 180, 200, 26, o.ok(i)); }); txt("lista frutas", 735, 300, 36, 900, COR_LISTA); 
+function caso3(t, o) { FRUTAS.forEach(([p, n], i) => { frutaMuseu(p, n, 190 + i * 180, 266, .3, t, i * 1.3, o.luz === i ? 1 : 0); if (o.ok && o.ok(i) > 0) visto(252 + i * 180, 200, 26, o.ok(i)); }); tz("lista frutas", 735, 300, 36, 900, COR_LISTA); 
   const d = eio(o.dentro || 0), hIn = lerp(38, 98, d), yB = 446; blocoC(100, yB, ["para cada item", { s: "f", tipo: "var" }, "na lista", { s: "frutas", tipo: "var" }], hIn, o.k1, t, COR_PARA, o.brC || 0);
   const xM = lerp(100, 146, d) + Math.sin(Math.PI * d) * 150, yM = lerp(yB + BL_H + 38 + 40 + 20, yB + BL_H + 6, d); bloco(xM, yM, ["mostrar", { s: "f", tipo: "var" }], o.k2, t, { cor: COR_BLOCO.mostrar, brilho: o.brM || 0 });
-  quadroSaida(X_T, 180, W_T, 226, "ESPERADO", VERDE_E, ["caju", "uva", "açaí"], o.kE, 3, t); quadroSaida(X_T, 424, W_T, 226, "MOSTROU", "#334155", o.saida, o.kO, o.nO, t, o.ruim, o.bom); return [xM, yM]; }
+  quadroSaida(X_T, 180, W_T, 226, "ESPERADO", VERDE_E, ["caju", "uva", "açaí"], o.kE, 3, t); quadroSaida(X_T, 424, W_T, 226, "MOSTROU", "#334155", o.saida, o.kO, o.nO, t, o.ruim, o.bom);
+  if (o.falta > 0) { g.save(); g.globalAlpha *= o.falta; g.setLineDash([12, 9]); g.strokeStyle = "#fca5a5"; g.lineWidth = 4; [1, 2].forEach(i => { rr(X_T + 58, 424 + 62 + 52 * i + 5, 250, 42, 10); g.stroke(); }); g.restore(); pilula("faltaram caju e uva", X_T + W_T / 2, 700, o.falta, "#fecaca", 34, "#991b1b"); } return [xM, yM]; }
 CENAS[8] = { chip: "CASO 3",
   sons() { return [[INI[8] + .05, "whoosh"], [wt(8, "frutas"), "pop"], [wt(8, "apareceu"), "zum"], [wt(8, "uma", 1), "alerta"], [wt(8, "Pista"), "tec"], [wt(8, "lista"), "tec"], [wt(8, "bloco"), "tec"]]; },
   draw(t) {
     const tFr = wt(8, "frutas"), tAp = wt(8, "apareceu"), tUm = wt(8, "uma", 1), tPi = wt(8, "Pista"), tFa = wt(8, "faltou"), tPa = wt(8, "para"), tPe = wt(8, "percorrendo"), tLi = wt(8, "lista"), tBl = wt(8, "bloco"), tFo = wt(8, "fora");
     const cam = camAt(t, [[INI[8], 960, 540, 1], [FIMC[8], 960, 540, 1.02]]);
     museu(t, cam, 0, CORES_CASO[2]); const passa = t > tPe && t < tBl ? Math.floor((t - tPe) / .35) % 3 : t > tFr - .2 && t < tFr + 1.6 ? Math.min(2, Math.floor((t - tFr + .2) / .5)) : -1;
-    vitrine(t, 2, () => caso3(t, { luz: passa, k1: seg(t, INI[8] + .5, INI[8] + .9), k2: seg(t, INI[8] + .8, INI[8] + 1.2), brC: pisca(t, tPa, tLi), brM: pisca(t, tBl, FIMC[8]), kE: seg(t, tFr - .2, tFr + .2), kO: seg(t, tAp - .3, tAp + .1), saida: ["açaí", "faltou", "faltou"], nO: t > tUm ? (t > tFa ? 3 : 1) : 0, ruim: i => i > 0 && t > tFa ? 1 : 0 }));
-    caderneta(t, seg(t, INI[8] + .5, INI[8] + 1.1), [["PISTA", "um item faltou", "", seg(t, tPi - .1, tPi + .3)], ["1ª HIPÓTESE", "lista errada?", "", seg(t, tLi - .1, tLi + .3), "#7c3aed"], ["2ª HIPÓTESE", "bloco fora do lugar?", "", seg(t, tBl - .1, tBl + .3), "#7c3aed"]]);
-    caio(XC, YP, SP, [[INI[8], "curiosa"], [tUm - .05, "surpresa"], [tPi, "foco"], [tLi - .05, "pensando"]], t); virado(XD, () => duda(XD, YP, SP, [[INI[8], "explicando"], [tUm - .05, "confusa"], [tBl - .05, "explicando"]], t));
+    vitrine(t, 2, () => caso3(t, { luz: passa, k1: seg(t, INI[8] + .5, INI[8] + .9), k2: seg(t, INI[8] + .8, INI[8] + 1.2), brC: pisca(t, tPa, tLi), brM: pisca(t, tBl, FIMC[8]), kE: seg(t, tFr - .2, tFr + .2), kO: seg(t, tAp - .3, tAp + .1), saida: ["açaí", "", ""], nO: t > tUm ? 1 : 0, ruim: i => i === 0 ? seg(t, tUm + .5, tUm + .8) : 0, falta: seg(t, tFa - .1, tFa + .3) }));
+    caderneta(t, seg(t, INI[8] + .5, INI[8] + 1.1), [["PISTA", "faltou item na tela", "", seg(t, tPi - .1, tPi + .3)], ["1ª HIPÓTESE", "lista errada?", "", seg(t, tLi - .1, tLi + .3), "#7c3aed"], ["2ª HIPÓTESE", "bloco fora do lugar?", "", seg(t, tBl - .1, tBl + .3), "#7c3aed"]]);
+    virado(XD, () => caio(XD, YP, SP, [[INI[8], "curiosa"], [tUm - .05, "surpresa"], [tPi, "foco"], [tLi - .05, "pensando"]], t)); virado(X1, () => duda(X1, YP, SP, [[INI[8], "explicando"], [tUm - .05, "confusa"], [tBl - .05, "explicando"]], t));
     placar(t, 2, cam[2]);
   } };
 CENAS[9] = { chip: "CASO 3",
   sons() { return [[wt(9, "conferiu"), "tique"], [wt(9, "certa"), "ding"], [wt(9, "errada", 1) - .1, "glitch"], [wt(9, "errada", 1) + .2, "alerta"], [wt(9, "bem"), "pop"], [wt(9, "Segunda"), "pop"], [wt(9, "embaixo"), "zum"], [wt(9, "colocou"), "voa"], [wt(9, "dentro"), "tec"], [wt(9, "sairam") - .2, "click"], [wt(9, "caju"), "pop"], [wt(9, "uva"), "pop"], [wt(9, "acai"), "pop"], [tCar(2), "carimbo"], [tCar(2) + .2, "festa"]]; },
   draw(t) {
     const tCf = wt(9, "conferiu"), tCe = wt(9, "certa"), tHe = wt(9, "Hipotese", 1), tEr = wt(9, "errada", 1), tTu = wt(9, "Tudo"), tSe = wt(9, "Segunda"), tMo = wt(9, "mostrar"), tEm = wt(9, "embaixo"), tCo = wt(9, "colocou"), tDe = wt(9, "dentro"), tSa = wt(9, "sairam"), q = [wt(9, "caju"), wt(9, "uva"), wt(9, "acai")], T = tCar(2);
-    const cam = camAt(t, [[INI[9], 960, 540, 1.02], [tCf - .3, 960, 540, 1.02], [tCf + .4, 620, 420, 1.35], [tHe - .3, 620, 420, 1.36], [tHe + .3, 1625, 800, 2.05], [tSe - .5, 1630, 800, 2.07], [tSe + .3, 680, 474, 1.2], [tSa - .5, 680, 474, 1.21], [tSa + .1, 960, 540, 1], [FIMC[9], 960, 540, 1.01]]);
+    const cam = camAt(t, [[INI[9], 960, 540, 1.02], [tCf - .3, 960, 540, 1.02], [tCf + .4, 620, 420, 1.35], [tHe - .3, 620, 420, 1.36], [tHe + .3, 1680, 800, 2.05], [tSe - .5, 1686, 800, 2.07], [tSe + .3, 760, 474, 1.2], [tSa - .5, 760, 474, 1.21], [tSa + .1, 960, 540, 1], [FIMC[9], 960, 540, 1.01]]);
     museu(t, cam, 0, CORES_CASO[2]); const rodou = t > tSa - .1, n = rodou ? q.filter(a => t > a - .05).length : 1, dentro = seg(t, tCo, tDe + .3);
     vitrine(t, 2, () => { const cf = t > tCf && t < tCe + .4 ? Math.min(2, Math.floor((t - tCf) / .55)) : -1;
-      const [xM, yM] = caso3(t, { luz: rodou && n ? n - 1 : cf, ok: i => surge(t, tCf + .3 + i * .5, tSe), k1: 1, k2: 1, dentro, brM: pisca(t, tMo, tDe + .5), brC: 0, kE: 1, kO: 1, saida: rodou ? ["caju", "uva", "açaí"] : ["açaí", "faltou", "faltou"], nO: rodou ? n : 3, ruim: i => !rodou && i > 0 ? 1 : 0, bom: () => rodou ? 1 : 0 });
+      const [xM, yM] = caso3(t, { luz: rodou && n ? n - 1 : cf, ok: i => surge(t, tCf + .3 + i * .5, tSe), k1: 1, k2: 1, dentro, brM: pisca(t, tMo, tDe + .5), brC: 0, kE: 1, kO: 1, saida: rodou ? ["caju", "uva", "açaí"] : ["açaí", "", ""], nO: rodou ? n : 1, ruim: i => !rodou && i === 0 ? 1 : 0, falta: rodou ? 0 : 1 - seg(t, tDe - .2, tDe + .2), bom: () => rodou ? 1 : 0 });
       const kf = surge(t, tEm, tCo - .1); if (kf > 0) etiqueta("fora dele", 620, 676, xM + 250, yM + 46, kf);
       if (t > tCf - .4 && t < tHe) { const u = eio(seg(t, tCf, tCe)); g.save(); g.globalAlpha *= surge(t, tCf - .3, tHe); peca3d("lupa", gira(t), lerp(190, 550, u), 266 + 78 + Math.sin(t * 2) * 5, .6, 0); g.restore(); }
       rodarEmVitrine(t, tSa - .3); carimbada3d(t, 2, 452, 470); });
-    caderneta(t, 1, [["PISTA", "um item faltou", "", 1], ["1ª HIPÓTESE", "lista errada?", "", 1, "#7c3aed", { k: seg(t, tEr, tEr + .3), nao: true }], ["2ª HIPÓTESE", "bloco fora do lugar?", "", 1, "#7c3aed", { k: seg(t, tDe + .3, tDe + .6) }]]);
-    caio(XC, YP, SP, [[INI[9], "explicando"], [tCf - .05, "foco"], [tEr - .05, "triste"], [tTu + .3, "feliz"], [tSe - .05, "pensando"], [tSa, "feliz"]], t); virado(XD, () => duda(XD, YP, SP, [[INI[9], "curiosa"], [tTu - .05, "feliz"], [tSe, "explicando"], [tCo - .05, "foco"], [tSa, "animada"]], t));
-    tela(); if (t < tHe + .2) pilula("a lista está certa!", 960, 868, surge(t, tCe, tHe + .1), "#dcfce7", 50, "#14532d");
+    caderneta(t, 1, [["PISTA", "faltou item na tela", "", 1], ["1ª HIPÓTESE", "lista errada?", "", 1, "#7c3aed", { k: seg(t, tEr, tEr + .3), nao: true }], ["2ª HIPÓTESE", "bloco fora do lugar?", "", 1, "#7c3aed", { k: seg(t, tDe + .3, tDe + .6) }]]);
+    virado(XD, () => caio(XD, YP, SP, [[INI[9], "explicando"], [tCf - .05, "foco"], [tEr - .05, "triste"], [tTu + .3, "feliz"], [tSe - .05, "pensando"], [tSa, "feliz"]], t)); virado(X1, () => duda(X1, YP, SP, [[INI[9], "curiosa"], [tTu - .05, "feliz"], [tSe, "explicando"], [tCo - .05, "foco"], [tSa, "animada"]], t));
+    tela(); if (t < tHe + .2) pilula("a lista está certa!", 960, 880, surge(t, tCe, tHe + .1), "#dcfce7", 50, "#14532d");
     pilula("errar uma hipótese faz parte!", 960, 192, surge(t, tTu, tSe - .1), YEL, 48);
     pilula("o mostrar vai para dentro do para cada", 700, 896, surge(t, tCo, tSa - .2), YEL, 44);
     glitch(t, tEr - .1, .25, .5); placar(t, 2, cam[2]);
@@ -338,16 +340,16 @@ CENAS[11] = { chip: "CASO 4",
   sons() { return [[wt(11, "ia"), "whoosh"], [wt(11, "avisou"), "pop"], [wt(11, "dentro"), "zum"], [wt(11, "uma"), "ding"], [wt(11, "corrigiu"), "tec"], [wt(11, "duas") - .2, "voa"], [wt(11, "ficaram"), "ding"], [tCar(3), "carimbo"], [tCar(3) + .2, "festa"]]; },
   draw(t) {
     const tIa = wt(11, "ia"), tAv = wt(11, "avisou"), tLa = wt(11, "la"), tUm = wt(11, "uma"), tCo = wt(11, "corrigiu"), tDu = wt(11, "duas"), tMt = tDu - .15, certo = t > tCo + .6, sai = t > tMt + .3, T = tCar(3);
-    const cam = camAt(t, [[INI[11], 960, 540, 1.02], [tLa - .2, 960, 540, 1.02], [tLa + .5, 640, 478, 1.2], [tDu - .7, 640, 478, 1.21], [tDu - .25, 960, 540, 1], [FIMC[11], 960, 540, 1.01]]);
+    const cam = camAt(t, [[INI[11], 960, 540, 1.02], [tLa - .2, 960, 540, 1.02], [tLa + .5, 760, 478, 1.2], [tDu - .7, 760, 478, 1.21], [tDu - .25, 960, 540, 1], [FIMC[11], 960, 540, 1.01]]);
     museu(t, cam, 0, CORES_CASO[3]);
-    vitrine(t, 3, () => { caso4(t, { t0: -9, certo, brD: pisca(t, tLa, tDu - .3), brT: pisca(t, tCo, tDu), brCh: pisca(t, tDu, T - .4), kE: 1, kO: 1, nO: 4, ruim: 1, saiCerto: sai }); [0, 1].forEach(i => fioErro(t, i, sai ? 1 - seg(t, T - .6, T - .3) : 1, certo ? "#22c55e" : "#ef4444")); carimbada3d(t, 3, 452, 470); });
-    caderneta(t, 1, [["PISTA", "a mesma parte errada", "em vários lugares", 1], ["O CONSERTO", "lá dentro,", "uma vez só", seg(t, tLa - .1, tLa + .3), VERDE_E, { k: seg(t, tDu + .4, tDu + .7) }]]);
+    vitrine(t, 3, () => { caso4(t, { t0: -9, certo, brD: pisca(t, tLa, tDu - .3), brT: pisca(t, tCo, tDu), brCh: pisca(t, tDu, T - .4), kE: 1, kO: 1, nO: 4, ruim: 1, saiCerto: sai }); [0, 1].forEach(i => fioErro(t, i, sai ? 1 - seg(t, T - .6, T - .3) : 1, sai ? "#22c55e" : "#ef4444")); rodarEmVitrine(t, tMt - .25, 700, 716); carimbada3d(t, 3, 452, 470); });
+    caderneta(t, 1, [["PISTA", "a mesma parte errada", "em vários lugares", 1], t < tLa ? ["QUER DIZER", "o erro mora dentro", "do bloco próprio", 1, ROXO_B] : ["O CONSERTO", "lá dentro,", "uma vez só", seg(t, tLa - .1, tLa + .3), VERDE_E, { k: seg(t, tDu + .4, tDu + .7) }]]);
     /* o Caio corre para a primeira linha; a Duda segura */
-    const vai = eio(seg(t, tIa - .1, tIa + .9)), volta = eio(seg(t, tAv, tAv + .8)), xc = lerp(lerp(XC, 1300, vai), XC, volta); virado(xc, () => caio(xc, YP, SP, [[INI[11], "animada"], [tAv - .05, "surpresa"], [tUm, "maravilhada"], [tDu, "feliz"]], t, (vai > 0 && vai < 1) || (volta > 0 && volta < 1) ? 1 : 0));
-    const xd = lerp(XD, 1600, eio(seg(t, tAv - .4, tAv + .2)) * (1 - eio(seg(t, tLa + .6, tLa + 1.2)))); virado(xd, () => duda(xd, YP, SP, [[INI[11], "curiosa"], [tAv - .1, "surpresa"], [tLa - .05, "explicando"], [tCo - .05, "foco"], [tDu, "orgulhosa"]], t, 0));
-    tela(); const kb = surge(t, tAv, tLa + .1); if (kb > 0) balao("espera, Caio!", 1590, 566, kb, -1);
+    const vai = eio(seg(t, tIa - .1, tIa + .9)), volta = eio(seg(t, tAv, tAv + .8)), xc = lerp(lerp(XC, 1300, vai), XD + 10, volta); virado(xc, () => caio(xc, YP, SP, [[INI[11], "animada"], [tAv - .05, "surpresa"], [tUm, "maravilhada"], [tDu, "feliz"]], t, (vai > 0 && vai < 1) || (volta > 0 && volta < 1) ? 1 : 0));
+    const pega = eio(seg(t, tAv - .3, tAv + .7)), xd = lerp(XD, X1 + 10, pega); virado(xd, () => duda(xd, YP, SP, [[INI[11], "curiosa"], [tAv - .1, "surpresa"], [tLa - .05, "explicando"], [tCo - .05, "foco"], [tDu, "orgulhosa"]], t, pega > 0 && pega < 1 ? 1 : 0));
+    tela(); const kb = surge(t, tAv, tLa + .1); if (kb > 0) balao("espera, Caio!", 1500, 584, kb, 1);
     matchCut(t, tMt, { x: 560, y: 356, w: 330, h: 72, r: 36, cor: "#fff" }, { x: 1036, y: 566, w: 300, h: 50, r: 12, cor: "#166534" }, .6, e => txt("Bom dia!", 0, 2, 40, 900, e < .5 ? NAVY : "#fde68a"));
-    pilula("consertou uma vez, valeu para as duas chamadas!", 650, 868, surge(t, wt(11, "ficaram"), T - .4), YEL, 42);
+    pilula("consertou uma vez, valeu para as duas!", 650, 868, surge(t, wt(11, "ficaram"), T - .4), YEL, 42);
     placar(t, 3, cam[2]);
   } };
 
@@ -379,7 +381,7 @@ CENAS[13] = { chip: "ONDE EU USO ISSO?",
     cartaoBranco(400, 550, 500, 640, seg(t, tMe - .25, tMe + .2), -.015, () => { txt("O MECÂNICO", 0, -262, 48, 900, NAVY); carro(-20, -90, 1.05, t); [["bateria", tPc], ["freio", tPc + .7], ["farol", tDf]].forEach(([s, tt], i) => { const y = 24 + i * 72, k = seg(t, tt - .1, tt + .25); g.fillStyle = k > 0 ? (i === 2 ? "#fee2e2" : "#dcfce7") : "#f1f5f9"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-215, y - 29, 270, 58, 14); g.fill(); g.stroke(); txt(s, -190, y + 2, 38, 800, NAVY, "left"); visto(20, y, 22, k, i === 2); }); peca3d("chave", gira(t), 150, 90, .34, Math.sin(t * 3) * .22); txtFit("testa uma peça de cada vez", 0, 254, 430, 35, 800, NAVY); });
     cartaoBranco(960, 550, 500, 640, seg(t, tMd - .25, tMd + .2), .012, () => { txt("O MÉDICO", 0, -262, 48, 900, NAVY); const e = Math.max(0, Math.sin(t * 5)); if (t > tEx) brilho(-60, -60, 220, .6 * e, t, "96,165,250"); peca3d("estetoscopio", gira(t), -96, -64, .5, Math.sin(t * 2) * .05); peca3d("caderno", gira(t, 2), 132, -84, .34, .06); [["o que você sente?", tPg], ["exame de sangue", tEx]].forEach(([s, tt], i) => { const y = 108 + i * 68, k = seg(t, tt - .1, tt + .25); if (k <= 0) return; g.save(); g.globalAlpha *= cl(k * 2); g.fillStyle = "#fef9c3"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-215, y - 29, 430, 58, 14); g.fill(); g.stroke(); txt(s, -190, y + 2, 35, 800, NAVY, "left"); visto(180, y, 20, seg(t, tPi + i * .2, tPi + .3 + i * .2)); g.restore(); }); txt("junta as pistas", 0, 254, 38, 800, NAVY); });
     cartaoBranco(1520, 550, 500, 640, seg(t, tCt - .25, tCt + .2), -.012, () => { txt("A CONTA", 0, -262, 48, 900, NAVY); g.fillStyle = "#f1f5f9"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-190, -214, 380, 90, 16); g.fill(); g.stroke(); txt("12 × 3 + 4 = 41", 0, -166, 48, 900, t > tEr ? VERM_E : NAVY);
-      [["1º", "12 × 3 = 36", tP1, 0], ["2º", "36 + 4 = 41", tP2, 1]].forEach(([p, s, tt, ruim], i) => { const y = -48 + i * 104, k = seg(t, tt - .1, tt + .25); if (k <= 0) return; g.save(); g.globalAlpha *= cl(k * 2); txt(p, -196, y, 40, 900, "#7c3aed", "left"); txt(s, -130, y, 48, 900, NAVY, "left"); if (!ruim) visto(196, y, 24, seg(t, tt + .3, tt + .6)); else { const c = eout(seg(t, tEr - .2, tEr + .3)); if (c > 0) { g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.beginPath(); g.font = `900 48px ${F}`; g.ellipse(-130 + g.measureText("36 + 4 = 41").width - g.measureText("41").width / 2, y, 50, 40, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * c); g.stroke(); } } g.restore(); });
+      [["1º", "12 × 3 = 36", tP1, 0], ["2º", "36 + 4 = 41", tP2, 1]].forEach(([p, s, tt, ruim], i) => { const y = -48 + i * 104, k = seg(t, tt - .1, tt + .25); if (k <= 0) return; g.save(); g.globalAlpha *= cl(k * 2); txt(p, -196, y, 40, 900, "#7c3aed", "left"); txt(s, -130, y, 48, 900, NAVY, "left"); if (!ruim) visto(196, y, 24, seg(t, tt + .3, tt + .6)); else { const c = eout(seg(t, tEr - .2, tEr + .3)); if (c > 0) { g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.beginPath(); g.font = `900 48px ${F}`; g.ellipse(-130 + g.measureText("36 + 4 = 41").width - g.measureText("41").width / 2 + 5, y, 44, 38, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * c); g.stroke(); } } g.restore(); });
       const k4 = seg(t, tEr + .3, tEr + .6); if (k4 > 0) { g.save(); g.translate(0, 164); g.scale(back(cl(k4)), back(cl(k4))); g.fillStyle = "#dcfce7"; g.strokeStyle = NAVY; g.lineWidth = 4; rr(-150, -38, 300, 76, 16); g.fill(); g.stroke(); txt("36 + 4 = 40", 0, 2, 44, 900, VERDE_E); g.restore(); } txt("refaz passo a passo", 0, 254, 38, 800, NAVY); });
     tela();
     palavra("ONDE EU USO ISSO?", 960, 480, seg(t, INI[13] + .1, INI[13] + .5) * (1 - seg(t, tMe - .45, tMe - .15)), 100);
@@ -387,7 +389,7 @@ CENAS[13] = { chip: "ONDE EU USO ISSO?",
 
 /* ================= cena 14 — CARTÃO FINAL ANIMADO (padrão desde 24/12/2026) =================
    Depois da última fala: o botão da Missão 7 é clicado, a lanterna, a lupa e o caderno pulam das vitrines, o carimbo 3D
-   desce e bate "MISSÃO 7 · RESOLVIDA", e a dupla corre e bate as mãos. Som de fechamento: "fecho". */
+   desce e bate "MISSÃO 7 · É A SUA VEZ!", e a dupla corre e bate as mãos. Som de fechamento: "fecho". */
 CENAS[14] = { chip: "",
   sons() { const v = FIM_VOZ; return [[INI[14] + .1, "whoosh"], [wt(14, "Missao") - .2, "pop"], [v + .45, "click"], [v + .5, "fecho"], [v + .95, "pop"], [v + 1.15, "pop"], [v + 1.35, "pop"], [v + 2.1, "carimbo"], [v + 3.15, "festa"], [v + 3.2, "pop"]]; },
   draw(t) {
@@ -395,13 +397,13 @@ CENAS[14] = { chip: "",
     const cam = camAt(t, [[INI[14], 960, 560, .95], [FIM, 960, 580, 1]]);
     museu(t, cam, 1); [170, 1750].forEach((x, i) => vitrineMini(i ? 3 : 0, x, 760, .86, t, 2));
     tela();
-    const corre = eio(seg(t, v + 2.4, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 60;
+    const corre = eio(seg(t, v + 2.4, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 34;
     palavra("AGORA É COM VOCÊS!", 960, 185, seg(t, INI[14] + .1, INI[14] + .5), 70);
     const kf = eout(seg(t, INI[14] + .3, INI[14] + .9)); g.save(); g.globalAlpha = kf; g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(540, 290, 840, 92, 46); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 338, 50, 900, NAVY); g.restore();
     /* as ferramentas dos detetives pulam para fora */
     [["lanterna", 450, 530, .36], ["caderno", 1430, 520, .3], ["lupa", 960, 780, .3]].forEach(([n, x, y, s], i) => { const a = v + .8 + i * .2, k = seg(t, a, a + .5); if (k <= 0) return; const arco = Math.sin(Math.PI * k) * 160, sai = eio(seg(t, v + 2.35 + i * .08, v + 2.8 + i * .08)); g.save(); g.globalAlpha *= cl(k * 4) * (1 - sai); peca3d(n, gira(t, i), lerp(960, x, eout(k)), lerp(620, y, k) - arco - Math.abs(Math.sin((t - a) * 4)) * 24 * (k >= 1 ? 1 : 0), s, Math.sin(t * 3 + i) * .1); g.restore(); });
     /* o carimbo gigante */
-    const kp = seg(t, v + 1.15, v + 1.55); if (kp > 0) { g.save(); g.translate(960, 522 + bate * 14); g.scale(back(cl(kp)), back(cl(kp))); g.rotate(-.03); g.fillStyle = "#fcd34d"; g.strokeStyle = NAVY; g.lineWidth = 8; rr(-330, -130, 660, 260, 24); g.fill(); g.stroke(); txt("MISSÃO 7", 0, -72, 72, 900, NAVY); if (t <= tC) { g.setLineDash([18, 12]); g.strokeStyle = "#b45309"; g.lineWidth = 6; rr(-210, -20, 420, 116, 18); g.stroke(); g.setLineDash([]); } else marcaResolvida(0, 40, 1.25); g.restore(); }
+    const kp = seg(t, v + 1.15, v + 1.55); if (kp > 0) { g.save(); g.translate(960, 540 + bate * 14); g.scale(.86 * back(cl(kp)), .86 * back(cl(kp))); g.rotate(-.03); g.fillStyle = "#fcd34d"; g.strokeStyle = NAVY; g.lineWidth = 8; rr(-330, -130, 660, 260, 24); g.fill(); g.stroke(); txt("MISSÃO 7", 0, -72, 72, 900, NAVY); if (t <= tC) { g.setLineDash([18, 12]); g.strokeStyle = "#b45309"; g.lineWidth = 6; rr(-210, -20, 420, 116, 18); g.stroke(); g.setLineDash([]); } else marcaSuaVez(0, 40, 1.25); g.restore(); }
     const de = ein(seg(t, tC - .4, tC)), so = eio(seg(t, tC + .2, tC + .7)); if (t > tC - .4 && so < 1) { g.save(); g.globalAlpha *= 1 - so; peca3d("carimbo", gira(t) * .5, 960 + so * 160, lerp(60, 452, de) - so * 260, .62, so * .3, 1 + bate * .08, 1 - bate * .12); g.restore(); } estouro(960, 560, t, tC, "#fca5a5");
     caio(lerp(520, 830, corre), 905 - pulo, .6, [[INI[14], "feliz"], [tMi - .05, "animada"], [v + .5, "maravilhada"], [tBate - .1, "feliz"]], t, corre > 0 && corre < 1 ? 1 : 0);
     virado(lerp(1400, 1090, corre), () => duda(lerp(1400, 1090, corre), 905 - pulo, .6, [[INI[14], "animada"], [v + .5, "maravilhada"], [tBate - .1, "feliz"]], t, corre > 0 && corre < 1 ? 1 : 0));
@@ -409,7 +411,7 @@ CENAS[14] = { chip: "",
     botaoMissao("Missão 7", 960, 560, seg(t, tMi - .25, tMi + .2), t, tCl);
     confete(t, tCl, 960, 560);
   } };
-function marcaResolvida(x, y, s) { g.save(); g.translate(x, y); g.rotate(-.06); g.scale(s, s); g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.fillStyle = "rgba(254,226,226,.92)"; rr(-190, -44, 380, 88, 16); g.fill(); g.stroke(); txt("RESOLVIDA ✓", 0, 3, 50, 900, "#dc2626"); g.restore(); }
+function marcaSuaVez(x, y, s) { g.save(); g.translate(x, y); g.rotate(-.06); g.scale(s, s); g.strokeStyle = "#dc2626"; g.lineWidth = 8; g.fillStyle = "rgba(254,226,226,.92)"; rr(-190, -44, 380, 88, 16); g.fill(); g.stroke(); txt("É A SUA VEZ!", 0, 3, 50, 900, "#dc2626"); g.restore(); }
 
 comTransicoes(CENAS, { 1: "iris", 2: "cortina", 3: "wipe", 4: "iris", 6: "cortina", 8: "wipe", 10: "iris", 12: "cortina", 13: "wipe", 14: "iris" });
 iniciarVideo(CENAS);
