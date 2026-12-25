@@ -32,3 +32,12 @@ Texto conferido com a fonte atual (`fontes/informatica-8ano-2027-1bim.md`, M6, e
 **O que eu não tenho certeza (para o professor):**
 1. Na fila, o Léo é o "quarenta e dois" (número inventado, para combinar com a fila enorme); a apostila não dá número.
 2. Os fractais aparecem no "Onde eu uso isso?" só como exemplo (samambaia), sem citar o número da missão.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos:** matrioska (inteira, tampa e base, por isso ela abre de verdade), pipoca, foguete do filme e pasta. Fila, espelhos, cinema, blocos e letras seguem em 2D.
+- **Vinheta:** rodízio (8º M6).
+- **Fila (1, 5 e 6):** são 42 pessoas de verdade, em três voltas; a pergunta anda de uma em uma até o primeiro e a resposta volta somando 1 até o Léo.
+- **Cena 9:** as chamadas aparecem encaixadas, contar(3) → contar(2) → contar(1) → contar(0).
+- **Cenas 10 a 12:** os blocos são os do editor (“para contar”, “se … faça … senão”, “alterar n por -1”, “contar”). Sem o “se”, a tela passa do zero e não para.
+- **Samambaia (14):** desenhada por recursão de verdade, com três níveis.
+- **Final animado (4,4 s):** as matrioskas abrem uma dentro da outra até a última, que não abre: “CASO BASE!”.
