@@ -29,7 +29,7 @@ const miolo = luzM(new THREE.SphereGeometry(1.5, 32, 24), '#fff3b0', 1, 0, 0, 0,
 const icone = new THREE.Group(); { M(caixa(2.5, 1.6, .2, .1), toon('#334155'), 0, .5, 0, icone); luzM(caixa(2.2, 1.3, .06, .04), '#38bdf8', .15, 0, .5, .11, icone); M(caixa(.35, .5, .14, .04), toon(COR.aco), 0, -.45, 0, icone); M(caixa(1.2, .12, .4, .05), toon(COR.aco), 0, -.7, .05, icone); const p = new THREE.Shape(); p.moveTo(-.28, -.36); p.lineTo(.4, 0); p.lineTo(-.28, .36); p.closePath(); M(new THREE.ExtrudeGeometry(p, { depth: .1, bevelEnabled: false }), toon(COR.amarelo), 0, .5, .15, icone); }
 const VOA = [ /* objeto, ângulo da face, tamanho na face, altura na face, destino, quando sai */
   { o: topo, a: 0, e: 0, y: 0, dest: [0, A.topo, 0], t: 4.6 }, { o: mis, a: PI / 2, e: Math.min(1, (LADO - 1.1) / mis.larg), y: -.35, dest: [0, A.mis, 0], t: 4.72 },
-  { o: serie, a: PI, e: 1.28, y: 0, dest: [0, A.serie, .4], t: 5.75 }, { o: prof, a: -PI / 2, e: (LADO - .7) / 8.6, y: 0, dest: [0, A.prof, .4], t: 5.95 } ];
+  { o: serie, a: PI, e: 1.28, y: 0, dest: [0, A.serie, .4], t: 5.6 }, { o: prof, a: -PI / 2, e: (LADO - .7) / 8.6, y: 0, dest: [0, A.prof, .4], t: 6.08 } ];
 VOA.forEach(v => G.add(v.o)); const nomeP = placa(['PORTAL DA', 'INFORMÁTICA'], LADO - .7, 1.5, .06, AZ, '#ffffff', .57, .02); nomeP.position.set(0, -1.75, 0); nomeP.corpo.idDe = F.frente.f.children[0]; icone.add(nomeP); G.add(icone, tit);
 
 /* ---------- cubo de neon que gira atrás do texto ---------- */
@@ -37,7 +37,7 @@ const NE = new THREE.Group(); G.add(NE); const NL = 21, vn = [];
 for (let e = 0; e < 3; e++) for (const a of [-1, 1]) for (const b of [-1, 1]) { const d = [.24, .24, .24]; d[e] = NL + .24; const p = [0, 0, 0]; p[(e + 1) % 3] = a * NL / 2; p[(e + 2) % 3] = b * NL / 2; const m = luzM(new THREE.BoxGeometry(...d), [COR.ciano, COR.rosa, COR.roxo][e], .75, ...p, NE); m.semLinha = true; m.e = e; vn.push(m); }
 for (let i = 0; i < 8; i++) { const m = M(caixa(1.7, 1.7, 1.7, .25), toon(FESTA[1 + i % 6]), (i & 1 ? 1 : -1) * NL / 2, (i & 2 ? 1 : -1) * NL / 2, (i & 4 ? 1 : -1) * NL / 2, NE); m.castShadow = false; vn.push(m); }
 const solta = []; for (let i = 0; i < 16; i++) { const l = i % 2 ? 1 : -1, m = M(caixa(1, 1, 1, .15), toon(FESTA[i % 7]), 0, 0, 0, G); m.castShadow = false; m.u = { x: l * (10.4 + hash(i + 7) * 3), y: -6 + (i >> 1) * 1.65 + hash(i + 17), z: -5 + hash(i + 27) * 5, e: .45 + hash(i + 37) * .75, i }; solta.push(m); }
-const conf = confete3(G, 130, { cubos: true }), nL = tit.letras.length, JAN = 1.05, tL = i => 4.75 + i * JAN / Math.max(1, nL - 1); sombras(12, 1, 60);
+const conf = confete3(G, 130, { cubos: true, z: -4 }), nL = tit.letras.length, JAN = 1.05, tL = i => 4.75 + i * JAN / Math.max(1, nL - 1); sombras(12, 1, 60);
 
 /* giros com preparo e freio: 1 face a cada 0,62 s */
 const GIROS = [1.95, 2.6, 3.25, 3.9]; const giro = t => GIROS.reduce((s, t0) => { const k = seg(t, t0 - .1, t0 + .42); return s + (k <= 0 ? 0 : k < .2 ? -.06 * Math.sin(k / .2 * PI) : back((k - .2) / .8, 1.2)); }, 0) * -PI / 2;
@@ -66,5 +66,5 @@ function monta(t) {
   solta.forEach(m => { const d = m.u, e = back(seg(t, 5.0 + d.i * .05, 5.7 + d.i * .05)); m.visible = e > 0; m.position.set(d.x * lerp(.2, 1, e), d.y * lerp(.2, 1, e) + Math.sin(t * 1.2 + d.i) * .35, d.z); m.rotation.set(t * .7 + d.i, t * .9 + d.i * 2, 0); m.scale.setScalar(d.e * e + Z); });
   conf(t - 6.75); U.clarao.value = Math.max(Math.pow(1 - seg(t, 0, .25), 2) * .5, batida(t, ABRE + .12, .45) * .85, Math.pow(seg(t, DUR - .5, DUR), 2.2));
 }
-const sons = [[.05, 'zum'], [.2, 'whoosh'], [1.36, 'pop'], ...GIROS.map(x => [x, 'whoosh']), ...GIROS.map(x => [x + .38, 'tec']), [ABRE, 'voa'], [5.0, 'pop'], [5.75, 'pop'], [5.95, 'whoosh'], [6.75, 'ding'], [9.4, 'sino']]; for (let i = 0; i < nL; i += 2) sons.push([tL(i) + .4, 'tec']);
+const sons = [[.05, 'zum'], [.2, 'whoosh'], [1.36, 'pop'], ...GIROS.map(x => [x, 'whoosh']), ...GIROS.map(x => [x + .38, 'tec']), [ABRE, 'voa'], [5.0, 'pop'], [5.6, 'pop'], [6.08, 'whoosh'], [6.75, 'ding'], [9.4, 'sino']]; for (let i = 0; i < nL; i += 2) sons.push([tL(i) + .4, 'tec']);
 iniciar(monta, sons);

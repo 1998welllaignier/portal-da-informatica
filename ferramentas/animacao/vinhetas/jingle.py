@@ -208,7 +208,7 @@ def cubo3d(d):
     for m in (38, 50, 57, 62, 66, 69, 74, 78, 81): poe(out, 4.44, tom(m, 2.6, "serra" if m < 60 else "sino", .055 if m < 60 else .13, .01, 1.6))
     poe(out, 4.44, bumbo()); poe(out, 4.44, prato())
     for i, m in enumerate([74, 78, 81, 85, 86, 90, 93, 97]): poe(out, 5.0 + i * .13, tom(m, .35, "sino", .14))
-    poe(out, 5.95, tom(90, .5, "sino", .14)); b = 60 / 112
+    poe(out, 6.4, tom(90, .5, "sino", .14)); b = 60 / 112
     for i in range(int((d - 6.75) / b) + 1):
         t0 = 6.75 + i * b; poe(out, t0, bumbo() * .5); poe(out, t0 + b / 2, chimbal() * .8); poe(out, t0, lp(tom([38, 43, 45, 38][i % 4] + 12, b * .8, "quad", .12, .01, .1), 600))
         if i % 2 == 1: poe(out, t0, palma() * .35)

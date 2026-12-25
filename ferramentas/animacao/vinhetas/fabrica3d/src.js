@@ -62,7 +62,7 @@ let V = 6; for (; V < 12; V += .1) { const f = todos.map(q => ({ q, c0: q.x - V 
 todos.forEach(q => { q.j.x += q.d; q.x += q.d; if (q.j.o === prof) bracos[3].jobs[bracos[3].jobs.length - 1].x += q.d; });
 /* outros produtos na esteira: antes e depois das letras */
 { const cs = todos.map(q => q.x - V * q.j.tg), hi = Math.max(...cs) + 2.6, lo = Math.min(...cs) - 6.6, fz = [() => tecla('A', COR.rosa), rato, chip, () => tecla('7', COR.ciano), pendrive, monitor, () => tecla('K', COR.amarelo)];
-  for (let i = 0; i < 20; i++) { const frente = i < 8, o = fz[i % 7](), k = i % 7, e = [1.15, 1.35, .62, 1.15, .95, .72, 1.15][k]; o.scale.setScalar(e); if (k === 2 || k === 4) o.rotation.set(-.25, -.3, 0); else o.rotation.set(k === 5 ? 0 : .35, k === 5 ? .25 : -.5, 0); o.c = frente ? hi + i * 2.7 : lo - (i - 8) * 3.6; o.yb = YE + [.36, .16, .75, .36, .72, .98, .36][k]; G.add(o); itens.push(o); } }
+  for (let i = 0; i < 20; i++) { const frente = i < 8, k = frente ? i % 7 : [0, 1, 3, 2, 6][i % 5] /* depois da placa do professor, só peça baixa: nada passa na frente do nome */, o = fz[k](), e = [1.15, 1.35, .62, 1.15, .95, .72, 1.15][k]; o.scale.setScalar(e); if (k === 2 || k === 4) o.rotation.set(-.25, -.3, 0); else o.rotation.set(k === 5 ? 0 : .35, k === 5 ? .25 : -.5, 0); o.c = frente ? hi + i * 2.7 : lo - (i - 8) * 3.6; o.yb = YE + [.36, .16, .75, .36, .72, .98, .36][k]; G.add(o); itens.push(o); } }
 /* faíscas do encaixe */
 const fa = []; bracos.forEach(b => b.jobs.forEach(j => { if (j.dx) return; for (let i = 0; i < 6; i++) { const m = luzM(new THREE.BoxGeometry(.09, .42, .09), i % 2 ? COR.amarelo : '#ffffff', 1, 0, 0, 0, G); m.semLinha = true; m.j = j; m.a = i / 6 * Math.PI * 2 + .4; fa.push(m); } }));
 
@@ -77,14 +77,14 @@ function mao(b, t) { /* onde está a ventosa: descanso → pega → encaixa → 
   if (t <= P[0][0]) return P[0].slice(1); for (let i = 1; i < P.length; i++) if (t <= P[i][0]) { const a = P[i - 1], c = P[i], k = suave(seg(t, a[0], c[0])); return [1, 2, 3].map(n => lerp(a[n], c[n], k)); } return P[P.length - 1].slice(1); }
 function monta(t) {
   const on = seg(t, LIGA, LIGA + .06), tb = Math.max(t, LIGA + .1), u = tb - LIGA, pisca = t < LIGA ? 0 : t < LIGA + .5 ? (Math.sin(t * 55) > -.2 ? 1 : .35) : 1;
-  U.escuro.value = lerp(.62, 0, pisca * on); U.estrelas.value = 0; U.halo.value = .2; amb_(on * pisca);
+  U.escuro.value = lerp(.5, 0, pisca * on); U.estrelas.value = 0; U.halo.value = .2; amb_(on * pisca);
   const k = eio(seg(t, .72, 2.15)), f = eio(seg(t, 2.2, DUR)), fim = eio(seg(t, DUR - .8, DUR)), tr = todos.reduce((s, q) => s + batida(t, q.j.tp, .1), 0) * Math.sin(t * 90) * .018 + batida(t, 1.93, .22) * Math.sin(t * 80) * .08;
-  cam.position.set(lerp(lerp(-10.2, -3.2, k), lerp(-1.6, 1.4, f), k), lerp(-2.6, .55, k) + tr, lerp(12.2, lerp(19.9, 18.9, f), k) - fim * 3); cam.lookAt(lerp(-10.8, 0, k), lerp(-4.7, 0, k) + tr, lerp(5, 0, k)); cam.fov = 42;
+  cam.position.set(lerp(lerp(-10.2, -3.2, k), lerp(-1.6, 1.4, f), k), lerp(-2.6, .55, k) + tr, lerp(lerp(14.6, 11.6, eout(seg(t, 0, .75))), lerp(19.9, 18.9, f), k) - fim * 3); cam.lookAt(lerp(-10.8, 0, k), lerp(-4.7, 0, k) + tr, lerp(5, 0, k)); cam.fov = 42;
   sol.position.set(lerp(-7, 5, eio(seg(t, 6.5, 9.5))), 11, 15); sol.target.position.set(0, 0, 0);
   eng.forEach(e => { e.rotation.z = u * e.v * 1.1; }); janelas.forEach((j, i) => { j.v.brilho = .12 + .1 * Math.sin(t * 2 + i); }); sirenes.forEach((s, i) => { s.v.brilho = t < LIGA ? .05 : .25 + .75 * Math.max(0, Math.sin(t * 7 + i * Math.PI)); });
   const mod = (x, m) => ((x % m) + m) % m; riscas.forEach((m, i) => { m.position.x = mod(i * 1.6 + tb * V, 41.6) - 20.8; }); listras.forEach((m, i) => { m.position.x = mod(i * 1.6 + tb * V, 41.6) - 20.8; });
   itens.forEach((o, i) => { o.position.set(o.c + V * tb, o.yb + Math.abs(Math.sin(tb * 9 + i)) * .03, ZE); });
-  { const ap = t < LIGA ? eio(seg(t, .2, LIGA)) : 1 - eio(seg(t, .7, 1.15)); botao.position.y = lerp(.3, .14, t < LIGA ? seg(t, LIGA - .07, LIGA) : 1 - seg(t, .7, .85) * .4); botao.brilho = on ? .9 : .25; dedo.position.set(-10.8, lerp(-1.1, -4.4, ap), 5.2); dedo.visible = t < 1.2; }
+  { const ap = t < LIGA ? eio(seg(t, .05, LIGA)) : 1 - eio(seg(t, .7, 1.15)); botao.position.y = lerp(.3, .14, t < LIGA ? seg(t, LIGA - .07, LIGA) : 1 - seg(t, .7, .85) * .4); botao.brilho = on ? .9 : .35 + .3 * Math.sin(t * 16); dedo.position.set(-10.8, lerp(-1.1, -4.4, ap), 5.2); dedo.visible = t < 1.2; }
   { const e = t < 1.05 ? 0 : t < 1.5 ? (Math.sin(t * 60) > 0 ? 1 : .15) : 1; neon.forEach(n => { n.brilho = e * (.75 + .25 * Math.sin(t * 5)); n.m1.color.set(e > .5 ? COR.rosa : '#5a2a48'); }); topo.letras.forEach((p, i) => p.scale.setScalar(back(seg(t, 1.05 + i * .02, 1.4 + i * .02)) + Z)); }
   { const q = seg(t, 1.5, 2.55); MIS.position.set(0, lerp(9, A.mis, quica(q)), .1); MIS.rotation.z = Math.sin(t * 5.5) * .07 * Math.exp(-(t - 1.9) * .9) * seg(t, 1.5, 1.9) + Math.sin(t * 1.7) * .008; }
   bracos.forEach(b => { const w = mao(b, t); b.visible = w[1] > -9.5 && t > b.jobs[0].tg - .6; if (b.visible) pose(b, w[0], w[1], w[2]);
