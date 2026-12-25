@@ -31,3 +31,11 @@ Nenhum bloco do editor nesta missão (o Básico é no portal: achar o menor de c
 **O que eu não tenho certeza (para o professor):**
 1. Na lista da apostila (7, 2, 9, 4), a bolha também faz 3 trocas; por isso a comparação de trocas da história usa 4, 3, 2, 1 (bolha 6 × seleção 2), que é a lista que mais dá trabalho à bolha.
 2. Com 14 cenas, é o mais curto dos cinco (cerca de 3 min 35 s de fala), porque a missão é menor.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos:** contêineres (1, 2, 3, 4, 7 e 9), navio, galão de combustível, troféu, bola e baralho. Porto, guindaste, personagens e letras seguem em 2D.
+- **Vinheta:** rodízio (8º M7).
+- **Guindaste com dois carrinhos:** a troca é de verdade: um contêiner passa por cima e o outro por baixo, e o tanque desce um pouco a cada troca (o mesmo gasto na bolha e na seleção).
+- **Cenas 4 e 5:** os passos usam outra lista (3, 9, 1, 4), para não repetir a do navio.
+- **Cena 3:** os colegas do recreio têm estrelas; o capitão escolhe quem tem mais, e depois quem tem mais do que sobrou.
+- **Final animado (4,4 s):** quatro contêineres caem fora de ordem, uma troca só arruma tudo: “PORTO EM ORDEM!”.
