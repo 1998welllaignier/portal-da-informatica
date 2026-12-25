@@ -56,7 +56,9 @@ function janelaEditor(x, y, w, h, gavetas, aberta, kAberta, t) {
 }
 /** botão ▶ Rodar (aperta = 0..1, afunda e volta) */
 function botaoRodar(x, y, aperta, t) { const d = Math.sin(Math.PI * cl(aperta)) * 8; g.save(); g.translate(x, y + d);
-  g.fillStyle = "#15803d"; rr(-104, -38 + 8 - d, 208, 76, 38); g.fill(); g.fillStyle = "#22c55e"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-104, -38, 208, 76, 38); g.fill(); g.stroke(); txt("▶ Rodar", 0, 2, 36, 900, "#fff"); g.restore(); }
+  g.fillStyle = "#15803d"; rr(-104, -38 + 8 - d, 208, 76, 38); g.fill(); g.fillStyle = "#22c55e"; g.strokeStyle = NAVY; g.lineWidth = 5; rr(-104, -38, 208, 76, 38); g.fill(); g.stroke(); trianguloPlay(-64, 0, 15); txt("Rodar", 18, 2, 36, 900, "#fff"); g.restore(); }
+/** triângulo de "play" desenhado: o caractere ▶ virava um emoji laranja quadrado (25/12/2026) */
+function trianguloPlay(x, y, r) { g.fillStyle = "#fff"; g.lineJoin = "round"; g.beginPath(); g.moveTo(x - r * .8, y - r); g.lineTo(x + r, y); g.lineTo(x - r * .8, y + r); g.closePath(); g.fill(); }
 /** telinha de saída do programa (o que o "mostrar na tela" escreve) */
 function telaSaida(x, y, w, h, linhas, k, t) { g.save(); g.translate(x, y); g.fillStyle = "#0f172a"; g.strokeStyle = NAVY; g.lineWidth = 6; rr(0, 0, w, h, 22); g.fill(); g.stroke();
   txt("📺 Tela do programa", 24, 34, 26, 800, "#93c5fd", "left");

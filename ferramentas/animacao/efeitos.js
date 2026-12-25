@@ -225,7 +225,7 @@ function botaoMissao(texto, x, y, k, t, tClique, cor) {
   if (t > tClique - .6) brilho(0, 0, w * .7, .8, t);
   g.fillStyle = "#0f172a"; rr(-w / 2 + 8, -52 + 12, w, 104, 52); g.fill();
   g.fillStyle = cor || "#22c55e"; g.strokeStyle = NAVY; g.lineWidth = 7; rr(-w / 2, -52 + 8 * ap, w, 104, 52); g.fill(); g.stroke();
-  txt("▶ " + texto, 0, 4 + 8 * ap, 64, 900, "#fff"); g.restore();
+  { const yy = 2 + 8 * ap, xx = -w / 2 + 62; g.fillStyle = "#fff"; g.beginPath(); g.moveTo(xx - 18, yy - 25); g.lineTo(xx + 24, yy); g.lineTo(xx - 18, yy + 25); g.closePath(); g.fill(); } txt(texto, 32, 4 + 8 * ap, 64, 900, "#fff"); g.restore();
   /* a setinha chega por baixo, à direita, e clica */
   const ch = seg(t, tClique - .7, tClique - .1); if (ch > 0 && some < .5) cursorSeta(lerp(x + 520, x + 90, eout(ch)), lerp(y + 300, y + 10, eout(ch)), 1.2, ap);
   estouro(x, y, t, tClique);
