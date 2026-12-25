@@ -337,3 +337,23 @@ Depois do vídeo, abra a Missão 6 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
+
+🟡 ESPERANDO APROVAÇÃO · 22 · 22-7o-ano-M7-Desafios-de-depuracao.mp4
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 7: Desafios de depuração: os mistérios do museu | Prof. Welington Laignier
+DESCRIÇÃO:
+É meia-noite no Museu dos Programas e quatro vitrines pararam de funcionar! A Duda e o Caio pegam a lanterna, a lupa e o caderno de pistas para resolver quatro casos, um bug de cada vez.
+
+Neste vídeo:
+• depurar: achar e consertar os erros do programa
+• o método do detetive: rodar, comparar, achar e mudar uma coisa só
+• pista e hipótese
+• caso 1: apareceu o item errado (a posição na lista)
+• caso 2: o nome do campo escrito diferente
+• caso 3: o bloco fora do lugar (o para cada)
+• caso 4: o erro dentro do bloco próprio
+• onde eu uso isso: mecânico, médico e conta de matemática
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
