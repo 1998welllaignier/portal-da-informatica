@@ -32,3 +32,11 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-1bim.md`, Missão 8 i
 
 **O que eu não tenho certeza (para o professor):**
 1. A apostila escreve o passo 3 como “se item i do gabarito = item i das respostas”; no editor esse “item i” é o bloco “na lista … obter nº”. A voz segue o texto da apostila; na tela, o bloco desenhado mostra o nome real.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos** (regra de 25/12): os dois trens (locomotiva e vagões, dourado e azul), lanterna do fiscal, caneta (1), moeda e tênis (5), celular e tênis (12). Personagens, cenário, letras e blocos seguem em 2D.
+- **Vinheta:** A Fábrica (rodízio, 7º M8).
+- **Letras e posições:** as letras são pintadas nos vagões em código (por isso o mesmo vagão serve para qualquer letra); cada par tem o quadradinho “acertou?” na plataforma.
+- **Cena 8:** o contador vai a 1 quando entra o “alterar acertos por 1”, e a lanterna passa ao vagão 2 no “alterar i por 1”.
+- **Corte da voz entre as cenas 10 e 11:** o alinhamento automático tinha cortado na pausa errada (171,2 s); o certo é 174,7 s, depois de “acertou: três!”. O júri achou.
+- **Final animado (4,4 s):** o trem dourado chega com “BORA” nos vagões, o painel vira de “?” para “8” e a dupla comemora.
