@@ -469,7 +469,7 @@
   }
   /* 📊 25/12/2026 (aprovado): no 📒 Diário o quadro fica numa linha só (cobria mais da metade da tela); ▾ abre só ali, sem mudar o ⚙️ das outras abas */
   let saAbertoDiario = false;
-  const saNoDiario = () => /^#\/painel\/diario(\/|$)/.test(location.hash), saMini = () => saNoDiario() ? !saAbertoDiario : !!SA.cfg.mini;
+  const saNoDiario = () => /^#\/painel\/(diario|sige)(\/|$)/.test(location.hash), saMini = () => saNoDiario() ? !saAbertoDiario : !!SA.cfg.mini;
   function saPintar() {
     saPalco(); try { fhAplicar(); } catch (e) {}
     // 🔑 a linha 🚨 Se precisar acompanha a aula (antes ficava com o texto de quando a aba abriu)
@@ -904,6 +904,7 @@
       "<b>👣 Trilha</b>: o aluno passa a abrir a apostila mais simples da série (e faz a prova da Trilha)."]],
     diario: ["O Diário de Classe: chamada, vistos, frequência, notas e registro das aulas.", [
       "<b>📄 Relatório da aula</b>: uma página por aula, pronta sozinha: quem veio, quem faltou (e se já é a 2ª falta seguida), quem precisa da sua atenção, onde a turma mais errou e quem fez a aula em outra turma. Escreva o que aconteceu se quiser. <b>🖨️ PDF</b> imprime ou salva; <b>📋 Copiar para o SIGE</b> copia o texto com conteúdo, objetivo, presentes e faltas. As presenças são as da ✅ Chamada: corrigiu lá, muda aqui.",
+      "<b>🏛️ SIGE</b> (no fim das abas do Diário): <b>📅 A semana</b> junta as aulas de todas as turmas, com 📋 Copiar (tudo ou só um campo) e ☐ Já lancei. <b>🤖 Relatório para o Claude</b>: escolha o bimestre, o semestre ou o ano e as turmas; sai um texto só, com as instruções, os alunos, as aulas, as faltas e as notas, para copiar ou baixar. No fim, cole a lista que o Claude devolver e as aulas ficam marcadas como lançadas.",
       "<b>🎟️ Aluno que fez a aula em outra turma</b>: fica escrito por extenso na ✅ Chamada e no 📝 Registro do dia em que ele faltou, e num quadro no fim da 🗓️ Frequência.",
       "<b>✅ Chamada</b>: escolha a data. O que veio do portal aparece com ⚡ (entrou com o código, concluiu o Básico, completou o Desafio ou o Turbo). Você só corrige: o que você marca vale mais que o ⚡.",
       "<b>P</b> presente, <b>F</b> falta, <b>J</b> falta justificada (conta como presença na frequência). Quem veio mas não entrou no portal: toque em P. <b>J🔁</b>: faltou, mas depois concluiu o Básico da missão daquele dia (reposição) — vira justificada sozinha.",
@@ -3468,7 +3469,7 @@
       if (n == null || n >= lim) lista.push({ id: "copia-" + hoje, ic: "💾", txt: copiaAutoLigada() && !copiaAutoFeita
         ? `<b>Hoje tem cópia de segurança</b> (${n == null ? "a primeira" : "a última foi " + quandoTxt(cp.ultimaEm)}): 🤖 no seu primeiro toque no painel, ela vai sozinha para o seu Google Drive.`
         : `<b>Cópia de segurança:</b> ${n == null ? "você ainda não fez nenhuma" : "a última foi " + quandoTxt(cp.ultimaEm)}. Faça em ⚙️ Configurar › 📅 Ano letivo › 💾 Cópia de segurança.` }); } } catch (e) { console.warn("cópia", e); }
-    if (d0.getDay() === 5) lista.push({ id: "sige-" + hoje, ic: "🏛️", txt: "<b>Sexta-feira: dia de registrar no SIGE</b> as aulas da semana, para não acumular (a frequência é você quem lança)." });
+    if (d0.getDay() === 5) lista.push({ id: "sige-" + hoje, ic: "🏛️", txt: "<b>Sexta-feira: dia de registrar no SIGE</b> as aulas da semana, para não acumular. <a href=\"#/painel/sige\">🏛️ Abrir o SIGE da semana</a>, com os textos prontos." });
     PRAZOS.forEach(([de, ate, id, txt]) => { if (hoje >= de && hoje <= ate) lista.push({ id, ic: "⏰", txt }); });
     // recados das turmas que têm aula hoje
     try { await Promise.all(todasTurmas().filter(t => t.aula && t.aula.dia === d0.getDay()).map(async t => { const sn = await db().collection(DIARIO).doc(t.id).get();
@@ -3536,13 +3537,14 @@
     // 💾 soCalcular = { dados } (cópia de segurança, 15/12/2026): só as contas, com os dados que a cópia já leu; não publica nem grava nada
     const soDados = soCalcular && soCalcular.dados ? soCalcular.dados : null;
     const turmas = turmasDeAula();
-    if (!soDados) tid = escolherTurma(tid, turmas);
-    if (!soDados) try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
+    const semTela = soDados || (soCalcular && soCalcular.resumo);   // 🏛️ SIGE: não mexe na turma escolhida no painel
+    if (!semTela) tid = escolherTurma(tid, turmas);
+    if (!semTela) try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
     const t = turmas.find(x => x.id === tid) || turmas[0];
     aba = aba || "chamada";
-    const ABAS = [["chamada", "✅ Chamada"], ["aula", "📄 Relatório da aula"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];
+    const ABAS = [["chamada", "✅ Chamada"], ["aula", "📄 Relatório da aula"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];   // 🏛️ SIGE: tela própria (todas as turmas), no fim da fila
     const el = soCalcular ? null : tela(topo(u, "diario") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
-        <span class="pp-missoes">${ABAS.map(([k, r]) => `<a class="pp-mis ${k === aba ? "atual" : ""}" href="#/painel/diario/${t.id}/${k}">${r}</a>`).join("")}</span></div>
+        <span class="pp-missoes">${ABAS.map(([k, r]) => `<a class="pp-mis ${k === aba ? "atual" : ""}" href="#/painel/diario/${t.id}/${k}">${r}</a>`).join("")}<a class="pp-mis" href="#/painel/sige" title="As aulas da semana de todas as turmas, prontas para lançar no SIGE">🏛️ SIGE</a></span></div>
       <div id="corpo"><p class="painel">Carregando o diário…</p></div>`);
     if (el) { ligarSair(el);
       el.querySelector("#sel").onchange = e => { location.hash = "#/painel/diario/" + e.target.value + "/" + aba; }; }
@@ -3553,6 +3555,7 @@
       ? [{ exists: !!(soDados[DIARIO] || {})[t.id], data: () => (soDados[DIARIO] || {})[t.id] }, fotoSnap(soDados[DIARIO + "/" + t.id + "/aulas"]),
         Object.entries(soDados.alunos || {}).filter(([, a]) => a.turma === t.id).map(([id, a]) => ({ id, ...a })).sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")),
         Object.entries(soDados.progresso || {}).filter(([, p]) => p.turma === t.id).map(([id, p]) => ({ id, ...p })), fotoSnap(soDados.provas, x => x.turma === t.id)]
+      : soCalcular && soCalcular.lido ? soCalcular.lido
       : await Promise.all([tRef.get(), aulasCol.get(), alunosDaTurma(t.id), progressoDaTurma(t.id), db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }))]);
     const T = tSnap.exists ? tSnap.data() : {};
     const aulas = aulasDoBim(aulasSnap);   // 📒 só as aulas deste bimestre
@@ -3606,7 +3609,7 @@
       (feitos[p.alunoId] = feitos[p.alunoId] || new Set()).add(d); if (ehDiaDeAula(d)) { (presentes[p.alunoId] = presentes[p.alunoId] || new Set()).add(d); comGente.add(d); } }); });
     // só repõe um dia em que a turma teve mesmo aula (alguém presente ou chamada feita): senão, um feriado sem registro viraria aula com falta para todos
     const houveAula = d => ehDiaDeAula(d) && !semAula(aulas[d]) && (comGente.has(d) || Object.values((aulas[d] || {}).presencas || {}).some(v => v));
-    if (aba === "aula" || alunos.some(a => a.visitas)) await Promise.all([...new Set(prog.filter(p => p.aid && !P.conteudo[p.aid]).map(p => p.aid))].map(x => P.carregarApostila(x).catch(() => null)));   // títulos das missões feitas em outra série
+    if (aba === "aula" || (soCalcular && soCalcular.resumo) || alunos.some(a => a.visitas)) await Promise.all([...new Set(prog.filter(p => p.aid && !P.conteudo[p.aid]).map(p => p.aid))].map(x => P.carregarApostila(x).catch(() => null)));   // títulos das missões feitas em outra série
     const VIS = {}; alunos.forEach(a => { VIS[a.id] = P.visitasRepoe({ visitas: a.visitas, turma: t.id, hoje, ehAula: ehDiaDeAula, feito: v => !!(feitos[a.id] && feitos[a.id].has(v)),
       perdeu: d => { const m = ((aulas[d] || {}).presencas || {})[a.id]; return houveAula(d) && !(presentes[a.id] && presentes[a.id].has(d)) && m !== "P" && m !== "J"; } }); });
     const diaVale = (id, d) => (VIS[id] && VIS[id][d] && VIS[id][d].d) || d;
@@ -3681,8 +3684,9 @@
       const nomeBim = ((cat().periodos || []).find(x => x.id === P.periodoAtual()) || {}).nome || "";
       return { bim: nomeBim, linhas: alunos.map(a => ({ a, b: boletim(a.id), fr: freq(a.id) })), dias: diasComChamada(), pres: (d, id) => pres(d, id).v, encontro: encontroDe, registro: d => (aulas[d] || {}).registro || "" };
     }
-    const pub = publicarBoletins(t, alunos, boletim, provaInfo, cron);
-    if (soCalcular) return pub;
+    const soResumo = !!(soCalcular && soCalcular.resumo);   // 🏛️ SIGE: devolve as contas (sem tela e sem publicar nada)
+    const pub = soResumo ? null : publicarBoletins(t, alunos, boletim, provaInfo, cron);
+    if (soCalcular && !soResumo) return pub;
     // dia da chamada: hoje se for dia de aula; senão, a última aula
     /* 🙂 COMO A TURMA SE SENTIU (autoavaliação de carinhas do modelo em espiral, 20/11/2026): resumo do dia no 📒 Diário,
        com quem disse "😟 não entendi" ou "😐 mais ou menos" e o que achou mais difícil, para o professor ajudar quem precisa. */
@@ -3708,7 +3712,7 @@
       try { await aulasCol.doc(dia).set({ ...base0, ...patch }, { merge: true }); } catch (err) { toast("Não foi possível salvar: " + (err.message || err)); }
     };
     const salvarTurma = async patch => { try { await tRef.set(patch, { merge: true }); } catch (err) { toast("Não foi possível salvar: " + (err.message || err)); } };
-    const corpo = el.querySelector("#corpo");
+    const corpo = soResumo ? null : el.querySelector("#corpo");
     const nomeA = a => `${a.atipico ? "🧩 " : ""}${esc(a.nome)}${a.trilha ? " 👣" : ""}${a.emCasa ? ` <span class="pp-casa-tag" title="${esc(a.emCasaObs || "Estuda em casa")}">🏠 estuda em casa</span>` : ""}`;
     const lemb = () => (T.lembretes || []);
 
@@ -3789,6 +3793,11 @@
       return { d, au, nm, G, aqui, fora, at, err, bas, desafio, pct: resp ? Math.round(de1 / resp * 100) : null, tot: aqui.length + G.F.length + G.J.filter(x => !emCasa.has(x.a.id)).length + fora.length, faltas, titulo: encCompleto(d) || (m ? m.titulo : "Aula"), objetivo: m ? semP(m.objetivo) : "", bncc: semP(Array.isArray(bncc) ? bncc.join("; ") : bncc),
         horario: !foraDoDia ? `${hm(ini)} às ${hm(ini + (P.horarios ? P.horarios.durMs(hor) : (cat().duracaoAula || 75) * 60000))}` : "" };
     }
+    if (soResumo) { const passou = d => d < hoje || (d === hoje && temChamada(d)), ds = [...new Set([...Object.keys(aulas), ...cron.map(c => c.data)])].filter(d => P.noPeriodo(d) && ehDiaDeAula(d) && passou(d)).sort();
+      return { t, alunos, todos: alunosTodos.filter(a => !a.teste), bim: P.periodoInfo().nome, notas: Object.fromEntries(alunos.map(a => [a.id, boletim(a.id)])), freq: Object.fromEntries(alunos.map(a => [a.id, freq(a.id)])),
+        aulas: ds.map(d => { const o = ocorrDe(aulas[d]), r = { d, sige: (aulas[d] || {}).sige || null, ocorr: o ? { tipo: o.tipo, nota: o.nota || "" } : null, prova: /^Avalia/.test(encontroDe(d)) };
+          if (semAula(aulas[d])) return Object.assign(r, { st: "sem", titulo: encCompleto(d) }); if (!temChamada(d)) return Object.assign(r, { st: "semreg", titulo: encCompleto(d) });
+          const R = contasDaAula(d); return Object.assign(r, { st: "dada", titulo: R.titulo, objetivo: R.objetivo, bncc: R.bncc, horario: R.horario, registro: (R.au.registro || "").trim(), P: R.G.P.map(x => x.a), F: R.G.F.map(x => x.a), J: R.G.J.map(x => x.a), fora: R.fora.map(x => ({ nome: x.a.nome, txt: `${x.turma}, ${ext(x.v)}` })), texto: textoSige(R) }); }) }; }
     const pl = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
     function textoSige(R) {
       return [`Turma: ${nomeTurma(t.id)}`, `Data: ${dataBR(R.d)} (${SEMV[new Date(R.d + "T12:00:00").getDay()]})${R.horario ? ", " + R.horario : ""}`, `Conteúdo: ${R.titulo}`, R.objetivo ? `Objetivo: ${R.objetivo}` : "", R.bncc ? `BNCC (Computação): ${R.bncc}` : "",
@@ -4631,6 +4640,7 @@
     { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
     { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No 📒 Diário da turma dele fica escrito por extenso: quem faltou, em qual turma fez a aula, o que fez e como conta (na Chamada, no Registro e num quadro na Frequência). O aluno recebe um aviso explicando." },
     { id: "nov-20261225-relaula", ic: "📄", titulo: "Relatório da aula automático", texto: "Em 📒 Diário › 📄 Relatório da aula: uma página por aula com quem veio, quem faltou, quem precisa de atenção e onde a turma mais errou. Tem PDF e 📋 Copiar para o SIGE. O quadro azul de status agora fica numa linha só no Diário (▾ abre)." },
+    { id: "nov-20261225-sige", ic: "🏛️", titulo: "SIGE da semana e relatório para o Claude", texto: "Em 📒 Diário › 🏛️ SIGE: as aulas da semana de todas as turmas, com o texto pronto para copiar e a marca Já lancei. Na outra aba, 🤖 o relatório do bimestre, do semestre ou do ano para você entregar ao Claude lançar no sistema." },
     { id: "nov-20261225-solta", ic: "🚦", titulo: "A sala de espera não prende mais a turma", texto: "Se o seu painel ficar 10 minutos sem sinal antes da largada (o computador desligou ou caiu a internet), a sala dos joguinhos abre sozinha e os alunos vão para a missão. Você e eles recebem um aviso. Para mudar o tempo ou desligar: ⚙️ Configurar › 🎛️ Ajustes da aula › 🔒 Tolerância do horário." },
     { id: "nov-20261225-avatar", ic: "⏰", titulo: "Avatar mais curto para quem chega atrasado", texto: "Quem entra com a aula já começada tem 1 minuto e meio para o avatar (e não 4). O aluno recebe um aviso dizendo isso." },
     { id: "nov-20261225-finalizar", ic: "🏁", titulo: "Finalizar limpa a tela de todos", texto: "Ao finalizar a aula, o que estiver na tela de todos (vídeo, leitura, YouTube, quadro, minha tela) sai do ar, mesmo se foi aberto em outro computador." },
@@ -4945,6 +4955,12 @@
         if (sub === "ano") return await telaAno(u);
         if (sub === "ajustes") return await telaAjustes(u);
         if (sub === "horarios") return await telaHorarios(u);   // 🗓️ 17/12/2026
+        if (sub === "sige") return await P.sige.tela({ db, tela, topo, ligarSair, toast, todasTurmas, turmasDeAula, nomeTurma, DIARIO, alunosDaTurma, progressoDaTurma, OCORR,
+          resumo: (tid, op) => telaDiario(u, tid, null, Object.assign({ resumo: true }, op)),
+          // leitura completa (a 📸 foto do dia não guarda vistos nem notas); de quebra, renova a foto para o Panorama. Fica na memória por 30 min (js/sige.js)
+          lerAulas: tid => db().collection(DIARIO + "/" + tid + "/aulas").get(),
+          ler: async t => { const em = Date.now(), [a, b, c, pr, pv] = await Promise.all([db().collection(DIARIO).doc(t.id).get(), db().collection(DIARIO + "/" + t.id + "/aulas").get(), alunosDaTurma(t.id), progressoDaTurma(t.id), db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }))]);
+            try { if (P.fotoDados && await fotoLigada()) P.fotoDados.guardar(t.id, c.map(x => x.id), pr, em); } catch (e) {} return [a, b, c, pr, pv]; } }, u);   // 🏛️ 25/12/2026 (js/sige.js)
         if (sub === "avisos") return await telaAvisos(u);   // 📢 24/12/2026
         if (sub === "convidados") return await telaConvidados(u);   // 🎲 25/12/2026
         return await telaTurmas(u, sub === "turma" ? arg : null);

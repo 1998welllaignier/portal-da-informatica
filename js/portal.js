@@ -235,7 +235,7 @@
   /* ---------------- catálogo ---------------- */
   const cat = () => P.catalogo;
   // 🗓️ bimestre em uso: config/geral.periodo (escolhido no painel) ou o padrão do catálogo
-  P.periodoAtual = () => P._periodo || cat().periodoPadrao;
+  P.periodoAtual = () => P._periodoForca || P._periodo || cat().periodoPadrao;   // _periodoForca: só enquanto o painel monta o relatório de um bimestre passado (🏛️ SIGE)
   P.doPeriodo = a => a.periodo === "sempre" || !cat().periodoPadrao || (a.periodo || cat().periodoPadrao) === P.periodoAtual();
   /* 📒 separação por bimestre (15/11/2026) */
   P.periodoInfo = pid => (cat().periodos || []).find(x => x.id === (pid || P.periodoAtual())) || {};
