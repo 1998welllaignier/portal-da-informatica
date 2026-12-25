@@ -202,7 +202,23 @@ Em 25/11/2026 a varredura achou 30 vídeos de 2027 abaixo do padrão (9 a 10 cen
 
 Piloto no padrão completo: `ferramentas/video2d/2027-8ano-m4/` (13 cenas, câmera, palco em camadas, plateia que reage).
 
-## ⚡ Vinheta de entrada OFICIAL desde 23/12/2026: "O circuito" (10 s) — decisão do professor, "até que eu decida mudar"
+## 🔁 RODÍZIO DE VINHETAS 3D (decisão do professor, 25/12/2026): cada aula abre com uma diferente
+**Regra em vigor, no lugar da vinheta única.** São 8 vinhetas toda em 3D, de 10 s, com música própria, e 8 missões por bimestre: dentro do bimestre a turma **nunca repete**. Cada série começa num ponto do circuito e, a cada bimestre, a ordem anda uma casa.
+1. O Portal (`portal3d`) · 2. A Fábrica (`fabrica3d`) · 3. O Cubo (`cubo3d`) · 4. O Foguete (`foguete3d`) · 5. A Cidade (`cidade3d`) · 6. O Fliperama (`fliperama3d`) · 7. A Impressora 3D (`impressora3d`) · 8. O Fundo do Mar (`mar3d`)
+
+| 1º bimestre | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 |
+|---|---|---|---|---|---|---|---|---|
+| 6º ano | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| 7º ano | 3 | 4 | 5 | 6 | 7 | 8 | 1 | 2 |
+| 8º ano | 5 | 6 | 7 | 8 | 1 | 2 | 3 | 4 |
+| 9º ano | 7 | 8 | 1 | 2 | 3 | 4 | 5 | 6 |
+
+- **Ninguém escolhe na mão:** `montar.sh … --vinheta "MISSÃO 7" "TÍTULO" "7º ANO"` lê a série, o bimestre e a missão no nome da pasta (`2027-7ano-m7`, `2027-7ano-b2-m7`) e pega a certa. Tabela dos 4 bimestres: `python3 ferramentas/animacao/vinhetas/rodizio.py --tabela`.
+- **Os vídeos já prontos (01–21) ficam com a vinheta que têm**; o rodízio vale do 7º M7 em diante. Forçar uma: `--vinheta-nome <nome>`, só se o professor pedir.
+- **Vinheta nova:** `vinhetas/base3d/base.js` tem o que é comum (contorno, luz, letras em 3D, placas, confete); copiar a pasta de uma, escrever o `src.js`, rodar `base3d/montar3d.sh` e compor a música no `jingle.py`. Testar com título curto, comprido, com acento e com pontuação. O professor aprova antes de entrar no rodízio. Cada uma leva uns 5 min para gravar.
+- Cada vinheta tem cenário, cores e jeito de montar o título próprios. Só o texto muda de um vídeo para outro.
+
+## ⚡ Vinheta "O circuito" (10 s): oficial de 23 a 25/12/2026; hoje só com `--vinheta-nome circuito`
 Placa de circuito no escuro; faíscas douradas correm pelas trilhas e acendem, de cima para baixo, "💻 PORTAL DA INFORMÁTICA", a missão, as letras do título (a faísca passa embaixo delas), o ano e o nome do professor; a placa pulsa e tudo vira luz dourada. Música própria sintetizada (pulso eletrônico + arpejo que sobe com as letras). Só o texto muda em cada vídeo (título longo encolhe a letra sozinho).
 - Gerar sozinha: `bash ferramentas/animacao/vinhetas/gerar.sh circuito "MISSÃO 2" "TÍTULO" "6º ANO" vinheta.mp4 [video.mp4 final.mp4]`.
 - No vídeo: `montar.sh … --vinheta "MISSÃO 2" "TÍTULO" "6º ANO"` já cola a oficial. A pixel antiga continua disponível com `--vinheta-pixel` (só se o professor pedir).

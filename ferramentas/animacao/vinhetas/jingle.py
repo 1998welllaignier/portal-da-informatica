@@ -1,5 +1,5 @@
 """🎵 Música própria de cada vinheta nova (sintetizada aqui mesmo, sem arquivos de terceiros) + os efeitos da página.
-uso: python3 jingle.py <turma|portal|circuito|napolitano|portal3d|fabrica3d|cubo3d> <duração> sons.json saida.wav
+uso: python3 jingle.py <turma|portal|circuito|napolitano|portal3d|fabrica3d|cubo3d|foguete3d|cidade3d|fliperama3d|impressora3d|mar3d> <duração> sons.json saida.wav
 Cada vinheta tem a sua cara: turma = festa alegre (palmas, baixo saltitante, sininho); portal = abertura de
 programa (crescendo, brilho e um acorde grande quando a tela vira o portal); circuito = eletrônica com pulso e
 arpejo subindo, como a faísca correndo."""
@@ -219,9 +219,108 @@ def cubo3d(d):
     poe(out, d - .55, prato() * .6)
     return out
 
+def _varre(f0, f1, dur, vol): t = tt(dur); return np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f1, len(t))) / SR) * vol * np.linspace(0, 1, len(t))
+def _acorde(out, t0, notas, dur, vg=.06, va=.14):
+    for m in notas: poe(out, t0, tom(m, dur, "serra" if m < 60 else "sino", vg if m < 60 else va, .01, dur * .5))
+def _final(out, d, notas):
+    """subida e acorde de fechamento (0,55 s antes do fim), igual em todas: é a assinatura das vinhetas"""
+    poe(out, d - .8, _varre(300, 2400, .7, .11)); _acorde(out, d - .55, notas, .9); poe(out, d - .55, prato() * .6)
+
+def foguete3d(d):
+    """O Foguete: bipes da contagem (3, 2, 1) → ignição grave → subida com caixa de marcha crescendo → espaço: pad largo, sinos e uma
+    melodia heroica nas passadas do foguete → fogos em 6,75"""
+    out = np.zeros(int(SR * (d + 2)))
+    for t0, m in ((.03, 69), (.5, 69), (.97, 69), (1.45, 81)): poe(out, t0, tom(m, .22 if m < 80 else .6, "sen", .3)); poe(out, t0, tom(m + 12, .15, "sen", .08))
+    poe(out, 0, tom(33, 1.5, "serra", .03, .3, .2)); n = ruido(2.2); poe(out, 1.45, lp(n, 260) * env(len(n), .08, 1.3) * 1.6); poe(out, 1.45, bumbo() * 1.1)
+    for i in range(20): poe(out, 1.5 + i * .078, caixa() * (.08 + .02 * i))
+    poe(out, 1.7, _varre(180, 1500, 1.4, .13)); _acorde(out, 3.0, (41, 53, 60, 65, 69, 72, 77), 2.4); poe(out, 3.0, bumbo()); poe(out, 3.0, prato())
+    b = 60 / 126
+    for i in range(int((d - 3.4) / b) + 1):
+        t0 = 3.4 + i * b; f = [41, 41, 46, 48][(i // 2) % 4]; poe(out, t0, lp(tom(f, b * .9, "quad", .2, .004, .06), 800)); poe(out, t0, bumbo() * (.7 if t0 > 6.7 else .45)); poe(out, t0 + b / 2, chimbal())
+        if i % 2 == 1: poe(out, t0, caixa() * (.5 if t0 > 6.7 else .28))
+    for t0, m, l in ((3.45, 65, .25), (3.7, 69, .25), (3.95, 72, .5), (4.45, 77, .45), (4.6, 74, .25), (4.85, 72, .25), (5.1, 77, .3), (5.35, 81, .5), (5.65, 72, .25), (5.9, 77, .25), (6.15, 81, .25), (6.45, 84, .5)): poe(out, t0, tom(m, l + .15, "sino", .19)); poe(out, t0, tom(m - 12, l, "serra", .03))
+    poe(out, 6.75, prato()); _acorde(out, 6.75, (41, 53, 65, 69, 72, 77, 81), 1.8)
+    for i, m in enumerate([84, 81, 84, 86, 89, 86, 84, 89]): poe(out, 7.0 + i * b * .62, tom(m, .34, "sino", .13))
+    _final(out, d, (53, 65, 69, 72, 77, 81)); return out
+
+def cidade3d(d):
+    """A Cidade: cliques e notas de circuito → um acorde por leva de prédios → balanço urbano (baixo sincopado, estalos, piano elétrico)"""
+    out = np.zeros(int(SR * (d + 2))); b = 60 / 108
+    for i in range(16): poe(out, .05 + i * .09, tom([76, 79, 83, 88, 86, 83, 79, 74][i % 8], .13, "pluck", .08 + .004 * i))
+    poe(out, .1, tom(40, 1.4, "serra", .035, .3, .3)); poe(out, .95, _varre(200, 1100, .5, .1))
+    for t0, ac in ((1.4, (40, 64, 67, 71)), (1.72, (45, 64, 69, 72)), (2.04, (50, 66, 69, 74)), (2.36, (47, 66, 71, 75))): _acorde(out, t0, ac, .6, .06, .13); poe(out, t0, bumbo() * .85)
+    ac = [(52, 67, 71, 74), (45, 67, 72, 76), (50, 66, 69, 72), (43, 66, 71, 74)]
+    for i in range(int((d - 2.75) / (b / 2)) + 1):
+        t0 = 2.75 + i * b / 2; k = (i // 8) % 4; r = ac[k][0] - 12
+        if i % 8 in (0, 3, 6): poe(out, t0, lp(tom(r + (12 if i % 8 == 6 else 0), b * .6, "quad", .26, .004, .08), 850))
+        if i % 4 == 0: poe(out, t0, bumbo() * .75)
+        if i % 4 == 2: poe(out, t0, palma() * .6)
+        poe(out, t0 + (.03 if i % 2 else 0), chimbal() * (.9 if i % 2 else .6))
+        if i % 8 in (0, 3): _acorde(out, t0, ac[k][1:], .5, 0, .09)
+    for i, m in enumerate([76, 79, 83, 86, 88, 86, 91, 88, 83, 86]): poe(out, 3.55 + i * .175, tom(m, .3, "sino", .13))
+    poe(out, 6.4, tom(83, .4, "sino", .14)); poe(out, 6.75, prato()); _acorde(out, 6.75, (40, 52, 64, 67, 71, 76), 1.6)
+    for i, m in enumerate([88, 86, 83, 86, 88, 91, 93, 95]): poe(out, 7.0 + i * b * .52, tom(m, .36, "sino", .13))
+    _final(out, d, (52, 64, 68, 71, 76, 80)); return out
+
+def fliperama3d(d):
+    """O Fliperama: tilintar da ficha girando → "blim" da ficha → a tela liga e a câmera mergulha → chiptune de verdade (duas vozes
+    quadradas + baixo + ruído) que sobe um tom na festa"""
+    out = np.zeros(int(SR * (d + 2))); b = 60 / 150; q = lambda m, l, v=.13: lp(tom(m, l, "quad", v, .002, .03), 3800)
+    for i in range(9): poe(out, .06 + i * .085, tom(91 + (i % 2) * 5, .12, "sino", .06))
+    poe(out, .9, q(83, .09, .22)); poe(out, .99, q(88, .4, .22)); poe(out, 1.1, tom(33, .9, "serra", .05, .05, .3))
+    for i in range(16): poe(out, 1.3 + i * .052, q([57, 60, 64, 69, 72, 76, 81, 84][i % 8] + 12 * (i // 8), .06, .1))
+    poe(out, 2.15, bumbo()); poe(out, 2.15, prato() * .8)
+    mel = [76, 0, 76, 79, 81, 79, 76, 72, 74, 0, 74, 77, 79, 77, 74, 71, 72, 0, 72, 76, 79, 84, 81, 79, 77, 79, 81, 83, 84, 0, 83, 84]; bx = [45, 45, 57, 45, 43, 43, 55, 43, 41, 41, 53, 41, 43, 43, 55, 43]
+    for i in range(int((d - 2.3) / (b / 2)) + 1):
+        t0 = 2.3 + i * b / 2; up = 2 if t0 >= 6.7 else 0; m = mel[i % 32]
+        if m: poe(out, t0, q(m + up, b * .42)); poe(out, t0, q(m + up - (4 if m % 3 else 3), b * .4, .055))
+        poe(out, t0, lp(tom(bx[(i // 2) % 16] + up, b * .45, "quad", .2, .002, .03), 900)); poe(out, t0, chimbal() * .7)
+        if i % 4 == 0: poe(out, t0, bumbo() * .7)
+        if i % 4 == 2: poe(out, t0, caixa() * .5)
+    poe(out, 6.75, prato()); 
+    for i, m in enumerate([74, 78, 81, 86, 90, 93]): poe(out, 6.72 + i * .05, q(m, .1, .13))
+    _final(out, d, (50, 62, 66, 69, 74, 78)); return out
+
+def impressora3d(d):
+    """A Impressora 3D: o "canto" dos motores (notas curtas de passo) vira a própria melodia; cada camada sobe um degrau na escala;
+    100% = acorde aberto e palmas"""
+    out = np.zeros(int(SR * (d + 2))); b = 60 / 120; motor = lambda m, l, v: lp(tom(m, l, "quad", v, .006, .02) * (1 + .3 * np.sin(2 * np.pi * 38 * tt(l))[:len(tt(l))]), 1900)
+    for i, m in enumerate([62, 66, 69, 74, 69, 66, 62, 57, 62, 66, 69, 78]): poe(out, .05 + i * .1, motor(m, .095, .15))
+    poe(out, 1.25, tom(90, .4, "sino", .16)); poe(out, 1.3, _varre(200, 900, .7, .08)); poe(out, 2.1, bumbo()); _acorde(out, 2.1, (50, 62, 66, 69), .8)
+    esc = [50, 52, 54, 57, 59, 62, 64, 66, 69, 71, 74, 76, 78, 81]
+    for i in range(26):
+        t0 = 2.4 + i * .12; k = i // 2; poe(out, t0, motor(esc[min(13, k)] + 12, .11, .11)); poe(out, t0 + .06, motor(esc[min(13, k)] + (19 if i % 2 else 16), .05, .06))
+    for i in range(int((d - 2.4) / b) + 1):
+        t0 = 2.4 + i * b; f = [38, 38, 43, 45][(i // 2) % 4]; poe(out, t0, bumbo() * .6); poe(out, t0 + b / 2, chimbal()); poe(out, t0, lp(tom(f + 12, b * .5, "quad", .18, .004, .06), 800)); poe(out, t0 + b * .75, lp(tom(f + 24, b * .2, "quad", .1, .004, .03), 1000))
+        if i % 2 == 1: poe(out, t0, palma() * (.65 if t0 > 6.7 else .35))
+    poe(out, 5.55, tom(86, .5, "sino", .18)); poe(out, 5.62, tom(90, .5, "sino", .16)); poe(out, 6.75, prato()); _acorde(out, 6.75, (38, 50, 62, 66, 69, 74, 78), 1.8)
+    for i, m in enumerate([81, 86, 90, 88, 86, 90, 93, 98]): poe(out, 6.95 + i * b * .55, tom(m, .36, "sino", .14))
+    _final(out, d, (50, 62, 66, 69, 74, 78)); return out
+
+def mar3d(d):
+    """O Fundo do Mar: grave abafado, bolhas e sonar → harpa que sobe em ondas → balanço de marimba quando o farol acende as letras"""
+    out = np.zeros(int(SR * (d + 2))); b = 60 / 104
+    def bolha(f, v): t = tt(.13); return np.sin(2 * np.pi * np.cumsum(np.linspace(f, f * 2.3, len(t))) / SR) * np.exp(-t * 26) * v
+    marimba = lambda m, v: (np.sin(2 * np.pi * nota(m) * tt(.45)) + .35 * np.sin(2 * np.pi * nota(m) * 3.9 * tt(.45)) * np.exp(-tt(.45) * 30)) * np.exp(-tt(.45) * 9) * v
+    n = ruido(2.4); poe(out, 0, lp(n, 320) * env(len(n), .3, 1.2) * 1.1); poe(out, 0, tom(38, 2.6, "sen", .2, .4, .8))
+    for i in range(26): poe(out, .1 + (i * .377) % 9.2, bolha(320 + (i * 137) % 700, .13))
+    for t0 in (.5, 1.6): poe(out, t0, tom(83, 1.2, "sen", .14, .004, 1.0)); poe(out, t0 + .28, tom(83, .9, "sen", .05, .004, .8))
+    for i, m in enumerate([50, 57, 62, 65, 69, 74, 77, 81, 86]): poe(out, 1.85 + i * .07, tom(m, .9, "sino", .11))
+    for t0, ac in ((2.4, (50, 62, 65, 69)), (3.55, (46, 62, 65, 70)), (4.7, (53, 60, 65, 69)), (5.85, (48, 60, 64, 67))):
+        for m in ac: poe(out, t0, tom(m, 1.5, "serra", .02, .25, .5))
+    mel = [74, 77, 81, 77, 79, 77, 74, 72, 74, 77, 81, 84, 81, 79, 77, 76]
+    for i in range(int((d - 2.9) / (b / 2)) + 1):
+        t0 = 2.9 + i * b / 2; f = [38, 34, 41, 36][(i // 4) % 4] + 12; poe(out, t0, marimba(mel[i % 16], .2)); poe(out, t0, chimbal() * .35)
+        if i % 2 == 0: poe(out, t0, bumbo() * (.6 if t0 > 6.7 else .38)); poe(out, t0, lp(tom(f, b * .8, "sen", .26, .01, .1), 500))
+        if i % 4 == 2: poe(out, t0, palma() * (.45 if t0 > 6.7 else .15))
+    poe(out, 6.75, prato()); _acorde(out, 6.75, (38, 50, 62, 65, 69, 74, 77), 1.8)
+    for i, m in enumerate([86, 89, 93, 89, 91, 89, 86, 93]): poe(out, 7.0 + i * b * .5, tom(m, .4, "sino", .12))
+    _final(out, d, (50, 62, 66, 69, 74, 78)); return out
+
 if __name__ == "__main__":
     ideia, d, sons, saida = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4]
-    mus = {"turma": turma, "portal": portal, "circuito": circuito, "napolitano": napolitano, "portal3d": portal3d, "fabrica3d": fabrica3d, "cubo3d": cubo3d}[ideia](d)
+    mus = {"turma": turma, "portal": portal, "circuito": circuito, "napolitano": napolitano, "portal3d": portal3d, "fabrica3d": fabrica3d, "cubo3d": cubo3d, "foguete3d": foguete3d, "cidade3d": cidade3d,
+           "fliperama3d": fliperama3d, "impressora3d": impressora3d, "mar3d": mar3d}[ideia](d)
     mus = mus / (np.max(np.abs(mus)) + 1e-9) * .55
     efe = np.zeros(len(mus))
     for t0, tipo in json.load(open(sons)):
