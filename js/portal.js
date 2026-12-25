@@ -1447,13 +1447,13 @@
         //    avatar sem pressa, espiar a missão) até o professor dar a 🏁 largada; o avatar de 4 minutos fica para casa e outros dias
         // 📣 🎟️ 25/12/2026: hoje ele assiste à aula de outra turma → aviso lido e confirmado (vale presença e visto na turma dele)
         await avisoVisita(sess.get());
-        if (!P.agEh(sess.get())) await P.avisoLidoAluno([{ id: "regra-presenca-1", ic: "✅", titulo: "Sua presença é marcada aqui", texto: "Ela é marcada quando você entra com o SEU código. Se você faltar e depois fizer o 🟢 Básico da missão daquele dia, a falta vira justificada." }], sess.get()).catch(() => {});
-        if (P.espera) { try { if (await P.espera.ativaPara(sess.get())) { location.hash = "#/espera"; return; } } catch (e) { console.warn("espera", e); } }
+        const avPres = P.agEh(sess.get()) ? [] : [{ id: "regra-presenca-1", ic: "✅", titulo: "Sua presença é marcada aqui", texto: "Ela é marcada quando você entra com o SEU código. Se você faltar e depois fizer o 🟢 Básico da missão daquele dia, a falta vira justificada." }];
+        if (P.espera) { try { if (await P.espera.ativaPara(sess.get())) { P.avisoLidoAluno(avPres, sess.get()); location.hash = "#/espera"; return; } } catch (e) { console.warn("espera", e); } }
         // 🧍 monta o avatar (2 min); quem não salvar entra com o avatar que já tinha ou com o uniforme da escola
         // ⏱️ 25/12/2026 (varredura): quem chega com a aula já começada (depois da largada) tem 1 min e meio para o avatar, não 4 (o ✔ Pronto sai antes)
         let segAv = 240; try { if (await aulaAgora(sess.get())) segAv = 90; } catch (e) {}
-        if (segAv < 240 && P.avatar) await P.avisoLidoAluno([{ id: "avatar-atrasado-" + P.nuvem.hoje(), ic: "⏰", titulo: "A aula já começou",
-          texto: "Como você chegou com a aula já começada, hoje você tem 1 minuto e meio para montar o avatar (e não 4 minutos). Para ir mais rápido, toque em 😎 Usar o mesmo da última vez." }], sess.get()).catch(() => {});
+        await P.avisoLidoAluno([segAv < 240 && P.avatar ? { id: "avatar-atrasado-" + P.nuvem.hoje(), ic: "⏰", titulo: "A aula já começou",
+          texto: "Como você chegou com a aula já começada, hoje você tem 1 minuto e meio para montar o avatar (e não 4 minutos). Para ir mais rápido, toque em 😎 Usar o mesmo da última vez." } : null, ...avPres].filter(Boolean), sess.get()).catch(() => {});
         if (P.avatar) { try { const avs = await P.avatar.fluxoLogin(mount, infos.map(x => Object.assign({}, x, { turma: turmaSess })), segAv); const ss = sess.get(); if (ss && avs && avs.length) sess.set(Object.assign({}, ss, { avatares: avs })); } catch (e) { console.warn("avatar", e); } }
         if (P.curiosidadesNoLogin) { try { await P.curiosidadesNoLogin(infos, turmaSess); } catch (e) { console.warn("curiosidades", e); } }
         location.hash = destino || "#/apostilas";

@@ -99,8 +99,8 @@
     const VIS = P.visitasRepoe && t ? P.visitasRepoe({ visitas: a.visitas, turma: t.id, hoje, ehAula: daTurma, feito: v => entradasDe(v).length > 0 || tarefas.some(x => x.d === v), perdeu: d => daTurma(d) && presenca(d).v === "F" }) : {};
     const repostas = {}; Object.entries(VIS).forEach(([v, x]) => { repostas[x.d] = { v, turma: x.turma }; });
     const presencaV = d => { const nt = id => (P.turma(id) || {}).nome || id, dm = x => dataBR(x).slice(0, 5);
-      if (repostas[d]) return { v: "P", txt: `🎟️ Repôs na aula do ${nt(repostas[d].turma)} em ${dm(repostas[d].v)}` };
-      if (VIS[d]) return { v: "S", txt: `🎟️ Assistiu à aula do ${nt(VIS[d].turma)} (vale pela aula de ${dm(VIS[d].d)})` };   // não conta duas vezes
+      if (repostas[d]) return { v: "P", txt: `Faltou nesta aula, mas fez a aula do ${nt(repostas[d].turma)} em ${dm(repostas[d].v)} (conta como presente)` };
+      if (VIS[d]) return { v: "S", txt: `Fez a aula do ${nt(VIS[d].turma)}, no lugar da aula de ${dm(VIS[d].d)}, que tinha perdido` };   // não conta duas vezes
       return presenca(d); };
     const R0 = lista.map(d => ({ d, pr: presencaV(d), ent: entradasDe(d), tf: tarefas.filter(x => x.d === d) }));
     const R = R0.filter(r => r.pr.v !== "?" || aulas[r.d]);   // dia da aula sem nenhum registro (nem chamada, nem portal): não mostra

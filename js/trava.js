@@ -39,6 +39,7 @@
     cache[id] = { t: Date.now(), v }; return v;
   }
   // 🎒 o aluno do 5º ano avisa ao painel em qual aula está hoje (progresso/<aluno>_visita), para aparecer no painel daquela turma
+  const VIVO_P = {};   // último sinal do painel de cada turma (semProf)
   const visitou = {};
   function visita(s, tAula, d) { (s.alunoIds || []).forEach((id, i) => { const k = id + tAula + d; if (visitou[k]) return; visitou[k] = 1;
     try { N().app(i).db.collection("progresso").doc(id + "_visita").set({ alunoId: id, turma: s.turma, tipo: "visita", dia: d, aulaTurma: tAula, em: Date.now() }, { merge: true }).catch(() => { visitou[k] = 0; }); } catch (e) {} }); }
@@ -171,6 +172,23 @@
       if (t && t.aula && t.aula.ini && noHorario(t, h.iniciadaEm || ms)) { const d = new Date(h.iniciadaEm || ms), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M, 0, 0); fim = d.getTime() + dur + tl; }
       return ms > fim ? { aberta: false, encerrada: true } : { aberta: true, fim };
     },
+    /* 🚦 25/12/2026 (aprovado pelo professor): se o painel ficar 10 min sem sinal com a turma na sala de espera (PC desligou, caiu a internet),
+       a sala solta sozinha. O painel grava config/vivo_<turma> = { dia, ini (o iniciadaEm da aula), em (hora do servidor) } a cada 2 min.
+       Devolve a hora em que soltou, ou 0. Gasta pouco: o aluno só lê de novo quando o último sinal já teria vencido (umas 1 leitura a cada 10 min).
+       Sem registro desta aula (painel antigo aberto), nunca solta. Liga, desliga e tempo: ⚙️ Ajustes da aula › 🔒 Tolerância. */
+    async semProf(tid, h) {
+      if (!h || !h.espera || h.largadaEm || !h.iniciadaEm || !N() || !N().pronto) return 0;
+      await P.ajustes.carregar(); const lim = P.ajustes.v("soltaSem") * 60000; if (!lim) return 0;
+      const ms = await agora(); let x = VIVO_P[tid];
+      if (!x || x.ini !== h.iniciadaEm || ms >= x.ver) {
+        const d = await N().app(0).db.collection("config").doc("vivo_" + tid).get().then(q => q.exists ? q.data() : {}).catch(() => ({}));
+        const em = d.dia === N().hoje() && d.ini === h.iniciadaEm && d.em ? (typeof d.em === "number" ? d.em : d.em.toMillis ? d.em.toMillis() : (d.em.seconds || 0) * 1000) : 0;
+        x = VIVO_P[tid] = { ini: h.iniciadaEm, em, ver: em ? Math.max(em + lim, ms + 60000) : ms + 120000 };
+      }
+      if (!x.em || ms - x.em < lim) return 0;
+      if (!x.avisou && P.avisoLidoAluno && P.sess) { x.avisou = true; const s = P.sess.get(); if (s && !s.prof) P.avisoLidoAluno([{ id: "soltou-" + tid + "-" + h.iniciadaEm, ic: "🚦", titulo: "As tarefas abriram sozinhas", texto: "O computador do professor ficou sem sinal, então o portal liberou a turma. Faça a missão de hoje normalmente." }], s); }
+      return x.em + lim;
+    },
     async estadoAula(s, mid) {
       if (P.horarios && !P.horarios.lido()) await P.horarios.carregar();   // 🗓️ 17/12/2026: o horário guardado já lido
       let [g, lib, h] = await Promise.all([cfg("geral"), cfg("liberar_" + s.turma), this.hoje(s)]);
@@ -223,6 +241,7 @@
         if (!mid || so.includes(mid) || (h && h.mid === mid)) return { aberta: true };
         return { aberta: false, so: so[0], hoje: h && h.travar ? h : null };
       }
+      { const so = await this.semProf(tAula, h).catch(() => 0); if (so) h = Object.assign({}, h, { largadaEm: so }); }   // 🚦 o painel sumiu: conta como largada
       const rt = this.regraTurma(tAula, g, lib, h, ms);
       if (!rt.aberta) return rt.espera ? { aberta: false, espera: true, hoje: h } : rt;
       if (modoAula) {

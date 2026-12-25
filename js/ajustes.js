@@ -42,7 +42,8 @@
       ["visto", 70, "📘 Apostila da turma", [[50, "50%"], [60, "60%"], [70, "70%"], [80, "80%"]]],
       ["vistoTrilha", 50, "👣 Trilha Passo a Passo", [[40, "40%"], [50, "50%"], [60, "60%"], [70, "70%"]]]] },
     { id: "tol", t: "🔒 Tolerância do horário", ajuda: "Se você não tocar em 🏁 Finalizar, as tarefas fecham sozinhas este tempo depois do fim da aula. O mesmo tempo vale antes do início: aula iniciada dentro dele conta como aula no horário. Com 30 min, as tarefas de uma turma ainda estão abertas quando a próxima começa.", itens: [
-      ["tol", 15, "⏱️ Minutos antes e depois", [[0, "0 min"], [10, "10 min"], [15, "15 min"], [30, "30 min"]]]] },
+      ["tol", 15, "⏱️ Minutos antes e depois", [[0, "0 min"], [10, "10 min"], [15, "15 min"], [30, "30 min"]]],
+      ["soltaSem", 10, "🚦 Sala de espera solta sozinha se o seu painel ficar sem sinal por", [[0, "Nunca"], [10, "10 min"], [15, "15 min"], [20, "20 min"]]]] },
     { id: "prova", t: "📝 Questões da prova", ajuda: "Quantas questões cada aluno recebe, divididas entre as missões marcadas (se o banco tiver menos, entram todas). A prova continua valendo até 5,0. O número fica combinado quando você toca em 📝 Ligar o Dia de prova: mudar aqui depois não mexe na prova que já está ligada.", itens: [
       ["nq", 10, "📘 Prova da turma", [[6, "6"], [8, "8"], [10, "10"], [12, "12"]]],
       ["nqTrilha", 6, "👣 Trilha Passo a Passo", [[4, "4"], [6, "6"], [8, "8"]]]] },

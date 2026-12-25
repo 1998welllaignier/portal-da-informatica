@@ -343,6 +343,26 @@
         .onSnapshot(q => { SA.hel[a.id] = q.docs.map(d => d.data()); ok(); }, erro)));
       ok(); }).catch(e => console.warn("status: participantes", e));
   }
+  /* 🚦 SINAL DO PAINEL (25/12/2026): enquanto a turma está na sala de espera, este painel grava config/vivo_<turma> a cada 2 min (de qualquer aba,
+     mesmo com outra turma escolhida). Sem sinal por 10 min, a sala solta sozinha nos computadores dos alunos (js/trava.js › semProf).
+     Quando o painel volta e a turma já tinha sido solta, ele registra a largada na hora em que soltou e avisa o professor. */
+  const SINAL = (() => { try { return new Map(JSON.parse(sessionStorage.getItem("painel:sinal") || "[]").map(x => [x, { em: 0 }])); } catch (e) { return new Map(); } })();
+  const sinalGuarda = () => { try { sessionStorage.setItem("painel:sinal", JSON.stringify([...SINAL.keys()])); } catch (e) {} };
+  function sinalPainel() {
+    const hj = N.hoje(), h = SA.d && SA.d.hoje;
+    if (SA.tid && h && h.dia === hj && h.iniciadaDia === hj && h.espera && !h.largadaEm && !SINAL.has(SA.tid)) { SINAL.set(SA.tid, { em: 0 }); sinalGuarda(); }
+    SINAL.forEach((x, tid) => { if (x.ocupado || Date.now() - x.em < 120000) return; x.ocupado = true; sinalDe(tid, x).catch(e => console.warn("sinal", e)).finally(() => { x.ocupado = false; }); });
+  }
+  async function sinalDe(tid, x) {
+    const hj = N.hoje(), C = db().collection("config"), h = await C.doc("hoje_" + tid).get().then(q => q.exists ? q.data() : {});
+    if (!(h.dia === hj && h.iniciadaDia === hj && h.espera && !h.largadaEm)) { SINAL.delete(tid); sinalGuarda(); return; }
+    if (Date.now() - x.em > 9 * 60000) {   // acabou de abrir, ou o computador dormiu: a turma já foi solta?
+      const min = P.ajustes.v("soltaSem"), v = await C.doc("vivo_" + tid).get().then(q => q.exists ? q.data() : {}), em = v.dia === hj && v.ini === h.iniciadaEm ? saMs(v.em) : 0, sol = em + min * 60000;
+      if (min && em && P.relogio.agora() >= sol) { await C.doc("hoje_" + tid).set({ largadaEm: sol }, { merge: true }); SINAL.delete(tid); sinalGuarda();
+        P.avisoLido([{ id: "soltou-" + tid + "-" + h.iniciadaEm, ic: "🚦", titulo: `A sala de espera do ${nomeTurma(tid)} abriu sozinha`, texto: `Este painel ficou mais de ${min} minutos sem sinal, então o portal liberou a turma às ${saHm(sol)}. Os alunos estão na missão do dia, e a largada ficou registrada nesse horário.` }], { quem: "prof" }); return; }
+    }
+    await C.doc("vivo_" + tid).set({ dia: hj, ini: h.iniciadaEm, em: N.FV.serverTimestamp() }); x.em = Date.now();
+  }
   function saMontar() {
     const topo = document.querySelector(".painel-prof .pp-topo"); if (!topo) return;
     const tid = saTurmaAtual(); if (!tid) return;
@@ -350,7 +370,7 @@
     P.relogio.prof();
     if (!SA.box) { SA.box = document.createElement("section"); SA.box.className = "pp-status"; SA.box.setAttribute("aria-label", "Status da aula agora"); SA.box.addEventListener("click", saClique); }
     topo.appendChild(SA.box);
-    if (!SA.iv) SA.iv = setInterval(() => { try { P.relogio.prof(); if (SA.box && SA.box.isConnected) saPintar(); else saPalco(); } catch (e) {} }, 5000);
+    if (!SA.iv) SA.iv = setInterval(() => { try { P.relogio.prof(); if (SA.box && SA.box.isConnected) saPintar(); else saPalco(); } catch (e) {} try { sinalPainel(); } catch (e) {} }, 5000);
     saPintar();
   }
   /* 🔑 P14 (08/12/2026): as tarefas da turma estão abertas AGORA? Usa a regra do próprio aluno (P.trava.regraTurma, js/trava.js) */
@@ -1891,6 +1911,7 @@
         const titulo = m ? (esp ? "⭐ Aula especial – " + m.titulo.replace(/^[^–]*– ?/, "") : m.titulo.replace(/ –.*/, "") + " – " + m.titulo.replace(/^[^–]*– ?/, "")) : "";
         const revisa = v === "rv" ? await revisaDaTurma(t) : [];
         await db().collection("config").doc("hoje_" + t.id).set({ dia: hoje, aid: esp || ap.base || ap.id, mid: v, titulo, travar: !!(v && travar), iniciadaDia: hoje, iniciadaEm: Date.now(), revisa, junto: junto || [], espera: !!espera, largadaEm: 0, agregados: [] }, { merge: true });
+        if (espera) { SINAL.set(t.id, { em: 0 }); sinalGuarda(); try { sinalPainel(); } catch (e) {} }   // 🚦 primeiro sinal na hora
         await db().collection("config").doc("liberar_" + t.id).set({ fechadaAte: 0 }, { merge: true });
         await db().collection("config").doc("tela_" + t.id).set({ cheia: !!tela, dia: hoje, em: Date.now() }, { merge: true });
         await sincronizarCasa(t, alunos).catch(() => {});
@@ -2339,7 +2360,7 @@
         ${(sx => sx ? `<div class="pp-sx"><span class="pp-sx-ic">${sx.v === "f" ? "👧" : "👦"}</span><span><b>${sx.v === "f" ? "Menina" : "Menino"}</b><br><small>${sx.por === "professor" ? "marcado por você" : `respondido ${sx.v === "f" ? "pela aluna" : "pelo aluno"}${sx.em ? " em " + new Date(sx.em).toLocaleDateString("pt-BR") : ""}`}</small></span></div>` : `<div class="pp-sx falta"><span class="pp-sx-ic">🙋</span><span><b>Ainda não respondeu menino/menina</b><br><small>Responde sozinho na próxima vez que entrar, ou marque aqui embaixo.</small></span></div>`)(sexoDe(a))}
         <!-- 🗂️ P17 (04/12/2026): os 18 botões da ficha agrupados — dia a dia em cima; apoio e perfil; cadastro (raro) numa gaveta fechada -->
         ${(v => v.length ? `<p class="pp-ficha-oc">⚠️ <b>Retirado da sala por comportamento:</b> ${v.map(([d, x]) => `${esc(d.slice(8, 10) + "/" + d.slice(5, 7))} às ${new Date(x.em).toTimeString().slice(0, 5)}`).join(" · ")}</p>` : "")(Object.entries(a.ocorrencias || {}).filter(([, x]) => x && x.motivo === "comportamento").sort().reverse().slice(0, 8))}
-        ${(v => v.length ? `<p class="pp-ficha-vis">🎟️ <b>Visitou outra turma:</b> ${v.map(([d, x]) => `${esc(nomeTurma(x.turma))} em ${esc(d.slice(8, 10) + "/" + d.slice(5, 7))}`).join(" · ")}</p>` : "")(Object.entries(a.visitas || {}).filter(([, x]) => x && x.turma).sort().reverse().slice(0, 6))}
+        ${(v => v.length ? `<div class="pp-ficha-vis">🎟️ <b>Aulas feitas em outra turma:</b><ul>${v.map(([d, x]) => `<li>${dataBR(d).slice(0, 5)} (${semana(d)}): fez a aula do <b>${esc(nomeTurma(x.turma))}</b></li>`).join("")}</ul><a href="#/painel/diario/${esc(a.turma)}/frequencia">📒 Ver qual falta cada uma repôs</a></div>` : "")(Object.entries(a.visitas || {}).filter(([, x]) => x && x.turma).sort().reverse().slice(0, 6))}
         <p class="pp-ficha-g">📅 Dia a dia</p><div class="pp-dlg-btns">
           <a class="btn" href="#/painel/relatorio/${esc(a.id)}">📄 Relatório do aluno (PDF)</a>
           <button class="btn btn-sec" type="button" data-x="libera">🔓 Liberar as tarefas fora do horário (só este aluno: 1 h, 2 h, 3 h, o dia…)</button>
@@ -3579,6 +3600,7 @@
       (feitos[p.alunoId] = feitos[p.alunoId] || new Set()).add(d); if (ehDiaDeAula(d)) { (presentes[p.alunoId] = presentes[p.alunoId] || new Set()).add(d); comGente.add(d); } }); });
     // só repõe um dia em que a turma teve mesmo aula (alguém presente ou chamada feita): senão, um feriado sem registro viraria aula com falta para todos
     const houveAula = d => ehDiaDeAula(d) && !semAula(aulas[d]) && (comGente.has(d) || Object.values((aulas[d] || {}).presencas || {}).some(v => v));
+    if (alunos.some(a => a.visitas)) await Promise.all([...new Set(prog.filter(p => p.aid && !P.conteudo[p.aid]).map(p => p.aid))].map(x => P.carregarApostila(x).catch(() => null)));   // títulos das missões feitas em outra série
     const VIS = {}; alunos.forEach(a => { VIS[a.id] = P.visitasRepoe({ visitas: a.visitas, turma: t.id, hoje, ehAula: ehDiaDeAula, feito: v => !!(feitos[a.id] && feitos[a.id].has(v)),
       perdeu: d => { const m = ((aulas[d] || {}).presencas || {})[a.id]; return houveAula(d) && !(presentes[a.id] && presentes[a.id].has(d)) && m !== "P" && m !== "J"; } }); });
     const diaVale = (id, d) => (VIS[id] && VIS[id][d] && VIS[id][d].d) || d;
@@ -3684,6 +3706,19 @@
     const nomeA = a => `${a.atipico ? "🧩 " : ""}${esc(a.nome)}${a.trilha ? " 👣" : ""}${a.emCasa ? ` <span class="pp-casa-tag" title="${esc(a.emCasaObs || "Estuda em casa")}">🏠 estuda em casa</span>` : ""}`;
     const lemb = () => (T.lembretes || []);
 
+    /* 🎟️ AULA FEITA EM OUTRA TURMA, EM PALAVRAS (25/12/2026, pedido do professor: "registrado com palavras claras e não só com ícone… fácil
+       visualização… claro e organizado"): a mesma frase na chamada, no registro e num quadro da frequência. */
+    const SEMV = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"], ext = d => `${SEMV[new Date(d + "T12:00:00").getDay()]}, ${dataBR(d).slice(0, 5)}`;
+    const VISL = alunos.flatMap(a => Object.entries(a.visitas || {}).filter(([v, x]) => x && x.turma && x.turma !== t.id && P.noPeriodo(v)).map(([v, x]) => {
+      const ms = prog.filter(p => p.alunoId === a.id && p.mid && p.mid !== "rc" && p.dias && p.dias[v]), r = (VIS[a.id] || {})[v];
+      const tit = p => { const C = P.conteudo[p.aid], m = C && C.missoes.find(y => y.id === p.mid); return m ? m.titulo : SIG(p.mid); };
+      return { a, v, turma: nomeTurma(x.turma), d: r ? r.d : null, entrou: !!(feitos[a.id] && feitos[a.id].has(v)), fez: ms.map(tit), bas: ms.some(p => p.basicoOk) }; })).sort((x, y) => x.v < y.v ? 1 : -1);
+    const fezTxt = x => x.fez.length ? `Fez: ${x.fez.join("; ")}. ${x.bas ? "Concluiu o Básico." : "Não concluiu o Básico."}` : x.entrou ? "Entrou no portal, mas não fez tarefas." : "Não entrou no portal nesse dia.";
+    const valeTxt = x => x.d ? (x.bas ? "Conta como presente e com o visto do Básico" : "Conta como presente (sem visto, porque não concluiu o Básico)") : !x.entrou ? "Não conta: não entrou no portal" : ehDiaDeAula(x.v) ? "Já era dia de aula da turma dele: conta nesse mesmo dia" : "Não tinha falta para repor: fica só anotado";
+    const blocoVis = d => { const L = VISL.filter(x => x.d === d); return L.length ? `<div class="pp-outra-t"><p class="pp-outra-tit">🎟️ Faltou aqui, mas fez a aula em outra turma</p><ul>${L.map(x => `<li><b>${esc(x.a.nome)}</b> faltou nesta aula e fez a aula do <b>${esc(x.turma)}</b> na <b>${ext(x.v)}</b>.<br>${esc(fezTxt(x))} <b>${valeTxt(x)}.</b></li>`).join("")}</ul></div>` : ""; };
+    const blocoVeio = d => { const vs = Object.values((aulas[d] || {}).visitantes || {}).filter(v => v && v.nome); return vs.length ? `<div class="pp-outra-t"><p class="pp-outra-tit">🎟️ ${vs.length === 1 ? "Aluno" : "Alunos"} de outra turma nesta aula</p><ul>${vs.map(v => `<li><b>${esc(v.nome)}</b>, do <b>${esc(nomeTurma(v.turma))}</b>, fez esta aula com a turma. A presença e o visto ficam no diário do ${esc(nomeTurma(v.turma))}, não aqui.</li>`).join("")}</ul></div>` : ""; };
+    const quadroVis = () => VISL.length ? `<h3>🎟️ Aulas feitas em outra turma</h3><div class="tabela-wrap"><table class="pp-outra-q"><thead><tr><th>Aluno</th><th>Faltou na aula de</th><th>Fez a aula em</th><th>O que fez</th><th>Como conta aqui</th></tr></thead><tbody>${VISL.map(x => `<tr><td><b>${esc(x.a.nome)}</b></td><td>${x.d ? ext(x.d) : "—"}</td><td>${esc(x.turma)}<br>${ext(x.v)}</td><td>${esc(fezTxt(x))}</td><td>${valeTxt(x)}</td></tr>`).join("")}</tbody></table></div>` : "";
+
     function vChamada() {
       const enc = encontroDe(dia), pend = lemb().filter(l => !l.feito);
       const cnt = { P: 0, F: 0, J: 0 }; alunos.forEach(a => { const v = pres(dia, a.id).v; if (v) cnt[v]++; });
@@ -3702,10 +3737,10 @@
         ${semAula(aulas[dia]) ? "" : `<p class="pp-cont"><span>✅ ${cnt.P} presente${cnt.P === 1 ? "" : "s"}</span> <span>❌ ${cnt.F} falta${cnt.F === 1 ? "" : "s"}</span> <span>📝 ${cnt.J} justificada${cnt.J === 1 ? "" : "s"}</span></p>
         <p class="ajuda">⚡ = veio do portal (o aluno entrou com o código, concluiu o Básico, completou o Desafio ou o Turbo). Toque para corrigir: o que você marca vale mais que o automático. Quem não entrou no portal fica com falta; se ele veio e não entrou, toque em <b>P</b>.</p>
         ${carinhasDoDia(dia)}
-        ${(() => { const vs = Object.values((aulas[dia] || {}).visitantes || {}).filter(v => v && v.nome); return vs.length ? `<p class="pp-visitas-dia">🎟️ Visitantes nesta aula: ${vs.map(v => `<b>${esc(v.nome)}</b> (${esc(nomeTurma(v.turma))})`).join(", ")}</p>` : ""; })()}
+        ${blocoVis(dia)}${blocoVeio(dia)}
         <ul class="pp-cham">${alunos.map((a, i) => { const p = pres(dia, a.id), c = carimbo(dia, a.id), x = extra(dia, a.id), pa = parcial(dia, a.id) && !c.v, fr = freq(a.id);
           const sd = ((aulas[dia] || {}).saidas || {})[a.id];   // 🚪 tirado da aula pelo painel (03/12/2026)
-          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${p.vis ? `<br><small class="pp-vis-rep">🎟️ repôs na aula do ${esc(nomeTurma(p.vis.turma))} em ${dataBR(p.vis.dia).slice(0, 5)}</small>` : ""}${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
+          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${p.vis ? `<br><small class="pp-vis-rep">Faltou aqui, mas fez a aula do ${esc(nomeTurma(p.vis.turma))} (${ext(p.vis.dia)})</small>` : ""}${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
             <span class="seg">${["P", "F", "J"].map(v => `<button type="button" data-pres="${a.id}" data-v="${v}" aria-pressed="${p.v === v}" class="${p.v === v && p.auto ? "auto" : ""}" title="${{ P: "Presente", F: "Falta", J: "Falta justificada" }[v]}">${p.v === v && p.auto && v === "P" ? "⚡P" : v}</button>`).join("")}</span>
             <button type="button" class="stamp ${c.auto ? "auto" : ""} ${pa ? "part" : ""}" data-car="${a.id}" aria-pressed="${c.v > 0 || pa}">${c.v === 2 ? "✓✓ Básico ×2" : c.v ? (c.auto ? "⚡ " : "✓ ") + "Básico" : pa ? "◐ Parcial" : "Básico"}</button>
             <button type="button" class="stamp x ${x.auto ? "auto" : ""}" data-ext="${a.id}" aria-pressed="${x.v > 0}">${x.v ? (x.auto ? "⚡" : "") + "★".repeat(x.v) : "☆"} Desafio/Turbo</button></li>`; }).join("")}</ul>
@@ -3719,9 +3754,10 @@
       if (!ds.length) return `<div class="painel"><p>Ainda não há chamada nesta turma.</p></div>`;
       const ab = e => (e || "").replace(/ –.*/, "").replace("Missão ", "M").replace("Projeto final", "PF").replace("Avaliação", "Aval.");
       return `<div class="painel"><div class="tabela-wrap"><table class="pp-freq"><thead><tr><th>Aluno</th>${ds.map(d => `<th title="${esc(encCompleto(d))}">${dataBR(d).slice(0, 5)}<br><small>${ocorrDe(aulas[d]) ? "🚫 ninguém veio" : esc(ab(encCompleto(d)))}</small>${ocorrDe(aulas[d]) || !/ [–-] /.test(encCompleto(d)) ? "" : `<br><span class="pp-th-t">${esc(encCompleto(d).replace(/^[^–-]*[–-]\s*/, ""))}</span>`}${ocorrDe(aulas[d]) ? "" : (n => `<br><small class="pp-vieram">👥 ${n} ${n === 1 ? "veio" : "vieram"}</small>`)(alunos.filter(a => pres(d, a.id).v === "P").length)}</th>`).join("")}<th>Frequência</th></tr></thead>
-        <tbody>${alunos.map(a => { const fr = freq(a.id); return `<tr><td>${nomeA(a)}</td>${ds.map(d => { const p = pres(d, a.id), c = carimbo(d, a.id).v; return `<td><span class="m ${p.v || "x"} ${c ? "c" : ""} ${p.falta ? "au" : ""}" ${p.repos ? 'title="🔁 Faltou, mas repôs a missão depois (conta como falta justificada)"' : p.vis ? `title="🎟️ Faltou, mas assistiu a aula do ${esc(nomeTurma(p.vis.turma))} em ${dataBR(p.vis.dia).slice(0, 5)}: vale presença e visto aqui"` : ""}>${p.v || "·"}${p.repos ? "🔁" : p.vis ? "🎟️" : ""}</span></td>`; }).join("")}<td class="${fr.pct != null && fr.pct < 75 ? "baixa" : ""}"><strong>${fr.pct == null ? "–" : fr.pct + "%"}</strong></td></tr>`; }).join("")}</tbody></table></div>
+        <tbody>${alunos.map(a => { const fr = freq(a.id); return `<tr><td>${nomeA(a)}</td>${ds.map(d => { const p = pres(d, a.id), c = carimbo(d, a.id).v; return `<td><span class="m ${p.v || "x"} ${c ? "c" : ""} ${p.falta ? "au" : ""}" ${p.repos ? 'title="🔁 Faltou, mas repôs a missão depois (conta como falta justificada)"' : p.vis ? `title="🎟️ Faltou aqui, mas fez a aula do ${esc(nomeTurma(p.vis.turma))} (${ext(p.vis.dia)}): conta como presente"` : ""}>${p.v || "·"}${p.repos ? "🔁" : p.vis ? "🎟️" : ""}</span></td>`; }).join("")}<td class="${fr.pct != null && fr.pct < 75 ? "baixa" : ""}"><strong>${fr.pct == null ? "–" : fr.pct + "%"}</strong></td></tr>`; }).join("")}</tbody></table></div>
         ${(lg => lg.length ? `<p class="pp-leg-m">${lg.map(e => `<span><b>${esc(ab(e))}</b> = ${esc(e.replace(/^[^–]*–\s*/, ""))}</span>`).join("")}</p>` : "")([...new Set(ds.map(d => encCompleto(d)).filter(e => / – /.test(e)))])}
-        <p class="ajuda">P presente · F falta · J justificada · J🔁 repôs a missão depois · contorno = com visto do Básico. Frequência = presenças e justificadas ÷ aulas com chamada (abaixo de 75% fica em vermelho). É só informativa: não entra na nota.</p></div>`;
+        ${quadroVis()}
+        <p class="ajuda">P presente · F falta · J justificada · J🔁 repôs a missão depois · P🎟️ faltou, mas fez a aula em outra turma (veja o quadro) · contorno = com visto do Básico. Frequência = presenças e justificadas ÷ aulas com chamada (abaixo de 75% fica em vermelho). É só informativa: não entra na nota.</p></div>`;
     }
     function vBoletim() {
       const rows = alunos.map(a => ({ a, b: boletim(a.id), fr: freq(a.id) }));
@@ -3747,7 +3783,7 @@
         if (d <= hoje && n > 0) return ["✅", "ok"]; if (d > hoje) return ["⏳", "prox"]; if (d === hoje) return ["⏳", "prox"]; return ["❔", "semreg"]; };
       const SELO = { ok: "✅ AULA DADA", prox: "⏳ AINDA VAI ACONTECER", semreg: "❔ PASSOU SEM REGISTRO", ninguem: "🚫 NINGUÉM VEIO", sem: "📌 NÃO TEVE AULA" };
       return `<div class="painel"><p class="pp-reg-leg">✅ aula dada · ⏳ ainda vai acontecer · ❔ passou sem registro · 🚫 ninguém veio · 🙋 eu não fui · 🎉 feriado · 🏫 sem aula na escola</p><ul class="pp-reg">${ds.map(d => { const a = aulas[d] || {}; const n = alunos.filter(x => pres(d, x.id).v === "P").length; const st = stReg(d, n);
-        return `<li class="reg-${st[1]}"><span class="reg-selo">${SELO[st[1]]}</span><div><strong><span class="reg-ic" aria-hidden="true">${st[0]}</span> ${dataBR(d)} (${semana(d)}) · ${esc(encCompleto(d) || "Aula")}</strong>${missaoTxt(a) ? ` <span class="pp-mdia">${missaoTxt(a)}</span>` : ""} <small>${ocorrDe(a) ? esc(OCORR[ocorrDe(a).tipo]) + (ocorrDe(a).nota ? " · " + esc(ocorrDe(a).nota) : "") : d <= hoje && temChamada(d) ? n + " presentes" : d > hoje ? "⏩ prevista" : ""}</small></div>${(a.registro || "").trim() ? `<p>${esc(a.registro).replace(/\n/g, "<br>")}</p>` : ""}<button type="button" class="btn btn-sec btn-peq" data-abrir="${d}">Abrir a chamada deste dia</button></li>`; }).join("")}</ul></div>`;
+        return `<li class="reg-${st[1]}"><span class="reg-selo">${SELO[st[1]]}</span><div><strong><span class="reg-ic" aria-hidden="true">${st[0]}</span> ${dataBR(d)} (${semana(d)}) · ${esc(encCompleto(d) || "Aula")}</strong>${missaoTxt(a) ? ` <span class="pp-mdia">${missaoTxt(a)}</span>` : ""} <small>${ocorrDe(a) ? esc(OCORR[ocorrDe(a).tipo]) + (ocorrDe(a).nota ? " · " + esc(ocorrDe(a).nota) : "") : d <= hoje && temChamada(d) ? n + " presentes" : d > hoje ? "⏩ prevista" : ""}</small></div>${(a.registro || "").trim() ? `<p>${esc(a.registro).replace(/\n/g, "<br>")}</p>` : ""}${blocoVis(d)}${blocoVeio(d)}<button type="button" class="btn btn-sec btn-peq" data-abrir="${d}">Abrir a chamada deste dia</button></li>`; }).join("")}</ul></div>`;
     }
     function vLembretes() {
       // 🟧 22/11/2026: o lugar único dos recados (escrever, ler e histórico); a aba 🎤 Aula mostra só os pendentes
@@ -4518,7 +4554,8 @@
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
     { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
-    { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No diário dele aparece 🎟️. O aluno recebe um aviso explicando." },
+    { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No 📒 Diário da turma dele fica escrito por extenso: quem faltou, em qual turma fez a aula, o que fez e como conta (na Chamada, no Registro e num quadro na Frequência). O aluno recebe um aviso explicando." },
+    { id: "nov-20261225-solta", ic: "🚦", titulo: "A sala de espera não prende mais a turma", texto: "Se o seu painel ficar 10 minutos sem sinal antes da largada (o computador desligou ou caiu a internet), a sala dos joguinhos abre sozinha e os alunos vão para a missão. Você e eles recebem um aviso. Para mudar o tempo ou desligar: ⚙️ Configurar › 🎛️ Ajustes da aula › 🔒 Tolerância do horário." },
     { id: "nov-20261225-avatar", ic: "⏰", titulo: "Avatar mais curto para quem chega atrasado", texto: "Quem entra com a aula já começada tem 1 minuto e meio para o avatar (e não 4). O aluno recebe um aviso dizendo isso." },
     { id: "nov-20261225-finalizar", ic: "🏁", titulo: "Finalizar limpa a tela de todos", texto: "Ao finalizar a aula, o que estiver na tela de todos (vídeo, leitura, YouTube, quadro, minha tela) sai do ar, mesmo se foi aberto em outro computador." },
     { id: "nov-20261225-30s", ic: "🚪", titulo: "Tirar da aula chega em até 30 segundos", texto: "Para gastar menos leituras do Firebase, o computador do aluno confere a cada 30 segundos (antes, 15) se foi tirado da aula, se mudou de turma e, nos 🎒 Agregados, qual é a aula." },

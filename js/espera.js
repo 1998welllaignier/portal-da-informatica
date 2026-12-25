@@ -77,14 +77,16 @@
        iniciada hoje, vale o que ela diz (sala de espera até a largada; depois da largada, nada de sala). Antes, a janela de
        40 min antes da aula da turma DELE (7º B às 15h) prendia o aluno na sala de espera mesmo com a largada dada no 7º A. */
     for (const tid of outras) { const hs = await db.collection("config").doc("hoje_" + tid).get().then(x => x.exists ? x.data() : null).catch(() => null);
-      if (hs && hs.dia === hoje() && hs.iniciadaDia === hoje()) return hs.espera && !hs.largadaEm ? Object.assign(hs, { _turma: tid }) : null; }
+      if (hs && hs.dia === hoje() && hs.iniciadaDia === hoje()) return await naEspera(tid, hs) ? Object.assign(hs, { _turma: tid }) : null; }
     for (const tid of [s.turma, ...outras]) { const v = await calcularT(s, tid, db); if (v) return Object.assign(v, { _turma: tid }); }
     return null;
   }
+  // 🚦 espera a largada… ou o painel ficou 10 min sem sinal e a sala soltou sozinha (js/trava.js › semProf)
+  const naEspera = async (tid, h) => !!(h.espera && !h.largadaEm) && !(P.trava && P.trava.semProf && await P.trava.semProf(tid, h).catch(() => 0));
   async function calcularT(s, tid, db) {
     const hs = await db.collection("config").doc("hoje_" + tid).get().then(x => x.exists ? x.data() : null).catch(() => null);
     const d = hoje(), h = hs || {};
-    if (h.dia === d && h.iniciadaDia === d) return h.espera && !h.largadaEm ? h : null;
+    if (h.dia === d && h.iniciadaDia === d) return await naEspera(tid, h) ? h : null;
     // ainda não iniciada: só na janela da aula da turma (de 40 min antes até o fim do horário) e se a aula não foi finalizada hoje
     if (h.finalizadaEm && new Date(h.finalizadaEm).toLocaleDateString("sv-SE") === d) return null;
     if (P.horarios && !P.horarios.lido()) await P.horarios.carregar();   // 🗓️ 17/12/2026: o horário guardado (com data de início) já lido
