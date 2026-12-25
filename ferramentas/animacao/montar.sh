@@ -4,8 +4,9 @@
 # uso:  bash ferramentas/animacao/montar.sh <pasta_do_video> [opções]
 #   --de 7.0 --ate 37.2        só um trecho (amostra); sem isso, o vídeo inteiro
 #   --saida arquivo.mp4        onde gravar (padrão: <pasta>/out/video.mp4)
-#   --vinheta "MISSÃO 2" "TÍTULO" "6º ANO"   cola a VINHETA OFICIAL antes (desde 23/12/2026: "O circuito", 10 s,
-#                                             ferramentas/animacao/vinhetas/; decisão do professor, até ele mudar)
+#   --vinheta "MISSÃO 2" "TÍTULO" "6º ANO"   cola a VINHETA DO RODÍZIO antes (professor, 25/12/2026: 8 vinhetas
+#                                             em 3D, 10 s; vinhetas/rodizio.py escolhe pela série, missão e bimestre da PASTA do vídeo)
+#   --vinheta-nome circuito    força uma vinheta (junto com --vinheta), só se o professor pedir
 #   --vinheta-pixel "MISSÃO 2" "TÍTULO" "6º ANO"   a vinheta antiga (pixel, ferramentas/video2d/vinheta), se o professor pedir
 #   --pular-verificador        (não use para entregar)
 #
@@ -16,10 +17,10 @@
 set -e
 AQUI=$(cd "$(dirname "$0")" && pwd); PASTA=$(cd "$1" && pwd); shift; NOME=$(basename "$PASTA")
 MG=${MG:-/home/claude/mg-styles-15}
-DE=""; ATE=""; SAIDA="$PASTA/out/video.mp4"; VIN=(); PULA=0; VINHETA_OFICIAL=${VINHETA_OFICIAL:-circuito}
+DE=""; ATE=""; SAIDA="$PASTA/out/video.mp4"; VIN=(); PULA=0; VINHETA_OFICIAL=${VINHETA_OFICIAL:-rodizio}
 while [ $# -gt 0 ]; do case "$1" in
   --de) DE=$2; shift 2;; --ate) ATE=$2; shift 2;; --saida) SAIDA=$2; shift 2;;
-  --vinheta) VIN=("$2" "$3" "$4"); shift 4;; --vinheta-pixel) VIN=("$2" "$3" "$4"); VINHETA_OFICIAL=pixel; shift 4;; --pular-verificador) PULA=1; shift;; *) echo "opção desconhecida: $1"; exit 2;; esac; done
+  --vinheta) VIN=("$2" "$3" "$4"); shift 4;; --vinheta-pixel) VIN=("$2" "$3" "$4"); VINHETA_OFICIAL=pixel; shift 4;; --vinheta-nome) VINHETA_OFICIAL=$2; shift 2;; --pular-verificador) PULA=1; shift;; *) echo "opção desconhecida: $1"; exit 2;; esac; done
 [ -f "$PASTA/voz/voz.mp3" ] || { echo "falta $PASTA/voz/voz.mp3 (a voz já aprovada no crivo)"; exit 2; }
 [ -f "$PASTA/palavras.js" ] || { echo "falta palavras.js: rode  python3 $AQUI/tempos.py $PASTA"; exit 2; }
 # 🧰 TRAVA DA MÁQUINA (20/12/2026): fontes (Poppins!), bibliotecas e programas conferidos ANTES de gravar.
@@ -50,6 +51,7 @@ ffmpeg -loglevel error -y -ss "$DE" -to "$ATE" -i "$PASTA/voz/voz.mp3" -ss "$DE"
   -filter_complex "[0:a]aresample=44100,pan=stereo|c0=c0|c1=c0,apad[v];[v][1:a]amix=inputs=2:normalize=0:duration=shortest,alimiter=limit=0.9:level=false,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100[a]" \
   -map 2:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest "$TMP/final.mp4"
 if [ ${#VIN[@]} = 3 ]; then
+  if [ "$VINHETA_OFICIAL" = rodizio ]; then VINHETA_OFICIAL=$(python3 "$AQUI/vinhetas/rodizio.py" "$NOME") || exit 1; echo "🔁 rodízio: vinheta $VINHETA_OFICIAL"; fi
   if [ "$VINHETA_OFICIAL" = pixel ]; then python3 "$AQUI/../video2d/vinheta/gerar_vinheta.py" "${VIN[0]}" "${VIN[1]}" "${VIN[2]}" "$TMP/vin.mp4" >/dev/null
   else bash "$AQUI/vinhetas/gerar.sh" "$VINHETA_OFICIAL" "${VIN[0]}" "${VIN[1]}" "${VIN[2]}" "$TMP/vin.mp4" | grep -v MaxListeners | tail -1 || { echo "⛔ a vinheta não foi gerada"; exit 1; }; fi
   ffmpeg -loglevel error -y -i "$TMP/vin.mp4" -i "$TMP/final.mp4" -filter_complex "[0:v]scale=1920:1080:flags=neighbor,fps=30,setsar=1[v0];[1:v]fps=30,setsar=1[v1];[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][ac];[ac]alimiter=limit=0.84:level=false[a]" \

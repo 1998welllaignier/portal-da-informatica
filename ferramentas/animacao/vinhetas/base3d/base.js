@@ -39,6 +39,9 @@ export const luzM = (geo, cor, brilho, x, y, z, pai) => { const m = M(geo, basic
 export const caixa = (w, h, d, rr = .06) => new RoundedBoxGeometry(w, h, d, 3, Math.min(rr, w / 2.01, h / 2.01, d / 2.01));
 export const cil = (r1, r2, h, n = 32) => new THREE.CylinderGeometry(r1, r2, h, n);
 
+/** cópia do material, para mudar cor ou corte de UMA malha sem mexer nas outras */
+export const proprio = (m, mais = {}) => { const c = x => { const y = x.clone(); y.gradientMap = x.gradientMap; Object.assign(y, mais); return y; }; m.material = Array.isArray(m.material) ? m.material.map(c) : c(m.material); return m.material; };
+
 /* ---------- texto ---------- */
 export const fonte = new FontLoader().parse(fonteJson);
 const escurece = (cor, k) => '#' + new THREE.Color(cor).multiplyScalar(k).getHexString();
@@ -82,9 +85,9 @@ export function placa(linhas, w, h, d, corCaixa, corTexto, tam, raio) {
   linhas = [].concat(linhas); const g = new THREE.Group(); const corpo = M(caixa(w, h, d, raio ?? .16), toon(corCaixa), 0, 0, 0, g);
   const cv = document.createElement('canvas'), px = 200; cv.width = Math.round(w * px); cv.height = Math.round(h * px); const c = cv.getContext('2d');
   const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-  const pinta = () => { c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = corTexto; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${Math.round(tam * px)}px Poppins3D`;
-    linhas.forEach((l, i) => c.fillText(l, cv.width / 2, cv.height / 2 + (i - (linhas.length - 1) / 2) * tam * px * 1.15 + tam * px * .05)); tx.needsUpdate = true; };
-  placas.push(pinta); const f = M(new THREE.PlaneGeometry(w, h), basico({ map: tx, transparent: true }), 0, 0, d / 2 + .006, g); f.semLinha = true; /* senão os cantos retos do desenho ganham contorno */ g.corpo = corpo; return g;
+  const pinta = () => { c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = corTexto; c.textAlign = 'center'; c.textBaseline = 'middle'; let tm = tam * px; c.font = `900 ${Math.round(tm)}px Poppins3D`; const lm = Math.max(...linhas.map(l => c.measureText(l).width)), cabe = cv.width * .94; if (lm > cabe) { tm *= cabe / lm; c.font = `900 ${Math.floor(tm)}px Poppins3D`; } /* texto comprido encolhe, nunca corta */
+    linhas.forEach((l, i) => c.fillText(l, cv.width / 2, cv.height / 2 + (i - (linhas.length - 1) / 2) * tm * 1.15 + tm * .05)); tx.needsUpdate = true; };
+  placas.push(pinta); g.escreve = novo => { novo = [].concat(novo); if (novo.join() !== linhas.join()) { linhas = novo; pinta(); } }; const f = M(new THREE.PlaneGeometry(w, h), basico({ map: tx, transparent: true }), 0, 0, d / 2 + .006, g); f.semLinha = true; /* senão os cantos retos do desenho ganham contorno */ g.corpo = corpo; return g;
 }
 
 /* ---------- objetos de informática (desenhos nossos, nenhuma marca) ---------- */
@@ -108,8 +111,12 @@ export function confete3(pai, n, { x = 11, y = -6.5, z = 1, cubos = false } = {}
   for (let i = 0; i < n; i++) { const m = M(geo, cubos ? toon(FESTA[i % 7]) : basico({ color: FESTA[i % 7] }), 0, 0, 0, pai), l = i % 2 ? 1 : -1; m.semLinha = true; m.castShadow = false; m.u = { x: l * x, vx: -l * (2 + hash(i + 100) * 11), vy: 11 + hash(i + 200) * 9, vz: (hash(i + 300) - .35) * 5, rx: hash(i + 400) * 14, ry: hash(i + 500) * 14, at: hash(i + 600) * .5 }; v.push(m); }
   return t => v.forEach(m => { const d = m.u, s = t - d.at; m.visible = s > 0; if (s <= 0) return; const fr = (1 - Math.exp(-s * 1.1)) / 1.1; /* freio do ar */ m.position.set(d.x + d.vx * fr, y + d.vy * fr * 1.35 - 3.1 * s * s * .8, z + d.vz * fr); m.rotation.set(d.rx * s, d.ry * s, s * 3); }); }
 
+/** estouro de fogos: n faíscas de luz saindo de um ponto (t0 = quando estoura) */
+export function fogos3(pai, x, y, z, t0, cor, n = 20, R = 3) { const v = []; for (let i = 0; i < n; i++) { const m = luzM(new THREE.BoxGeometry(.12, .5, .12), i % 3 ? cor : '#ffffff', 1, 0, 0, 0, pai); m.semLinha = true; m.a = i / n * Math.PI * 2; m.q = .55 + .45 * hash(i * 3 + t0); v.push(m); }
+  return t => { const s = seg(t, t0, t0 + 1.1), e = eout(s); v.forEach(m => { m.visible = s > 0 && s < 1; const q = e * R * m.q; m.position.set(x + Math.cos(m.a) * q, y + Math.sin(m.a) * q - s * s * .8, z); m.rotation.z = m.a - Math.PI / 2; m.scale.set(1 - s, (1 - s) * (1.4 - e * .8), 1); }); }; }
+
 /* ---------- cena ---------- */
-export const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, preserveDrawingBuffer: true, alpha: false }); r.setPixelRatio(1); r.setSize(W, H, false); r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+export const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, preserveDrawingBuffer: true, alpha: false }); r.setPixelRatio(1); r.setSize(W, H, false); r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0); r.shadowMap.enabled = true; r.localClippingEnabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 export const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, W / H, .1, 300);
 export const amb = new THREE.AmbientLight('#ffffff', 1.05), sol = new THREE.DirectionalLight('#ffffff', 2.1); S.add(amb, sol, sol.target);
 export function sombras(tam, perto = 1, longe = 60) { sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -tam, right: tam, top: tam, bottom: -tam, near: perto, far: longe }); sol.shadow.bias = -.0008; sol.shadow.normalBias = .04; }
@@ -140,12 +147,13 @@ const pos = quad(`uniform sampler2D cor, id, luz; uniform vec2 px, centro; unifo
 const copia = quad('uniform sampler2D t; varying vec2 u; void main(){ gl_FragColor=texture2D(t,u); }', { t: { value: rtP.texture } });
 
 let malhas = [];
-function identidades() { let n = 0; const preto = new THREE.MeshBasicMaterial({ color: 0 }), nova = () => { n++; return new THREE.Color().setRGB(((n * 37) % 97 + 20) / 130, ((n * 61) % 89 + 20) / 130, ((n * 17) % 71 + 20) / 130); };
+function identidades() { let n = 0; const nova = () => { n++; return new THREE.Color().setRGB(((n * 37) % 97 + 20) / 130, ((n * 61) % 89 + 20) / 130, ((n * 17) % 71 + 20) / 130); };
   S.traverse(m => { if (m.isMesh) malhas.push(m); });
   malhas.forEach(m => { if (!m.idDe) m.idCor = nova(); });
-  malhas.forEach(m => { const c = (m.idDe || m).idCor, arr = Array.isArray(m.material); m.m1 = m.material; const lado = arr ? 0 : m.material.side;
-    m.m2 = arr ? [new THREE.MeshBasicMaterial({ color: c }), new THREE.MeshBasicMaterial({ color: nova() })] : new THREE.MeshBasicMaterial({ color: c, side: lado });
-    m.m3 = m.brilho && !arr ? new THREE.MeshBasicMaterial({ color: m.material.color, map: m.material.map, side: lado }) : preto; }); }
+  malhas.forEach(m => { const c = (m.idDe || m).idCor, arr = Array.isArray(m.material); m.m1 = m.material;
+    const m0 = arr ? m.material[0] : m.material, corte = m0.clippingPlanes || null, liso = (cor, mais) => new THREE.MeshBasicMaterial(Object.assign({ color: cor, side: m0.side, clippingPlanes: corte }, mais));
+    m.m2 = arr ? [liso(c), liso(nova())] : liso(c);
+    m.m3 = m.brilho && !arr ? liso(m.material.color, { map: m.material.map, transparent: m.material.transparent, opacity: m.material.opacity }) : liso(0); if (m0.transparent && !m.brilho) { m.m3.visible = false; } }); }
 const troca = (qual, esconde) => malhas.forEach(m => { m.material = m[qual]; if (esconde && m.semLinha) { m.v0 = m.visible; m.visible = false; } });
 const volta = () => malhas.forEach(m => { if (m.semLinha) m.visible = m.v0; });
 function desenha() {
