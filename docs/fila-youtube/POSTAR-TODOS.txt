@@ -1,4 +1,4 @@
-FILA DO YOUTUBE — textos de todos os vídeos. Os MP4 ficam no PC de casa, na pasta Downloads\YOUTUBE - PARA SUBIR (só vídeos). Regra: docs/MAPA-DAS-CONVERSAS.md, "Fila do YouTube".
+FILA DO YOUTUBE — textos de todos os vídeos. Os MP4 ficam no PC de casa, na pasta Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE (só vídeos). Regra: docs/MAPA-DAS-CONVERSAS.md, "Fila do YouTube".
 (Todos: Playlist da série e do bimestre · "Sim, é conteúdo para crianças" · Não listado)
 
 01 · 01-8o-ano-M1-Listas.mp4  (versão de 19/12, 18h59)
@@ -31,7 +31,7 @@ DESCRIÇÃO: Onde foi parar o arquivo? Dentro do computador, as pastas formam um
 Vídeo do Prof. Welington Laignier — Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
 
-06 · 06-9o-ano-M3-Arvores-de-decisao.mp4  (versão de 20/12, com a fonte certa)
+✅ NO AR 25/12 · QIZm_twRH5w · 06 · 06-9o-ano-M3-Arvores-de-decisao.mp4
 TÍTULO: 9º ano · 1º bim. 2027 · Missão 3: Árvores de decisão | Prof. Welington Laignier
 DESCRIÇÃO:
 No intervalo, a Júlia pensou num objeto da sala de informática e o Rafa só podia fazer perguntas de sim ou não. Chutando, ele ia gastar o recreio inteiro. O jeito esperto? Montar a Máquina do Sim ou Não: uma árvore de decisão!
@@ -51,7 +51,7 @@ Depois do vídeo, abra a Missão 3 no Portal da Informática e monte as suas ár
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
 
-07 · 07-7o-ano-3bim-M4-Golpes-e-phishing.mp4  (SUBSTITUI o vídeo antigo do 7º 3º bim M4 — troca aprovada)
+✅ NO AR 25/12 · V5UpHaukktk · 07 · 07-7o-ano-3bim-M4-Golpes-e-phishing.mp4
 TÍTULO: 7º ano · 3º bim. 2027 · Missão 4: Golpes e phishing | Prof. Welington Laignier
 DESCRIÇÃO:
 O celular da Duda vibrou: "Você ganhou um celular! Pague só o frete hoje." Será que ela ganhou mesmo? Neste vídeo, a turma aprende a reconhecer a isca dos golpistas antes de clicar.
@@ -182,7 +182,7 @@ Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
 
-14 · 14-6o-ano-M5-Tipos-de-dados.mp4  (aprovado pelo professor)
+✅ NO AR 25/12 · MJODuLB3yhQ · 14 · 14-6o-ano-M5-Tipos-de-dados.mp4
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 5: Tipos de dados | Prof. Welington Laignier
 DESCRIÇÃO:
 A Lara montou a tabela do campeonato de queimada e pediu para o computador somar tudo o que era número. Apareceu a soma dos telefones: um número gigante! Por quê? Vamos entrar no Aeroporto dos Dados, onde cada dado tem o seu cartão de embarque.
@@ -200,7 +200,7 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-15 · 15-6o-ano-M4-Pastas-e-arquivos.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · afM-s4f-jcc · 15 · 15-6o-ano-M4-Pastas-e-arquivos.mp4
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 4: Pastas e arquivos | Prof. Welington Laignier
 DESCRIÇÃO:
 O Cauã precisa entregar hoje o trabalho de Ciências, mas salvou de qualquer jeito: a área de trabalho dele parece um quarto em dia de mudança! Vamos organizar a mudança com caixas, etiquetas e um caminho.
@@ -220,7 +220,7 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-16 · 16-6o-ano-M6-Boa-convivencia-na-rede.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · u4NoLbLwrcI · 16 · 16-6o-ano-M6-Boa-convivencia-na-rede.mp4
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 6: Boa convivência na rede | Prof. Welington Laignier
 DESCRIÇÃO:
 O time do Cauã perdeu o jogo e ele escreveu no grupo da turma, tudo em maiúsculas, e ainda postou uma foto da Lara sem pedir. Vamos voar pela Cidade dos Balões: do outro lado da tela tem gente!
@@ -240,7 +240,7 @@ Depois do vídeo, abra a Missão 6 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-17 · 17-6o-ano-M7-Digitacao-sem-medo.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · 41dhZJu855Y · 17 · 17-6o-ano-M7-Digitacao-sem-medo.mp4
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 7: Digitação sem medo | Prof. Welington Laignier
 DESCRIÇÃO:
 A Lara precisa enviar a inscrição do campeonato antes de a aula acabar, mas digita com um dedo só. Vamos ao Baile dos Dez Dedos: cada dedo tem a sua marca no teclado!
@@ -260,7 +260,7 @@ Depois do vídeo, abra a Missão 7 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-18 · 18-6o-ano-M8-Atalhos.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · u8VJn9Quj6o · 18 · 18-6o-ano-M8-Atalhos.mp4
 TÍTULO: 6º ano · 1º bim. 2027 · Missão 8: Atalhos | Prof. Welington Laignier
 DESCRIÇÃO:
 O Cauã está digitando tudo de novo, letra por letra, e ainda apagou um parágrafo sem querer. Vamos entrar na Mansão das passagens secretas: os atalhos do teclado!
@@ -280,7 +280,7 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
 
-19 · 19-7o-ano-M4-Depurar.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · b2hyJ77zQJY · 19 · 19-7o-ano-M4-Depurar.mp4
 TÍTULO: 7º ano · 1º bim. 2027 · Missão 4: Depurar: a caça aos bugs | Prof. Welington Laignier
 DESCRIÇÃO:
 O robô Parafuso do Caio era para dar três pulos e dar tchau, mas na feira de ciências mostrou pulo, Tchau, pulo, Tchau! Vamos caçar os bugs na estufa com o Álbum dos Bugs e o método do detetive.
@@ -299,7 +299,7 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
 
-20 · 20-7o-ano-M5-Decompor-e-reaproveitar.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · uYnv_GrVacA · 20 · 20-7o-ano-M5-Decompor-e-reaproveitar.mp4
 TÍTULO: 7º ano · 1º bim. 2027 · Missão 5: Decompor e reaproveitar | Prof. Welington Laignier
 DESCRIÇÃO:
 A turma ganhou a missão de organizar a festa, e o pedido chegou numa caixa do tamanho de uma montanha. Vamos dividir para conquistar e criar o nosso próprio bloco!
@@ -319,7 +319,7 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
 
-21 · 21-7o-ano-M6-Programar-em-dupla.mp4  (aprovado pelo professor em 25/12 sem assistir; na pasta YOUTUBE - PARA SUBIR)
+✅ NO AR 25/12 · m9h79YYUQBQ · 21 · 21-7o-ano-M6-Programar-em-dupla.mp4
 TÍTULO: 7º ano · 1º bim. 2027 · Missão 6: Programar em dupla | Prof. Welington Laignier
 DESCRIÇÃO:
 O Caio e a Duda brigaram pelo mouse e o programa virou bagunça. Vamos pilotar a Nave de Dois Lugares: um pilota, o outro navega, e a cada dez minutos os dois trocam!

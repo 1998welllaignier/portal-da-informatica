@@ -1892,7 +1892,7 @@
     if (trava.casa) {
       if (!trava.ini) { try { trava.ini = await P.trava.casaIniciar(s, mid); } catch (e) { trava.ini = Date.now(); } }
       cronometroCasa(trava.ini + trava.lim);
-      const vv = ((P.videosMissao || {})[a.base || aid] || {})[mid], vl = (Array.isArray(vv) ? vv : [vv]).filter(v => v && !v.curiosidade), vid0 = vl[vl.length - 1], vid = vid0 && (vid0.id || vid0); // 🏠 em casa: o vídeo longo (passo a passo), quando existir; o vídeo de curiosidade nunca é o obrigatório
+      const vv = ((P.videosMissao || {})[a.base || aid] || {})[mid], vl = (Array.isArray(vv) ? vv : [vv]).filter(v => v && !v.curiosidade && !/Versão anterior/.test(v.nome || "")), vid0 = vl[vl.length - 1], vid = vid0 && (vid0.id || vid0); // 🏠 em casa: o vídeo longo (passo a passo), quando existir; o vídeo de curiosidade e a "Versão anterior" nunca são o obrigatório
       if (vid && /^[\w-]{11}$/.test(vid) && !trava.videoVisto) casaVideo = vid;
     }
     if (casaVideo) {
