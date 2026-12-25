@@ -47,6 +47,7 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 | `mapa_sugerido.py` | rascunho do mapa a partir do `falas.txt` (o professor não escolhe efeito: o diretor confere o rascunho e segue) |
 | `personagem.js` | 13 emoções atuadas, `pose`, `personagem` (cabelo longo ou curto, com ou sem pernas, braços por cima da mesa) |
 | `isometrico.js` | projeção 2:1, caixas, ilha, trilhas, pulsos, capacitores, engrenagens, LEDs, céu |
+| `pecas3d.js` | 🧊 3D no nosso estilo (25/12/2026): `peca3d(nome, ângulo, x, y, escala)` e `sombra3d`; as peças gravadas ficam em `pecas3d/` e o gerador em `pecas3d/gerador/`. Só para objetos; ver ficha 4.8 do `docs/CARDAPIO-ANIMACAO.md` |
 | `alinhar.py` | `palavras.js` a partir da voz, **ancorado pelo Whisper** trecho a trecho (padrão desde 13/12/2026) |
 | `tempos.py` | método antigo (sílabas); em parágrafos longos a legenda escorregava até 6 s |
 | `sons.js`, `audio.py` | lista de efeitos + música e efeitos sintetizados |

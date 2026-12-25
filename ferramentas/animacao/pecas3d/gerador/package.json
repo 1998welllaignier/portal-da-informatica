@@ -1,0 +1,3 @@
+{ "name": "gerador-pecas-3d", "private": true, "type": "module",
+  "scripts": { "montar": "esbuild pecas.src.js --bundle --format=iife --minify --outfile=pecas.min.js --log-level=warning" },
+  "devDependencies": { "three": "0.188.0", "esbuild": "0.28.2" } }

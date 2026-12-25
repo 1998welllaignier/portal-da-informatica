@@ -21,7 +21,7 @@ const COR_PARA = "#5ba55b", COR_LISTA = "#745ba5";
 const PARADAS = ["planejar", "montar", "testar", "trocar"], ROTA_Y = 836;
 
 /* ---------------- peças do mundo ---------------- */
-function ceu(t, cam) { fundoCor("#0b1437", "#1e3a8a"); camCamada(cam[0], cam[1], cam[2], t, .3); for (let i = 0; i < 90; i++) { const x = hash(i) * 2600 - 340, y = hash(i + 50) * 1200 - 60, r = 1.5 + hash(i + 9) * 3; g.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.sin(t * 2 + i)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+function ceu(t, cam) { fundoCor("#0b1437", "#1e3a8a"); camCamada(cam[0], cam[1], cam[2], t, .3); for (let i = 0; i < 90; i++) { const x = hash(i) * 2600 - 340, y = hash(i + 50) * 1200 - 60, r = 1.5 + hash(i + 9) * 3; g.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.sin(t * 2 + i)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } for (let m = 0; m < 2; m++) { const tm = t + m * 1.3, cic = (tm % 2.6) / 2.6, n = Math.floor(tm / 2.6) + m * 50, sx = hash(n + 300) * 1700 + 100, sy = hash(n + 400) * 300 + 40; if (cic < .55) { const k = cic / .55, x = sx + k * 520, y = sy + k * 190; const gr = g.createLinearGradient(x - 160, y - 58, x, y); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(1, `rgba(255,255,255,${.8 * Math.sin(Math.PI * k)})`); g.strokeStyle = gr; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 160, y - 58); g.lineTo(x, y); g.stroke(); } }
   camCamada(cam[0], cam[1], cam[2], t, 1); }
 /** a nave vista de lado: banco da frente (x+120) e banco de trás (x-140). o = { rot, fogo } */
 function nave(x, y, s, t, o, dentro) { o = o || {}; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s, s);
@@ -83,14 +83,14 @@ CENAS[2] = { chip: "A NAVE",
   draw(t) {
     const tNa = wt(2, "nave"), tRo = wt(2, "rodopia"), tPg = wt(2, "programacao"), tDu = wt(2, "duas");
     if (t < tNa - .2) { const cam = camAt(t, [[INI[2], 960, 600, 1.52], [tNa - 1, 960, 600, 1.52], [tNa - .2, 960, 460, 4]]); salaInfo(t, cam); tela(); return; }
-    const cam = camAt(t, [[tNa - .2, 960, 540, 1.3], [tNa + .6, 960, 540, 1], [FIMC[2], 960, 540, 1.02]]);
+    const cam = camAt(t, [[tNa - .2, 960, 540, 1.3], [tNa + .6, 960, 540, 1], [FIMC[2], 960, 575, 1.07]]);
     ceu(t, cam);
     const giro = t > tRo - .3 && t < tPg - .2 ? (t - tRo) * 5 : 0, kN = 1 - seg(t, tPg - .3, tPg);
-    if (kN > 0) { g.save(); g.globalAlpha *= kN; nave(960, 600, .9, t, { rot: giro }, () => { caio(140, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); duda(40, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); }); g.restore(); if (giro) riscosVelocidade(960, 600, giro, 1, t); }
+    const kV = eio(seg(t, tPg - .4, tDu + .2)); if (kV < 1) { g.save(); nave(lerp(960, 2350, kV), lerp(600, 470, kV), lerp(.9, .45, kV), t, { rot: giro - .12 * kV, fogo: kV > 0 }, () => { caio(140, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); duda(40, 110, .3, [[INI[2], giro ? "assustada" : "foco"]], t); }); g.restore(); if (giro) riscosVelocidade(960, 600, giro, 1, t); }
     tela();
     if (giro) { pilula("2 comandantes no mesmo controle", 960, 190, 1, "#fecaca", 38, "#991b1b"); }
     palavraMascara("PROGRAMAÇÃO EM DUPLA", 960, 220, seg(t, tPg - .1, tPg + .5), 80);
-    [["👥", "2 pessoas"], ["💻", "1 computador"], ["🎭", "2 papéis"]].forEach(([e, s], i) => cartaoBranco(520 + i * 440, 600, 360, 300, seg(t, tDu - .2 + i * .6, tDu + .2 + i * .6), i % 2 ? .02 : -.02, () => { emoji(e, 0, -40, 100); txt(s, 0, 90, 44, 900, NAVY); }));
+    [["👥", "2 pessoas"], ["💻", "1 computador"], ["🎭", "2 papéis"]].forEach(([e, s], i) => cartaoBranco(520 + i * 440, 600 + Math.sin(t * 1.8 + i * 1.3) * 8, 360, 300, seg(t, tDu - .2 + i * .6, tDu + .2 + i * .6), i % 2 ? .02 : -.02, () => { emoji(e, 0, -40, 100); txt(s, 0, 90, 44, 900, NAVY); }));
   } };
 
 /* ================= cena 3 — O PILOTO ================= */
@@ -259,13 +259,13 @@ CENAS[13] = { chip: "",
   sons() { const v = FIM_VOZ; return [[INI[13] + .1, "whoosh"], [wt(13, "duplas") - .1, "pop"], [wt(13, "portal") - .2, "pop"], [v + .45, "click"], [v + .5, "fecho"], [v + .8, "zum"], [v + 3.15, "festa"], [v + 3.2, "pop"]]; },
   draw(t) {
     const v = FIM_VOZ, tDu = wt(13, "duplas"), tPo = wt(13, "portal"), tCl = v + .5, tBate = v + 3.2;
-    const cam = camAt(t, [[INI[13], 960, 560, .95], [FIM, 960, 580, 1]]);
+    const cam = camAt(t, [[INI[13], 960, 560, .95], [FIM, 960, 580, 1], [FIM + 6, 960, 600, 1.05]]);
     ceu(t, cam); g.fillStyle = "#166534"; g.fillRect(-800, 900, 3600, 800);
     const voa = eio(seg(t, v + .8, v + 2.6));
     nave(lerp(1500, 2400, voa), lerp(700, 260, voa), .5, t, { rot: -.15 * voa, fogo: voa > 0 }, () => { if (t < v + 2.3) { caio(120, 100, .34, [[INI[13], "feliz"]], t); duda(-160, 100, .34, [[INI[13], "animada"]], t); } g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(-260, 150, 520, 90, 18); g.fill(); g.stroke(); txt("MISSÃO 6 ✓", 0, 196, 52, 900, NAVY); });
     tela();
-    const corre = eio(seg(t, v + 2.3, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 70;
-    if (t > v + 2.3) { caio(lerp(520, 800, corre), 960 - pulo, .55, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0); virado(lerp(1300, 1000, corre), () => duda(lerp(1300, 1000, corre), 960 - pulo, .53, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0)); }
+    const corre = eio(seg(t, v + 1.9, v + 3.1)), pulo = Math.max(0, Math.sin(Math.PI * seg(t, v + 2.95, v + 3.6))) * 70;
+    if (t > v + 1.9) { caio(lerp(-150, 800, corre), 960 - pulo, .55, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0); virado(lerp(2070, 1000, corre), () => duda(lerp(2070, 1000, corre), 960 - pulo, .53, [[INI[13], "maravilhada"], [tBate - .1, "feliz"]], t, corre < 1 ? 1 : 0)); }
     estouro(900, 680 - pulo, t, tBate, "#fde047"); confete(t, tBate, 900, 640);
     palavra("AGORA É COM VOCÊS!", 960, 185, seg(t, INI[13] + .1, INI[13] + .5), 70);
     const kf = eout(seg(t, INI[13] + .3, INI[13] + .9)); g.save(); g.globalAlpha = kf; g.fillStyle = YEL; g.strokeStyle = NAVY; g.lineWidth = 6; rr(540, 300, 840, 92, 46); g.fill(); g.stroke(); txt("Prof. Welington Laignier", 960, 348, 50, 900, NAVY); g.restore();
