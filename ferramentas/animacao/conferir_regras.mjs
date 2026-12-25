@@ -64,6 +64,15 @@ const telaTxt = [...js.matchAll(/(?:txt|palavra|palavraMascara|pilula|balao)\(\s
 const datado = telaTxt.filter(s => /\b20\d\d\b|bimestre|\bbim\.|turma [AB]/i.test(s));
 datado.length ? ruim("texto datado na tela (vídeo precisa ser reaproveitável): " + datado.join(" | ")) : bom("nenhum ano, bimestre ou turma na tela");
 
+// --- nome do personagem na legenda (regra 47; 25/12/2026, professor: "não deve acontecer novamente") ---
+// A voz lê "Cauã" (como soa), mas na tela o nome é sempre "Kauã": cada cena que fala o nome precisa da troca ["Cauã", "Kauã"].
+const arqFalas = path.join(pasta, "falas.txt");
+const cenasCaua = fs.existsSync(arqFalas) ? fs.readFileSync(arqFalas, "utf8").split(/\n\s*\n/).filter(f => /Cauã/.test(f)).length : 0;
+const trocasCaua = (html.match(/\[\s*["']Cauã["']\s*,\s*["']Kauã["']\s*\]/g) || []).length;
+if (trocasCaua < cenasCaua) ruim(`"Cauã" em ${cenasCaua} cena(s) do falas.txt e só ${trocasCaua} troca(s) ["Cauã", "Kauã"] em VIDEO.trocas (index.html): a legenda sairia com o nome errado (regra 47)`);
+else if (cenasCaua) bom(`legenda escreve "Kauã" nas ${cenasCaua} cena(s)`);
+if (telaTxt.some(x => /Cauã/.test(x))) ruim('texto de tela com "Cauã": na tela o nome é sempre "Kauã" (regra 47)');
+
 // --- selo: só o do núcleo (sem "W", aprovado em 20/12/2026) ---
 /"W"/.test(js) && /Welington/.test(js) ? aviso("parece haver um selo desenhado na cena; o selo é só o do nucleo.js (sem o W)") : bom("selo só o do núcleo");
 
