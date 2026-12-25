@@ -467,6 +467,9 @@
         <p>🔐 <b>Aluno que trocou de computador</b>: o aviso aparece aqui, com data e hora; tocar nele 🔓 libera a entrada no computador novo (o antigo sai sozinho). Só libere se foi o próprio aluno que trocou.</p>
         <p>⚙️ escolhe quais sinais aparecem, deixa o quadro numa linha só ou esconde. Na 🎤 Aula ao vivo com 2 telas, ele aparece também no seu lado; com 1 tela não, porque essa tela vai para o projetor.</p></div>` : ""}`;
   }
+  /* 📊 25/12/2026 (aprovado): no 📒 Diário o quadro fica numa linha só (cobria mais da metade da tela); ▾ abre só ali, sem mudar o ⚙️ das outras abas */
+  let saAbertoDiario = false;
+  const saNoDiario = () => /^#\/painel\/diario(\/|$)/.test(location.hash), saMini = () => saNoDiario() ? !saAbertoDiario : !!SA.cfg.mini;
   function saPintar() {
     saPalco(); try { fhAplicar(); } catch (e) {}
     // 🔑 a linha 🚨 Se precisar acompanha a aula (antes ficava com o texto de quando a aba abriu)
@@ -476,8 +479,8 @@
     if (!SA.box || !SA.box.isConnected) return;
     if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; medirTopo(); return; }
     const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
-    const html = saHtml(e, !!SA.cfg.mini, false);
-    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (SA.cfg.mini ? " mini" : ""); SA.box.innerHTML = html; medirTopo(); }
+    const html = saHtml(e, saMini(), false);
+    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (saMini() ? " mini" : ""); SA.box.innerHTML = html; medirTopo(); }
   }
   /* ============================================================
      🎛️ MESA DA AULA (24/12/2026, pedido e desenho aprovados pelo professor: "um painel de controle da aula… ligar ou desligar
@@ -678,6 +681,7 @@
   function saClique(ev) {
     const b = ev.target.closest("button"); if (!b || b.closest(".pc-prof")) return;   // dentro da Aula ao vivo o quadro só mostra
     const st = b.dataset.st;
+    if (st === "mini" && saNoDiario()) { saAbertoDiario = !saAbertoDiario; return saPintar(); }
     if (st === "mini") return saGuardar({ mini: !SA.cfg.mini });
     if (st === "mostrar") return saGuardar({ mostrar: true });
     if (st === "ajuda") { SA.ajuda = !SA.ajuda; SA.box._html = ""; return saPintar(); }
@@ -3534,7 +3538,7 @@
     if (!soDados) try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
     const t = turmas.find(x => x.id === tid) || turmas[0];
     aba = aba || "chamada";
-    const ABAS = [["chamada", "✅ Chamada"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];
+    const ABAS = [["chamada", "✅ Chamada"], ["aula", "📄 Relatório da aula"], ["frequencia", "🗓️ Frequência"], ["boletim", "🧮 Boletim"], ["registro", "📝 Registro das aulas"], ["lembretes", "🟧 Meus recados"]];
     const el = soCalcular ? null : tela(topo(u, "diario") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
         <span class="pp-missoes">${ABAS.map(([k, r]) => `<a class="pp-mis ${k === aba ? "atual" : ""}" href="#/painel/diario/${t.id}/${k}">${r}</a>`).join("")}</span></div>
       <div id="corpo"><p class="painel">Carregando o diário…</p></div>`);
@@ -3600,7 +3604,7 @@
       (feitos[p.alunoId] = feitos[p.alunoId] || new Set()).add(d); if (ehDiaDeAula(d)) { (presentes[p.alunoId] = presentes[p.alunoId] || new Set()).add(d); comGente.add(d); } }); });
     // só repõe um dia em que a turma teve mesmo aula (alguém presente ou chamada feita): senão, um feriado sem registro viraria aula com falta para todos
     const houveAula = d => ehDiaDeAula(d) && !semAula(aulas[d]) && (comGente.has(d) || Object.values((aulas[d] || {}).presencas || {}).some(v => v));
-    if (alunos.some(a => a.visitas)) await Promise.all([...new Set(prog.filter(p => p.aid && !P.conteudo[p.aid]).map(p => p.aid))].map(x => P.carregarApostila(x).catch(() => null)));   // títulos das missões feitas em outra série
+    if (aba === "aula" || alunos.some(a => a.visitas)) await Promise.all([...new Set(prog.filter(p => p.aid && !P.conteudo[p.aid]).map(p => p.aid))].map(x => P.carregarApostila(x).catch(() => null)));   // títulos das missões feitas em outra série
     const VIS = {}; alunos.forEach(a => { VIS[a.id] = P.visitasRepoe({ visitas: a.visitas, turma: t.id, hoje, ehAula: ehDiaDeAula, feito: v => !!(feitos[a.id] && feitos[a.id].has(v)),
       perdeu: d => { const m = ((aulas[d] || {}).presencas || {})[a.id]; return houveAula(d) && !(presentes[a.id] && presentes[a.id].has(d)) && m !== "P" && m !== "J"; } }); });
     const diaVale = (id, d) => (VIS[id] && VIS[id][d] && VIS[id][d].d) || d;
@@ -3747,7 +3751,74 @@
         <p class="ajuda">Básico: toque para avançar — <b>◐ Parcial</b> (começou e termina na próxima aula, não vale nota) → <b>✓ Básico</b> (1,0) → <b>✓✓ ×2</b> (reposição) → sem visto. Desafio/Turbo: 0,25 cada (toque para 1 ou 2).</p>`}
         <h3>O que aconteceu nesta aula</h3>
         <textarea id="reg" class="pp-area" rows="4" placeholder="Ex.: turma agitada no começo; o computador 7 travou.">${esc((aulas[dia] || {}).registro || "")}</textarea>
-        <div class="row-btns"><button type="button" class="btn" id="reg-ok">💾 Salvar registro</button></div></div>`;
+        <div class="row-btns"><button type="button" class="btn" id="reg-ok">💾 Salvar registro</button>${dia <= hoje && temChamada(dia) && !semAula(aulas[dia]) ? `<button type="button" class="btn btn-sec" data-rela="${dia}">📄 Relatório desta aula</button>` : ""}</div></div>`;
+    }
+    /* 📄 RELATÓRIO DA AULA (25/12/2026, desenho aprovado pelo professor; substitui o relatório antigo, de copiar e colar na conversa com o Claude):
+       uma página por aula, montada na hora com o que o Diário já leu (nenhuma leitura a mais): quem veio, quem faltou, quem precisa de atenção,
+       onde a turma mais errou, quem fez a aula em outra turma e o que o professor escreveu. As contas de presença e visto são as do Diário. */
+    function contasDaAula(d) {
+      const nm = a => a.nome.split(" ").slice(0, 2).join(" "), hm = ms => new Date(ms).toTimeString().slice(0, 5).replace(":", "h"), au = aulas[d] || {}, dc = diasComChamada().filter(x => x <= d);
+      const G = { P: [], F: [], J: [] }; alunos.forEach(a => { const p = pres(d, a.id); if (p.v) G[p.v].push({ a, p }); });
+      const aqui = G.P.filter(x => !x.p.vis), fora = VISL.filter(x => x.d === d), diaDe = ts => new Date(ts).toLocaleDateString("sv-SE"), porT = {}, at = []; let resp = 0, de1 = 0, desafio = 0, bas = 0;
+      const faltas = id => { let n = 0; for (let i = dc.length - 1; i >= 0 && pres(dc[i], id).v === "F"; i--) n++; return n; };
+      const hor = P.horarios ? P.horarios.turmaNaData(t, new Date(d + "T12:00:00")) : t, ini = hor && hor.aula && hor.aula.ini ? new Date(d + "T" + hor.aula.ini.padStart(5, "0") + ":00").getTime() : 0, foraDoDia = !ini || new Date(d + "T12:00:00").getDay() !== hor.aula.dia;
+      aqui.forEach(({ a }) => {
+        const ds = prog.filter(p => p.alunoId === a.id && p.mid && p.mid !== "rc" && p.dias && p.dias[d]), av = []; let n = 0, dicas = 0, chutes = 0;
+        if (carimbo(d, a.id).v) bas++; if (extra(d, a.id).v) desafio++;
+        ds.forEach(p => { let atv = {}; try { atv = typeof p.atv === "string" ? JSON.parse(p.atv) : p.atv || {}; } catch (e) {}
+          Object.entries(atv).forEach(([id, st]) => { if (!st || !st.quando || diaDe(st.quando) !== d || !/^(certo|ajuda)$/.test(st.status || "")) return; if (/-lab$|-hz-/.test(id)) return;
+            n++; resp++; chutes += st.chutes || 0; if (st.dicas || st.viuResolucao) dicas++;
+            const ok = st.status === "certo" && !(st.tentativas || 0) && !(st.dicas || 0); if (ok) de1++; const k = p.aid + "|" + p.mid + "|" + id, T1 = porT[k] = porT[k] || { n: 0, e: 0 }; T1.n++; if ((st.tentativas || 0) > 0 || st.status === "ajuda") T1.e++; }); });
+        const p0 = ds.sort((x, y) => (y.dias[d] || 0) - (x.dias[d] || 0))[0], entrou = Math.min(...prog.filter(p => p.alunoId === a.id && p.tipo === "entrada").map(p => Math.min(...Object.keys((p.entradas || {})[d] || {}).map(Number), (p.dias || {})[d] || Infinity)), Infinity);
+        if (!modoHelena.has(a.id)) {
+          if (!ds.length && ehAulaMissao(d) && pres(d, a.id).auto) av.push("entrou no portal, mas não fez tarefas");
+          else if (p0 && !p0.basicoOk && (p0.basico || [0, 0])[1]) av.push(`fez ${p0.basico[0]} de ${p0.basico[1]} tarefas do Básico e não concluiu`);
+          else if (p0 && p0.basicoOk) { const q = Object.keys(p0.basicoOkEm || {}).sort()[0]; if (q && q > d) av.push(`não terminou na aula; concluiu o Básico depois, em ${dataBR(q).slice(0, 5)}`); }
+          if (n >= 4 && dicas >= n / 2) av.push(`precisou de dica em ${dicas} de ${n} tarefas`);
+        }
+        if (chutes >= 4) av.push(`errou rápido demais ${chutes} vezes (parece chute)`);
+        if (!foraDoDia && isFinite(entrou) && entrou > ini + 15 * 60000 && entrou < ini + 3 * 3600000) av.push(`chegou às ${hm(entrou)}`);
+        const sd = (au.saidas || {})[a.id]; if (sd) av.push(`saiu da aula às ${hm(sd.em)}${sd.motivo === "comportamento" ? " (por comportamento)" : sd.motivo === "embora" ? " (foi embora)" : ""}`);
+        if (av.length) at.push({ a, av }); });
+      const err = Object.entries(porT).filter(([, x]) => x.n >= 3 && x.e >= 2 && x.e / x.n >= .3).sort((x, y) => y[1].e / y[1].n - x[1].e / x[1].n || y[1].n - x[1].n).slice(0, 5).map(([k, x]) => { const [aid, mid, id] = k.split("|"); let tt = id;
+        try { P.montarMissao(aid, mid).pages.forEach(pg => (pg.atividades || []).forEach(y => { if (y.id === id) tt = P.util.semTags(y.titulo || id).replace(/\s+/g, " "); })); } catch (e) {} return { t: tt, n: x.n, e: x.e }; });
+      const md = midDoDia(d), pd = aqui.length && prog.find(p => p.mid === md && p.dias && p.dias[d] && aidsSerie.has(p.aid)), aid = (au.missaoHoje && au.missaoHoje.aid) || (pd && pd.aid) || (base && base.id), C = P.conteudo[aid], m = C && C.missoes.find(x => x.id === md);
+      const semP = x => P.util.semTags(String(x || "")).replace(/\s+/g, " ").trim(), bncc = m && (m.bncc || ((P.bncc || {})[aid] || {})[md]);
+      return { d, au, nm, G, aqui, fora, at, err, bas, desafio, pct: resp ? Math.round(de1 / resp * 100) : null, tot: aqui.length + G.F.length + G.J.filter(x => !emCasa.has(x.a.id)).length + fora.length, faltas, titulo: encCompleto(d) || (m ? m.titulo : "Aula"), objetivo: m ? semP(m.objetivo) : "", bncc: semP(Array.isArray(bncc) ? bncc.join("; ") : bncc),
+        horario: !foraDoDia ? `${hm(ini)} às ${hm(ini + (P.horarios ? P.horarios.durMs(hor) : (cat().duracaoAula || 75) * 60000))}` : "" };
+    }
+    const pl = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
+    function textoSige(R) {
+      return [`Turma: ${nomeTurma(t.id)}`, `Data: ${dataBR(R.d)} (${SEMV[new Date(R.d + "T12:00:00").getDay()]})${R.horario ? ", " + R.horario : ""}`, `Conteúdo: ${R.titulo}`, R.objetivo ? `Objetivo: ${R.objetivo}` : "", R.bncc ? `BNCC (Computação): ${R.bncc}` : "",
+        `Presentes: ${R.G.P.length}`, `Faltaram: ${R.G.F.length}${R.G.F.length ? " (" + R.G.F.map(x => x.a.nome).join(", ") + ")" : ""}`, R.G.J.length ? `Faltas justificadas: ${R.G.J.length} (${R.G.J.map(x => x.a.nome).join(", ")})` : "",
+        ...R.fora.map(x => `${x.a.nome} fez esta aula em outra turma: ${x.turma}, ${ext(x.v)}.`), (R.au.registro || "").trim() ? `Registro: ${R.au.registro.trim()}` : ""].filter(Boolean).join("\n");
+    }
+    function vAula() {
+      const ds = diasComChamada(); if (!ds.length) return `<div class="painel"><p>Ainda não há aula com chamada nesta turma neste bimestre. O relatório aparece sozinho depois da primeira aula.</p></div>`;
+      if (!ds.includes(dia)) dia = ds[ds.length - 1];
+      const i = ds.indexOf(dia), R = contasDaAula(dia), li = (L, f) => `<ul>${L.map(f).join("")}</ul>`, nada = x => `<p class="ra-nada">${x}</p>`, card = (n, tx) => `<div><b>${n}</b><span>${tx}</span></div>`;
+      const frase = `Vieram <b>${R.aqui.length} de ${R.tot}</b> alunos.${ehAulaMissao(dia) ? ` <b>${pl(R.bas, "concluiu", "concluíram")} o Básico</b>${R.desafio ? ` e ${pl(R.desafio, "fez", "fizeram")} também o Desafio ou o Turbo` : ""}.` : ""}${R.err.length ? ` A turma teve mais dificuldade em <b>“${esc(R.err[0].t)}”</b>.` : ""} ${R.at.length ? (R.at.length === 1 ? "Um aluno precisa da sua atenção." : `${R.at.length} alunos precisam da sua atenção.`) : "Ninguém precisou de atenção especial."}`;
+      return `<div class="painel ra-barra rel-tela"><label>Aula <select id="ra-dia">${ds.slice().reverse().map(d => `<option value="${d}" ${d === dia ? "selected" : ""}>${dataBR(d)} · ${esc(encCompleto(d) || "Aula")}</option>`).join("")}</select></label>
+          <span class="row-btns"><button type="button" class="btn btn-sec" data-ra="${ds[i - 1] || ""}" ${i > 0 ? "" : "disabled"}>‹ Aula anterior</button><button type="button" class="btn btn-sec" data-ra="${ds[i + 1] || ""}" ${i < ds.length - 1 ? "" : "disabled"}>Próxima ›</button><button type="button" class="btn btn-sec" id="ra-pdf">🖨️ PDF</button><button type="button" class="btn btn-ok" id="ra-sige">📋 Copiar para o SIGE</button></span></div>
+        <article class="rel-doc ra-doc"><h2>📄 Relatório da aula · ${esc(nomeTurma(t.id))}</h2><p class="ra-sub">${ext(dia).replace(/^./, c => c.toUpperCase())}/${dia.slice(0, 4)}${R.horario ? " · " + R.horario : ""} · ${esc(R.titulo)}</p>
+          <p class="ra-frase">${frase}</p>
+          <div class="ra-n">${card(R.aqui.length, R.aqui.length === 1 ? "presente" : "presentes")}${card(R.G.F.length, R.G.F.length === 1 ? "faltou" : "faltaram")}${R.G.J.length ? card(R.G.J.length, R.G.J.length === 1 ? "falta justificada" : "faltas justificadas") : ""}${R.fora.length ? card(R.fora.length, R.fora.length === 1 ? "fez em outra turma" : "fizeram em outra turma") : ""}${ehAulaMissao(dia) ? card(R.bas, R.bas === 1 ? "concluiu o Básico" : "concluíram o Básico") : ""}${R.pct != null ? card(R.pct + "%", "de acertos na 1ª tentativa") : ""}</div>
+          <div class="ra-g"><section class="ra-b ra-f"><h3>❌ Faltaram</h3>${R.G.F.length ? li(R.G.F, x => { const n = R.faltas(x.a.id); return `<li><b>${esc(x.a.nome)}</b>${n > 1 ? ` (${n}ª falta seguida)` : ""}</li>`; }) : nada("Ninguém faltou.")}${R.G.J.length ? `<p class="ra-mini"><b>Falta justificada:</b> ${R.G.J.map(x => esc(x.a.nome) + (x.p.repos ? " (fez a missão depois)" : emCasa.has(x.a.id) ? " (estuda em casa)" : "")).join(", ")}</p>` : ""}</section>
+          <section class="ra-b ra-a"><h3>⚠️ Precisam da sua atenção</h3>${R.at.length ? li(R.at, x => `<li><b>${esc(x.a.nome)}</b>: ${esc(x.av.join("; "))}</li>`) : nada("Ninguém. A aula correu bem para todos.")}</section>
+          <section class="ra-b"><h3>🧩 Onde a turma mais errou</h3>${R.err.length ? li(R.err, x => `<li><b>${esc(x.t)}</b>: ${x.e} de ${x.n} erraram na 1ª vez</li>`) : nada("Nenhuma tarefa se destacou pelos erros.")}</section>
+          <section class="ra-b ra-v"><h3>🎟️ Outra turma</h3>${R.fora.length ? li(R.fora, x => `<li><b>${esc(x.a.nome)}</b> faltou nesta aula e fez a aula do <b>${esc(x.turma)}</b> na <b>${ext(x.v)}</b>. ${esc(fezTxt(x))} ${valeTxt(x)}.</li>`) : ""}${blocoVeio(dia).replace(/^<div class="pp-outra-t"><p class="pp-outra-tit">.*?<\/p>|<\/div>$/g, "") || (R.fora.length ? "" : nada("Ninguém veio de outra turma nem fez esta aula em outra."))}</section></div>
+          <section class="ra-b ra-r"><h3>📝 O que aconteceu na aula</h3><textarea id="ra-reg" class="pp-area rel-tela" rows="3" placeholder="Escreva se quiser. Ex.: internet lenta no começo; o computador 7 travou.">${esc(R.au.registro || "")}</textarea><p class="ra-reg-txt">${esc(R.au.registro || "—").replace(/\n/g, "<br>")}</p><button type="button" class="btn btn-peq rel-tela" id="ra-salvar">💾 Salvar</button>${(L => L.length ? `<p class="ra-mini"><b>Suas observações sobre alunos:</b></p>${li(L, a => `<li><b>${esc(a.nome)}</b>: ${esc(R.au.obsAlunos[a.id])}</li>`)}` : "")(alunos.filter(a => ((R.au.obsAlunos || {})[a.id] || "").trim()))}</section></article>
+        <p class="ajuda rel-tela">As presenças e os vistos são os mesmos da ✅ Chamada: corrigiu lá, muda aqui. Se o aluno refaz uma tarefa em outro dia, vale a última vez, e ela sai das contas desta aula.</p>`;
+    }
+    function ligarAula() {
+      const q = x => corpo.querySelector(x), ir = d => { if (!d) return; dia = d; try { sessionStorage.setItem("painel:diario:" + t.id, dia); } catch (e) {} render(); };
+      if (!q("#ra-dia")) return; q("#ra-dia").onchange = e => ir(e.target.value); corpo.querySelectorAll("[data-ra]").forEach(b => b.onclick = () => ir(b.dataset.ra));
+      q("#ra-salvar").onclick = async () => { await salvarAula({ registro: q("#ra-reg").value }); toast("Registro salvo."); render(); };
+      q("#ra-sige").onclick = async () => { const tx = textoSige(contasDaAula(dia)); try { await navigator.clipboard.writeText(tx); } catch (e) { const a = document.createElement("textarea"); a.value = tx; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } toast("📋 Copiado. Agora é só colar no SIGE."); };
+      q("#ra-pdf").onclick = () => { document.getElementById("rel-print")?.remove(); const bx = document.createElement("div"); bx.id = "rel-print"; bx.appendChild(q(".ra-doc").cloneNode(true)); document.body.appendChild(bx);
+        const tt = document.title, t0 = Date.now(); let feito = false; document.title = `Aula ${nomeTurma(t.id)} ${dataBR(dia).replace(/\//g, "-")}`; document.body.classList.add("rel-imprimindo");
+        const fim = () => { if (feito) return; if (Date.now() - t0 < 4000) { setTimeout(fim, 4000); return; } feito = true; document.body.classList.remove("rel-imprimindo"); document.title = tt; bx.remove(); removeEventListener("afterprint", fim); };
+        addEventListener("afterprint", fim); try { window.print(); } catch (e) {} setTimeout(fim, 60000); };
     }
     function vFrequencia() {
       const ds = diasComChamada();
@@ -3783,7 +3854,7 @@
         if (d <= hoje && n > 0) return ["✅", "ok"]; if (d > hoje) return ["⏳", "prox"]; if (d === hoje) return ["⏳", "prox"]; return ["❔", "semreg"]; };
       const SELO = { ok: "✅ AULA DADA", prox: "⏳ AINDA VAI ACONTECER", semreg: "❔ PASSOU SEM REGISTRO", ninguem: "🚫 NINGUÉM VEIO", sem: "📌 NÃO TEVE AULA" };
       return `<div class="painel"><p class="pp-reg-leg">✅ aula dada · ⏳ ainda vai acontecer · ❔ passou sem registro · 🚫 ninguém veio · 🙋 eu não fui · 🎉 feriado · 🏫 sem aula na escola</p><ul class="pp-reg">${ds.map(d => { const a = aulas[d] || {}; const n = alunos.filter(x => pres(d, x.id).v === "P").length; const st = stReg(d, n);
-        return `<li class="reg-${st[1]}"><span class="reg-selo">${SELO[st[1]]}</span><div><strong><span class="reg-ic" aria-hidden="true">${st[0]}</span> ${dataBR(d)} (${semana(d)}) · ${esc(encCompleto(d) || "Aula")}</strong>${missaoTxt(a) ? ` <span class="pp-mdia">${missaoTxt(a)}</span>` : ""} <small>${ocorrDe(a) ? esc(OCORR[ocorrDe(a).tipo]) + (ocorrDe(a).nota ? " · " + esc(ocorrDe(a).nota) : "") : d <= hoje && temChamada(d) ? n + " presentes" : d > hoje ? "⏩ prevista" : ""}</small></div>${(a.registro || "").trim() ? `<p>${esc(a.registro).replace(/\n/g, "<br>")}</p>` : ""}${blocoVis(d)}${blocoVeio(d)}<button type="button" class="btn btn-sec btn-peq" data-abrir="${d}">Abrir a chamada deste dia</button></li>`; }).join("")}</ul></div>`;
+        return `<li class="reg-${st[1]}"><span class="reg-selo">${SELO[st[1]]}</span><div><strong><span class="reg-ic" aria-hidden="true">${st[0]}</span> ${dataBR(d)} (${semana(d)}) · ${esc(encCompleto(d) || "Aula")}</strong>${missaoTxt(a) ? ` <span class="pp-mdia">${missaoTxt(a)}</span>` : ""} <small>${ocorrDe(a) ? esc(OCORR[ocorrDe(a).tipo]) + (ocorrDe(a).nota ? " · " + esc(ocorrDe(a).nota) : "") : d <= hoje && temChamada(d) ? n + " presentes" : d > hoje ? "⏩ prevista" : ""}</small></div>${(a.registro || "").trim() ? `<p>${esc(a.registro).replace(/\n/g, "<br>")}</p>` : ""}${blocoVis(d)}${blocoVeio(d)}<button type="button" class="btn btn-sec btn-peq" data-abrir="${d}">Abrir a chamada deste dia</button>${d <= hoje && temChamada(d) && !semAula(a) ? ` <button type="button" class="btn btn-sec btn-peq" data-rela="${d}">📄 Relatório desta aula</button>` : ""}</li>`; }).join("")}</ul></div>`;
     }
     function vLembretes() {
       // 🟧 22/11/2026: o lugar único dos recados (escrever, ler e histórico); a aba 🎤 Aula mostra só os pendentes
@@ -3795,8 +3866,10 @@
         ${lidos.length ? `<details class="pp-recado-hist"><summary>📜 Histórico: já lidos (${lidos.length})</summary><ul class="pp-lb">${lidos.map(li).join("")}</ul></details>` : ""}</div>`;
     }
     function render() {
-      corpo.innerHTML = ({ chamada: vChamada, frequencia: vFrequencia, boletim: vBoletim, registro: vRegistro, lembretes: vLembretes })[aba]();
+      corpo.innerHTML = ({ chamada: vChamada, aula: vAula, frequencia: vFrequencia, boletim: vBoletim, registro: vRegistro, lembretes: vLembretes })[aba]();
       const q = s => corpo.querySelector(s);
+      if (aba === "aula") ligarAula();
+      corpo.querySelectorAll("[data-rela]").forEach(b => b.onclick = () => { try { sessionStorage.setItem("painel:diario:" + t.id, b.dataset.rela); } catch (e) {} location.hash = `#/painel/diario/${t.id}/aula`; });
       if (aba === "chamada") {
         q("#dd").onchange = e => { dia = e.target.value || hoje; try { sessionStorage.setItem("painel:diario:" + t.id, dia); } catch (x) {} render(); };
         q("#enc").onchange = e => salvarAula({ encontro: e.target.value.trim() });
@@ -4555,6 +4628,7 @@
   const NOVIDADES = [
     { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
     { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No 📒 Diário da turma dele fica escrito por extenso: quem faltou, em qual turma fez a aula, o que fez e como conta (na Chamada, no Registro e num quadro na Frequência). O aluno recebe um aviso explicando." },
+    { id: "nov-20261225-relaula", ic: "📄", titulo: "Relatório da aula automático", texto: "Em 📒 Diário › 📄 Relatório da aula: uma página por aula com quem veio, quem faltou, quem precisa de atenção e onde a turma mais errou. Tem PDF e 📋 Copiar para o SIGE. O quadro azul de status agora fica numa linha só no Diário (▾ abre)." },
     { id: "nov-20261225-solta", ic: "🚦", titulo: "A sala de espera não prende mais a turma", texto: "Se o seu painel ficar 10 minutos sem sinal antes da largada (o computador desligou ou caiu a internet), a sala dos joguinhos abre sozinha e os alunos vão para a missão. Você e eles recebem um aviso. Para mudar o tempo ou desligar: ⚙️ Configurar › 🎛️ Ajustes da aula › 🔒 Tolerância do horário." },
     { id: "nov-20261225-avatar", ic: "⏰", titulo: "Avatar mais curto para quem chega atrasado", texto: "Quem entra com a aula já começada tem 1 minuto e meio para o avatar (e não 4). O aluno recebe um aviso dizendo isso." },
     { id: "nov-20261225-finalizar", ic: "🏁", titulo: "Finalizar limpa a tela de todos", texto: "Ao finalizar a aula, o que estiver na tela de todos (vídeo, leitura, YouTube, quadro, minha tela) sai do ar, mesmo se foi aberto em outro computador." },

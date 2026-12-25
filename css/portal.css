@@ -4366,3 +4366,13 @@ dialog.aviso-lido h2{margin:0 0 14px;font-size:1.5rem}
 .pp-outra-t .pp-outra-tit{margin:0 0 6px;font-weight:800;font-size:1.05rem}.pp-outra-t ul{margin:0;padding-left:20px}.pp-outra-t li{margin:4px 0;line-height:1.5}
 .pp-cham .nm small.pp-vis-rep{font-weight:700;color:#6d28d9!important}.pp-ficha-vis ul{margin:4px 0;padding-left:20px}
 .pp-outra-q{width:100%;border-collapse:collapse}.pp-outra-q th,.pp-outra-q td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(127,127,127,.25);line-height:1.45}.pp-outra-q thead th{background:rgba(124,58,237,.1)}
+
+/* 📄 Relatório da aula (25/12/2026, desenho aprovado): #/painel/diario/<turma>/aula */
+.ra-barra{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.painel.ra-barra label{margin:0;flex:1 1 300px;min-width:0}.ra-barra select{max-width:100%;width:min(100%,420px)}.painel.ra-barra .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0;flex:0 0 auto}.painel.ra-barra .btn{margin:0;padding:10px 14px;font-size:.95rem}
+.ra-doc{max-width:1100px}.ra-doc h2{margin:0;font-size:1.7rem;color:#14213d}.ra-doc .ra-sub{margin:2px 0 14px;color:#52607a;font-size:1.05rem}
+.ra-doc .ra-frase{font-size:1.15rem;line-height:1.55;background:#eef6ff;border-left:6px solid #2563eb;border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.ra-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}.ra-n div{border:1.5px solid #dde5f1;border-radius:14px;padding:12px 14px}.ra-n b{display:block;font-size:1.8rem;line-height:1.1}.ra-n span{color:#52607a;font-size:.95rem}
+.ra-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:760px){.ra-g{grid-template-columns:1fr}}.ra-doc .ra-b{border:1.5px solid #dde5f1;border-radius:16px;padding:14px 18px;break-inside:avoid}.ra-doc .ra-b h3{margin:0 0 8px;font-size:1.12rem}.ra-b ul{margin:0;padding-left:20px;line-height:1.6}
+.ra-doc .ra-f h3{color:#b91c1c}.ra-a{background:#fffbeb;border-color:#fcd34d!important}.ra-v{background:#f7f4ff;border-color:#c4b5fd!important}.ra-r{background:#f0fdf4;border-color:#86efac!important;margin-top:14px}
+.ra-nada{margin:0;color:#52607a}.ra-mini{margin:10px 0 0}.ra-doc .ra-reg-txt{display:none;margin:0}.ra-r .btn{margin-top:8px}
+#rel-print .ra-doc .ra-reg-txt{display:block}#rel-print .ra-g{grid-template-columns:1fr 1fr}#rel-print .ra-n{grid-template-columns:repeat(5,1fr)}

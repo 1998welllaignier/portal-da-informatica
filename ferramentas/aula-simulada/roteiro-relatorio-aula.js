@@ -1,0 +1,30 @@
+/* 🧪 Roteiro (25/12/2026): 📄 Relatório da aula (📒 Diário): presentes, faltas seguidas, atenção, onde a turma mais errou, outra turma,
+   registro salvo, texto para o SIGE; e o 📊 quadro de status numa linha só no Diário. */
+const { chromium } = require("playwright"); const T = require("./turma.js");
+let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
+const ymd = x => x.toLocaleDateString("sv-SE"), br = x => x.slice(8) + "/" + x.slice(5, 7);
+(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" }), hj = new Date(T.hoje() + "T12:00:00");
+  const qui = new Date(hj); qui.setDate(hj.getDate() - 1); while (qui.getDay() !== 4) qui.setDate(qui.getDate() - 1); const V = ymd(qui), sg = new Date(qui); sg.setDate(qui.getDate() - 3); const S = ymd(sg); sg.setDate(sg.getDate() - 7); const S0 = ymd(sg);
+  const h = (x, d) => +new Date((d || S) + "T" + x + ":00"), AID = "informatica-9ano-4bim", st = (o, m) => Object.assign({ status: "certo", tentativas: 0, dicas: 0, r2: 1, quando: h("14:" + m) }, o);
+  const doc = (id, d, atv, bas, ok, mais) => ({ ["progresso/" + id + "_" + AID + "_m3"]: Object.assign({ alunoId: id, turma: "9A", aid: AID, mid: "m3", basico: bas, basicoOk: ok, basicoOkEm: ok ? { [d]: h("14:30", d) } : {}, desafio: [0, 2], turbo: [0, 1], dias: { [d]: h("14:30", d) }, atv: JSON.stringify(atv) }, mais || {}) });
+  const ent = (id, t) => ({ ["progresso/" + id + "_entrada"]: { alunoId: id, turma: "9A", tipo: "entrada", dias: { [S]: h(t) }, entradas: { [S]: { [h(t)]: true } } } }), q = i => "m3-basico-" + i, al4 = T.ALUNOS;
+  await T.semear(Object.assign({ "alunos/sim5": Object.assign({}, al4[4], { visitas: { [V]: { turma: "6A", em: h("14:00", V) } } }),
+    ["prof/diario/turmas/9A/aulas/" + S0]: { data: S0, presencas: { sim1: "P", sim2: "P", sim3: "P", sim4: "F", sim5: "P" } },
+    ["prof/diario/turmas/9A/aulas/" + S]: { data: S, encontro: "Missão 3", missaoHoje: { mid: "m3", titulo: "Missão 3" }, obsAlunos: { sim1: "ajudou os colegas" } },
+    ["progresso/sim5_informatica-6ano-4bim_m4"]: { alunoId: "sim5", turma: "9A", aid: "informatica-6ano-4bim", mid: "m4", basico: [5, 5], basicoOk: true, basicoOkEm: { [V]: h("14:00", V) }, dias: { [V]: h("14:00", V) } } },
+    doc("sim1", S, { [q(1)]: st({}, "01"), [q(2)]: st({}, "05") }, [8, 8], true, { desafio: [2, 2] }), ent("sim1", "13:31"),
+    doc("sim2", S, { [q(1)]: st({ tentativas: 2, chutes: 5 }, "10"), [q(2)]: st({}, "12") }, [3, 8], false), ent("sim2", "13:58"),
+    doc("sim3", S, { [q(1)]: st({ tentativas: 1, dicas: 1 }, "10"), [q(2)]: st({ dicas: 1 }, "12"), [q(3)]: st({ status: "ajuda", dicas: 2 }, "15"), [q(4)]: st({}, "20") }, [8, 8], true), ent("sim3", "13:30")));
+  const p = await T.professor(b, "#/painel"); await p.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await p.goto(T.BASE + "/#/painel/diario/9A/aula"); await p.waitForSelector(".ra-doc", { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800); await T.fecharJanelas(p);
+  const tx = (await p.locator(".ra-doc").innerText().catch(() => "")).replace(/\s+/g, " ");
+  conf(tx.includes("Relatório da aula") && tx.includes(br(S)), "abre na última aula com chamada (" + br(S) + ")"); conf(/Vieram 3 de 5 alunos/.test(tx) && /2 concluíram o Básico/.test(tx), "frase do resumo: " + (tx.match(/Vieram.*?(atenção|especial)\./) || [""])[0]);
+  conf(/Davi Teste Alves \(2ª falta seguida\)/.test(tx), "faltas seguidas"); conf(/Bruno Teste Lima: fez 3 de 8 tarefas do Básico e não concluiu; errou rápido demais 5 vezes \(parece chute\); chegou às 13h58/.test(tx), "atenção: Básico pela metade, chute e atraso");
+  conf(/Carla Teste Rocha: precisou de dica em 3 de 4 tarefas/.test(tx), "atenção: muita dica"); conf(/Suas observações sobre alunos: Ana Teste Souza: ajudou os colegas/.test(tx) && /2 alunos precisam/.test(tx), "a observação do professor aparece");
+  conf(/2 de 3 erraram na 1ª vez/.test(tx) && !/m3-basico/.test(tx), "onde a turma mais errou, com o título da tarefa"); conf(/50% de acertos na 1ª tentativa/.test(tx), "acertos na 1ª tentativa (4 de 8)"); conf(/Eva Teste Melo faltou nesta aula e fez a aula do 6º A na quinta-feira/.test(tx), "quem fez a aula em outra turma");
+  const alt = await p.evaluate(() => (document.querySelector(".pp-status.mini") || { offsetHeight: 999 }).offsetHeight); conf(alt < 80, "📊 quadro de status numa linha só no Diário (" + alt + " px)"); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: "/tmp/relatorio-aula.png" });
+  await p.locator('.pp-status [data-st="mini"]').first().click(); await p.waitForTimeout(400); const ab = await p.locator(".pp-status:not(.mini)").count(), g = ((await T.loja())["config/geral"] || {}).statusAula; conf(ab === 1 && !(g && g.mini !== undefined), "▾ abre o quadro ali, sem mudar o ajuste das outras abas");
+  await p.locator("#ra-reg").fill("O computador 7 travou."); await p.locator("#ra-salvar").click(); await p.waitForTimeout(800); conf(((await T.loja())["prof/diario/turmas/9A/aulas/" + S] || {}).registro === "O computador 7 travou.", "o registro salva no Diário");
+  await p.locator("#ra-sige").click(); await p.waitForTimeout(400); const c = await p.evaluate(() => navigator.clipboard.readText()).catch(() => ""); conf(/Conteúdo: Missão 3/.test(c) && /Presentes: 4/.test(c) && /Faltaram: 1 \(Davi Teste Alves\)/.test(c) && /Registro: O computador 7 travou\./.test(c), "texto para o SIGE:\n" + c);
+  await p.locator('[data-ra]').first().click(); await p.waitForTimeout(500); conf((await p.locator(".ra-doc").innerText()).includes(br(S0)), "‹ Aula anterior"); await p.goto(T.BASE + "/#/painel/diario/9A/registro"); await p.waitForTimeout(2500); await p.locator("[data-rela]").first().click(); await p.waitForTimeout(2500); conf(/\/aula$/.test(p.url()) && await p.locator(".ra-doc").count() === 1, "📝 Registro › 📄 Relatório desta aula");
+  conf(!p.erros.length, "sem erros de JavaScript " + JSON.stringify(p.erros).slice(0, 300)); console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); await b.close(); process.exit(falhas ? 1 : 0); })();
