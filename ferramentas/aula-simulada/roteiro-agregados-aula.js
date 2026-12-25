@@ -28,8 +28,8 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   await pr.locator('dialog[open] button[value="ok"]').click(); await pr.waitForTimeout(1500);
   let L = await T.loja(); R.hojeAgregados = (L["config/hoje_9A"] || {}).agregados;
   R.botao = await pr.locator(".pp-ag-bt").innerText().catch(() => "");
-  // 2) a tela do Pedro entra na aula (sala de espera) em até 15 s; a da Lia não
-  await espera(17000);
+  // 2) a tela do Pedro entra na aula (sala de espera) em até 30 s (25/12/2026: conferência a cada 30 s, para gastar menos leituras); a da Lia não
+  await espera(32000);
   R.a1Depois = a1.url(); R.a2Depois = a2.url();
   R.agAula = await a1.evaluate(() => window.PORTAL.agAula); R.palcoOuve = await a1.evaluate(() => window.PORTAL.palco._A.turma + " · docs: " + Object.keys(window.PORTAL.palco._A.docs).join(","));
   await a1.screenshot({ path: "/tmp/aga-2-pedro.png" });

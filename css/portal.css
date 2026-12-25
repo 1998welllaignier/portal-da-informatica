@@ -4335,3 +4335,20 @@ body.com-mesa #pp-fim, body.com-mesa #pp-vivo, body.com-mesa #pp-placar, body.co
 body.com-mesa .pp-cx-bts > button:not(.gav), body.com-mesa label.pp-auto:has([data-hj="trav"]),
 body.com-mesa .es-prof .es-largada, body.com-mesa .es-prof .es-aovivo, body.com-mesa .es-prof .es-sala-liga, body.com-mesa .es-prof .es-vis,
 body.com-mesa .es-prof .es-pc-lin:has([data-pc="liga"]), body.com-mesa .pp-status .pp-st-sinais { display: none !important; }
+
+/* 🎲 Sala de convidados (25/12/2026): painel (#/painel/convidados) e tela do convidado (#/sala) */
+.pp-cv .cv-topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pp-cv .cv-topo h2{margin:0 12px 0 0;flex-basis:100%}
+.cv-pill{background:rgba(127,127,127,.14);border-radius:999px;padding:6px 12px;font-size:.9rem}
+.cv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
+.cv-lug{border:2px solid rgba(127,127,127,.25);border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cv-lug.ocup{border-color:#22c55e;background:rgba(34,197,94,.08)}
+.cv-qr{background:#fff;border-radius:8px;padding:4px;width:120px;height:120px}.cv-qr svg{width:100%;height:100%;display:block}
+.cv-cod{font-size:1.5rem;letter-spacing:2px;font-variant-numeric:tabular-nums}.cv-nm{font-size:.85rem;opacity:.85}
+.cv-bts{display:flex;flex-wrap:wrap;gap:8px}.cv-dica{font-size:.9rem;background:rgba(250,204,21,.12);border-radius:12px;padding:10px 12px}
+.cv-grande{position:fixed;inset:0;z-index:9999;background:#0f1222;color:#fff;overflow:auto;padding:24px}
+.cv-grande .cv-g-topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cv-grande .cv-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.cv-grande .cv-qr{width:200px;height:200px}.cv-grande .cv-cod{font-size:2.2rem}
+.cv-grande .cv-lug{border-color:rgba(255,255,255,.2)}.cv-grande .cv-lug.ocup{opacity:.45}
+.cv-entrar form{display:grid;gap:12px;max-width:340px}.cv-entrar label{display:grid;gap:4px;font-weight:600}
+.cv-entrar input{font-size:1.2rem;padding:10px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.4)}
+.cv-entrar #cv-cod{letter-spacing:4px;font-variant-numeric:tabular-nums}

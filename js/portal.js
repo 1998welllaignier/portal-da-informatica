@@ -262,7 +262,7 @@
   async function missaoAbertaAG(s, fresco) {
     if (!P.agEh(s) || s.prof) return null;
     const k = (s.alunoIds || []).join(",") + "|" + s.serie;
-    if (!fresco && _agCache.k === k && Date.now() - _agCache.t < 15000) return _agCache.v;
+    if (!fresco && _agCache.k === k && Date.now() - _agCache.t < 30000) return _agCache.v;
     let v = null;
     const aps = cat().apostilas.filter(a => a.serie === s.serie && !a.oculta && P.doPeriodo(a)).map(a => trilhaDe(a.id) ? apostila(trilhaDe(a.id)) : a).filter(Boolean);
     for (const a of aps) {
@@ -1095,8 +1095,8 @@
     try { ouvirTrilha(sess.get()); } catch (e) {}
     try { ouvirRoleta(sess.get()); } catch (e) {}
     try { P.palco && P.palco.ouvir(sess.get()); } catch (e) {}   // 🎤 23/11/2026: a Aula ao vivo (vídeo e leitura guiada) num registro só
-    try { if (P.agEh(sess.get())) { agChecar(); if (!agIv) agIv = setInterval(agChecar, 15000); } } catch (e) {}
-    try { foraChecar(); if (!foraIv) foraIv = setInterval(foraChecar, 15000); } catch (e) {}   // 🚪 tirado da aula pelo professor
+    try { if (P.agEh(sess.get())) { agChecar(); if (!agIv) agIv = setInterval(agChecar, 30000); } } catch (e) {}
+    try { foraChecar(); if (!foraIv) foraIv = setInterval(foraChecar, 30000); } catch (e) {}   // 🚪 tirado da aula pelo professor
     try { const mv = sessionStorage.getItem("portalJK:mudouAviso"); if (mv) { sessionStorage.removeItem("portalJK:mudouAviso"); setTimeout(() => toast(`🔀 Pronto! Agora você é do ${mv}.`), 800); } } catch (e) {}
     clearInterval(relogioIv);
     const tick = () => {
@@ -1562,6 +1562,64 @@
     const hm = x => { const [h, mm] = String(x || "").split(":").map(Number); return h * 60 + (mm || 0); };
     return cat().series.some(se => (se.turmas || []).some(t => !t.arquivada && t.aula && t.aula.dia === dia && m >= hm(t.aula.ini) - 15 && m <= hm(t.aula.ini) + dur + 15));
   }
+  /* 🎲 SALA DE CONVIDADOS, lado do convidado (25/12/2026): …/#/sala/<código>. O código vem do painel do professor (🎲 no topo do painel).
+     Entra como um "aluno de mentira" da turma "CV" só de hoje; joga os jogos em grupo (Servidor, cujo servidor é a tela do professor) e os de sozinho. */
+  async function telaSala(codUrl) {
+    barra(`<span>🎲 Sala de convidados</span>`);
+    const LS = "portal:convidado", ler = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } }, gravar = o => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(ler(), o))); } catch (e) {} };
+    const N = P.nuvem, eu = ler(), hoje = N && N.hoje ? N.hoje() : "";
+    const sk = "portal:sala", salvo = (() => { try { const x = JSON.parse(sessionStorage.getItem(sk) || "null"); return x && x.dia === hoje ? x : null; } catch (e) { return null; } })();
+    const cod0 = String(codUrl || (salvo && salvo.cod) || "").replace(/\D/g, "").slice(0, 6);
+    const form = (msg) => {
+      mount(`<section class="tela jogos5 cv-sala"><nav class="migalhas"><a href="#/">Início</a> › <a href="#/jogar">🎮 Jogos do portal</a> › 🎲 Sala de convidados</nav>
+        <div class="painel cv-entrar"><h1>🎲 Sala de convidados</h1><p>Digite o código que o professor passou e o seu nome ou apelido.</p>
+        ${msg ? `<p class="erro">${msg}</p>` : ""}
+        <form id="cv-form"><label>Código da sala <input id="cv-cod" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" value="${esc(cod0)}"></label>
+        <label>Seu nome ou apelido <input id="cv-nome" maxlength="20" autocomplete="nickname" value="${esc(eu.nome || "")}"></label>
+        <button class="btn btn-ok" type="submit">▶️ Entrar</button></form></div></section>`);
+      const f = document.getElementById("cv-form");
+      f.onsubmit = ev => { ev.preventDefault(); const c = f.querySelector("#cv-cod").value.replace(/\D/g, ""), n = f.querySelector("#cv-nome").value.trim();
+        if (c.length !== 6) return form("O código tem 6 números."); if (!n) return form("Escreva o seu nome ou apelido."); gravar({ nome: n }); entrar(c, n); };
+      if (!cod0) f.querySelector("#cv-cod").focus(); else if (!eu.nome) f.querySelector("#cv-nome").focus();
+    };
+    if (!N || !N.pronto) return form("Sem conexão com o servidor agora. Confira a internet e tente de novo.");
+    try { const u = N.app(0).auth.currentUser || await new Promise(ok => { const un = N.app(0).auth.onAuthStateChanged(x => { un(); ok(x); }); });
+      if (u && !u.isAnonymous) { mount(`<section class="tela"><div class="painel"><h1>🎲 Sala de convidados</h1><p>Este navegador está com o <b>painel do professor</b> aberto. Para entrar como convidado, use outro aparelho ou uma janela anônima.</p><p><a class="btn" href="#/painel/convidados">🎲 Ir para a sala no painel</a></p></div></section>`); return; } } catch (e) {}
+    async function entrar(cod, nome) {
+      mount(`<section class="tela"><div class="painel"><p class="ajuda">Entrando…</p></div></section>`);
+      try {
+        const info = await N.conferirCodigo(0, "CV", cod);
+        const ac = info && await N.app(0).db.collection("acessos").doc("CV_" + cod).get().then(x => x.exists ? x.data() : null).catch(() => null);
+        if (!info || !ac || !ac.convidado || (ac.ate && Date.now() > ac.ate)) { try { sessionStorage.removeItem(sk); } catch (e) {} return form("Esse código não vale (a sala pode ter sido fechada). Peça um código novo ao professor."); }
+        if (!salvo || salvo.cod !== cod) await N.confirmar(0, info, "CV");
+        await N.app(0).db.collection("progresso").doc(info.alunoId + "_convidado").set({ alunoId: info.alunoId, turma: "CV", tipo: "convidado", nome: nome.slice(0, 20), dia: hoje, em: Date.now() }, { merge: true });
+        try { sessionStorage.setItem(sk, JSON.stringify({ cod, id: info.alunoId, nome, dia: hoje })); } catch (e) {}
+        if (codUrl) history.replaceState(null, "", location.pathname + location.search + "#/sala");
+        jogar(info.alunoId, nome);
+      } catch (e) { console.warn("sala", e); form("Não deu para entrar agora: " + esc(e.message || e)); }
+    }
+    function jogar(id, nome) {
+      mount(`<section class="tela jogos5 cv-sala"><nav class="migalhas"><a href="#/">Início</a> › 🎲 Sala de convidados</nav>
+        <header class="jogos5-topo"><h1>🎲 Sala de convidados</h1><p>Olá, <b>${esc(nome)}</b>! Jogue com os outros convidados no 🎮 Servidor ou sozinho nos jogos abaixo.</p></header>
+        <button type="button" class="jogos5-cta jogos5-praca" id="cta-praca"><span class="jogos5-ic">🎮</span><span><b>Jogos em grupo</b><small>Jogue com as outras pessoas da sala.</small></span><span class="jogos5-ir">Entrar ▶</span></button>
+        <div class="jogos5-praca-box"></div><div class="painel jogos5-box"></div>
+        <p><button type="button" class="btn btn-sec btn-peq" id="cv-sair">🚪 Sair da sala</button></p></section>`);
+      const box = document.querySelector(".jogos5-box"), cta = document.getElementById("cta-praca"), pb = document.querySelector(".jogos5-praca-box");
+      const op = { turma: "", serie: "", todos: true, ganhar: () => {}, recordes: Object.assign({}, ler().recordes || {}), eu: [], avatar: null, convidado: true, nome,
+        salvarRecorde: (k, v) => { const r = ler().recordes || {}; r[k] = Math.max(r[k] || 0, v || 0); gravar({ recordes: r }); } };
+      if (P.jogosEspera) P.jogosEspera.abrir(box, op);
+      let fechar = null;
+      const abrirPraca = () => { if (!P.praca) return; cta.hidden = true; box.hidden = true;
+        fechar = P.praca.abrir(pb, { turma: "CV", ids: [id], nomes: [nome], onde: "jogos", ganhar: () => {}, jogosOpts: op,
+          sair: () => { fechar = null; pb.innerHTML = ""; cta.hidden = false; box.hidden = false; } }); };
+      cta.onclick = abrirPraca;
+      document.getElementById("cv-sair").onclick = () => { if (fechar) fechar(); try { sessionStorage.removeItem(sk); } catch (e) {} location.hash = "#/jogar"; };
+      addEventListener("hashchange", function sai() { removeEventListener("hashchange", sai); if (fechar) fechar(); });
+    }
+    if (salvo && (!cod0 || cod0 === salvo.cod) && salvo.nome) return entrar(salvo.cod, salvo.nome);   // recarregou a página: volta direto
+    if (cod0 && eu.nome) return entrar(cod0, eu.nome);   // veio pelo QR e o nome já está guardado
+    form("");
+  }
   async function telaConvidado() {
     barra(`<span>🎮 Jogos do portal</span>`);
     if (!P.jogosEspera) { location.replace("#/"); return; }
@@ -1570,13 +1628,14 @@
     if (horaDeAula() || fechada) {
       mount(`<section class="tela jogos5"><nav class="migalhas"><a href="#/">Início</a> › 🎮 Jogos do portal</nav>
         <div class="painel"><h1>🎮 Jogos do portal</h1><p>${fechada ? "Os jogos estão fechados por enquanto." : "Agora é horário de aula de Informática, então os jogos sem código ficam fechados."} Volte mais tarde! 😉</p>
-        <p class="ajuda">Aluno: entre com o seu código e faça a missão de hoje. Quem termina ganha os jogos.</p><p><a class="btn" href="#/">⬅️ Voltar ao início</a></p></div></section>`);
+        <p class="ajuda">Aluno: entre com o seu código e faça a missão de hoje. Quem termina ganha os jogos.</p><p><a class="btn btn-sec" href="#/sala">🎲 Tenho um código de sala</a> <a class="btn" href="#/">⬅️ Voltar ao início</a></p></div></section>`);
       return;
     }
     const LS = "portal:convidado", ler = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } }, gravar = o => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(ler(), o))); } catch (e) {} };
     const eu = ler();
     mount(`<section class="tela jogos5"><nav class="migalhas"><a href="#/">Início</a> › 🎮 Jogos do portal</nav>
       <header class="jogos5-topo"><h1>🎮 Jogos do portal</h1><p>Escolha um jogo, veja como se joga e tente bater o seu recorde. Seu recorde fica guardado só neste aparelho.</p>
+        <p><a class="btn btn-sec btn-peq" href="#/sala">🎲 Tenho um código de sala</a> <small>(para jogar em grupo com um código do professor)</small></p>
         <p><label>Seu nome: <input type="text" id="cv-nome" maxlength="20" value="${esc(eu.nome || "")}" placeholder="Convidado"></label></p></header>
       <div class="painel jogos5-box"></div></section>`);
     const box = document.querySelector(".jogos5-box"), nm = document.getElementById("cv-nome");
@@ -2500,6 +2559,7 @@
       if (!hs.length) return telaInicio();
       const [r, a1, a2, a3] = hs;
       if (r === "serie") { const se = serie(a1); if (se && se.oculta && cat().series.some(x => x.agregados)) { location.replace("#/serie/ag"); return; } return telaSerie(a1); }   // 🎒 5º ano → Agregados (endereço antigo salvo no navegador)
+      if (r === "sala") return await telaSala(a1);   // 🎲 25/12/2026: sala de convidados (código do painel do professor)
       if (r === "jogar") return await telaConvidado();   // 🎮 24/12/2026: jogos de sozinho sem código (convidados)
       if (r === "historia") { if (!P.historia) return telaInicio(); return await P.historia.abrir(mount, a1, a2, a3); }
       if (r === "apresentar") { if (!P.apresentacao) return telaInicio(); return await P.apresentacao.abrir(mount, a1, a2); }

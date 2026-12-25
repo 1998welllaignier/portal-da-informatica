@@ -299,7 +299,7 @@
       `<a href="#/painel${k ? "/" + k : ""}" class="${ativo === k ? "atual" : ""}">${r}</a>`).join("")}</nav>
     <div class="pp-user">
       <button class="btn btn-peq pp-ini-btn" id="pp-ini" type="button" title="Iniciar uma aula agora (abre as tarefas da turma)">▶️ Iniciar aula</button><button class="btn btn-peq pp-rm-btn" id="pp-remarcar" type="button" title="📆 Remarcar qualquer aula de qualquer turma para outro dia e horário (também sexta)">📆 Remarcar</button><button class="btn btn-peq pp-fim-btn" id="pp-fim" type="button" title="Finaliza a aula agora: fecha as tarefas e mostra o pódio">🏁 Finalizar</button><button class="btn btn-peq pp-vivo-btn" id="pp-vivo" type="button" title="Painel ao vivo da turma">🔴 Ao vivo</button><button class="btn btn-peq pp-placar-btn" id="pp-placar" type="button" title="Abre numa aba nova, para deixar no projetor">🏆 Placar</button>
-      <span class="pp-icones"><button class="btn btn-peq pp-ic" id="pp-busca" type="button" title="🔎 Procurar um aluno (em todas as turmas) e abrir a ficha dele" aria-label="Procurar aluno">🔎</button><button class="btn btn-peq pp-ic" id="pp-semana" type="button" title="📅 Minha semana: as aulas de segunda a quinta, com a missão de cada turma e o que falta registrar" aria-label="Minha semana">📅</button><button class="btn btn-peq pp-ic" id="pp-cod" type="button" title="🔑 Códigos dos alunos (para quem esqueceu)" aria-label="Códigos">🔑</button><button class="btn btn-peq pp-ic" id="pp-hor" type="button" title="🕘 Horários da sala de informática" aria-label="Horários">🕘</button><button class="btn btn-peq pp-ic pp-sino" id="pp-sino" type="button" title="🔔 Para mim hoje: datas, feriados, prazos e lembretes do dia (os recados da turma e o que falar à turma ficam no 🔔 Para mim hoje da aba 🎤 Aula)" aria-label="Para mim hoje: datas e lembretes">🔔<span class="pp-sino-n" id="pp-sino-n" hidden></span></button>${ajudaAba(ativo)}<details class="pp-conta"><summary class="btn btn-peq pp-ic" title="Conta: ${esc(u.email)}" aria-label="Conta">👤</summary><div class="pp-conta-c"><b>${esc(cat().professor)}</b><span class="pp-email">${esc(u.email)}</span><button class="btn btn-sec btn-peq" id="pp-sair" type="button">Sair do painel</button></div></details></span>
+      <span class="pp-icones"><button class="btn btn-peq pp-ic" id="pp-busca" type="button" title="🔎 Procurar um aluno (em todas as turmas) e abrir a ficha dele" aria-label="Procurar aluno">🔎</button><button class="btn btn-peq pp-ic" id="pp-semana" type="button" title="📅 Minha semana: as aulas de segunda a quinta, com a missão de cada turma e o que falta registrar" aria-label="Minha semana">📅</button><button class="btn btn-peq pp-ic" id="pp-cod" type="button" title="🔑 Códigos dos alunos (para quem esqueceu)" aria-label="Códigos">🔑</button><a class="btn btn-peq pp-ic" href="#/painel/convidados" title="🎲 Sala de convidados: jogar os jogos do portal com quem não é aluno (amigos, família, visitas)" aria-label="Sala de convidados">🎲</a><button class="btn btn-peq pp-ic" id="pp-hor" type="button" title="🕘 Horários da sala de informática" aria-label="Horários">🕘</button><button class="btn btn-peq pp-ic pp-sino" id="pp-sino" type="button" title="🔔 Para mim hoje: datas, feriados, prazos e lembretes do dia (os recados da turma e o que falar à turma ficam no 🔔 Para mim hoje da aba 🎤 Aula)" aria-label="Para mim hoje: datas e lembretes">🔔<span class="pp-sino-n" id="pp-sino-n" hidden></span></button>${ajudaAba(ativo)}<details class="pp-conta"><summary class="btn btn-peq pp-ic" title="Conta: ${esc(u.email)}" aria-label="Conta">👤</summary><div class="pp-conta-c"><b>${esc(cat().professor)}</b><span class="pp-email">${esc(u.email)}</span><button class="btn btn-sec btn-peq" id="pp-sair" type="button">Sair do painel</button></div></details></span>
     </div></div>`;
   /* ============================================================
      📊 PAINEL DE STATUS DA AULA (03/12/2026; P6, P7, P9, P10, P23 e P24 de docs/PROBLEMAS-DO-PAINEL.md)
@@ -4384,6 +4384,98 @@
      (opcional), de que dia a que dia vale e para quem (todas as turmas, séries ou turmas marcadas). Na aula, toca sozinho antes
      do vídeo da missão, uma vez por aula; a faixa some depois. O primeiro da lista que vale para a turma é o do dia.
      Dados: config/geral.avisos (regra em P.avisoSemana.deHoje, js/espera.js). Pular só hoje: chave 📢 na 🎛️ Mesa da aula. -------- */
+  /* 🎲 SALA DE CONVIDADOS (25/12/2026, pedido do professor: "jogar com amigos, mostrar o meu site, sem ser aluno").
+     Só existe quando o professor abre aqui. Cada lugar tem um código de 6 números (acessos/CV_<código>, turma "CV"):
+     o convidado entra em …/#/sala/<código> e vira um "aluno de mentira" só daquele dia (as regras do Firebase continuam as mesmas).
+     Esta tela é o servidor dos jogos (o mesmo carteiro do Servidor da turma). Os códigos valem até o professor fechar a sala
+     ou até 23h59 (o convidado confere o "ate"). Fechar apaga os códigos e tudo o que os convidados gravaram. Nada vai para turmas, placar ou boletim. */
+  const CV = "CV";
+  async function telaConvidados(u) {
+    const el = tela(topo(u, "") + `<div class="painel pp-cv" id="cv-box"><p class="ajuda">Carregando…</p></div>`);
+    ligarSair(el);
+    const box = el.querySelector("#cv-box"), refCfg = db().collection("prof").doc("convidados");
+    const G = await config().catch(() => ({}));
+    let S = await refCfg.get().then(x => x.exists ? x.data() : {}).catch(() => ({})), carteiro = null, uProg = null, prog = [], grande = false;
+    const hj = N.hoje(), fimDoDia = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
+    const link = cod => location.origin + location.pathname + "#/sala/" + cod;
+    const qr = (cod, cel) => { try { const q = window.qrcode(0, "M"); q.addData(link(cod)); q.make(); return q.createSvgTag({ cellSize: cel || 4, margin: 2, scalable: true }); } catch (e) { return ""; } };
+    const fmtCod = c => String(c).slice(0, 3) + " " + String(c).slice(3);
+    const novoCod = usados => { let c; do { const a = new Uint32Array(1); crypto.getRandomValues(a); c = String(100000 + a[0] % 900000); } while (usados.has(c)); usados.add(c); return c; };
+    const novoId = () => "cv" + Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, "x");
+    await new Promise(ok => { if (window.qrcode) return ok(); const s = document.createElement("script"); s.src = "js/terceiros/qrcode.js?v=1"; s.onload = s.onerror = ok; document.head.appendChild(s); });
+    // apaga os códigos e o que os convidados gravaram (fechar a sala ou sobra de outro dia)
+    async function limpar(lugares) {
+      const b = db().batch(); (lugares || []).forEach(l => b.delete(db().collection("acessos").doc(CV + "_" + l.cod))); await b.commit().catch(e => console.warn("convidados", e));
+      const ps = await db().collection("progresso").where("turma", "==", CV).get().catch(() => null);
+      if (ps) for (let i = 0; i < ps.docs.length; i += 400) { const b2 = db().batch(); ps.docs.slice(i, i + 400).forEach(d => b2.delete(d.ref)); await b2.commit().catch(() => {}); }
+      await db().collection("config").doc("juntos_" + CV).set({ dia: "", liga: false, partidas: {}, grupos: {}, eventos: [], praca: null, atualizado: 0 }).catch(() => {});
+    }
+    async function criarLugares(n, ja) {
+      const usados = new Set((ja || []).map(l => l.cod)), novos = [], b = db().batch(), ate = fimDoDia();
+      for (let i = 0; i < n; i++) { const l = { n: (ja || []).length + i + 1, cod: novoCod(usados), id: novoId() }; novos.push(l);
+        b.set(db().collection("acessos").doc(CV + "_" + l.cod), { ativo: true, turma: CV, alunoId: l.id, nome: "Convidado " + l.n, convidado: true, ate }); }
+      await b.commit(); return novos;
+    }
+    const nomes = () => { const m = {}; prog.forEach(p => { if (p.tipo === "convidado" && p.nome && p.dia === hj) m[p.alunoId] = String(p.nome).slice(0, 20); }); return m; };
+    const presentes = () => { const q = {}; prog.forEach(p => { if (p.tipo === "juntos" && p.dia === hj && p.praca && p.praca.st && Date.now() - (p.praca.em || 0) < 5 * 60000) q[p.alunoId] = 1; }); return q; };
+    function servidor() {
+      if (carteiro || !P.juntos) return;
+      carteiro = P.juntos.carteiro(CV);
+      const cfg = Object.assign({}, G.praca || {}, { liga: true, onde: "ambos", pts: "0" });
+      carteiro.praca(cfg).catch(e => console.warn("convidados", e));
+      uProg = db().collection("progresso").where("turma", "==", CV).onSnapshot(sn => { prog = sn.docs.map(d => d.data());
+        carteiro.processar(prog, nomes(), {}).catch(e => console.warn("convidados", e)); pintarLugares(); }, e => console.warn("convidados", e));
+    }
+    function pararServidor() { try { uProg && uProg(); } catch (e) {} uProg = null; try { carteiro && carteiro.parar(); } catch (e) {} carteiro = null; }
+    addEventListener("hashchange", function sai() { if (/^#\/painel\/convidados/.test(location.hash)) return; removeEventListener("hashchange", sai); pararServidor(); document.querySelector(".cv-grande")?.remove(); });
+    const cartao = (l, nm, on, cel) => `<div class="cv-lug ${nm ? "ocup" : ""}" data-cv-lug="${l.n}"><div class="cv-qr">${qr(l.cod, cel)}</div><b class="cv-cod">${fmtCod(l.cod)}</b><span class="cv-nm">${nm ? (on ? "🟢 " : "✅ ") + esc(nm) : "livre"}</span></div>`;
+    function pintarLugares() {
+      const g = box.querySelector(".cv-grid"); if (!g || !S.lugares) return; const nm = nomes(), on = presentes(), oc = S.lugares.filter(l => nm[l.id]).length;
+      g.innerHTML = S.lugares.map(l => cartao(l, nm[l.id], on[l.id])).join("");
+      const c = box.querySelector("[data-cv-oc]"); if (c) c.textContent = `👥 ${oc} de ${S.lugares.length} lugares ocupados`;
+      const gr = document.querySelector(".cv-grande .cv-grid"); if (gr) gr.innerHTML = S.lugares.map(l => cartao(l, nm[l.id], on[l.id], 8)).join("");
+    }
+    function pintar() {
+      const aberta = S.aberta && S.dia === hj && (S.lugares || []).length;
+      if (!aberta) { pararServidor();
+        box.innerHTML = `<h2>🎲 Sala de convidados</h2>
+          <p>Para jogar os jogos do portal com quem <b>não é aluno</b>: amigos, família, visitas. Cada pessoa recebe um código só de hoje.</p>
+          <ul class="ajuda"><li>Os convidados jogam os jogos em grupo do 🎮 Servidor e também os de sozinho.</li><li>Esta tela é o servidor dos jogos: deixe-a aberta enquanto vocês jogam.</li>
+          <li>Os códigos valem até você fechar a sala ou até 23h59 de hoje. Ao fechar, tudo é apagado.</li><li>Nada vai para as turmas, o placar ou o boletim.</li></ul>
+          <p><label>Quantos lugares? <select id="cv-n">${[2, 4, 6, 8, 12, 16].map(n => `<option ${n === 8 ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+          <button type="button" class="btn btn-ok" data-cv="abrir">🟢 Abrir a sala</button></p>`;
+        return;
+      }
+      box.innerHTML = `<div class="cv-topo"><h2>🎲 Sala de convidados</h2><span class="cv-pill">🟢 Aberta até <b>23h59 de hoje</b></span><span class="cv-pill" data-cv-oc></span><span class="cv-pill">🎮 Servidor rodando neste computador</span></div>
+        <div class="cv-grid"></div>
+        <p class="cv-bts"><button type="button" class="btn" data-cv="grande">📽️ Mostrar os códigos grandes</button>${S.lugares.length < 16 ? `<button type="button" class="btn btn-sec" data-cv="mais">➕ Mais 4 lugares</button>` : ""}<button type="button" class="btn btn-perigo" data-cv="fechar">⏹ Fechar a sala</button></p>
+        <p class="cv-dica">💡 Cada pessoa aponta a câmera do celular para um QR, ou abre <b>${esc(location.host)}</b> › 🎮 Jogos do portal › 🎲 Tenho um código de sala e digita o código. <b>Deixe esta tela aberta</b>: ela é o servidor dos jogos.</p>`;
+      servidor(); pintarLugares();
+    }
+    box.addEventListener("click", async ev => {
+      const b = ev.target.closest("[data-cv]"); if (!b || b.disabled) return; const k = b.dataset.cv; b.disabled = true;
+      try {
+        if (k === "abrir") {
+          if (S.lugares && S.lugares.length) await limpar(S.lugares);   // sobra de outro dia
+          const n = +box.querySelector("#cv-n").value || 8, lug = await criarLugares(n, []);
+          S = { aberta: true, dia: hj, lugares: lug, em: Date.now() }; await refCfg.set(S); toast("🎲 Sala aberta!");
+        } else if (k === "mais") {
+          const lug = await criarLugares(4, S.lugares); S.lugares = S.lugares.concat(lug); await refCfg.set(S);
+        } else if (k === "fechar") {
+          if (!await P.confirmar("⏹ Fechar a sala de convidados?\n\nOs códigos deixam de valer na hora e tudo o que os convidados fizeram é apagado.", "⏹ Sim, fechar")) return;
+          if (carteiro) await carteiro.encerrar().catch(() => {}); pararServidor(); await limpar(S.lugares);
+          S = { aberta: false }; await refCfg.set(S); toast("⏹ Sala de convidados fechada.");
+        } else if (k === "grande") {
+          const d = h(`<div class="cv-grande" role="dialog" aria-label="Códigos da sala de convidados"><div class="cv-g-topo"><h2>🎲 Aponte a câmera para um QR livre</h2><button type="button" class="btn">✕ Fechar</button></div><div class="cv-grid"></div></div>`);
+          d.querySelector(".cv-g-topo button").onclick = () => d.remove(); document.body.appendChild(d); pintarLugares(); return;
+        }
+        pintar();
+      } catch (e) { toast("Não deu certo: " + (e.message || e)); }
+      finally { b.disabled = false; }
+    });
+    if (S.aberta && S.dia !== hj) { await limpar(S.lugares); S = { aberta: false }; await refCfg.set(S).catch(() => {}); }   // aberta ontem e esquecida
+    pintar();
+  }
   async function telaAvisos(u) {
     const el = tela(topo(u, "config") + subConfig("avisos") + `<div class="painel" id="av-box"><p class="ajuda">Carregando…</p></div>`);
     ligarSair(el);
@@ -4684,6 +4776,7 @@
         if (sub === "ajustes") return await telaAjustes(u);
         if (sub === "horarios") return await telaHorarios(u);   // 🗓️ 17/12/2026
         if (sub === "avisos") return await telaAvisos(u);   // 📢 24/12/2026
+        if (sub === "convidados") return await telaConvidados(u);   // 🎲 25/12/2026
         return await telaTurmas(u, sub === "turma" ? arg : null);
       } catch (err) {
         console.error(err);
