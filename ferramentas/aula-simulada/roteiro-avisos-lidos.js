@@ -50,5 +50,28 @@ const ymd = dt => dt.toLocaleDateString("sv-SE");
   const cel = await p2.evaluate(S => { const th = [...document.querySelectorAll(".pp-freq thead th")], i = th.findIndex(x => x.textContent.startsWith(S.slice(8, 10) + "/" + S.slice(5, 7)));
     const tr = [...document.querySelectorAll(".pp-freq tbody tr")].find(r => /Ana/.test(r.textContent)); return i < 0 || !tr ? "não achou " + i : tr.children[i].innerText + " | " + (tr.children[i].querySelector("[title]") || {}).title; }, S);
   conf(/P/.test(cel) && /🎟️/.test(cel) && /6º A/.test(cel), "D) 🎟️ a visita ao 6º A vale presença na aula de " + S.slice(8) + "/" + S.slice(5, 7) + " do 9º A: " + cel);
+  // D2: na segunda anterior ninguém teve aula nem chamada (feriado sem registro): a 2ª visita não inventa aula lá (senão a turma toda levaria falta)
+  const menos = (x, n) => { const y = new Date(x + "T12:00:00"); y.setDate(y.getDate() - n); return ymd(y); }, S0 = menos(S, 7), V0 = menos(V, 7);
+  await T.semear({ "alunos/sim1": Object.assign({}, alunos, { visitas: { [V]: { turma: "6A", em: ag }, [V0]: { turma: "6A", em: ag } } }),
+    ["progresso/sim1_informatica-6ano-4bim_m4"]: { alunoId: "sim1", turma: "9A", aid: "informatica-6ano-4bim", mid: "m4", basico: 5, basicoOk: true, basicoOkEm: { [V]: ag }, dias: { [V]: ag, [V0]: ag } },
+    ["progresso/sim1_entrada"]: { alunoId: "sim1", turma: "9A", tipo: "entrada", dias: { [V]: +new Date(V + "T14:00:00"), [V0]: +new Date(V0 + "T14:00:00") } },
+    ["progresso/sim2_informatica-9ano-4bim_m3"]: { alunoId: "sim2", turma: "9A", aid: "informatica-9ano-4bim", mid: "m3", basico: 5, basicoOk: true, basicoOkEm: { [S]: ag }, dias: { [S]: ag } },
+    // D3: a falta foi marcada à mão na chamada
+    ["prof/diario/turmas/9A/aulas/" + S]: { data: S, presencas: { sim1: "F", sim2: "P" } } });
+  const ler = async () => { await p2.reload(); await p2.waitForTimeout(5000); await T.fecharJanelas(p2); return p2.evaluate(() => ({ dias: [...document.querySelectorAll(".pp-freq thead th")].map(x => x.textContent.slice(0, 5)), ana: ([...document.querySelectorAll(".pp-freq tbody tr")].find(r => /Ana/.test(r.textContent)) || {}).innerText })); };
+  const f = await ler(), br = x => x.slice(8) + "/" + x.slice(5, 7);
+  conf(!f.dias.includes(br(S0)), "D2) dia sem aula nenhuma (" + br(S0) + ") não vira aula por causa da visita");
+  conf(/🎟️/.test(f.ana || ""), "D3) falta marcada à mão: a visita vale mesmo assim: " + (f.ana || "").replace(/\s+/g, " "));
+  await p2.goto(T.BASE + "/#/painel/relatorio/sim1/bim"); await p2.waitForTimeout(6000); await T.fecharJanelas(p2);
+  const rel = await p2.evaluate(() => [...document.querySelectorAll("h3")].filter(x => x.querySelector(".rel-pres")).map(x => x.innerText.replace(/\s+/g, " ")));
+  conf(rel.some(x => x.includes(br(S)) && /Repôs na aula do 6º A/.test(x)) && rel.some(x => x.includes(br(V)) && /vale pela aula de/.test(x)), "D4) 📄 relatório igual ao diário: " + JSON.stringify(rel));
+  // E: quem JÁ estava no portal recebe o aviso 🎟️ quando o professor inclui (até 30 s); quem frequenta outra turma sempre (🏫) não recebe
+  await T.semear({ "config/liberar_9A": { outra: { sim2: "6A" } } });
+  const v1 = await T.aluno(b, 1); await T.comAvisos(v1); await v1.reload(); await v1.waitForTimeout(5000);
+  conf(await v1.locator("dialog.aviso-lido").count() === 0, "E) 🏫 frequenta outra turma sempre: sem aviso de visita");
+  await T.semear({ "config/liberar_9A": { outra: { sim1: "6A" }, outraDia: { sim1: d } } });
+  const v2 = await T.aluno(b, 0); await T.comAvisos(v2); await v2.reload(); await v2.waitForSelector("dialog.aviso-lido", { timeout: 40000 }).catch(() => {}); await v2.waitForTimeout(31000);
+  conf(await v2.locator("dialog.aviso-lido").count() === 1 && /aula do 6º A/.test(await v2.locator("dialog.aviso-lido").innerText()), "E) 🎟️ visitante de hoje que já estava no portal: recebe o aviso, uma vez só");
+  erros.push(...v1.erros, ...v2.erros);
   erros.push(...p2.erros); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));
   console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); await b.close(); process.exit(falhas ? 1 : 0); })();

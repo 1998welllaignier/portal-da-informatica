@@ -796,6 +796,15 @@
      Controle: config/geral.visitante = { liga } (⭐ padrão: ligado) — no ⚙️ do bloco 🚪 Fora da aula (e na própria janela).
      ============================================================ */
   let VIS_CACHE = null;
+  /* 🎟️ qual aula cada visita repõe (a mesma conta no 📒 Diário e no 📄 relatório): a última que ele perdeu, até 21 dias antes da visita.
+     { visitas: alunos/<id>.visitas, turma: a dele, hoje, ehAula(d), feito(d): fez algo no portal, perdeu(d): houve aula e ele faltou } → { diaDaVisita: { d, turma } } */
+  P.visitasRepoe = ({ visitas, turma, hoje, ehAula, feito, perdeu }) => {
+    const r = {}, ja = new Set();
+    Object.keys(visitas || {}).sort().forEach(v => { const x = visitas[v]; if (!x || !x.turma || x.turma === turma || v > hoje || ehAula(v) || !feito(v)) return;
+      for (let k = 1; k <= 21; k++) { const dt = new Date(v + "T12:00:00"); dt.setDate(dt.getDate() - k); const d = dt.toLocaleDateString("sv-SE"); if (ja.has(d) || !perdeu(d)) continue;
+        ja.add(d); r[v] = { d, turma: x.turma }; break; } });
+    return r;
+  };
   P.visitante = {
     liga: () => !((FORA.vis || {}).liga === false),   // config/geral.visitante, lido junto com o ⚙️ do 🚪 (P.foraAula)
     async abrir(t) {
@@ -821,7 +830,7 @@
         const tA = todasTurmas().find(y => y.id === a.turma), mesma = tA && tA.serie && t.serie && tA.serie.id === t.serie.id;
         if (!await P.confirmar(`Pôr ${a.nome} (${nomeTurma(a.turma)}) na aula do ${nomeTurma(t.id)}, só hoje?\n\nEle faz as tarefas desta aula${mesma ? "" : " (mesmo sendo de outra série)"} e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu (fica anotado com 🎟️ no diário dele).\n\nA visita também fica anotada na ✅ Chamada desta aula e na ficha dele.`, "🎟️ Pôr na aula")) return;
         try { const hj = P.nuvem.hoje();
-          await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: t.id } }, { merge: true });
+          await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: t.id }, outraDia: { [a.id]: hj } }, { merge: true });
           // 📝 decisão do professor (04/12/2026): a visita vira só uma ANOTAÇÃO na ficha dele (alunos/<id>.visitas), sem mexer na chamada da turma dele
           await db().collection("alunos").doc(a.id).update({ outraTurma: t.id, outraSoHoje: hj, ["visitas." + hj]: { turma: t.id, em: Date.now() } });
           await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hj).set({ data: hj, visitantes: { [a.id]: { turma: a.turma, nome: a.nome.split(" ").slice(0, 2).join(" "), em: Date.now() } } }, { merge: true }).catch(() => {});
@@ -2513,8 +2522,8 @@
             const r = await P.perguntar(`${a.nome} vai assistir SÓ HOJE à aula de qual turma? (vídeo ao vivo, sala de espera e tarefas dessa aula; amanhã volta sozinho para a turma dele; as tarefas valem presença e visto na turma dele, no lugar da última aula que ele perdeu)\nDigite o código: ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}`, sugT);
             if (r === null || !r.trim()) return; const nt = opc.find(y => y.id.toLowerCase() === r.trim().toLowerCase());
             if (!nt) { await P.aviso("Turma não encontrada."); return; }
-            await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt.id } }, { merge: true });
-            const hj1 = P.nuvem.hoje();   // 🎟️ 25/12/2026: anota a visita como o botão da Sala de espera (vale presença e visto na turma dele, no lugar da aula que perdeu)
+            const hj1 = P.nuvem.hoje();
+            await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt.id }, outraDia: { [a.id]: hj1 } }, { merge: true });   // 🎟️ 25/12/2026: anota a visita como o botão da Sala de espera (vale presença e visto na turma dele, no lugar da aula que perdeu)
             await db().collection("alunos").doc(a.id).update({ outraTurma: nt.id, outraSoHoje: hj1, ["visitas." + hj1]: { turma: nt.id, em: Date.now() } });
             await db().collection(DIARIO + "/" + nt.id + "/aulas").doc(hj1).set({ data: hj1, visitantes: { [a.id]: { turma: a.turma, nome: a.nome.split(" ").slice(0, 2).join(" "), em: Date.now() } } }, { merge: true }).catch(() => {});
             await P.aviso(`Pronto! Hoje ${a.nome} assiste à aula do ${nomeTurma(nt.id)}. No computador dele, aperte F5 (ou entre com o código). Amanhã ele volta sozinho para a turma dele.`);
@@ -2524,7 +2533,7 @@
             const r = await P.perguntar(`${a.nome} também frequenta a aula de qual turma? (as tarefas abrem no horário dela; a presença e as notas continuam na turma dele)\nDigite o código (antes do parêntese): ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}\nDeixe em branco para tirar.`, "");
             if (r === null) return; const nt = opc.find(y => y.id.toLowerCase() === r.trim().toLowerCase());
             if (r.trim() && !nt) { await P.aviso("Turma não encontrada."); return; }
-            await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt ? nt.id : null } }, { merge: true });
+            await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt ? nt.id : null }, outraDia: { [a.id]: null } }, { merge: true });
             await db().collection("alunos").doc(a.id).update({ outraTurma: nt ? nt.id : null, outraSoHoje: null });
             await P.aviso(nt ? `Pronto! As tarefas de ${a.nome} abrem também no horário do ${nomeTurma(nt.id)}.` : "Pronto! Voltou ao horário da própria turma.");
           }
@@ -3566,15 +3575,12 @@
     /* 🎟️ VISITA VALE A AULA QUE ELE PERDEU (25/12/2026, decisão do professor): o aluno que assistiu a aula de OUTRA turma (de qualquer série)
        faz a tarefa daquela aula, e isso vale presença e visto na turma dele, no lugar da última aula dele que ficou sem presença
        (até 21 dias antes da visita). Fica anotado (🎟️ na chamada e na frequência). Se o dia da visita já é dia de aula da turma dele, nada muda. */
-    const presentes = {}; prog.forEach(p => { if (p.mid === "rc") return; Object.keys(p.dias || {}).filter(ehDiaDeAula).forEach(d => { (presentes[p.alunoId] = presentes[p.alunoId] || new Set()).add(d); }); });
-    const VIS = {};   // VIS[aluno][dia da visita] = { d: dia da aula dele que a visita repõe, turma: turma visitada }
-    alunos.forEach(a => Object.entries(a.visitas || {}).forEach(([v, x]) => {
-      if (!x || !x.turma || x.turma === t.id || v > hoje || ehDiaDeAula(v)) return;
-      const ja = new Set(Object.values(VIS[a.id] || {}).map(y => y.d)), base = new Date(v + "T12:00:00");
-      for (let k = 1; k <= 21; k++) { const dt = new Date(base); dt.setDate(base.getDate() - k); const d = dt.toLocaleDateString("sv-SE");
-        if (!ehDiaDeAula(d) || semAula(aulas[d]) || ja.has(d) || (presentes[a.id] && presentes[a.id].has(d))) continue;
-        const man = ((aulas[d] || {}).presencas || {})[a.id]; if (man === "P" || man === "J") continue;
-        (VIS[a.id] = VIS[a.id] || {})[v] = { d, turma: x.turma }; break; } }));
+    const presentes = {}, feitos = {}, comGente = new Set(); prog.forEach(p => { if (p.mid === "rc") return; Object.keys(p.dias || {}).forEach(d => {
+      (feitos[p.alunoId] = feitos[p.alunoId] || new Set()).add(d); if (ehDiaDeAula(d)) { (presentes[p.alunoId] = presentes[p.alunoId] || new Set()).add(d); comGente.add(d); } }); });
+    // só repõe um dia em que a turma teve mesmo aula (alguém presente ou chamada feita): senão, um feriado sem registro viraria aula com falta para todos
+    const houveAula = d => ehDiaDeAula(d) && !semAula(aulas[d]) && (comGente.has(d) || Object.values((aulas[d] || {}).presencas || {}).some(v => v));
+    const VIS = {}; alunos.forEach(a => { VIS[a.id] = P.visitasRepoe({ visitas: a.visitas, turma: t.id, hoje, ehAula: ehDiaDeAula, feito: v => !!(feitos[a.id] && feitos[a.id].has(v)),
+      perdeu: d => { const m = ((aulas[d] || {}).presencas || {})[a.id]; return houveAula(d) && !(presentes[a.id] && presentes[a.id].has(d)) && m !== "P" && m !== "J"; } }); });
     const diaVale = (id, d) => (VIS[id] && VIS[id][d] && VIS[id][d].d) || d;
     prog.forEach(p => {
       if (p.mid === "rc") return;   // 📝 a atividade de recuperação não conta presença nem visto
@@ -3601,8 +3607,10 @@
     const fezMissao = {}; prog.forEach(p => { if (p.mid && p.mid !== "rc" && p.basicoOk && (!p.aid || aidsSerie.has(p.aid) || cat().apostilas.some(x => x.id === p.aid && aidsSerie.has(x.base)))) (fezMissao[p.alunoId] = fezMissao[p.alunoId] || new Set()).add(p.mid); });
     const repos = (d, id) => { const m = midDoDia(d); return !!(m && fezMissao[id] && fezMissao[id].has(m)); };
     const pres = (d, id) => { const a = aulas[d]; if (semAula(a)) return { v: null };
+      const vis = auto && AUTO[d] && AUTO[d].v[id];   // 🎟️ a visita vale mesmo se a falta foi marcada à mão (como a 🔁 reposição)
+      if (vis && (!temManual(a, "presencas", id) || a.presencas[id] === "F")) return { v: "P", auto: true, vis };
       if (temManual(a, "presencas", id)) return a.presencas[id] === "F" && repos(d, id) ? { v: "J", auto: true, repos: true } : { v: a.presencas[id], auto: false };
-      if (auto && AUTO[d] && AUTO[d].p[id]) return AUTO[d].v[id] ? { v: "P", auto: true, vis: AUTO[d].v[id] } : { v: "P", auto: true };
+      if (auto && AUTO[d] && AUTO[d].p[id]) return { v: "P", auto: true };
       return temChamada(d) ? (emCasa.has(id) ? { v: "J", auto: true } : repos(d, id) ? { v: "J", auto: true, repos: true } : { v: "F", auto: true, falta: true }) : { v: null }; };
     const temChamada = d => ocorrDe(aulas[d]) ? ocorrDe(aulas[d]).tipo === "ninguem" : Object.values((aulas[d] || {}).presencas || {}).some(v => v) || (auto && AUTO[d] && Object.keys(AUTO[d].p).length > 0);
     const carimbo = (d, id) => { const a = aulas[d]; if (temManual(a, "carimbos", id)) return { v: nBas(a.carimbos[id]), auto: false };

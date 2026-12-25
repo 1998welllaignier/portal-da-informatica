@@ -699,10 +699,21 @@
      🚶 foi embora = tela parada com "Você saiu da aula"; ⚠️ comportamento e 📌 outro motivo = as tarefas travam (trava.js) até ele
      trazer de volta. Em dupla, só vale se os dois saíram. ↩️ Trazer de volta: a tela volta sozinha, sem recarregar. */
   let foraIv = null, foraUn = null, foraTurma = null, foraEstado = "", foraRodando = false;
+  /* 📣 🎟️ aviso ao visitante DE UM DIA (config/liberar_<turma>.outraDia[aluno] = hoje); quem frequenta outra turma sempre (🏫) não recebe.
+     Chamado na entrada e na conferência de 30 s (o professor pode incluir quem já estava no portal). */
+  async function avisoVisita(s) {
+    try { if (!s || !s.nuvem || P.agEh(s) || !P.trava || !P.trava.lib) return; const hj = P.nuvem.hoje(), lib = await P.trava.lib(s) || {};
+      const id = (s.alunoIds || []).find(x => (lib.outraDia || {})[x] === hj && (lib.outra || {})[x] && lib.outra[x] !== s.turma); if (!id) return;
+      const tV = lib.outra[id], nt = x => (P.turma(x) || {}).nome || x;
+      await P.avisoLidoAluno([{ id: "visita-" + hj + "-" + tV, ic: "🎟️", titulo: `Hoje você está na aula do ${nt(tV)}`,
+        texto: `Faça as tarefas desta aula com a turma. Elas valem presença e visto na sua turma (${nt(s.turma)}), no lugar da última aula que você perdeu.` }], s);
+    } catch (e) { console.warn("aviso visita", e); }
+  }
   async function foraChecar() {
     const s = sess.get(); if (!s || !s.nuvem || s.prof || !P.trava || !P.trava.turmaDaAula || !(s.alunoIds || []).length || foraRodando) return;
     foraRodando = true;
     try { if (await mudouChecar(s)) return;
+      avisoVisita(s);   // sem esperar: a conferência continua
       const tA = await P.trava.turmaDaAula(s).catch(() => s.turma);
       if (tA === foraTurma) return;
       if (foraUn) { try { foraUn(); } catch (e) {} } foraTurma = tA;
@@ -1144,14 +1155,16 @@
   P.avisoLido = async function (itens, op = {}) {
     const k = "portal:lidos:" + (op.quem || "eu"), lidos = (() => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } })();
     try { if (localStorage.getItem("portal:avisosLidos") === "0") return true; } catch (e) {}
-    const novos = (itens || []).filter(x => x && x.id && !lidos[x.id]); if (!novos.length) return true;
+    const abertos = P.avisoLido._abertos = P.avisoLido._abertos || new Set();   // o mesmo aviso não abre duas vezes ao mesmo tempo
+    const novos = (itens || []).filter(x => x && x.id && !lidos[x.id] && !abertos.has(k + x.id)); if (!novos.length) return true;
+    novos.forEach(x => abertos.add(k + x.id));
     return new Promise(ok => {
       const d = document.createElement("dialog"); d.className = "aviso-lido";
       d.innerHTML = `<form method="dialog"><h2>📣 ${novos.length > 1 ? "Avisos importantes" : "Aviso importante"}</h2>
         ${novos.map(x => `<div class="al-item"><span class="al-ic">${x.ic || "📣"}</span><div><b>${esc(x.titulo || "")}</b><p>${esc(x.texto || "").replace(/\n/g, "<br>")}</p></div></div>`).join("")}
         <button class="btn btn-ok btn-grande al-ok" value="ok">✅ Li e entendi</button></form>`;
       d.addEventListener("cancel", e => e.preventDefault());
-      d.addEventListener("close", () => { const ag = Date.now(); novos.forEach(x => { lidos[x.id] = ag; }); try { localStorage.setItem(k, JSON.stringify(lidos)); } catch (e) {}
+      d.addEventListener("close", () => { const ag = Date.now(); novos.forEach(x => { lidos[x.id] = ag; abertos.delete(k + x.id); }); try { localStorage.setItem(k, JSON.stringify(lidos)); } catch (e) {}
         if (op.registrar) Promise.resolve().then(() => op.registrar(novos.map(x => x.id), ag)).catch(e => console.warn("aviso lido", e)); d.remove(); ok(true); });
       document.body.appendChild(d); try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
       setTimeout(() => { const b = d.querySelector(".al-ok"); if (b) b.focus(); }, 50);
@@ -1414,9 +1427,7 @@
         // 🚦 Sala de espera (20/11/2026): no dia e na hora da aula, quem entra vai para a sala de espera (jogos que dão pontos,
         //    avatar sem pressa, espiar a missão) até o professor dar a 🏁 largada; o avatar de 4 minutos fica para casa e outros dias
         // 📣 🎟️ 25/12/2026: hoje ele assiste à aula de outra turma → aviso lido e confirmado (vale presença e visto na turma dele)
-        try { const s0 = sess.get(), tA = P.trava && P.trava.turmaDaAula ? await P.trava.turmaDaAula(s0).catch(() => s0.turma) : s0.turma;
-          if (tA && tA !== s0.turma && P.turma(tA) && !P.agEh(s0)) await P.avisoLidoAluno([{ id: "visita-" + P.nuvem.hoje() + "-" + tA, ic: "🎟️", titulo: `Hoje você está na aula do ${(P.turma(tA) || {}).nome || tA}`,
-            texto: `Faça as tarefas desta aula com a turma. Elas valem presença e visto na sua turma (${(P.turma(s0.turma) || {}).nome || s0.turma}), no lugar da última aula que você perdeu.` }], s0); } catch (e) { console.warn("aviso visita", e); }
+        await avisoVisita(sess.get());
         if (P.espera) { try { if (await P.espera.ativaPara(sess.get())) { location.hash = "#/espera"; return; } } catch (e) { console.warn("espera", e); } }
         // 🧍 monta o avatar (2 min); quem não salvar entra com o avatar que já tinha ou com o uniforme da escola
         // ⏱️ 25/12/2026 (varredura): quem chega com a aula já começada (depois da largada) tem 1 min e meio para o avatar, não 4 (o ✔ Pronto sai antes)

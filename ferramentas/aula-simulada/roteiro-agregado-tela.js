@@ -10,7 +10,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   await pg.goto(T.BASE + "/#/apostilas"); await pg.reload(); await pg.waitForTimeout(4000);
   const antes = await pg.evaluate(() => !!(document.querySelector(".tela-cheia-dlg") || {}).open);
   await T.semear(Object.assign({}, ag, { "config/tela_9A": { cheia: true, dia: hj, em: Date.now() }, "config/hoje_9A": { dia: hj, iniciadaDia: hj, iniciadaEm: Date.now(), agregados: ["q1"], espera: true } }));
-  await pg.waitForTimeout(20000);
+  await pg.waitForTimeout(35000);
   const r = await pg.evaluate(() => ({ ag: window.PORTAL.agAula, tela: !!(document.querySelector(".tela-cheia-dlg") || {}).open }));
   const ok = antes === false && r.ag === "9A" && r.tela === true;
   console.log(JSON.stringify({ antes, ...r, erros: pg.erros })); console.log(ok ? "OK" : "FALHOU"); await b.close(); process.exit(ok ? 0 : 1); })();

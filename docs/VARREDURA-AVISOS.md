@@ -3,8 +3,8 @@
 Regra do professor (AGENTS.md › Regras permanentes › 📣): tudo o que o aluno ou o professor precisa saber ganha aviso com ✅ Li e entendi, sem trava.
 Levantamento feito no código em 25/12/2026 (💻 Claude Code). "Aviso hoje": nenhum / fraco (toast, selo, só na ❓ Ajuda) / sim.
 
-## ⚠️ Conserto antes de publicar o 20261225b
-- O aviso 🎟️ do aluno visitante (js/portal.js, login) também aparece para quem **frequenta outra turma fixa** (🏫, sem "só hoje"), todo dia, falando em "aula que você perdeu". Restringir a `alunos.outraSoHoje === hoje` (visita de um dia).
+## ✅ Conserto feito em 25/12/2026
+- O aviso 🎟️ do visitante só aparece na visita de um dia (`config/liberar_<turma>.outraDia`), não para quem frequenta outra turma sempre (🏫); e chega também a quem já estava no portal.
 
 ## 🔟 As 10 maiores lacunas (fazer nesta ordem)
 1. **Tarefas fecham sozinhas** no fim do horário + 15 min (sem 🏁 Finalizar). Aluno, 10 min antes: "⏰ A aula termina às HH:MM. Depois disso as tarefas fecham sozinhas. O que você fez fica salvo." Professor (NOVIDADES): "Se não tocar em 🏁 Finalizar, as tarefas fecham sozinhas 15 min depois do fim do horário." (js/trava.js:167-172, js/ajustes.js:44)

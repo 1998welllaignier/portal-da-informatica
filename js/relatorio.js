@@ -94,7 +94,15 @@
     };
 
     // ---------- resumo ----------
-    const R0 = lista.map(d => ({ d, pr: presenca(d), ent: entradasDe(d), tf: tarefas.filter(x => x.d === d) }));
+    // 🎟️ 25/12/2026: a aula que ele assistiu em outra turma vale no lugar da última que perdeu (a mesma conta do 📒 Diário)
+    const daTurma = d => { if (!t) return false; if (aulas[d]) return true; const x = new Date(d + "T12:00:00"), tx = P.horarios ? P.horarios.turmaNaData(t, x) : t; return !!(tx && tx.aula && x.getDay() === tx.aula.dia); };
+    const VIS = P.visitasRepoe && t ? P.visitasRepoe({ visitas: a.visitas, turma: t.id, hoje, ehAula: daTurma, feito: v => entradasDe(v).length > 0 || tarefas.some(x => x.d === v), perdeu: d => daTurma(d) && presenca(d).v === "F" }) : {};
+    const repostas = {}; Object.entries(VIS).forEach(([v, x]) => { repostas[x.d] = { v, turma: x.turma }; });
+    const presencaV = d => { const nt = id => (P.turma(id) || {}).nome || id, dm = x => dataBR(x).slice(0, 5);
+      if (repostas[d]) return { v: "P", txt: `🎟️ Repôs na aula do ${nt(repostas[d].turma)} em ${dm(repostas[d].v)}` };
+      if (VIS[d]) return { v: "S", txt: `🎟️ Assistiu à aula do ${nt(VIS[d].turma)} (vale pela aula de ${dm(VIS[d].d)})` };   // não conta duas vezes
+      return presenca(d); };
+    const R0 = lista.map(d => ({ d, pr: presencaV(d), ent: entradasDe(d), tf: tarefas.filter(x => x.d === d) }));
     const R = R0.filter(r => r.pr.v !== "?" || aulas[r.d]);   // dia da aula sem nenhum registro (nem chamada, nem portal): não mostra
     const semReg = R0.length - R.length;
     const comAula = R.filter(r => r.pr.v !== "S" && r.pr.v !== "?");
