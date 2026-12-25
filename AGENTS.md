@@ -49,6 +49,27 @@ Pode, desde que cada uma tenha o **seu território** (ex.: uma na fila do portal
 
 > ⚡ **MEXEU EM `dados/`? (aviso do 💻, 23/12/2026):** antes do commit, rode `python3 ferramentas/subir_versao.py --versoes` (só refaz `dados/versoes.js` e uma linha do `index.html`, sem subir versão). Sem isso, os PCs da sala continuam abrindo a cópia antiga guardada pelo `sw.js`. Atenção: o script **não tem `--help`**; rodar sem `--versoes` sobe a versão do portal (isso é do 💻).
 
+> 🎚️ **A HORA DE CADA COISA: MODELO, ESFORÇO E ULTRACODE (regra do professor, 25/12/2026, vale para TODA conversa):** "me dizendo a hora de cada coisa: aumentar o esforço, diminuir, ativar ultracode… tudo com estratégia, sem rasgar limite". A conversa não enxerga nem muda esses botões: ela **recomenda**, o professor toca.
+> - **Quando avisar:** no começo de uma tarefa e quando a tarefa mudar de tipo. Se nada mudou, não repita. Uma linha só, em palavras simples, neste formato: `🎚️ Agora: Opus · Esforço Alto · Ultracode desligado · porque vou construir uma tela nova.` Avise **antes** de começar o trabalho grande e avise também a hora de **voltar**. Não pare o trabalho esperando a troca (só espere se for ligar o Ultracode).
+> - **Por tarefa:**
+>
+> | Tarefa | Modelo | Esforço | Ultracode |
+> |---|---|---|---|
+> | Dúvida, conversa, recado, texto curto, aprovar desenho | Opus (ou Sonnet) | Médio | Desligado |
+> | Ajuste pequeno já combinado, trocar texto, atualizar documento | Opus (ou Sonnet) | Médio | Desligado |
+> | Produzir em série com receita pronta (vídeos, materiais, atividades no padrão) | Opus | Médio | Desligado |
+> | Primeiro item de uma série, desenho novo, decisão que vale para tudo | Opus | Alto | Desligado |
+> | Construir ou mudar função do portal; nota, presença, prova; segurança | Opus | Alto | Desligado |
+> | 🚒 Socorro na aula | o que já estiver | Médio; Alto se não achar logo | Desligado |
+> | Defeito difícil que já resistiu a duas tentativas | Opus; depois Fable | Alto ou mais | Desligado |
+> | Varredura do portal inteiro, revisão completa, muitas partes independentes | Opus | Alto | **Ligado** só nessa etapa |
+> | Esperar teste, gravação ou resposta | não precisa mudar | — | Desligado |
+>
+> - **Haiku** só para pergunta rápida, nunca para mexer no portal. **Modo rápido** desligado, salvo pressa de verdade. Nomes de modelo mudam: na dúvida, use a descrição que aparece no menu.
+> - **Ultracode** põe vários ajudantes ao mesmo tempo e gasta bem mais: explique o que ele vai fazer, peça foto do medidor (⭕ Uso) e só comece com o sim dele. Uma conversa por vez com ele ligado. ⚠️ **Escrever a palavra "ultracode" na mensagem já pode ligar o modo naquela mensagem:** se o professor só citou a palavra, siga o que ele pediu de fato, sem chamar ajudantes à toa.
+> - **Limite:** a conversa não vê o medidor. Se passar de uns 60% da semana, segure os trabalhos pesados e diga o que pode esperar; se estiver sobrando perto de reiniciar, diga o que vale adiantar (a sobra não acumula). Até 03/01/2027 ele está com 2x de uso; a semana reinicia quinta às 23h. Depois disso, volte ao ritmo normal: Alto só para construir.
+> - **Não gastar à toa:** juntar pedidos numa mensagem, aprovar em grupo, reler só o necessário, não refazer o que está pronto.
+
 > 🎼 **ORQUESTRAÇÃO LIBERADA (permissão do professor, 23/12/2026):** no Claude Code, a ferramenta de orquestração (Workflow: vários ajudantes trabalhando ao mesmo tempo, cada um na sua parte) pode ser usada sem pedir de novo quando valer a pena (varreduras e revisões grandes). Cuidado com o limite de uso: poucos ajudantes, só o necessário, e **sempre avisar o professor na hora em que a orquestração for usada** (o que está rodando e quantos ajudantes), para ele saber.
 
 > 🧰 **NADA DEPENDE DA MÁQUINA (regra do professor, 20/12/2026, depois do vídeo 06 com a fonte errada):** tudo o que um vídeo, desenho, PDF, relatório ou página precisa (fontes, imagens, bibliotecas, programas) fica **dentro do repositório** (fontes em `ferramentas/animacao/fontes/`, `ferramentas/video2d/fontes/`, `ferramentas/painel-a4/fontes/`, com a licença OFL) **ou** é instalado pelo `ferramentas/preparar_maquina.sh`. Ao usar algo novo (fonte, pacote, programa), acrescente no repositório e no script **no mesmo dia**. Nunca confie no que "já estava instalado". Antes de entregar qualquer coisa visual, olhe **pelo menos um quadro em tamanho real** (miniatura esconde letra trocada, texto espremido ou cortado). Fonte trocada tem cara: palavras da legenda muito separadas, nome do professor saindo da caixa do selo.
