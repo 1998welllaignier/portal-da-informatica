@@ -31,6 +31,7 @@ if [ ! -f "$MG/harness/render.mjs" ]; then
 # 1) biblioteca + vídeo dentro do mg-styles-15 (o renderizador serve os arquivos de lá)
 rm -rf "$MG/demos/animacao"; mkdir -p "$MG/demos/animacao/videos"
 ( cd "$AQUI" && find . -maxdepth 1 -type f -exec cp {} "$MG/demos/animacao/" \; ); cp -r "$AQUI/fontes" "$MG/demos/animacao/fontes"; cp -r "$PASTA" "$MG/demos/animacao/videos/$NOME"; rm -rf "$MG/demos/animacao/videos/$NOME/out"
+[ -d "$AQUI/pecas3d" ] && mkdir -p "$MG/demos/animacao/pecas3d" && cp "$AQUI"/pecas3d/*.js "$MG/demos/animacao/pecas3d/"
 FIM=$(node -e "const s=require('fs').readFileSync('$PASTA/palavras.js','utf8');console.log(s.match(/FIM=([0-9.]+)/)[1])")
 # 🎉 final animado (24/12/2026): VIDEO.final no index.html = segundos de animação depois da última fala
 EXTRA=$(grep -o 'final: *[0-9.]*' "$PASTA/index.html" | grep -o '[0-9.]*$' || true); EXTRA=${EXTRA:-0}
