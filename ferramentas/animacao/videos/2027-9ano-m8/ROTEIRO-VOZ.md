@@ -1,5 +1,7 @@
 # 🎙️ Roteiro de voz: 9º ano · Missão 8 · "O mapa da escola em grafo!"
 
+⚠️ IMPORTANTE: grave SÓ este texto, colado aqui. Se algum roteiro não chegar até você, não invente: peça ao professor.
+
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
 Nome do arquivo: voz-2027-9ano-m8-v1.mp3
