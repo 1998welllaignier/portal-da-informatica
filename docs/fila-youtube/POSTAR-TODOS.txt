@@ -376,3 +376,23 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 24 · 24-8o-ano-M4-Busca-binaria.mp4
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 4: Busca binária: procurar pelo meio! | Prof. Welington Laignier
+DESCRIÇÃO:
+A Bia escondeu um prêmio num dos cem andares da Torre do Eco, e o Léo só tem sete fichas de elevador. Procurar andar por andar não dá! Vamos descobrir o truque de começar pelo meio.
+
+Neste vídeo:
+• busca binária: olhar o meio e jogar fora a metade
+• descartar: jogar fora onde ele não pode estar
+• o algoritmo em cinco passos
+• como achar o meio da lista
+• regra de ouro: a lista precisa estar ordenada
+• por que é tão rápida: 1 milhão de itens em 20 comparações
+• dividir para conquistar
+• onde eu uso isso: dicionário, contatos do celular e bancos de dados
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
