@@ -33,3 +33,11 @@ Nenhum bloco do editor nesta missão (o Básico é no portal: trocar vizinhos, d
 **O que eu não tenho certeza (para o professor):**
 1. A frase "o computador não olha a lista inteira de uma vez, como a gente: ele compara dois itens por vez" não está na apostila; pus para justificar o vizinho por vizinho (é como o método da bolha funciona). Se preferir, corto antes da voz.
 2. "Existem outros métodos, que trocam menos": a apostila cita a Missão 7; deixei sem o número da missão para o vídeo não depender de outra aula.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos:** submarino (com o Léo desenhado dentro da escotilha), baralho, máquina de foto, notebook e monitor. Bolhas, cano, aquário, personagens e letras seguem em 2D.
+- **Vinheta:** O Portal (rodízio, 8º M5).
+- **Painel fixo da comparação** nas passadas (5, 7 e 8): “o da esquerda é maior?”, o par na garra e a decisão SIM: TROCA! / NÃO: MANTÉM. As vagas de PASSADA entram na cena 5, quando a palavra é explicada.
+- **Cena 4:** usa outros números (5, 2, 8, 4) para não estragar a surpresa do exemplo principal.
+- **Cena 12:** são 100 bolhas de verdade, ordenadas de verdade pelo método da bolha: as cores mostram o final da lista ficando em ordem a cada passada (100 itens = até 99 passadas).
+- **Final animado (4,4 s):** 3, 1, 9, 6 trocam de lugar até 1, 3, 6, 9 e estouram em “EM ORDEM!”.
