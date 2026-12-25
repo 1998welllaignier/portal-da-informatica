@@ -199,3 +199,141 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 1º bimestre 2027
+
+15 · 15-6o-ano-M4-Pastas-e-arquivos.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 4: Pastas e arquivos | Prof. Welington Laignier
+DESCRIÇÃO:
+O Cauã precisa entregar hoje o trabalho de Ciências, mas salvou de qualquer jeito: a área de trabalho dele parece um quarto em dia de mudança! Vamos organizar a mudança com caixas, etiquetas e um caminho.
+
+Neste vídeo:
+• arquivo e pasta (pasta dentro de pasta)
+• extensão: .txt, .docx, .jpg, .png, .mp3, .mp4, .pdf
+• JPEG e o novo JPEG XL (.jxl)
+• o caminho: Documentos › Escola › Informática › trabalho.docx
+• Explorador de Arquivos
+• salvar, Salvar como e Ctrl + S
+• nome bom × nome ruim, e renomear
+• onde eu uso isso: galeria do celular, Downloads e a secretaria da escola
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+16 · 16-6o-ano-M6-Boa-convivencia-na-rede.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 6: Boa convivência na rede | Prof. Welington Laignier
+DESCRIÇÃO:
+O time do Cauã perdeu o jogo e ele escreveu no grupo da turma, tudo em maiúsculas, e ainda postou uma foto da Lara sem pedir. Vamos voar pela Cidade dos Balões: do outro lado da tela tem gente!
+
+Neste vídeo:
+• o que vai para a internet pode ficar lá para sempre
+• netiqueta: as boas maneiras da internet
+• respeito, sem gritar (maiúsculas), pense antes de postar
+• peça permissão e não espalhe boato
+• senha forte e só sua
+• dados pessoais, desconhecidos e golpes
+• se alguém for ofendido: apoie, guarde o print e denuncie
+• onde eu uso isso: grupo da turma, jogos on-line e fotos da festa
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+17 · 17-6o-ano-M7-Digitacao-sem-medo.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 7: Digitação sem medo | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara precisa enviar a inscrição do campeonato antes de a aula acabar, mas digita com um dedo só. Vamos ao Baile dos Dez Dedos: cada dedo tem a sua marca no teclado!
+
+Neste vídeo:
+• digitação: escrever usando o teclado
+• a fileira base e cada dedo no seu lugar
+• a regra do baile: sai e volta para a marca
+• o risquinho do F e do J
+• o teclado ABNT2 e a tecla Ç
+• acentos em dois tempos, Shift, crase e interrogação
+• cedilha, pontuação, maiúscula e Caps Lock
+• onde eu uso isso: provas no computador, cadastros e profissões
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+18 · 18-6o-ano-M8-Atalhos.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 6º ano · 1º bim. 2027 · Missão 8: Atalhos | Prof. Welington Laignier
+DESCRIÇÃO:
+O Cauã está digitando tudo de novo, letra por letra, e ainda apagou um parágrafo sem querer. Vamos entrar na Mansão das passagens secretas: os atalhos do teclado!
+
+Neste vídeo:
+• atalho: teclas juntas no lugar do menu
+• como fazer: segure Ctrl, Alt ou Windows e aperte a segunda
+• Ctrl + Z desfaz e Ctrl + A seleciona tudo
+• Ctrl + C, Ctrl + V, Ctrl + X e a área de transferência
+• Ctrl + S, Alt + Tab e Windows + E
+• cuidado no Word em português: Ctrl + B salva
+• atalhos do mouse: duplo clique, clique triplo, Shift + clique e zoom
+• onde eu uso isso: celular, códigos do Pix e trabalhos da escola
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 1º bimestre 2027
+
+19 · 19-7o-ano-M4-Depurar.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 4: Depurar: a caça aos bugs | Prof. Welington Laignier
+DESCRIÇÃO:
+O robô Parafuso do Caio era para dar três pulos e dar tchau, mas na feira de ciências mostrou pulo, Tchau, pulo, Tchau! Vamos caçar os bugs na estufa com o Álbum dos Bugs e o método do detetive.
+
+Neste vídeo:
+• bug e depurar (debug)
+• a história do inseto de 1947
+• os 6 bugs mais comuns: ordem trocada, lugar errado, número errado, condição trocada, valor errado e laço infinito
+• testar: esperado × obtido
+• o método do detetive em 4 passos
+• mudar uma coisa só e testar de novo
+• onde eu uso isso: atualizações, receitas e testadores de jogos
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
+
+20 · 20-7o-ano-M5-Decompor-e-reaproveitar.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 5: Decompor e reaproveitar | Prof. Welington Laignier
+DESCRIÇÃO:
+A turma ganhou a missão de organizar a festa, e o pedido chegou numa caixa do tamanho de uma montanha. Vamos dividir para conquistar e criar o nosso próprio bloco!
+
+Neste vídeo:
+• decompor: dividir um problema grande em partes menores
+• colaborar: cada um faz uma parte
+• o bloco próprio (função ou procedimento)
+• no editor: a gaveta Meus blocos e o bloco para faça algo
+• chamar o bloco no programa
+• mudou num lugar só, valeu em todos
+• as vantagens do bloco próprio
+• onde eu uso isso: trabalho em grupo, fábrica de carros e o botão compartilhar
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
+
+21 · 21-7o-ano-M6-Programar-em-dupla.mp4  (👀 professor AINDA NÃO ASSISTIU · fica na pasta VIDEOS - AINDA NAO ASSISTI até ele aprovar)
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 6: Programar em dupla | Prof. Welington Laignier
+DESCRIÇÃO:
+O Caio e a Duda brigaram pelo mouse e o programa virou bagunça. Vamos pilotar a Nave de Dois Lugares: um pilota, o outro navega, e a cada dez minutos os dois trocam!
+
+Neste vídeo:
+• programação em dupla: 2 pessoas, 1 computador, 2 papéis
+• o piloto e o navegador
+• revezar a cada 10 minutos
+• os 4 passos: planejar, montar, testar e trocar
+• testar depois de cada parte
+• os combinados da dupla: respeito e o erro é da dupla
+• onde eu uso isso: carro, jogo cooperativo e empresas de tecnologia
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
