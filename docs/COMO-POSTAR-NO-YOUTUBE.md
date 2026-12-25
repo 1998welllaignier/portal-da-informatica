@@ -10,7 +10,7 @@ Junto com este arquivo valem: `docs/VIDEOS-A-POSTAR.md` (o que falta subir e o q
 - **O arquivo:** fica numa pasta `SUBIR dd-mm - …` no Downloads do professor (pasta `VER …` = ainda não aprovado).
 - **Nunca** digite senha nem código de verificação: se o Google pedir login, pare e peça ao professor. **Nunca** mexa nas configurações do canal, **nunca** apague vídeo antigo (nem versões anteriores).
 
-- **Em lote:** os vídeos esperam na pasta `Downloads\YOUTUBE - PARA SUBIR` (só MP4) e sobem quando o professor manda ("posta a fila"). O professor faz o clique de selecionar os arquivos (o navegador do app não abre a janela do Windows); a 🏭 preenche os detalhes. Regra em `docs/MAPA-DAS-CONVERSAS.md`.
+- **Em lote:** os vídeos esperam na pasta `Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE` (só MP4) e sobem quando o professor manda ("posta a fila"). O professor faz o clique de selecionar os arquivos (o navegador do app não abre a janela do Windows); a 🏭 preenche os detalhes. Regra em `docs/MAPA-DAS-CONVERSAS.md`.
 
 ## 1. Visibilidade (regra do professor)
 | Situação | Visibilidade |
@@ -54,3 +54,5 @@ Vídeos pessoais ou de equipe (ex.: formatura, família) **não vão para o YouT
 ## 4. Jeito automático (API do YouTube) — ainda não montado
 Dá para fazer um script (`ferramentas/youtube/subir.py`) com a YouTube Data API v3: projeto no Google Cloud (grátis; **nunca clicar em "Fazer upgrade"**), credencial OAuth "App para computador", login uma vez pelo professor, token só em `~/.segredos/`.
 ⚠️ O Google avisa que vídeos enviados por projeto **não verificado** podem ficar **travados como privados** até uma auditoria (formulário do YouTube). Antes de adotar: testar com **um** vídeo e mostrar ao professor. Até lá, o jeito oficial é o da seção 2.
+
+**Limite diário medido:** 28/11 parou por volta de 10; 23/12 parou em 6; 25/12 entraram 10 e o 11º deu "O limite diário de envios foi alcançado". Contar com **no máximo 10 por dia**. Os barrados não criam rascunho: basta enviar de novo no dia seguinte só os que faltaram.
