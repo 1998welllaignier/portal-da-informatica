@@ -1135,6 +1135,32 @@
   const confirmar = (msg, sim, nao) => caixa(msg, { botoes: [["sim", sim || "Sim", "btn-ok"], ["nao", nao || "Não, voltar"]] });
   P.confirmar = confirmar;
   P.aviso = msg => caixa(msg, { botoes: [["ok", "OK", "btn-ok"]] }).then(() => undefined);
+  /* 📣 AVISO LIDO E CONFIRMADO (25/12/2026, regra do professor para TODO o portal: "tudo que nós fizermos deve ter um aviso pra mim e pro aluno…
+     bem visível… que seja lido e confirmado. Mas não significa que deva ter trava"). Uso: await P.avisoLido([{ id, ic, titulo, texto }], { quem, registrar }).
+     - Cada aviso aparece UMA vez por pessoa (o id; para valer por dia, ponha a data no id). Vários do mesmo momento vêm juntos num cartão só.
+     - Não trava nada: é só tocar em ✅ Li e entendi (o Esc não fecha, para ter certeza de que foi visto).
+     - registrar(ids): grava quem confirmou e quando (aluno: progresso/<id>_avisos; professor: prof/avisosLidos). Também fica no navegador.
+     - Nos roteiros do simulador fica desligado (localStorage portal:avisosLidos = "0"), menos nos que testam os avisos. */
+  P.avisoLido = async function (itens, op = {}) {
+    const k = "portal:lidos:" + (op.quem || "eu"), lidos = (() => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } })();
+    try { if (localStorage.getItem("portal:avisosLidos") === "0") return true; } catch (e) {}
+    const novos = (itens || []).filter(x => x && x.id && !lidos[x.id]); if (!novos.length) return true;
+    return new Promise(ok => {
+      const d = document.createElement("dialog"); d.className = "aviso-lido";
+      d.innerHTML = `<form method="dialog"><h2>📣 ${novos.length > 1 ? "Avisos importantes" : "Aviso importante"}</h2>
+        ${novos.map(x => `<div class="al-item"><span class="al-ic">${x.ic || "📣"}</span><div><b>${esc(x.titulo || "")}</b><p>${esc(x.texto || "").replace(/\n/g, "<br>")}</p></div></div>`).join("")}
+        <button class="btn btn-ok btn-grande al-ok" value="ok">✅ Li e entendi</button></form>`;
+      d.addEventListener("cancel", e => e.preventDefault());
+      d.addEventListener("close", () => { const ag = Date.now(); novos.forEach(x => { lidos[x.id] = ag; }); try { localStorage.setItem(k, JSON.stringify(lidos)); } catch (e) {}
+        if (op.registrar) Promise.resolve().then(() => op.registrar(novos.map(x => x.id), ag)).catch(e => console.warn("aviso lido", e)); d.remove(); ok(true); });
+      document.body.appendChild(d); try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+      setTimeout(() => { const b = d.querySelector(".al-ok"); if (b) b.focus(); }, 50);
+    });
+  };
+  // aluno: grava a confirmação no progresso dele (o professor vê quem leu)
+  P.avisoLidoAluno = (itens, s) => P.avisoLido(itens, { quem: ((s && s.alunoIds) || []).join("+") || "aluno", registrar: (ids, ag) => {
+    if (!s || !s.nuvem || !P.nuvem || !P.nuvem.pronto) return; const lid = {}; ids.forEach(i => { lid[i] = ag; });
+    return Promise.all((s.alunoIds || []).map((id, i) => P.nuvem.app(i).db.collection("progresso").doc(id + "_avisos").set({ alunoId: id, turma: s.turma, tipo: "avisos", lidos: lid }, { merge: true }))); } });
   P.perguntar = (msg, valor, longo) => caixa(msg, { botoes: [["ok", "OK", "btn-ok"], ["nao", "Cancelar"]], campo: longo ? "longo" : "curto", valor });
   // 🔘 escolha com botões grandes (26/11/2026, Agregados: escolher a série): devolve o valor escolhido ou null
   P.escolher = (msg, ops) => new Promise(res => {
@@ -1387,9 +1413,17 @@
           trilha: trilhaS });
         // 🚦 Sala de espera (20/11/2026): no dia e na hora da aula, quem entra vai para a sala de espera (jogos que dão pontos,
         //    avatar sem pressa, espiar a missão) até o professor dar a 🏁 largada; o avatar de 4 minutos fica para casa e outros dias
+        // 📣 🎟️ 25/12/2026: hoje ele assiste à aula de outra turma → aviso lido e confirmado (vale presença e visto na turma dele)
+        try { const s0 = sess.get(), tA = P.trava && P.trava.turmaDaAula ? await P.trava.turmaDaAula(s0).catch(() => s0.turma) : s0.turma;
+          if (tA && tA !== s0.turma && P.turma(tA) && !P.agEh(s0)) await P.avisoLidoAluno([{ id: "visita-" + P.nuvem.hoje() + "-" + tA, ic: "🎟️", titulo: `Hoje você está na aula do ${(P.turma(tA) || {}).nome || tA}`,
+            texto: `Faça as tarefas desta aula com a turma. Elas valem presença e visto na sua turma (${(P.turma(s0.turma) || {}).nome || s0.turma}), no lugar da última aula que você perdeu.` }], s0); } catch (e) { console.warn("aviso visita", e); }
         if (P.espera) { try { if (await P.espera.ativaPara(sess.get())) { location.hash = "#/espera"; return; } } catch (e) { console.warn("espera", e); } }
         // 🧍 monta o avatar (2 min); quem não salvar entra com o avatar que já tinha ou com o uniforme da escola
-        if (P.avatar) { try { const avs = await P.avatar.fluxoLogin(mount, infos.map(x => Object.assign({}, x, { turma: turmaSess })), 240); const ss = sess.get(); if (ss && avs && avs.length) sess.set(Object.assign({}, ss, { avatares: avs })); } catch (e) { console.warn("avatar", e); } }
+        // ⏱️ 25/12/2026 (varredura): quem chega com a aula já começada (depois da largada) tem 1 min e meio para o avatar, não 4 (o ✔ Pronto sai antes)
+        let segAv = 240; try { if (await aulaAgora(sess.get())) segAv = 90; } catch (e) {}
+        if (segAv < 240 && P.avatar) await P.avisoLidoAluno([{ id: "avatar-atrasado-" + P.nuvem.hoje(), ic: "⏰", titulo: "A aula já começou",
+          texto: "Como você chegou com a aula já começada, hoje você tem 1 minuto e meio para montar o avatar (e não 4 minutos). Para ir mais rápido, toque em 😎 Usar o mesmo da última vez." }], sess.get()).catch(() => {});
+        if (P.avatar) { try { const avs = await P.avatar.fluxoLogin(mount, infos.map(x => Object.assign({}, x, { turma: turmaSess })), segAv); const ss = sess.get(); if (ss && avs && avs.length) sess.set(Object.assign({}, ss, { avatares: avs })); } catch (e) { console.warn("avatar", e); } }
         if (P.curiosidadesNoLogin) { try { await P.curiosidadesNoLogin(infos, turmaSess); } catch (e) { console.warn("curiosidades", e); } }
         location.hash = destino || "#/apostilas";
       };

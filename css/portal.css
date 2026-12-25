@@ -4352,3 +4352,11 @@ body.com-mesa .es-prof .es-pc-lin:has([data-pc="liga"]), body.com-mesa .pp-statu
 .cv-entrar form{display:grid;gap:12px;max-width:340px}.cv-entrar label{display:grid;gap:4px;font-weight:600}
 .cv-entrar input{font-size:1.2rem;padding:10px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.4)}
 .cv-entrar #cv-cod{letter-spacing:4px;font-variant-numeric:tabular-nums}
+
+/* 📣 Aviso lido e confirmado (25/12/2026): bem visível, sem trava — só o ✅ Li e entendi */
+dialog.aviso-lido{max-width:560px;width:calc(100% - 32px);border:0;border-radius:22px;padding:26px 24px;box-shadow:0 24px 80px rgba(0,0,0,.45);border-top:8px solid #f59e0b}
+dialog.aviso-lido::backdrop{background:rgba(15,18,34,.6);backdrop-filter:blur(3px)}
+dialog.aviso-lido h2{margin:0 0 14px;font-size:1.5rem}
+.aviso-lido .al-item{display:flex;gap:14px;align-items:flex-start;background:rgba(245,158,11,.1);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.aviso-lido .al-ic{font-size:2rem;line-height:1}.aviso-lido .al-item p{margin:4px 0 0;font-size:1.05rem;line-height:1.45}.aviso-lido .al-item b{font-size:1.1rem}
+.aviso-lido .al-ok{width:100%;margin-top:8px;font-size:1.15rem}

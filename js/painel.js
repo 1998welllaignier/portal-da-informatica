@@ -791,7 +791,8 @@
      a roleta, o placar e as tarefas desta turma; amanhã volta sozinho para a turma dele. Usa o mesmo caminho do 🎟️ Só hoje da ficha
      (config/liberar_<turma dele>.outra + alunos/<id>.outraTurma/outraSoHoje). A visita fica anotada na aula desta turma
      (prof/diario/turmas/<esta turma>/aulas/<dia>.visitantes) e aparece na ✅ Chamada. Tirar da aula: o botão 🚪.
-     Presença no diário da turma dele: NÃO marca sozinho (num dia sem aula daquela turma, o diário daria falta para os outros).
+     Presença no diário da turma dele: o dia da visita NÃO vira dia de aula dele (daria falta para os outros); desde 25/12/2026 (decisão do professor)
+     a visita repõe a última aula dele que ficou sem presença: presença e visto lá, anotados com 🎟️ (telaDiario › VIS).
      Controle: config/geral.visitante = { liga } (⭐ padrão: ligado) — no ⚙️ do bloco 🚪 Fora da aula (e na própria janela).
      ============================================================ */
   let VIS_CACHE = null;
@@ -818,14 +819,14 @@
       lista.onclick = async ev => { const b = ev.target.closest("[data-vis]"); if (!b || b.disabled) return; const a = VIS_CACHE.v.find(x => x.id === b.dataset.vis); if (!a) return;
         if (a.turma === "AG") { await P.aviso("Este aluno é dos 🎒 Agregados: use o botão 🎒 Incluir agregado, na aba 🎤 Aula."); return; }
         const tA = todasTurmas().find(y => y.id === a.turma), mesma = tA && tA.serie && t.serie && tA.serie.id === t.serie.id;
-        if (!await P.confirmar(`Pôr ${a.nome} (${nomeTurma(a.turma)}) na aula do ${nomeTurma(t.id)}, só hoje?\n\n${mesma ? "É da mesma série: as tarefas que ele fizer contam na turma dele (é a mesma apostila)." : "É de outra série: ele faz as tarefas desta aula como participação; elas não entram nas notas da turma dele."}\n\nA visita fica anotada na ✅ Chamada desta aula e na ficha dele. A chamada da turma dele não muda.`, "🎟️ Pôr na aula")) return;
+        if (!await P.confirmar(`Pôr ${a.nome} (${nomeTurma(a.turma)}) na aula do ${nomeTurma(t.id)}, só hoje?\n\nEle faz as tarefas desta aula${mesma ? "" : " (mesmo sendo de outra série)"} e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu (fica anotado com 🎟️ no diário dele).\n\nA visita também fica anotada na ✅ Chamada desta aula e na ficha dele.`, "🎟️ Pôr na aula")) return;
         try { const hj = P.nuvem.hoje();
           await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: t.id } }, { merge: true });
           // 📝 decisão do professor (04/12/2026): a visita vira só uma ANOTAÇÃO na ficha dele (alunos/<id>.visitas), sem mexer na chamada da turma dele
           await db().collection("alunos").doc(a.id).update({ outraTurma: t.id, outraSoHoje: hj, ["visitas." + hj]: { turma: t.id, em: Date.now() } });
           await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hj).set({ data: hj, visitantes: { [a.id]: { turma: a.turma, nome: a.nome.split(" ").slice(0, 2).join(" "), em: Date.now() } } }, { merge: true }).catch(() => {});
           a.outraTurma = t.id; a.outraSoHoje = hj; feito = true; dlg.close();
-          await P.aviso(`Pronto! ${a.nome} está na aula do ${nomeTurma(t.id)} hoje.\n\nNo computador dele: entre com o código dele (pode escolher a turma ${nomeTurma(t.id)} ou a dele). Se ele já estiver no portal, a aula aparece em até 1 minuto (ou aperte F5).\nAmanhã ele volta sozinho para a turma dele.`);
+          await P.aviso(`Pronto! ${a.nome} está na aula do ${nomeTurma(t.id)} hoje.\n\nNo computador dele: entre com o código dele${mesma ? ` (pode escolher a turma ${nomeTurma(t.id)} ou a dele)` : `, escolhendo a turma dele (${nomeTurma(a.turma)})`}. Se ele já estiver no portal, a aula aparece em até 1 minuto (ou aperte F5).\nAmanhã ele volta sozinho para a turma dele.`);
         } catch (e) { P.aviso("Não deu para pôr na aula: " + (e.message || e)); } };
       return pronto;
     }
@@ -834,7 +835,7 @@
   const AJUDA = {
     aula: ["Use durante a aula, projetando ou no seu computador.", [
       "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. <b>🎡 Duas roletas</b>: a de dentro da leitura sorteia quem lê; a das 🧰 Ferramentas serve para qualquer coisa (“O escolhido foi…”, em todas as telas), com a sua própria lista de quem já saiu. Com a Aula ao vivo aberta, toque em ⬇ Ir ao painel e use a 🎡 das Ferramentas. Os botões repetidos (🎬 📖 na Sala de espera, 🏆 🏁 no 🔴 Ao vivo, 🎡 no placar, 🔗 Vídeo do YouTube nas Ferramentas) também voltam no ⚙️. <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
-      "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. Mesma série: as tarefas contam na turma dele; outra série: valem como participação. A presença no diário da turma dele não muda. Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
+      "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. As tarefas que ele fizer (de qualquer série) valem presença e visto na turma dele, no lugar da última aula que ele perdeu (🎟️ no diário dele). Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento = o aluno foi retirado da sala: a tela dele também para, e fica anotado no diário (na chamada) e na ficha dele (“⚠️ Retirado da sala por comportamento”, com data e hora); 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão, perguntar ou não o motivo e o que o ⚠️ comportamento faz (padrão: tela parada + anotação; desligado, só travam as tarefas).",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 🔑 tarefas abertas ou fechadas · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎮 Servidor · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
@@ -1117,6 +1118,16 @@
     const falta = 15000 - (Date.now() - (ls().em || 0));
     if (falta <= 0) return vai(); reiT[t.id] = setTimeout(vai, falta);
   }
+  /* 🏁 25/12/2026 (varredura do dia a dia): finalizar também tira do ar o que estava na tela de todos (vídeo, leitura, YouTube, quadro, minha tela),
+     mesmo se foi aberto em outro computador. Antes, o vídeo ou o espelho continuavam na tela dos alunos por cima do pódio. */
+  async function limparTelaoAoFinalizar(tid) {
+    try { const ab = P.palco && P.palco.aberto(); if (ab) await ab.fechar(true); } catch (e) {}
+    try { const PR = P.sala && P.sala._PR, pt = PR && PR.t && (PR.t.id || PR.t);
+      if (pt === tid) { if (P.lousa && P.lousa.estado && P.lousa.estado().modo === "quadro") P.lousa.fechar(); else await P.sala.parar(); } } catch (e) {}
+    try { const [ps, ss] = await Promise.all(["palco_", "sala_"].map(k => db().collection("config").doc(k + tid).get().then(x => x.exists ? x.data() : null).catch(() => null)));
+      if (ps && ps.momento && ps.momento !== "espera") await db().collection("config").doc("palco_" + tid).set({ momento: "espera", vinheta: null }, { merge: true });
+      if (ss && ss.modo) await db().collection("config").doc("sala_" + tid).set({ modo: null, dia: N.hoje(), sessao: null }); } catch (e) { console.warn("finalizar: telão", e); }
+  }
   async function finalizarAula(t, alunos, prog, mid) {
     _ini[t.id] = null;
     if (!await aulaIniciadaHoje(t.id)) throw new Error("a aula desta turma não foi iniciada hoje. Nada foi registrado (toque em ▶️ Iniciar aula antes)");
@@ -1137,6 +1148,7 @@
     if (t.aula && t.aula.ini) { const d = new Date(), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M + durT(t) + P.ajustes.v("tol"), 0, 0); ate = Math.max(ate, d.getTime()); }
     await db().collection("config").doc("liberar_" + t.id).set({ fechadaAte: ate, ate: 0 }, { merge: true });
     try { await db().collection("config").doc("hoje_" + t.id).set({ iniciadaDia: "", finalizadaEm: Date.now() }, { merge: true }); } catch (e) {}
+    await limparTelaoAoFinalizar(t.id);
     setTimeout(() => lembrarFamilias({ turma: t.id }).catch(e => console.warn("lembrete família", e)), 1500);   // 🎬 18/11/2026
     return rk;
   }
@@ -2498,11 +2510,13 @@
           if (x === "hoje1") {   // 🎟️ visita de um dia (02/12/2026); 04/12/2026 (P1): qualquer turma e série, igual ao 🎟️ da Sala de espera
             const opc = todasTurmas().filter(y => y.id !== a.turma && !y.livre);
             const sugT = (() => { try { const m = /#\/painel\/(?:aula|turmas)\/([^/?]+)/.exec(location.hash); return m && opc.some(y => y.id === m[1]) ? m[1] : ""; } catch (e) { return ""; } })();
-            const r = await P.perguntar(`${a.nome} vai assistir SÓ HOJE à aula de qual turma? (vídeo ao vivo, sala de espera e tarefas dessa aula; amanhã volta sozinho para a turma dele, e a presença e as notas continuam na turma dele)\nDigite o código: ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}`, sugT);
+            const r = await P.perguntar(`${a.nome} vai assistir SÓ HOJE à aula de qual turma? (vídeo ao vivo, sala de espera e tarefas dessa aula; amanhã volta sozinho para a turma dele; as tarefas valem presença e visto na turma dele, no lugar da última aula que ele perdeu)\nDigite o código: ${opc.map(y => y.id + " (" + rotuloTurma(y.id) + ")").join(", ")}`, sugT);
             if (r === null || !r.trim()) return; const nt = opc.find(y => y.id.toLowerCase() === r.trim().toLowerCase());
             if (!nt) { await P.aviso("Turma não encontrada."); return; }
             await db().collection("config").doc("liberar_" + a.turma).set({ outra: { [a.id]: nt.id } }, { merge: true });
-            await db().collection("alunos").doc(a.id).update({ outraTurma: nt.id, outraSoHoje: P.nuvem.hoje() });
+            const hj1 = P.nuvem.hoje();   // 🎟️ 25/12/2026: anota a visita como o botão da Sala de espera (vale presença e visto na turma dele, no lugar da aula que perdeu)
+            await db().collection("alunos").doc(a.id).update({ outraTurma: nt.id, outraSoHoje: hj1, ["visitas." + hj1]: { turma: nt.id, em: Date.now() } });
+            await db().collection(DIARIO + "/" + nt.id + "/aulas").doc(hj1).set({ data: hj1, visitantes: { [a.id]: { turma: a.turma, nome: a.nome.split(" ").slice(0, 2).join(" "), em: Date.now() } } }, { merge: true }).catch(() => {});
             await P.aviso(`Pronto! Hoje ${a.nome} assiste à aula do ${nomeTurma(nt.id)}. No computador dele, aperte F5 (ou entre com o código). Amanhã ele volta sozinho para a turma dele.`);
           }
           if (x === "outra") {
@@ -3548,13 +3562,27 @@
     }
     // ⚡ automático do portal
     const ehDiaDeAula = d => P.noPeriodo(d) && (!!aulas[d] || cron.some(c => c.data === d) || new Date(d + "T12:00:00").getDay() === diaDaAula(t, d));   // 🗓️ o horário que valia naquele dia
-    const AUTO = {}; const ad = d => AUTO[d] = AUTO[d] || { p: {}, c: {}, x: {} };
+    const AUTO = {}; const ad = d => AUTO[d] = AUTO[d] || { p: {}, c: {}, x: {}, v: {} };
+    /* 🎟️ VISITA VALE A AULA QUE ELE PERDEU (25/12/2026, decisão do professor): o aluno que assistiu a aula de OUTRA turma (de qualquer série)
+       faz a tarefa daquela aula, e isso vale presença e visto na turma dele, no lugar da última aula dele que ficou sem presença
+       (até 21 dias antes da visita). Fica anotado (🎟️ na chamada e na frequência). Se o dia da visita já é dia de aula da turma dele, nada muda. */
+    const presentes = {}; prog.forEach(p => { if (p.mid === "rc") return; Object.keys(p.dias || {}).filter(ehDiaDeAula).forEach(d => { (presentes[p.alunoId] = presentes[p.alunoId] || new Set()).add(d); }); });
+    const VIS = {};   // VIS[aluno][dia da visita] = { d: dia da aula dele que a visita repõe, turma: turma visitada }
+    alunos.forEach(a => Object.entries(a.visitas || {}).forEach(([v, x]) => {
+      if (!x || !x.turma || x.turma === t.id || v > hoje || ehDiaDeAula(v)) return;
+      const ja = new Set(Object.values(VIS[a.id] || {}).map(y => y.d)), base = new Date(v + "T12:00:00");
+      for (let k = 1; k <= 21; k++) { const dt = new Date(base); dt.setDate(base.getDate() - k); const d = dt.toLocaleDateString("sv-SE");
+        if (!ehDiaDeAula(d) || semAula(aulas[d]) || ja.has(d) || (presentes[a.id] && presentes[a.id].has(d))) continue;
+        const man = ((aulas[d] || {}).presencas || {})[a.id]; if (man === "P" || man === "J") continue;
+        (VIS[a.id] = VIS[a.id] || {})[v] = { d, turma: x.turma }; break; } }));
+    const diaVale = (id, d) => (VIS[id] && VIS[id][d] && VIS[id][d].d) || d;
     prog.forEach(p => {
       if (p.mid === "rc") return;   // 📝 a atividade de recuperação não conta presença nem visto
-      const ds = Object.keys(p.dias || {}).filter(ehDiaDeAula).sort(); if (!ds.length) return;
+      const ds = [...new Set(Object.keys(p.dias || {}).map(d => diaVale(p.alunoId, d)))].filter(ehDiaDeAula).sort(); if (!ds.length) return;
       ds.forEach(d => { ad(d).p[p.alunoId] = "P"; });
+      Object.keys(p.dias || {}).forEach(d => { const vv = VIS[p.alunoId] && VIS[p.alunoId][d]; if (vv) ad(vv.d).v[p.alunoId] = { turma: vv.turma, dia: d }; });
       if (!p.mid) return;
-      if (p.basicoOk) { const d = Object.keys(p.basicoOkEm || {}).filter(ehDiaDeAula).sort()[0] || ds[ds.length - 1]; const c = ad(d).c; c[p.alunoId] = Math.min(2, (c[p.alunoId] || 0) + 1); }
+      if (p.basicoOk) { const d = [...new Set(Object.keys(p.basicoOkEm || {}).map(x => diaVale(p.alunoId, x)))].filter(ehDiaDeAula).sort()[0] || ds[ds.length - 1]; const c = ad(d).c; c[p.alunoId] = Math.min(2, (c[p.alunoId] || 0) + 1); }
       let n = 0;
       if ((p.desafio || [0, 0])[1] && p.desafio[0] === p.desafio[1]) n++;
       if ((p.turbo || [0, 0])[1] && p.turbo[0] === p.turbo[1]) n++;
@@ -3569,11 +3597,12 @@
     const midDoDia = d => { const a = aulas[d]; return (a && a.missaoHoje && a.missaoHoje.mid) || midDoTexto(encontroDe(d)); };
     // aula de missão = teve 📌 missão do dia (M1…M4 ou 🔁 Revisão) ou o encontro é Missão / Revisão / Projeto final
     const ehAulaMissao = d => !!midDoDia(d) || /^(Missão|Projeto final|Revis)/.test(encontroDe(d));
-    const fezMissao = {}; prog.forEach(p => { if (p.mid && p.mid !== "rc" && p.basicoOk) (fezMissao[p.alunoId] = fezMissao[p.alunoId] || new Set()).add(p.mid); });
+    const aidsSerie = new Set(cat().apostilas.filter(x => x.serie === t.serie.id).map(x => x.id));   // 🎟️ 25/12/2026: a M3 de outra série (visita) não repõe a M3 desta
+    const fezMissao = {}; prog.forEach(p => { if (p.mid && p.mid !== "rc" && p.basicoOk && (!p.aid || aidsSerie.has(p.aid) || cat().apostilas.some(x => x.id === p.aid && aidsSerie.has(x.base)))) (fezMissao[p.alunoId] = fezMissao[p.alunoId] || new Set()).add(p.mid); });
     const repos = (d, id) => { const m = midDoDia(d); return !!(m && fezMissao[id] && fezMissao[id].has(m)); };
     const pres = (d, id) => { const a = aulas[d]; if (semAula(a)) return { v: null };
       if (temManual(a, "presencas", id)) return a.presencas[id] === "F" && repos(d, id) ? { v: "J", auto: true, repos: true } : { v: a.presencas[id], auto: false };
-      if (auto && AUTO[d] && AUTO[d].p[id]) return { v: "P", auto: true };
+      if (auto && AUTO[d] && AUTO[d].p[id]) return AUTO[d].v[id] ? { v: "P", auto: true, vis: AUTO[d].v[id] } : { v: "P", auto: true };
       return temChamada(d) ? (emCasa.has(id) ? { v: "J", auto: true } : repos(d, id) ? { v: "J", auto: true, repos: true } : { v: "F", auto: true, falta: true }) : { v: null }; };
     const temChamada = d => ocorrDe(aulas[d]) ? ocorrDe(aulas[d]).tipo === "ninguem" : Object.values((aulas[d] || {}).presencas || {}).some(v => v) || (auto && AUTO[d] && Object.keys(AUTO[d].p).length > 0);
     const carimbo = (d, id) => { const a = aulas[d]; if (temManual(a, "carimbos", id)) return { v: nBas(a.carimbos[id]), auto: false };
@@ -3668,7 +3697,7 @@
         ${(() => { const vs = Object.values((aulas[dia] || {}).visitantes || {}).filter(v => v && v.nome); return vs.length ? `<p class="pp-visitas-dia">🎟️ Visitantes nesta aula: ${vs.map(v => `<b>${esc(v.nome)}</b> (${esc(nomeTurma(v.turma))})`).join(", ")}</p>` : ""; })()}
         <ul class="pp-cham">${alunos.map((a, i) => { const p = pres(dia, a.id), c = carimbo(dia, a.id), x = extra(dia, a.id), pa = parcial(dia, a.id) && !c.v, fr = freq(a.id);
           const sd = ((aulas[dia] || {}).saidas || {})[a.id];   // 🚪 tirado da aula pelo painel (03/12/2026)
-          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
+          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${p.vis ? `<br><small class="pp-vis-rep">🎟️ repôs na aula do ${esc(nomeTurma(p.vis.turma))} em ${dataBR(p.vis.dia).slice(0, 5)}</small>` : ""}${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
             <span class="seg">${["P", "F", "J"].map(v => `<button type="button" data-pres="${a.id}" data-v="${v}" aria-pressed="${p.v === v}" class="${p.v === v && p.auto ? "auto" : ""}" title="${{ P: "Presente", F: "Falta", J: "Falta justificada" }[v]}">${p.v === v && p.auto && v === "P" ? "⚡P" : v}</button>`).join("")}</span>
             <button type="button" class="stamp ${c.auto ? "auto" : ""} ${pa ? "part" : ""}" data-car="${a.id}" aria-pressed="${c.v > 0 || pa}">${c.v === 2 ? "✓✓ Básico ×2" : c.v ? (c.auto ? "⚡ " : "✓ ") + "Básico" : pa ? "◐ Parcial" : "Básico"}</button>
             <button type="button" class="stamp x ${x.auto ? "auto" : ""}" data-ext="${a.id}" aria-pressed="${x.v > 0}">${x.v ? (x.auto ? "⚡" : "") + "★".repeat(x.v) : "☆"} Desafio/Turbo</button></li>`; }).join("")}</ul>
@@ -3682,7 +3711,7 @@
       if (!ds.length) return `<div class="painel"><p>Ainda não há chamada nesta turma.</p></div>`;
       const ab = e => (e || "").replace(/ –.*/, "").replace("Missão ", "M").replace("Projeto final", "PF").replace("Avaliação", "Aval.");
       return `<div class="painel"><div class="tabela-wrap"><table class="pp-freq"><thead><tr><th>Aluno</th>${ds.map(d => `<th title="${esc(encCompleto(d))}">${dataBR(d).slice(0, 5)}<br><small>${ocorrDe(aulas[d]) ? "🚫 ninguém veio" : esc(ab(encCompleto(d)))}</small>${ocorrDe(aulas[d]) || !/ [–-] /.test(encCompleto(d)) ? "" : `<br><span class="pp-th-t">${esc(encCompleto(d).replace(/^[^–-]*[–-]\s*/, ""))}</span>`}${ocorrDe(aulas[d]) ? "" : (n => `<br><small class="pp-vieram">👥 ${n} ${n === 1 ? "veio" : "vieram"}</small>`)(alunos.filter(a => pres(d, a.id).v === "P").length)}</th>`).join("")}<th>Frequência</th></tr></thead>
-        <tbody>${alunos.map(a => { const fr = freq(a.id); return `<tr><td>${nomeA(a)}</td>${ds.map(d => { const p = pres(d, a.id), c = carimbo(d, a.id).v; return `<td><span class="m ${p.v || "x"} ${c ? "c" : ""} ${p.falta ? "au" : ""}" ${p.repos ? 'title="🔁 Faltou, mas repôs a missão depois (conta como falta justificada)"' : ""}>${p.v || "·"}${p.repos ? "🔁" : ""}</span></td>`; }).join("")}<td class="${fr.pct != null && fr.pct < 75 ? "baixa" : ""}"><strong>${fr.pct == null ? "–" : fr.pct + "%"}</strong></td></tr>`; }).join("")}</tbody></table></div>
+        <tbody>${alunos.map(a => { const fr = freq(a.id); return `<tr><td>${nomeA(a)}</td>${ds.map(d => { const p = pres(d, a.id), c = carimbo(d, a.id).v; return `<td><span class="m ${p.v || "x"} ${c ? "c" : ""} ${p.falta ? "au" : ""}" ${p.repos ? 'title="🔁 Faltou, mas repôs a missão depois (conta como falta justificada)"' : p.vis ? `title="🎟️ Faltou, mas assistiu a aula do ${esc(nomeTurma(p.vis.turma))} em ${dataBR(p.vis.dia).slice(0, 5)}: vale presença e visto aqui"` : ""}>${p.v || "·"}${p.repos ? "🔁" : p.vis ? "🎟️" : ""}</span></td>`; }).join("")}<td class="${fr.pct != null && fr.pct < 75 ? "baixa" : ""}"><strong>${fr.pct == null ? "–" : fr.pct + "%"}</strong></td></tr>`; }).join("")}</tbody></table></div>
         ${(lg => lg.length ? `<p class="pp-leg-m">${lg.map(e => `<span><b>${esc(ab(e))}</b> = ${esc(e.replace(/^[^–]*–\s*/, ""))}</span>`).join("")}</p>` : "")([...new Set(ds.map(d => encCompleto(d)).filter(e => / – /.test(e)))])}
         <p class="ajuda">P presente · F falta · J justificada · J🔁 repôs a missão depois · contorno = com visto do Básico. Frequência = presenças e justificadas ÷ aulas com chamada (abaixo de 75% fica em vermelho). É só informativa: não entra na nota.</p></div>`;
     }
@@ -4476,6 +4505,22 @@
     if (S.aberta && S.dia !== hj) { await limpar(S.lugares); S = { aberta: false }; await refCfg.set(S).catch(() => {}); }   // aberta ontem e esquecida
     pintar();
   }
+  /* 📣 NOVIDADES PARA O PROFESSOR (25/12/2026, regra: tudo o que o portal passa a fazer sozinho tem aviso lido e confirmado, para ele e para o aluno).
+     Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
+     Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
+  const NOVIDADES = [
+    { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
+    { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No diário dele aparece 🎟️. O aluno recebe um aviso explicando." },
+    { id: "nov-20261225-avatar", ic: "⏰", titulo: "Avatar mais curto para quem chega atrasado", texto: "Quem entra com a aula já começada tem 1 minuto e meio para o avatar (e não 4). O aluno recebe um aviso dizendo isso." },
+    { id: "nov-20261225-finalizar", ic: "🏁", titulo: "Finalizar limpa a tela de todos", texto: "Ao finalizar a aula, o que estiver na tela de todos (vídeo, leitura, YouTube, quadro, minha tela) sai do ar, mesmo se foi aberto em outro computador." },
+    { id: "nov-20261225-30s", ic: "🚪", titulo: "Tirar da aula chega em até 30 segundos", texto: "Para gastar menos leituras do Firebase, o computador do aluno confere a cada 30 segundos (antes, 15) se foi tirado da aula, se mudou de turma e, nos 🎒 Agregados, qual é a aula." }
+  ];
+  async function novidadesProf() {
+    for (let i = 0; i < 60 && document.querySelector("dialog[open]"); i++) await new Promise(r => setTimeout(r, 1000));   // espera as janelas do início
+    const ref = db().collection("prof").doc("avisosLidos"), lidos = await ref.get().then(x => (x.exists && x.data().lidos) || {}).catch(() => ({}));
+    const falta = NOVIDADES.filter(n => !lidos[n.id]); if (!falta.length) return;
+    await P.avisoLido(falta, { quem: "prof", registrar: (ids, ag) => { const o = {}; ids.forEach(i => { o[i] = ag; }); return ref.set({ lidos: o }, { merge: true }); } });
+  }
   async function telaAvisos(u) {
     const el = tela(topo(u, "config") + subConfig("avisos") + `<div class="painel" id="av-box"><p class="ajuda">Carregando…</p></div>`);
     ligarSair(el);
@@ -4760,6 +4805,7 @@
       if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(() => perguntarInicio(u).finally(() => mostrarAvisos().finally(() => perguntarPendentes())), 900); }
       else setTimeout(() => { perguntarInicio(u); mostrarAvisos({ contar: true }).catch(() => {}); }, 900);
       setTimeout(() => ouvirCasa(), 3000);
+      setTimeout(() => novidadesProf().catch(e => console.warn("novidades", e)), 2500);   // 📣 o que mudou no portal (lido e confirmado)
       setTimeout(() => copiaAutomatica(u).catch(e => console.warn("cópia automática", e)), 1500);   // 🤖 💾 cópia semanal no Drive
       setTimeout(() => vigiarFamilias(), 6000);   // 🎬 lembrete da família no fim da aula (18/11/2026)
       try {
