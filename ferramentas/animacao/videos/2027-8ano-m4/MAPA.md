@@ -33,3 +33,11 @@ Nenhum bloco do editor nesta missão (o Básico é no portal: "adivinhe o númer
 **O que eu não tenho certeza (para o professor):**
 1. A Torre do Eco e as fichas são inventadas; todos os números da lista e da tabela são os da apostila.
 2. A apostila fala em "maior/menor"; na torre, a voz usa "mais alto/mais baixo" e, na lista (cenas 7 a 9), volta a "maior/menor", como no algoritmo.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos:** o presente (prêmio), a ficha de elevador, o livro, o celular com lista e o servidor. Torre, personagens, letras e cenário seguem em 2D.
+- **Vinheta:** O Fundo do Mar (rodízio, 8º M4).
+- **Júri independente:** 15 pontos, todos consertados. Os principais: na revanche (13), as respostas da torre ficam na tela o tempo de ler; na fila roxa (6), o item do meio também sai, como manda a regra; na regra de ouro (10), os dez andares são os mesmos antes e depois de embaralhar.
+- **Cena 8:** acendem as **posições** 1 e 8 (não as cartas 3 e 52), porque a conta soma posições.
+- **Tabela (11):** 8, 100 e 1.000 quadradinhos exatos; o milhão é só uma trama correndo.
+- **Final animado (4,4 s):** as torres apagam e acendem em onda, o presente cai no meio e abre com “É PELO MEIO!”.
