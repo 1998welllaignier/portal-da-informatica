@@ -357,3 +357,22 @@ Depois do vídeo, abra a Missão 7 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 23 · 23-7o-ano-M8-O-placar-do-quiz.mp4
+TÍTULO: 7º ano · 1º bim. 2027 · Missão 8: O placar do quiz | Prof. Welington Laignier
+DESCRIÇÃO:
+A Duda criou um quiz para a turma, mas corrigir tudo na mão não acaba nunca. Na Estação do Placar, dois trens, o gabarito e as respostas, vão mostrar como um programa confere e conta os pontos sozinho.
+
+Neste vídeo:
+• duas listas do mesmo tamanho: gabarito e respostas
+• comparar posição por posição
+• o contador e o bloco alterar por 1
+• a variável i: a posição que estamos conferindo
+• repita 4 vezes, com o se dentro
+• o erro de esquecer o alterar i por 1
+• onde eu uso isso: jogo de perguntas, a prova do portal e o contador de passos
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 1º bimestre 2027
