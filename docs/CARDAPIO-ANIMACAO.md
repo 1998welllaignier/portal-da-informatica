@@ -46,11 +46,11 @@ Leia a fala da cena e procure os **sinais**. Uma cena tem **um tipo principal** 
 | T2 | **Problema / mistério / gancho** | "X fez…, e aconteceu…", "mas por quê?", "o que aconteceu?" | **Personagem atuando** num cenário real (sala, casa, rua), câmera fecha no rosto na reação | `pose` + `personagem` |
 | T3 | **Entrar / mergulhar / mudar de escala** | "vamos entrar", "lá dentro", "por dentro", "dentro do cabo" | **Mergulho**: a câmera entra no objeto (tela, cabo, peça) e sai no outro mundo, com clarão ou túnel | `camAt` (zoom "in") + `clarao` |
 | T4 | **Lugar, sistema, caminho entre partes** | "parece uma cidade", "cada parte tem um trabalho", "vai de… até…", "passa por", rede, hardware, internet | **Isométrico 2.5D** (cidadezinha, ilha, maquete), com a informação viajando pelas trilhas | `isometrico.js` |
-| T5 | **Conceito com nome, etapas, classificação, lista de exemplos, comparação** | "são três etapas", "X, Y e Z são…", "existem dois tipos", "a diferença é" | **Adesivo explicativo**: cartões com borda branca colando na tela grande, câmera passeando | `adesivo`, `cartaoAdesivo`, `telaGrandeFundo` |
+| T5 | **Conceito com nome, etapas, classificação, lista de exemplos, comparação** | "são três etapas", "X, Y e Z são…", "existem dois tipos", "a diferença é" | **Adesivo explicativo**: cartões com borda branca colando na tela grande, câmera passeando | `adesivo`, `cartaoAdesivo`, `telaGrandeFundo`; com **objetos** (aparelhos, peças, instrumentos), use o 🧊 **3D no nosso estilo** (`peca3d`, ficha 4.8) |
 | T6 | **Termo em inglês** | palavra que nasceu em inglês (*touchscreen*, *software*, *download*) | **Placa do termo** (regra 🇺🇸): termo em inglês grande → tradução (só se fizer sentido) → explicação | `termoIngles` |
 | T7 | **Como fazer no computador** (atalho, clique, menu, programa) | "aperte", "clique", "abra", "Ctrl + …" | **Tela viva**: janela do Windows redesenhada em código (nítida em qualquer zoom), cursor = o aluno, teclas grandes acendendo | *a construir* (ref.: `lemo-opuscar/styles/living-screencast`) |
 | T8 | **Processo em sequência** (algo que se transforma em etapas) | "primeiro… depois… no fim", "o arquivo vira…" | **Linha de montagem**: corte de uma fábrica, a "carga" anda numa só direção, cada sala é uma etapa | *a construir* (ref.: `styles/assembly-line-diagram`) |
-| T9 | **Peça por dentro** (hardware) | "dentro do gabinete", "as partes do…" | **Vista explodida 2D**: as camadas se separam num eixo, com setas e nomes | *a construir* (ref.: `styles/teardown`, `hardcore-info`) |
+| T9 | **Peça por dentro** (hardware) | "dentro do gabinete", "as partes do…" | **Vista explodida 2D**: as camadas se separam num eixo, com setas e nomes | *a construir* (ref.: `styles/teardown`, `hardcore-info`); as peças podem ser 🧊 **3D no nosso estilo** (`peca3d`, ficha 4.8) |
 | T10 | **Rede, rotas, muitos lugares ligados** | internet, roteador, "o pacote viaja", Wi-Fi | **Mapa de metrô** ou **placa de circuito** (a informação é luz correndo nas linhas) | *a construir* (ref.: `styles/transit-map`, `circuit-board`) |
 | T11 | **Número, tamanho, quantidade** | "mil vezes", "quanto cabe", "megabyte, gigabyte" | **Objetos contáveis** que se empilham em escala (cada bloquinho = 1 unidade) | *a construir* (ref.: `styles/data-physical`, `dataviz`) |
 | T12 | **Alerta, regra de ouro, segurança** | "cuidado", "nunca", "regra de ouro", "perdeu" | **Personagem atuando** (susto → solução) + **placa da regra** em adesivo + som de alerta | `pose`, `adesivo`, `marca` |
@@ -120,7 +120,7 @@ O mapa ganha uma coluna mental: "que termo aparece aqui e onde ele é explicado?
 Primeiro uso de qualquer um deles → peça nova na biblioteca + amostra de 20–30 s para o professor aprovar.
 
 ### 4.7 Fora do cardápio (não usar)
-- **3D de verdade** (o professor descartou o 3D em 09/11/2026); **Pixel Grande** como padrão (o zoom ficou grande demais e a letra difícil de ler de longe).
+- **3D fora do estilo**: cenário inteiro em 3D, 3D realista (luz e brilho de verdade) e 3D só de enfeite. O 3D **no nosso estilo** está liberado só para objetos (ficha 4.8, decisão do professor de 25/12/2026, no lugar da de 09/11/2026). **Pixel Grande** como padrão (o zoom ficou grande demais e a letra difícil de ler de longe).
 - Qualquer personagem, desenho, logotipo ou marca dos repositórios (o Clawd, mascotes, demos): só a **técnica**.
 - Estilos "de época" sem função pedagógica (filme mudo, VHS, cinema soviético…), a não ser como uma citação rápida e com motivo.
 
@@ -128,6 +128,15 @@ Primeiro uso de qualquer um deles → peça nova na biblioteca + amostra de 20�
 
 ## 5. Regras de direção (valem para todo estilo)
 Tiradas do `DIRECTOR.md` do lemo-opuscar, do `ANIMATION_GUIDE.md` do ClaudeAnimationBase e da régua de avaliação do mg-styles-15, ajustadas às regras do professor.
+
+
+### 4.8 🧊 3D no nosso estilo (pronto: `pecas3d.js`; decisão do professor, 25/12/2026, no lugar da de 09/11/2026)
+- **Quando:** só em cena com **objeto para mostrar**: T5 com lista de objetos, T9 (peça por dentro), instrumentos e aparelhos. O resto do vídeo continua em 2D.
+- **Como:** o objeto é modelado em 3D e gravado **uma vez só**, em várias posições, com contorno azul-escuro, cor chapada e borda branca de adesivo. Na cena ele é uma figura comum: `peca3d("teclado", Math.sin(t * 1.5) * 24, x, y, escala)` (girar = trocar de figura) e `sombra3d(x, y, w, k)` se estiver num chão.
+- **Peças prontas (14):** guitarra, bateria, sintetizador, mao, teclado, mouse, monitor, processador, cabo, pendrive e as letras hardA, wareA, hardB, wareB. No `index.html`, depois do `nucleo.js` e antes do `cenas.js`, carregar o `pecas3d.js` e **só** as peças usadas.
+- **Cuidados:** nunca deixar a peça parada (um balanço com `Math.sin(t * 1.5)` basta); limites do giro: 28° nos objetos de informática, 24° na guitarra, 14° nas letras, 8° na bateria e no sintetizador. Peça nova: `ferramentas/animacao/pecas3d/gerador/` (só desenhos nossos, nenhuma marca).
+- **Continua fora:** cenário inteiro em 3D, 3D realista com luz e brilho, e 3D só de enfeite.
+- **Exemplo:** `ferramentas/animacao/videos/2027-6ano-m3-3d/` (cena 3, "Hardware"; testado em 25/12: congelamento 0, pico −1,5). Não substitui o 6º M3 atual.
 
 ### 5.1 Leitura (o aluno vê uma vez só, na velocidade normal)
 - **Uma leitura de cada vez.** Antes de cada coisa importante, leve o olho até ela: a câmera chega, o personagem olha para lá ou a coisa acende primeiro. Nunca duas novidades importantes ao mesmo tempo.

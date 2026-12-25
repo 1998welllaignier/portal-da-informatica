@@ -137,7 +137,7 @@ A legenda do rodapé tem **uma linha só**: o texto da cena é dividido em trech
 ## Custo
 - O primeiro vídeo de cada série gasta um pouco mais (criar cenários novos).
 - Os seguintes reaproveitam bonequinho, balões, etiquetas e selo: custo parecido com o da História de antes.
-- O 3D foi descartado (gasta muito mais e ficou pior que este).
+- 3D: o vídeo inteiro em 3D continua fora (gasta muito mais e ficou pior). Desde 25/12/2026 (decisão do professor), entra o 🧊 **3D no nosso estilo só nos objetos**: peças já gravadas, que custam quase nada a mais na montagem (ver `docs/CARDAPIO-ANIMACAO.md`, ficha 4.8).
 
 ## Peças prontas e cuidados (6º ano · Missão 1 v4, 09/11/2026)
 - `ferramentas/video2d/lib.js`: bonequinho (`boneco`, com `camisa`, `cabelo:"longo"` para meninas), balões, palavras, etiquetas, selo.
@@ -249,7 +249,7 @@ Estas regras valem em toda conversa. A memória do Claude passou a apontar para 
 - Voz: **Chilito (Muse, da Meta), oficial desde 15/12/2026**; antes era Gemini TTS (gemini-2.5-pro-tts, voz Charon), hoje só reserva. As cenas se encaixam na voz, sem esticar nem alterar a voz; música de fundo baixinha em volume fixo; o nome do professor, com a série e as turmas, em destaque em todos os vídeos.
 - Narração um pouco mais animada onde couber, com surpresa e suspense nos momentos certos (direções de emoção entre colchetes, que a voz não lê) (26/11/2026).
 - Crivo da narração, sem deixar passar nada: transcrever e comparar com o texto. Um desvio pequeno e inofensivo é aceito e a legenda se ajusta (desde 27/11/2026). Mudou sentido, termo técnico, número ou nome: gerar de novo. Conferir os segundos e o custo (por segundo de áudio) e fiscalizar o gasto real no Google Cloud a cada lote.
-- Padrão de qualidade ("selo Tabajara", 09/11/2026): historinha problema → solução, câmera que entra nas coisas, profundidade, bonequinho que pisca, aponta e reage, conceito em letras grandes amarelas, etiquetas com seta, balões e o selo do professor. Abertura "digna de um Oscar": título e problema da aula com uma mini cena própria de cada missão, e o nome do professor em destaque. 3D descartado.
+- Padrão de qualidade ("selo Tabajara", 09/11/2026): historinha problema → solução, câmera que entra nas coisas, profundidade, bonequinho que pisca, aponta e reage, conceito em letras grandes amarelas, etiquetas com seta, balões e o selo do professor. Abertura "digna de um Oscar": título e problema da aula com uma mini cena própria de cada missão, e o nome do professor em destaque. 3D: só no nosso estilo e só em objetos (decisão de 25/12/2026, no lugar do "3D descartado" de 09/11/2026; ficha 4.8 do cardápio).
 - Pausa perceptível ao mudar de assunto; a legenda nunca cobre informação da cena; a legenda fica sincronizada com a voz ao milésimo.
 - Duração de até uns 16 min não é problema, desde que prenda a atenção. O vídeo "ultra explicado" é extra, só quando o professor pedir.
 - Nunca simplificar o padrão por conta própria: abaixo do padrão, refaz (mesmo que seja preciso refazer o áudio).
