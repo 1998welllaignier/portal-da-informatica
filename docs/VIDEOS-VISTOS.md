@@ -64,3 +64,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 33 | 9º 1º bim M8 · O mapa da escola em grafo | 3:35 |
 | 34 | 6º 2º bim M1 · Algoritmos: o robô que faz tudo ao pé da letra | 4:31 |
 | 35 | 7º 2º bim M1 · Grafos: a constelação do bairro | 4:33 |
+| 36 | 6º 2º bim M2 · Sequência: o circo dos passos trocados | 4:30 |
