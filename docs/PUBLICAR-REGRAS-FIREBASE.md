@@ -10,4 +10,6 @@ depois de publicadas no console do Firebase. Leva uns 5 minutos.
 5. No console, apague o texto que está lá (Ctrl+A, Delete), cole o novo (Ctrl+V) e clique em **Publicar** (Publish).
 6. Avise o Claude: ele confere se o 📒 Boletim passou a gravar (no painel, 📝 Prova › 📒 Boletim dos alunos › 🔄 Atualizar o Boletim dos alunos).
 
+**26/12/2026:** a regra nova fecha os dados da aula para quem não entrou com código. Para conferir: abrir o painel (as turmas aparecem) e entrar com um código de teste numa janela anônima. Se algo falhar, a versão anterior fica no histórico da mesma aba.
+
 Se aparecer erro vermelho ao publicar, não publique: tire um print e mande para o Claude.
