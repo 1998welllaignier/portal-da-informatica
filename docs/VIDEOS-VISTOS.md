@@ -56,3 +56,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 25 | 8º 1º bim M5 · O método da bolha | 4:06 |
 | 26 | 8º 1º bim M6 · Recursão | 4:29 |
 | 27 | 8º 1º bim M7 · Ordenação por seleção | 3:40 |
+| 28 | 8º 1º bim M8 · Fractais | 4:02 |
