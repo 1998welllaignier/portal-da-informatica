@@ -2542,28 +2542,39 @@
     const lista = cat().apostilas.filter(a => a.trilha).sort((a, b) => (P.doPeriodo(b) ? 1 : 0) - (P.doPeriodo(a) ? 1 : 0));  // as do bimestre em uso primeiro
     await Promise.all(lista.map(a => carregar(a.id).catch(() => null)));
     const base = location.href.split("#")[0];
-    const el = mount(`<section class="tela">
+    /* ✨ 26/12/2026 (folha 7, desenho aprovado): escolhe a série e o bimestre, e só aquelas missões aparecem (antes eram todas numa lista de dezenas de telas) */
+    const bims = a => (((cat().periodos || []).find(x => x.id === a.periodo) || {}).nome || String(a.unidade || a.titulo || "")).replace(" bimestre de ", " bim. "), seriesT = cat().series.filter(x => lista.some(a => a.serie === x.id));
+    let g = {}; try { g = JSON.parse(localStorage.getItem("portal:trilhas") || "{}"); } catch (e) {}
+    let sT = seriesT.some(x => x.id === g.s) ? g.s : (seriesT[0] || {}).id, aT = g.a;
+    const el = mount(`<section class="tela trilhas">
       <nav class="migalhas"><a href="#/">Início</a> › <a href="#/professor">Área do professor</a> › Trilhas Passo a Passo</nav>
-      <h1>👣 Trilhas Passo a Passo</h1>
-      <p class="lead">As mesmas missões da turma, com letra grande, um passo por vez, quase tudo por clique e o botão 🔊 Ouvir.</p>
-      <div class="painel"><h2>Como usar</h2><ol>
+      <div class="tl-hero"><div class="gr"><h1>👣 Trilhas Passo a Passo</h1><p>As mesmas missões da turma, com letra grande, um passo por vez, quase tudo por clique e o botão 🔊 Ouvir.</p></div></div>
+      <details class="painel tri-como"><summary><b>❓ Como usar</b></summary><ol>
         <li>Na missão do dia, clique em <strong>📋 Copiar link</strong>.</li>
         <li>No Veyon, selecione <strong>só o computador do aluno</strong> e use “Abrir site” com o link copiado.</li>
         <li>O aluno digita o nome, escolhe a turma e cai direto na missão. Na tela, ela tem o mesmo título da missão da turma.</li></ol>
-        <p class="ajuda">As Trilhas não aparecem na lista dos alunos. Esta página fica só aqui, na Área do professor. Dica: salve esta página nos favoritos do seu computador.</p></div>
-      ${lista.length ? lista.map(a => { const C = P.conteudo[a.id]; const se = serie(a.serie); return `<div class="painel trilha-box" style="--cor:${se.cor}">
-        <h2>${esc(se.nome)} · ${esc(a.unidade)}</h2><p class="ajuda">${esc(a.titulo)}</p>
-        <ul class="trilha-missoes">${C ? C.missoes.map(m => `<li><span class="tm-tit">${esc(m.icone)} ${esc(m.titulo)}</span>
-          <span class="row-btns"><button type="button" class="btn" data-link="${esc(base + "#/abrir/" + a.id + "/" + m.id)}">📋 Copiar link</button>
-          <a class="btn btn-sec" href="#/abrir/${a.id}/${m.id}">Testar aqui</a></span></li>`).join("") : "<li>Não foi possível carregar esta trilha.</li>"}</ul>
-        <p><a href="#/imprimir/${a.id}">🖨️ Versão para imprimir</a></p></div>`; }).join("") : `<p class="painel">Ainda não há Trilhas Passo a Passo.</p>`}
-    </section>`);
-    el.querySelectorAll("[data-link]").forEach(b => b.onclick = () => {
+        <p class="ajuda">As Trilhas não aparecem na lista dos alunos. Esta página fica só aqui, na Área do professor. Dica: salve esta página nos favoritos do seu computador.</p></details>
+      <div id="tri-corpo"></div></section>`);
+    const corpoT = el.querySelector("#tri-corpo");
+    const pintarT = () => {
+      if (!lista.length) { corpoT.innerHTML = `<p class="painel">Ainda não há Trilhas Passo a Passo.</p>`; return; }
+      const doS = lista.filter(a => a.serie === sT), a = doS.find(x => x.id === aT) || doS[0], C = P.conteudo[a.id];
+      try { localStorage.setItem("portal:trilhas", JSON.stringify({ s: sT, a: a.id })); } catch (e) {}
+      corpoT.innerHTML = `<div class="tl-abas" role="group" aria-label="Série">${seriesT.map(x => `<button type="button" data-s="${esc(x.id)}" class="${x.id === sT ? "a" : ""}" aria-pressed="${x.id === sT}">${esc(x.nome)}</button>`).join("")}</div>
+        <div class="tl-abas bim" role="group" aria-label="Bimestre">${doS.map(x => `<button type="button" data-a="${esc(x.id)}" class="${x === a ? "a" : ""}" aria-pressed="${x === a}">${esc(bims(x))}${P.doPeriodo(x) ? " · em uso" : ""}</button>`).join("")}</div>
+        <div class="tri-missoes">${C ? C.missoes.map(m => `<div class="tri-m"><span aria-hidden="true">${esc(m.icone)}</span><p><b>${esc(m.titulo)}</b><a href="#/abrir/${a.id}/${m.id}">Testar aqui</a></p>
+          <button type="button" class="btn" data-link="${esc(base + "#/abrir/" + a.id + "/" + m.id)}">📋 Copiar link</button></div>`).join("") : "<p>Não foi possível carregar esta trilha.</p>"}</div>
+        <p><a href="#/imprimir/${a.id}">🖨️ Versão para imprimir</a></p>`;
+      corpoT.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { sT = b.dataset.s; aT = null; pintarT(); }); corpoT.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { aT = b.dataset.a; pintarT(); });
+      ligarCopia();
+    };
+    const ligarCopia = () => el.querySelectorAll("[data-link]").forEach(b => b.onclick = () => {
       const v = b.dataset.link;
       const ok = () => toast("Link copiado! Cole no “Abrir site” do Veyon.");
       const plano = () => { const t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) { toast(v); } t.remove(); };
       try { navigator.clipboard.writeText(v).then(ok, plano); } catch (e) { plano(); }
     });
+    pintarT();
   }
 
   function telaSobre() {
@@ -2655,15 +2666,28 @@
     const prazo = pl.prova ? (() => { const x = new Date(pl.prova + "T12:00:00"); x.setDate(x.getDate() - 1); return x.toISOString().slice(0, 10); })() : ultimo;
     const horas = Math.round((P.catalogo.casaMinutos || 120) / 60), vid = P.catalogo.videoCasa;
     const nome = (s.apelidos || [])[0] || (s.nomes || [""])[0].split(" ")[0];
+    /* ✨ 26/12/2026 (folha 5, desenho aprovado): a missão da semana e o botão no alto; cada semana diz se está feita, se é a de agora ou quando abre */
+    const aidC = trilhaDe(pl.aid) || pl.aid || "", hojeC = P.nuvem.hoje(), doDia = livre ? (cd.missaoDia || {})[hojeC] || "" : ""; let feita = () => false;
+    if (aidC) try { await P.carregarApostila(aidC); await Promise.race([P.nuvem.restaurar(aidC), new Promise(ok => setTimeout(ok, 4000))]).catch(() => {}); feita = m => { try { return !!statusMissao(aidC, m).basicoOk; } catch (e) { return false; } }; } catch (e) {}
+    const sems = (pl.missoes || []).map(m => { const ok = feita(m.mid), fut = !livre && !!m.ini && hojeC < m.ini, ag = !livre && !fut && !!m.ini && hojeC <= m.fim; return { ...m, tit: String(m.titulo || "").replace(/^[^–]*–\s*/, ""), ok, fut, ag }; });
+    const alvo = sems.find(m => m.mid === doDia && !m.ok) || (livre && doDia ? null : sems.find(m => !m.ok && !m.fut)), tudo = sems.length && !sems.some(m => !m.ok && !m.fut);
+    const oQue = !sems.length ? "Suas missões de Informática, no seu ritmo, com o Prof. Welington Laignier acompanhando tudo pelo portal."
+      : alvo ? `${alvo.ag ? "Sua missão desta semana" : livre ? "Sua missão de hoje" : "Coloque em dia"}: <b>${esc(String(alvo.mid).toUpperCase())} · ${esc(alvo.tit)}</b>.${alvo.ag && alvo.fim ? ` Faça até ${br(alvo.fim)}.` : ""}`
+      : tudo ? "🎉 Você está em dia! " + (sems.some(m => m.fut) ? "A próxima missão abre na segunda-feira da semana dela." : "Todas as missões estão feitas.") : "Hoje você já fez a sua missão do dia. Amanhã tem mais!";
+    const pilS = m => m.ok ? ["ok", "✔ Feita"] : m.fut ? ["fut", `🔒 Abre em ${br(m.ini)}`] : m.ag ? ["hj", "Esta semana"] : ["falta", "Falta fazer"];
     mount(`<section class="tela casa">
-      <h1>🏠 Olá, ${esc(nome)}! Bem-vindo ao estudo em casa</h1>
-      <p class="lead">Como você não pode vir à aula do contraturno, vai fazer as missões de Informática a distância, no seu ritmo, com o <strong>Prof. Welington Laignier</strong> acompanhando tudo pelo portal.</p>
+      <div class="tl-hero"><div class="gr"><h1>🏠 Olá, ${esc(nome)}!</h1><p>${oQue}</p></div>
+        <p id="casa-ir" ${vid && !jaViu ? "hidden" : ""}><a class="btn btn-grande" href="${alvo ? `#/missao/${esc(aidC)}/${esc(alvo.mid)}` : "#/apostilas"}">${alvo ? "▶ Fazer a missão" : "📚 Ver as minhas missões"}</a></p></div>
       ${livre ? `<div class="painel casa-livre" role="note"><h2>🚀 Para você: todas as missões já estão abertas</h2>
         <p>Você começou o estudo em casa com o bimestre quase no fim. Por isso, <strong>neste bimestre</strong>, o Prof. Welington Laignier <strong>desligou a liberação semanal</strong> para você: <strong>todas as missões já estão abertas</strong>, para dar tempo de terminar tudo.</p>
         <p>📌 A regra é <strong>uma missão por dia</strong>, na ordem (M1, depois M2, e assim por diante). A missão do dia é a primeira que você abrir; as outras ficam para os próximos dias.</p>
         <p class="ajuda">📅 <strong>No próximo ano</strong>, volta a regra normal: abre <strong>uma missão nova por semana</strong>, nas datas do plano, e as que ficarem para trás continuam abertas para você colocar em dia.</p></div>` : ""}
-      ${vid ? `<div class="painel"><h2>🎬 Como estudar em casa</h2>${jaViu ? `<details><summary class="btn btn-sec">🎬 Rever as instruções</summary><div class="casa-player"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}?rel=0&playsinline=1" title="Como estudar em casa" allowfullscreen></iframe></div></details>` : `<p>Assista até o fim (pode pausar, mas não pular). Depois, as suas missões abrem.</p><div class="casa-player"><div id="casa-inst"></div></div><p class="ajuda" id="casa-imsg"></p>`}</div>` : ""}
-      <div class="painel" ${vid ? "hidden" : ""}><h2>📋 Como funciona</h2><ol class="casa-passos">
+      ${vid && !jaViu ? `<div class="painel"><h2>🎬 Primeiro, como estudar em casa</h2><p>Assista até o fim (pode pausar, mas não pular). Depois, as suas missões abrem.</p><div class="casa-player"><div id="casa-inst"></div></div><p class="ajuda" id="casa-imsg"></p></div>` : ""}
+      ${sems.length ? `<div class="casa-sems">${sems.map(m => { const [c, t] = pilS(m); return `<a class="casa-sem ${c}" href="#/missao/${esc(aidC)}/${esc(m.mid)}"><b class="g">${esc(String(m.mid).toUpperCase())}</b><b>${esc(m.tit)}</b><small>${m.ini ? `${br(m.ini)} a ${br(m.fim)}` : prazo ? `até ${br(prazo)}` : "quando puder"}</small><span class="tl-pil">${t}</span></a>`; }).join("")}</div>
+        <p class="ajuda">${livre ? "Neste bimestre, todas já estão abertas para você: as datas são só a referência da turma. Faça uma por dia, na ordem." : "Cada missão abre na segunda-feira da semana dela. Se ficar para trás, ela continua aberta até o prazo."}</p>` : ""}
+      <div class="painel"><h2>📋 Os combinados</h2><div class="casa-regras"><div><b>🎬 Vídeo primeiro</b>As tarefas abrem quando ele acaba.</div><div><b>⏱️ Até ${horas} horas por dia</b>É o máximo, não a obrigação.</div><div><b>🟢 Básico = visto</b>Desafio e Turbo dão pontos extras.</div><div><b>🏁 Prazo final</b>${prazo ? `Termine tudo até ${br(prazo)}.` : "O professor avisa a data."}</div></div>
+        ${vid && jaViu ? `<details><summary class="btn btn-sec">🎬 Rever as instruções</summary><div class="casa-player"><iframe src="https://www.youtube-nocookie.com/embed/${esc(vid)}?rel=0&playsinline=1" title="Como estudar em casa" allowfullscreen></iframe></div></details>` : ""}
+        <details class="casa-tudo"><summary class="btn btn-sec">📖 Ler tudo, passo a passo</summary><ol class="casa-passos">
         <li><b>🔑 Seu código</b>: são os 4 números que você pega com o professor na sala de informática, no dia da sua aula regular. Anote e guarde.</li>
         ${livre ? `<li><b>🚀 Uma missão por dia</b>: neste bimestre, todas as missões já estão abertas para você. Faça uma por dia, na ordem, até terminar todas.</li>` : ""}<li ${livre ? "hidden" : ""}><b>📅 Uma missão nova por semana</b>: toda segunda-feira abre a missão da semana. A sua obrigação é fazer, <b>no mínimo, uma missão por semana</b>. O ideal é seguir as datas sugeridas aqui embaixo. Ficou alguma para trás? Ela continua aberta: você pode fazer mais de uma no mesmo dia para ficar em dia.</li>
         <li><b>⏱️ No máximo ${horas} horas por dia</b>: você <b>não precisa</b> ficar ${horas} horas estudando. Esse é só o tempo máximo, se você precisar, para terminar as tarefas do dia. O cronômetro começa quando você abre a primeira tarefa do dia e fica no canto da tela. Quando o tempo acaba, as tarefas fecham. Você pode entrar e ler os textos quando quiser. Tudo o que fez fica salvo.</li>
@@ -2672,11 +2696,8 @@
         <li><b>🟢 Básico = visto</b>: terminando o Básico de uma missão, você ganha o visto dela. Desafio e Turbo dão pontos extras.</li>
         <li><b>📖 Tudo está no material</b>: leia com calma <b>💡 Para começar</b>, <b>📖 O que significa?</b> e as dicas. Todas as respostas estão na apostila. Você consegue sozinho!</li>
         ${prazo ? `<li><b>🏁 Prazo</b>: termine todas as missões até <b>${br(prazo)}</b>.</li>` : ""}
-      </ol></div>
-      ${(pl.missoes || []).length ? `<div class="painel"><h2>📅 A semana de cada missão</h2>
-        <ul class="casa-plano">${pl.missoes.map(m => `<li><b>${esc(String(m.mid).toUpperCase())}</b> · ${esc(String(m.titulo || "").replace(/^[^–]*–\s*/, ""))}<br><span>${m.ini ? `semana de ${br(m.ini)} a ${br(m.fim)}` : prazo ? `até ${br(prazo)}` : "quando puder"}</span></li>`).join("")}</ul>
-        <p class="ajuda">${livre ? "Neste bimestre, todas já estão abertas para você: as datas são só a referência da turma. Faça uma por dia, na ordem." : "Cada missão abre na segunda-feira da semana dela. O ideal é fazer na semana sugerida; se ficar para trás, ela continua aberta até o prazo."}</p></div>` : ""}
-      <p class="row-btns" id="casa-ir" ${vid && !jaViu ? "hidden" : ""}><a class="btn btn-grande" href="#/apostilas">📚 Ir para as minhas missões →</a></p>
+      </ol></details></div>
+      <p><a class="btn btn-sec" href="#/apostilas">📚 Todas as minhas missões</a></p>
     </section>`);
     if (vid && !jaViu) videoObrigatorio(document.getElementById("casa-inst"), vid, async () => { try { await P.trava.casaGravar(s, { instrucoes: versao, instrucoesEm: Date.now() }); } catch (e) {} document.getElementById("casa-ir").hidden = false; toast("✅ Instruções assistidas!"); }, m => { const x = document.getElementById("casa-imsg"); if (x) x.textContent = m; });
   }

@@ -93,9 +93,9 @@
     barraEx(null);
     const e = escola(escId);
     const el = mount(`<section class="tela ex">
-      <header class="ex-hero"><p class="ex-escola">🏫 ${esc(e.nome)}</p><h1>Olá, explorador! 👋</h1><p>Procure o seu nome e clique nele. Primeira vez aqui? Clique em <strong>Sou novo</strong>.</p></header>
+      <header class="ex-hero ex-entra"><div><p class="ex-escola">🏫 ${esc(e.nome)}</p><h1>Olá, explorador! 👋</h1><p>Ache a sua carinha e toque nela. Primeira vez aqui? Toque em <strong>Sou novo</strong>.</p></div><button type="button" class="btn btn-grande" id="ex-novo">✨ Sou novo</button></header>
       <div class="painel ex-entrada">
-        <div class="ex-busca"><input type="search" id="ex-q" placeholder="🔎 Digite o seu nome" aria-label="Procurar o meu nome" autocomplete="off"><button type="button" class="btn btn-ok" id="ex-novo">✨ Sou novo</button></div>
+        <div class="ex-busca"><input type="search" id="ex-q" placeholder="🔎 Digite o seu nome" aria-label="Procurar o meu nome" autocomplete="off"></div>
         <div id="ex-lista" class="ex-lista-nomes"><p class="ajuda">Carregando os nomes…</p></div>
       </div></section>`);
     el.querySelector("#ex-novo").onclick = () => telaCadastro(mount, escId);
@@ -110,7 +110,7 @@
     const draw = () => {
       const t = norm(inp.value);
       const vis = alunos.filter(a => !t || norm(a.nome + " " + (a.apelido || "")).includes(t));
-      box.innerHTML = vis.length ? vis.map(a => `<button type="button" class="ex-nome" data-id="${esc(a.id)}"><span class="ex-bicho">${bichoDe(a.inicial)}</span><span><strong>${esc(a.nome)}</strong>${a.apelido ? ` <em>(${esc(a.apelido)})</em>` : ""}<small>${esc(a.serie || "")}</small></span></button>`).join("")
+      box.innerHTML = vis.length ? vis.map(a => `<button type="button" class="ex-nome ex-c${(String(a.nome).charCodeAt(0) + String(a.nome).length) % 6}" data-id="${esc(a.id)}"><span class="ex-bicho">${bichoDe(a.inicial)}</span><span><strong>${esc(a.nome)}</strong>${a.apelido ? ` <em>(${esc(a.apelido)})</em>` : ""}<small>${esc(a.serie || "")}</small></span></button>`).join("")
         : `<p class="ajuda">${alunos.length ? "Nenhum nome encontrado. Se é a sua primeira vez, clique em <strong>Sou novo</strong>." : "Ainda não há ninguém cadastrado. Clique em <strong>Sou novo</strong>!"}</p>`;
       box.querySelectorAll(".ex-nome").forEach(b => b.onclick = () => telaSegredo(mount, escId, alunos.find(a => a.id === b.dataset.id)));
     };

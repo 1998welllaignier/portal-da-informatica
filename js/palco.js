@@ -160,7 +160,14 @@
   function momentoTrem(d, M) { const sl = M.slides[d.slide || 0] || {};
     if (sl.t === "pergunta") { const da = M.slides.filter(x => x.t === "pergunta" && x.num === sl.num), j = da.indexOf(sl) + 1; return `🤔 pergunta ${j} de ${da.length}`; }
     return sl.m === "fim" ? "🏁 fim da viagem" : sl.m === "abertura" ? "🎬 abertura" : `Estação ${sl.num} de ${M.nEst}`; }
+  /* ✨ 26/12/2026 (folha 6, desenho aprovado): a espera no projetor chama a turma: turma, missão do dia e quantos já entraram, num anel grande */
+  function esperaTelao(x) { const n = Math.min(x.n || 0, x.total || 0), f = x.total ? n / x.total : 0;
+    return `<div class="pc-esp-t"><div class="pc-esp-tx"><span class="pc-esp-selo">${esc(x.turma || "Sala de Informática")} · hoje</span><h2>${esc(x.missao || "A aula já vai começar!")}</h2>
+      ${x.aviso ? `<p class="pc-aviso-semana">${esc(x.aviso)}</p>` : ""}<p>🚦 Digite o seu código e espere: a aula já vai começar!</p></div>
+      ${x.total ? `<div class="pc-esp-anel"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="v" stroke-dasharray="${(326.7 * f).toFixed(1)} 400"/></svg><div><b>${n}</b><span>de ${x.total} ${n === 1 && x.total === 1 ? "entrou" : "entraram"}</span></div></div>` : `<div class="pc-esp-ic" aria-hidden="true">💻</div>`}
+      <p class="pc-esp-pe">Prof. Welington Laignier · Sala de Informática</p></div>`; }
   function slideHTML(d, M, quem, minha) {   // quem: "aluno" | "telao" | "prof"
+    if (d.momento === "espera" && quem === "telao") return esperaTelao({ ...(d.on || {}), aviso: d.aviso, turma: d._turma, missao: d._missao });
     if (d.momento === "espera") { const o = d.on || {};
       return `<div class="pc-espera">${d.aviso ? `<p class="pc-aviso-semana">${esc(d.aviso)}</p>` : ""}<p class="pc-grande">🚦</p><h2>A aula já vai começar!</h2>${quem !== "aluno" && o.total ? `<p class="pc-esp-num">👥 <b>${o.n || 0}</b> de ${o.total} alunos já entraram</p>` : ""}<p class="pc-marca">💻 Aula de Informática com o Prof. Welington Laignier</p></div>`; }
     if (d.momento === "video") return `<div class="pc-espera"><p class="pc-grande">🎬</p><h2>Agora vamos ver um vídeo</h2>${quem === "aluno" ? "" : `<p>${esc(d.video && d.video.titulo || "")}</p>`}</div>`;
@@ -409,17 +416,20 @@
     function comando(m) { const p = player; if (!p || !p.playVideo) return; try {
       if (m.cmd === "play") { p.unMute(); p.playVideo(); } else if (m.cmd === "pause") p.pauseVideo(); else if (m.cmd === "mudo") p.mute(); else if (m.cmd === "som") { p.unMute(); p.setVolume(100); }
       else if (m.cmd === "inicio") { p.seekTo(0, true); p.pauseVideo(); } } catch (e) {} setTimeout(relatar, 150); }
-    let pergVista = "";
+    let pergVista = "", hojeT = null; const tCat = P.turma && P.turma(turma), rotT = tCat ? tCat.nome : "";
+    const tituloMissao = async (aid, mid) => { if (!aid || !mid) return ""; try { await P.carregarApostila(aid); const m = P.conteudo[aid].missoes.find(x => x.id === mid); return m ? m.titulo.replace(/^[^–]*–\s*/, "") : ""; } catch (e) { return ""; } };
+    const missaoDoDia = async () => { hojeT = hojeT || db().collection("config").doc("hoje_" + turma).get().then(x => x.exists ? x.data() : {}).catch(() => ({})); const hT = await hojeT; return hT.dia === hoje() && hT.iniciadaDia === hoje() ? tituloMissao(hT.aid, hT.mid) : ""; };
     async function render() {
       vinTelao();
-      if (!d || d.dia !== hoje()) { st.innerHTML = `<div class="pc-espera"><p class="pc-grande">📽️</p><h2>Janela do projetor</h2><p>Esperando o professor…</p></div>`; return; }
+      if (!d || d.dia !== hoje()) { chave = ""; const mD = await missaoDoDia(); if (d && d.dia === hoje()) return; st.innerHTML = esperaTelao({ turma: rotT, missao: mD }); return; }
       if (d.momento === "video" && d.video && d.video.vid) { el.querySelector(".pc-area-t").hidden = true; vbox.hidden = false; return videoMestre(d.video); }
       if (player) { try { player.destroy(); } catch (e) {} player = null; vid = null; vbox.innerHTML = ""; }
       vbox.hidden = true; el.querySelector(".pc-area-t").hidden = false;
       if (d.momento === "leitura") M = await material(d.aid, d.mid, d.rev, d.cor);
       const k = JSON.stringify([d.momento, d.slide, d.leitor, d.leu, d.termo, d.perg, d.on, d.aid, d.mid, d.rev, d.cor && d.cor.qs.length]); if (k === chave) return; chave = k;
       const slT = d.momento === "leitura" && M && M.slides[d.slide || 0], kP = d.sessao + "_" + d.slide; if (slT && (slT.t === "pergunta" || (slT.t === "cp" && slT.k === "q")) && kP !== pergVista) { pergVista = kP; if (P.sons && P.sons.pergunta) try { P.sons.pergunta(); } catch (e) {} }   // 🤔 som de atenção no projetor
-      pintarSlide(st, d, M || { T: { lista: [], termos: [] }, slides: [] }, "telao"); if (M && L().ligarPalavras) L().ligarPalavras(st, M.T.termos, "travado");
+      const dT = d.momento === "espera" ? { ...d, _turma: rotT, _missao: await tituloMissao(d.aid, d.mid) } : d; if (k !== chave) return;
+      pintarSlide(st, dT, M || { T: { lista: [], termos: [] }, slides: [] }, "telao"); if (M && L().ligarPalavras) L().ligarPalavras(st, M.T.termos, "travado");
     }
     if (BC) BC.addEventListener("message", e => { const m = e.data || {}; if (m.turma !== turma) return;
       if (m.tipo === "estado") { d = m.d; offT = m.off || 0; render(); } else if (m.tipo === "cmd") comando(m); else if (m.tipo === "quem") relatar(); });
