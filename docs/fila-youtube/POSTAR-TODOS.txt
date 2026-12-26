@@ -474,3 +474,22 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 29 · 29-9o-ano-M4-Grafos-e-arvores.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 4: Programar com grafos e árvores | Prof. Welington Laignier
+DESCRIÇÃO:
+A Júlia desenhou a escola como um grafo, mas para o computador desenho é só um monte de riscos! Dentro da memória, na Agência de Correio, cada lugar ganha uma caixa com a lista dos seus vizinhos. E o Rafa descobre como a árvore de decisão vira programa.
+
+Neste vídeo:
+• representar: guardar num formato que o computador entende
+• lista de vizinhos, ou lista de adjacência
+• grau: o tamanho da lista de vizinhos
+• ficha, campo e lista no editor de blocos
+• o bloco para cada item e a variável
+• se aninhado: um se dentro de outro se
+• onde eu uso isso: rede social, mapa de jogo e atendimento por telefone
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
