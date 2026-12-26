@@ -1,4 +1,5 @@
 # 📦 Caixa de entrega de arquivos grandes (nuvem ⇄ PC de casa)
+> 🗄️ **APOSENTADA (não usar).** Desde 18/12/2026, MP4 **nunca** passa pelo repositório nem pelo Drive: vai por cartão de arquivo no chat e o professor leva à 🏭 Produção (`docs/MAPA-DAS-CONVERSAS.md`, regras 11 a 14). O texto abaixo é só registro.
 
 Criada em 16/12/2026 a pedido do professor. A conversa da **nuvem** (roteiro, crivo, montagem e conferência) não enxerga o computador de casa, e a conversa do **PC de casa** (sobe no YouTube e cuida do Downloads) não enxerga a nuvem. Elas trocam arquivos grandes pelo **ramo `entregas-videos`** deste repositório, que **nunca** entra na `main`.
 

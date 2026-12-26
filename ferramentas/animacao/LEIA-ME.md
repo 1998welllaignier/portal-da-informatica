@@ -14,7 +14,8 @@ python3 $R/alinhar.py $V                                       # → palavras.js
 python3 $R/mapa_sugerido.py $V                                 # → MAPA-rascunho.md: tipo, estilo, EFEITOS e transição de cada cena (régua 3 + 5.7)
 # conferir o rascunho pelo sentido → mapa (seção 6) → escrever as cenas em $V/cenas.js
 bash $R/montar.sh $V --de 0 --ate 25 --saida /tmp/amostra.mp4  # amostra (estilo novo ou mundo novo)
-bash $R/montar.sh $V --vinheta "MISSÃO 3" "TÍTULO" "7º ANO"    # vídeo completo, com vinheta e conferências
+bash $R/conferencia/antes-de-gravar.sh $V                       # ⭐ 1 min: reprova o que der para reprovar SEM gravar; olhe as 3 folhas
+bash $R/montar.sh $V --vinheta "MISSÃO 3" "TÍTULO" "7º ANO"    # vídeo completo, com vinheta e conferências (uns 20 min)
 ```
 - 🧰🔤 **Máquina e fonte (20/12/2026):** o `montar.sh` roda o `ferramentas/preparar_maquina.sh` e só grava com a máquina pronta. A Poppins fica em `fontes/` (nesta pasta) e o `nucleo.js` carrega de lá (não depende da máquina); o `verificar.mjs` reprova se ela não carregar ou se o nome não couber no selo. Causa: numa máquina nova sem a Poppins, o vídeo 06 saiu com a legenda esburacada e o nome fora do selo. Antes de entregar, olhe **um quadro em tamanho real** (legenda colada, selo sem o W com folga, nenhum texto de cabeça para baixo).
 - 🏷️ **Selo (20/12/2026, aprovado):** só o nome e "Informática · Nº ano", centralizados, **sem o W**. Está no `selo()` do `nucleo.js`; não desenhe outro selo nas cenas.
@@ -53,6 +54,7 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 | `sons.js`, `audio.py` | lista de efeitos + música e efeitos sintetizados |
 | `verificar.mjs` | conferência de legenda, selo, etapa, bordas e palavras |
 | `montar.sh` | tudo num comando, com congelamentos, telas pretas, volume e folha de contato |
+| `conferencia/` | ⭐ (26/12/2026) conferir **antes** de gravar: `antes-de-gravar.sh <pasta>` roda tudo (regras, `palavras_marcadas.py`, `fino.mjs` = texto encostando a 20 quadros por segundo, `varre.mjs` = erros, `congela.mjs` = imagem parada, `quadros.mjs` = folha do vídeo inteiro). `erros.mjs` = por que a página não abre. `fila.sh <fila> <registros>` = grava vários, um por vez |
 | `modelo/` | ponto de partida |
 | `videos/6ano-m2/` | primeiro vídeo (referência: Lara atuando, cidade isométrica, tela grande dos adesivos) |
 

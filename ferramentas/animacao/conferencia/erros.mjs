@@ -1,0 +1,3 @@
+// erros.mjs <index.html>: por que a página não abre (erro de código, arquivo faltando)
+import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const b = await chromium.launch({args:['--allow-file-access-from-files']}); const p = await b.newPage(); p.on('pageerror',e=>console.log('ERRO',e.message,(e.stack||'').split('\n')[1])); p.on('console',m=>{if(m.type()==='error')console.log('C',m.text().slice(0,200))}); p.on('requestfailed',r=>console.log('FALTA',r.url())); await p.goto('file://'+require('path').resolve(process.argv[2])); await p.waitForTimeout(6000); console.log('ready', await p.evaluate('window.__ready')); await b.close();

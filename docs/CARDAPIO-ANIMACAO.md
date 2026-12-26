@@ -209,7 +209,7 @@ Fechamento do reel, que já é regra nossa: **o som assina cada movimento** (se�
 Tudo continua valendo: uma leitura de cada vez (5.1), nada congela, nada embaixo da legenda, um som para cada ação. Se um efeito disputar a atenção com o assunto, ele sai.
 
 ### 5.6 Regras do professor que continuam (de `PADRAO-VIDEOS-2D.md`)
-Legenda de uma linha, sincronizada e que nunca cobre nada · nada congela (freezedetect = 0) · termo em inglês falado em inglês, depois em português, depois explicado · regra do jogo logo no começo · nome do professor em destaque (selo + abertura + final) · cada série é uma ilha · vídeo reaproveitável (sem ano, bimestre, turma ou data dentro do vídeo) · só fatos verificados · ortografia revisada · vinheta pixel antes.
+Legenda de uma linha, sincronizada e que nunca cobre nada · nada congela (freezedetect = 0) · termo em inglês falado em inglês, depois em português, depois explicado · regra do jogo logo no começo · nome do professor em destaque (selo + abertura + final) · cada série é uma ilha · vídeo reaproveitável (sem ano, bimestre, turma ou data dentro do vídeo) · só fatos verificados · ortografia revisada · vinheta do rodízio 3D antes.
 
 ---
 - **Peças do museu dos detetives (25/12/2026, 7º M7):** `lanterna`, `lupa` (a lente é vazada: dá para desenhar o texto ampliado por baixo, centro em y −132 × escala), `carimbo`, `caderno` (capa “PISTAS”), `caju`, `uva`, `acai`, `chave` (inglesa) e `estetoscopio`.
@@ -244,6 +244,7 @@ O rascunho sai pronto do `mapa_sugerido.py` (seção 5.7). Junto do mapa vai **u
 | `sons.js` + `audio.py` | lista de efeitos de cada cena + música e efeitos sintetizados (sem arquivos de terceiros) |
 | `verificar.mjs` | texto embaixo da legenda, do selo ou da etapa (❌), texto passando pela borda (⚠️), palavra marcada errada (❌), erro na página (❌) |
 | `montar.sh` | tudo em um comando, com as conferências |
+| `conferencia/` | ⭐ `antes-de-gravar.sh`: tudo o que dá para reprovar sem gravar, em 1 min (26/12/2026); `fila.sh`: grava vários em sequência |
 | `modelo/` | o ponto de partida de um vídeo novo |
 | `videos/6ano-m2/` | o primeiro vídeo feito assim (referência) |
 
@@ -259,6 +260,13 @@ Renderizador: `mg-styles-15/harness/render.mjs` (o `montar.sh` baixa sozinho se 
 - verificador ✅ (nada embaixo da legenda, do selo ou da etapa; nenhuma palavra marcada errada; nenhum erro na página);
 - congelamentos = 0; telas pretas = 0 (ou só as de propósito); volume parecido entre os vídeos.
 - **som (trava desde 20/12/2026, pedido do professor):** volume em −15 LUFS (loudnorm) e **pico real abaixo de −1 dBTP**; acima disso o `montar.sh` para com ⛔ e o vídeo NÃO é entregue. Causa do problema antigo: o `alimiter` do ffmpeg vem com `level` ligado e reamplificava o som até 0 dB depois de cortar o pico; agora é sempre `level=false`. Os vídeos 01–12 ficaram como estão (decisão do professor).
+
+### 8.1b ⭐ Antes de gravar (26/12/2026)
+`bash ferramentas/animacao/conferencia/antes-de-gravar.sh <pasta>` e olhar as três folhas (`out/antes-0/1/2.jpg`, 120 quadros). Procure o que a máquina não vê:
+- **quem está na frente de quem**: carro, trem e barco passam NA FRENTE de quem está na calçada, na plataforma ou no cais do outro lado; os pés ficam na calçada, nunca no asfalto;
+- **título sozinho na tela** (ex.: "ONDE EU USO ISSO?") balança de leve, senão congela;
+- **placas vizinhas** têm folga para o tamanho **pulsando** e para o pulo de entrada (uns 12% a mais), não só para o tamanho parado;
+- **final:** a dupla comemora ao lado do desenho da despedida, sem cobrir.
 
 ### 8.2 Com os olhos (obrigatória)
 0. **Um quadro em tamanho real ANTES de tudo** (20/12/2026): a legenda está com as palavras juntinhas? O selo mostra só "Prof. Welington Laignier" e "Informática · Nº ano", sem o W, com folga dos dois lados? Algum texto de cabeça para baixo ou espelhado? A miniatura da folha esconde esses defeitos (foi assim que o vídeo 06 saiu com a fonte errada).
@@ -283,4 +291,5 @@ Um agente separado, que **não fez** o vídeo, olha a folha de contato e os quad
 - **03/12/2026:** criado. Primeiro vídeo: 6º ano 2027 · M2 (amostra das cenas 1 e 2 aprovada no antes × depois).
 - **20/12/2026:** vídeo 06 (9º M3) saiu na 1ª entrega **sem a fonte Poppins** (máquina nova): legenda esburacada e nome fora do selo. Correções: Poppins guardada em `ferramentas/animacao/fontes/` e carregada pelo `nucleo.js`; `verificar.mjs` reprova sem a fonte ou com o nome fora do selo; `montar.sh` roda o `ferramentas/preparar_maquina.sh`. No mesmo dia, o professor aprovou o **selo novo, sem o "W"** (só o nome e "Informática · Nº ano", centralizados) e a regra de **nenhum texto de cabeça para baixo**.
 
+- **26/12/2026 · 🏁 leva 2 completa:** vídeos 15 a 33; o 1º bimestre de 2027 tem vídeo nas 8 missões das 4 séries. O 31 e o 32 foram regravados → conferência antes de gravar (8.1b) e pasta `conferencia/`.
 - **24/12/2026 · 🎉 final animado (padrão aprovado pelo professor):** `VIDEO.final` (segundos depois da última fala; `montar.sh` e `nucleo.js` estendem a imagem e a música, a voz não muda), `botaoMissao`, `cursorSeta` e `estouro` no `efeitos.js`, som `"fecho"` no `audio.py`. Modelo: `videos/amostra-final-animado/` (cena 14). Detalhes na regra 18 do `PADRAO-VIDEOS-2D.md`.

@@ -6,11 +6,14 @@
 <script>
 window.VIDEO = {
   serie: "Informática · Xº ano",            // aparece no selo, embaixo do nome do professor (sem ano/bimestre: vídeo reaproveitável)
+  grao: .04,
+  final: 4.4,                               // segundos depois da última fala: o final animado (regra 18 do PADRAO-VIDEOS-2D)
   trocas: { /* cena: [["como a voz fala", "como a legenda escreve"]], ex.: 3: [["agá tê tê pê ésse", "HTTPS"]] */ } };
 </script>
 <script src="../../nucleo.js"></script>
 <script src="../../personagem.js"></script>
 <script src="../../isometrico.js"></script>
 <script src="../../efeitos.js"></script>   <!-- ✨ efeitos de acabamento (régua 5.7) -->
+<!-- se a cena usar: ../../mundo-tv.js · ../../blocos-editor.js · ../../pecas3d.js e SÓ as peças usadas, ../../pecas3d/<nome>.js -->
 <script src="cenas.js"></script>
 </body></html>

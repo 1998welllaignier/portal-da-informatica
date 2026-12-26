@@ -37,10 +37,11 @@ Você é o **diretor de arte** dos vídeos do Portal da Informática (repositór
 ```bash
 R=ferramentas/animacao; V=$R/videos/<serie>-<missao>
 cp -r $R/modelo $V && cp <falas.txt> $V/ && mkdir -p $V/voz && cp <voz.mp3> $V/voz/voz.mp3 && cp <cortes.json> $V/voz/
-python3 $R/tempos.py $V                      # palavras.js: o segundo exato de cada palavra
+python3 ferramentas/video2d/alinhar_frases.py $V && (cd $R && python3 alinhar.py videos/<nome>)   # palavras.js: o segundo exato de cada palavra (tempos.py só de reserva)
 # escreva $V/cenas.js (e VIDEO.trocas no index.html: como a voz fala → como a legenda escreve)
 bash $R/montar.sh $V --de A --ate B --saida <amostra.mp4>          # amostra
-bash $R/montar.sh $V --vinheta "MISSÃO N" "TÍTULO" "Xº ANO"        # vídeo completo
+bash $R/conferencia/antes-de-gravar.sh $V                          # 1 min: regras, texto encostando, imagem parada, folha do vídeo inteiro. OLHE as 3 folhas
+bash $R/montar.sh $V --vinheta "MISSÃO N" "TÍTULO" "Xº ANO"        # vídeo completo (uns 20 min; a vinheta do rodízio sai sozinha)
 ```
 Regras de escrita das cenas (detalhes no LEIA-ME da biblioteca e nas fichas do cardápio):
 - **Tudo marcado pela palavra**: `wt(cena, "palavra")`. Mudança de emoção em `wt(...) - .05`. Câmera chega ANTES do que vai aparecer.
@@ -59,7 +60,7 @@ Regras de escrita das cenas (detalhes no LEIA-ME da biblioteca e nas fichas do c
 3. Em vídeo de estilo ou mundo novo, e em todo antes × depois: **júri independente**: um agente separado, que não fez o vídeo, avalia a folha e os quadros com a régua do `mg-styles-15/rubric.md` (notas 1–10 e 5 a 10 consertos por impacto). Faça **uma rodada** de consertos e confira de novo.
 
 ## 5. Entregar
-- Pasta **nova** no Downloads do professor, com nome claro: `VER dd-mm - <o que é> (<título>)` para aprovar; `SUBIR dd-mm - …` quando for para o YouTube. Nunca misture com pasta antiga.
+- **Cartão de arquivo no chat** (MP4 numerado `NN-<série>-<missão>-<título>.mp4`) + duas caixas de copiar: o recado para a 🏭 Produção e o texto de postar. O professor leva; a 🏭 guarda em `1 - VIDEOS PARA ASSISTIR` e devolve a confirmação (regras 11 a 14 do `docs/MAPA-DAS-CONVERSAS.md`). Guardar não é aprovar. MP4 nunca pelo repositório nem pelo Drive.
 - Troca de vídeo existente → entregue o **antes × depois** do mesmo trecho. O vídeo novo **não substitui** o atual no portal (`js/historia.js`, `P.videosMissao`) nem no YouTube sem o "sim" do professor.
 - Salve o código no repositório (`ferramentas/animacao/videos/<nome>/`, sem a voz: `voz/` e `out/` ficam fora do git), commit em português, `git pull --rebase` antes de publicar, linha atualizada no `docs/QUADRO.md`.
 - Toda melhoria nova aprovada pelo professor entra no mesmo dia no `docs/CARDAPIO-ANIMACAO.md` (e no `docs/PADRAO-DE-QUALIDADE.md` quando for regra geral).

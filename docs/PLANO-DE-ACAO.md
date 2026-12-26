@@ -17,7 +17,7 @@ Pedido dele: tirar do papel as funções do portal e o material de 2027, usando 
 |---|---|---|
 | Apostilas interativas 2027 (4 séries × 4 bimestres) | 128 de 128 missões, com 👣 Trilha, prova, recuperação e roteiro; `verificar_modelo.js`: 0 erro | revisão do professor; ✅ as 53 respostas do `verificar_autonomia.js` resolvidas em 10/12 (2027 = 0) |
 | BNCC Computação | as 42 habilidades do 6º ao 9º têm missão; 128 de 128 missões com código no roteiro; ✅ **as 6 lacunas fechadas em 09/12** (6º b2 M5, 6º b4 M5, 8º b3 M2, 9º b3 M3 e M4, 9º b4 M3: apostila, trilha, atividades, roteiro e figurinhas) | ✅ código × texto oficial conferido nas 128 missões (08/12); ✅ provas com 2 questões do pedaço novo em cada uma das 6 missões (09/12) |
-| 🎬 Vídeos das missões | 5 no ar (6º 1º bim M1–M3; 7º 1º bim M1–M2) | 123. Há pasta com falas e cenas para 77 missões (1º e 2º bim inteiros e 13 do 3º), quase todas anteriores ao padrão de 30/11; 51 não têm nada |
+| 🎬 Vídeos das missões (atualizado em 26/12/2026) | **1º bim.: 32 de 32 feitos** no modelo novo (+ 7º 2º bim M7 e 7º 3º bim M4 = 34). No portal: 17; os outros esperam o envio (01–05) ou o professor assistir (22–33) | 94: 31 do 2º bim, 31 do 3º e 32 do 4º. Próximo: 2º bim, leva 1 (12 vídeos) |
 | 🎨 Cenas de abertura | 42 | 85 (+ 1 que fica só com a foto real); pausadas pelo professor |
 | 📘 Guia do professor 2027 | ✅ 16 de 16: 1º ao 4º bimestre do 6º ao 9º (10 e 12/12), docs do Claude gerados da apostila (`ferramentas/guias_2027/`, links no LEIA-ME de lá) | 0 (gerar de novo se a apostila mudar) |
 
@@ -53,22 +53,24 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 
 ### 🏖️ Plano das férias (19/12/2026 → 31/01/2027) · 🎬 Materiais e vídeos
 Pedido do professor (19/12/2026): "adiantar o que podemos nas férias, pra não acumular nada durante o ano". **Meta: em 01/02/2027 (virada do portal) o 1º bimestre está 100% pronto (material revisado e os 32 vídeos) e o 2º bimestre já começou.** No ano, cada bimestre fica pronto **um bimestre antes** de ser dado. Nada espera a revisão do professor (decisão de 19/12); ele só intermedia as vozes do Chilito, em blocos.
+**📍 Situação em 26/12/2026 (🎬): as semanas 1 a 4 da coluna Vídeos estão prontas** (fim previsto: 17/01; feito em 26/12). Material: o conteúdo dos 4 bimestres já passou pela revisão implacável; no 3º e no 4º falta terminar a rodada de telas (abrir cada apostila no PC e no celular). **Próximo: a linha 5 e 6 (2º bim, leva 1).**
 | Semana | Vídeos | Material (revisão implacável do Claude) | Precisa do professor |
 |---|---|---|---|
-| 1 · 20 a 27/12 | fechar a leva 1: 8º e 9º M1–M3 montados e entregues | 1º bim das 4 séries: achar, corrigir e publicar | levar o MP4 para a 🏭 postar |
-| 2 · 28/12 a 03/01 | refazer 6º M1–M3 e 7º M1–M2 no modelo novo · escrever os 20 roteiros da leva 2 (M4–M8) | 2º bim das 4 séries | 1 sessão de vozes (5 refeitos) |
-| 3 e 4 · 04 a 17/01 | montar os 20 da leva 2, um por um | 3º bim das 4 séries | 2 sessões de vozes (10 + 10) |
-| 5 e 6 · 18 a 31/01 | 2º bim, leva 1 (M1–M3 das 4 séries, 12 vídeos): roteiros, vozes, montagem | 4º bim das 4 séries | 1 a 2 sessões de vozes |
+| 1 · 20 a 27/12 | ✅ fechar a leva 1: 8º e 9º M1–M3 montados e entregues | 1º bim das 4 séries: achar, corrigir e publicar | levar o MP4 para a 🏭 postar |
+| 2 · 28/12 a 03/01 | ✅ refazer 6º M1–M3 e 7º M1–M2 no modelo novo · escrever os 20 roteiros da leva 2 (M4–M8) | 2º bim das 4 séries | 1 sessão de vozes (5 refeitos) |
+| 3 e 4 · 04 a 17/01 | ✅ montar os 20 da leva 2, um por um | 3º bim das 4 séries | 2 sessões de vozes (10 + 10) |
+| 5 e 6 · 18 a 31/01 | ▶️ **próximo:** 2º bim, leva 1 (M1–M3 das 4 séries, 12 vídeos): roteiros, vozes, montagem | 4º bim das 4 séries | 1 a 2 sessões de vozes |
 - Ritmo para caber: roteiros em lote, vozes em lote (o professor cola, um roteiro por vez), montagem e conferência sem parar. Medir o tempo de cada vídeo; se atrasar, o que falta do 2º bim passa para fevereiro, antes de abril.
 - Fora desta fila (outras conversas): preparar o ano (11/01: calendário da SEMED, alunos, horários) e virar o portal (01/02).
 
 ### 🎬 Fila de materiais e vídeos
 - ▶️ **ORDEM COMBINADA (professor, 23/12/2026): 1º a vinheta nova; 2º a revisão implacável das apostilas do 3º e do 4º bim. (as 4 séries).** Os 13 vídeos da fila estão aprovados.
-- ✅ 🎞️ **Vinheta de abertura NOVA: feita em 23/12/2026.** O professor viu 4 (turma, portal, circuito e o napolitano com as três) e escolheu **"O circuito" (10 s)** como oficial, "até que eu decida mudar". Já é a padrão do `montar.sh --vinheta` (detalhes em `docs/PADRAO-VIDEOS-2D.md`, ⚡). **Próximo: a revisão implacável das apostilas do 3º e do 4º bim.**
+- ✅ 🎞️ **Vinhetas:** "O circuito" em 23/12 e, desde 25/12/2026, o **🔁 rodízio de 8 vinhetas 3D** aprovadas pelo professor (`docs/PADRAO-VIDEOS-2D.md`).
 - 🟡 🔎 **Revisão implacável do 3º e 4º bim. 2027 (16 apostilas): conteúdo consertado em 23/12/2026** (125 consertos; relatório `docs/relatorios/varredura-3-4bim-2027.md`). As 6 decisões do professor já aplicadas (commit `93e0b44`). Falta: o 💻 publicar e consertar o que é de tela (recado), e terminar a rodada de telas das 16.
-- ✅ ✍️ **20 roteiros da leva 2 do 1º bim. 2027 (M4 a M8 das 4 séries): escritos e revisados em 23/12/2026** (`ferramentas/animacao/videos/2027-<série>ano-m4…m8/`). Próximo: sessão de vozes (o professor cola um por vez no Chilito) → crivo → cenas e montagem, um por um.
+- ✅ 🎬 **Leva 2 do 1º bim. 2027 (M4 a M8 das 4 séries, 20 vídeos: 14 a 33) pronta em 26/12/2026:** roteiros, vozes, montagem, júri e entrega; os 33 vídeos guardados no PC de casa. ⏳ Falta: a 🏭 postar os 01–05 e o professor assistir aos 22–33 (`docs/VIDEOS-VISTOS.md`).
+- ▶️ **PRÓXIMO: 2º bim. 2027, leva 1 (M1 a M3 das 4 séries, 12 vídeos):** roteiros → vozes no Chilito (o professor, um por vez) → cenas, júri e montagem. Temas: 6º Algoritmos · 7º Grafos e projetos · 8º Internet por dentro · 9º Segurança. Do 2º bim. já existe o 7º M7 (vídeo 08).
 0. ✅ (feito: vídeos 09 a 13, no ar em 23/12) 🔁 **Refazer no modelo novo (animação em código) os 5 vídeos antigos do 1º bim. de 2027: 6º M1, M2 e M3 e 7º M1 e M2** (decisão do professor, 18/12/2026: "vou querer trocar"). Tentar **reaproveitar** primeiro (roteiro e voz antigos: `voz-2027-6ano-m1…m3.mp3` e `voz-2027-7ano-m1…m2.mp3` no Downloads do PC de casa; o 6º M2 já refeito está em "VER 03-12 - Antes x Depois COMPLETO 6o ano M2"); se não der (voz fora do padrão, texto da apostila mudou), **faz de novo** com voz nova do Chilito. Quem faz: 🎬 Claude Code · Materiais e vídeos; quem posta e troca o id em `P.videosMissao`: 🏭 Produção 2.0 (os antigos ficam no YouTube e podem ficar como versão anterior).
-1. 🎙️ **Vídeos do 1º bimestre de 2027:** vozes e montagem, em lotes (lembretes: 18/01/2027 leva 1, 01/03/2027 leva 2; tabela na seção 🗓️ Material de 2027). Antes de cada vídeo: `docs/PADRAO-VIDEOS-2D.md` + `docs/CARDAPIO-ANIMACAO.md` (o Claude escolhe os efeitos; o professor não escolhe cena a cena).
+1. ✅ 🎙️ **Vídeos do 1º bimestre de 2027:** os 32 prontos (26/12/2026).
 2. ⚔️ Vídeo do duelo das redes (8º, 2027): espera a revisão do professor.
 3. 🎨 Cenas de abertura de 2027 (conversa 🎨 Ilustrações): **pausadas** por decisão do professor (30/11); retomar com calma (`ferramentas/ilustracoes_2027/CENAS-2027-PLANO.md`).
 4. Os vídeos de 2027 sem estourar o limite (preocupação do professor, 30/11): biblioteca de personagens e cenários por apostila; produção em lotes (roteiros → vozes → montagem); roteiro aprovado já com a lista de conferência; medir o tempo do próximo vídeo e mostrar a ele; vídeo grande sempre em conversa nova.
@@ -130,9 +132,9 @@ Pedido do professor (19/12/2026): "adiantar o que podemos nas férias, pra não 
   | Data | Lembrete |
   |---|---|
   | 11/01/2027 | Preparar o ano: calendário SEMED, horários e alunos de 2027, PEIs novos, editor de blocos, Diário por bimestre |
-  | 18/01/2027 | 🎬 1º bim · leva 1 (F1–F3, 12 vídeos) |
+  | 18/01/2027 | ✅ 🎬 1º bim · leva 1 (feita em dezembro) |
   | 01/02/2027 | Virar o portal: Começar novo ano, bimestre em uso 2027-1, importar alunos, cronograma |
-  | 01/03/2027 | 🎬 1º bim · leva 2 (F4–F6 + E1–E2, 20 vídeos) |
+  | 01/03/2027 | ✅ 🎬 1º bim · leva 2 (feita em 26/12/2026) |
   | 05/04/2027 | 🎬 2º bim · leva 1 + fim do 1º bim (prova, recuperação, boletim, SIGE do 6º) |
   | 24/05/2027 | 🎬 2º bim · leva 2 + conferir editor de blocos |
   | 05/07/2027 | 🎬 3º bim · leva 1 + fim do 2º bim |
@@ -246,6 +248,7 @@ Fazer (em ordem):
 - **28/11 manhã:** dos 3 estilos novos (A Arena, B Quarto do jogador, C Perfil claro), o professor escolheu a **A) Arena** (colorido de jogo, contorno grosso, sombra dura) e pediu variações a partir dela. Observação dele: o portal hoje parece o estilo C, mas essa cor "só aconteceu", não foi intenção — **quer mudar as cores do portal quando possível** (anotar como projeto futuro: identidade visual do portal).
 
 ## ✅ FEITO (a partir de 08/12/2026; o que veio antes está em `docs/historico/PLANO-ATE-07-12-2026.md`)
+- **26/12/2026 — 🎬 1º bimestre de 2027 com vídeo nas 8 missões das 4 séries** (🎬 Claude Code · Materiais e vídeos (3)): vídeos 22 a 33 feitos com 3D nos objetos, rodízio de 8 vinhetas e final animado; ferramenta nova `ferramentas/animacao/conferencia/` (acha o defeito antes de gravar).
 - **25/12/2026 — 🏛️ SIGE da semana + 🤖 relatório para o Claude** (💻 Claude Code; 20261225g; pedido do professor: “além desse modelo aí que eu gostei, um relatório bimestral, semestral ou anual para eu colar no Claude e ele fazer tudo por mim no sistema, com todas as informações”): `#/painel/sige` (📒 Diário › 🏛️ SIGE; `js/sige.js`). 📅 A semana: aulas de todas as turmas, um texto por data real e por turma do SIGE, 📋 Copiar, ☐ Já lancei (`aulas/<dia>.sige`), aula sem registro › Resolver. 🤖 Relatório: bimestre, semestre ou ano, por turma; instruções para o Claude (uma aula primeiro, não inventar, não apagar, não fechar o bimestre, nunca a senha), alunos, aulas, faltas, notas, pendências e conferência; copiar, baixar .txt; colar a resposta (`LANCADO 9A 2027-03-15`) marca as aulas. ⚠️ Padrão corrigido no mesmo dia pelas regras da seção 🏛️ SIGE: só 6º ano, aulas e conteúdos, sem frequência nem notas (sem nome de aluno); ⚙️ muda. Nunca leva laudo, atendimento, comportamento nem código. Leitura completa (a 📸 foto não guarda vistos), 30 min na memória. Teste: `roteiro-sige.js`. **Falta:** ver a tela real do SIGE (foto sem nomes) para acertar os campos.
 - **26/12/2026 — 🔒 Regra nova do Firebase (o professor publica)** (💻 Claude Code): em `docs/firestore.rules`, `config/` só fica aberto para `geral`, `tema`, `horarios` e `remarcadas`; o resto pede sessão (código) e a lista é só do professor. Nova gaveta `ajustesAluno/<alunoId>` (só o professor escreve; só aquele aluno lê), reservada para tirar as marcas por aluno de `config/` (próximo passo). `N.conferirCodigo` grava a sessão antes de perguntar se o aluno assiste em outra turma. Testes: `ferramentas/regras/testar-regras.js` (emulador oficial) e `roteiro-regra-config` (`window.__regra` no simulador).
 - **26/12/2026 — ⚡ Mais leve e dados limpos (varredura)** (💻 Claude Code; 20261226j): os 8 arquivos do painel são `script type="text/plain" data-painel` no `index.html` e só entram por `P.carregarPainel()` (js/portal.js) em `#/painel`, `#/telao`, `#/ver` e `#/testar`; arquivo novo do painel entra na mesma lista. Vinhetas: `P.vinheta.preparar(espalha)` só com a aula iniciada. `.tm-quieto` (js/temas.js) para os enfeites na missão, na prova e no painel. Firebase: sinal "estou aqui" sem reler, placar a cada 30 s, plano de casa uma vez por dia pela 📸 foto, posição do vídeo só quando escorrega. `P.guarda.limpar` trata, no painel, os textos vindos dos registros dos alunos; `P.guarda.cru` dá o original (cópia de segurança). Testes: `roteiro-velocidade`, `roteiro-velocidade-aluno`, `roteiro-dados-limpos`.

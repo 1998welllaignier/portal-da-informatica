@@ -1,0 +1,6 @@
+// fino.mjs <index.html> <de 0-1> <até 0-1>: verificador a 20 quadros por segundo (texto encostando na legenda, no selo, na etapa ou em outro texto)
+import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const b = await chromium.launch({args:['--allow-file-access-from-files']}); const p = await b.newPage({viewport:{width:1920,height:1080}});
+await p.goto('file://'+require('path').resolve(process.argv[2])); await p.waitForFunction('window.__ready',null,{timeout:20000});
+const r = await p.evaluate(async([A,B])=>{ const m={}; for(let i=Math.floor(DEMO.duration*20*A);i<DEMO.duration*20*B;i++){ const t=i/20; await renderAt(t); for(const [k,s] of conferir()){ if(k==='cortado') continue; const key=k+' · '+s; (m[key]=m[key]||[]).push(t); } } return Object.entries(m).map(([k,ts])=>k+'  ('+ts[0].toFixed(2)+'–'+ts[ts.length-1].toFixed(2)+')'); },[+process.argv[3],+process.argv[4]]);
+console.log(r.length? r.join('\n') : 'verificador fino: 0'); await b.close();
