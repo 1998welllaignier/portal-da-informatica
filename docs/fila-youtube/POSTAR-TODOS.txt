@@ -416,3 +416,22 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 26 · 26-8o-ano-M6-Recursao.mp4
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 6: Recursão: o problema dentro do problema! | Prof. Welington Laignier
+DESCRIÇÃO:
+Noite de estreia no cinema! A fila do Léo faz curva no quarteirão, e ele quer saber em que posição está. A matrioska da Bia, a boneca que guarda outra boneca, mostra o segredo: resolver um problema usando uma versão menor dele mesmo.
+
+Neste vídeo:
+• recursão: o problema dentro do problema
+• o passo recursivo e o caso base (condição de parada)
+• a fila do cinema: cada um pergunta para o da frente
+• o que acontece quando não tem caso base
+• a contagem regressiva: 3, 2, 1, Fogo!
+• função: um bloco com nome que pode chamar a si mesmo
+• onde eu uso isso: pastas do computador e fractais
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
