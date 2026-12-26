@@ -83,11 +83,13 @@
   const EXPLORADOR = ["exp_escolas", "exp_alunos", "exp_privado", "exp_progresso"];   // 🧭 Modo Explorador: entra se der para ler
   const DIARIO = "prof/diario/turmas";
 
+  // 🛟 26/12/2026 (varredura): sem internet ou sem cota, as listas voltavam vazias, sem erro, e a cópia saía vazia dizendo que deu certo
+  const SEM_REDE = "o servidor parou de responder no meio da leitura. A cópia NÃO foi feita e as antigas continuam guardadas. Confira a internet e tente de novo";
   async function lerTudo(db, turmaIds, aoAndar) {
     const out = {}, falhas = [];
     const ler = async (caminho, opcional) => {
       try { const q = await db.collection(caminho).get(); const o = {}; q.docs.forEach(d => { o[d.id] = limpo(d.data()); }); out[caminho] = o; }
-      catch (e) { if (!opcional) falhas.push(caminho + ": " + (e.message || e)); }
+      catch (e) { if (P.guarda && P.guarda.semServidor(e)) throw Object.assign(new Error(SEM_REDE), { code: "sem-servidor" }); if (!opcional) falhas.push(caminho + ": " + (e.message || e)); }
       aoAndar && aoAndar(caminho);
     };
     for (const c of COLECOES) await ler(c);
@@ -95,7 +97,7 @@
     // 📒 Diário: o documento de cada turma e as aulas (a pasta "aulas" pode existir mesmo sem o documento da turma)
     await ler(DIARIO);
     const ids = [...new Set([...Object.keys(out[DIARIO] || {}), ...(turmaIds || [])])].sort();
-    for (const id of ids) await ler(DIARIO + "/" + id + "/aulas", true);
+    for (const id of ids) await ler(DIARIO + "/" + id + "/aulas");
     Object.keys(out).forEach(k => { if (/\/aulas$/.test(k) && !Object.keys(out[k]).length) delete out[k]; });
     return { dados: out, falhas };
   }
@@ -216,6 +218,11 @@
     andar("📥 Lendo os dados…");
     let n = 0; const { dados, falhas } = await lerTudo(op.db, op.turmas.map(t => t.id), () => andar(`📥 Lendo os dados… (${++n})`));
     const contagem = {}; Object.keys(dados).forEach(k => { contagem[k] = Object.keys(dados[k]).length; });
+    // a cópia tem de vir inteira: sem alunos, ou bem menor que a anterior, algo faltou
+    const somaDocs = Object.values(contagem).reduce((s, x) => s + x, 0), anterior = await ultima(op.db);
+    if (!contagem.alunos) throw new Error("a lista de alunos veio vazia. A cópia NÃO foi feita. Tente de novo em alguns minutos");
+    if (anterior.total > 50 && somaDocs < anterior.total * 0.6) falhas.push(`Atenção: esta cópia tem ${somaDocs} documentos e a anterior tinha ${anterior.total}. As cópias antigas do Drive foram mantidas.`);
+    const inteira = !falhas.length;
     andar("🧮 Fazendo as contas das notas…");
     const R = [];
     for (const t of op.turmas) { try { const r = await op.resumoTurma(t.id, dados); if (r && r.linhas.length) R.push(Object.assign({ nome: t.nome }, r)); } catch (e) { falhas.push("notas de " + t.nome + ": " + (e.message || e)); } }
@@ -223,7 +230,7 @@
     const completo = { portal: "Portal da Informática", professor: "Prof. Welington Laignier", formato: 1, geradoEm: agora.toISOString(), bimestre: op.bim || "", contagem, falhas, colecoes: dados };
     andar("📦 Montando os arquivos…");
     const texto = JSON.stringify(completo), xlsx = planilha(abasDaPlanilha(R, { quando, bim: op.bim || "", contagem, falhas }));
-    const total = Object.values(contagem).reduce((s, x) => s + x, 0), reg = { ultimaEm: Date.now(), total, turmas: R.length, falhas: falhas.length };
+    const total = Object.values(contagem).reduce((s, x) => s + x, 0), reg = Object.assign({ turmas: R.length, falhas: falhas.length }, inteira ? { ultimaEm: Date.now(), total } : { parcialEm: Date.now() });   // só a cópia inteira conta como "feita" (o 🔔 continua lembrando)
     let arquivos, extra = {};
     if (op.drive) {
       const tok = await op.drive, ant = await ultima(op.db);
@@ -233,7 +240,7 @@
       await enviar(tok, pid, nJson, z || new Blob([texto], { type: "application/json" }), Object.assign({ tipo: "completo" }, props));
       await enviar(tok, pid, nXlsx, xlsx, Object.assign({ tipo: "planilha" }, props));
       andar("🧹 Arrumando a pasta (apagando as cópias antigas)…");
-      try { extra.faxina = await faxina(tok, pid); } catch (e) { falhas.push("faxina da pasta: " + (e.message || e)); }
+      if (inteira) try { extra.faxina = await faxina(tok, pid); } catch (e) { falhas.push("faxina da pasta: " + (e.message || e)); }
       arquivos = [nJson, nXlsx]; extra.pastaLink = "https://drive.google.com/drive/folders/" + pid;
       Object.assign(reg, { destino: "drive", pastaId: pid, auto: !!op.auto });
     } else {

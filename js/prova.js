@@ -186,6 +186,9 @@
     return {
       ir, revisar,
       enviando(on) { enviandoAgora = on; palco.querySelectorAll("button").forEach(b => b.disabled = on); const b = palco.querySelector('[data-x="sim"]'); if (b) b.textContent = on ? "Enviando…" : "Sim, enviar a prova"; },
+      atual: () => atual,
+      semNet(on) { if (on) { travado = true; cobre.hidden = false; cobre.className = "pv-cobre pv-semnet"; cobre.innerHTML = `<div class="pv-cobre-cx" role="alert"><p class="pv-sirene">📡</p><h2>Sem internet</h2><p><b>Suas respostas estão guardadas.</b> Não feche nem desligue: a prova vai ser enviada sozinha assim que a internet voltar.</p><p>Avise o professor.</p></div>`; }
+        else if (cobre.classList.contains("pv-semnet")) { travado = false; cobre.hidden = true; cobre.innerHTML = ""; } },
       pausar(on) { if (on) { travado = true; cobre.hidden = false; cobre.className = "pv-cobre pv-pausa"; cobre.innerHTML = `<div class="pv-cobre-cx"><p class="pv-sirene">⏸️</p><h2>O professor pausou a sua prova</h2><p>Aguarde no seu lugar. As suas respostas estão guardadas.</p></div>`; }
         else if (cobre.classList.contains("pv-pausa")) { travado = false; cobre.hidden = true; cobre.innerHTML = ""; } },
       telaCheia(on) { if (on) { if (cobre.classList.contains("pv-telacheia")) { cobre.hidden = true; cobre.innerHTML = ""; cobre.className = "pv-cobre"; travado = false; } return; }
@@ -225,8 +228,17 @@
     const escolhidas = qs.map(id => Pv.questoes.find(q => q.id === id));
     const ordem = embaralhar(escolhidas, rnd).map(q => ({ ...q, opcoes: q.tipo === "vf" ? q.opcoes : embaralhar(e.tres ? tresOpcoes(aid, q, rnd) : q.opcoes, rnd) }));
     const chave = "portalJK:prova:" + e.alunoId + ":" + aid + ":" + e.tentativa;
-    let resp = {}; try { resp = JSON.parse(sessionStorage.getItem(chave) || "{}"); } catch (x) {}
-    const guardar = () => { try { sessionStorage.setItem(chave, JSON.stringify(resp)); } catch (x) {} };
+    /* 🛟 26/12/2026 (varredura): cada resposta fica guardada na hora, neste computador e na nuvem (junto do sinal “questão tal” que já vai ao painel).
+       Se a aba fecha, o PC reinicia ou o aluno troca de computador, a prova continua de onde parou, com as saídas da tela cheia somadas. */
+    const vivoRef = db().collection("progresso").doc(e.alunoId + "_provavivo"), minha = d => d && d.aid === aid && d.tentativa === e.tentativa && d.dia === N.hoje() && !d.enviada;
+    const respLimpa = o => { if (typeof o === "string") try { o = JSON.parse(o); } catch (x) { o = null; } const r = {}; escolhidas.forEach(q => { if (o && o[q.id] != null) r[q.id] = o[q.id]; }); return r; };
+    let local = {}; try { Object.keys(localStorage).filter(k => k.startsWith("portalJK:prova:")).forEach(k => { let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch (x) {} if (!v || !v.em || Date.now() - v.em > 20 * 3600000) localStorage.removeItem(k); }); local = JSON.parse(localStorage.getItem(chave) || "{}"); } catch (x) { local = {}; }
+    let nuv = null; const lerVivo = () => vivoRef.get().then(x => { if (x.metadata && x.metadata.fromCache) throw new Error("sem resposta"); nuv = (x.exists && x.data()) || {}; return nuv; });
+    await Promise.race([lerVivo().catch(() => null), new Promise(ok => setTimeout(ok, 5000))]);
+    const daNuv = minha(nuv) ? nuv : {}, aqui = respLimpa(local.r), la = respLimpa(daNuv.resp);
+    const resp = (local.em || 0) >= (daNuv.respEm || 0) ? Object.assign({}, la, aqui) : Object.assign({}, aqui, la); let respEm = Math.max(local.em || 0, daNuv.respEm || 0);
+    const guardar = () => { respEm = Date.now(); try { localStorage.setItem(chave, JSON.stringify({ em: respEm, r: resp })); } catch (x) {} };
+    const jaTinha = Object.keys(resp).length;
     const apost = P.apostila(aid);
     document.body.classList.toggle("modo-trilha", !!(apost && apost.trilha));
 
@@ -237,17 +249,28 @@
       <div class="pv-palco"></div>
     </section>`);
     // 📡 painel ao vivo da prova: o aluno avisa em que questão está, quantas respondeu, saídas da tela cheia e alarmes
-    const vivoRef = db().collection("progresso").doc(e.alunoId + "_provavivo");
-    let vivoEstado = { alunoId: e.alunoId, turma: s.turma, tipo: "provavivo", aid, dia: N.hoje(), tentativa: e.tentativa, nq: NQ, atual: 1, respondidas: Object.keys(resp).length, saidas: 0, alarmes: 0, inicio: Date.now(), enviada: false, pc: (N.pcId ? N.pcId() : "") };
-    let vivoTm = null;
-    function vivo(patch) { Object.assign(vivoEstado, patch || {}, { ping: Date.now() }); clearTimeout(vivoTm); vivoTm = setTimeout(() => vivoRef.set(vivoEstado, { merge: true }).catch(() => {}), 400); }
+    let vivoEstado = { alunoId: e.alunoId, turma: s.turma, tipo: "provavivo", aid, dia: N.hoje(), tentativa: e.tentativa, nq: NQ, atual: 1, respondidas: jaTinha, resp: "", respEm, saidas: +daNuv.saidas || 0, alarmes: +daNuv.alarmes || 0, inicio: daNuv.inicio || Date.now(), enviada: false, pc: (N.pcId ? N.pcId() : "") };
+    let vivoTm = null, alarmes0 = vivoEstado.alarmes;
+    // sem ter lido o que já existia, não grava por cima: lê primeiro (a internet pode ter voltado) e soma
+    const gravaVivo = async () => { if (!el.isConnected && !vivoEstado.enviada) return;   // a tela foi aberta de novo: a cópia velha não grava por cima da nova
+      if (!nuv) { try { await lerVivo(); } catch (x) { return; }
+        if (minha(nuv)) { const l2 = respLimpa(nuv.resp); let veio = 0; Object.keys(l2).forEach(q => { if (resp[q] == null) { resp[q] = l2[q]; veio++; } }); vivoEstado.saidas += +nuv.saidas || 0; vivoEstado.alarmes += alarmes0 = +nuv.alarmes || 0; vivoEstado.inicio = nuv.inicio || vivoEstado.inicio; vivoEstado.respondidas = Object.keys(resp).length;
+          if (veio) { guardar(); P.toast(`📥 Chegaram ${veio} respostas que você já tinha marcado.`); UI.ir(UI.atual()); } } }
+      vivoEstado.respEm = respEm; vivoEstado.resp = JSON.stringify(resp);   // em texto: troca inteira (2ª tentativa não herda respostas da 1ª)
+      vivoRef.set(vivoEstado, { merge: true }).catch(() => {}); };
+    function vivo(patch) { Object.assign(vivoEstado, patch || {}, { ping: Date.now() }); clearTimeout(vivoTm); vivoTm = setTimeout(gravaVivo, 400); }
     const UI = P.prova.slides(el.querySelector(".pv-palco"), el.querySelector(".pv-mapa"), ordem, {
       aid, resp, NQ, tres: e.tres,
       aoResponder: () => { guardar(); vivo({ respondidas: Object.keys(resp).length }); },
       aoMudar: i => vivo({ atual: i + 1 }),
-      aoAlarme: n => vivo({ alarmes: n, alarmeEm: Date.now() }),
+      aoAlarme: n => vivo({ alarmes: alarmes0 + n, alarmeEm: Date.now() }),
       aoEnviar: () => enviar(false)
     });
+    if (jaTinha && jaTinha <= NQ) {   // 📝 continua de onde parou
+      const prox = ordem.findIndex(q => resp[q.id] == null), d = document.createElement("dialog"); d.className = "pp-dlg pv-continua"; document.querySelectorAll("dialog.pv-continua").forEach(x => x.remove());
+      d.innerHTML = `<form method="dialog"><h2>📝 Sua prova continua de onde parou</h2><p>${esc(s.nomes[0].split(" ")[0])}, você já respondeu <b>${jaTinha} de ${NQ}</b> ${NQ === 1 ? "questão" : "questões"}. Nada se perdeu.</p><div class="pv-volta" aria-hidden="true"><i style="width:${Math.round(jaTinha / NQ * 100)}%"></i></div><button class="btn btn-grande btn-ok" value="ok">${prox < 0 ? "▶ Conferir e enviar" : `▶ Continuar na questão ${prox + 1}`}</button></form>`;
+      document.body.appendChild(d); d.addEventListener("close", () => d.remove()); if (prox < 0) UI.revisar(); else UI.ir(prox); d.showModal(); addEventListener("hashchange", () => d.remove(), { once: true });
+    }
     // relógio: conta até o horário-limite da turma (+ tempo extra que o professor der); quando zera, envia sozinho
     let enviando = false, ivRel = null, extraMin = 0, pausado = false; const avisos = {};
     // 📣 25/12/2026: as regras da prova antes da 1ª questão, lidas e confirmadas (uma vez por prova)
@@ -256,6 +279,7 @@
     const hm = ms => new Date(ms).toTimeString().slice(0, 5);
     const limite = () => e.ate ? e.ate + extraMin * 60000 : null;
     const tic = () => {
+      if (!el.isConnected && !enviando) { limpar(); return; }   // tela aberta de novo: só a nova conta o tempo e envia
       const r = el.querySelector("#pv-rel"), L = limite(); if (!r || !L) { if (r) r.hidden = true; return; }
       if (pausado) { r.textContent = "⏸️ Prova pausada pelo professor"; return; }
       const falta = L - Date.now(), min = Math.ceil(falta / 60000);
@@ -266,7 +290,7 @@
       r.classList.toggle("acabando", min <= 5);
     };
     tic(); ivRel = setInterval(tic, 1000);
-    vivo({}); const ivVivo = setInterval(() => vivo({}), 30000);
+    vivo({}); const ivVivo = setInterval(() => { if (!el.isConnected) return limpar(); vivo({}); }, 30000);
     // ⏸️ pausar e ⏱️ tempo extra: o professor manda pela configuração da prova (só para este aluno)
     let unCfg = null;
     try { unCfg = db().collection("config").doc(P.docProva ? P.docProva(s.turma) : "prova_" + s.turma).onSnapshot(sn => {
@@ -283,7 +307,8 @@
     addEventListener("hashchange", limpar, { once: true });
     async function enviar(tempo) {
       if (enviando) return; enviando = true; clearInterval(ivRel);
-      UI.enviando(true);
+      UI.enviando(true); guardar();
+      const semNet = setTimeout(() => UI.semNet(true), 6000);   // 📡 sem internet, a gravação fica esperando: o aluno precisa saber
       const acertos = escolhidas.filter(q => resp[q.id] != null && hash(aid, q.id, resp[q.id]) === q.h).length;
       try {
         await db().collection("provas").doc(e.alunoId + "_" + aid + "_" + e.tentativa).set({
@@ -291,10 +316,10 @@
           qs, nq: NQ, tres: !!e.tres, acertos, nota: notaDe(acertos, NQ), enviadoEm: N.FV.serverTimestamp(), dia: N.hoje()
         });
       } catch (err) {
-        enviando = false; UI.enviando(false);
+        clearTimeout(semNet); UI.semNet(false); enviando = false; UI.enviando(false);
         P.toast("Não foi possível enviar. Confira a internet e tente de novo."); console.error(err); return;
       }
-      try { sessionStorage.removeItem(chave); } catch (x) {}
+      clearTimeout(semNet); UI.semNet(false); try { localStorage.removeItem(chave); } catch (x) {}
       vivo({ enviada: true, respondidas: Object.keys(resp).length }); limpar();
       try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (x) {}
       ultimaChecagem = 0;

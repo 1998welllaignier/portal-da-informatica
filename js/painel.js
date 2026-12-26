@@ -477,10 +477,10 @@
       if (tE && SA.d.geral && SA.d.hoje !== undefined && SA.d.liberar !== undefined) { const tx = tarefasTurma(tE, SA.d.geral, SA.d.liberar || {}, SA.d.hoje || {}).txt, sp = em.querySelector(".st"); if (sp.textContent !== tx) sp.textContent = tx; } } catch (e) {}
     try { mesaPintar(); } catch (e) { console.warn("mesa", e); }
     if (!SA.box || !SA.box.isConnected) return;
-    if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; medirTopo(); return; }
+    if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; if (P.guarda) P.guarda.por(SA.box); medirTopo(); return; }
     const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
     const html = saHtml(e, saMini(), false);
-    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (saMini() ? " mini" : ""); SA.box.innerHTML = html; medirTopo(); }
+    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (saMini() ? " mini" : ""); SA.box.innerHTML = html; if (P.guarda) P.guarda.por(SA.box); medirTopo(); }
   }
   /* ============================================================
      🎛️ MESA DA AULA (24/12/2026, pedido e desenho aprovados pelo professor: "um painel de controle da aula… ligar ou desligar
@@ -870,6 +870,7 @@
       "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. <b>🎡 Duas roletas</b>: a de dentro da leitura sorteia quem lê; a das 🧰 Ferramentas serve para qualquer coisa (“O escolhido foi…”, em todas as telas), com a sua própria lista de quem já saiu. Com a Aula ao vivo aberta, toque em ⬇ Ir ao painel e use a 🎡 das Ferramentas. Os botões repetidos (🎬 📖 na Sala de espera, 🏆 🏁 no 🔴 Ao vivo, 🎡 no placar, 🔗 Vídeo do YouTube nas Ferramentas) também voltam no ⚙️. <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
       "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. As tarefas que ele fizer (de qualquer série) valem presença e visto na turma dele, no lugar da última aula que ele perdeu (🎟️ no diário dele). Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento = o aluno foi retirado da sala: a tela dele também para, e fica anotado no diário (na chamada) e na ficha dele (“⚠️ Retirado da sala por comportamento”, com data e hora); 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão, perguntar ou não o motivo e o que o ⚠️ comportamento faz (padrão: tela parada + anotação; desligado, só travam as tarefas).",
+      "<b>🛟 Guardado ou não?</b> No canto do quadro 📊: <b>✅ Tudo guardado</b> · <b>⏳ Guardando…</b> · <b>⚠️ Sem internet: N coisas esperando, não feche</b>. Sem internet, o que você marca fica esperando neste computador e segue sozinho quando ela voltar; se fechar a página antes, perde. Se aparecer <b>📡 Sem resposta do servidor</b>, os dados estão guardados: é só tentar de novo.",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 🔑 tarefas abertas ou fechadas · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎮 Servidor · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
       "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 15 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
@@ -4695,6 +4696,7 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261226-guardado", ic: "🛟", titulo: "O portal avisa quando algo ainda não foi guardado", texto: "No quadro 📊 do alto há um sinal: ✅ Tudo guardado, ⏳ Guardando ou ⚠️ Sem internet. Se estiver em ⚠️, não feche a página: ela grava sozinha quando a internet voltar. Se o servidor não responder, aparece 📡 em vez de uma turma vazia. Para o aluno: a prova continua de onde parou, mesmo em outro computador, e a internet lenta não apaga mais tarefas." },
     { id: "nov-20261225-relturma", ic: "📊", titulo: "Relatório da turma no bimestre", texto: "Em 📒 Diário › 📊 Relatório da turma: presença, notas, assuntos mais difíceis, quem precisa de atenção e destaques, tudo pronto sozinho. 🙈 Esconder nomes serve para mostrar a alguém sem expor os alunos. Tem PDF e 📋 Copiar." },
     { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
     { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No 📒 Diário da turma dele fica escrito por extenso: quem faltou, em qual turma fez a aula, o que fez e como conta (na Chamada, no Registro e num quadro na Frequência). O aluno recebe um aviso explicando." },
@@ -4984,12 +4986,23 @@
     };
   }
 
+  /* 📡 26/12/2026 (varredura; desenho aprovado): sem internet ou sem cota, a lista voltava vazia e parecia que os alunos tinham sumido */
+  function telaSemServidor(sub, arg) {
+    const t = turmasDeAula().find(x => x.id === arg) || turmasDeAula().find(x => x.id === ss.get("painel:turma")), rota = location.hash;
+    const el = tela(topo(auth().currentUser, sub === "turma" ? "" : sub || "") + `<div class="painel erro sem-servidor"><h1>📡 Sem resposta do servidor</h1><p>Os dados${t ? ` do <b>${esc(nomeTurma(t.id))}</b>` : ""} <b>estão guardados</b>. Só não consegui ler agora.</p>
+      <p id="ss-motivo" class="ajuda">Conferindo a internet…</p><p class="ajuda">🔒 Cadastrar aluno e trocar código ficam travados até o servidor responder.</p><p><button type="button" class="btn btn-grande" id="ss-de-novo">🔄 Tentar de novo</button></p></div>`);
+    ligarSair(el); const deNovo = () => { if (el.isConnected && location.hash === rota) window.dispatchEvent(new HashChangeEvent("hashchange")); };
+    el.querySelector("#ss-de-novo").onclick = deNovo; addEventListener("online", () => setTimeout(deNovo, 1500), { once: true });
+    P.guarda.motivo().then(m => { const x = el.querySelector("#ss-motivo"); if (x) x.innerHTML = m === "cota" ? "O <b>limite grátis de hoje do Google</b> acabou. Ele volta de madrugada (por volta das 4h ou 5h). Nada se perdeu." : m === "net" ? "O computador está <b>sem internet</b> agora. Confira o Wi-Fi ou o cabo." : "A internet voltou. Toque em Tentar de novo."; });
+  }
+
   P.painel = {
     async abrir(mount, sub, arg, arg2) {
       mountFn = mount;
       await (N.app(0).pronto);
       await new Promise(ok => { const x = auth().onAuthStateChanged(() => { x(); ok(); }); });
       const u = await entrar();
+      if (P.guarda) P.guarda.ligar();   // 🛟 26/12/2026: o sinal "Tudo guardado" e as listas que não vieram do servidor (js/guarda.js)
       await config().catch(() => null); // 🗓️ já sabe qual bimestre está em uso antes de abrir qualquer aba
       if (P.horarios) await P.horarios.carregar().catch(() => null);   // 🗓️ 17/12/2026: o horário guardado (com data de início) antes de qualquer aba
       if (sub === "provatela") return await telaProvaProjetor(u, arg);   // 📽️ tela da prova no projetor: sem avisos nem perguntas por cima
@@ -5025,6 +5038,7 @@
         return await telaTurmas(u, sub === "turma" ? arg : null);
       } catch (err) {
         console.error(err);
+        if (P.guarda && P.guarda.semServidor(err)) return telaSemServidor(sub, arg);
         tela(`<div class="painel erro"><h1>Não foi possível abrir o painel</h1><p>${esc(err.message || err)}</p>
           <p>Se aparecer “permission” ou “insufficient permissions”, confira se as regras de segurança foram publicadas no Firebase e se você entrou com ${esc(N.EMAIL_PROFESSOR)}.</p></div>`);
       }

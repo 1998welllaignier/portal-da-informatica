@@ -266,7 +266,7 @@
     let v = null;
     const aps = cat().apostilas.filter(a => a.serie === s.serie && !a.oculta && P.doPeriodo(a)).map(a => trilhaDe(a.id) ? apostila(trilhaDe(a.id)) : a).filter(Boolean);
     for (const a of aps) {
-      try { await carregar(a.id); await restaurarNuvem(a.id); } catch (e) { continue; }
+      try { await carregar(a.id); await restaurarNuvem(a.id, true); } catch (e) { continue; }
       const C = P.conteudo[a.id]; if (!C) continue;
       const m = C.missoes.find(mm => { if (mm.id === "rc") return false; const st = statusMissao(a.id, mm.id); return st.basico[0] > 0 && !st.basicoOk; });
       if (m) { v = { aid: a.id, mid: m.id, titulo: m.titulo, icone: m.icone, apTitulo: a.titulo }; break; }
@@ -619,9 +619,9 @@
     return Math.max(p, st.melhor || 0);
   }
   P.pontoAt = pontoAt;
-  function statusMissao(aid, mid) {
+  function statusMissao(aid, mid, progDe) {   // progDe: as contas de outro progresso (🛟 o que está na nuvem somado ao daqui)
     const { pages } = montarMissao(aid, mid);
-    const prog = getProg(aid), ap = apostila(aid) || {}, dominio = ap.modelo === "espiral";
+    const prog = progDe || getProg(aid), ap = apostila(aid) || {}, dominio = ap.modelo === "espiral";
     const res = { leitura: [0, 0], basico: [0, 0], desafio: [0, 0], turbo: [0, 0], revisao: [0, 0], aprov: null, limiar: null, fracas: [] };
     let soma = 0;
     pages.forEach(pg => {
@@ -1099,6 +1099,7 @@
   }
   function relogioAula() {
     try { if (P.nuvem && P.nuvem.sessaoVigiar) P.nuvem.sessaoVigiar(sess.get(), sessaoDerrubada); } catch (e) {}
+    try { vigiarVolta(); } catch (e) {}
     try { ouvirPodio(sess.get()); } catch (e) {}
     try { ouvirTela(sess.get()); } catch (e) {}
     try { ouvirProva(sess.get()); } catch (e) {}
@@ -1137,7 +1138,7 @@
   P.curto = curto; P.quem = quem;
   /* 💬 caixas de mensagem DENTRO da página, no lugar de alert(), confirm() e prompt() do navegador:
      as do navegador podem ser bloqueadas (aí o botão parece não funcionar) e congelam a página inteira (cronômetros param) */
-  function caixa(msg, { botoes, campo, valor }) {
+  function caixa(msg, { botoes, campo, valor, cru }) {   // cru: devolve o valor do botão tocado
     return new Promise(res => {
       const d = document.createElement("dialog"); d.className = "pp-dlg pp-caixa";
       d.innerHTML = `<form method="dialog"><p class="pp-caixa-msg">${esc(msg)}</p>${campo ? `<textarea class="pp-caixa-campo" rows="${String(valor || "").length > 60 || campo === "longo" ? 4 : 1}">${esc(valor == null ? "" : valor)}</textarea>` : ""}
@@ -1145,7 +1146,7 @@
       document.body.appendChild(d);
       const t = d.querySelector("textarea");
       if (t) t.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && campo !== "longo") { e.preventDefault(); d.close("ok"); } });
-      d.addEventListener("close", () => { const v = d.returnValue; res(campo ? (v === "ok" ? t.value : null) : v === "sim" || v === "ok"); d.remove(); });
+      d.addEventListener("close", () => { const v = d.returnValue; res(cru ? v : campo ? (v === "ok" ? t.value : null) : v === "sim" || v === "ok"); d.remove(); });
       d.showModal(); if (t) { t.focus(); t.select(); }
     });
   }
@@ -1202,10 +1203,20 @@
     d.addEventListener("close", () => { const v = d.returnValue; res(ops.some(o => String(o[0]) === v) ? v : null); d.remove(); });
     d.showModal();
   });
+  /* 🚪 Sair (26/12/2026, varredura): antes, sem internet, o botão não fazia nada. Agora tenta enviar por até 5 segundos, diz a verdade sobre o que
+     ficou guardado e sai de qualquer jeito. O que faltou fica neste computador e segue quando o mesmo aluno entrar aqui de novo (nuvem.js › retomar). */
   async function sair() {
     const s = sess.get();
-    if (!(await confirmar(s && s.nuvem ? "Sair do portal? O que você fez já está guardado no painel do professor." : "Sair do portal? Seu progresso fica guardado neste navegador (veja “Privacidade e progresso”).", "Sim, sair"))) return;
-    if (s && s.nuvem) { try { await Promise.all(cat().apostilas.map(a => P.nuvem.enviar(a.id).catch(() => null))); } catch (e) {} try { await P.nuvem.sessaoSoltar(s); } catch (e) {} await P.nuvem.sair(); }
+    if (!(s && s.nuvem)) { if (!(await confirmar("Sair do portal? Seu progresso fica guardado neste navegador (veja “Privacidade e progresso”).", "Sim, sair"))) return; sess.del(); location.hash = "#/"; return; }
+    const N = P.nuvem, falta = () => N.pendencias(s).length > 0, manda = ms => N.ate(Promise.all(cat().apostilas.map(a => N.enviar(a.id).catch(() => null))), ms);
+    if (falta()) { toast("⏳ Guardando o que você fez…"); await manda(5000); }
+    for (;;) {
+      if (!falta()) { if (!(await confirmar("Sair do portal?\n✅ Tudo o que você fez já está com o professor.", "Sim, sair"))) return; break; }
+      const r = await caixa("Sair do portal?\n⚠️ Sem internet. O que você acabou de fazer ficou guardado só neste computador. Avise o professor.", { botoes: [["ok", "Sair assim mesmo", "btn-ok"], ["esp", "Esperar a internet"], ["nao", "Não, voltar"]], cru: true });
+      if (r === "ok") break; if (r !== "esp") return;
+      toast("⏳ Tentando enviar…"); await manda(8000);
+    }
+    await N.ate(N.sessaoSoltar(s), 2500); await N.sair();
     sess.del(); location.hash = "#/";
   }
 
@@ -1395,7 +1406,10 @@
           infos = await Promise.all(infos.map(async (x, i) => { if (x) return x; for (const ta of arq) { const y = await P.nuvem.conferirCodigo(i, ta, cods[i]).catch(() => null); if (y) return Object.assign({}, y, { turma: y.turma || ta }); } return null; })); } }
       catch (err) {
         console.warn(err); bc.disabled = false; bc.textContent = "Continuar ➜";
-        return erro(`Não foi possível conferir o código agora (sem internet?). <a href="#" id="antigo">Entrar sem código, só neste computador</a>.`);
+        // 🛟 26/12/2026: insiste sozinho 2 vezes antes de oferecer o caminho sem código (que não chega ao professor)
+        if ((form.dataset.insiste = (+form.dataset.insiste || 0) + 1) <= 2) { erro("⏳ A internet está lenta. Tentando de novo sozinho…"); setTimeout(() => { if (form.isConnected && !form.hidden) form.requestSubmit(); }, 2500); return; }
+        form.dataset.insiste = 0;
+        return erro(`Não foi possível conferir o código agora (sem internet?). Toque em <b>Continuar</b> para tentar de novo. Se não voltar: <a href="#" id="antigo">Entrar sem código, só neste computador</a> (quando a internet voltar, o portal pede o seu código e junta o que você fez).`);
       } finally { bc.disabled = false; bc.textContent = "Continuar ➜"; }
       const ruins = infos.map((x, i) => x ? null : i).filter(x => x !== null);
       if (ruins.length) {
@@ -1443,6 +1457,7 @@
         try { if (!trilhaS) trilhaS = await trilhaDaDupla(infos, turmaSess); } catch (e) {}
         sess.set({ serie: serieSess, turma: turmaSess, modo, nuvem: true, alunoIds: infos.map(x => x.alunoId), nomes: infos.map(x => x.nome), apelidos: infos.map((x, i) => apels[i] || ""), entrou: Date.now(),
           trilha: trilhaS });
+        juntarSemNet(); setTimeout(() => P.nuvem.retomar().catch(() => {}), 600);   // 🛟 o que ficou só neste computador segue já, sem esperar o avatar
         // 🚦 Sala de espera (20/11/2026): no dia e na hora da aula, quem entra vai para a sala de espera (jogos que dão pontos,
         //    avatar sem pressa, espiar a missão) até o professor dar a 🏁 largada; o avatar de 4 minutos fica para casa e outros dias
         // 📣 🎟️ 25/12/2026: hoje ele assiste à aula de outra turma → aviso lido e confirmado (vale presença e visto na turma dele)
@@ -1460,7 +1475,30 @@
       };
       cf.querySelector("#sim").focus();
     };
-    el.addEventListener("click", ev => { if (ev.target && ev.target.id === "antigo") { ev.preventDefault(); P.telaSerieAntiga(sid, destino); } });
+    el.addEventListener("click", ev => { if (ev.target && ev.target.id === "antigo") { ev.preventDefault(); semNetSerie = sid; P.telaSerieAntiga(sid, destino); } });
+  }
+
+  /* 🔌 Entrou sem código porque a internet caiu (26/12/2026): quando ela volta, aparece um botão para entrar com o código; o que ele fez
+     neste computador é somado ao registro certo (e segue para o professor). */
+  let semNetSerie = "";
+  const JUNTAR = "portalJK:juntar";
+  function vigiarVolta() {
+    const s = sess.get(), tem = document.getElementById("net-voltou"); if (!s || s.nuvem || !s.semNet) { if (tem) tem.remove(); return; }
+    if (tem || vigiarVolta.em) return;
+    const ver = () => { const s1 = sess.get(); if (!s1 || s1.nuvem || !s1.semNet) { clearInterval(vigiarVolta.em); vigiarVolta.em = 0; return; }
+      if (navigator.onLine === false || !P.nuvem || !P.nuvem.pronto || document.getElementById("net-voltou")) return;
+      P.nuvem.db().collection("config").doc("geral").get().then(sn => { if (sn.metadata && sn.metadata.fromCache || document.getElementById("net-voltou")) return; clearInterval(vigiarVolta.em); vigiarVolta.em = 0;
+        const b = h(`<div class="net-voltou" id="net-voltou" role="status"><span>🌐 <b>A internet voltou!</b> Entre com o seu código: o que você fez aqui vai junto para o professor.</span><button type="button" class="btn btn-ok">Entrar com meu código</button></div>`);
+        document.body.appendChild(b); b.querySelector("button").onclick = () => { const s2 = sess.get() || s1, l = {}; cat().apostilas.forEach(a => { const k = progressoKey(a.id); if (k && store.get(k, null)) l[a.id] = k; });
+          try { sessionStorage.setItem(JUNTAR, JSON.stringify(l)); } catch (e) {} b.remove(); P.modoAntigo = false; semNetSerie = ""; sess.del(); location.hash = "#/serie/" + s2.serie; }; }).catch(() => {}); };
+    vigiarVolta.em = setInterval(ver, 15000); addEventListener("online", () => setTimeout(ver, 1500), { once: true });
+  }
+  function juntarSemNet() {   // logo depois de entrar com o código: soma o que foi feito sem internet neste computador
+    let l = null; try { l = JSON.parse(sessionStorage.getItem(JUNTAR) || "null"); sessionStorage.removeItem(JUNTAR); } catch (e) {} if (!l) return;
+    let n = 0; Object.entries(l).forEach(([aid, k]) => { const v = store.get(k, null); if (!v) return; const p = getProg(aid);
+      Object.entries(v.atv || {}).forEach(([id, st]) => { const a = p.atv[id]; if (st && (!a || (!a.status && st.status) || (st.status && (st.quando || 0) > (a.quando || 0)))) { p.atv[id] = st; n++; } });
+      Object.entries(v.visitas || {}).forEach(([x, t]) => { if (!p.visitas[x]) p.visitas[x] = t; }); setProg(aid, p); store.del(k); });
+    if (n) toast(`🔌 ${n === 1 ? "1 tarefa feita" : n + " tarefas feitas"} sem internet foram para o seu registro.`);
   }
 
   function telaSerieAntiga(sid, destino) {
@@ -1512,7 +1550,7 @@
       if (modo === "dupla" && ok(n1) && ok(n2) && norm(n1) === norm(n2)) err.push("Os dois nomes estão iguais.");
       const fe = el.querySelector("#ferro");
       if (err.length) { fe.innerHTML = err.map(esc).join("<br>"); fe.hidden = false; return; }
-      sess.set({ serie: sid, turma: t.value, modo, nomes: modo === "dupla" ? [n1, n2] : [n1], apelidos: modo === "dupla" ? [a1, a2] : [a1], entrou: Date.now() });
+      sess.set({ serie: sid, turma: t.value, modo, nomes: modo === "dupla" ? [n1, n2] : [n1], apelidos: modo === "dupla" ? [a1, a2] : [a1], entrou: Date.now(), ...(semNetSerie === sid ? { semNet: true } : {}) });
       location.hash = destino || "#/apostilas";
     };
     setTimeout(() => el.querySelector("#n1").focus(), 50);
@@ -1592,16 +1630,16 @@
       <details class="painel como-usar"><summary>📘 Como usar esta apostila</summary>${blocos(C.comoUsar.filter(b => !(b.t === "p" && /Tudo na apostila|escreve e desenha/.test(b.h))))}
         <p><strong>No portal:</strong> faça junto com o professor a missão do dia. Quando terminar o 🟢 Básico, aparece a faixa verde <strong>“Básico concluído”</strong>: tudo fica registrado sozinho, e você escolhe entre o Desafio (nota maior) e os jogos livres.</p></details>
       <div class="row-btns"><a class="btn btn-sec" href="#/imprimir/${aid}">🖨️ Versão para imprimir</a>
-        <button class="btn btn-sec" id="exp" type="button">📥 Baixar minhas respostas</button>
-        <button class="btn btn-sec" id="apagar" type="button">🧹 Apagar meus dados deste computador</button></div>
+        ${s.nuvem ? "" : `<button class="btn btn-sec" id="exp" type="button">📥 Baixar minhas respostas</button>
+        <button class="btn btn-sec" id="apagar" type="button">🧹 Apagar meus dados deste computador</button>`}</div>
     </section>`);
-    document.getElementById("exp").onclick = () => exportar(aid);
+    if (!s.nuvem) document.getElementById("exp").onclick = () => exportar(aid);   // 🛟 26/12/2026: só no modo antigo (sem código); com código, tudo já vai para o painel
     // 🔒 na hora da aula da turma, a Sala de jogos livre fica fechada (abre pelo 🏁 fim da missão, com o básico concluído)
     const ctaJ = document.getElementById("cta-jogos");
     const fechaJ = (t1, t2) => { if (ctaJ.isConnected) ctaJ.outerHTML = `<div class="jogos5-cta jogos5-fechada" id="cta-jogos" role="note"><span class="jogos5-ic">🔒</span><span><b>${t1}</b><small>${t2}</small></span></div>`; };
     if (ctaJ && !jogosLiberadoPeloFim(s)) aulaAgora(s).then(async sim => { if (!sim && await salaForaFechada(s)) return fechaJ("Sala de jogos fechada por enquanto", "Termine o 🟢 Básico de uma missão: no “Resumo do que fiz” ela abre para você."); if (!sim || !ctaJ.isConnected) return;
       ctaJ.outerHTML = `<div class="jogos5-cta jogos5-fechada" id="cta-jogos" role="note"><span class="jogos5-ic">🔒</span><span><b>Sala de jogos fechada durante a aula</b><small>Termine o 🟢 Básico da missão: no “Resumo do que fiz” ela abre para você.</small></span></div>`; });
-    document.getElementById("apagar").onclick = async () => {
+    if (!s.nuvem) document.getElementById("apagar").onclick = async () => {
       if (!(await confirmar("Apagar todas as suas respostas desta apostila neste computador? Não dá para desfazer.", "Sim, apagar"))) return;
       store.del(progressoKey(aid)); toast("Seus dados desta apostila foram apagados deste computador."); telaApostila(aid);
     };
@@ -1747,10 +1785,28 @@
     }
   }
 
-  // traz da nuvem o que o aluno já fez (espera no máximo 4 segundos)
-  async function restaurarNuvem(aid) {
-    const s = sess.get(); if (!s || !s.nuvem || !P.nuvem || !P.nuvem.pronto) return;
-    await Promise.race([P.nuvem.restaurar(aid).catch(e => console.warn(e)), new Promise(ok => setTimeout(ok, 4000))]);
+  /* 🛟 Traz da nuvem o que o aluno já fez (26/12/2026, varredura). Rápido na internet normal; se demorar, a tela diz “Buscando o que você já fez…”
+     e tenta de novo sozinha. Depois de 12 segundos aparece “Fazer assim mesmo”: nada se perde, porque a gravação sempre junta com o que já existe
+     (js/nuvem.js). quieto = sem a tela (consultas por trás). */
+  const semEsperar = new Set();
+  function insistir(aid) {   // por trás, até conseguir
+    if (semEsperar.has(aid)) return; semEsperar.add(aid);
+    const iv = setInterval(() => { const s = sess.get(); if (!s || !s.nuvem) { clearInterval(iv); semEsperar.delete(aid); return; }
+      P.nuvem.restaurar(aid).then(() => { clearInterval(iv); semEsperar.delete(aid); toast("📥 Chegou o que você já tinha feito antes. Está tudo somado."); try { atualizarTrilha(aid); } catch (e) {} }, () => {}); }, 8000);
+  }
+  async function restaurarNuvem(aid, quieto) {
+    const s = sess.get(); if (!s || !s.nuvem || !P.nuvem || !P.nuvem.pronto || P.nuvem.restaurado(aid)) return;
+    const esp = ms => new Promise(ok => setTimeout(() => ok(null), ms)), tenta = () => P.nuvem.restaurar(aid).then(() => true, e => { console.warn("restaurar:", e); return false; });
+    if (quieto || semEsperar.has(aid)) { await Promise.race([tenta(), esp(quieto ? 4000 : 600)]); return; }
+    let p = tenta(), r = await Promise.race([p, esp(1500)]); if (r) return;
+    const cx = h(`<div class="bn-cobre" role="status"><div class="bn-cx"><h2>⏳ Buscando o que você já fez…</h2><div class="bn-barra" aria-hidden="true"><i></i></div><p>Seus pontos e tarefas estão guardados. A internet está lenta: só um instante.</p>
+      <div class="row-btns"><button type="button" class="btn btn-sec" data-b="de-novo">🔄 Tentar de novo</button><button type="button" class="btn btn-ok" data-b="mesmo" hidden>▶ Fazer assim mesmo</button></div><p class="bn-nota" hidden>Pode começar. O que você fizer agora será somado ao que já está guardado.</p></div></div>`);
+    document.body.appendChild(cx); let fim = null; const acabou = new Promise(ok => { fim = ok; }), saiu = () => fim("saiu"); addEventListener("hashchange", saiu, { once: true });
+    let agora = null; const jaVai = () => new Promise(ok => { agora = ok; });
+    cx.querySelector('[data-b="de-novo"]').onclick = () => agora && agora(null); cx.querySelector('[data-b="mesmo"]').onclick = () => fim("mesmo");
+    const t = setTimeout(() => cx.querySelectorAll('[data-b="mesmo"], .bn-nota').forEach(x => { x.hidden = false; }), 10500);
+    for (;;) { r = r === false ? await Promise.race([acabou, jaVai(), esp(3000)]) : await Promise.race([acabou, p]); if (r) break; if (r === null) { p = tenta(); r = undefined; } }
+    clearTimeout(t); removeEventListener("hashchange", saiu); cx.remove(); if (r === "mesmo") insistir(aid);
   }
 
   /* 🔁 Revisão: quais missões a turma estudou (para a Revisão mostrar só elas). Ordem: o que o painel gravou hoje

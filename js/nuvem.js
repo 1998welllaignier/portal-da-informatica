@@ -56,7 +56,7 @@
      (bateria do relógio fraca), o aluno ficava “aguardando o professor iniciar” a aula toda e aparecia como faltou. */
   const hoje = () => { const d = new Date(P.relogio && P.relogio.agora ? P.relogio.agora() : Date.now()); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   N.hoje = hoje;
-  const restaurados = {}, enviados = {}, jaOk = {};
+  const restaurados = {}, enviados = {};
   const limpo = o => JSON.parse(JSON.stringify(o == null ? null : o));
   const esperarAuth = auth => new Promise(ok => { const u = auth.onAuthStateChanged(x => { u(); ok(x); }); });
 
@@ -149,7 +149,7 @@
         if (d.uid && d.uid !== u.uid) return false;
         t.set(ref, { alunoId: id, turma: s.turma, tipo: "sessao", uid: u.uid, ping: N.FV.serverTimestamp(), pc: pcId() }, { merge: true }); return true;
       }).then(ok => { if (ok === false && vigia && vigia.chave === chave) { vigia.parar(); aoSair && aoSair(); } }).catch(() => {}); });
-    ping(); const iv = setInterval(ping, 60000);
+    ping(); const iv = setInterval(ping, 60000); setTimeout(() => N.retomar().catch(() => {}), 1500);
     s.alunoIds.forEach((id, i) => { try { unsubs.push(app(i).db.collection("progresso").doc(id + "_sessao").onSnapshot(sn => {
       const d = sn.exists ? sn.data() : {}, u = app(i).auth.currentUser;
       if (d.uid && u && d.uid !== u.uid && vigia && vigia.chave === chave) { vigia.parar(); aoSair && aoSair(); } }, () => {})); } catch (e) {} });
@@ -175,13 +175,15 @@
     } catch (e) { return false; }
   };
 
+  const ate = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(r => setTimeout(r, ms))]);
+  N.ate = ate;
   N.sair = async function () {
     Object.keys(restaurados).forEach(k => delete restaurados[k]);
-    Object.keys(enviados).forEach(k => delete enviados[k]);
+    Object.keys(enviados).forEach(k => delete enviados[k]); Object.keys(BASE).forEach(k => delete BASE[k]); Object.keys(timers).forEach(k => clearTimeout(timers[k]));
     for (let i = 0; i < apps.length; i++) {
       try {
         const u = apps[i].auth.currentUser;
-        if (u && u.isAnonymous) { await apps[i].db.collection("sessoes").doc(u.uid).delete().catch(() => null); await apps[i].auth.signOut(); }
+        if (u && u.isAnonymous) { await ate(apps[i].db.collection("sessoes").doc(u.uid).delete().catch(() => null), 2500); await ate(apps[i].auth.signOut(), 2500); }   // 🚪 sem internet a gravação fica esperando: não prende o Sair
       } catch (e) { /* segue */ }
     }
   };
@@ -201,73 +203,118 @@
     return { atv, vis };
   }
 
-  const timers = {};
-  N.agendar = function (aid) {
+  /* 🛟 NÃO PERDER NADA (26/12/2026, varredura): nunca gravar uma missão sem antes ter lido o que já está guardado nela.
+     Antes, se a leitura falhava ou demorava, a missão abria vazia e a primeira tarefa feita trocava tudo o que estava na nuvem.
+     BASE = o que a nuvem tem de cada aluno em cada missão (lido uma vez por sessão). Na hora de gravar, junta tarefa por tarefa:
+     fica a mais nova. Se a leitura falhar, não grava: marca como pendente e tenta de novo sozinho.
+     O que ainda não foi enviado fica anotado neste navegador (portalJK:pend:<aluno>) e segue na próxima vez que ele entrar aqui. */
+  const BASE = {}, lendo = {}, kBase = (alunoId, aid, mid) => alunoId + "|" + aid + "/" + mid;
+  function lerBase(i, alunoId, aid, mid) {
+    const k = kBase(alunoId, aid, mid); if (BASE[k]) return Promise.resolve(BASE[k]); if (lendo[k]) return lendo[k];
+    return lendo[k] = app(i).db.collection("progresso").doc(alunoId + "_" + aid + "_" + mid).get().then(sn => {
+      if (sn.metadata && sn.metadata.fromCache) throw new Error("sem resposta do servidor");
+      const d = sn.exists ? sn.data() : {}; let atv = {}; try { atv = typeof d.atv === "string" ? JSON.parse(d.atv) : (d.atv || {}); } catch (e) { atv = {}; }
+      return BASE[k] = { atv, vis: d.vis || {}, ok: !!d.basicoOk };
+    }).finally(() => { delete lendo[k]; });
+  }
+  // de cada tarefa, fica a da nuvem quando aqui não há nada ou quando ela é mais nova (♾️ laboratório: a que tem mais respostas)
+  const daNuvem = (loc, st) => { if (!st) return false; if (!st.status && loc && (loc.tot || 0) >= (st.tot || 0)) return false; return !loc || !loc.status || ((st.quando || 0) > (loc.quando || 0) && !!st.status); };
+  function juntar(loc, nuv) { const r = Object.assign({}, loc); let veio = false; Object.entries(nuv || {}).forEach(([id, st]) => { if (daNuvem(loc[id], st)) { r[id] = st; veio = true; } }); return { r, veio }; }
+  const chavePend = s => "portalJK:pend:" + ((s && s.alunoIds) || []).join("+");
+  const lerPend = s => { try { return JSON.parse(localStorage.getItem(chavePend(s)) || "{}") || {}; } catch (e) { return {}; } };
+  const gravPend = (s, o) => { try { if (Object.keys(o).length) localStorage.setItem(chavePend(s), JSON.stringify(o)); else localStorage.removeItem(chavePend(s)); } catch (e) {} document.dispatchEvent(new CustomEvent("nuvem:pendencias")); };
+  N.pendencias = s => { s = s || (P.sess && P.sess.get()); return s && s.nuvem ? Object.keys(lerPend(s)) : []; };
+
+  const timers = {}, falhas = {}, rodando = {}, proxima = {}, vez = {};
+  N.agendar = function (aid, espera) {
     const s = P.sess && P.sess.get();
     if (!s || !s.nuvem) return;
+    vez[aid] = (vez[aid] || 0) + 1; const pd = lerPend(s); if (!pd[aid]) { pd[aid] = Date.now(); gravPend(s, pd); }
     clearTimeout(timers[aid]);
-    timers[aid] = setTimeout(() => N.enviar(aid).catch(e => console.warn("nuvem:", e)), 1500);
+    timers[aid] = setTimeout(() => N.enviar(aid).then(() => { falhas[aid] = 0; }, e => { console.warn("nuvem:", e); falhas[aid] = (falhas[aid] || 0) + 1; N.agendar(aid, Math.min(60000, 4000 * falhas[aid])); }), espera || 1500);
+  };
+  addEventListener("online", () => { const s = P.sess && P.sess.get(); if (s && s.nuvem) Object.keys(lerPend(s)).forEach(aid => N.agendar(aid, 800)); });
+  // 📤 o que ficou guardado só neste navegador na última vez (saiu ou fechou sem internet) segue agora
+  N.retomar = async function () {
+    const s = P.sess && P.sess.get(); if (!s || !s.nuvem) return;
+    for (const aid of Object.keys(lerPend(s))) { try { await P.carregarApostila(aid); await N.restaurar(aid); } catch (e) {} N.agendar(aid, 500); }
   };
 
-  N.enviar = async function (aid) {
+  // uma gravação por vez em cada apostila; o que mudar no meio vai na seguinte
+  N.enviar = function (aid) {
+    if (rodando[aid]) return proxima[aid] = proxima[aid] || rodando[aid].catch(() => {}).then(() => { delete proxima[aid]; return N.enviar(aid); });
+    return rodando[aid] = enviarJa(aid).finally(() => { delete rodando[aid]; });
+  };
+  async function enviarJa(aid) {
     const s = P.sess.get(); if (!s || !s.nuvem) return;
     const C = P.conteudo[aid]; if (!C) return;
-    const ap = P.apostila(aid) || {};
-    const prog = P.getProg(aid);
-    const dia = hoje();
+    const ap = P.apostila(aid) || {}, minhaVez = vez[aid] || 0;
+    const dia = hoje(), corr = (P.relogio && P.relogio.agora ? P.relogio.agora() : Date.now()) - Date.now();
+    // o dia em que a tarefa foi feita: hoje, ou o dia certo quando ela ficou guardada no computador e só agora está seguindo
+    const diaDe = q => { if (!q || Math.abs(Date.now() - q) < 12 * 3600000) return dia; const d = new Date(q + corr), x = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return x > dia ? dia : x; };
     for (const m of C.missoes) {
-      const r = recorte(aid, m.id, prog);
-      if (!Object.keys(r.atv).length && !Object.keys(r.vis).length) continue;
-      const st = P.statusMissao(aid, m.id);
+      const loc = recorte(aid, m.id, P.getProg(aid));
+      if (!Object.keys(loc.atv).length && !Object.keys(loc.vis).length) continue;
       const chave = aid + "/" + m.id;
-      let xpVisto = null; try { if (P.podio && P.podio.xpDoc) xpVisto = P.podio.xpDoc(aid, m.id, prog.atv || {}); } catch (e) {}
-      const assinatura = JSON.stringify([r, st, xpVisto]);
+      let xpL = null; try { if (P.podio && P.podio.xpDoc) xpL = P.podio.xpDoc(aid, m.id, P.getProg(aid).atv || {}); } catch (e) {}
+      const assinatura = JSON.stringify([loc, P.statusMissao(aid, m.id), xpL]);
       if (enviados[chave] === assinatura) continue;
-      const okB = !!st.basicoOk;   // 🎯 21/11/2026: no modelo em espiral, o visto pede o aproveitamento mínimo (statusMissao)
+      let veioAlgo = false;
       for (let i = 0; i < s.alunoIds.length; i++) {
-        const alunoId = s.alunoIds[i];
-        const ref = app(i).db.collection("progresso").doc(alunoId + "_" + aid + "_" + m.id);
-        if (!okB && m.id !== "rc" && jaOk[chave + alunoId] === undefined) { try { const sn = await ref.get(); jaOk[chave + alunoId] = !!(sn.exists && sn.data().basicoOk); } catch (e) { jaOk[chave + alunoId] = true; } }
-        await ref.set(limpo({
+        const alunoId = s.alunoIds[i], base = await lerBase(i, alunoId, aid, m.id);
+        const J = juntar(loc.atv, base.atv), atv = J.r, vis = Object.assign({}, base.vis, loc.vis);
+        const novas = Object.entries(loc.atv).filter(([id, st]) => atv[id] === st && JSON.stringify(st) !== JSON.stringify(base.atv[id])).map(([, st]) => st);
+        const visNovas = Object.keys(loc.vis).filter(k => !base.vis[k]).map(k => +loc.vis[k] || 0), ult = novas.length ? Math.max(...novas.map(st => st.quando || 0)) : Math.max(0, ...visNovas);
+        const prog = P.getProg(aid), pj = { visitas: Object.assign({}, prog.visitas), atv: Object.assign({}, prog.atv, atv) };
+        // as chaves das visitas na nuvem são as da página sem sinais; as que já estão aqui ficam como estão
+        Object.entries(base.vis).forEach(([pg, t]) => { if (!pj.visitas[m.id + "/" + pg]) pj.visitas[m.id + "/" + pg] = t; });
+        // volta para este computador só o que faltava ou é mais novo; a tarefa que ele está refazendo agora continua como está na tela
+        if (i === 0 && J.veio) { const at2 = Object.assign({}, prog.atv); Object.keys(atv).forEach(id => { if (atv[id] !== loc.atv[id] && (!at2[id] || at2[id].status)) at2[id] = atv[id]; }); P.setProg(aid, Object.assign({}, prog, { visitas: pj.visitas, atv: at2 }), true); veioAlgo = true; }
+        const st = P.statusMissao(aid, m.id, pj);
+        let xpVisto = null; try { if (P.podio && P.podio.xpDoc) xpVisto = P.podio.xpDoc(aid, m.id, pj.atv); } catch (e) {}
+        const okB = !!st.basicoOk;   // 🎯 21/11/2026: no modelo em espiral, o visto pede o aproveitamento mínimo (statusMissao)
+        const dias = { [dia]: Date.now() }; if (novas.length && novas.every(x => diaDe(x.quando) !== dia)) delete dias[dia]; novas.forEach(x => { const d = diaDe(x.quando); dias[d] = Math.max(dias[d] || 0, d === dia ? Date.now() : x.quando); });
+        await app(i).db.collection("progresso").doc(alunoId + "_" + aid + "_" + m.id).set(limpo({
           alunoId, turma: s.turma, aid, mid: m.id, unidade: ap.unidade || "", ano: new Date().getFullYear(),
           leitura: st.leitura, basico: st.basico, ...(st.aprov != null ? { basicoAprov: Math.round(st.aprov * 100), basicoLimiar: Math.round(st.limiar * 100) } : {}), desafio: st.desafio, turbo: st.turbo, revisao: st.revisao,
           // 🔒 o visto não volta atrás (17/11/2026): se entrar tarefa obrigatória nova numa missão já concluída, quem já tinha
           //    o Básico continua com ele (só grava basicoOk:false em quem nunca concluiu)
-          ...(okB || m.id === "rc" || !jaOk[chave + alunoId] ? { basicoOk: m.id === "rc" ? false : okB } : {}), atv: JSON.stringify(r.atv), vis: r.vis,  // atv em texto: o Firestore não aceita listas dentro de listas
+          ...(okB || m.id === "rc" || !base.ok ? { basicoOk: m.id === "rc" ? false : okB } : {}), atv: JSON.stringify(atv), vis,  // atv em texto: o Firestore não aceita listas dentro de listas
           ...(m.id === "rc" && Array.isArray(P.recMissoes) && P.notaRecuperacao ? (x => x ? { notaRec: x.nota, recFeitas: x.feitas, recTotal: x.total, recMissoes: P.recMissoes } : {})(P.notaRecuperacao(aid)) : {}),
           dupla: s.alunoIds.length > 1 ? s.alunoIds.filter(x => x !== alunoId) : [],
           // 🏆 26/11/2026: o XP da missão exatamente como a barra do aluno mostra; o placar, o Ao vivo e o pódio usam este número
           ...(xpVisto != null ? { xp: xpVisto } : {}),
-          ...(okB && m.id !== "rc" ? { basicoOkEm: { [dia]: Date.now() } } : {}),   // 💰 23/12/2026: no mesmo envio (antes era uma 2ª gravação a cada resposta)
-          dias: { [dia]: Date.now() }, atualizado: Date.now()
+          ...(okB && m.id !== "rc" ? { basicoOkEm: { [diaDe(ult)]: Date.now() } } : {}),   // 💰 23/12/2026: no mesmo envio (antes era uma 2ª gravação a cada resposta)
+          dias, atualizado: Date.now()
         }), { merge: true });
+        BASE[kBase(alunoId, aid, m.id)] = { atv, vis, ok: base.ok || (okB && m.id !== "rc") };
       }
-      enviados[chave] = assinatura;
+      if (!veioAlgo) enviados[chave] = assinatura;
       N.ultimoEnvio = Date.now();
       document.dispatchEvent(new CustomEvent("nuvem:enviado", { detail: { aid, mid: m.id } }));
     }
-  };
+    if ((vez[aid] || 0) === minhaVez) { const pd = lerPend(s); if (pd[aid]) { delete pd[aid]; gravPend(s, pd); } }
+  }
 
-  /* Ao abrir uma apostila: traz da nuvem o que o aluno já fez em outro computador */
-  N.restaurar = async function (aid) {
-    const s = P.sess.get(); if (!s || !s.nuvem) return;
-    const chave = s.alunoIds[0] + "|" + aid; if (restaurados[chave]) return;
-    const C = P.conteudo[aid]; if (!C) return;
-    const prog = P.getProg(aid);
-    let mudou = false;
-    const snaps = await Promise.all(C.missoes.map(m => app(0).db.collection("progresso").doc(s.alunoIds[0] + "_" + aid + "_" + m.id).get().catch(() => null)));
-    snaps.forEach((sn, k) => {
-      if (!sn || !sn.exists) return;
-      const d = sn.data(), mid = C.missoes[k].id;
-      let atv = {}; try { atv = typeof d.atv === "string" ? JSON.parse(d.atv) : (d.atv || {}); } catch (e) { atv = {}; }
-      Object.entries(atv).forEach(([id, st]) => {
-        const loc = prog.atv[id];
-        if (st && !st.status && loc && (loc.tot || 0) >= (st.tot || 0)) return;   // ♾️ laboratório: fica o que tem mais respostas (não volta atrás)
-        if (!loc || !loc.status || ((st.quando || 0) > (loc.quando || 0) && st.status)) { prog.atv[id] = st; mudou = true; }
-      });
-      Object.entries(d.vis || {}).forEach(([pg, t]) => { if (!prog.visitas[mid + "/" + pg]) { prog.visitas[mid + "/" + pg] = t; mudou = true; } });
-    });
-    restaurados[chave] = true;
-    if (mudou) P.setProg(aid, prog, true);
+  /* Ao abrir uma apostila: traz da nuvem o que o aluno já fez em outro computador. Se alguma missão não puder ser lida, dá erro:
+     quem chamou mostra “Buscando o que você já fez…” e tenta de novo. */
+  N.restaurado = aid => { const s = P.sess.get(); return !s || !s.nuvem || !!restaurados[s.alunoIds[0] + "|" + aid]; };
+  const trazendo = {};
+  N.restaurar = function (aid) {
+    const s = P.sess.get(); if (!s || !s.nuvem) return Promise.resolve();
+    const chave = s.alunoIds[0] + "|" + aid; if (restaurados[chave]) return Promise.resolve();
+    const C = P.conteudo[aid]; if (!C) return Promise.resolve();
+    return trazendo[chave] = trazendo[chave] || (async () => {
+      let erro = null; const docs = await Promise.all(C.missoes.map(m => lerBase(0, s.alunoIds[0], aid, m.id).catch(e => { erro = e; return null; })));
+      const prog = P.getProg(aid); let mudou = false, falta = false;   // lido só agora: o que o aluno respondeu enquanto esperava continua valendo
+      docs.forEach((b, k) => { if (!b) return; const mid = C.missoes[k].id;
+        const J = juntar(prog.atv, b.atv); if (J.veio) { prog.atv = J.r; mudou = true; }
+        Object.entries(b.vis).forEach(([pg, t]) => { if (!prog.visitas[mid + "/" + pg]) { prog.visitas[mid + "/" + pg] = t; mudou = true; } });
+        const r = recorte(aid, mid, prog).atv; if (Object.keys(r).some(id => !b.atv[id] || ((r[id].quando || 0) > (b.atv[id].quando || 0) && r[id].status))) falta = true; });
+      if (mudou) P.setProg(aid, prog, true);
+      if (erro) throw erro;
+      restaurados[chave] = true; if (falta) N.agendar(aid);
+      document.dispatchEvent(new CustomEvent("nuvem:restaurado", { detail: { aid, mudou } }));
+    })().finally(() => { delete trazendo[chave]; });
   };
 })();
