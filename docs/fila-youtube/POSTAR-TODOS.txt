@@ -512,3 +512,60 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 31 · 31-9o-ano-M6-Programacao-por-eventos.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 6: Programação por eventos: quando acontecer, faça! | Prof. Welington Laignier
+DESCRIÇÃO:
+O Rafa fez um contador de cliques, mas o programa terminou antes do primeiro clique. Dentro do celular, o Quartel dos Alarmes mostra outro jeito de programar: esperar alguma coisa acontecer e, então, reagir.
+
+Neste vídeo:
+• evento: algo que acontece e o programa percebe
+• tratador de evento: os blocos que rodam quando o evento acontece
+• notificação e sensores
+• o bloco quando acontecer, faça
+• a variável que conta os cliques: 1, 2, 3
+• eventos e estados juntos formam um autômato
+• onde eu uso isso: aplicativos, porta automática e jogos
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 32 · 32-9o-ano-M7-O-semaforo.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 7: O semáforo: um autômato na esquina | Prof. Welington Laignier
+DESCRIÇÃO:
+O Rafa apertou o botão de pedestre, o sinal ficou amarelo, e ele apertou mais dez vezes. Nada mudou! O botão quebrou? Dentro do semáforo gira a Roda das Cores, que segue uma regra.
+
+Neste vídeo:
+• os três estados: verde, amarelo e vermelho
+• temporizador (timer) e o evento tique
+• ciclo: a sequência que sempre se repete
+• o botão de pedestre é outra entrada
+• a tabela de transição do botão
+• a variável luz e o programa com se e senão
+• onde eu uso isso: semáforos, micro-ondas, despertador e jogos
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 33 · 33-9o-ano-M8-O-mapa-da-escola-em-grafo.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 8: O mapa da escola em grafo | Prof. Welington Laignier
+DESCRIÇÃO:
+Dia de visitas na escola! A Júlia e o Rafa são os guias, mas o caminho de sempre está em reforma. A planta da escola vira um mapa de metrô, e o grafo mostra o novo caminho mais curto.
+
+Neste vídeo:
+• da planta ao grafo: lugares são vértices e corredores são arestas
+• peso: os minutos de caminhada
+• grau: qual é o lugar mais conectado
+• o caminho mais curto é o de menor soma
+• interditar é tirar a aresta
+• rota de fuga: o caminho mais curto e seguro até a saída
+• onde eu uso isso: mapas de emergência, shoppings, aeroportos e aplicativos de mapa
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
