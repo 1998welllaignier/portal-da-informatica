@@ -435,3 +435,22 @@ Depois do vídeo, abra a Missão 6 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 27 · 27-8o-ano-M7-Ordenacao-por-selecao.mp4
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 7: Ordenação por seleção: escolher o menor! | Prof. Welington Laignier
+DESCRIÇÃO:
+No porto, o Léo opera um guindaste gigante, e cada troca de contêiner gasta muito combustível. Com o método da bolha, o tanque quase secou! A Bia tem uma ideia: procurar o menor e colocar direto no lugar certo.
+
+Neste vídeo:
+• ordenação por seleção (selection sort): escolher o menor
+• mínimo: o menor valor de um grupo de números
+• os quatro passos do método
+• rodada e parte ordenada
+• funciona com nomes também, em ordem alfabética
+• bolha ou seleção: qual faz menos trocas?
+• onde eu uso isso: times do recreio, cartas na mão e o pódio
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
