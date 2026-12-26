@@ -20,7 +20,7 @@
   const turmasDaSerie = t => { const se = ((P.catalogo && P.catalogo.series) || []).find(s => (s.turmas || []).some(x => x.id === t)); if (!se || se.agregados) return [];
     return (se.turmas || []).filter(x => !x.livre && !x.arquivada && !x.teste); };
   // média das últimas N aulas finalizadas (com pelo menos 1 aluno com pontos)
-  const conta = (copa, n) => { const ano = P.calendario ? P.calendario.anoLetivo() : "", dias = Object.keys(copa || {}).filter(d => ((copa[d] || {}).n || 0) > 0 && (!ano || d.slice(0, 4) === ano))   // 26/12/2026: só o ano letivo em uso (a turma nova não herda os pontos da antiga)
+  const conta = (copa, n) => { const ano = P.calendario ? P.calendario.anoLetivo() : "", dias = Object.keys(copa || {}).filter(d => ((copa[d] || {}).n || 0) > 0 && (!ano || !/^\d{4}-/.test(d) || d.slice(0, 4) === ano))   // 26/12/2026: só o ano letivo em uso (a turma nova não herda os pontos da antiga)
      .sort().reverse().slice(0, n >= 99 ? 9999 : n);
     if (!dias.length) return null; return { m: Math.round(dias.reduce((s, d) => s + (+copa[d].m || 0), 0) / dias.length), aulas: dias.length }; };
   // a média de uma aula a partir do ranking do placar (cada linha do ranking: { pontos })
