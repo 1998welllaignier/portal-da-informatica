@@ -62,3 +62,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 3 i
 - **Cena 9:** os cartões mostram o comando inteiro ("repita 30 vezes: fazer uma carreira") e a Lara apresenta.
 - **Cena 10:** saiu o match cut (agora 0/2; entra com wipe); a lista de 2 comandos ficou grande, no alto, e os números 1 e 2 do "baixo" ficam fora da agulha.
 - **Cenas 5, 6, 12, 13 e 15:** "REPETIÇÃO = LAÇO" fica no alto até o mergulho; o Bruno não troca de lado da máquina; a plateia abre espaço atrás dele; "PAROU NA HORA CERTA!" ganhou faixa.
+
+### Voz v3 (nome novo: Bruno), 26/12/2026
+- Os 255 segundos que estavam escritos à mão no `cenas.js` passam por `em(T)`: a função guarda os tempos das palavras da voz v2 e devolve o mesmo ponto da fala na voz atual (`palavras.js`). Regravou com o **mesmo número de palavras**? O desenho acompanha sozinho; se o texto mudar de tamanho, a página acusa erro.
+- O tapete da passarela (cena 13) agora só começa a desenrolar em "Virou".
