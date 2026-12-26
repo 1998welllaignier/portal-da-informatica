@@ -51,6 +51,14 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 3 i
 - **Cena 11:** Miguel pergunta e Lara responde "Dá!"; a agulha vista de cima aponta para onde vai andar.
 - **Cenas 12 e 13:** o azul das listras é claro, para não sumir na camiseta azul do Miguel.
 - **Cena 14:** o semáforo é desenhado em 2D (os 3D prontos eram um por cor); a Lara faz os polichinelos (o mapa pedia uma menina).
-- **Cena 15:** a faixa "MISSÃO 3" é tricotada em 10 carreiras e a máquina para sozinha ("PAROU NA HORA CERTA!"), o contrário da cena 6.
+- **Cena 15:** a faixa "MISSÃO 3" sai por baixo da máquina, deita no chão em 20 carreiras, e a máquina para sozinha ("PAROU NA HORA CERTA!"), o contrário da cena 6.
 - **Peças 3D novas:** `noveloCoral`, `noveloAzul`, `noveloAmarelo` e `manequim` (já existiam: `despertador` e `trofeu`). A máquina de tricô ficou em 2D, porque ela atua o vídeo todo (carro, botões, chave, telinha).
 - **Personagem em cena:** todas as 16 (na 11, só na pergunta; na 14, nos polichinelos).
+
+### Depois do júri (8,0), 26/12/2026
+- **Cena 7:** o laço infinito nunca para de girar nem de contar; quem deixa de responder são os botões ("PROGRAMA TRAVADO"). O Miguel fica preocupado até o "Ufa!".
+- **Cena 14:** o semáforo espera no vermelho e segue a voz (verde → amarelo → vermelho → verde). No despertador, o ponteiro anda 10 minutos até tocar de novo.
+- **Cena 8:** a placa da lição fica no alto também durante o "repita 3 vezes". **Cenas 1 e 3:** o contador chega a 30 e fica.
+- **Cena 9:** os cartões mostram o comando inteiro ("repita 30 vezes: fazer uma carreira") e a Lara apresenta.
+- **Cena 10:** saiu o match cut (agora 0/2; entra com wipe); a lista de 2 comandos ficou grande, no alto, e os números 1 e 2 do "baixo" ficam fora da agulha.
+- **Cenas 5, 6, 12, 13 e 15:** "REPETIÇÃO = LAÇO" fica no alto até o mergulho; o Miguel não troca de lado da máquina; a plateia abre espaço atrás dele; "PAROU NA HORA CERTA!" ganhou faixa.
