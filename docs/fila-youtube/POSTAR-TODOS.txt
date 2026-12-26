@@ -531,3 +531,22 @@ Depois do vídeo, abra a Missão 6 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 32 · 32-9o-ano-M7-O-semaforo.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 7: O semáforo: um autômato na esquina | Prof. Welington Laignier
+DESCRIÇÃO:
+O Rafa apertou o botão de pedestre, o sinal ficou amarelo, e ele apertou mais dez vezes. Nada mudou! O botão quebrou? Dentro do semáforo gira a Roda das Cores, que segue uma regra.
+
+Neste vídeo:
+• os três estados: verde, amarelo e vermelho
+• temporizador (timer) e o evento tique
+• ciclo: a sequência que sempre se repete
+• o botão de pedestre é outra entrada
+• a tabela de transição do botão
+• a variável luz e o programa com se e senão
+• onde eu uso isso: semáforos, micro-ondas, despertador e jogos
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
