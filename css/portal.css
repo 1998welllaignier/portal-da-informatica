@@ -4430,3 +4430,32 @@ dialog.aviso-lido h2{margin:0 0 14px;font-size:1.5rem}
 html.vn .pp-freq th .pp-vieram { color: #86efac; }
 body.com-mesa .es-prof .es-prof-acao { display: none; }   /* a largada e a 🎤 Aula ao vivo estão na Mesa */
 @media (min-width: 1300px) { body:has(.painel-prof) .mus-ui { left: 16px; bottom: 124px; } }   /* 🎵 no canto vazio: antes tapava o começo dos nomes e das chaves */
+
+/* 🧑‍💻 FOLHA 4 DA VARREDURA (26/12/2026, desenho aprovado pelo professor): tela do aluno */
+.tb-curto-n { display: none; }
+.continuar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 16px; padding: 12px 18px; border-radius: 20px; background: linear-gradient(100deg, #0c2a4a, #0f766e); color: #fff; text-align: left; position: relative; z-index: 2; }
+.continuar p { margin: 0; flex: 1 1 220px; font-size: 1.1rem; color: #fff; } .continuar p b { display: block; font-size: 1.2rem; } .continuar small { font-size: .98rem; color: #dbeafe; } .ct-ic { font-size: 2.2rem; line-height: 0; } .ct-ic svg { display: block; border-radius: 50%; background: #e0f2fe; }
+html.vn body:not(:has(.painel-prof)) .continuar .btn { background: #15803d; color: #fff; } .continuar .ct-sair { background: none; border: 0; color: #fff; text-decoration: underline; font: inherit; font-size: .95rem; cursor: pointer; min-height: 40px; }
+.inicio-jogo .continuar { max-width: 760px; margin: 14px auto 0; }
+html .form-cod fieldset, html.vn .form-cod fieldset { background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0; --pc: #0d9488; } html.vn .form-cod legend, .form-cod legend { font-size: 1.05rem; color: #14213d; margin-bottom: 6px; }
+.form-cod .pessoa { border: 0; padding: 0; grid-template-columns: 1fr 1fr; } .form-cod { border-top: 7px solid #0d9488 !important; } .form-cod .cod-dupla[hidden] { display: none; } .form-cod .cod-dupla { border-top: 1px dashed var(--linha); padding-top: 10px; } .form-cod .cod-dupla .pessoa { margin-top: 10px; }
+.form-cod .cod-pe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; } .form-cod .cod-pe .btn-grande { flex: 0 1 auto; } html.vn .form-cod .cod-pe .opt-turma { --pc: #7c3aed; } html.vn .form-cod .cod-pe .opt-turma span { min-height: 0; }
+.form-cod > .ajuda { margin: 0; } .form-cod .opt-teste { opacity: .75; } html.vn .form-cod .in-codigo { --pc: #0d9488; } body:has(#fcod) .tm-faixa { display: none; }
+@media (max-width: 640px) { .form-cod .pessoa { grid-template-columns: 1fr; } .form-cod .cod-pe .btn-grande { flex: 1 1 100%; } }
+.mn-cel { display: none; }
+@media (max-width: 900px) {
+  .mn-cel { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 14px; background: #fff; color: #14213d; font: inherit; text-align: left; cursor: pointer; }
+  .mis-nav:not(.aberto) > :not(.mn-cel) { display: none !important; } .mis-nav:not(.aberto) { padding: 6px !important; } .mis-nav.aberto .mn-cel { margin-bottom: 10px; } .mis-nav.aberto .mn-cel i { transform: rotate(180deg); }
+  html.vn .mis-nav .mn-cel :is(span, b) { color: #14213d !important; }
+}
+@media (max-width: 600px) {   /* a barra do aluno numa linha só: boneco, primeiro nome, pontos e Sair */
+  .topbar:has(#tb-sair) { flex-wrap: nowrap; gap: 8px; padding-top: 6px; padding-bottom: 6px; } .topbar:has(#tb-sair) :is(.brand, .tb-turma, .tb-completo, .tb-mis) { display: none; }
+  .topbar:has(#tb-sair) .tb-who { flex: 1 1 auto; } .tb-longo-n { display: none; } .tb-curto-n { display: inline; } .topbar:has(#tb-sair) .tb-av .avatar-svg { width: 38px; height: 38px; } .topbar:has(#tb-sair) .tb-info { margin-left: 0; padding: 4px 10px; } .topbar:has(#tb-sair) .tb-prog { font-size: 1rem; white-space: nowrap; }
+  .es-lobby .es-placar { grid-template-columns: 1fr; } .es-lobby .es-arena { padding: .9rem .8rem 1rem; }
+}
+.pts-bolha { background: #111827; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* o vidro claro deixava o +XP branco no branco */
+html .es-arena .es-nuvem { opacity: .35; }
+html.vn .mis-nav .mn-status, html.vn .mis-nav .mn-status :is(li, strong) { color: #f1f5f9 !important; } html.vn .mis-nav .mn-status .mn-aprov { color: #7c2d12 !important; display: inline-block; } html.vn .mis-nav .mn-status .mn-aprov.ok { color: #14532d !important; }
+html.vn .mis-nav .mn-trilha a:not(.atual):hover { background: rgba(255,255,255,.14) !important; }
+html.vn .es-lobby .es-cards .es-card small { color: #fff !important; }
+@media (max-width: 640px) { .pp-status.mini .pp-st-cab { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; } .ms-larg .btn { flex: 1 1 100%; } }

@@ -51,18 +51,18 @@
   }
 
   /* ---------- 3) menu: pílula, barrinha 🧰 e botão que desliza ---------- */
-  function pilula(caixa, itens, atual) {
+  function pilula(caixa, itens, atual, parada) {   // parada: a faixa fica no item atual (no menu da missão, seguir o mouse deixava o nome claro no branco)
     let p = caixa.querySelector(":scope > .pilula"); if (!p) { p = document.createElement("div"); p.className = "pilula"; p.setAttribute("aria-hidden", "true"); caixa.prepend(p); }
     const vai = (el, sem) => { if (!el || !el.isConnected) { p.style.opacity = 0; return; } const r = el.getBoundingClientRect(), c = caixa.getBoundingClientRect();
       if (sem) p.style.transition = "none"; p.style.opacity = 1; p.style.width = r.width + "px"; p.style.height = r.height + "px";
       p.style.transform = `translate(${r.left - c.left - caixa.clientLeft}px, ${r.top - c.top - caixa.clientTop}px)`; if (sem) { void p.offsetWidth; p.style.transition = ""; } };
     let agora = null; const vai2 = (el, sem) => { agora = el; vai(el, sem); };
-    itens().forEach(el => el.addEventListener("mouseenter", () => vai2(el))); caixa.addEventListener("mouseleave", () => vai2(atual()));
+    if (!parada) { itens().forEach(el => el.addEventListener("mouseenter", () => vai2(el))); caixa.addEventListener("mouseleave", () => vai2(atual())); }
     try { new ResizeObserver(() => vai(agora, true)).observe(caixa); } catch (e) {}
     vai2(atual(), true); return vai2;
   }
   function trilha() { const nav = document.querySelector(".mis-nav"); if (!nav || nav.dataset.pil) return; nav.dataset.pil = "1";
-    pilula(nav, () => [...nav.querySelectorAll(".mn-trilha li > a, .mn-trilha li > .mn-tranca")], () => nav.querySelector(".mn-trilha a.atual")); }
+    pilula(nav, () => [...nav.querySelectorAll(".mn-trilha li > a, .mn-trilha li > .mn-tranca")], () => nav.querySelector(".mn-trilha a.atual"), true); }
   const ABAS = [["calc", "🧮", "Calculadora"], ["conv", "📏", "Conversor"], ["dic", "📖", "Dicionário"], ["rasc", "📝", "Rascunho"]];
   function trilho() {
     const bt = document.querySelector(".cx-bt"), t0 = document.querySelector(".trilho");

@@ -662,7 +662,7 @@
     const apel = (s.apelidos || []).filter(Boolean);
     el.innerHTML = `<a class="brand" href="#/apostilas">${marca}</a>
       ${P.avatar && s.nuvem ? `<button type="button" class="tb-av" id="tb-av" title="Ver o meu avatar de perto" aria-label="Ver o meu avatar de perto">${(s.alunoIds || []).map((_, i) => P.avatar.svg((s.avatares || [])[i], 46, true)).join("")}</button>` : ""}
-      <div class="tb-who" aria-label="Quem está usando"><span class="tb-turma">${esc(t ? t.nome : "")}</span><strong class="tb-nome">${esc(quem(s))}</strong>${apel.length ? `<span class="tb-completo">${esc(s.nomes.join(" & "))}</span>` : ""}</div>
+      <div class="tb-who" aria-label="Quem está usando"><span class="tb-turma">${esc(t ? t.nome : "")}</span><strong class="tb-nome"><span class="tb-longo-n">${esc(quem(s))}</span><span class="tb-curto-n">${esc(s.nomes.map((n, i) => (apel.length && s.apelidos[i] ? s.apelidos[i] : n).split(" ")[0]).join(" e "))}</span></strong>${apel.length ? `<span class="tb-completo">${esc(s.nomes.join(" & "))}</span>` : ""}</div>
       <div class="tb-rei" id="tb-rei" hidden></div>
       <div class="tb-info"${info ? "" : " hidden"}>${info || ""}</div>
       <div class="tb-relogio" id="tb-relogio" hidden aria-live="off"></div>
@@ -1318,6 +1318,7 @@
           <span class="ij-selo pix">com o ${esc(cat().professor.replace(/^Professor\s+/i, "Prof. "))}</span>
           <p>Aqui você lê, pratica nos simuladores e descobre onde usa cada conteúdo no dia a dia.</p>
         </div>
+        ${faixaContinuar()}
         <h2 class="ij-perg">Escolha a sua fase: qual é a sua série?</h2>
         <svg class="ij-morros" viewBox="0 0 320 55" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
           <path fill="#2A8C57" d="M0 55V35h8v-6h8v-5h12v5h8v6h8v20zM190 55V30h10v-8h8v-5h16v5h8v8h10v25z"/>
@@ -1361,34 +1362,53 @@
   }
   P.telaSerieAntiga = (sid, destino) => { P.modoAntigo = true; return telaSerieAntiga(sid, destino); };
 
+  /* 🧑‍💻 26/12/2026 (folha 4 da varredura, desenho aprovado): quem já entrou e voltou ao início vê "Você já está no portal" e o ▶ Continuar
+     (antes parecia que tinha saído, e digitava tudo de novo). "Não é você?" sai, para o computador dividido entre turmas. */
+  function faixaContinuar() {
+    const s = sess.get(); if (!s || s.prof || s.teste || !(s.nomes || []).length) return "";
+    const nomes = s.nomes.map((n, i) => ((s.apelidos || [])[i] || n || "").split(" ")[0]).join(" e "), t = turma(s.turma);
+    setTimeout(() => { const f = document.querySelector(".continuar"); if (!f) return; f.querySelector(".ct-sair").onclick = () => sair(); ondeParou(s).then(x => { const o = f.querySelector(".ct-onde"); if (o && x) o.textContent = " · " + x; }).catch(() => {}); }, 0);
+    return `<div class="continuar" role="status"><span class="ct-ic" aria-hidden="true">${P.avatar && s.nuvem ? P.avatar.svg((s.avatares || [])[0], 54, true) : "🧑‍💻"}</span>
+      <p><b>Oi, ${esc(nomes)}! ${s.nomes.length > 1 ? "Vocês já estão" : "Você já está"} no portal.</b><small>${esc(t ? t.nome : "")}<span class="ct-onde"></span></small></p>
+      <a class="btn btn-grande" href="#/apostilas">▶ Continuar</a><button type="button" class="btn-link ct-sair">Não é ${s.nomes.length > 1 ? "essa dupla" : "você"}? Sair</button></div>`;
+  }
+  async function ondeParou(s) {   // a última missão em que mexeu neste computador
+    let m = null; cat().apostilas.filter(a => a.serie === s.serie && !!a.trilha === !!s.trilha && P.doPeriodo(a)).forEach(a => { Object.entries(getProg(a.id).atv || {}).forEach(([k, v]) => { const q = (v && v.quando) || 0, mid = (k.match(/^([a-z]+\d*)-/) || [])[1]; if (mid && (!m || q > m.q)) m = { q, aid: a.id, mid }; }); });
+    if (!m) return ""; await P.carregarApostila(m.aid); const C = P.conteudo[m.aid], x = C && C.missoes.find(y => y.id === m.mid); if (!x) return "";
+    const st = statusMissao(m.aid, m.mid); return x.titulo.replace(/ –.*/, "") + (st.basico[1] ? `, 🟢 Básico ${st.basico[0]} de ${st.basico[1]}` : "");
+  }
+  // 🕐 a turma que tem aula agora já vem marcada (só sugestão: o aluno pode trocar)
+  function turmaDaHora(s) {
+    try { const ag = P.relogio && P.relogio.agora ? P.relogio.agora() : Date.now(), d = new Date(ag); for (const t0 of s.turmas.filter(t => !t.arquivada && !t.tirada)) { const t = P.remarcar ? P.remarcar.naData(t0, ag) : t0;
+      if (!t.aula || !t.aula.ini || t.aula.dia !== d.getDay()) continue; const [hh, mm] = t.aula.ini.split(":").map(Number), ini = new Date(ag).setHours(hh, mm, 0, 0), dur = P.horarios && P.horarios.durMs ? P.horarios.durMs(t) : (cat().duracaoAula || 75) * 60000; if (ag >= ini - 15 * 60000 && ag <= ini + dur) return t0.id; } } catch (e) {}
+    return "";
+  }
+
   /* -------- entrada com código (turma → código → "Você é…?") -------- */
   function telaCodigo(sid, destino) {
     const s = serie(sid); if (!s) return telaInicio();
-    barra();
+    barra(); const agoraT = turmaDaHora(s);
     const el = mount(`<section class="tela" style="--cor:${s.cor}">
       <nav class="migalhas"><a href="#/">Início</a> › ${esc(s.nome)}</nav>
-      <h1>${esc(s.nome)} — entrar no portal</h1>
-      <form class="painel form-id" id="fcod" novalidate>
-        <fieldset><legend>1. Turma</legend>
-          <div class="opcoes-turma">${s.turmas.filter(t => !t.arquivada && !t.tirada).map((t, _i, tv) => `<label class="opt-turma"><input type="radio" name="turma" value="${t.id}" ${tv.length === 1 ? "checked" : ""}><span>${esc(t.nome)}${t.aula && t.aula.ini ? `<small class="opt-hora">${["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][t.aula.dia]} ${t.aula.ini}</small>` : ""}</span></label>`).join("")}</div>
+      <h1>${esc(s.nome)}: entrar no portal</h1>
+      ${faixaContinuar()}
+      <form class="painel form-id form-cod" id="fcod" novalidate>
+        <fieldset><legend>Sua turma</legend>
+          <div class="opcoes-turma">${s.turmas.filter(t => !t.arquivada && !t.tirada).map((t, _i, tv) => `<label class="opt-turma${/teste/i.test(t.nome) ? " opt-teste" : ""}"><input type="radio" name="turma" value="${t.id}" ${tv.length === 1 || t.id === agoraT ? "checked" : ""}><span>${esc(t.nome)}${t.id === agoraT ? `<small class="opt-hora">aula agora</small>` : t.aula && t.aula.ini ? `<small class="opt-hora">${["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][t.aula.dia]} ${t.aula.ini}</small>` : ""}</span></label>`).join("")}</div>
         </fieldset>
-        <fieldset><legend>2. Vai fazer sozinho ou em dupla?</legend>
-          <div class="opcoes-turma">
-            <label class="opt-turma"><input type="radio" name="modo" value="individual" checked><span>👤 Sozinho</span></label>
-            <label class="opt-turma"><input type="radio" name="modo" value="dupla"><span>👥 Em dupla <small>(no mesmo computador)</small></span></label>
-          </div>
+        <div class="pessoa"><label class="campo"><span>Seu código de 4 números</span><input id="c1" class="in-codigo" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-required="true"></label>
+          <label class="campo"><span>Apelido <em class="opc">(se quiser)</em></span><input id="a1" maxlength="20" autocomplete="off" placeholder="Ex.: Aninha"></label></div>
+        <div id="p2" class="cod-dupla" hidden>
           <p class="aviso-dupla">👥 <strong>Em dupla = os dois no MESMO computador</strong>, lado a lado. O portal mostra de quem é a vez: um faz e o outro ajuda. Não é como jogar Roblox junto, cada um no seu computador: aqui a dupla divide <strong>um computador só</strong>.</p>
-        </fieldset>
-        <fieldset><legend>3. Seu código</legend>
-          <div class="pessoa"><label class="campo"><span>Seu código de 4 números</span><input id="c1" class="in-codigo" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-required="true"></label>
-            <label class="campo"><span>Apelido <em class="opc">(opcional)</em></span><input id="a1" maxlength="20" autocomplete="off" placeholder="Ex.: Aninha"></label></div>
-          <div class="pessoa" id="p2" hidden><p class="pessoa-tit">Colega da dupla</p>
+          <div class="pessoa"><p class="pessoa-tit">Colega da dupla</p>
             <label class="campo"><span>Código do colega</span><input id="c2" class="in-codigo" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></label>
-            <label class="campo"><span>Apelido <em class="opc">(opcional)</em></span><input id="a2" maxlength="20" autocomplete="off" placeholder="Ex.: Pedrão"></label></div>
-          <p class="ajuda">O código está no seu cartãozinho. Esqueceu? Peça ao professor. Não mostre o seu código para os colegas.</p>
-        </fieldset>
+            <label class="campo"><span>Apelido <em class="opc">(se quiser)</em></span><input id="a2" maxlength="20" autocomplete="off" placeholder="Ex.: Pedrão"></label></div></div>
         <p class="erro" id="ferro" role="alert" hidden></p>
-        <button class="btn btn-grande" type="submit" id="bcont">Continuar ➜</button>
+        <div class="cod-pe"><div class="opcoes-turma" role="radiogroup" aria-label="Vai fazer sozinho ou em dupla?">
+            <label class="opt-turma"><input type="radio" name="modo" value="individual" checked><span>👤 Sozinho</span></label>
+            <label class="opt-turma"><input type="radio" name="modo" value="dupla"><span>👥 Em dupla</span></label></div>
+          <button class="btn btn-grande" type="submit" id="bcont">Continuar ➜</button></div>
+        <p class="ajuda">O código está no seu cartãozinho. Esqueceu? Peça ao professor. Não mostre o seu código para os colegas.</p>
       </form>
       <div id="confirma"></div>
     </section>`);
@@ -1921,6 +1941,7 @@
       <nav class="migalhas"><a href="#/apostila/${aid}">${esc(a.titulo)}</a> › ${esc(m.titulo.replace(/ –.*/, ""))}</nav>
       <div class="mis-layout">
         <aside class="mis-nav" aria-label="Páginas da missão">
+          <button type="button" class="mn-cel" aria-expanded="false"><span>Etapa ${idx + 1} de ${pages.length} · <b>${pg.icone} ${esc(pg.rotulo)}</b></span><i aria-hidden="true">▾</i></button>
           <p class="mn-tit">${esc(m.icone)} ${esc(m.titulo)}</p>
           <div class="mn-xp" id="mn-xp"></div>
           <ol class="mn-trilha">${pages.map(navItem).join("")}</ol>
@@ -1940,6 +1961,7 @@
         </article>
       </div></section>`);
     const corpo = el.querySelector("#pag-corpo");
+    { const bc = el.querySelector(".mn-cel"), nv = el.querySelector(".mis-nav"); bc.onclick = () => bc.setAttribute("aria-expanded", String(nv.classList.toggle("aberto"))); }   // 📱 no celular o menu é uma linha só, que abre ao tocar
     atualizarTrilha(aid);
     if (pg.tipo === "relatorio") { el.classList.add("pg-rel"); window.scrollTo(0, 0); }
     // Trilha: antecipa a sequência da aula (rotina previsível, sem surpresas)
@@ -2045,7 +2067,7 @@
     }
     function atualizarStatus() {
       const x = statusMissao(aid, mid);
-      const linha = (r, k) => x[k][1] ? `<li>${r} <strong>${x[k][0]}/${x[k][1]}</strong>${k === "basico" && x.aprov != null ? ` <span class="mn-aprov ${x.basicoOk ? "ok" : ""}" title="Aproveitamento do Básico: para o visto, ${Math.round(x.limiar * 100)}%">🎯 ${Math.round(x.aprov * 100)}%</span>` : ""}${(k === "basico" ? x.basicoOk : x[k][0] === x[k][1]) ? " ✔" : ""}</li>` : "";
+      const linha = (r, k) => x[k][1] ? `<li>${r} <strong>${x[k][0]}/${x[k][1]}</strong>${k === "basico" && x.aprov != null ? ` <span class="mn-aprov ${x.basicoOk ? "ok" : ""}" title="Aproveitamento do Básico: para o visto, ${Math.round(x.limiar * 100)}%">🎯 ${Math.round(x.aprov * 100)}%${x.basicoOk ? "" : ` · visto com ${Math.round(x.limiar * 100)}%`}</span>` : ""}${(k === "basico" ? x.basicoOk : x[k][0] === x[k][1]) ? " ✔" : ""}</li>` : "";
       el.querySelector("#mn-status").innerHTML = `<ul>${linha("📖 Leitura", "leitura")}${linha("🟢 Básico", "basico")}${linha("🟡 Desafio", "desafio")}${linha("🔴 Turbo", "turbo")}${linha("✅ Revisão", "revisao")}</ul>`;
       const ok = x.basicoOk, feito = x.basico[1] && x.basico[0] === x.basico[1];
       el.querySelector("#banner-ok").innerHTML = ok && pg.tipo === "missao" ? bannerNivel(x) : feito && x.aprov != null && pg.tipo === "missao" ? bannerDominio(x) : "";

@@ -284,7 +284,8 @@ html.vn .bento-p .pp-st-s.longo {grid-column: span 2; }
 html.vn .bento-p .pp-st-s.grande, html.vn .bento-p .pp-st-s.longo {grid-column: 1 / -1; }
  }
 html.vn {--mola: cubic-bezier(.34,1.4,.64,1); }
-html.vn .mis-nav {position: relative !important; }
+html.vn .mis-nav {position: sticky !important; } html.vn .mis-nav.solta {position: relative !important; top: 0; }   /* 26/12/2026: com "relative" e top 76px, o menu ficava 76 px mais baixo e não acompanhava a rolagem */
+@media (max-width: 900px) { html.vn .mis-nav, html.vn .mis-nav.solta {position: relative !important; top: 0; } }
 html.vn .mis-nav .mn-trilha a, html.vn .mis-nav .mn-trilha a.atual, html.vn .mis-nav .mn-trilha a:hover {background: transparent !important; transform: none !important; position: relative; z-index: 1; }
 html.vn .mis-nav .mn-trilha a.atual {font-weight: 800; }
 html.vn .pilula {position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 14px;
