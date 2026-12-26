@@ -31,3 +31,8 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 8 i
 **O que eu não tenho certeza (para o professor):**
 1. A apostila não diz que as visitas são guiadas pela turma; é a história do vídeo (a apostila fala em “orientar visitantes”).
 2. Peça nova “mapa de metrô” (estações, linhas coloridas e trenzinho): mostro numa amostra de 20–30 s das cenas 3 a 8 antes do vídeo inteiro.
+
+## O que mudou na montagem (26/12/2026)
+- 3D no nosso estilo só nos objetos: o trem do metrô, o cavalete da obra e o bebedouro. A planta e o mapa do metrô são desenhados em código porque a planta vira o mapa e as linhas acendem no tempo da fala.
+- A Júlia e o Rafa usam crachá de GUIA. O corredor interditado continua em obras (linha tracejada com o cavalete) da cena 7 até o fim; por isso a rota de fuga da cena 10 sai da Biblioteca.
+- Cena 14: final animado (padrão): botão da Missão 8, o mapa se desenha, o trem faz Portão, Pátio, Biblioteca e Informática, "CHEGAMOS!" e a dupla bate as mãos.
