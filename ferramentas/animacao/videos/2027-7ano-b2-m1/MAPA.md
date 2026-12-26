@@ -38,3 +38,21 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 1 i
 **Dúvidas (para o professor):**
 1. A apostila diz que Euler provou que não dava para “atravessar cada ponte uma vez só”. O problema é atravessar **todas** as pontes, cada uma uma vez só; a voz já diz “todas”. Vale completar a frase na apostila.
 2. O bairro do vídeo (Quadra, Sorveteria, Parque, Cinema) é inventado, com minutos de mentirinha, para não repetir os grafos das atividades.
+
+## O que mudou na montagem (26/12/2026)
+- **Cena 0:** as estrelas saem do teto da tenda, voam e se ligam ao lado do título GRAFOS.
+- **Cena 1:** começa no pátio; os dois entram pela porta da tenda e o pano se abre em corte, mostrando o céu de dentro. O “plano” da dupla (o bairro em constelação) aparece num balão de pensamento antes de o projetor falhar, para o aluno saber o que era esperado.
+- **Cena 2:** os cinco riscos nascem com o controle, na palavra; o que “acabava no nada” termina num “?”. O céu vira macarrão de verdade, com prato e garfo.
+- **Cena 3:** o match cut virou uma transformação contínua: prédios encolhem até virar pontos e as ruas endireitam até virar linhas (nenhum corte).
+- **Cenas 4 e 5:** o macarrão continua fraquinho no céu até o “Adeus, macarrão!”. Na cena 5, um risco sai da Sorveteria e acaba no nada (✗); parte do macarrão cai na cabeça do Caio.
+- **Cena 6:** cada linha da tabela puxa um fio até a sua aresta, como o mapa pedia.
+- **Cena 7:** quem anda pelas arestas é um Caio pequenino (são minutos **a pé**); o mesmo número muda de “2 km” para “2 min” e “R$ 2” quando a voz diz distância, tempo e preço. Só uma aresta sobe na balança, nunca uma criança.
+- **Cena 8:** a Sorveteria ganha uma coroa (“o mais ligado”) e o Caio aparece com um sorvete.
+- **Cena 10:** as estrelas escorregam para outro desenho com as **mesmas** quatro arestas e os **mesmos** pesos; a conferência é antes × depois, com a tabela no meio.
+- **Cena 11:** o passeio cruza **seis** pontes, cada uma uma vez só, e sobra a 5 com “?”. É o máximo possível sem repetir ponte. Trocado o “repete uma ponte ✗”, porque a resposta (“não dava”) só vem na cena 12. O pensamento de Euler é uma frase, e não um grafo desenhado, porque a voz diz que é **hoje** que desenhamos assim.
+- **Cena 12:** o “pullback 1/2” saiu: o mapa inteiro já está na tela e se transforma ali mesmo. Fica 1 pullback no vídeo (cena 13) e 0 match cut.
+- **Cena 13:** as ordens aparecem como ensaio tracejado e só acendem de verdade quando o botão é apertado. O fio agora está preso no chão com fita (segurança).
+- **Cena 14:** os três exemplos ficam numa tela comprida e a câmera desliza de um para o outro. 3D só em objetos: monitor, notebook e celular (peças que já existiam).
+- **Final:** as estrelas do teto se ligam e escrevem um ✓ à esquerda; a dupla bate as mãos à direita.
+- **Etiquetas:** as cenas 4, 5, 7 e 8 usam “1ª LUZ” a “4ª LUZ” (a regra do jogo); o nome do conceito só aparece quando a voz diz.
+- **Depois do júri (26/12):** aproximação forte na aresta em “peso” (107–112 s) e na Sorveteria em “grau três” (132–136 s); no tropeço, o grafo subiu e o nome “Parque” dá a volta por fora da estrela; nas pontes, rastro laranja do caminho, boneco maior e, no fim, o tracejado até a ponte 5 com ✗ na ponte já usada; “MISSÃO CUMPRIDA!” ao lado do bairro aceso; a placa da parada fica na frente do ônibus; pose final com pulos, confete e estrelas cadentes.
