@@ -1,0 +1,58 @@
+# 👀 Quais vídeos o professor já assistiu
+
+> **Quando o professor perguntar "o que eu ainda não vi?"** (ou "vídeos que faltam eu ver"): dê `git pull`, leia este arquivo e responda **só** com as listas 2, 3 e 4, cada vídeo com título, duração e onde assistir (link do YouTube ou pasta do PC de casa).
+>
+> **Regras (professor, 25/12/2026):**
+> - Só passa para a lista 1 quando **ele disser que assistiu** (ou elogiar algo que só quem viu sabe). Guardar, postar e aprovar **não** contam como assistir.
+> - "Pode subir sem eu ver" → lista 2, com a data.
+> - Sem registro do que ele disse → conta como **não visto** (lista 3) até ele confirmar. Nunca chutar.
+> - Vídeo novo entra na lista 4 no dia em que chega. Vídeo **refeito** volta para não visto.
+> - Quem recebe a resposta dele muda a linha na hora, com a data e as palavras dele.
+>
+> Vale para os vídeos da fila numerada (01 em diante) e o 7º M3. Os vídeos de 2026 não entram.
+
+## 1) ✅ JÁ VIU
+| Vídeo | Título | De onde vem essa certeza |
+|---|---|---|
+| — | 7º 1º bim M3 · Registros | 16/12: "tá ótimo", com observação sobre o título das fichas |
+| 06 | 9º 1º bim M3 · Árvores de decisão | viu em 20/12: "tá tudo nota 1000" |
+| 07 | 7º 3º bim M4 · Golpes e phishing | viu em 20/12: "tá tudo nota 1000" |
+| 08 | 7º 2º bim M7 · Mapa de Curionópolis em grafo | viu em 20/12: "tá tudo nota 1000" |
+| 09 | 7º 1º bim M1 · Programar com blocos | viu em 20/12: "tá tudo nota 1000" |
+| 10 | 6º 1º bim M1 · Primeiros passos | viu em 20/12 e pediu correções na voz; aprovou a versão final em 21/12 |
+| 11 | 6º 1º bim M3 · Hardware e software | viu em 20/12: "tá tudo nota 1000" |
+| 12 | 7º 1º bim M2 · Listas no programa | ficou "esperando o professor assistir"; aprovado em 21/12 (a palavra "assisti" não está escrita) |
+| 13 | 6º 1º bim M2 · Entrada, processamento e saída | ficou "esperando o professor assistir"; aprovado em 23/12 (a palavra "assisti" não está escrita) |
+| 14 | 6º 1º bim M5 · Tipos de dados | aprovado em 23/12: "ficou perfeito" (a palavra "assisti" não está escrita) |
+
+## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
+| Vídeo | Título | Duração | Onde assistir |
+|---|---|---|---|
+| 15 | 6º 1º bim M4 · Pastas e arquivos | 4:52 | https://youtu.be/afM-s4f-jcc |
+| 16 | 6º 1º bim M6 · Boa convivência na rede | 4:19 | https://youtu.be/u4NoLbLwrcI |
+| 17 | 6º 1º bim M7 · Digitação sem medo | 4:23 | https://youtu.be/41dhZJu855Y |
+| 18 | 6º 1º bim M8 · Atalhos | 4:04 | https://youtu.be/u8VJn9Quj6o |
+| 19 | 7º 1º bim M4 · Depurar: a caça aos bugs | 4:15 | https://youtu.be/b2hyJ77zQJY |
+| 20 | 7º 1º bim M5 · Decompor e reaproveitar | 3:53 | https://youtu.be/uYnv_GrVacA |
+| 21 | 7º 1º bim M6 · Programar em dupla | 3:43 | https://youtu.be/m9h79YYUQBQ |
+
+## 3) ❓ SEM REGISTRO DE QUE VIU (conta como não visto até ele confirmar)
+Ele entregou estes à 🏭 em 19/12 e mandou postar em 23/12, mas nada diz que assistiu. PC de casa: `Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE`.
+| Vídeo | Título | Duração |
+|---|---|---|
+| 01 | 8º 1º bim M1 · Listas, dados em fila! | 4:57 |
+| 02 | 8º 1º bim M2 · Inserir, remover e contar! | 4:06 |
+| 03 | 8º 1º bim M3 · Busca sequencial, um por um! | 3:54 |
+| 04 | 9º 1º bim M1 · Grafos e o melhor caminho! | 4:13 |
+| 05 | 9º 1º bim M2 · Árvores, a raiz fica em cima! | 3:37 |
+
+## 4) 👀 NÃO VIU E NÃO APROVOU (não postar)
+PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
+| Vídeo | Título | Duração |
+|---|---|---|
+| 22 | 7º 1º bim M7 · Desafios de depuração | 4:19 |
+| 23 | 7º 1º bim M8 · O placar do quiz | 3:47 |
+| 24 | 8º 1º bim M4 · Busca binária | 4:38 |
+| 25 | 8º 1º bim M5 · O método da bolha | 4:06 |
+| 26 | 8º 1º bim M6 · Recursão | 4:29 |
+| 27 | 8º 1º bim M7 · Ordenação por seleção | 3:40 |
