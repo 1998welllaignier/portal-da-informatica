@@ -61,3 +61,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 30 | 9º 1º bim M5 · Autômatos: as máquinas de estados | 3:50 |
 | 31 | 9º 1º bim M6 · Programação por eventos | 4:07 |
 | 32 | 9º 1º bim M7 · O semáforo: um autômato na esquina | 3:58 |
+| 33 | 9º 1º bim M8 · O mapa da escola em grafo | 3:35 |
