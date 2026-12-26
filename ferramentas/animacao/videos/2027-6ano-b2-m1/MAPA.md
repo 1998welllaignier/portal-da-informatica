@@ -38,3 +38,18 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 1 i
 1. A apostila usa o copo de suco como exemplo; troquei pela vitamina para não entregar a Mão na massa. Em cena, o adulto da casa aparece ao fundo quando o liquidificador liga (segurança).
 2. “Faz aí” ficou sem “suco” pelo mesmo motivo; a ideia é a mesma da tabela da apostila.
 3. Conferir a pronúncia de al-Khwarizmi no crivo, ouvindo em janela curta.
+
+## O que mudou na montagem (26/12/2026)
+- **Cena 1:** o robô chega coberto por um pano xadrez com "?" e é revelado em "um robô cozinheiro"; os dois roncam de fome com um leão no pensamento. O balão "FAZ AÍ!" bate no visor, quica e cai no chão.
+- **Cena 2:** para provar "faz exatamente o que mandamos", a tela mostra "Pule 3 vezes!" e um robozinho pula três vezes, contando 1, 2, 3. A gaveta ADIVINHAR abre vazia (sai uma mariposa).
+- **Cena 3:** a prancheta cai na cozinha e continua na tela grande; o PROBLEMA é um cartão que vira e mostra FOME.
+- **Cena 6:** só gota e balde aparecem com "?", que é o que a voz diz (o copo do meio saiu).
+- **Cena 7:** a câmera não recua; ela sobe com o jato, desce pela parede e fecha no Miguel. O **pullback 1/2 foi para o começo da cena 8** (do rosto dele para a cozinha toda suja, com o robô orgulhoso). A Lara se protege com o caderno.
+- **Joia do robô:** trocada pelos dois braços abertos (regra 28).
+- **Cena 9:** o bonequinho é o próprio Miguel, ainda sujo, que segue as 4 ordens até a pia e sai limpo. A planta da casa é vista de cima e a pia fica mesmo à direita de quem passa pela porta.
+- **Cena 11:** os seis passos da lista viram seis pedras no caminho, com o robô andando por cima; o match cut é o da prancheta que vira estrada.
+- **Cena 12:** cada tela (aplicativo, jogo e site) mostra o seu próprio programa em blocos, e não os da vitamina, para não ensinar errado.
+- **Cena 13:** a vitamina do Miguel aparece pelos seis passos com ✓ e pelo copo igual; ele não aparece mexendo no liquidificador (segurança).
+- **Cena 14:** os 4 exemplos ficam lado a lado numa tela comprida e a câmera desliza de um para o outro.
+- **Final:** o robô entra com a bandeja e a bandeira "MISSÃO 1"; título "BOM APETITE!".
+- **Peças 3D novas:** `bananaCasca`, `bananaNua`, `caixaLeite` (sem marca) e `copoVit`. O liquidificador ficou em 2D, porque o copo é transparente e mostra o que acontece dentro.
