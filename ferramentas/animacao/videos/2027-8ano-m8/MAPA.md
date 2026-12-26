@@ -32,3 +32,11 @@ O sobrenome vai sem acento na voz e na tela ("Sierpinski", como na apostila), pa
 **O que eu não tenho certeza (para o professor):**
 1. O ano 1915 (data histórica da apostila, não do vídeo) entra na fala; não é ano letivo nem deixa o vídeo datado. Se a trava do `conferir_regras.mjs` reclamar de número com cara de ano, troco por "há mais de cem anos" antes da voz.
 2. A cena 11 mostra a tarefa do Turbo (a árvore com recursão), para o aluno ver o bloco que chama a si mesmo; o Básico é só no portal.
+
+## O que mudou na montagem (25/12/2026)
+- **🧊 3D nos objetos:** caneta, brócolis (modelado com a regra do fractal: buquê de buquês), bola lisa, floco de neve e antena. A lupa grande, as plantas e os cenários seguem em 2D.
+- **Vinheta:** rodízio (8º M8).
+- **Fractais de verdade:** samambaia, triângulo de Sierpinski, árvore, rio, raio, montanha e quadrados são desenhados por funções que chamam a si mesmas. O mergulho da cena 2 é uma aproximação sem fim: a folhinha ocupa exatamente o lugar da samambaia inteira.
+- **Cena 8:** o triângulo na tela do computador, bem de perto, mostra os pontos (pixels): menor que 1 ponto não dá.
+- **Cena 13:** o brócolis romanesco é desenhado em espiral (é diferente do brócolis comum da cena 4).
+- **Final animado (4,4 s):** uma árvore fractal cresce nível por nível e floresce: “A REGRA SE REPETE!”.
