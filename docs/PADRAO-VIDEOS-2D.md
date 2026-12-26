@@ -22,7 +22,7 @@
 
 ### 🎙️ Voz (Chilito, oficial desde 15/12/2026)
 13. O Claude escreve o roteiro de voz: no topo, `Nome do arquivo: voz-<pasta do vídeo>-v<versão>.mp3`; emoções entre colchetes (a voz não lê); pronúncias; **1 s de pausa entre parágrafos e 2 s antes de "Onde eu uso isso?"**. O texto completo vai no chat, pronto para copiar.
-14. **Nunca gerar voz sem o professor pedir.** Ele gera no Chilito, salva em "Áudios do Chilito" (Drive) e avisa "já subi".
+14. **Nunca gerar voz sem o professor pedir.** Ele gera no Chilito, salva em "Áudios do Chilito" (Drive) e avisa "já subi". **Envio sem confusão (26/12/2026, pedido do professor: "eu tô me confundindo demais"):** **uma caixa só por mensagem** (um roteiro, nunca roteiro + autorização); roteiro colado no Chilito **já vai autorizado** (acabou o (a)(b)(c): o Chilito confere sozinho se o texto chegou inteiro e grava); o professor só traz o **"salvou"**; o Claude busca no Drive, confere e manda a próxima caixa, com a tabelinha do que já foi.
 15. **Crivo:** transcrever (Whisper local) e comparar palavra por palavra. 🟢 desvio pequeno e inofensivo → a legenda se ajusta; 🔴 número, negação, nome, termo técnico ou palavra trocada → voz nova.
 16. **Nunca esticar, cortar nem alterar a voz:** as cenas se encaixam nela. Música baixinha em volume fixo, a voz sempre por cima.
 
