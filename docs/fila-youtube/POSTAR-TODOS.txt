@@ -512,3 +512,22 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 31 · 31-9o-ano-M6-Programacao-por-eventos.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 6: Programação por eventos: quando acontecer, faça! | Prof. Welington Laignier
+DESCRIÇÃO:
+O Rafa fez um contador de cliques, mas o programa terminou antes do primeiro clique. Dentro do celular, o Quartel dos Alarmes mostra outro jeito de programar: esperar alguma coisa acontecer e, então, reagir.
+
+Neste vídeo:
+• evento: algo que acontece e o programa percebe
+• tratador de evento: os blocos que rodam quando o evento acontece
+• notificação e sensores
+• o bloco quando acontecer, faça
+• a variável que conta os cliques: 1, 2, 3
+• eventos e estados juntos formam um autômato
+• onde eu uso isso: aplicativos, porta automática e jogos
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
