@@ -170,14 +170,15 @@
     const ok = pode();
     if (!ok) { fechar(); tiraBalao(); if (bt) { bt.remove(); bt = null; } return; }
     if (!bt) { bt = document.createElement("button"); bt.type = "button"; bt.className = "cx-bt"; bt.title = "Caixa de ferramentas: calculadora, conversor, dicionário e rascunho";
-      bt.setAttribute("aria-expanded", "false"); bt.innerHTML = `<span aria-hidden="true">🧰</span><small>Ferramentas</small><i aria-hidden="true"><b>🧮</b><b>📏</b><b>📖</b><b>📝</b></i>`; bt.onclick = () => { if (balao) { marcaHoje("aviso"); tiraBalao(); } abrir(); }; document.body.appendChild(bt);
-      // 👋 "cheguei!": na 1ª entrada do dia, a aba balança 3 vezes e um aviso (efeito vidro) explica o que tem nela, com "OK, entendi"
-      if (!jaHoje("aviso") && !naProva()) { bt.classList.add("chegou"); setTimeout(() => bt && bt.classList.remove("chegou"), 2200);
+      bt.setAttribute("aria-expanded", "false"); bt.innerHTML = `<span aria-hidden="true">🧰</span><small>Ferramentas</small><i aria-hidden="true"><b>🧮</b><b>📏</b><b>📖</b><b>📝</b></i>`; bt.onclick = () => { if (balao) { marcaHoje("aviso"); tiraBalao(); } abrir(); }; document.body.appendChild(bt); }
+      // 👋 26/12/2026: o aviso espera uma página com tarefa (antes cobria o resumo e a lista de missões)
+      // "cheguei!": na 1ª entrada do dia, a aba balança 3 vezes e um aviso (efeito vidro) explica o que tem nela, com "OK, entendi"
+      if (!balao && !cx && !jaHoje("aviso") && !naProva() && document.querySelector(".missao .atv")) { bt.classList.add("chegou"); setTimeout(() => bt && bt.classList.remove("chegou"), 2200);
         balao = document.createElement("div"); balao.className = "cx-balao"; balao.setAttribute("role", "dialog"); balao.setAttribute("aria-label", "Sua caixa de ferramentas");
-        balao.innerHTML = `<b class="cx-bl-tit">🧰 Sua caixa de ferramentas</b><p>Está aqui na aba laranja, ao lado. Toque nela quando precisar:</p>
+        balao.innerHTML = `<b class="cx-bl-tit">🧰 Sua caixa de ferramentas</b><p>${innerWidth < 700 ? "É o botão 🧰 aqui no canto." : "Está aqui ao lado."} Toque nela quando precisar:</p>
           <ul><li>🧮 <b>Calculadora</b>: para as contas</li><li>📏 <b>Conversor</b>: KB, MB, GB e TB</li><li>📖 <b>Dicionário</b>: as palavras da aula</li><li>📝 <b>Rascunho</b>: para anotar</li></ul>
           <p class="cx-bl-p">Ela abre por cima da tarefa e você pode arrastar para o lado. Não sai da tela cheia. 😉</p><button type="button" class="cx-bl-ok">👍 OK, entendi</button>`;
-        document.body.appendChild(balao); balao.querySelector(".cx-bl-ok").onclick = () => { marcaHoje("aviso"); tiraBalao(); }; } }
+        document.body.appendChild(balao); balao.querySelector(".cx-bl-ok").onclick = () => { marcaHoje("aviso"); tiraBalao(); }; }
     if (cx && naProva() && aba === "dic") { fechar(); abrir(); }   // entrou na prova com o dicionário aberto: tira o dicionário
   }
   addEventListener("hashchange", () => setTimeout(atualizar, 50));

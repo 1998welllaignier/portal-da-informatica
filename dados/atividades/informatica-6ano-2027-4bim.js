@@ -552,7 +552,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       "Pacote etiquetado! 📦", "Cada pacote leva destino, origem, número de ordem e os dados."),
     VIDA(
       ["Os pacotes da foto chegaram fora de ordem. O que ajuda a montar de novo?", ["O número de ordem de cada pacote", "A cor do pacote", "Nada: a foto se perde"], "O <b>número de ordem</b>."],
-      ["Um pacote se perdeu na viagem. O que acontece?", ["É pedido só aquele pedaço outra vez", "A foto inteira some para sempre", "O celular desliga"], "Só aquele pedaço é <b>reenviado</b>."],
+      ["A foto que você mandou travou um pouquinho e depois chegou inteira. O que aconteceu?", ["Um pacote se perdeu e só ele foi pedido de novo", "A foto foi desenhada outra vez pelo celular", "O colega mandou uma foto parecida"], "Só o pedaço perdido é <b>reenviado</b>: por isso a foto chega completa."],
       ["Por que a foto vai em pedaços pequenos?", ["Os pedaços dividem a estrada com os pacotes de outras pessoas", "Para a foto ficar feia", "Porque o celular é pequeno"], "Pedaços pequenos <b>dividem a estrada</b>; um erro reenvia só um pedaço."])
   ];
   mais("m1", "desafio",
@@ -718,7 +718,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
   ];
   mais("m8", "desafio",
     perg("3️⃣2️⃣1️⃣ A regra 3-2-1", "Use o 💡 Para começar.",
-      ["Na regra 3-2-1, quantas cópias dos arquivos importantes?", ["3", "1", "10"], "<b>3</b> cópias."],
+      ["As fotos da família estão só no celular. Pela regra 3-2-1, o que você faz?", ["Guarda mais duas cópias, uma delas fora de casa ou na nuvem", "Tira um print de cada foto no mesmo celular", "Deixa como está: o celular é novo"], "<b>3</b> cópias, em <b>2</b> lugares diferentes, e <b>1</b> fora de casa."],
       ["Em quantos tipos de lugar diferentes?", ["2", "1", "5"], "Em <b>2</b> tipos de lugar."],
       ["Quantas cópias longe de casa?", ["1 (por exemplo, na nuvem)", "Nenhuma", "Todas"], "<b>1</b> longe de casa."]));
   mais("m8", "turbo",

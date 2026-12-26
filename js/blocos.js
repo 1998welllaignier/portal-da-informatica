@@ -200,7 +200,7 @@
       P.carregarBlockly().then(B => {
         area.innerHTML = "";
         P._blkEventos = at.eventos || null;
-        const ws = B.inject(area, { toolbox: caixaDe(at.caixa || ["mostrar", "texto", "numero", "repita"]), trashcan: true, scrollbars: true,
+        const ws = B.inject(area, { toolbox: caixaDe(at.caixa || ["mostrar", "texto", "numero", "repita"]), trashcan: true, scrollbars: true, media: "lib/blockly/media/",   // 26/12/2026: ícones e sons no próprio portal (antes vinham de um site do Google, que a rede da escola pode barrar)
           zoom: { controls: true, startScale: window.innerWidth < 600 ? 0.65 : 0.9 }, move: { scrollbars: true, drag: true, wheel: false }, renderer: "zelos", maxBlocks: at.maxBlocos || Infinity });
         c._blkWs = ws;
         ws.__eventos = at.eventos || null;

@@ -490,6 +490,8 @@ kbd { background: #fff; border: 1px solid #b9bccb; border-bottom-width: 3px; bor
 .r-lista li { display: flex; align-items: baseline; gap: 6px; padding: 4px 2px; border-bottom: 1px solid var(--linha); }
 .r-ic { flex: none; width: 1.3em; }
 .r-o { flex: 1; min-width: 0; }
+.r-ir { color: #1d4ed8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 3px 0; }
+@media print { .r-ir { color: inherit; font-weight: inherit; text-decoration: none; } }
 .r-s { flex: none; text-align: right; white-space: nowrap; color: var(--suave); }
 .r-s small { display: block; font-size: .75rem; }
 .r-lista li.r-ok .r-s { color: var(--ok); font-weight: 700; }
@@ -612,6 +614,9 @@ body.modo-trilha { font-size: 21px; line-height: 1.65; }
 .pp-ajuda[open] > summary, .pp-conta[open] > summary { background: #dbeafe; border-color: #3b82f6; }
 .pp-ajuda-c, .pp-conta-c { position: absolute; right: 12px; top: calc(100% + 4px); z-index: 40; background: #fff; border: 2px solid #bfdbfe; border-radius: 12px; box-shadow: 0 12px 30px rgba(15,23,42,.22); color: var(--tinta); }
 .pp-ajuda-c { width: min(760px, 92vw); max-height: 70vh; overflow: auto; padding: 10px 16px; font-size: .92rem; }
+.pp-ajuda-c ol { margin: 6px 0 4px; padding-left: 24px; } .pp-ajuda-c ol li { margin: 8px 0; font-size: 1rem; }
+.pp-aj-t { margin: 14px 0 6px; font-weight: 700; } .pp-aj-c { margin: 6px 0; }
+.pp-aj-i { border-top: 1px solid #dbe4f0; } .pp-aj-i > summary { cursor: pointer; padding: 9px 4px; font-weight: 700; font-size: 1rem; } .pp-aj-i > p { margin: 0 4px 12px 18px; line-height: 1.5; }
 .pp-ajuda-c ul { margin: 6px 0 4px; padding-left: 20px; } .pp-ajuda-c li { margin: 4px 0; }
 .pp-conta-c { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; min-width: 240px; font-size: .88rem; }
 .pp-abas { display: flex; gap: 4px; flex-wrap: wrap; margin: 0; }
@@ -1401,6 +1406,7 @@ body.modo-apresentacao .topbar, body.modo-apresentacao .rodape, body.modo-aprese
 .av-tempo.fim { color: #dc2626; } .av-tempo.fim b { background: #dc2626; }
 /* ⏱️ relógio sempre à vista enquanto o aluno escolhe (flutuante no canto) */
 .av-tempo-flut { position: fixed; right: 16px; bottom: 92px; z-index: 50; background: #fff; border: 3px solid #1e3a8a; border-radius: 999px; padding: 8px 16px; box-shadow: 0 8px 24px rgba(30,58,138,.3); font-size: 1.6rem; }
+.av-tempo-flut.some { display: none; }
 .av-tempo-flut.fim { border-color: #dc2626; animation: avPisca 1s infinite; }
 @keyframes avPisca { 50% { transform: scale(1.08); } }
 .av-tempo-dlg { display: inline-flex; float: right; font-size: 1.2rem; }
@@ -2332,6 +2338,7 @@ button.es-alvo.pop{animation:es-pop .3s}
 .jg-mural thead th { background: #fff4d6; }
 .jg-fim-turma { color: #b7791f; font-size: 1.25rem; }
 .jg-fim-serie { color: #7c3aed; font-size: 1.3rem; }
+.jg-so-pc { opacity: .72; } .jg-card .jg-pc { display: inline-block; font-weight: 800; color: #7c2d12 !important; }
 .jg-card-rec { display: block; margin-top: 2px; font-weight: 700; }
 .pv-pc { display: inline-block; font-size: .8rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #e7f0ff; color: #1d4ed8; white-space: nowrap; }
 .atv-digite { display: inline-block; font-size: .78rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 999px; padding: 1px 8px; margin-left: 6px; }

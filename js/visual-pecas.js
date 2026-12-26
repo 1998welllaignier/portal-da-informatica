@@ -109,7 +109,7 @@
     // destaque e saudação só na 🎮 Sala de jogos (no aquecimento da sala de espera, só os cartões)
     const sala = /^#\/jogos/.test(location.hash || "");
     if (sala) {
-      const novo = cards.find(c => c.querySelector(".jg-novo")) || cards[0], jn = acha(novo.dataset.j) || {};
+      const novo = cards.find(c => c.querySelector(".jg-novo") && !c.classList.contains("jg-so-pc")) || cards[0], jn = acha(novo.dataset.j) || {};
       const s = P.sess && P.sess.get && P.sess.get(), pn = s && s.nomes && s.nomes[0] ? ((s.apelidos && s.apelidos[0]) || s.nomes[0].split(" ")[0]) : "";
       const hh = new Date().getHours(), ola = hh < 12 ? "Bom dia" : hh < 18 ? "Boa tarde" : "Boa noite";
       const tela = menu.closest(".tela") || document.querySelector(".tela"), h1 = tela && tela.querySelector("h1");

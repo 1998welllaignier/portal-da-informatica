@@ -635,7 +635,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim", {
       "Localização sob controle! 📍", "Câmera sem localização, tempo real só com a família, histórico apagado e post depois de sair."),
     VIDA(
       ["Como o “amigo” do jogo descobriu a rua do Gabriel?", ["Pela localização guardada nos metadados da foto", "Por mágica", "Pela cor do quarto"], "A localização fica <b>dentro da foto</b>, nos metadados."],
-      ["O celular sabe onde você está pelo…", ["GPS, Wi-Fi e antenas da operadora", "Teclado", "Fone de ouvido"], "<b>GPS, Wi-Fi e antenas</b>."],
+      ["Você desligou o GPS, mas o aplicativo ainda mostra o seu bairro. Como ele sabe?", ["Pelo Wi-Fi e pelas antenas da operadora", "Pela cor da capinha", "Pelo nível da bateria"], "O celular usa <b>GPS, Wi-Fi e antenas</b>. Para parar, tire a permissão de localização do aplicativo."],
       ["Os cookies e outros rastreadores dos sites registram…", ["O que você vê, para mostrar propaganda", "A sua temperatura", "Nada"], "Registram <b>o que você vê</b>."])
   ];
   mais("m7", "desafio",

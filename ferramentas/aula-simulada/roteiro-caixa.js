@@ -5,12 +5,14 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 const abrirCaixa = async a => { const t = a.locator(".trilho .tr-cab"); if (await t.count() && await t.isVisible()) return t.click(); return a.locator(".cx-bt").click(); };   // 🧰 21/12/2026: no visual novo a caixa abre pela barrinha de vidro
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   const d = T.hoje(), aid = "informatica-6ano-4bim";
-  await T.semear({ "config/hoje_9A": { dia: "" } });
+  await T.semear({ "config/geral": { modoAula: false }, "config/hoje_9A": { dia: "" } });
   const a = await T.aluno(b, 0), R = {};
   await a.evaluate(() => location.hash = "#/missao/informatica-9ano-4bim/m3/comecar"); await a.waitForTimeout(2500); await T.fecharJanelas(a);
   R.botaoNaMissao = await a.locator(".cx-bt").count();
+  await a.evaluate(() => location.hash = "#/missao/informatica-9ano-4bim/m3/pratica"); await a.waitForTimeout(2500); await T.fecharJanelas(a);
   R.avisoComOK = await a.locator(".cx-balao .cx-bl-ok").count(); await a.locator(".cx-balao .cx-bl-ok").click().catch(() => {}); R.avisoSumiuNoOK = await a.locator(".cx-balao").count() === 0;
   await a.reload(); await a.waitForTimeout(2500); await T.fecharJanelas(a); R.avisoNaoVoltaNoMesmoDia = await a.locator(".cx-balao").count() === 0;
+  await a.evaluate(() => location.hash = "#/missao/informatica-9ano-4bim/m3/comecar"); await a.waitForTimeout(1500);
   await abrirCaixa(a); await a.waitForTimeout(300);
   R.caixaAberta = await a.locator(".cx-caixa").count(); R.maozinhaDeArrastar = await a.locator(".cx-mao").count() + " mão, balão: " + await a.locator(".cx-mao-balao").count();
   await a.locator(".cx-mao-balao .cx-bl-ok").click().catch(() => {}); R.maoSumiuNoOK = await a.locator(".cx-mao").count() === 0;

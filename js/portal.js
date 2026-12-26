@@ -2347,8 +2347,12 @@
     const tempos = [];
     Object.keys(prog.visitas).forEach(k => { if (k.startsWith(mid + "/")) tempos.push(prog.visitas[k]); });
     const linhas = [];
+    // ▶ 26/12/2026 (varredura): cada linha que falta leva até a tarefa. Etapa trancada leva para a primeira que falta (a ordem da trilha continua valendo).
+    const seq = !!(trilhaAtual && trilhaAtual.seq), presa = i => seq && bloqueioPagina(pages, i, mid, prog), conta = p => p.tipo !== "relatorio" && p.tipo !== "consulta" && p.id !== "lab";
+    const parou = pages.find((p, i) => conta(p) && !paginaFeita(p, mid, prog) && !presa(i));
+    const falta = (pg, id, txt) => { const x = presa(pages.indexOf(pg)) ? parou : pg; return x ? `<a class="r-ir" href="#/missao/${aid}/${mid}/${x.id}"${x === pg && id ? ` data-atv="${esc(id)}"` : ""}>${txt}</a>` : txt; };
     pages.forEach(pg => {
-      if (pg.tipo === "leitura") linhas.push(`<li class="${prog.visitas[mid + "/" + pg.id] ? "r-ok" : ""}"><span class="r-ic">📖</span><span class="r-o">Leitura: ${esc(pg.rotulo)}</span><span class="r-s">${prog.visitas[mid + "/" + pg.id] ? "✔ lida" : "⬜ não aberta"}</span></li>`);
+      if (pg.tipo === "leitura") linhas.push(`<li class="${prog.visitas[mid + "/" + pg.id] ? "r-ok" : ""}"><span class="r-ic">📖</span><span class="r-o">${prog.visitas[mid + "/" + pg.id] ? `Leitura: ${esc(pg.rotulo)}` : falta(pg, "", `Leitura: ${esc(pg.rotulo)}`)}</span><span class="r-s">${prog.visitas[mid + "/" + pg.id] ? "✔ lida" : "⬜ não aberta"}</span></li>`);
       (pg.atividades || []).forEach(at => {
         if ((P.tipos[at.tipo] || {}).semStatus) return;
         const st = prog.atv[at.id] || {};
@@ -2356,7 +2360,8 @@
         const sit = { certo: "✔ sem ajuda", ajuda: "✔ com ajuda", enviado: "📝 enviada — professor confere", feito: "✔ feita" }[st.status] || (at.opcional ? "— opcional" : "⬜ não feita");
         const tit = P.util.semTags(at.titulo || "").replace(/\s+/g, " ");
         const extra = [st.tentativas ? `${st.tentativas} erro${st.tentativas > 1 ? "s" : ""}` : "", st.dicas ? `${st.dicas} dica${st.dicas > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
-        linhas.push(`<li class="${st.status ? "r-ok" : ""}"><span class="r-ic">${(NIVEL[at.nivel] || ["", ""])[0]}</span><span class="r-o">${esc(tit.length > 58 ? tit.slice(0, 56) + "…" : tit)}</span><span class="r-s">${sit}${extra ? `<small>${extra}</small>` : ""}</span></li>`);
+        const curto = esc(tit.length > 58 ? tit.slice(0, 56) + "…" : tit);
+        linhas.push(`<li class="${st.status ? "r-ok" : ""}"><span class="r-ic">${(NIVEL[at.nivel] || ["", ""])[0]}</span><span class="r-o">${st.status ? curto : falta(pg, at.id, curto)}</span><span class="r-s">${sit}${extra ? `<small>${extra}</small>` : ""}</span></li>`);
       });
     });
     const agora = Date.now();
@@ -2368,12 +2373,14 @@
     const codigo = hsh.toString(36).toUpperCase().padStart(6, "0").slice(-6);
     const nomesTxt = s.nomes.map((n, i) => esc(n) + (s.apelidos && s.apelidos[i] ? ` <span class="r-apel">“${esc(s.apelidos[i])}”</span>` : "")).join("<br>");
     const cont = (r, k) => x[k][1] ? `<div class="r-cont ${x[k][0] === x[k][1] ? "ok" : ""}"><span>${r}</span><strong>${x[k][0]}/${x[k][1]}</strong></div>` : "";
+    const faltam = x.basico[1] - x.basico[0], jogosNao = `Ela abre quando você terminar o básico (${x.basico[0]} de ${x.basico[1]}).${faltam <= 2 ? " Falta pouco!" : ""}`;
+    const cont0 = parou ? `<div class="rel-fim-bts"><a class="btn rel-cont" href="#/missao/${aid}/${mid}/${parou.id}">▶ Continuar de onde parei</a></div>` : "";
     const el = h(`<div class="rel-wrap">
       <div class="rel-instr nao-imprimir">${s.nuvem ? `<p>✅ <strong>Não precisa de print:</strong> o que você fez já vai sozinho para o painel do professor.</p>` : `<p>📸 <strong>Tire um print desta tela</strong> e envie ao professor: tecla <kbd>PrtSc</kbd> ou <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>.</p>`}
         <button class="btn btn-sec btn-peq" type="button" id="rel-imp">🖨️ Imprimir</button></div>
       ${okB ? `<div class="rel-fim nao-imprimir"><div class="rel-fim-tx"><strong>🏁 Missão concluída!</strong><span>Você terminou o básico. Escolha o que fazer agora:</span></div>
         <div class="rel-fim-bts"><button class="btn rel-jogos" type="button" id="rel-jogos">🎮 Abrir a Sala de jogos</button><button class="btn btn-sec rel-sair" type="button" id="rel-sair" hidden>⛶ Sair da tela cheia</button></div></div>`
-      : `<div class="rel-fim rel-fim-nao nao-imprimir"><div class="rel-fim-tx"><strong>🎮 Sala de jogos</strong><span>Ela abre quando você terminar o básico (${x.basico[0]} de ${x.basico[1]}). Falta pouco!</span></div></div>`}
+      : `<div class="rel-fim rel-fim-nao nao-imprimir"><div class="rel-fim-tx"><strong>🎮 Sala de jogos</strong><span>${jogosNao}</span></div>${cont0}</div>`}
       <section class="relatorio" id="relatorio" aria-label="Resumo da missão">
         <header class="r-cab"><div><p class="r-portal">💻 ${esc(cat().portal)}</p><p class="r-prof">${esc(cat().professor)}</p></div>
           <h2 class="r-tit">📋 Resumo da missão</h2>
@@ -2393,7 +2400,7 @@
       </section>
       ${okB ? `<div class="rel-fim rel-fim-baixo nao-imprimir"><div class="rel-fim-tx"><strong>🏁 Missão concluída!</strong><span>Você terminou o básico. Escolha o que fazer agora:</span></div>
         <div class="rel-fim-bts"><button class="btn rel-jogos" type="button">🎮 Abrir a Sala de jogos</button><button class="btn btn-sec rel-sair" type="button" hidden>⛶ Sair da tela cheia</button></div></div>`
-      : `<div class="rel-fim rel-fim-nao rel-fim-baixo nao-imprimir"><div class="rel-fim-tx"><strong>🎮 Sala de jogos</strong><span>Ela abre quando você terminar o básico (${x.basico[0]} de ${x.basico[1]}). Falta pouco!</span></div></div>`}</div>`);
+      : `<div class="rel-fim rel-fim-nao rel-fim-baixo nao-imprimir"><div class="rel-fim-tx"><strong>🎮 Sala de jogos</strong><span>${jogosNao}</span></div>${cont0}</div>`}</div>`);
     // 🏁 fim da missão (25/11/2026, pedido do professor): quem terminou o básico abre a Sala de jogos ou sai da tela cheia para fechar
     // (26/11/2026) os mesmos botões aparecem em cima e embaixo do resumo; os de cima têm id, os de baixo só a classe
     const bjs = el.querySelectorAll(".rel-jogos"), bss = [...el.querySelectorAll(".rel-sair")];
@@ -2402,6 +2409,8 @@
       addEventListener("fullscreenchange", ouvir); pinta(); setTimeout(pinta, 300);
       // saída de propósito, com a missão concluída: o bloqueio da 🖥️ tela cheia não volta nem conta "saída" enquanto ele estiver nesta página
       bss.forEach(bs => { bs.onclick = () => { P.saidaFim = location.hash; try { (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen()); } catch (e) {} }; }); }
+    el.querySelectorAll(".r-ir[data-atv]").forEach(a => a.addEventListener("click", () => { const id = "atv-" + a.dataset.atv; let n = 0;   // rola até a tarefa quando a etapa abrir
+      const iv = setInterval(() => { const at = document.getElementById(id); if (at) { clearInterval(iv); setTimeout(() => at.scrollIntoView({ block: "start" }), 250); } else if (++n > 30) clearInterval(iv); }, 100); }));
     el.querySelector("#rel-imp").onclick = () => { document.body.classList.add("so-relatorio"); window.print(); setTimeout(() => document.body.classList.remove("so-relatorio"), 500); };
     return el;
   }

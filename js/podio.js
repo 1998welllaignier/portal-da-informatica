@@ -249,10 +249,9 @@
           <div class="av-tempo">⏱️ <span class="av-s" id="av-s">${segundos}</span>s<i><b class="av-b" id="av-b"></b></i></div></div>
         <div class="av-tempo av-tempo-flut" aria-hidden="true">⏱️ <span class="av-s">${segundos}</span>s<i><b class="av-b"></b></i></div>
         <div class="av-dupla">${espera ? `🚦 <b>Sala de espera:</b> monte o seu avatar com calma, até o professor dar a 🏁 largada. ${anterior ? "Se você não mexer em nada, fica com o avatar da última vez." : "Se você não montar, o portal sorteia um avatar com o uniforme de Curionópolis."} ${P.ajustes.v("avatarPt") ? `Ao salvar pela primeira vez hoje, você ganha <b>+${P.ajustes.v("avatarPt")} pontos</b>.` : ""} <b>🔒 Depois da largada, o avatar não muda durante a aula.</b>` : dupla ? `👥 <b>Atividade em dupla: vez ${dupla.vez} de 2.</b> ${dupla.vez === 1 ? `Primeiro ${esc(nome)} monta o avatar; depois é a vez de <b>${esc(dupla.outro)}</b>.` : `Agora é a vez de <b>${esc(nome)}</b>.`} Cada um tem <b>${tempoTxt(segundos)}</b>.` : `⏱️ Você tem <b>${tempoTxt(segundos)}</b> para montar o seu avatar.`}
-          <span class="av-nao-espera">${`Se o tempo acabar${dupla && dupla.vez === 1 ? " (aí passa para o colega)" : ""}, o portal <b>salva sozinho o que você já escolheu</b>, do jeitinho que estiver.`} ${anterior ? "Se você não mexer em nada, entra com o avatar da última vez." : "Se você não escolher nada, o portal sorteia masculino ou feminino, pele e cabelo, e você entra com o uniforme de Curionópolis."}
-          <b>🔒 Depois de entrar, o avatar não muda durante a aula.</b></span></div>
+          <span class="av-nao-espera">Se o tempo acabar${dupla && dupla.vez === 1 ? " (aí passa para o colega)" : ""}, ${anterior ? "vale o que você escolheu; se não mexer em nada, fica o da última vez" : "fica do jeito que estiver"}. <b>🔒 Depois de entrar, não muda durante a aula.</b></span></div>
         ${P.temaAcessorio && P.temaAcessorio() ? (([ic, nome, alt]) => `<div class="av-tema">${ic} <b>${esc(((P.temaNome && P.temaNome(P.tema)) || "Data comemorativa").replace(/!*$/, "!"))}</b> Quem fica sem ${alt} ganha o <b>${nome}</b> automaticamente. Se você escolher ${alt}, fica o que você escolheu. Quando a data acabar, o enfeite sai sozinho. <button type="button" class="btn btn-sec btn-peq" id="av-enf">${ic} Tirar o ${nome}</button></div>`)(P.temaAcessorio()) : ""}
-        <div class="av-rapidos"><button type="button" class="btn btn-grande av-rap" id="av-pula" ${anterior ? "" : "disabled"}>😎 Usar o mesmo da última vez${anterior ? "" : "<small>(você ainda não tem)</small>"}</button>
+        <div class="av-rapidos"><button type="button" class="btn btn-grande av-rap" id="av-pula" ${anterior ? "" : "disabled hidden"}>😎 Usar o mesmo da última vez</button>
           <button type="button" class="btn btn-grande av-rap uni" id="av-uni">🏫 Usar o uniforme de Curionópolis<small class="av-uni-trava">(escolha antes o passo 1 aqui embaixo 👇)</small></button></div>
         <p class="av-ou">ou monte um novo avatar aqui embaixo 👇</p>
         <div class="av-grid"><div class="av-prev" id="av-prev"></div>
@@ -336,6 +335,8 @@
         enf.onclick = () => { mexeu = true; a.semEnfeite = !a.semEnfeite; rot(); pinta(); }; }
       el.querySelector("#av-num").oninput = e => { mexeu = true; a.numero = Math.max(0, Math.min(99, +e.target.value || 0)); pinta(); };
       const sair = v => { if (acabou) return; acabou = true; clearInterval(iv); resolve(v); };
+      // ⏱️ 26/12/2026: o relógio que flutua só aparece quando o de cima sai da tela (antes eram dois ao mesmo tempo)
+      try { const fl = el.querySelector(".av-tempo-flut"), tp = el.querySelector(".av-topo .av-tempo"); if (window.IntersectionObserver) { fl.classList.add("some"); new IntersectionObserver(x => fl.classList.toggle("some", x[x.length - 1].isIntersecting)).observe(tp); } } catch (e) {}
       el.querySelector("#av-ok").onclick = () => sair({ avatar: a, salvo: true });
       el.querySelector("#av-pula").onclick = () => { if (anterior) sair({ avatar: norm(anterior), salvo: false }); };
       // 🏫 uniforme da escola: mantém o jeitinho do aluno (masculino/feminino, pele, cabelo, óculos) e veste o uniforme

@@ -699,7 +699,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
     VIDA(
       ["No aplicativo de mapa, “aonde eu quero ir” é…", ["Uma entrada", "Uma saída", "Um defeito"], "É o que você informa ao aplicativo: <b>entrada</b>. O caminho na tela é a saída."],
       ["Sem ovos, o bolo não sai. Isso mostra que, se faltar uma ___, o algoritmo não funciona.", ["Entrada", "Saída", "Tela"], "Faltou uma <b>entrada</b>: o algoritmo não funciona."],
-      ["Para que serve saber a <b>saída esperada</b>?", ["Para conferir se o algoritmo deu certo", "Para apagar o algoritmo", "Para não precisar de entradas"], "Sabendo a saída esperada, dá para <b>conferir</b> se deu certo."])
+      ["Você sabe que a conta da lanchonete tem que dar R$ 12, mas o programa mostrou R$ 21. O que isso diz?", ["Há um erro no programa: hora de conferir passo a passo", "O programa está certo e a conta mudou", "É só aumentar o volume do computador"], "Quem já sabe a <b>saída esperada</b> percebe o erro na hora."])
   ];
   mais("m5", "desafio",
     msg("🎤 Mandar um áudio: entrada, processamento ou saída?", "📱 Aplicativo de mensagens",
@@ -728,7 +728,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
     VIDA(
       ["Arrumar o quarto: arrumar a cama, guardar as roupas, recolher os brinquedos. Isso é…", ["Decompor o problema em partes", "Uma música", "Um desenho"], "Dividir o problema grande em partes menores é <b>decompor</b>."],
       ["Cada parte menor de um problema grande se chama…", ["Subproblema", "Saída", "Laço"], "Cada parte é um <b>subproblema</b>."],
-      ["Como os programadores fazem um jogo de celular?", ["Dividem em partes, e cada equipe cuida de uma", "Uma pessoa faz tudo de uma vez", "Copiam outro jogo"], "Personagens, cenário, pontos e sons: cada <b>equipe</b> cuida de uma parte."])
+      ["Seu grupo quer criar um jogo para a feira da escola. Qual é o melhor começo?", ["Dividir em partes: personagens, cenário, pontos e sons", "Um colega faz tudo na véspera", "Escrever o nome do jogo e esperar"], "É assim que as equipes de verdade trabalham: cada uma cuida de uma <b>parte</b>."])
   ];
   mais("m6", "desafio",
     { tipo: "rota", titulo: "🧩 Os 4 passos para decompor",

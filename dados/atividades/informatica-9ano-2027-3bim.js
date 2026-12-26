@@ -650,7 +650,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         ["Inventar uma ideia nova para a feira de ciências", "H", "Criatividade: humano."], ["Carimbar o mesmo papel o dia todo", "M", "Tarefa repetitiva: máquina."]],
       "Mandou bem! 💼", "Máquinas: tarefas repetitivas, contas e dados. Humanos: criatividade, empatia, comunicação, equipe e problemas novos."),
     VIDA(
-      ["Automação é quando…", ["Uma máquina ou programa faz sozinho uma tarefa que antes era de uma pessoa", "A pessoa trabalha mais devagar", "O computador quebra"], "É a <b>automação</b>."],
+      ["O mercado trocou dois caixas por um caixa em que o cliente passa as compras. O que ajuda quem trabalhava ali?", ["Aprender a cuidar das máquinas e a atender o cliente", "Fingir que nada mudou", "Quebrar a máquina"], "A <b>automação</b> muda as tarefas; aprender coisas novas abre outras portas."],
       ["Trabalhar de casa pela internet é o…", ["Teletrabalho", "Autoatendimento", "Recreio"], "É o <b>teletrabalho</b>."],
       ["O que isso quer dizer para você?", ["Aprender tecnologia e desenvolver as habilidades humanas, a vida toda", "Parar de estudar", "Só aprender a jogar"], "Tecnologia + <b>habilidades humanas</b>, aprendendo a vida toda."])
   ];
@@ -723,7 +723,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     VIDA(
       ["Você vai postar uma foto. Para quem usa leitor de tela, você escreve…", ["Um texto alternativo descrevendo a foto", "Nada", "Só figurinhas"], "Escreva o <b>texto alternativo</b>."],
       ["A lei que diz que os sites precisam ser acessíveis é a…", ["Lei Brasileira de Inclusão (Lei nº 13.146/2015)", "LAI", "Lei do Inquilinato"], "É a <b>Lei Brasileira de Inclusão</b>."],
-      ["A legenda ajuda…", ["Também quem está num lugar barulhento", "Só quem é surdo", "Ninguém"], "Acessibilidade <b>ajuda todo mundo</b>."])
+      ["Você vai postar o vídeo da feira de ciências. Por que pôr legenda?", ["Mais gente entende: quem é surdo e quem está no ônibus sem fone", "Para o vídeo ficar mais pesado", "Só para enfeitar"], "Acessibilidade <b>ajuda todo mundo</b>."])
   ];
   mais("m7", "desafio",
     sin("🌐 Um site acessível", "Marque só o que deixa um site <b>acessível</b>.",
@@ -745,7 +745,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       "Eleitor bem informado! 🗳️", "Conferir, desconfiar do que dá raiva ou medo, não repassar sem conferir e respeitar quem vota diferente."),
     VIDA(
       ["Quem organiza as eleições no Brasil é…", ["A Justiça Eleitoral, com o TSE", "O grupo da família", "A escola"], "É a <b>Justiça Eleitoral</b>, com o <b>TSE</b>."],
-      ["Aos 16 e 17 anos, o voto é…", ["Facultativo (opcional)", "Proibido", "Obrigatório"], "É <b>facultativo</b>."],
+      ["Sua prima fez 16 anos e quer votar. O que você diz a ela?", ["Pode, se tirar o título no prazo; não é obrigada", "Só com 18 anos", "É obrigada, senão paga multa"], "Aos 16 e 17 anos o voto é <b>facultativo</b>: ela escolhe."],
       ["No fim da votação, a urna eletrônica imprime o…", ["Boletim de urna", "Título de eleitor", "Boleto"], "O <b>boletim de urna</b>."])
   ];
   mais("m8", "desafio",

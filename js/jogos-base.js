@@ -21,14 +21,18 @@
     alvo: "2026-11-20", palavra: "2026-11-20", arquivo: "2026-11-20", tecla: "2026-11-20",
     "corta-virus": "2026-11-23", "corrida-cabo": "2026-11-23",
     "voo-wifi": "2026-11-30", "labirinto-antivirus": "2026-11-29", "chuva-letras": "2026-12-07",
-    // ano letivo de 2027
-    cobrinha: "2027-02-08", "acerta-bug": "2027-02-22", "senha-forte": "2027-03-08", "bloco-a-bloco": "2027-03-22",
-    "golpe-ou-verdade": "2027-04-05", "combina-icones": "2027-04-19", "monte-pc": "2027-05-03", "quebra-spam": "2027-05-17",
-    "atalho-relampago": "2027-05-31", "memoria": "2027-06-14", "binario": "2027-06-28", "2048-bytes": "2027-08-02",
-    "robo-labirinto": "2027-08-16", "bolhas-pixels": "2027-08-30", "atravessa-rede": "2027-09-13"
+    // ano letivo de 2027 (26/12/2026: "Monte o PC" e "Atalho Relâmpago" saem no 1º bimestre e "Robô no labirinto" no 2º, junto da aula do assunto)
+    cobrinha: "2027-02-08", "monte-pc": "2027-02-22", "senha-forte": "2027-03-08", "atalho-relampago": "2027-03-22",
+    "robo-labirinto": "2027-04-05", "combina-icones": "2027-04-19", "golpe-ou-verdade": "2027-05-03", "quebra-spam": "2027-05-17",
+    "acerta-bug": "2027-05-31", "memoria": "2027-06-14", "binario": "2027-06-28", "2048-bytes": "2027-08-02",
+    "bloco-a-bloco": "2027-08-16", "bolhas-pixels": "2027-08-30", "atravessa-rede": "2027-09-13"
   };
 
   function registrar(def) { def.estreia = def.estreia || ESTREIA[def.id] || "2027-12-31"; lista.push(def); }
+  /* ⌨️ 26/12/2026 (varredura): jogo que só obedece ao teclado não funciona no celular. Lá ele ganha o selo "só no computador" e vai para o fim da lista. */
+  const SO_TECLADO = ["labirinto-antivirus", "cobrinha", "bloco-a-bloco", "2048-bytes", "atravessa-rede", "tecla", "chuva-letras", "atalho-relampago"];
+  const noDedo = () => { try { return matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches; } catch (e) { return false; } };
+  const naoServe = j => noDedo() && SO_TECLADO.includes(j.id);
   const hojeS = () => (P.nuvem && P.nuvem.hoje) ? P.nuvem.hoje() : new Date().toLocaleDateString("sv-SE");
   const NOVO_DIAS = 14;
   const ehNovo = j => { const d = (new Date(hojeS()) - new Date(j.estreia)) / 864e5; return d >= 0 && d < NOVO_DIAS; };
@@ -142,9 +146,9 @@
     }
     function menu() {
       parar(); parar = () => {}; cheiaOff();
-      const hoje = opc.todos ? liberados() : doDia(opc.turma), prox = proximos()[0];   // opc.todos: 🎮 Sala de jogos do 5º ano (todos os jogos; 25/11/2026)
+      const hoje = (l => l.filter(j => !naoServe(j)).concat(l.filter(naoServe)))(opc.todos ? liberados() : doDia(opc.turma)), prox = proximos()[0];   // opc.todos: 🎮 Sala de jogos do 5º ano (todos os jogos; 25/11/2026)
       box.innerHTML = `<div class="jg-menu-topo"><h3>🎮 Escolha um jogo</h3><span class="ajuda">${opc.todos ? `Todos os ${hoje.length} jogos liberados` : `Os jogos de hoje · ${hoje.length} de ${liberados().length} liberados`}${prox ? ` · próximo jogo novo: <b>${esc(prox.ic)} ${esc(prox.nome)}</b> em ${prox.estreia.slice(8, 10)}/${prox.estreia.slice(5, 7)}` : ""}</span></div>
-        <div class="jg-menu">${hoje.map(j => `<button type="button" class="jg-card ${j.cat}" data-j="${esc(j.id)}" data-rec="${+recordes[j.id] || 0}">${ehNovo(j) ? `<span class="jg-novo">🆕 NOVO</span>` : ""}<span class="jg-ic">${j.ic}</span><b>${esc(j.nome)}</b><small>${j.cat === "acao" ? "🕹️ Ação" : "💻 Informática"}</small>${recordes[j.id] || recT[j.id] ? `<small class="jg-card-rec">${recordes[j.id] ? `⭐ seu ${recordes[j.id]}` : ""}${recordes[j.id] && recT[j.id] ? " · " : ""}${recT[j.id] ? `🏆 turma ${recT[j.id].pts}` : ""}</small>` : ""}</button>`).join("")}</div>
+        <div class="jg-menu">${hoje.map(j => `<button type="button" class="jg-card ${j.cat}${naoServe(j) ? " jg-so-pc" : ""}" data-j="${esc(j.id)}" data-rec="${+recordes[j.id] || 0}">${ehNovo(j) ? `<span class="jg-novo">🆕 NOVO</span>` : ""}<span class="jg-ic">${j.ic}</span><b>${esc(j.nome)}</b><small>${j.cat === "acao" ? "🕹️ Ação" : "💻 Informática"}</small>${naoServe(j) ? `<small class="jg-pc">⌨️ só no computador</small>` : ""}${recordes[j.id] || recT[j.id] ? `<small class="jg-card-rec">${recordes[j.id] ? `⭐ seu ${recordes[j.id]}` : ""}${recordes[j.id] && recT[j.id] ? " · " : ""}${recT[j.id] ? `🏆 turma ${recT[j.id].pts}` : ""}</small>` : ""}</button>`).join("")}</div>
         <p class="jg-mural-bt"><button type="button" class="btn btn-sec btn-peq" data-x="mural">🏆 Mural de recordes da turma e da série</button></p>`;
       box.querySelectorAll("[data-j]").forEach(b => b.onclick = () => comoJogar(lista.find(j => j.id === b.dataset.j)));
       box.querySelector('[data-x="mural"]').onclick = mural;
@@ -154,10 +158,10 @@
       box.innerHTML = `<div class="jg-como"><div class="jg-como-topo"><h3>${j.ic} ${esc(j.nome)}</h3><button type="button" class="btn btn-sec btn-peq" data-x="menu">← Outros jogos</button></div>
         <div class="jg-como-corpo"><div class="jg-demo"><canvas width="360" height="220"></canvas><span class="jg-demo-tag">👀 Veja como se joga</span></div>
           <div><p class="jg-como-t">Como jogar:</p><ol class="jg-passos">${j.como.map(p => `<li>${p}</li>`).join("")}</ol>
-          <p class="jg-controle">${j.controle || ""}</p>
-          <button type="button" class="btn btn-grande btn-ok" data-x="jogar">▶️ Entendi, vamos jogar!</button></div></div></div>`;
-      box.querySelector('[data-x="menu"]').onclick = menu;
-      box.querySelector('[data-x="jogar"]').onclick = () => jogar(j);
+          <p class="jg-controle">${naoServe(j) ? "⌨️ Este jogo usa o teclado. Jogue no computador!" : noDedo() ? (j.controle || "").replace("🖱️", "👆").replace("Segure o botão do mouse e arraste", "Arraste o dedo").replace("Use o mouse", "Use o dedo").replace("Arraste com o mouse", "Arraste com o dedo").replace("Mexa o mouse", "Arraste o dedo").replace("Mire com o mouse e clique", "Toque onde quer").replace(/\bClique\b/g, "Toque").replace(/\bclique\b/g, "toque") : j.controle || ""}</p>
+          ${naoServe(j) ? `<button type="button" class="btn btn-grande" data-x="menu">🎮 Escolher outro jogo</button>` : `<button type="button" class="btn btn-grande btn-ok" data-x="jogar">▶️ Entendi, vamos jogar!</button>`}</div></div></div>`;
+      box.querySelectorAll('[data-x="menu"]').forEach(b => { b.onclick = menu; });
+      { const b = box.querySelector('[data-x="jogar"]'); if (b) b.onclick = () => jogar(j); }
       const cv = box.querySelector(".jg-demo canvas"), ctx = cv.getContext("2d"); let vivo = true, t0 = performance.now();
       const f = t => { if (!vivo || !cv.isConnected) return; ctx.clearRect(0, 0, 360, 220); try { j.demo(ctx, ((t - t0) / 1000) % (j.demoDur || 4), 360, 220, D); } catch (e) {} requestAnimationFrame(f); };
       requestAnimationFrame(f); parar = () => { vivo = false; };

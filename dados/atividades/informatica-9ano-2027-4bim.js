@@ -503,7 +503,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       "Usou as obras certas! 🎵", "©: só com autorização; domínio público: livre; CC BY: com crédito."),
     VIDA(
       ["Como dar o crédito de uma foto CC BY?", ["Foto: nome do autor · site onde estava · licença", "Não precisa", "Só escrever “internet”"], "<b>Autor · site · licença</b>."],
-      ["No Brasil, a obra entra em domínio público…", ["70 anos depois da morte do autor", "Quando posta na internet", "Depois de 1 ano"], "<b>70 anos</b> depois da morte do autor."],
+      ["Você quer usar num vídeo uma música de um compositor que morreu há 20 anos. Pode usar à vontade?", ["Não: ainda faltam 50 anos; é preciso pedir autorização", "Pode: ele já morreu", "Pode, se a música estiver na internet"], "No Brasil, são <b>70 anos</b> depois da morte do autor. 70 − 20 = 50."],
       ["Estar na internet significa que a obra é livre?", ["Não", "Sim, sempre", "Só de manhã"], "<b>Não</b>: o autor decide (Lei nº 9.610/1998)."])
   ];
   mais("m1", "desafio",
@@ -549,7 +549,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     VIDA(
       ["Em vez de ficar só no site suspeito, abrir outras abas e pesquisar sobre ele é a…", ["Leitura lateral", "Sátira", "Fonte falsa"], "É a <b>leitura lateral</b>."],
       ["Procurar o documento, a pesquisa ou a entrevista completa é ir atrás da…", ["Fonte original", "Sátira", "Montagem"], "É a <b>fonte original</b>."],
-      ["A sátira vira desinformação quando…", ["É compartilhada como se fosse verdade", "É engraçada", "Tem imagem"], "Quando é <b>compartilhada como verdade</b>."])
+      ["No grupo da família, alguém manda uma piada de um site de humor como se fosse notícia. O que você faz?", ["Avisa com jeito que é sátira e mostra de onde veio", "Repassa para mais grupos", "Briga com quem mandou"], "Quando é <b>compartilhada como verdade</b>, a sátira vira desinformação."])
   ];
   mais("m3", "desafio",
     rota("⏸️ A pausa dos 3 passos", "Coloque a pausa dos 3 passos <b>na ordem</b>.",
@@ -639,7 +639,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         ["Perfil falso com apelidos ofensivos para um aluno", "O", "Humilhar uma pessoa."], ["Site de humor: “Escola troca a merenda por pizza”", "H", "Piada que vira “verdade”."], ["A tia repassa a corrente achando que ajuda", "E", "Ninguém ganha: engano."]],
       "Você descobriu quem ganha! 🤔", "Toda informação falsa tem um motivo."),
     VIDA(
-      ["A pergunta de ouro é…", ["Quem ganha se eu acreditar e compartilhar isso?", "Quantas curtidas tem?", "É bonito?"], "<b>Quem ganha</b> se eu acreditar e compartilhar?"],
+      ["Um vídeo diz: “Este remédio cura tudo, compre pelo link!”. Qual pergunta ajuda mais?", ["Quem ganha se eu acreditar nisso?", "Quantas curtidas o vídeo tem?", "A música do vídeo é boa?"], "<b>Quem ganha</b> se eu acreditar e compartilhar? Aqui, quem vende pelo link."],
       ["Títulos como “O número 7 vai te chocar!” são…", ["Caça-cliques", "Fontes originais", "Créditos"], "São <b>caça-cliques</b>."],
       ["É um golpe para vender um produto falso. Você…", ["Não compra, não compartilha e conversa com um adulto", "Compra para testar", "Compra e compartilha com os amigos"], "<b>Não comprar, não compartilhar e conversar com um adulto</b>."])
   ];

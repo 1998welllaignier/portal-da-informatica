@@ -577,7 +577,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
       explicacao: "SDWLR → PATIO (o tesouro está no pátio!). BOLA → EROD." },
     VIDA(
       ["Na cifra de César, o número de casas que cada letra anda é a…", ["Chave", "Nome do site", "Letra"], "O número de casas é a <b>chave</b>."],
-      ["Quantas chaves úteis a cifra de César tem?", ["25", "26", "1.000"], "O alfabeto tem 26 letras; andar 26 casas volta à mesma letra: só <b>25</b> chaves úteis."],
+      ["Um colega guardou a senha usando a cifra de César. Por que isso não protege?", ["São só 25 chaves: dá para testar todas em minutos", "Porque a cifra apaga as letras", "Porque ela só funciona em papel"], "Com só <b>25</b> chaves, qualquer pessoa testa todas."],
       ["Os aplicativos de mensagens protegem as conversas com…", ["Criptografia muito mais forte que a de César", "A cifra de César com chave 3", "Nenhuma proteção"], "Usam criptografia <b>muito mais forte</b> que a de César."])
   ];
   mais("m3", "desafio",
@@ -604,7 +604,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     VIDA(
       ["No “cadeado aberto”, quem consegue <b>abrir</b> a caixa fechada?", ["Só quem tem a chave privada (o site)", "Qualquer pessoa", "Quem tem a chave pública"], "Qualquer um fecha com a chave pública; só o dono da <b>chave privada</b> abre."],
       ["Alguém interceptou os seus dados no caminho de um site com https. O que ele vê?", ["Uma bagunça de letras", "A sua senha", "As suas fotos"], "Os dados viajam cifrados: quem interceptar só vê <b>bagunça</b>."],
-      ["O S do https quer dizer…", ["Secure, seguro: os dados viajam cifrados", "Site", "Super rápido"], "O S é de <b>secure</b>: os dados viajam cifrados."])
+      ["Uma loja sem o S do https pede o número do cartão. O que você faz?", ["Não digita: os dados viajariam sem cifra", "Digita só metade do número", "Digita, porque o preço está bom"], "Sem o S (<b>secure</b>), os dados viajam sem cifra. E atenção: o cadeado sozinho não prova que a loja é honesta."])
   ];
   mais("m4", "desafio",
     rota("📦 A caixa com o cadeado do site", "Coloque <b>na ordem</b> como a sua mensagem viaja protegida até o site.",

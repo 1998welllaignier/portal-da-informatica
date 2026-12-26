@@ -215,7 +215,7 @@ o portal troca a apostila da turma pela Trilha Passo a Passo da série (catálog
   a nota é recalculada no painel. Recuperação = 2ª tentativa liberada pelo professor.
 
 ### Trava de horário das tarefas (`js/trava.js`)
-- Liga/desliga em `config/geral.travaHorario` (painel, aba Ano letivo). Desligada = tudo aberto.
+- ⚠️ Em uso, quem abre e fecha as tarefas é o **▶️ Iniciar a aula** (`config/geral.modoAula`, ligado). A chave antiga `config/geral.travaHorario` só tem efeito com o modo aula desligado, e nenhuma tela a liga.
 - Ligada: páginas de tarefa (tipo "missao" e "revisao") só abrem no dia/hora da aula da turma (`aula` no catálogo,
   `toleranciaTarefas` minutos antes e depois). Textos de estudo sempre abertos. Hora do servidor = cabeçalho Date do site.
 - Liberações em `config/liberar_<turma>`: `ate` (turma toda), `fechadaAte` (fechar antes), `alunos.<id>` (só um aluno,

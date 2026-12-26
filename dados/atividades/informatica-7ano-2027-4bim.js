@@ -639,7 +639,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
       "Mestre das cores! 🎨", "Cada pixel guarda a cor misturando vermelho, verde e azul."),
     VIDA(
       ["Os quadradinhos que apareceram no zoom são os…", ["Pixels", "Bytes", "Cabos"], "São os <b>pixels</b>."],
-      ["Uma foto de 4000 × 3000 pixels tem…", ["12 milhões de pixels (12 megapixels)", "7 mil pixels", "1 pixel"], "4000 × 3000 = <b>12 milhões</b>."],
+      ["Você vai imprimir um cartaz grande para a feira. Qual foto fica mais nítida?", ["A de 4000 × 3000 pixels", "A de 640 × 480 pixels", "Tanto faz: o papel é o mesmo"], "4000 × 3000 = <b>12 milhões de pixels</b>: sobra detalhe para imprimir grande."],
       ["Mais amostras por segundo deixam o som…", ["Mais fiel, com arquivo maior", "Mais baixo", "Igual"], "<b>Mais fiel</b> e arquivo maior."])
   ];
   mais("m7", "desafio",
@@ -661,7 +661,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
       "Página montada! 🌐", "h1, p, img e a: título, parágrafo, imagem e link."),
     VIDA(
       ["&lt;p&gt; abre o parágrafo. O que fecha?", ["&lt;/p&gt;", "&lt;p&gt; de novo", "Nada"], "<b>&lt;/p&gt;</b> fecha."],
-      ["Quem lê o HTML e mostra a página é o…", ["Navegador", "Microfone", "Mouse"], "O <b>navegador</b>."],
+      ["Você criou um arquivo pagina.html e quer ver como ficou. Com que programa abre?", ["Com o navegador", "Com a calculadora", "Com o gravador de som"], "O <b>navegador</b> lê o HTML e mostra a página pronta."],
       ["O alt=\"Símbolo da reciclagem\" na imagem é o…", ["Texto alternativo, para quem não enxerga", "Nome da música", "Endereço da casa"], "É o <b>texto alternativo</b>."])
   ];
   mais("m8", "desafio",

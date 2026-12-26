@@ -677,7 +677,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     VIDA(
       ["Um golpista criou a rede “Wi-Fi Gratis Praca”. Isso é…", ["Uma rede falsa para espiar quem entrar", "A rede oficial da praça", "Um protocolo"], "É uma <b>rede falsa</b>, com nome parecido."],
       ["Depois de usar o Wi-Fi da lanchonete, o melhor é…", ["Esquecer a rede", "Deixar ela salva para sempre", "Contar a senha para todos"], "<b>Esquecer a rede</b>: o celular não entra sozinho de novo."],
-      ["Numa rede aberta, alguém na mesma rede pode tentar ver…", ["O que não está cifrado", "Só a sua foto de perfil", "Nada"], "O que <b>não está cifrado</b>. Por isso, confira o https e o cadeado."])
+      ["Você está no Wi-Fi aberto da praça e precisa pôr a senha num site sem cadeado. O que faz?", ["Espera e entra depois, numa rede de confiança", "Põe a senha bem rápido", "Põe a senha e apaga o histórico"], "Sem o cadeado, a senha <b>não vai cifrada</b>, e alguém na mesma rede pode tentar ver."])
   ];
   mais("m7", "desafio",
     sin("⚠️ Os riscos do Wi-Fi público", "Marque só os <b>riscos</b> do Wi-Fi público.",
