@@ -58,3 +58,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 27 | 8º 1º bim M7 · Ordenação por seleção | 3:40 |
 | 28 | 8º 1º bim M8 · Fractais | 4:02 |
 | 29 | 9º 1º bim M4 · Programar com grafos e árvores | 4:37 |
+| 30 | 9º 1º bim M5 · Autômatos: as máquinas de estados | 3:50 |
