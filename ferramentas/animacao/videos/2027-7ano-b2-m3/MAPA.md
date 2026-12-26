@@ -59,3 +59,12 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 3 i
 - **Final:** a Caixa cospe a ficha “MISSÃO 3 ✓”, que cresce entre a dupla (à esquerda) e a Caixa (à direita).
 - **Efeitos:** pullback 2/2 (cenas 3 e 13), match cut 0/2, letra-janela 1, glitch 0. **Peças 3D:** só `bola` (já existia).
 - **Personagem em cena:** a Duda e o Caio aparecem nas 16 cenas.
+
+### Rodada do júri (26/12/2026, nota 8,0)
+- **Tabela das fitas (`LACOS`, no `cenas.js`):** diz quem tem qual laço, em que pulso e em que trecho; o `ator()` a lê em todas as cenas, até nos personagens pequenos. Duda: Iara (rosa), Beto (verde), Caio (vermelha, a partir da cena 1) e Marina (azul, a partir da 13). Caio: Marina (roxa, desde o começo: é a pista honesta) e Duda (vermelha, a partir da cena 1). Marina: Caio (roxa), Raio (cinza, até ela desamarrar na 12) e Duda (azul, a partir da 13).
+- **Cena 0:** a fita Duda–Caio saiu da abertura, porque ela só é amarrada na cena 1.
+- **Cena 4:** “fita comprida = fita curta” fica na tela até o fim da frase. **Cena 6:** uma seta mostra o laço roxo, no lugar da faixa que repetia a legenda.
+- **Cena 12:** a Marina chega por trás do Raio, com a fita atrás dos dois, e só abre os braços depois que o Caio recolhe a mão.
+- **Cena 13:** no grafo, a fita azul fica tracejada até “para um”; os placares mostram “2 → 1” e “3 → 4”, e o número novo só entra na palavra.
+- **Cena 14:** silhuetas dos três exemplos no título, selo “conheço de verdade?” junto do botão “+”, e a dupla se abaixa quando a tela desliza.
+- **Enquadramento:** nas aproximações, os pés ficam acima da legenda ou o corte passa pela cintura.
