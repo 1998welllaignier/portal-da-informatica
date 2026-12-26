@@ -34,7 +34,8 @@ html.vn body:not(:has(.painel-prof)) .btn:hover {transform: translateY(-2px); bo
 html.vn body:not(:has(.painel-prof)) .btn:active {transform: translateY(0) scale(.96); transition-duration: .08s; }
 html.vn body:not(:has(.painel-prof)) .btn-sec {background: rgba(255,255,255,.7) !important; color: var(--tinta) !important; border: 1px solid rgba(15,27,51,.18) !important; box-shadow: none !important; }
 html.vn body:not(:has(.painel-prof)) .btn-ok {background: linear-gradient(180deg, #22c55e, #15803d) !important; border-color: transparent !important; color: #fff !important; }
-html.vn a, html.vn .migalhas a {color: var(--vd); }
+/* 26/12/2026: link com cara de botão colorido fica com a letra branca do botão (antes saía verde no verde e verde no azul) */
+html.vn a:where(:not(.btn:not(.btn-sec):not(.btn-link))), html.vn .migalhas a {color: var(--vd); }
 html.vn .migalhas {color: var(--suave) !important; }
 html.vn .capa {background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.25)), linear-gradient(120deg, #c9f3ec 0%, #e3dcff 55%, #ffd9d2 100%) !important;
   border: 1.5px solid rgba(15,118,110,.35); border-radius: 26px !important; color: var(--tinta) !important; box-shadow: var(--sombra), 0 30px 60px -36px rgba(15,118,110,.6) !important; }

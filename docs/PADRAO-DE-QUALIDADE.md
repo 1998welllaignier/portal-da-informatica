@@ -106,6 +106,7 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 
 ## 📣 REGRA: estilo oficial dos avisos (25/12/2026, aprovado pelo professor: "Ficou ótimo… o aviso no centro e tudo ao redor borrado. Perfeito… gostei desse estilo")
 - Aviso importante = **cartão branco no centro da tela, com tudo em volta borrado e escurecido**, faixa laranja no alto, título “📣 Aviso importante”, cada assunto num quadrinho creme com ícone grande, título em negrito e 1 a 3 frases curtas, e um botão verde largo **✅ Li e entendi**.
+- **Vale para todo quadro de aviso** (26/12/2026, cobrado pelo professor no 🔔): 🔔 Avisos de hoje, ⏰ lembretes da família, ❔ aulas sem registro, fim da aula, tarefa para trás e sessão caída usam o mesmo fundo borrado e a faixa laranja (fim do `css/portal.css`). Quadro de aviso novo entra nessa lista. Janela de trabalho (Iniciar, ficha do aluno, Ao vivo) não é aviso.
 - Já vem pronto: `P.avisoLido` / `P.avisoLidoAluno` (js/portal.js) e `dialog.aviso-lido` (css/portal.css). Não criar outro desenho de aviso. Quando avisar, uma vez só e sem trava: ver a regra 📣 no AGENTS.md.
 
 ## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)

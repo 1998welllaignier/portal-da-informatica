@@ -3556,7 +3556,7 @@
           if (!de) de = P.calendario.mais(ate, -7); const b = e.currentTarget; b.disabled = true;
           try { await guardar(PZ.filter(x => x.ate >= P.calendario.mais(hoje, -30)).concat([{ id: Date.now().toString(36), txt, de, ate }])); c("#pz-t").value = c("#pz-a").value = c("#pz-d").value = ""; toast("⏰ Prazo guardado."); } catch (err) { erro("Não deu para guardar: " + (err.message || err)); } b.disabled = false; };
         dlg.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("#pz-t, #pz-a, #pz-d")) { e.preventDefault(); dlg.querySelector("#pz-ok").click(); } });
-        pinta();
+        pinta(); dlg.querySelector(".pp-pz").addEventListener("toggle", e => { if (e.target.open) dlg.querySelector("#pz-ok").scrollIntoView({ block: "center" }); });   // o formulário inteiro à vista
       }
       const marcar = async idx => {
         try { await ref.set({ lidos: Object.fromEntries(idx.map(i => [chave(mostrar[i].id), Date.now()])) }, { merge: true }); idx.forEach(i => { lidos[chave(mostrar[i].id)] = 1; });
