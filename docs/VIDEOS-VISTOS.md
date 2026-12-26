@@ -57,3 +57,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 26 | 8º 1º bim M6 · Recursão | 4:29 |
 | 27 | 8º 1º bim M7 · Ordenação por seleção | 3:40 |
 | 28 | 8º 1º bim M8 · Fractais | 4:02 |
+| 29 | 9º 1º bim M4 · Programar com grafos e árvores | 4:37 |
