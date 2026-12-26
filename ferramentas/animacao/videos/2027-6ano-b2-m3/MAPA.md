@@ -38,3 +38,19 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 3 i
 1. A apostila diz que toda repetição precisa saber quando parar, e o “Onde eu uso isso?” traz o semáforo e a música em modo repetir, que seguem até alguém desligar. A voz não chama esses dois de laço infinito, para não confundir com o erro; se um aluno perguntar, vale explicar que ali a repetição sem fim é de propósito.
 2. A máquina que faz tricô e bordado é uma licença do mundo: na tela, uma máquina só, com duas agulhas trocáveis.
 3. A apostila também traz “repita 5 vezes: pular” e as seis setas iguais. Ficaram de fora como exemplo, assim como a tabela com quatro setas para a direita e duas para baixo (é o começo do labirinto da Mão na massa); a ideia está nas trinta carreiras e nas palmas.
+
+## O que mudou na montagem (26/12/2026)
+- **Cena 0:** a letra-janela ficou em **REPETIÇÃO** (e não em REPITA), porque é a palavra que a voz diz no título.
+- **Medidor "TAMANHO DA LISTA":** conta as **linhas da fita**, sempre: 30 → 1 (cena 3), 5 → 2 (cena 10), 8 → 3 (cena 11) e 6 → 3 (cena 12). No mapa, as cenas 11 e 12 diziam "1 repita com 2 passos"; na tela são 3 linhas (o repita e os 2 passos), para a conta bater com o que o aluno vê.
+- **Cena 2:** entrou a comparação lado a lado, cachecol × lista, na frase "mais comprida que o cachecol".
+- **Cena 4:** o exemplo de "passo" e de "grupo de passos" é pregar botões (redondo; redondo + quadrado). O repita aparece com 3 e depois com 5, e a fileira de botões acompanha.
+- **Cena 5:** o mergulho passa por dentro da laçada da corda e sai na agulha vista de perto; as voltas são contadas (1, 2, 3).
+- **Cena 6:** a casa é mostrada em corte (ateliê, porta, escada, quintal), e o cachorro fica solto e feliz, só com o cachecol no corpo.
+- **Cena 7:** o "programa" ganhou três cartões (o algoritmo → numa linguagem → e o computador entende), com blocos no estilo do editor.
+- **Cena 8:** a Lara desliga a máquina na **chave geral** (alavanca), nunca na tomada.
+- **Cena 11:** Miguel pergunta e Lara responde "Dá!"; a agulha vista de cima aponta para onde vai andar.
+- **Cenas 12 e 13:** o azul das listras é claro, para não sumir na camiseta azul do Miguel.
+- **Cena 14:** o semáforo é desenhado em 2D (os 3D prontos eram um por cor); a Lara faz os polichinelos (o mapa pedia uma menina).
+- **Cena 15:** a faixa "MISSÃO 3" é tricotada em 10 carreiras e a máquina para sozinha ("PAROU NA HORA CERTA!"), o contrário da cena 6.
+- **Peças 3D novas:** `noveloCoral`, `noveloAzul`, `noveloAmarelo` e `manequim` (já existiam: `despertador` e `trofeu`). A máquina de tricô ficou em 2D, porque ela atua o vídeo todo (carro, botões, chave, telinha).
+- **Personagem em cena:** todas as 16 (na 11, só na pergunta; na 14, nos polichinelos).
