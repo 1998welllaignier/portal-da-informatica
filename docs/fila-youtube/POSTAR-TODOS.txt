@@ -493,3 +493,22 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 30 · 30-9o-ano-M5-Automatos.mp4
+TÍTULO: 9º ano · 1º bim. 2027 · Missão 5: Autômatos: as máquinas de estados | Prof. Welington Laignier
+DESCRIÇÃO:
+A Júlia empurrou a catraca do ônibus e ela não girou! Dentro da catraca existe um tabuleiro secreto, com duas casas, uma peça e setas que mostram o segredo das máquinas de estados.
+
+Neste vídeo:
+• estado: a situação da máquina agora
+• entrada: o que vem de fora e pode mudar o estado
+• autômato, ou máquina de estados
+• estado inicial e transição
+• a tabela de transição, testada passo a passo
+• autômatos por toda parte: semáforo, elevador e porta automática
+• onde eu uso isso: catraca, videogame e máquina de refrigerante
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 1º bimestre 2027
