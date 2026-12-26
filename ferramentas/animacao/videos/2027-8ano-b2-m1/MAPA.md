@@ -41,3 +41,23 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 1 i
 2. “Numa foto de verdade são muito mais” também não está na apostila; é fato seguro e evita que o aluno pense que toda foto vira dez pacotes.
 3. A apostila simplifica o caminho (celular → celular do amigo). Num aplicativo de mensagens, os pacotes passam pelos servidores do aplicativo. O vídeo segue a apostila.
 4. Na apostila, a tabela do Para começar chama o TCP/IP de “conjunto” de protocolos, e o O que significa? chama de “o protocolo principal”. A voz usa “conjunto”, que é o mais exato.
+
+## O que mudou na montagem (26/12/2026)
+- **Tempos:** nenhum segundo fica escrito à mão no `cenas.js`; tudo se prende a `wt()`, `INI`, `FIMC` ou `FIM_VOZ`.
+- **Lados:** o Léo está sempre à esquerda da Bia, e a foto viaja da esquerda para a direita. O focinho do cachorro fica inteiro na peça 7.
+- **Cena 0:** o Léo e a Bia aparecem pequenos, cada um na sua salinha, com a fila de formigas entre os dois. PACOTES tem as peças da foto dentro das letras.
+- **Cena 1:** a Bia aparece esperando numa janelinha redonda (assim o aluno sabe quem é antes da cena 2). No “por onde será que ela viaja?”, uma formiga espia do cabelo do Léo.
+- **Cena 2:** os dois encolhem no quintal e a câmera mergulha no celular. O celular do Léo é uma salinha da casa, ligada ao roteador como a TV e o notebook. O match cut do mergulho virou clarão com a foto no mesmo lugar.
+- **Cena 3:** a moldura da Bia (10 vagas) entra em “quebra-cabeça”. No “muito mais”, a mesma foto se parte em centenas de quadradinhos, em vez de uma chuva de peças ao fundo: a figura prova o que a voz diz.
+- **Cena 5:** o endereço de exemplo é 198.51.100.42 (faixa reservada para exemplos, de ninguém). No fim, quatro aparelhos com os números 39 a 42 e, embaixo, quatro casas com os mesmos números.
+- **Cena 6:** as saídas da sala do roteador são INTERNET e CASA, para a escolha do caminho fazer sentido. A guarda apita em “apito”.
+- **Cena 7:** a casa e a escola entram por túneis próprios, que acendem quando são ditas.
+- **Cena 8:** o planeta é um mundo em corte (sem continentes, para não desenhar mapa errado). “Rede” abre por dentro com três aparelhos; o cabo e as ondinhas só aparecem quando a voz diz.
+- **Cena 9:** as formigas chegam por baixo e sobem, para a esquerda e a direita delas serem as da tela. O cruzamento 3 segura a formiga 5; por isso a 9 chega primeiro.
+- **Cena 11:** a sete aparece lambuzada de doce, perdida; “a foto inteira de novo?” ganha ✗, e só a peça 7 é copiada para uma formiga nova, de faixa azul.
+- **Cena 12:** as peças giram em volta de um “?” até a voz dizer TCP/IP. O quadro do TCP confere as dez, acusa a 7 e recebe a que faltou.
+- **Cena 13:** um túnel só, com as quatro paradas; a câmera corre junto. A sete perdida chega atrasada pelo túnel debaixo do quintal.
+- **Cena 14:** quatro cartões numa tela comprida, com a câmera deslizando e a dupla reagindo ao lado.
+- **Final:** sete formigas (e não dez) trazem as letras de “CHEGOU!”; a última é a sete, com o “!”. As outras seguem com as peças pelo túnel.
+- **Contagem:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2 na imagem. Personagem em todas as cenas.
+- **Peças 3D:** só `celular`, `notebook` e `monitor`, que já existiam. Roteador, portão, formigas e foto são em 2D (nenhuma peça nova).
