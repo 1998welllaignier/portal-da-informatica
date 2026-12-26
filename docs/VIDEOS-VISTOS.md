@@ -37,14 +37,14 @@
 | 21 | 7º 1º bim M6 · Programar em dupla | 3:43 | https://youtu.be/m9h79YYUQBQ |
 
 ## 3) ❓ SEM REGISTRO DE QUE VIU (conta como não visto até ele confirmar)
-Ele entregou estes à 🏭 em 19/12 e mandou postar em 23/12, mas nada diz que assistiu. PC de casa: `Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE`.
-| Vídeo | Título | Duração |
-|---|---|---|
-| 01 | 8º 1º bim M1 · Listas, dados em fila! | 4:57 |
-| 02 | 8º 1º bim M2 · Inserir, remover e contar! | 4:06 |
-| 03 | 8º 1º bim M3 · Busca sequencial, um por um! | 3:54 |
-| 04 | 9º 1º bim M1 · Grafos e o melhor caminho! | 4:13 |
-| 05 | 9º 1º bim M2 · Árvores, a raiz fica em cima! | 3:37 |
+Ele entregou estes à 🏭 em 19/12 e mandou postar em 23/12, mas nada diz que assistiu. No YouTube desde 26/12, a pedido dele.
+| Vídeo | Título | Duração | Onde assistir |
+|---|---|---|---|
+| 01 | 8º 1º bim M1 · Listas, dados em fila! | 4:57 | https://youtu.be/nBu0uvQxFbw |
+| 02 | 8º 1º bim M2 · Inserir, remover e contar! | 4:06 | https://youtu.be/wdr5Nbl7bQ0 |
+| 03 | 8º 1º bim M3 · Busca sequencial, um por um! | 3:54 | https://youtu.be/2A4fROOxLE8 |
+| 04 | 9º 1º bim M1 · Grafos e o melhor caminho! | 4:13 | https://youtu.be/k2oxfwMGCv8 |
+| 05 | 9º 1º bim M2 · Árvores, a raiz fica em cima! | 3:37 | https://youtu.be/DyS6PlOedX0 |
 
 ## 4) 👀 NÃO VIU E NÃO APROVOU (não postar)
 PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.

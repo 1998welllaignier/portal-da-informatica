@@ -1,31 +1,31 @@
 FILA DO YOUTUBE — textos de todos os vídeos. Os MP4 ficam no PC de casa, na pasta Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE (só vídeos). Regra: docs/MAPA-DAS-CONVERSAS.md, "Fila do YouTube".
 (Todos: Playlist da série e do bimestre · "Sim, é conteúdo para crianças" · Não listado)
 
-01 · 01-8o-ano-M1-Listas.mp4  (versão de 19/12, 18h59)
+✅ NO AR 26/12 · nBu0uvQxFbw · 01 · 01-8o-ano-M1-Listas.mp4  (versão de 19/12, 18h59)
 TÍTULO: 8º ano · 1º bim. 2027 · Missão 1: Listas, dados em fila! | Prof. Welington Laignier
 DESCRIÇÃO: O que é uma lista na programação? Com a montanha-russa CHAMADA, entendemos item, posição (índice), tamanho, percorrer a lista com uma repetição e lista ordenada, e usamos os blocos "na lista … obter nº" e "tamanho de" no editor.
 Vídeo do Prof. Welington Laignier — Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
 
-02 · 02-8o-ano-M2-Mexendo-na-lista.mp4
+✅ NO AR 26/12 · wdr5Nbl7bQ0 · 02 · 02-8o-ano-M2-Mexendo-na-lista.mp4
 TÍTULO: 8º ano · 1º bim. 2027 · Missão 2: Inserir, remover e contar! | Prof. Welington Laignier
 DESCRIÇÃO: Como uma lista muda? Na fila do show da turma, entendemos as três operações (inserir no fim, inserir numa posição e remover), por que os itens se deslocam e o tamanho muda, e usamos um contador para descobrir quantas notas são maiores ou iguais a 5, com os blocos "para cada item", "se" e "alterar … por 1" no editor.
 Vídeo do Prof. Welington Laignier — Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
 
-03 · 03-8o-ano-M3-Busca-sequencial.mp4
+✅ NO AR 26/12 · 2A4fROOxLE8 · 03 · 03-8o-ano-M3-Busca-sequencial.mp4
 TÍTULO: 8º ano · 1º bim. 2027 · Missão 3: Busca sequencial, um por um! | Prof. Welington Laignier
 DESCRIÇÃO: Como o computador procura um item numa lista? Na caça à chave do Léo, entendemos a busca sequencial (ou linear): o algoritmo de 5 passos, o que é uma comparação, o melhor e o pior caso e a eficiência. No editor, montamos a busca com os blocos "para cada item", "se", "criar texto com" e "alterar pos por 1". E vemos onde ela aparece no dia a dia, até no Ctrl + F do navegador.
 Vídeo do Prof. Welington Laignier — Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
 
-04 · 04-9o-ano-M1-Grafos.mp4
+✅ NO AR 26/12 · k2oxfwMGCv8 · 04 · 04-9o-ano-M1-Grafos.mp4
 TÍTULO: 9º ano · 1º bim. 2027 · Missão 1: Grafos e o melhor caminho! | Prof. Welington Laignier
 DESCRIÇÃO: Por que o caminho mais curto nem sempre é o que parece? Na corrida da Júlia e do Rafa até a escola, o bairro vira um grafo: vértices, arestas, peso, grau e caminho. Comparamos três caminhos somando os pesos, descobrimos o caminho mais curto (a menor soma) e vemos como o aplicativo de mapa junta o grafo com o GPS. E ainda: redes sociais e internet também são grafos.
 Vídeo do Prof. Welington Laignier — Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
 
-05 · 05-9o-ano-M2-Arvores.mp4
+✅ NO AR 26/12 · DyS6PlOedX0 · 05 · 05-9o-ano-M2-Arvores.mp4
 TÍTULO: 9º ano · 1º bim. 2027 · Missão 2: Árvores, a raiz fica em cima! | Prof. Welington Laignier
 DESCRIÇÃO: Onde foi parar o arquivo? Dentro do computador, as pastas formam uma árvore de cabeça para baixo. Entendemos o que é uma árvore na computação (um grafo especial): raiz, pai e filho, folha, nível (profundidade), o único caminho entre dois vértices e o ciclo, que uma árvore não tem. E vemos árvores no dia a dia: pastas, árvore genealógica e o mata-mata.
 Vídeo do Prof. Welington Laignier — Portal da Informática
