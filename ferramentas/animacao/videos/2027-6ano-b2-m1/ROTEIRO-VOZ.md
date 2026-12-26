@@ -4,8 +4,8 @@
 
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
-Nome do arquivo: voz-2027-6ano-b2-m1-v1.mp3
-(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-b2-m1-v1-parte1.mp3, voz-2027-6ano-b2-m1-v1-parte2.mp3 e assim por diante.)
+Nome do arquivo: voz-2027-6ano-b2-m1-v2.mp3
+(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-b2-m1-v2-parte1.mp3, voz-2027-6ano-b2-m1-v2-parte2.mp3 e assim por diante.)
 
 COMO NARRAR
 Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativo e divertido para alunos de 11 anos. Voz humana, calorosa e animada na medida: sorriso na voz, pequenas pausas antes das palavras importantes, surpresa e suspense nos momentos certos. Nada de tom de desenho animado, de cantar as frases ou de voz robótica. Use a mesma voz do começo ao fim.
@@ -17,7 +17,7 @@ REGRAS
 4. Não coloque música nem efeitos: só a voz.
 
 PRONÚNCIA
-- Cauã: cau-Ã, com o "ã" nasal no final, como em "irmã". Leia igual todas as vezes que o nome aparece (escrito com C de propósito)
+- Miguel: mi-GUÉL, nome comum
 - al-Khwarizmi: al-cuá-RÍZ-mi, sem soletrar
 - GPS: letra por letra em português, gê-pê-ÉSSE
 - Global Positioning System: em inglês, GLÔU-bal po-ZÍ-sho-nin SÍS-tem
@@ -28,7 +28,7 @@ TEXTO
 Algoritmos: o robô que faz tudo ao pé da letra!
 
 [contando uma história; faminto e empolgado, depois confuso no fim]
-A Lara e o Cauã chegaram da escola com uma fome de leão. E, na cozinha, uma novidade: um robô cozinheiro! O Cauã pediu: faz uma vitamina de banana aí! O robô piscou, piscou e ficou parado. Será que veio com defeito?
+A Lara e o Miguel chegaram da escola com uma fome de leão. E, na cozinha, uma novidade: um robô cozinheiro! O Miguel pediu: faz uma vitamina de banana aí! O robô piscou, piscou e ficou parado. Será que veio com defeito?
 
 [revelando um segredo, divertido]
 Defeito nenhum! Dentro dele existe um computador, e o computador não adivinha nada. Ele faz exatamente o que mandamos, do jeito que mandamos: ao pé da letra. Uma pessoa entende um pedido desses, porque já sabe fazer. O robô, não!
@@ -46,7 +46,7 @@ A Lara pegou o caderno e fez uma lista: uma sequência de itens, um embaixo do o
 Tudo! O robô jogou a banana lá dentro com casca. Ninguém mandou descascar! Depois, levantou a caixa de leite e travou de novo. Um pouco é quanto? Uma gota? Um balde?
 
 [acelerando até o susto; divertido no fim]
-Dois copos, disse a Lara. O robô mediu, colocou e ligou. Sem a tampa! Choveu vitamina na cozinha inteira: no teto, na parede e até no Cauã!
+Dois copos, disse a Lara. O robô mediu, colocou e ligou. Sem a tampa! Choveu vitamina na cozinha inteira: no teto, na parede e até no Miguel!
 
 [descobrindo; explicando com calma]
 O robô não desobedeceu: fez exatamente o que estava escrito. A lista é que era ruim! A boa instrução é clara: não deixa dúvida. E é precisa: diz exatamente o que fazer. A que deixa dúvida é vaga.
@@ -64,7 +64,7 @@ Todo algoritmo tem começo, meio e fim. Ele começa num ponto, segue os passos, 
 E como o robô entende a lista? Dentro dele, ela vira um programa: um algoritmo escrito numa linguagem que o computador entende. É um programa que faz funcionar o aplicativo, o jogo e o site.
 
 [suspense, depois feliz; comemorando no fim]
-O robô descascou, mediu, fechou a tampa e ligou. Nem uma gota no teto! O Cauã seguiu a mesma lista e fez uma vitamina igualzinha. Se o algoritmo é bem feito, qualquer pessoa que segue os passos chega ao mesmo resultado. Missão cumprida!
+O robô descascou, mediu, fechou a tampa e ligou. Nem uma gota no teto! O Miguel seguiu a mesma lista e fez uma vitamina igualzinha. Se o algoritmo é bem feito, qualquer pessoa que segue os passos chega ao mesmo resultado. Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? A receita de bolo é um algoritmo: passos em ordem e o bolo no fim. O manual de montagem de um brinquedo também: os passos são numerados. O aplicativo de mapa dá instruções: siga em frente, vire à direita. Para saber onde você está, ele usa o GPS, em inglês, Global Positioning System, o Sistema de Posicionamento Global. E o jogo do celular segue milhares de instruções.

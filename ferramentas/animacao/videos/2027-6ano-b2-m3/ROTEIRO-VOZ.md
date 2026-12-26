@@ -4,8 +4,8 @@
 
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
-Nome do arquivo: voz-2027-6ano-b2-m3-v1.mp3
-(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-b2-m3-v1-parte1.mp3, voz-2027-6ano-b2-m3-v1-parte2.mp3 e assim por diante.)
+Nome do arquivo: voz-2027-6ano-b2-m3-v2.mp3
+(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-b2-m3-v2-parte1.mp3, voz-2027-6ano-b2-m3-v2-parte2.mp3 e assim por diante.)
 
 COMO NARRAR
 Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativo e divertido para alunos de 11 anos. Voz humana, calorosa e animada na medida: sorriso na voz, pequenas pausas antes das palavras importantes, surpresa e suspense nos momentos certos. Nada de tom de desenho animado, de cantar as frases ou de voz robótica. Use a mesma voz do começo ao fim.
@@ -17,7 +17,7 @@ REGRAS
 4. Não coloque música nem efeitos: só a voz.
 
 PRONÚNCIA
-- Cauã: cau-Ã, com o "ã" nasal no final, como em "irmã". Leia igual todas as vezes que o nome aparece (escrito com C de propósito)
+- Miguel: mi-GUÉL, nome comum
 - loop: LÚP, como em inglês
 - ateliê: a-te-li-Ê
 - "azul, amarela, azul, amarela, azul, amarela" e as setas do bordado: leia como uma sequência, uma por uma, no mesmo ritmo
@@ -27,10 +27,10 @@ TEXTO
 Repetição: o cachecol que não acabava mais!
 
 [contando uma história; animado, depois cada vez mais cansado]
-Dia de desfile no ateliê, a oficina onde se fazem roupas. O Cauã ficou de fazer o cachecol, numa máquina de tricô. Cada toque no botão faz uma carreira, uma fileira de pontos. Carreira, carreira, carreira! No toque número trinta, o dedo dele pediu socorro.
+Dia de desfile no ateliê, a oficina onde se fazem roupas. O Miguel ficou de fazer o cachecol, numa máquina de tricô. Cada toque no botão faz uma carreira, uma fileira de pontos. Carreira, carreira, carreira! No toque número trinta, o dedo dele pediu socorro.
 
 [explicando a regra do jogo, divertido]
-Cada toque é um comando: uma ordem dada à máquina. E os comandos, em ordem, formam o algoritmo: a lista de passos para resolver um problema. Mas a lista do Cauã já estava mais comprida que o cachecol! O desafio do ateliê: fazer tudo com a lista mais curta.
+Cada toque é um comando: uma ordem dada à máquina. E os comandos, em ordem, formam o algoritmo: a lista de passos para resolver um problema. Mas a lista do Miguel já estava mais comprida que o cachecol! O desafio do ateliê: fazer tudo com a lista mais curta.
 
 [esperta, descobrindo; surpreso no fim]
 A Lara olhou a lista e riu: os trinta passos eram iguais! Apagou tudo e escreveu uma linha só: repita trinta vezes, fazer uma carreira. E a máquina fez as trinta, sozinha!
@@ -42,7 +42,7 @@ Isso é uma repetição: fazer o mesmo passo, ou o mesmo grupo de passos, vária
 A repetição também se chama laço. Em inglês, loop, que quer dizer volta, como numa corda que dá a volta. Olhe o fio na agulha: uma volta, e outra, e mais outra.
 
 [empolgado, depois com suspense e susto]
-Empolgado, o Cauã quis fazer outro cachecol. Escreveu: repita, fazer uma carreira. E foi lanchar. Esqueceu de dizer quantas vezes! Quando voltou, o cachecol tinha saído pela porta, descido a escada e enrolado o cachorro do vizinho!
+Empolgado, o Miguel quis fazer outro cachecol. Escreveu: repita, fazer uma carreira. E foi lanchar. Esqueceu de dizer quantas vezes! Quando voltou, o cachecol tinha saído pela porta, descido a escada e enrolado o cachorro do vizinho!
 
 [alerta, depois explicando]
 Ele apertou os botões, e a máquina não obedecia mais. Era o laço infinito: a repetição que nunca termina, porque não tem quando parar. Ela trava o programa, que é o algoritmo escrito numa linguagem que o computador entende. É um erro comum de programação.
@@ -63,7 +63,7 @@ Dá para repetir um grupo de passos? Dá! Repita quatro vezes: ande uma casa, vi
 Faltam as listras do cachecol novo: azul, amarela, azul, amarela, azul, amarela. Isso é um padrão: algo que se repete sempre do mesmo jeito. Achou o padrão, achou o que repetir! Repita três vezes: listra azul, listra amarela.
 
 [orgulhoso e divertido; comemorando no fim]
-Começa o desfile! O Cauã entra com o cachecol listrado e o quadrado bordado na ponta. E o cachecol gigante? Virou tapete da passarela! Para a plateia, um último comando. Repita três vezes: bater palma! Missão cumprida!
+Começa o desfile! O Miguel entra com o cachecol listrado e o quadrado bordado na ponta. E o cachecol gigante? Virou tapete da passarela! Para a plateia, um último comando. Repita três vezes: bater palma! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? No despertador: se você aperta soneca, ele repete o alarme alguns minutos depois. Na música em modo repetir, que toca de novo e de novo. No semáforo, que repete sempre: verde, amarelo, vermelho, verde. E no exercício físico: faça dez polichinelos é uma repetição!
