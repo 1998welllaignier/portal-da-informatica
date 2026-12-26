@@ -36,3 +36,4 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 6 i
 - O quartel ficou de frente (dois andares: espera em cima, trabalho embaixo), com um bombeiro de cada cor por alarme. Cena 6: o sensor da porta do mercado aparece com o cone de visão.
 - Cena 10: 3 eventos ligados a 3 rodadas do tratador, e depois 1 evento → 1 tratador. Cena 11: a catraca do vídeo anterior volta, com a variável “estado” e o “se”.
 - Cena 14: final animado (padrão): botão da Missão 6, um botão verde 3D cai no quartel, é apertado, o megafone fala “OLÁ!”, “O BOTÃO FALOU!” e a dupla bate as mãos.
+- Júri independente: 11 pontos obrigatórios e os opcionais principais consertados.
