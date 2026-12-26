@@ -24,6 +24,11 @@
   const rede = () => window.__rede || "ok", foraDaRede = () => rede() === "fora", meta = c => ({ fromCache: !!c, hasPendingWrites: false });
   const espRede = async path => { const r = rede(); if (r === "fora") throw Object.assign(new Error("Failed to get document because the client is offline."), { code: "unavailable" });
     if (r && typeof r === "object" && path.includes(r.so || "")) { if (r.falha) throw Object.assign(new Error("Failed to get document because the client is offline."), { code: "unavailable" }); if (r.ms) await new Promise(ok => setTimeout(ok, r.ms)); } };
+  /* 🔒 26/12/2026: window.__regra = true → vale a regra nova de docs/firestore.rules para config/: antes de entrar com código, só geral, tema, horarios e remarcadas */
+  const negado = path => { if (!window.__regra || papel === "prof" || !path.startsWith("config/") || /^config\/(geral|tema|horarios|remarcadas)$/.test(path)) return null;
+    if (Object.values(apps).some(a => { const u = a.auth().currentUser; return u && store["sessoes/" + u.uid]; })) return null; (window.__negados = window.__negados || []).push(path); return Object.assign(new Error("Missing or insufficient permissions."), { code: "permission-denied" }); };
+  // a biblioteca de verdade segura as perguntas até o login anônimo voltar depois do F5 (FirebaseAuthCredentialsProvider): aqui também
+  const loginVolta = async () => { if (!window.__regra || !window.__fbLembra || !sessionStorage.getItem("__fbUid")) return; for (let i = 0; i < 40 && !Object.values(apps).some(a => a.auth().currentUser); i++) await new Promise(ok => setTimeout(ok, 50)); };
   const quandoVoltar = () => new Promise(ok => { if (!foraDaRede()) return ok(); const iv = setInterval(() => { if (!foraDaRede()) { clearInterval(iv); ok(); } }, 100); });
   const FV = { serverTimestamp: () => ({ __fv: "ts" }), increment: n => ({ __fv: "inc", val: n }), arrayUnion: (...a) => ({ __fv: "u", val: a }), arrayRemove: (...a) => ({ __fv: "r", val: a }), delete: () => ({ __fv: "del" }) };
   function resolve(atual, v) {
@@ -45,11 +50,12 @@
   const ProtoDoc = { set(o, opt) { return this._set(o, opt); }, update(o) { return this._update(o); }, delete() { return this._delete(); } }, ProtoQ = { get() { return this._get(); } };   // como na biblioteca de verdade: js/guarda.js acompanha por aqui
   function docRef(path) { return Object.assign(Object.create(ProtoDoc), {
     id: path.split("/").pop(), path,
-    get: async () => { await espRede(path); contar(path.split("/").slice(0, -1).join("/"), 1); return snapDoc(path); },
+    get: async () => { await espRede(path); await loginVolta(); const ng = negado(path); if (ng) throw ng; contar(path.split("/").slice(0, -1).join("/"), 1); return snapDoc(path); },
     _set: async (o, opt) => { gravar(path, opt && opt.merge ? merge(store[path], o) : resolve(undefined, clone2(o))); await quandoVoltar(); },
     _update: async o => { gravar(path, merge(store[path] || {}, expande(o))); await quandoVoltar(); },
     _delete: async () => { gravar(path, null); await quandoVoltar(); },
-    onSnapshot: (cb, err) => { const o = { tipo: "doc", path, dispara: () => cb(snapDoc(path)) }; ouvintes.add(o); setTimeout(o.dispara, 0); return () => ouvintes.delete(o); },
+    onSnapshot: (cb, err) => { const o = { tipo: "doc", path, dispara: () => cb(snapDoc(path)) }; let fim = false;
+      const liga = () => { if (fim) return; const ng = negado(path); if (ng) return void (err && err(ng)); ouvintes.add(o); o.dispara(); }; if (window.__regra) setTimeout(() => loginVolta().then(liga), 0); else { ouvintes.add(o); setTimeout(o.dispara, 0); } return () => { fim = true; ouvintes.delete(o); }; },
     collection: c => colRef(path + "/" + c) }); }
   const clone2 = o => { const r = {}; for (const k in o) r[k] = o[k]; return r; };
   const testa = (d, [f, op, v]) => { const x = f.split(".").reduce((a, k) => a == null ? a : a[k], d);

@@ -88,8 +88,13 @@
       const sn = await app(i).db.collection("acessos").doc(y.id + "_" + codigo).get().catch(() => null);
       if (!sn || !sn.exists) continue;
       const d = sn.data(); if (!d.ativo || d.turma !== y.id) continue;
-      const lb = await app(i).db.collection("config").doc("liberar_" + y.id).get().catch(() => null);
-      if (lb && lb.exists && ((lb.data().outra || {})[d.alunoId]) === turmaId) return { acessoId: y.id + "_" + codigo, alunoId: d.alunoId, nome: d.nome || "", trilha: !!d.trilha, turma: y.id, assiste: turmaId };
+      // 🔒 26/12/2026: a marca "assiste em outra turma" só abre para quem já entrou; como o código é válido, a sessão é gravada antes de perguntar (e sai se não valer)
+      const sRef = app(i).db.collection("sessoes").doc(app(i).auth.currentUser.uid);
+      const jaTem = await sRef.get().then(x => x.exists).catch(() => false);   // quem já está dentro (troca de turma no meio da aula) não perde a sessão
+      if (!jaTem) await sRef.set({ acessoId: y.id + "_" + codigo, alunoId: d.alunoId, turma: y.id, criadoEm: N.FV.serverTimestamp() }).catch(() => {});
+      const lb = await app(i).db.collection("config").doc("liberar_" + y.id).get().catch(() => null), vale = !!(lb && lb.exists && ((lb.data().outra || {})[d.alunoId]) === turmaId);
+      if (!vale && !jaTem) await sRef.delete().catch(() => {});
+      if (vale) return { acessoId: y.id + "_" + codigo, alunoId: d.alunoId, nome: d.nome || "", trilha: !!d.trilha, turma: y.id, assiste: turmaId };
     }
     return null;
   };

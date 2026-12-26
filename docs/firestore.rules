@@ -18,13 +18,22 @@ service cloud.firestore {
     }
     function sessao() { return get(/databases/$(database)/documents/sessoes/$(request.auth.uid)).data; }
 
-    // Turmas (sem nomes de alunos) e configuração geral: qualquer um lê.
+    // Turmas (sem nomes de alunos): qualquer um lê.
     match /turmas/{turmaId} {
       allow read: if true;
       allow write: if isProf();
     }
+    // 26/12/2026: aberto a todos só o que a página inicial precisa antes do código; o resto (avisos da aula, placar, sala de espera…)
+    // só para quem entrou com código (ou convidado da sala). A lista completa, só o professor.
     match /config/{doc} {
-      allow read: if true;
+      allow get: if doc in ['geral', 'tema', 'horarios', 'remarcadas'] || isProf() || temSessao();
+      allow list: if isProf();
+      allow write: if isProf();
+    }
+
+    // 26/12/2026: ajustes de cada aluno (o professor escreve; só aquele aluno lê o seu). ID = <alunoId>.
+    match /ajustesAluno/{alunoId} {
+      allow read: if isProf() || (temSessao() && sessao().alunoId == alunoId);
       allow write: if isProf();
     }
 
