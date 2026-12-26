@@ -36,3 +36,4 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 5 i
 - 3D no nosso estilo só nos objetos: roleta do ônibus (gira de verdade), validador com luz, cartão, peça do tabuleiro, mão, semáforo, controle, máquina de refrigerante e lata.
 - A catraca pequena fica no meio do tabuleiro nas cenas 4 a 8: a luz e o giro mostram, no mesmo segundo, o que a peça faz.
 - Cena 14: final animado (padrão): botão da Missão 5, a peça pula para Liberada, a luz fica verde, a roleta gira, “CATRACA LIBERADA!” e a dupla bate as mãos.
+- Júri independente: 6 pontos obrigatórios e os opcionais principais consertados (pontas das setas, trocas de cena, luz × casa no mesmo segundo, final sem contradizer a tabela).
