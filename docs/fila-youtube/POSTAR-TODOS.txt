@@ -569,3 +569,22 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 34 · 34-6o-ano-2o-bim-M1-Algoritmos.mp4
+TÍTULO: 6º ano · 2º bim. 2027 · Missão 1: Algoritmos: o robô que faz tudo ao pé da letra! | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara e o Miguel pediram uma vitamina de banana para o robô cozinheiro, e a cozinha inteira tomou um banho! O robô fez exatamente o que estava escrito. O problema era a lista. Vamos descobrir como dar ordens que até um robô entende.
+
+Neste vídeo:
+• algoritmo: passos em ordem para resolver um problema
+• instrução: cada ordem do que fazer
+• de onde vem o nome algoritmo
+• instrução clara e precisa × instrução vaga
+• começo, meio, fim e resultado
+• programa: o algoritmo na linguagem do computador
+• onde eu uso isso: receita de bolo, manual de montagem, aplicativo de mapa e jogos
+
+Depois do vídeo, abra a Missão 1 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 2º bimestre 2027
