@@ -29,7 +29,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   R.alunoNaLeitura = await al.evaluate(() => !!document.querySelector(".pc-aluno, .pc-tela, [class*=pc-al]"));
   await prof.evaluate(() => window.PORTAL.palco.aberto().fechar(true)); await prof.waitForTimeout(3000);
   R.leituraDesligou = !(await est()).leitura;
-  R.CONFERE = { leitura: R.leituraAbriu && R.leituraDesligou, mesa: R.mesaVisivel === 1 && R.inicio.tarefas === false && R.inicio.travar === true, repetidos: !/VISÍVEL/.test(R.repetidosEscondidos),
+  R.CONFERE = { leitura: R.leituraAbriu && R.leituraDesligou, mesa: R.mesaVisivel === 1 && R.inicio.tarefas === undefined /* 26/12: na sala de espera é o botão 🏁 Dar a largada */ && R.inicio.travar === true, repetidos: !/VISÍVEL/.test(R.repetidosEscondidos),
     largada: R.largadaGravada && R.depoisLargada, telaCheia: R.telaCheia, travar: R.destravou, quadro: R.quadroLigado && R.alunoVeQuadro && R.quadroDesligou && R.alunoLiberado,
     voltaEspera: R.voltouEspera, servidor: R.servidorDesligado && R.servidorLigado };
   console.log(R); console.log("erros", prof.erros, al.erros); await b.close(); })();

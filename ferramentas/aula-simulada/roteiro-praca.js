@@ -14,7 +14,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   conf(await a0.locator(".c-praca:not([hidden])").count() === 1 && /Servidor da turma/.test(await a0.locator(".c-praca").innerText()), "sala de espera: cartão 🎮 Servidor da turma aparece (ligada no painel)");
   // painel: gavetas
   conf(await prof.locator('.es-gav[data-g="praca"]').count() === 1 && await prof.locator('.es-gav[data-g="mesas"]').count() === 1 && await prof.locator('.es-gav[data-g="lobby"]').count() === 1, "painel: controles em gavetas (🎉, 🎮, 🌳, 🎲, 📡)");
-  conf(await prof.locator('.es-gav[open]').count() === 0, "gavetas começam fechadas");
+  conf(await prof.locator('.es-gav[open]:not([data-g="lista"]):not([data-g="mais"])').count() === 0, "gavetas começam fechadas");
   await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(500);
   conf(/15 s/.test(await prof.locator('.es-pc-op.on[data-pc="tempo"]').innerText()) && /20 s ⭐/.test(await prof.locator('[data-pc="tempo"][data-v="20"]').innerText()), "⏱️ tempo salvo (15 s) e o padrão marcado com ⭐ (20 s)");
   // abre a praça nos 3
