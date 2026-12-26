@@ -53,7 +53,9 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   C.celularSemRolarDeLado = await pr.evaluate(() => { const d = document.querySelector(".pp-semana-dlg"); return d.scrollWidth <= d.clientWidth + 1; });
   await T.fecharJanelas(pr); await pr.setViewportSize({ width: 1366, height: 768 });
   // dia seguinte: foto nova sozinha
-  await pr.clock.setFixedTime(new Date(2026, 10, 19, 6, 0)); const l11 = await abrir(); C.diaNovoFotoNova = l11.progresso >= 1000;
+  await pr.clock.setFixedTime(new Date(2026, 10, 19, 6, 0)); await abrir();
+  // 26/12/2026: no dia novo, a foto é tirada já ao abrir o painel (o plano de casa usa a mesma foto): confere que ela é do dia novo, e que não há 2ª leitura
+  const f11 = await pr.evaluate(() => Object.keys(localStorage).filter(k => k.indexOf("portalJK:foto:") === 0).map(k => JSON.parse(localStorage.getItem(k)).dia)), l11 = await abrir(); C.diaNovoFotoNova = f11.length > 5 && f11.every(d => d === "2026-11-19") && !l11.progresso;
   // ⚙️ controle + Sair limpa
   await pr.evaluate(() => { location.hash = "#/painel/ano"; }); await pr.waitForTimeout(2500); R.botao = await pr.locator("#foto-dados").count(); if (R.botao) { await pr.locator("#foto-dados").click(); await pr.waitForTimeout(1500); } C.controleDesliga = ((await T.loja())["config/geral"] || {}).fotoDados === false;
   await pr.evaluate(() => localStorage.setItem("portalJK:foto:6A", "{}")); await pr.evaluate(() => document.querySelector("#pp-sair").click()); await pr.waitForTimeout(800); C.sairLimpa = await pr.evaluate(() => !Object.keys(localStorage).some(k => k.startsWith("portalJK:foto:")));

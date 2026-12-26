@@ -25,12 +25,13 @@
     clearTimeout(prazo); if (n || e !== "ok") prazo = setTimeout(pintar, 700);
   }
   /* 🧼 26/12/2026 (varredura A74): o que o ALUNO grava no computador dele chega aqui como veio. Alguém com más intenções poderia pôr um comando no lugar
-     de um número, e ele rodaria na tela do professor. Por isso, no painel, todo texto vindo dessas gavetas passa por aqui: "<" vira "‹" e aspas viram ”
-     (só na tela; nada é regravado). Teste: roteiro-dados-limpos.js */
+     de um número, e ele rodaria na tela do professor. Por isso, no painel, todo texto vindo dessas gavetas passa por aqui: "<" vira "‹" e, se
+     houver jeito de comando, as aspas também mudam (só na tela; nada é regravado). Teste: roteiro-dados-limpos.js */
   const GAVETA_ALUNO = /^(progresso|provas|sessoes|exp_)/;
-  const textoLimpo = s => { if (!/[<"\\]/.test(s)) return s;
-    if (/^\s*[[{]/.test(s)) { if (!/<|\\u00|\\"/.test(s)) return s; try { return JSON.stringify(limpar(JSON.parse(s))); } catch (e) {} }
-    return s.replace(/</g, "‹").replace(/"/g, "”"); };
+  const COMANDO = /\bon[a-z]+\s*=|javascript\s*:/i;   // só nesse caso as aspas são trocadas: os jogos mandam listas em texto ('r["…"]') que precisam delas
+  const textoLimpo = s => { if (!/<|\\u00/.test(s) && !COMANDO.test(s)) return s;
+    if (/^\s*[[{]/.test(s)) { try { return JSON.stringify(limpar(JSON.parse(s))); } catch (e) {} }
+    s = s.replace(/<|\\u003c/gi, "‹"); return COMANDO.test(s) || /\\u00/.test(s) ? s.replace(/"/g, "”").replace(/'/g, "’") : s; };
   function limpar(v) {
     if (typeof v === "string") return textoLimpo(v); if (Array.isArray(v)) return v.map(limpar);
     if (!v || typeof v !== "object" || (Object.getPrototypeOf(v) !== Object.prototype && Object.getPrototypeOf(v) !== null)) return v;   // data/hora do Firebase passa como está
