@@ -210,7 +210,7 @@ Fazer (em ordem):
 - **Tela em dupla com colega da apostila tradicional (proposta, aguardando ele):** o texto tradicional fica igual e entra o 🌟 Cartão da Helena (foto + palavra grande) abaixo de cada trecho.
 - **Perguntas:** a pergunta equivalente dela é de figuras (2–3 opções, no nível dela). Em dupla, **primeiro a vez da Helena, depois a da dupla**, com a instrução: "<colega>, leia a pergunta para a <nome> e deixe que ela escolha a resposta." Desenho em 3 telas mandado a ele.
 - **APROVADO — "Maestra da leitura":** quando a roleta cai num aluno do Modo Helena, aparecem os nomes de todos os que estão online na sala; ela toca em quem vai ler; a escolha aparece na tela de todos; ela ganha os mesmos pontos de quem lê; quem aceita e lê pela escolha dela também ganha pontos. Ela responde as perguntas normalmente, como todo mundo, em todos os trechos (não há pergunta extra só depois da vez dela). Vale automaticamente para todo aluno marcado no Modo Helena, com o nome de quem está logado.
-- Oferecido: ler o PEI dela (só leitura) para ajustar a proposta.
+- Oferecido: ajustar a proposta com o que o professor informar no painel.
 
 ## 🎬 Leitura guiada e sala de espera mais explícitas (ideia de 27/11/2026, para fazer depois, com aprovação)
 - **"Onde estou e o que vem depois":** faixa clara e curta em cada momento. Ex.: Sala de espera — "Você está na sala de espera. Enquanto a turma entra, você pode: (opções). A qualquer momento o professor pode começar pelo vídeo da missão ou pela leitura guiada." Sem ficar cafona nem repetitivo. Ampliar a sala de espera aos poucos (sugestões bem-vindas).
