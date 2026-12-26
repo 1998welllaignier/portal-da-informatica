@@ -1,0 +1,31 @@
+Como a internet funciona: o caminho dos pacotes!
+
+O Léo tirou uma foto hilária: o cachorro dele de óculos escuros. Abriu o aplicativo, um programa do celular ou do computador, tocou em enviar para a Bia e… nada. A foto ficou rodando, rodando. Por onde será que ela viaja?
+
+Vamos encolher e entrar no caminho da foto. Quem carrega tudo são formigas entregadoras! O celular do Léo é uma salinha no formigueiro da casa dele. As formigas agarram a foto inteira, correm para o túnel e… entalam na porta!
+
+Solução: cortar! O celular corta os dados, as informações da foto, em dez peças, como num quebra-cabeça. Cada pedacinho se chama pacote. Numa foto de verdade são muito mais!
+
+Cada formiga leva três coisas. Um pedaço dos dados: aqui, uma peça da foto. O endereço de destino, para saber aonde ir. E o número do pacote, para montar tudo na ordem. Esta aqui é a formiga sete. Guardem esse número!
+
+O endereço se chama endereço IP. As letras vêm de Internet Protocol, protocolo da internet. Protocolo é um conjunto de regras que os aparelhos seguem para conversar. E o endereço IP é o número que identifica cada aparelho ligado à internet, como o endereço de uma casa.
+
+Prontas? Já! Primeira parada: o roteador da casa, o aparelho do Wi-Fi, a ligação sem fio. Ele recebe os pacotes e escolhe por onde mandá-los. No formigueiro, é a formiga-guarda, com apito e tudo.
+
+Segunda parada: o provedor, a empresa que liga a sua casa ou a escola à internet. Aqui, ele é o grande portão. E, quando o portão se abre…
+
+Uau! Formigueiros ligados a formigueiros, no mundo inteiro! Cada formigueiro é uma rede: dois ou mais aparelhos ligados para trocar dados, por cabo ou sem fio. A internet não fica num lugar só. Ela é uma rede de redes!
+
+No caminho, há muitos outros roteadores. Cada formiga-guarda olha o endereço e decide: você, pela esquerda! Você, pela direita! Por isso, os pacotes da mesma foto podem ir por caminhos diferentes.
+
+E chegam fora de ordem! No celular da Bia, a primeira foi a formiga nove. Depois, a dois. Depois, a cinco. Mas o celular olha o número de cada pacote e monta tudo na ordem certa.
+
+Opa! Ficou um buraco bem no focinho do cachorro! Cadê a formiga sete? Ela se perdeu no caminho. Precisa mandar a foto inteira de novo? Não! Só o pacote perdido é enviado outra vez.
+
+Quem cuida disso é o TCP IP, o conjunto de protocolos mais usado na internet. TCP vem de Transmission Control Protocol, protocolo de controle de transmissão: ele confere se tudo chegou e reenvia o que faltou. O IP cuida dos endereços.
+
+Lá vai a nova formiga sete! Roteador da casa, provedor, mais roteadores… e o celular da Bia. Encaixou! O cachorro apareceu inteiro, com focinho e tudo. A Bia riu tanto que respondeu com o gato dela de gravata. Missão cumprida!
+
+Onde eu uso isso? Ao mandar um áudio, cortado em pacotes. No vídeo que trava e volta: alguns pacotes se atrasaram ou foram enviados de novo. No Wi-Fi da escola: o roteador recebe os pacotes de todos os computadores da sala. E ao tocar num link, o endereço que abre uma página da internet.
+
+Agora é com vocês: abram a Missão 1 no portal e sigam o caminho dos pacotes!

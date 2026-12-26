@@ -1,0 +1,31 @@
+Cabos submarinos e data centers!
+
+O Léo queria ver um vídeo de outro país, mas a internet estava lenta. Ele subiu no telhado com um binóculo: a culpa é do satélite, o aparelho que gira em volta da Terra! Mas a Bia apontou para baixo. Para o fundo do mar!
+
+Muita gente pensa como o Léo. Mas a maior parte dos dados, as informações que viajam entre os continentes, passa por cabos submarinos: cabos no fundo do mar, com milhares de quilômetros, que ligam continentes e países.
+
+Capacete na cabeça e… tchibum! Eles mergulharam na Praia do Futuro, em Fortaleza, no Ceará, o principal ponto de chegada desses cabos no Brasil. Ali fica a estação de chegada, o lugar na praia onde o cabo sai do mar.
+
+Lá embaixo, tudo escuro. Só brilhava um peixe-lanterna, todo exibido, que virou o guia. Aí a Bia contou que dentro do cabo também passa luz. E o peixe ficou com ciúme!
+
+Que luz é essa? É a da fibra óptica: um fio de vidro, fino como um fio de cabelo, que leva os dados como pulsos de luz. Pulso é um pisca bem rápido: acende, apaga, acende. Assim, o vídeo atravessa o mar!
+
+Seguindo o cabo, eles acharam o culpado: uma âncora! Sem querer, um navio tinha cortado o cabo. Isso pode deixar mais lenta a internet de uma região inteira. Um navio de reparo emendou os fios, e o Léo pediu desculpas ao satélite.
+
+E o satélite? Ele leva internet aonde o cabo não chega, como áreas rurais e navios. Mas leva menos dados e demora mais que a fibra.
+
+E de onde vem o vídeo? Carona na luz! Os três encolheram, entraram na fibra e, num piscar de olhos, atravessaram o oceano. O peixe foi de capacete cheio de água. E saíram num prédio enorme…
+
+Um data center! Em inglês, quer dizer centro de dados. É um prédio com muitos servidores, que guardam sites, vídeos e aplicativos. Servidor é um computador que fica ligado o tempo todo para guardar e entregar dados. O vídeo do Léo mora aqui!
+
+Que frio! É de propósito. Os servidores esquentam muito, e a refrigeração, o sistema que esfria o ambiente, evita que eles estraguem.
+
+O Léo procurou o botão de desligar. Não pode! Os servidores nunca desligam, nem de noite. O data center precisa de energia sem parar. Se falta luz, entram os geradores, máquinas que produzem energia.
+
+Mais cuidados. Segurança: portas trancadas e câmeras, porque ali estão os dados de milhões de pessoas. E cópias: os dados ficam guardados em mais de um lugar, para não sumirem se algo quebrar.
+
+Hora de levar o vídeo! Data center, cabo submarino, estação em Fortaleza. Depois, cabos pelo Brasil até o provedor, a empresa que liga a sua casa ou a escola à internet. Aí, o roteador, o aparelho que recebe os pacotes, os pedacinhos dos dados, e escolhe o caminho. E, enfim, a tela! O vídeo abriu. Era sobre… peixes-lanterna! Missão cumprida!
+
+Onde eu uso isso? Ao ver um vídeo de outro país, que atravessa o oceano por um cabo. Ao guardar fotos num aplicativo: elas ficam em servidores de um data center. E, se a internet da região ficar lenta, pode ser um cabo cortado no mar.
+
+Agora é com vocês: abram a Missão 3 no portal e sigam a luz no fundo do mar!

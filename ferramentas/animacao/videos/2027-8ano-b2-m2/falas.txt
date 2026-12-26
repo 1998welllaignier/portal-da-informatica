@@ -1,0 +1,31 @@
+DNS: a agenda da internet!
+
+O Léo digitou o nome de um site e… nada. Tentou outro. Nada! Mas o Wi-Fi, a ligação sem fio, estava ligado. Ele gritou: a internet do mundo acabou! A Bia não acreditou, e os dois mergulharam na tela para descobrir.
+
+Imagine um hotel na neve, com chalés sem fim. Cada chalé é um servidor: um computador que fica ligado o tempo todo para guardar e entregar sites, arquivos ou serviços. Por isso, a luz dos chalés nunca apaga.
+
+Quem busca as páginas é um trenó: o navegador, o programa que abre os sites. Mas ele só anda com o número do chalé: o endereço IP, que identifica cada aparelho ligado à internet. IP vem de Internet Protocol, protocolo da internet: as regras da conversa entre os aparelhos.
+
+Um exemplo de IP: duzentos e três, ponto, zero, ponto, cento e treze, ponto, vinte e cinco. Decorou? Nem o Léo! Ele chutou um número, a porta se abriu e… era um urso de pijama, tomando sopa. Chalé errado!
+
+Esse número é difícil de decorar. Por isso, usamos nomes, como professorwell ponto com ponto BR. O nome de um site se chama domínio. Mas quem descobre o número?
+
+A recepção do hotel: o DNS! Em inglês, Domain Name System. Em português, Sistema de Nomes de Domínio. É o serviço que traduz o nome de um site no endereço IP. É como a agenda do celular: você toca em Mãe, e ela acha o número.
+
+Só que a recepção estava apagada, debaixo da neve! O servidor DNS, o computador que guarda as traduções e responde aos navegadores, tinha parado. Sem ele, o navegador não acha o site pelo nome, e a internet parece fora do ar, mesmo com o Wi-Fi ligado.
+
+Pá na mão! Os dois cavaram, e a recepção acendeu. O Léo digita o nome no navegador. O navegador pergunta ao servidor DNS: qual é o IP desse nome? E o servidor DNS responde com o número.
+
+Só então o trenó parte! O navegador vai pedir a página ao computador daquele IP e trazer tudo para a tela. Primeiro o IP, depois a página!
+
+No caminho, a placa do site: portal ponto professorwell ponto com ponto BR. Leia da direita para a esquerda! Ponto BR é o país, Brasil. Ponto com é o tipo, comercial. Professorwell é o nome escolhido. Portal é uma parte do site. Os nomes com final ponto BR são registrados no Registro ponto BR.
+
+De repente, uma raposa mostrou outra placa, quase igual. A Bia conferiu letra por letra: havia um zero no lugar da letra O! Golpistas trocam ou tiram letras para enganar.
+
+E olho no fim do nome! Depois do ponto BR pode vir uma barra, com outra página do mesmo site. Mas, se vier algo sem a barra, como traço sorteio ponto net, já é outro site, de outra pessoa.
+
+A raposa fugiu, o trenó achou o chalé certo e voltou com a página. O site abriu! A internet não tinha acabado: só faltava a recepção. E o urso? Ofereceu sopa! Missão cumprida!
+
+Onde eu uso isso? Ao digitar o nome de um site. Ao clicar num link, o endereço que abre uma página. E para fugir de golpes: confira o nome, letra por letra.
+
+Agora é com vocês: abram a Missão 2 no portal e acordem a recepção!
