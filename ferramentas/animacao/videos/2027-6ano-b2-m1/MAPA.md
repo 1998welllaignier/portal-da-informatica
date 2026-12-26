@@ -53,3 +53,10 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 1 i
 - **Cena 14:** os 4 exemplos ficam lado a lado numa tela comprida e a câmera desliza de um para o outro.
 - **Final:** o robô entra com a bandeja e a bandeira "MISSÃO 1"; título "BOM APETITE!".
 - **Peças 3D novas:** `bananaCasca`, `bananaNua`, `caixaLeite` (sem marca) e `copoVit`. O liquidificador ficou em 2D, porque o copo é transparente e mostra o que acontece dentro.
+
+### Rodada do júri (26/12/2026, nota 8,3 → consertos)
+- **Regra do jogo:** na cena 8 a lista velha mostra uma linha tracejada "faltou: descasque!" antes do item 1, que ganha os dois ✓: a frase era boa, faltava um passo. O "?" fica só em "um pouco de leite" e "Ligue". Na cena 5, os títulos dos selos ficam cinza e tremem.
+- **Cena 7:** a adulta sai da porta antes do close do Miguel e volta na cena 8; as gotas não passam na frente de nenhum rosto.
+- **Cena 11:** as placas COMEÇO, MEIO e FIM foram para baixo da estrada e o robô roda por cima dela, sem tapar os passos.
+- **Cena 13:** a caixa enche os dois copos em "mediu" e o robô vira um de cada vez.
+- **Cena 14:** a Lara e o Miguel, pequenos, reagem ao lado de cada exemplo.
