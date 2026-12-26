@@ -36,3 +36,4 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 8 i
 - 3D no nosso estilo só nos objetos: o trem do metrô, o cavalete da obra e o bebedouro. A planta e o mapa do metrô são desenhados em código porque a planta vira o mapa e as linhas acendem no tempo da fala.
 - A Júlia e o Rafa usam crachá de GUIA. O corredor interditado continua em obras (linha tracejada com o cavalete) da cena 7 até o fim; por isso a rota de fuga da cena 10 sai da Biblioteca.
 - Cena 14: final animado (padrão): botão da Missão 8, o mapa se desenha, o trem faz Portão, Pátio, Biblioteca e Informática, "CHEGAMOS!" e a dupla bate as mãos.
+- Júri independente: 7 pontos obrigatórios e os opcionais principais consertados (relógio em 4 minutos, rótulos do mapa, bebedouro com etiqueta).
