@@ -4,8 +4,8 @@
 
 Grave a narração abaixo em português do Brasil e salve em MP3 na pasta "Áudios do Chilito" do meu Google Drive.
 
-Nome do arquivo: voz-2027-6ano-b2-m2-v2.mp3
-(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-b2-m2-v2-parte1.mp3, voz-2027-6ano-b2-m2-v2-parte2.mp3 e assim por diante.)
+Nome do arquivo: voz-2027-6ano-b2-m2-v3.mp3
+(Se precisar dividir, corte sempre entre um parágrafo e outro e salve como voz-2027-6ano-b2-m2-v3-parte1.mp3, voz-2027-6ano-b2-m2-v3-parte2.mp3 e assim por diante.)
 
 COMO NARRAR
 Use sotaque neutro, como um narrador brasileiro de verdade num vídeo explicativo e divertido para alunos de 11 anos. Voz humana, calorosa e animada na medida: sorriso na voz, pequenas pausas antes das palavras importantes, surpresa e suspense nos momentos certos. Nada de tom de desenho animado, de cantar as frases ou de voz robótica. Use a mesma voz do começo ao fim.
@@ -17,7 +17,7 @@ REGRAS
 4. Não coloque música nem efeitos: só a voz.
 
 PRONÚNCIA
-- Miguel: mi-GUÉL, nome comum
+- Bruno: BRU-no, igual ao teste de nomes
 - picadeiro: pi-ca-DEI-ro
 - "Direita, cima, cima" e "Cima, cima, direita": são comandos do robô; leia devagar, um por um, bem separados
 - Abracadabra: a-bra-ca-DA-bra
@@ -27,7 +27,7 @@ TEXTO
 Sequência: o circo dos passos trocados!
 
 [contando uma história; empolgado, depois atrapalhado]
-Noite de estreia no circo! O Miguel é o mágico, e a Lara, a assistente. Mas, na corrida para o picadeiro, o palco redondo do circo, ele tropeçou. Os quatro cartões da mágica voaram para todo lado! Catou tudo de qualquer jeito e gritou: pode começar!
+Noite de estreia no circo! O Bruno é o mágico, e a Lara, a assistente. Mas, na corrida para o picadeiro, o palco redondo do circo, ele tropeçou. Os quatro cartões da mágica voaram para todo lado! Catou tudo de qualquer jeito e gritou: pode começar!
 
 [explicando a regra do jogo, com ar de mistério]
 Nesse circo, quem comanda o show é um computador. Os cartões são o algoritmo: a lista de passos para resolver um problema. O computador faz um cartão depois do outro, de cima para baixo. Nunca pula um passo e nunca muda a ordem sozinho. Guarde essa regra!
@@ -36,7 +36,7 @@ Nesse circo, quem comanda o show é um computador. Os cartões são o algoritmo:
 Primeiro cartão: tirar o coelho da cartola. Tcharam! Segundo: mostrar que a cartola está vazia. Ué! Terceiro: dizer as palavras mágicas. Abracadabra! E não apareceu nada. Quarto: cobrir a cartola com o pano. A plateia morreu de rir.
 
 [indignado, depois descobrindo]
-E o Miguel reclamou: o computador estragou a mágica! A Lara conferiu os cartões. Não faltava nenhum! Eram os passos certos, só que na ordem errada. O computador fez exatamente o que recebeu.
+E o Bruno reclamou: o computador estragou a mágica! A Lara conferiu os cartões. Não faltava nenhum! Eram os passos certos, só que na ordem errada. O computador fez exatamente o que recebeu.
 
 [explicando, com destaque em sequência]
 Isso é uma sequência: instruções feitas uma depois da outra, na ordem em que estão escritas. Instrução é cada passo que a gente manda fazer. E ordem é a posição de cada passo: primeiro, segundo, terceiro. Trocar a ordem pode mudar o resultado!
@@ -51,7 +51,7 @@ Epa! E o coelho? Enquanto todo mundo ria, ele foi parar no labirinto: um tabulei
 E tem um segredo: o coelho é um robô! Ele só anda com comandos: o que a gente manda o computador ou o robô fazer. Aqui, os comandos são setas: direita, esquerda, cima e baixo. E cada seta anda uma casa. Só uma!
 
 [confiante, depois levando um susto]
-O Miguel montou: direita, cima, cima. E apertou o botão executar. Executar é fazer o que o algoritmo manda, passo a passo. Pof! O coelho bateu na parede logo na primeira seta.
+O Bruno montou: direita, cima, cima. E apertou o botão executar. Executar é fazer o que o algoritmo manda, passo a passo. Pof! O coelho bateu na parede logo na primeira seta.
 
 [esperta, contando o truque; devagar nas perguntas]
 De novo, os comandos certos na ordem errada! A Lara ensinou o truque. Pergunte: o que tem que acontecer primeiro? Depois: e agora, o que vem logo depois?

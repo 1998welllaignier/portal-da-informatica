@@ -39,3 +39,32 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 3 i
 1. A apostila diz que a maioria das redes sociais só permite conta a partir dos 13 anos, e a voz repete isso. Além dessa idade, a lei brasileira conhecida como ECA Digital (Lei 15.211, de 2025) trouxe regras para contas de crianças e adolescentes, como o vínculo com a conta de um responsável até os 16 anos. Não pus na voz porque não está na apostila; vale conferir a lei e decidir se entra uma frase lá.
 2. O Caio do vídeo tem o mesmo nome do Caio do grafo da apostila (Ana, Bia, Caio, Davi, Eva), mas com outros amigos. Não muda o vídeo; se um aluno puder confundir, dá para trocar o nome na apostila e nas atividades.
 3. Os nomes Marina, Nina, Iara e Beto são inventados. Se algum lembrar um aluno da turma, é só trocar antes da voz.
+
+## O que mudou na montagem (26/12/2026)
+- **Lugares fixos:** a Duda fica sempre à esquerda do Caio, a Marina sempre à direita dele, e a Caixa à direita da dupla (também no grafo, para o desenho “rimar” com o pátio).
+- **As três pistas:** na cena 1 elas aparecem como “pista 1, 2 e 3”, sem nome, para não se adiantar à voz. Da cena 5 à 8 viram três bandeirolas presas no alto da tela: o nome entra na palavra e o ✓ no fim da explicação.
+- **Cena 1:** a amizade nasce como um coração, estica, vira fita e dá o nó num pulso e depois no outro. A ficha “MARINA” fica ao lado do rosto da Duda, nunca na frente.
+- **Cena 2:** a voz diz “apertou o botão de novo”; saem duas fichinhas MARINA, e é a repetição que põe o ✗ em “É sorteio?”.
+- **Cena 3 (plano assinatura):** o match cut virou transformação contínua. A câmera começa na dupla em cima da arquibancada e se afasta (pullback 1/2); cada pessoa vira o ponto que nasce em volta do próprio rosto, e as fitas esticam até virar linhas. A Marina e o Raio ficam **sem nome** no grafo até a voz dizer quem são.
+- **Cena 4:** no lugar da tela dividida, o Caio corre para longe e volta: a **mesma** fita fica comprida e curta, e a ligação não muda. A etiqueta “5” cai da fita em “não”.
+- **Cena 5:** os números 1, 2 e 3 ficam sobre as fitas; todo mundo ganha a plaquinha de grau antes de a coroa cair na Duda.
+- **Cena 6:** o apelido se resolve na placa “Marina = Nina”.
+- **Cena 7:** é feita com os três em pé no pátio (e não com o grafo), para o amigo em comum ser visto de corpo inteiro, com uma fita em cada braço.
+- **Cena 8:** começa com a trena no pátio e, em “número de arestas”, os três viram pontos ali mesmo; uma Duda pequenina deixa as pegadas.
+- **Cena 9:** o carimbo cai no começo (“resolvido!”), e só depois a câmera mergulha na portinha da Caixa.
+- **Cena 10:** o match cut caiu: a Caixa e o celular ficam lado a lado, com “=”, e a câmera entra na tela. A placa diz “a maioria das redes sociais só permite conta a partir de 13 ANOS”, com a dupla ao lado da placa (ninguém usa celular).
+- **Cenas 11 e 12:** o Raio Supremo aparece mais adiante no pátio, longe da Caixa. O nó no Caio **não chega a ser dado**, e a fita da Marina é desamarrada. A placa verde da regra entra entre os dois lados, sem tapar ninguém.
+- **Cena 13:** o céu muda enquanto eles jogam (“a tarde inteira”). O “antes” (2 passos, grau 3) e o “depois” (1 e 4) aparecem num placar que vira na palavra. O Raio já não está no grafo.
+- **Cena 14:** os três exemplos ficam numa tela comprida e a câmera desliza; ninguém tem nome. No grafo da gripe, o contágio só anda pelas arestas.
+- **Final:** a Caixa cospe a ficha “MISSÃO 3 ✓”, que cresce entre a dupla (à esquerda) e a Caixa (à direita).
+- **Efeitos:** pullback 2/2 (cenas 3 e 13), match cut 0/2, letra-janela 1, glitch 0. **Peças 3D:** só `bola` (já existia).
+- **Personagem em cena:** a Duda e o Caio aparecem nas 16 cenas.
+
+### Rodada do júri (26/12/2026, nota 8,0)
+- **Tabela das fitas (`LACOS`, no `cenas.js`):** diz quem tem qual laço, em que pulso e em que trecho; o `ator()` a lê em todas as cenas, até nos personagens pequenos. Duda: Iara (rosa), Beto (verde), Caio (vermelha, a partir da cena 1) e Marina (azul, a partir da 13). Caio: Marina (roxa, desde o começo: é a pista honesta) e Duda (vermelha, a partir da cena 1). Marina: Caio (roxa), Raio (cinza, até ela desamarrar na 12) e Duda (azul, a partir da 13).
+- **Cena 0:** a fita Duda–Caio saiu da abertura, porque ela só é amarrada na cena 1.
+- **Cena 4:** “fita comprida = fita curta” fica na tela até o fim da frase. **Cena 6:** uma seta mostra o laço roxo, no lugar da faixa que repetia a legenda.
+- **Cena 12:** a Marina chega por trás do Raio, com a fita atrás dos dois, e só abre os braços depois que o Caio recolhe a mão.
+- **Cena 13:** no grafo, a fita azul fica tracejada até “para um”; os placares mostram “2 → 1” e “3 → 4”, e o número novo só entra na palavra.
+- **Cena 14:** silhuetas dos três exemplos no título, selo “conheço de verdade?” junto do botão “+”, e a dupla se abaixa quando a tela desliza.
+- **Enquadramento:** nas aproximações, os pés ficam acima da legenda ou o corte passa pela cintura.

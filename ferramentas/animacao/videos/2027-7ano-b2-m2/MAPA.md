@@ -37,3 +37,31 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 2 i
 **Dúvidas (para o professor):**
 1. A cena mostra filhotes de tartaruga entrando no rio ao pôr do sol. Na natureza, muitos saem do ninho à noite; em projetos de proteção, a soltura costuma ser de dia ou no fim da tarde. A voz não explica isso. Se quiser, troco “a última turma de tartaruguinhas” por “a última soltura de tartaruguinhas”.
 2. Dijkstra criou o algoritmo em 1956 e só o publicou em 1959. A voz diz “criou”, como a apostila; está certo, e não mudei nada.
+
+## O que mudou na montagem (26/12/2026)
+- **Cena 0:** o fio de água sobe do rio, atrás da canoa, e desenha no céu o grafo dos cinco lugares.
+- **Cena 1:** a voz diz “vai direto, sem parada” e a imagem, vista de cima, mostra curva atrás de curva (“direto?”). O sol cai junto e a íris abre a noite na praia.
+- **Cena 2:** o relógio do sol nasce grande, corre de 0 a 15, passa do limite (✗) e vai para o canto. A placa do ninho diz só “AMANHÃ” (nada de “turma” na tela).
+- **Cena 3 (plano assinatura):** o match cut virou uma transformação contínua no próprio mapa: o rolo abre, os lugares encolhem até virar pontos e os rios endireitam até virar linhas. O Rio Comprido continua cheio de curvas, porque é mesmo o mais comprido (o desenho tem proporção parecida com 20, 14 e 10).
+- **Cena 4:** a bandeirinha ROTA pula pelos três caminhos e fica no do Caio, que é a escolha de ontem.
+- **Cena 5:** os três passos usam um exemplo à parte (4 + 3 = 7; menor entre 13, 7 e 11), marcado como “exemplo”, para não adiantar os totais das cenas 6 a 8.
+- **Cenas 6 a 8:** a canoa anda no mapa e o relógio do sol anda junto, minuto a minuto. A canoa encosta ao lado do lugar, sem tapar o desenho dele.
+- **Cena 9:** cada minuto virou um bloquinho (20, 14 e 10), para a figura provar a soma; o troféu é 3D.
+- **Cena 10:** o igarapé aparece com a Ilha de um lado e a Praia do outro; uma folhinha tenta passar e fica presa no tronco. Ninguém está perto da árvore.
+- **Cena 11:** o Caio “congela” de verdade (azul, com gelo no cabelo). O lugar do caminho riscado vira “caminho fechado”.
+- **Cena 12:** o grafo gigante é de verdade (1.196 vértices) e a onda de luz é o algoritmo de Dijkstra calculado: ela para quando chega à Praia e deixa muitos vértices sem olhar. O retrato é inventado (desenho nosso).
+- **Cena 13:** as tartaruguinhas saem do ninho quando o sol encosta na água; o Caio senta na areia para cochichar com uma delas, sem pegar nela.
+- **Cena 14:** os exemplos ficam numa tela comprida e a câmera desliza: mapa com rua fechada, transporte e entrega, ônibus escolar. O carro é 3D (peça que já existia). O entregador vai de bicicleta e capacete.
+- **Final:** a bandeirinha ✓ fica fincada na areia, a última tartaruguinha nada livre para o rio, à esquerda, e a dupla bate as mãos à direita (em vez de bater os remos: remo na mão perto do rosto não combina com a comemoração).
+- **Efeitos:** pullback 2/2 (cenas 12 e 13), match cut 0/2, letra-janela 1, glitch 0. **Peças 3D novas:** nenhuma.
+
+### Rodada do júri (26/12/2026, nota 8,5 → consertos)
+- **Conteúdo:** cena 9 diz “menos paradas NEM SEMPRE é o mais curto”; os passos 2 e 3 da cena 5 ficaram em cor neutra, com a etiqueta EXEMPLO; na cena 10, “Lago e Ilha” perde o ✓ quando a aresta é interditada; o grafo do cartão final inclui a Ilha.
+- **Hora do dia:** a partida (cenas 10 e 11) agora tem o céu dourado do fim de tarde, porque faltam só 15 minutos para o pôr do sol.
+- **Bandeira ROTA:** some quando a Duda risca a aresta e volta na Vila, em “Nova rota”.
+- **Grafo:** a placa 20 saiu de cima do rio e a canoa não para mais no meio do caminho.
+- **Cena 4:** Trapiche (com as canoas) e Praia aparecem de perto, à direita, na palavra.
+- **Cena 7:** sem aproximação de câmera; o relógio cresce de leve e o holofote cai nele.
+- **Cena 13:** tartaruguinhas com menos da metade do tamanho; ninguém cobre o rosto de ninguém em “eu somei!”.
+- **Cena 14:** o carro e o entregador andam até a casa pelo caminho de 7 min; o ônibus tem uma segunda rota, mais comprida, tracejada.
+- **Praia limpa:** só folhas e estrelinhas de luz, nada de papel nem de bandeira presa na tartaruga.
