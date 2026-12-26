@@ -27,7 +27,10 @@
     if (aquecido || !usaVideo()) return; aquecido = true;
     Object.values(MP4).forEach(u => { try { fetch(u, { cache: "force-cache" }).catch(() => {}); } catch (e) {} });
   }
-  setTimeout(aquecer, 4000);
+  /* ⚡ 26/12/2026 (varredura A62): antes os 2 vídeos (2,3 MB) baixavam em qualquer página, até no celular em casa. Agora só quando a aula da turma
+     está iniciada: o aluno ao saber da aula (js/espera.js e js/palco.js), o painel e o projetor ao abrir a Aula ao vivo. "espalha" = até quantos ms
+     esperar por sorteio, para os 30 computadores não pedirem todos juntos. Se não der tempo, vale o desenho de reserva. */
+  const preparar = espalha => { if (aquecido || !ligada()) return; setTimeout(aquecer, 500 + Math.random() * (espalha || 0)); };
   const ease = u => u * u * (3 - 2 * u), cl = u => Math.max(0, Math.min(1, u));
   let fonteOk = null;
   const fonte = () => fonteOk = fonteOk || (window.FontFace ? new FontFace("VT323", "url(css/fontes/VT323.ttf)").load().then(f => { document.fonts.add(f); }).catch(() => {}) : Promise.resolve());
@@ -221,5 +224,5 @@
     try { if (V.video) { V.video.pause(); V.video.removeAttribute("src"); V.video.load(); } } catch (e) {}
     try { if (V.audio) { V.audio.pause(); V.audio.src = ""; } } catch (e) {} try { if (V.ac) V.ac.disconnect(); } catch (e) {} if (V.ov && V.ov.isConnected) V.ov.remove();
   }
-  P.vinheta = { mostrar, parar, ligada, DUR, aquecer, ativa: host => !!(host && host._vin) };
+  P.vinheta = { mostrar, parar, ligada, DUR, aquecer, preparar, ativa: host => !!(host && host._vin) };
 })();

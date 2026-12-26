@@ -107,7 +107,7 @@
     gravar({ fora: false, entrou: Date.now() }, true);
     const s = sessao(); medir(refAluno(0), { alunoId: s.alunoIds[0], turma: s.turma, tipo: "sala", sala: d.turmaAula });
     iniciarMidia(d);
-    clearInterval(A.hb); A.hb = setInterval(() => { gravar({}, true); }, 15000);
+    clearInterval(A.hb); A.hb = setInterval(() => { gravar({}, true); }, 60000);   // 💰 26/12/2026: era 15 s; sair da tela cheia continua avisando na hora
   }
   function checarFora() {
     if (!A.entrou || !A.dlg) return;
@@ -262,7 +262,7 @@
   }
   async function pintarStatus() {
     const el = document.querySelectorAll(".sala-status"); if (!el.length) return;
-    const vivos = PR.pres.filter(d => P.relogio.agora() - (d.em || 0) < 45000 || d.fora);
+    const vivos = PR.pres.filter(d => P.relogio.agora() - (d.em || 0) < 180000 || d.fora);
     const fora = vivos.filter(d => d.fora), semVid = vivos.filter(d => d.falhou);
     const nomesFora = await Promise.all(fora.map(d => nome(d.alunoId))), nomesSem = await Promise.all(semVid.map(d => nome(d.alunoId)));
     const conectados = PR.stream ? Object.values(PR.pcs).filter(pc => pc.connectionState === "connected").length : null;
@@ -300,14 +300,15 @@
     PR.dlg.querySelector("#sp-fim").onclick = async () => { document.body.classList.remove("sala-prof-aberta"); await pararProf(op.aviso); if (op.aoFim) try { op.aoFim(); } catch (e) { console.warn(e); } };
     PR.dlg.querySelector("#sp-cheia").onclick = () => { const e = PR.dlg; document.fullscreenElement ? document.exitFullscreen().catch(() => {}) : e.requestFullscreen && e.requestFullscreen().catch(() => {}); };
     const Y = await yt(); if (PR.sessao !== sessao) return;
+    let ultEnv = null;   // 💰 26/12/2026 (como na Aula ao vivo): só regrava a posição quando ela escorrega mais de 0,6 s
     const enviar = estado => { const p = PR.player; if (!p || !p.getCurrentTime || PR.sessao !== sessao) return;
-      refSala(t).set({ estado, pos: p.getCurrentTime(), emMs: agora() }, { merge: true }).catch(() => {}); };
+      ultEnv = { estado, pos: p.getCurrentTime(), emMs: agora() }; refSala(t).set(ultEnv, { merge: true }).catch(() => { ultEnv = null; }); };
     PR.player = new Y.Player("sala-prof-yt", { videoId: vid, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
       playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0 },
       events: { onStateChange: e => { const s = e.data;
         if (s === 1) enviar("play"); else if (s === 2 || s === 3) enviar("pause"); else if (s === 0) enviar("fim"); } } });
-    // a cada 5 s, reancora o tempo (corrige qualquer escorregão do relógio)
-    const iv = setInterval(() => { if (PR.sessao !== sessao) return clearInterval(iv); try { if (PR.player.getPlayerState() === 1) enviar("play"); } catch (e) {} }, 5000);
+    // a cada 5 s, confere o tempo (corrige qualquer escorregão do relógio)
+    const iv = setInterval(() => { if (PR.sessao !== sessao) return clearInterval(iv); try { if (PR.player.getPlayerState() === 1 && (!ultEnv || ultEnv.estado !== "play" || Math.abs(esperado(ultEnv) - PR.player.getCurrentTime()) > 0.6)) enviar("play"); } catch (e) {} }, 5000);
   }
   /* 🖥️ espelhar a tela do professor */
   async function espelhar(t, rotulo) {

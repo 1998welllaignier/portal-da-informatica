@@ -83,7 +83,7 @@ html.vn .mis-nav .mn-trilha a {color: var(--tinta) !important; border-radius: 12
 html.vn .mis-nav .mn-trilha a:hover {background: rgba(20,184,166,.1); transform: translateX(3px); }
 html.vn .mis-nav .mn-trilha a.atual {background: rgba(20,184,166,.16) !important; color: var(--vd) !important; }
 html.vn .mn-trilha a::before {background: #fff !important; border-color: rgba(15,27,51,.32) !important; color: var(--suave) !important; box-shadow: none !important; }
-html.vn .mn-trilha a.atual::before {background: var(--vd) !important; color: #fff !important; border-color: var(--vd) !important; animation: vn-pulso 2.4s ease-in-out infinite; }
+html.vn .mn-trilha a.atual::before {background: var(--vd) !important; color: #fff !important; border-color: var(--vd) !important; box-shadow: 0 0 0 4px rgba(20,184,166,.28) !important; animation: vn-pulso 2.4s ease-in-out 3; }   /* ⚡ 26/12/2026 (varredura A63): pulsa 3 vezes e fica aceso parado; sem parar, ocupava o processador dos PCs fracos o tempo todo */
 @keyframes vn-pulso {0%,100%{box-shadow: 0 0 0 0 rgba(20,184,166,.5); }
 50%{box-shadow: 0 0 0 7px rgba(20,184,166,0); }
  }

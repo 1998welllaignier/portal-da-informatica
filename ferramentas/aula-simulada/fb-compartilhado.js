@@ -39,7 +39,8 @@
       else { const x = resolve(r[k], v); if (x === undefined) delete r[k]; else r[k] = x; } }
     return r; }
   function expande(o) { const r = {}; for (const k in o) { const ps = k.split("."); let c = r; ps.slice(0, -1).forEach(p => { c = c[p] = c[p] || {}; }); c[ps[ps.length - 1]] = o[k]; } return r; }
-  const snapDoc = path => ({ metadata: meta(false), exists: path in store, id: path.split("/").pop(), ref: docRef(path), data: () => clone(store[path]) });
+  const ProtoSnap = { data() { return clone(store[this.ref.path]); } };
+  const snapDoc = path => Object.assign(Object.create(ProtoSnap), { metadata: meta(false), exists: path in store, id: path.split("/").pop(), ref: docRef(path) });
   function gravar(path, novo) { if (novo == null) delete store[path]; else store[path] = clone(novo); enviar(path, store[path]); notificar(path); }
   const ProtoDoc = { set(o, opt) { return this._set(o, opt); }, update(o) { return this._update(o); }, delete() { return this._delete(); } }, ProtoQ = { get() { return this._get(); } };   // como na biblioteca de verdade: js/guarda.js acompanha por aqui
   function docRef(path) { return Object.assign(Object.create(ProtoDoc), {
@@ -77,7 +78,7 @@
   window.firebase = {
     initializeApp: (cfg, nome) => (apps[nome || "[DEFAULT]"] = apps[nome || "[DEFAULT]"] || (() => { const a = novoAuth(); return { auth: () => a, firestore: () => fs }; })()),
     auth: Object.assign(() => apps["[DEFAULT]"].auth(), { Auth: { Persistence: { SESSION: "session", LOCAL: "local" } }, GoogleAuthProvider: function () { this.setCustomParameters = () => {}; } }),
-    firestore: Object.assign(() => fs, { DocumentReference: { prototype: ProtoDoc }, Query: { prototype: ProtoQ }, FieldValue: FV, Timestamp: { fromMillis: ms => ({ toMillis: () => ms, seconds: ms / 1000 }), now: () => ({ toMillis: () => Date.now() }) } })
+    firestore: Object.assign(() => fs, { DocumentReference: { prototype: ProtoDoc }, Query: { prototype: ProtoQ }, DocumentSnapshot: { prototype: ProtoSnap }, FieldValue: FV, Timestamp: { fromMillis: ms => ({ toMillis: () => ms, seconds: ms / 1000 }), now: () => ({ toMillis: () => Date.now() }) } })
   };
   window.__fbStore = () => store;
 })();

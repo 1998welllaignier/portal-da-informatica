@@ -142,13 +142,17 @@
     // o sinal só é renovado se o código ainda é deste navegador (transação): um computador que voltou do "sono" não toma de volta
     // 📡 P15 (04/12/2026): logo depois de recarregar, o login anônimo ainda não voltou (currentUser = null) e o primeiro sinal
     //    era pulado — o "estou aqui" só chegava 1 minuto depois. Agora tenta de novo a cada 3 s até o login voltar (até 10 vezes).
-    let tentativas = 0;
+    // 💰 26/12/2026 (varredura A58): no dia a dia o sinal só renova o "ping" (sem ler antes e sem escrever o dono: se outro computador assumiu, o ouvinte
+    //    abaixo avisa e este sai). A conferência completa fica para a 1ª vez e para quando o computador ficou mais de 100 s parado (dormiu).
+    let tentativas = 0; const ultPing = {};
     const unsubs = [], ping = () => s.alunoIds.forEach((id, i) => { const u = app(i).auth.currentUser;
       if (!u) { if (tentativas++ < 10) setTimeout(() => { if (vigia && vigia.chave === chave) ping(); }, 3000); return; } const db = app(i).db, ref = db.collection("progresso").doc(id + "_sessao");
+      const agoraP = Date.now(), seguido = ultPing[id] && agoraP - ultPing[id] < 100000; ultPing[id] = agoraP;
+      if (seguido) return void ref.set({ alunoId: id, turma: s.turma, tipo: "sessao", ping: N.FV.serverTimestamp() }, { merge: true }).catch(() => { ultPing[id] = 0; });
       db.runTransaction(async t => { const sn = await t.get(ref), d = sn.exists ? sn.data() : {};
         if (d.uid && d.uid !== u.uid) return false;
         t.set(ref, { alunoId: id, turma: s.turma, tipo: "sessao", uid: u.uid, ping: N.FV.serverTimestamp(), pc: pcId() }, { merge: true }); return true;
-      }).then(ok => { if (ok === false && vigia && vigia.chave === chave) { vigia.parar(); aoSair && aoSair(); } }).catch(() => {}); });
+      }).then(ok => { if (ok === false && vigia && vigia.chave === chave) { vigia.parar(); aoSair && aoSair(); } }).catch(() => { ultPing[id] = 0; }); });
     ping(); const iv = setInterval(ping, 60000); setTimeout(() => N.retomar().catch(() => {}), 1500);
     s.alunoIds.forEach((id, i) => { try { unsubs.push(app(i).db.collection("progresso").doc(id + "_sessao").onSnapshot(sn => {
       const d = sn.exists ? sn.data() : {}, u = app(i).auth.currentUser;

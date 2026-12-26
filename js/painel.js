@@ -1167,7 +1167,7 @@
     // 🏫 também na turma de quem veio de outra turma para esta aula: assim eles veem a posição e o placar
     const alvo = [...new Set([t.id, ...(outras || [])])];
     /* 💰 23/12/2026 (cota do Firebase grátis): antes gravava a cada ponto de qualquer aluno (e os 30 alunos liam de novo),
-       e em dobro com o placar e o 🔴 Ao vivo abertos. Agora: no máximo a cada 15 s por turma, sempre com a posição mais nova;
+       e em dobro com o placar e o 🔴 Ao vivo abertos. Agora: no máximo a cada 30 s por turma (26/12/2026; antes 15 s), sempre com a posição mais nova;
        as abas do mesmo computador combinam pelo localStorage (só uma grava). O “congelado” (fim da aula) vai na hora. */
     reiPend[t.id] = { dados, chave, alvo };
     const lsK = "rei-pub:" + t.id, ls = () => { try { return JSON.parse(localStorage.getItem(lsK) || "null") || {}; } catch (e) { return {}; } };
@@ -1177,7 +1177,7 @@
       try { await Promise.all(pd.alvo.map(id => db().collection("config").doc("rei_" + id).set(pd.dados, { merge: true }))); } catch (e) { reiGravado[t.id] = null; try { localStorage.removeItem(lsK); } catch (e2) {} console.warn("rei", e); } };
     if (congelado) { clearTimeout(reiT[t.id]); return vai(); }
     if (reiT[t.id]) return;
-    const falta = 15000 - (Date.now() - (ls().em || 0));
+    const falta = 30000 - (Date.now() - (ls().em || 0));
     if (falta <= 0) return vai(); reiT[t.id] = setTimeout(vai, falta);
   }
   /* 🏁 25/12/2026 (varredura do dia a dia): finalizar também tira do ar o que estava na tela de todos (vídeo, leitura, YouTube, quadro, minha tela),
@@ -2213,7 +2213,7 @@
   // 🔁 missões que a turma já estudou (para a Revisão mostrar só elas aos alunos)
   async function revisaDaTurma(t) { try { const h = await historicoTurma(t); return Object.keys(h.dadas).filter(m => /^m\d+$/.test(m)).sort(); } catch (e) { return []; } }
   async function gravarPlanoCasa(t) {
-    const hst = await historicoTurma(t); const C = hst.base && P.conteudo[hst.base.id]; if (!C) return;
+    const hst = await historicoTurma(t, { foto: true }); const C = hst.base && P.conteudo[hst.base.id]; if (!C) return;
     const quando = m => (hst.dadas[m] || [])[0] || (hst.linhas.find(l => l.mid === m && l.d >= N.hoje()) || {}).d || "";
     const missoes = C.missoes.filter(m => m.id !== "rc").map(m => { const d = quando(m.id); const [ini, fim] = d ? semanaDe(d) : ["", ""]; return { mid: m.id, titulo: m.titulo, ini, fim }; }).sort((a, b) => (a.ini || "9") < (b.ini || "9") ? -1 : (a.ini || "9") > (b.ini || "9") ? 1 : 0);
     const revisa = Object.keys(hst.dadas).filter(m => /^m\d+$/.test(m)).sort();
@@ -2222,7 +2222,9 @@
   async function perguntarInicio(u) {
     if (P.remarcar) { await P.remarcar.carregar(true).catch(() => {}); P.remarcar.ouvir(() => { Object.keys(_sug).forEach(k => delete _sug[k]); }); }
     // 🏠 uma vez por dia, atualiza em todas as turmas a lista de quem estuda em casa (fica sem trava)
-    if (!ss.get("painel:casa:" + N.hoje())) { ss.set("painel:casa:" + N.hoje(), "1"); turmasDeAula().forEach(t => alunosDaTurma(t.id).then(al => sincronizarCasa(t, al).then(() => gravarPlanoCasa(t))).catch(() => {})); }
+    // 💰 26/12/2026 (varredura A57): uma vez por dia NESTE COMPUTADOR (antes, a cada aba) e pela 📸 foto do dia, a mesma das ❔ aulas sem registro
+    const kCasa = "painel:casa", jaCasa = () => { try { return localStorage.getItem(kCasa) === N.hoje(); } catch (e) { return !!ss.get(kCasa + N.hoje()); } };
+    if (!jaCasa()) { try { localStorage.setItem(kCasa, N.hoje()); } catch (e) {} ss.set(kCasa + N.hoje(), "1"); turmasDeAula().forEach(t => alunosDaTurma(t.id).then(al => sincronizarCasa(t, al).then(() => gravarPlanoCasa(t))).catch(() => {})); }
     try {
       const g = await config(); if (g.modoAula === false) return;
       const t = turmaAgora(turmasDeAula()); if (!t) return;
@@ -4196,9 +4198,11 @@
     const marcarNao = ids => { try { sessionStorage.setItem(kNao(), JSON.stringify([...new Set([...naoQuer(), ...ids])])); } catch (e) {} };
     const msT = v => v == null ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : (v.seconds || 0) * 1000;
     const serieNome = a => (cat().series.find(x => x.id === a.serie) || { nome: "sem série" }).nome;
-    async function ler() {
+    let cad = null;   // 💰 o cadastro dos agregados é lido uma vez ao abrir a aba; o botão 🎒 lê de novo
+    async function ler(tudo) {
+      if (tudo || !cad) cad = await alunosDaTurma("AG").catch(() => null);
       const [hj, ags, ses] = await Promise.all([db().collection("config").doc("hoje_" + t.id).get().then(x => x.exists ? x.data() : {}).catch(() => ({})),
-        alunosDaTurma("AG").catch(() => []), db().collection("progresso").where("turma", "==", "AG").where("tipo", "==", "sessao").get().then(q => q.docs.map(d => d.data())).catch(() => [])]);
+        cad || [], db().collection("progresso").where("turma", "==", "AG").where("tipo", "==", "sessao").get().then(q => q.docs.map(d => d.data())).catch(() => [])]);
       const ini = hj.dia === hoje() && hj.iniciadaDia === hoje(), dentro = ini ? (hj.agregados || []) : [];
       const on = new Set(ses.filter(x => P.relogio.agora() - msT(x.ping) < 180000).map(x => x.alunoId));
       const lista = ags.filter(a => a.ativo !== false && !a.teste).map(a => ({ ...a, on: on.has(a.id), dentro: dentro.includes(a.id) })).sort((a, b) => (b.on - a.on) || a.nome.localeCompare(b.nome, "pt-BR"));
@@ -4207,7 +4211,7 @@
     const pintar = x => { bt.innerHTML = x.dentro.length ? `🎒 Agregados: <b>${x.dentro.length} na aula</b>` : "🎒 Agregados"; bt.classList.toggle("on-verde", !!x.dentro.length); };
     async function gravar(ids) { await db().collection("config").doc("hoje_" + t.id).set({ agregados: ids }, { merge: true }); try { await atualizarAgregados(t.id, ids); } catch (e) {} }
     async function abrir(op = {}) {
-      const x = await ler(); pintar(x);
+      const x = await ler(true); pintar(x);
       if (!x.ini) return P.aviso("🎒 Primeiro toque em ▶️ Iniciar aula. Depois é só tocar em 🎒 Agregados para incluir quem chegou.");
       if (!x.lista.length) return P.aviso("Ainda não há alunos na turma 🎒 Agregados. Cadastre na aba 👥 Turmas › 🎒 Agregados.");
       const dlg = h(`<dialog class="pp-dlg"><form method="dialog"><h2>🎒 Agregados nesta aula (${esc(nomeTurma(t.id))})</h2>
@@ -4726,6 +4730,8 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261226-justas", ic: "🔀", titulo: "Notas mais justas", texto: "As alternativas agora vêm em ordem diferente para cada aluno desde a primeira vez, inclusive na folha impressa. A 2ª prova (recuperação) dá preferência a questões que o aluno ainda não viu. A nota de recuperação só entra para quem o senhor liberou. Ao finalizar a aula, o portal guarda quem estava presente: se alguém entrar no portal só depois, a Chamada mostra 🔎 Entrou no portal depois da aula, e o senhor decide." },
+    { id: "nov-20261226-veloz", ic: "⚡", titulo: "Portal mais leve", texto: "O computador do aluno não baixa mais os arquivos do painel. O tema (Natal e os outros) fica parado durante a missão, a prova e no painel, e continua animado na página inicial, na sala de espera e no projetor. O placar na tela do aluno se atualiza a cada 30 segundos, e o portal gasta menos do limite grátis do Google." },
     { id: "nov-20261226-virada", ic: "🎒", titulo: "Preparar 2027: a virada do ano passo a passo", texto: "Em ⚙️ Configurar › 📅 Ano letivo há uma lista que se confere sozinha: cópia, ano novo, bimestre, horários, calendário, listas de alunos, marcas, recados e cartões. Ali também fica o 📅 Calendário da escola, com os feriados já prontos. O portal avisa quando o bimestre venceu, e quem repete de ano não fica mais de fora da lista." },
     { id: "nov-20261226-guardado", ic: "🛟", titulo: "O portal avisa quando algo ainda não foi guardado", texto: "No quadro 📊 do alto há um sinal: ✅ Tudo guardado, ⏳ Guardando ou ⚠️ Sem internet. Se estiver em ⚠️, não feche a página: ela grava sozinha quando a internet voltar. Se o servidor não responder, aparece 📡 em vez de uma turma vazia. Para o aluno: a prova continua de onde parou, mesmo em outro computador, e a internet lenta não apaga mais tarefas." },
     { id: "nov-20261225-relturma", ic: "📊", titulo: "Relatório da turma no bimestre", texto: "Em 📒 Diário › 📊 Relatório da turma: presença, notas, assuntos mais difíceis, quem precisa de atenção e destaques, tudo pronto sozinho. 🙈 Esconder nomes serve para mostrar a alguém sem expor os alunos. Tem PDF e 📋 Copiar." },

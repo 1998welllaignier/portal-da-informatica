@@ -23,6 +23,7 @@
   const assina = ids => ids.slice().sort().join(",");
   const ms = v => v == null ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : (v.seconds || 0) * 1000;
   function pegar(tid) { try { const f = JSON.parse(localStorage.getItem(PRE + tid) || "null"); return f && f.v === V && Array.isArray(f.prog) ? f : null; } catch (e) { return null; } }
+  const lendo = {};
   const F = P.fotoDados = {
     /* guarda a leitura que acabou de ser feita (em = hora de ANTES da leitura, para nada escapar no meio) */
     guardar(tid, ids, prog, em) {
@@ -46,8 +47,9 @@
     async progresso(t, ids, H, ler, forcar) {
       const f = forcar ? null : pegar(t.id), agora = Date.now();
       if (F.serve(f, t, ids, H, agora)) return { em: f.em, prog: f.prog.map(([alunoId, aid, mid, dias]) => ({ alunoId, aid: aid || undefined, mid: mid || undefined, dias: Object.fromEntries(dias.map(d => [d, 1])) })) };
-      const prog = await ler(); F.guardar(t.id, ids, prog, agora);
-      return { prog, em: agora };
+      // duas partes do painel pedindo a mesma turma ao mesmo tempo: uma leitura só
+      if (lendo[t.id]) return lendo[t.id];
+      return lendo[t.id] = (async () => { const prog = await ler(); F.guardar(t.id, ids, prog, agora); return { prog, em: agora }; })().finally(() => { delete lendo[t.id]; });
     },
     limpar() { try { Object.keys(localStorage).filter(k => k.indexOf(PRE) === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
   };

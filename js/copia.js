@@ -88,7 +88,7 @@
   async function lerTudo(db, turmaIds, aoAndar) {
     const out = {}, falhas = [];
     const ler = async (caminho, opcional) => {
-      try { const q = await db.collection(caminho).get(); const o = {}; q.docs.forEach(d => { o[d.id] = limpo(d.data()); }); out[caminho] = o; }
+      try { const q = await db.collection(caminho).get(); const o = {}; q.docs.forEach(d => { o[d.id] = limpo(P.guarda ? P.guarda.cru(d) : d.data()); }); out[caminho] = o; }
       catch (e) { if (P.guarda && P.guarda.semServidor(e)) throw Object.assign(new Error(SEM_REDE), { code: "sem-servidor" }); if (!opcional) falhas.push(caminho + ": " + (e.message || e)); }
       aoAndar && aoAndar(caminho);
     };

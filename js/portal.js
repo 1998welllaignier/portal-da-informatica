@@ -2698,12 +2698,19 @@
           else { avisar("Parece que o vídeo foi pulado. Assista do começo ao fim para abrir as tarefas 😉"); visto = 0; pl.seekTo(0); }
         } } } });
   }
+  /* ⚡ 26/12/2026 (varredura A60): os arquivos do painel (metade do peso do portal) só são baixados quando o professor abre uma tela dele */
+  let _painel = null;
+  P.carregarPainel = () => P.painel ? Promise.resolve(true) : _painel = _painel || Promise.all([...document.querySelectorAll("script[data-painel]")].map(x => new Promise((ok, no) => {
+    const u = x.getAttribute("src"); if (document.querySelector(`script[data-de-painel="${u}"]`)) return ok();   // já entrou numa tentativa anterior
+    const s = document.createElement("script"); s.src = u; s.async = false; s.dataset.dePainel = u; s.onload = ok; s.onerror = () => { s.remove(); no(new Error("não baixou " + u)); }; document.head.appendChild(s); })))
+    .then(() => !!P.painel).catch(e => { console.warn("painel:", e); _painel = null; return false; });
   async function rota() {
     const hs = (location.hash || "#/").slice(1).split("/").filter(Boolean);
     modoTrilha(null);
     try {
       if (!hs.length) return telaInicio();
       const [r, a1, a2, a3] = hs;
+      if (!P.painel && (/^(painel|telao|ver|testar)$/.test(r) || (sess.get() || {}).prof)) { const onde = location.hash; if (r === "painel") { barra(); mount(`<section class="tela"><div class="painel"><p>Abrindo o painel…</p></div></section>`); } await P.carregarPainel(); if (location.hash !== onde) return; }
       if (r === "serie") { const se = serie(a1); if (se && se.oculta && cat().series.some(x => x.agregados)) { location.replace("#/serie/ag"); return; } return telaSerie(a1); }   // 🎒 5º ano → Agregados (endereço antigo salvo no navegador)
       if (r === "sala") return await telaSala(a1);   // 🎲 25/12/2026: sala de convidados (código do painel do professor)
       if (r === "jogar") return await telaConvidado();   // 🎮 24/12/2026: jogos de sozinho sem código (convidados)
@@ -2751,7 +2758,7 @@
       if (r === "sobre") return telaSobre();
       if (r === "explorar") { if (!P.explorador || !P.explorador.abrir) return telaInicio(); return await P.explorador.abrir(mount, a1, a2, a3); }
       if (r === "telao") { if (!P.palco) return telaInicio(); return await P.palco.telao(mount, a1); }   // 📽️ janela do projetor da Aula ao vivo (2 telas)
-      if (r === "painel") { barra(); if (!P.painel) return mount(`<section class="tela"><div class="painel erro"><h1>Painel indisponível</h1><p>O painel precisa de internet. Abra o portal pelo endereço do GitHub.</p></div></section>`); return await P.painel.abrir(mount, a1, a2, a3); }
+      if (r === "painel") { barra(); if (!P.painel) { const x = mount(`<section class="tela"><div class="painel erro"><h1>Painel indisponível</h1><p>O painel precisa de internet, e um arquivo dele não chegou. Confira a internet e toque no botão.</p><p><button type="button" class="btn btn-grande" id="pi-de-novo">🔁 Tentar de novo</button></p></div></section>`); x.querySelector("#pi-de-novo").onclick = () => rota(); return x; } return await P.painel.abrir(mount, a1, a2, a3); }
       const ss = sess.get();
       if (ss && ss.nuvem && P.nuvem && !(await P.nuvem.sessaoValida(ss))) { sess.del(); toast("Sua entrada expirou. Digite o código de novo."); }
       if (r === "abrir") {

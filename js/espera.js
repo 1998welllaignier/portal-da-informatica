@@ -54,17 +54,17 @@
   const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = sorteio(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------------- quando a Sala de espera vale para esta sessão ---------------- */
-  let memo = { k: "", em: 0, v: null };
-  async function ativaPara(s) {
+  let memo = { k: "", em: 0, v: null }, geral = { em: 0, v: null };   // 💰 config/geral quase nunca muda: a conferência de 20 em 20 s só o relê a cada 2 min
+  async function ativaPara(s, leve) {
     if (!s || !s.nuvem || s.prof || !(s.alunoIds || []).length || !N() || !N().pronto) return null;
     const k = s.turma + "|" + s.entrou; if (memo.k === k && Date.now() - memo.em < 4000) return memo.v;
-    const v = await calcular(s).catch(() => null); memo = { k, em: Date.now(), v }; return v;
+    const v = await calcular(s, leve).catch(() => null); memo = { k, em: Date.now(), v }; return v;
   }
   /* 🏫 25/11/2026: aluno que frequenta a aula de OUTRA turma (config/liberar_<turma>.outra) também entra na Sala de espera
      da turma em que assiste à aula. Antes, só a turma do cadastro era olhada, e ele ficava de fora (ia direto às apostilas). */
-  async function calcular(s) {
+  async function calcular(s, leve) {
     const db = N().app(0).db;
-    const [g, lib] = await Promise.all([db.collection("config").doc("geral").get().then(x => P.ajustes.aplicar(x.exists ? x.data() : {})).catch(() => ({})),
+    const [g, lib] = await Promise.all([leve && geral.v && Date.now() - geral.em < 120000 ? geral.v : db.collection("config").doc("geral").get().then(x => { const v = P.ajustes.aplicar(x.exists ? x.data() : {}); geral = { em: Date.now(), v }; return v; }).catch(() => ({})),
       db.collection("config").doc("liberar_" + s.turma).get().then(x => x.exists ? x.data() : {}).catch(() => ({}))]);
     if (g.modoAula === false || g.salaEspera === false) return null;
     if (P.trava && await P.trava.casaEh(s).catch(() => false)) return null;      // 🏠 em casa não tem sala de espera
@@ -492,10 +492,10 @@
     try { unsub = N().app(0).db.collection("config").doc("hoje_" + tAula).onSnapshot(sn => { const x = sn.exists ? sn.data() : {};
       const iniHoje = x.dia === d && x.iniciadaDia === d;
       if (iniHoje && !valendo(x)) return sair();
-      if (iniHoje) { h = Object.assign(x, { _turma: tAula }); st.textContent = "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"; pintarAviso(); } }, () => {}); } catch (e) {}
+      if (iniHoje) { if (P.vinheta) P.vinheta.preparar(20000); h = Object.assign(x, { _turma: tAula }); st.textContent = "🚦 Aula iniciada: esperando o professor dar a 🏁 largada…"; pintarAviso(); } }, () => {}); } catch (e) {}
     // e, a cada 20 s, confere se ainda está na janela da aula (sem início, a sala não fica aberta para sempre)
     const iv = setInterval(async () => { if (!el.isConnected) { if (!largou) sair(true); return clearInterval(iv); }
-      memo = { k: "", em: 0, v: null }; const v = await ativaPara(P.sess.get()); if (!v) sair(); }, 20000);
+      memo = { k: "", em: 0, v: null }; const v = await ativaPara(P.sess.get(), true); if (!v) sair(); }, 20000);
     addEventListener("hashchange", function fora() { if (!/^#\/espera/.test(location.hash)) { removeEventListener("hashchange", fora); if (!largou) { largou = true; VIVO.parar(); if (pararJogo) pararJogo(); clearInterval(iv); unsub && unsub(); unsubT && unsubT(); } } });
   }
 

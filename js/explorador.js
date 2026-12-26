@@ -11,6 +11,7 @@
   const P = window.PORTAL;
   const { esc, md, h, norm, shuffle } = P.util;
   const N = P.nuvem;
+  const limpo = v => P.guarda && P.guarda.limpar ? P.guarda.limpar(v) : v;   // 🧼 o que outro computador gravou nunca vira comando na tela
   const X = P.explorador = P.explorador || {};
 
   /* ---------- bichinhos ---------- */
@@ -103,7 +104,7 @@
     try {
       await anonimo();
       const q = await db().collection("exp_alunos").where("escola", "==", escId).get();
-      alunos = q.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
+      alunos = q.docs.map(d => Object.assign({ id: d.id }, limpo(d.data()))).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
     } catch (err) { el.querySelector("#ex-lista").innerHTML = `<p class="erro">Não foi possível carregar a lista. Tente de novo em instantes.</p>`; console.warn(err); return; }
     const box = el.querySelector("#ex-lista"), inp = el.querySelector("#ex-q");
     const draw = () => {
@@ -428,9 +429,9 @@
         db().collection("exp_alunos").where("escola", "==", escId).get(),
         db().collection("exp_privado").where("escola", "==", escId).get(),
         db().collection("exp_progresso").where("escola", "==", escId).get()]);
-      alunos = qa.docs.map(d => Object.assign({ id: d.id }, d.data()));
-      qp.docs.forEach(d => priv[d.id] = d.data());
-      progs = qg.docs.map(d => d.data());
+      alunos = qa.docs.map(d => Object.assign({ id: d.id }, limpo(d.data())));
+      qp.docs.forEach(d => priv[d.id] = limpo(d.data()));
+      progs = qg.docs.map(d => limpo(d.data()));
     } catch (err) { el.querySelector("#tab").innerHTML = `<p class="erro">Não foi possível carregar: ${esc(err.message)}. Confira se as regras de segurança novas foram publicadas no Firebase.</p>`; return; }
     const por = {}; alunos.forEach(x => por[x.id] = { a: x, dias: {}, mis: [], raio: {} });
     progs.forEach(p => { const r = por[p.alunoId]; if (!r) return;

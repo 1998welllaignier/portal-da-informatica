@@ -174,3 +174,9 @@ body:has(#tb-sair) .tm-cai i { opacity: .5 !important; }
 .tema-byte .tm-passa { animation-duration: 30s; }
 @media (prefers-reduced-motion: reduce) { .tm-html i, .tm-byte-pula, .tm-chip-gira { animation: none; } }
 @media (max-width: 900px) { .tm-html { display: none; } }
+
+/* ⚡ 26/12/2026 (varredura A64): na missão, na prova e no painel o tema fica PARADO (cores e desenhos continuam). Mexendo sem parar, ocupava metade do
+   processador dos PCs fracos. Página inicial, sala de espera e projetor continuam animados. A marca "tm-quieto" é posta pelo js/temas.js. */
+.tm-quieto .tm-el:not(.tm-cai), .tm-quieto .tm-el:not(.tm-cai) *, .tm-quieto .topbar::before, .tm-quieto .topbar::after { animation: none !important; }
+.tm-quieto .tm-cai i { animation-play-state: paused !important; }   /* a neve, as folhas e os balões param onde estão */
+.tm-quieto .tm-passa { display: none; }

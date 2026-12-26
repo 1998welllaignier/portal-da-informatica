@@ -274,6 +274,9 @@
         const tb = document.querySelector("#topbar, .topbar"); if (tb) tb.after(f); else document.body.prepend(f); }
     }
   }
+  // ⚡ na missão, na prova e no painel os enfeites ficam parados (css/temas.css › .tm-quieto); no projetor e nas outras páginas, animados
+  const quieto = () => document.documentElement.classList.toggle("tm-quieto", /^#\/(missao|prova|painel)(\/|$)/.test(location.hash) && !/^#\/painel\/(placar|pracatela|provatela|avaltela)/.test(location.hash));
+  quieto(); addEventListener("hashchange", quieto);
   aplicar(resolver(null));
   // escolha do professor (painel → 🎨 Tema): lida da nuvem uma vez, quando o Firebase estiver pronto
   P.aplicarTemaGlobal = g => aplicar(resolver(g));

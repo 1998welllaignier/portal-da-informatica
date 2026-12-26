@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   const P = window.PORTAL = window.PORTAL || {};
-  const F = typeof firebase !== "undefined" && firebase.firestore; if (!F) { P.guarda = { ligar() {}, por() {}, motivo: async () => "net", semServidor: () => false }; return; }
+  const F = typeof firebase !== "undefined" && firebase.firestore; if (!F) { P.guarda = { ligar() {}, limpar: v => v, cru: d => d.data(), por() {}, motivo: async () => "net", semServidor: () => false }; return; }
   // sinais automáticos do próprio painel (não são trabalho do professor)
   const AUTO = /^config\/(vivo_|placar|podio|palco|sala_|musica)|_sessao$|^prof\/(avisosLidos|copia|foto)/;
   const esperando = new Map(); let ligado = false, chip = null, erro = 0, desde = 0, prazo = 0;
@@ -24,10 +24,25 @@
     if (chip._tx !== tx) { chip._tx = tx; chip.className = "pp-guarda g-" + e; if (e === "ok") chip.innerHTML = '✅<span class="g-longo"> Tudo guardado</span>'; else chip.textContent = tx; chip.title = tx; }   // na faixa fina (Diário): só o ✅
     clearTimeout(prazo); if (n || e !== "ok") prazo = setTimeout(pintar, 700);
   }
+  /* 🧼 26/12/2026 (varredura A74): o que o ALUNO grava no computador dele chega aqui como veio. Alguém com más intenções poderia pôr um comando no lugar
+     de um número, e ele rodaria na tela do professor. Por isso, no painel, todo texto vindo dessas gavetas passa por aqui: "<" vira "‹" e aspas viram ”
+     (só na tela; nada é regravado). Teste: roteiro-dados-limpos.js */
+  const GAVETA_ALUNO = /^(progresso|provas|sessoes|exp_)/;
+  const textoLimpo = s => { if (!/[<"\\]/.test(s)) return s;
+    if (/^\s*[[{]/.test(s)) { if (!/<|\\u00|\\"/.test(s)) return s; try { return JSON.stringify(limpar(JSON.parse(s))); } catch (e) {} }
+    return s.replace(/</g, "‹").replace(/"/g, "”"); };
+  function limpar(v) {
+    if (typeof v === "string") return textoLimpo(v); if (Array.isArray(v)) return v.map(limpar);
+    if (!v || typeof v !== "object" || (Object.getPrototypeOf(v) !== Object.prototype && Object.getPrototypeOf(v) !== null)) return v;   // data/hora do Firebase passa como está
+    const r = {}; Object.keys(v).forEach(k => { r[textoLimpo(k)] = limpar(v[k]); }); return r;
+  }
+  let dataCrua = null;
+  function ligarLimpeza() { ["DocumentSnapshot", "QueryDocumentSnapshot"].forEach(C => { const pr = F[C] && F[C].prototype; if (!pr || !Object.prototype.hasOwnProperty.call(pr, "data") || pr.data._limpo) return; const o = pr.data; if (C === "DocumentSnapshot") dataCrua = o;
+    pr.data = function () { const d = o.apply(this, arguments); return d && this.ref && GAVETA_ALUNO.test(this.ref.path) ? limpar(d) : d; }; pr.data._limpo = true; }); }
   const embrulha = (C, m, caminho) => { const pr = F[C] && F[C].prototype, o = pr && pr[m]; if (!o || o._guarda) return; pr[m] = function () { return acompanhar(caminho(this), o.apply(this, arguments)); }; pr[m]._guarda = true; };
   let lote = 0;
   function ligar() {   // chamado quando o painel abre com a conta do professor
-    if (ligado) return; ligado = true;
+    if (ligado) return; ligado = true; ligarLimpeza();
     ["set", "update", "delete"].forEach(m => embrulha("DocumentReference", m, d => d.path || "?")); embrulha("WriteBatch", "commit", () => "lote-" + (++lote));
     const q = F.Query && F.Query.prototype, g = q && q.get;
     if (g && !g._guarda) { q.get = function () { return Promise.resolve(g.apply(this, arguments)).then(s => { if (ligado && s && s.metadata && s.metadata.fromCache && !s.docs.length) throw Object.assign(new Error("Sem resposta do servidor"), { code: "sem-servidor" }); return s; }); }; q.get._guarda = true; }
@@ -46,5 +61,5 @@
     try { const o = firebase.app().options; if (!o || !o.projectId) return "net"; const c = new AbortController(), t = setTimeout(() => c.abort(), 6000);
       const r = await fetch(`https://firestore.googleapis.com/v1/projects/${o.projectId}/databases/(default)/documents/config/geral?key=${o.apiKey}`, { signal: c.signal, cache: "no-store" }); clearTimeout(t); return r.status === 429 ? "cota" : "ok"; } catch (e) { return "net"; }
   }
-  P.guarda = { ligar, por, motivo, semServidor, esperando: () => esperando.size };
+  P.guarda = { ligar, limpar, cru: d => dataCrua ? dataCrua.call(d) : d.data(), por, motivo, semServidor, esperando: () => esperando.size };
 })();

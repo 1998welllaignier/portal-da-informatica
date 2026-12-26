@@ -366,7 +366,7 @@
       if ((s.alunoIds || []).length && s.alunoIds.every(id => (Lb.casa || {})[id])) return;   // 🏠 quem estuda em casa não participa
       const turmas = ehAG ? [P.agAula] : [s.turma, ...new Set((s.alunoIds || []).map(id => (Lb.outra || {})[id]).filter(Boolean))];   // 🏫 quem frequenta a aula de outra turma
       turmas.forEach(t => {
-        A.unsubs.push(db().collection("config").doc("palco_" + t).onSnapshot(sn => { A.docs[t] = sn.exists ? sn.data() : null; A.receb[t] = Date.now(); atualizarAluno(); }, () => {}));
+        A.unsubs.push(db().collection("config").doc("palco_" + t).onSnapshot(sn => { A.docs[t] = sn.exists ? sn.data() : null; A.receb[t] = Date.now(); const dA = A.docs[t]; if (P.vinheta && dA && dA.dia === hoje() && dA.sessao) P.vinheta.preparar(15000); atualizarAluno(); }, () => {}));
         // ✏️ risco e laser do professor por cima do slide (só os da leitura de agora: confere a sessão, não o relógio do computador)
         A.unsubs.push(db().collection("config").doc("lousaLeitura_" + t).onSnapshot(sn => { let x = sn.exists ? sn.data() : null; try { if (x && x.j) x = Object.assign(JSON.parse(x.j), { sessao: x.sessao }); } catch (e) { x = null; }
           if (!P.lousa || !P.lousa.receberEspelho) return; const d = ativoAluno();
@@ -380,7 +380,7 @@
 
   /* ================= 📽️ PROJETOR (2 telas): #/telao/<turma> — conteúdo e vídeo COM SOM, sem comandos ================= */
   async function telao(mount, turma) {
-    document.body.classList.add("modo-telao");
+    document.body.classList.add("modo-telao"); if (P.vinheta) P.vinheta.preparar(0);
     const el = mount(`<section class="pc-telao"><div class="pc-area pc-area-t"></div><div class="pc-video pc-video-t" hidden></div>
       <button type="button" class="pc-ativar"><b>👆 Clique aqui uma vez</b><span>para a tela cheia e o som do vídeo</span><small>(depois, é só arrastar esta janela para o projetor)</small><i>⛶ Tela cheia</i></button></section>`);
     const st = montarPalco(el.querySelector(".pc-area-t")), vbox = el.querySelector(".pc-video-t"), at = el.querySelector(".pc-ativar");
@@ -449,6 +449,7 @@
     op = op || {};
     if (P.duelo && !aberto) P.duelo.lerCfg().then(() => { try { if (aberto && aberto.pintar) aberto.pintar(); } catch (e) {} });   // 🎙️ rótulo do botão da roleta com o estado do duelo
     if (aberto) { if (op.momento && op.momento !== "espera") aberto.ir(op.momento, op); else aberto.restaurar(); return aberto; }
+    if (P.vinheta) P.vinheta.preparar(0);
     const { t, aid, mid } = ctx, doisTelas = ctx.modo === "3", alvo = [...new Set([t.id, ...(ctx.turmas || [])])].filter(x => x === t.id || (ctx.turmasJuntas || []).includes(x));
     const vids = videosDa(aid, mid);
     let M = null, d = { dia: hoje(), sessao: Math.random().toString(36).slice(2, 10), aid, mid, titulo: "", momento: "espera", vivoEm: 0, on: { n: 0, total: ctx.alunos.length },
