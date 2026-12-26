@@ -31,3 +31,8 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 7 i
 **O que eu não tenho certeza (para o professor):**
 1. As “dez apertadas” do Rafa são exagero de humor; a regra (o botão só muda o verde) é a da apostila, que diz que é “uma regra comum”, e a voz também diz “uma regra comum”.
 2. Peça nova “roda das cores com ampulheta e alavanca”: mostro numa amostra de 20–30 s das cenas 4 a 7 antes do vídeo inteiro.
+
+## O que mudou na montagem (26/12/2026)
+- 3D no nosso estilo só nos objetos: semáforo (três versões, uma por cor acesa), carros, botão de pedestre, sino, micro-ondas e despertador. A Roda das Cores e a ampulheta são desenhadas em código porque giram e a areia cai no tempo da fala.
+- Cena 6: um cartão "NA RUA" mostra, no mesmo segundo, o semáforo, o carro e o pedestre. Cena 11: três testes (verde, amarelo, vermelho + botão) mostram que só o verde muda.
+- Cena 14: final animado (padrão): botão da Missão 7, o semáforo 3D desce, passa pelo vermelho e amarelo e abre: "SINAL VERDE!", o carro passa e a dupla bate as mãos.
