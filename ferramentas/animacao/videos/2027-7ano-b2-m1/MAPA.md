@@ -55,3 +55,4 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 1 i
 - **Cena 14:** os três exemplos ficam numa tela comprida e a câmera desliza de um para o outro. 3D só em objetos: monitor, notebook e celular (peças que já existiam).
 - **Final:** as estrelas do teto se ligam e escrevem um ✓ à esquerda; a dupla bate as mãos à direita.
 - **Etiquetas:** as cenas 4, 5, 7 e 8 usam “1ª LUZ” a “4ª LUZ” (a regra do jogo); o nome do conceito só aparece quando a voz diz.
+- **Depois do júri (26/12):** aproximação forte na aresta em “peso” (107–112 s) e na Sorveteria em “grau três” (132–136 s); no tropeço, o grafo subiu e o nome “Parque” dá a volta por fora da estrela; nas pontes, rastro laranja do caminho, boneco maior e, no fim, o tracejado até a ponte 5 com ✗ na ponte já usada; “MISSÃO CUMPRIDA!” ao lado do bairro aceso; a placa da parada fica na frente do ônibus; pose final com pulos, confete e estrelas cadentes.
