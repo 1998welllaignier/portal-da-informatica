@@ -30,3 +30,9 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 6 i
 
 **O que eu não tenho certeza (para o professor):**
 1. Peça nova “quartel dos alarmes” (equipes, poste e parede de alarmes): mostro numa amostra de 20–30 s das cenas 3 a 5 antes do vídeo inteiro.
+
+## O que mudou na montagem (26/12/2026)
+- 3D no nosso estilo só nos objetos: caminhão dos bombeiros, sino, botão verde, sensor, celular, roleta, validador, controle e megafone.
+- O quartel ficou de frente (dois andares: espera em cima, trabalho embaixo), com um bombeiro de cada cor por alarme. Cena 6: o sensor da porta do mercado aparece com o cone de visão.
+- Cena 10: 3 eventos ligados a 3 rodadas do tratador, e depois 1 evento → 1 tratador. Cena 11: a catraca do vídeo anterior volta, com a variável “estado” e o “se”.
+- Cena 14: final animado (padrão): botão da Missão 6, um botão verde 3D cai no quartel, é apertado, o megafone fala “OLÁ!”, “O BOTÃO FALOU!” e a dupla bate as mãos.
