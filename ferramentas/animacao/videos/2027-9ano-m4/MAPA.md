@@ -32,3 +32,9 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 4 i
 **O que eu não tenho certeza (para o professor):**
 1. O erro do Rafa (cena 9) não está na apostila: é o engano mais comum de quem monta a árvore pela primeira vez (blocos “se” um embaixo do outro, sem a pergunta da raiz). Com tela = falso e escreve = falso, esses blocos mostram mesmo “Teclado” e “Cadeira”. Se preferir sem o erro, troco a cena antes da voz.
 2. A voz não diz o nome da variável do “para cada” (“v”), para o Chilito não soletrar; a letra aparece só no bloco desenhado.
+
+## O que mudou na montagem (26/12/2026)
+- 3D no nosso estilo só nos objetos: caixa de correio, carta, notebook, monitor, teclado, lápis, cadeira, celular, controle e telefone.
+- Cena 6: em vez do match cut, as três caixas encolhem e viram as gavetas da ficha. Cena 9: a esteira virou a própria árvore de decisão, com as 4 folhas tracejadas; na hora de rodar aparece “tela = falso · escreve = falso”, para o aluno entender por que saem as duas respostas.
+- Cena 15: final animado (padrão): botão da Missão 4, a caixa do Pátio manda quatro cartas que puxam as arestas do grafo, “GRAFO GUARDADO!” e a dupla bate as mãos.
+- Júri independente: 10 pontos obrigatórios e os opcionais principais consertados.

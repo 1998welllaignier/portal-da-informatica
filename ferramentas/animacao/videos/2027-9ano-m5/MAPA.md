@@ -31,3 +31,8 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-1bim.md`, Missão 5 i
 **O que eu não tenho certeza (para o professor):**
 1. A “fila que ri” é só humor leve; se preferir, troco por um apito da catraca.
 2. Peça nova “tabuleiro de estados” (casas, peça e setas com laço): mostro numa amostra de 20–30 s das cenas 5 e 6 antes do vídeo inteiro.
+
+## O que mudou na montagem (26/12/2026)
+- 3D no nosso estilo só nos objetos: roleta do ônibus (gira de verdade), validador com luz, cartão, peça do tabuleiro, mão, semáforo, controle, máquina de refrigerante e lata.
+- A catraca pequena fica no meio do tabuleiro nas cenas 4 a 8: a luz e o giro mostram, no mesmo segundo, o que a peça faz.
+- Cena 14: final animado (padrão): botão da Missão 5, a peça pula para Liberada, a luz fica verde, a roleta gira, “CATRACA LIBERADA!” e a dupla bate as mãos.

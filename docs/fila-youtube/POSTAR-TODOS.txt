@@ -396,3 +396,23 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 1º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 25 · 25-8o-ano-M5-Metodo-da-bolha.mp4
+TÍTULO: 8º ano · 1º bim. 2027 · Missão 5: Ordenar: o método da bolha | Prof. Welington Laignier
+DESCRIÇÃO:
+No aquário do Léo, as bolhas com números estão bagunçadas dentro do cano, e o aquário abre hoje! Comparando só dois vizinhos de cada vez, o Léo e a Bia vão descobrir como o computador coloca uma lista em ordem.
+
+Neste vídeo:
+• ordenar: ordem crescente, decrescente e alfabética
+• método da bolha: comparar vizinhos, trocar ou manter
+• o que é uma passada
+• a regra: com N itens, bastam N menos 1 passadas
+• quando dá para parar antes
+• por que se chama bolha
+• quando o método é rápido e quando fica lento
+• onde eu uso isso: baralho, foto da turma, planilhas e aplicativos
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 1º bimestre 2027
