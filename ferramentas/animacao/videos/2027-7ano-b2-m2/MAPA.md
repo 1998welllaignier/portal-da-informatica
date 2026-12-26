@@ -1,0 +1,39 @@
+# 🗺️ Mapa do vídeo · 7º ano · 2º bimestre · Missão 2 · O caminho mais curto: a expedição dos rios!
+
+**Mundo (uma frase):** uma expedição de canoa pelos rios da Amazônia, em que cada lugar é um vértice, cada rio é uma aresta com os seus minutos de remada, e o **sol descendo** é o relógio: só vê as tartaruguinhas quem achar a rota que cabe em quinze minutos.
+
+**Personagens fixos da série (7º):** **Caio** (cabelo curto; escolhe pelo “parece mais rápido”) e **Duda** (cabelo longo; soma antes de remar). A **canoeira**, adulta e sem nome, rema com eles (ninguém vai sozinho para o rio; todos de colete). Arco do Caio: certeza → decepção (chegou tarde) → desconfiança → surpresa (dez minutos!) → aflição (árvore) → orgulho (“dessa vez, eu somei!”).
+**Regra do jogo:** na cena 2, o **relógio do sol** aparece no canto com o limite de **15 minutos**; ao lado, 3 vagas tracejadas para os três caminhos. Cada caminho somado ocupa a sua vaga (20 ✗, 14 ✓, 10 ✓).
+
+Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 2 inteira) e com as atividades (`dados/atividades/informatica-7ano-2027-2bim.js`, m2) em 26/12/2026. **Não entrega resposta:** lugares, pesos e totais são do vídeo; nenhum total repete o do bairro da apostila (9, 5 e 8). O método (listar, somar, escolher o menor) é dito como na apostila.
+
+**Grafo do vídeo (5 vértices, 6 arestas, em minutos de canoa):** Trapiche–Praia 20 (Rio Comprido) · Trapiche–Vila 8 · Vila–Praia 6 · Trapiche–Lago 5 · Lago–Ilha 3 · Ilha–Praia 2 (igarapé). São só estes três caminhos: 20 · 8 + 6 = 14 · 5 + 3 + 2 = 10. Sem Ilha–Praia, sobram 20 e 14.
+
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Abertura de Oscar | A canoa corta um rio dourado; o rio se divide em três e forma o grafo; **CAMINHO** com a água dentro das letras; subtítulo amarelo “VAI DAR TEMPO?”; faixa “Prof. Welington Laignier” | track matte em CAMINHO · parallax |
+| 1 | Fim de tarde na Amazônia… as marcas das patinhas | T2 Problema | Personagem atuando | O Caio aponta o rio largo, todo confiante; a canoa faz curva, curva, curva; corte por íris: noite na areia, só pegadinhas; o Caio murcha, câmera no rosto | parallax · íris |
+| 2 | Mas amanhã tem… mais rápido? | T2 Desafio | Personagem + relógio do sol | O relógio do sol nasce no canto: 15 min; as 3 vagas tracejadas dos caminhos | glow no 15 · som de tique |
+| 3 | A Duda abriu o mapa… minutos de canoa | T5 Conceito | Mapa desenhado à mão → grafo | Lugares viram pontos (**VÉRTICE**), rios viram linhas (**ARESTA**), e em cada linha aparece uma plaquinha de madeira com “?” que vira o número (**PESO**) | match cut (1/2): mapa → grafo · mask reveal |
+| 4 | Um caminho é… se chama rota | T4 Caminho | Grafo | Uma luz anda de vértice em vértice; os 3 caminhos piscam, um por vez, em 3 cores; a Duda põe a bandeirinha **ROTA** num deles | mask reveal em CAMINHO e ROTA |
+| 5 | E como escolher?… menor total | T5 Etapas | Adesivo (3 placas de madeira) | 1 LISTAR · 2 SOMAR · 3 ESCOLHER O MENOR; no passo 2, as plaquinhas caem numa balança de cuias e viram um número só: **SOMA DOS PESOS** | split text nos 3 passos |
+| 6 | Primeiro caminho… O nome já avisava! | T11 Número | Grafo + canoa | A canoa serpenteia pela aresta única; 20 min; o sol do relógio passa do limite ✗; placa coberta de cipó se revela: “RIO COMPRIDO” | glow no 20 · som de cipó caindo |
+| 7 | Segundo caminho… apertadinho | T11 Número | Grafo + canoa | 8 + 6 = 14; o ponteiro para colado no 15 ✓ | split text na conta |
+| 8 | Terceiro caminho… dez minutos! | T11 Número | Grafo + personagem | O Caio torce o nariz; 5 + 3 + 2; suspense antes do 10; o queixo dele cai, câmera no rosto | split text na conta · holofote no 10 |
+| 9 | Que surpresa!… menos paradas | T13 Regra | Tela grande | As 3 vagas preenchidas lado a lado: 1 trecho = 20, 2 trechos = 14, 3 trechos = 10 🏆; regra: **MENOR SOMA DOS PESOS** | mask reveal na regra |
+| 10 | No dia seguinte… não pode ser usada | T12 Alerta | Personagem atuando | Todos de colete no Trapiche; “crec!” ao longe; a câmera voa até o igarapé: o tronco atravessado; no grafo, ✗ na aresta Ilha–Praia: **INTERDITADA** | motion blur no voo · som de galho e de alerta |
+| 11 | O Caio gelou… mudou | T9 Comparar | Grafo + personagem | A aresta apaga e a vaga do 10 sai do quadro; sobram 20 e 14; a bandeirinha ROTA pula para a Vila | holofote no 14 |
+| 12 | E se fossem milhares de rios?… um por um | T5 Conceito | Grafo gigante | O grafo cresce até encher a tela; 1956, Edsger Dijkstra (desenho nosso, sem retrato real); uma onda de luz acha a rota sem acender todos os caminhos; **ALGORITMO** | pullback (1/2) · split text nos passos |
+| 13 | Rema, rema, rema!… Missão cumprida! | T14 Vitória (ecoa a 1) | Personagem feliz | Remadas no ritmo da fala; Vila, Praia; relógio 14, sobra 1; a areia cheia de tartaruguinhas; o Caio cochicha para uma delas; confete de folhas | motion blur na canoa · parallax · pullback (2/2) |
+| 14 | Onde eu uso isso?… combustível | T15 Onde eu uso | Adesivos do dia a dia | 4 adesivos: mapa com rua bloqueada refazendo a rota; aplicativo de transporte; entregador; ônibus escolar | wipe na entrada |
+| 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 2”; Duda e Caio batem os remos; despedida do mundo: a última tartaruguinha entra no rio levando a bandeirinha ✓ | — |
+
+**Contagem dos efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** aproximar (1, 8), seguir a canoa (6, 7, 8, 13), voar sobre a mata (10), afastar (12, 13). **Plano assinatura:** a câmera sobe do bico da canoa até o alto, e os rios viram o grafo (3).
+**Personagem em cena:** 0 (pequeno), 1, 2, 3 (Duda), 4 (Duda), 6 (na canoa), 7 (na canoa), 8, 10, 11, 13, 15 (12 de 16).
+**Termos e onde são explicados:** grafo, vértice, aresta e peso (3) · caminho e rota (4) · soma dos pesos (5) · caminho mais curto (9) · igarapé e interditada (10) · algoritmo (12) · aplicativo de mapa (14).
+**Teste da metáfora:** o rio direto demora por ser **comprido e cheio de curvas**, não por causa da correnteza (com correnteza, a ida e a volta teriam pesos diferentes, e isso ensinaria errado). Nenhuma placa pode falar em correnteza. O desenho da aresta Trapiche–Praia deve ser visivelmente mais longo e curvo.
+**Diferente dos outros vídeos de grafo:** no 7º M7, um carrinho soma ruas da cidade; no 9º M1, há uma corrida pelo bairro; no 9º M8, um corredor em reforma na planta-metrô. Aqui há um prazo (o sol), uma tentativa que deu errado de verdade e a rota que muda na hora da partida.
+
+**Dúvidas (para o professor):**
+1. A cena mostra filhotes de tartaruga entrando no rio ao pôr do sol. Na natureza, muitos saem do ninho à noite; em projetos de proteção, a soltura costuma ser de dia ou no fim da tarde. A voz não explica isso. Se quiser, troco “a última turma de tartaruguinhas” por “a última soltura de tartaruguinhas”.
+2. Dijkstra criou o algoritmo em 1956 e só o publicou em 1959. A voz diz “criou”, como a apostila; está certo, e não mudei nada.

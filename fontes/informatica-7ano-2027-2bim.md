@@ -69,7 +69,7 @@ O computador **não enxerga** um mapa, uma turma ou uma rede como nós. Ele guar
 | Escola – Mercado | 12 |
 
 Nesse grafo há **3 vértices** (Escola, Praça e Mercado) e **3 arestas**. A Praça liga-se à Escola e ao Mercado: o **grau** dela é **2**.
-**Onde nasceu a ideia:** em 1736, o matemático Leonhard Euler resolveu o problema das **7 pontes** da cidade de Königsberg. A cidade tinha **4 pedaços de terra** (as duas margens do rio e duas ilhas) ligados por 7 pontes. Euler percebeu que só importava **o que estava ligado a quê** e provou que **não dava** para passear atravessando cada ponte uma vez só. Esse estudo é considerado o começo dos grafos: hoje desenhamos o problema com cada pedaço de terra como um ponto e cada ponte como uma linha.
+**Onde nasceu a ideia:** em 1736, o matemático Leonhard Euler resolveu o problema das **7 pontes** da cidade de Königsberg. A cidade tinha **4 pedaços de terra** (as duas margens do rio e duas ilhas) ligados por 7 pontes. Euler percebeu que só importava **o que estava ligado a quê** e provou que **não dava** para fazer um passeio por **todas as pontes**, passando em cada uma **uma vez só**. Esse estudo é considerado o começo dos grafos: hoje desenhamos o problema com cada pedaço de terra como um ponto e cada ponte como uma linha.
 ### 📖 O que significa?
 - **Grafo**: desenho (ou modelo) feito de pontos ligados por linhas, que mostra **o que está ligado a quê**. Onde se vê: mapas, redes de amigos, rotas de ônibus, a rede de computadores.
 - **Vértice** (também chamado de **nó**): cada ponto do grafo; pode ser um lugar, uma pessoa ou um computador.

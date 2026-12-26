@@ -1,0 +1,31 @@
+Grafos de amizades: o Festival das Fitas!
+
+No Festival das Fitas da escola, cada amizade vira uma fita, amarrada no pulso dos dois amigos. Aí, a Caixa das Sugestões cuspiu uma fichinha para a Duda: talvez você conheça a Marina. Marina? A Duda nunca falou com ela! Como a caixa escolheu esse nome?
+
+O Caio palpitou: é sorteio! Apertou o botão de novo: Marina. Outra vez: Marina. Então a caixa lê pensamento! A Duda riu: a resposta deve estar nas fitas. Vamos olhar de cima?
+
+Do alto da arquibancada, a festa virou um desenho de pontos ligados por linhas: um grafo! Cada pessoa é um ponto, o vértice. E cada amizade é uma linha, a aresta. Aqui, cada aresta é uma fita.
+
+Em alguns grafos, a aresta tem um número, o peso, como os minutos de uma rua. Neste, não. Fita comprida ou curta, tanto faz. Só importa quem está ligado a quem.
+
+Agora, conte as fitas da Duda: Iara, Beto e Caio. São três. Esse número de amizades é o grau da pessoa. A Duda tem grau três. O Beto só tem uma fita: grau um. Quem tem o maior grau tem mais conexões: aqui, a Duda!
+
+E o Caio? Grau dois. Uma fita vai até a Duda. E a outra… até a Marina! Ele arregalou os olhos: é a Nina, do futebol? Só sabia o apelido! A resposta estava no pulso dele.
+
+O Caio é um amigo em comum: uma pessoa ligada a duas outras ao mesmo tempo. A Duda e a Marina não são amigas, mas as duas são amigas dele.
+
+Qual é a distância entre as duas? Num grafo sem peso, ela não é em metros: é o número de arestas do caminho mais curto. Da Duda até o Caio, um passo. Do Caio até a Marina, outro. Dois passos!
+
+Mistério resolvido! A caixa não lê pensamento: ela lê o grafo. Procura os amigos dos seus amigos que ainda não são seus amigos. Isso é uma sugestão de amizade.
+
+As redes sociais fazem igual. Rede social é um grande grafo: pessoas ligadas por amizades, ou por quem segue quem. E atenção: a maioria das redes sociais só permite criar conta a partir dos treze anos.
+
+Plim! Fichinha para o Caio: talvez você conheça o Raio Supremo. Era alguém de capa, chapéu no rosto e uma fita só, amarrada na Marina. O Caio já esticou o braço: é amigo da minha amiga, então é de confiança!
+
+Mas a Marina gritou: espera! Eu nem sei quem é! Só amarrei porque a caixa sugeriu. Sugestão não quer dizer que a pessoa é de confiança, nem com amigo em comum. A regra é: só aceitar quem eu conheço de verdade.
+
+E a Duda? Primeiro, o Caio apresentou as duas. Elas conversaram, jogaram bola e riram a tarde inteira. Agora, sim, se conhecem de verdade! Fita nova: a distância caiu de dois para um, e o grau da Duda subiu para quatro. Missão cumprida!
+
+Onde eu uso isso? Nas redes sociais, quando aparecem as pessoas que você talvez conheça. No grupo da turma, no aplicativo de mensagens: todos ligados ao mesmo grupo. E, na pesquisa de saúde, os cientistas usam grafos de contatos para entender como uma gripe passa de pessoa para pessoa.
+
+Agora é com vocês: abram a Missão 3 no portal e montem o grafo da turma!

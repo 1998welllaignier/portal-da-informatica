@@ -80,7 +80,7 @@ for (const [aid, a] of Object.entries(A)) {
 }
 // tipos definidos duas vezes
 const defs = {};
-for (const f of fs.readdirSync(path.join(RAIZ, "js"))) {
+for (const f of fs.readdirSync(path.join(RAIZ, "js"))) { if (!f.endsWith(".js")) continue; // js/ ganhou uma subpasta
   const s = fs.readFileSync(path.join(RAIZ, "js", f), "utf8");
   for (const mm of s.matchAll(/^\s*T\.([a-z_]+) = \{/gm)) (defs[mm[1]] = defs[mm[1]] || []).push(f);
 }
