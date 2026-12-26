@@ -20,3 +20,7 @@ https://claude.ai/artifact/14dvwy3PCdsNR1qWfvHPvA (lista de missões, tela da mi
 
 Aprovado, o plano é virar `css/visual.css` ligado no `index.html`, em etapas (lista e missão primeiro, sala de espera depois),
 com um controle no painel para desligar, e a regressão completa a cada etapa.
+
+
+## Telas que faltavam (26/12/2026, desenho enviado ao professor; NÃO construir sem o sim dele)
+`proposta-telas-restantes.css` e `.js`: maquete injetada por cima das telas reais (boletim, estudo em casa, trilhas, explorador, espera do projetor e prova no celular), com dados de exemplo escritos à mão. História e modo apresentação ficam como estão. Ao construir: textos e números vêm dos dados de verdade; o apelido do Explorador continua; na prova, só o celular muda.

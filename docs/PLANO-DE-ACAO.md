@@ -43,6 +43,7 @@ Voz: 72 min gerados custaram US$ 2,32 (`vozes/custos.csv`); 123 vídeos de ~3,5 
 13. 🔒 **Publicar a regra nova do Firebase** (26/12/2026, uns 5 min): `docs/PUBLICAR-REGRAS-FIREBASE.md`. Depois dela, o 💻 tira as marcas por aluno de `config/`.
 14. 🎒 **5º ano nos Agregados em 2027?** Se sim, o 💻 deixa a apostila dele sempre à vista e testa o Boletim.
 15. 🔍 **Varredura total (26/12):** folhas 1 a 4 aprovadas e feitas. Falta conversar sobre conteúdo (questões novas das provas de 2027: perto de abril, decisão dele em 26/12) e o que tirar.
+16. ✨ **Visual novo nas telas que faltavam (26/12):** folhas 5 (boletim e estudo em casa), 6 (espera do projetor e Explorador) e 7 (Trilhas e prova no celular) enviadas; esperam o sim dele.
 8. 🔒 Contas: ativar a verificação em duas etapas da conta Google do portal; configurar junto o alerta de uso do Firebase.
 
 ### 🛠️ Fila do portal (o Claude faz nesta ordem; cada item nasce com controle no painel e passa pela regressão completa)
