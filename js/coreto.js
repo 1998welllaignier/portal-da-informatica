@@ -23,6 +23,7 @@
      Cada pergunta: todos respondem em segredo; quando todos responderem (ou o tempo acabar), aparece a certa, quantos marcaram cada uma e a explicação.
      Acertou = +1 ⭐ no placar do quiz. Sem bônus de rapidez: a internet da escola leva 1 ou 2 s, e isso não pode decidir o jogo. */
   const LETRAS = ["A", "B", "C", "D"], VER = 6500;
+  const daVez = (m, s) => { const z = ((s || {}).qz || [])[m.i]; if (z) return z; const q = ((P.mesasCoop || {}).QUIZ || [])[(m.qs || [])[m.i]] || ["?", ["?", "?", "?", "?"], ""]; return { p: q[0], o: q[1], e: q[2] }; };
   const QT_N = { curto: 5, normal: 8, longo: 10 };
   const quizt = {
     mesa: { id: "quizt", nome: "Quiz da turma", da: "do Quiz da turma", no: "no Quiz da turma", ic: "🧠", icTx: "🧠", dur: "⚡ 3 a 5 min", min: 2, max: 40, turma: true,
@@ -32,10 +33,11 @@
         ["🏆", "No fim, vence quem tiver mais ⭐. Responder rápido não dá ponto a mais: vale <b>pensar com calma</b>!"]] },
     simultaneo: true,
     sabia: "Todas as telas receberam a mesma pergunta ao mesmo tempo, mas a resposta certa ficou guardada só no <b>computador do professor</b>, que fez o papel de <b>servidor</b>. É assim que os jogos de perguntas on-line evitam que alguém “cole” espiando o código da página!",
-    novo(m, s, agora, cfg) { const B = (P.mesasCoop || {}).QUIZ || [], n = Math.min(QT_N[(cfg || {}).crQuiz] || 8, B.length);
-      m.qs = embaralhar(B.map((_, i) => i)).slice(0, n); m.n = n; m.i = -1; m.pl = {}; m.js.forEach(id => { m.pl[id] = 0; }); m.vez = null; m.v = 0; s.certa = []; s.esc = {};
+    novo(m, s, agora, cfg) { const n = QT_N[(cfg || {}).crQuiz] || 8;
+      s.qz = P.mesasCoop.perguntas(n); m.n = s.qz.length;   // ❓ 26/12/2026: o assunto da turma (js/quiz-turma.js); ficam só no computador do professor
+      m.i = -1; m.pl = {}; m.js.forEach(id => { m.pl[id] = 0; }); m.vez = null; m.v = 0; s.certa = []; s.esc = {};
       m.pz = ((cfg || {}).crTempo || 20) * 1000 + 3000; quizt.proxima(m, s); },   // a 1ª pergunta tem 3 s a mais (a turma está chegando na tela)
-    proxima(m, s) { m.i++; const q = ((P.mesasCoop || {}).QUIZ || [])[m.qs[m.i]] || ["?", ["?", "?", "?", "?"], ""], ord = embaralhar([0, 1, 2, 3]);
+    proxima(m, s) { m.i++; const z = daVez(m, s), q = [z.p, z.o, z.e], ord = embaralhar([0, 1, 2, 3]);
       m.q = { t: q[0], ops: ord.map(k => q[1][k]) }; s.certa[m.i] = ord.indexOf(0); s.esc = {}; m.resp = {}; m.nresp = 0; m.fase = "perg"; m.cert = -1; m.dist = [0, 0, 0, 0]; m.acert = []; m.expl = ""; m.v++; },
     jogar(m, de, mv, s, cfg) { if (m.fase !== "perg" || !/^a[0-3]$/.test(mv) || !ativos(m).includes(de) || (s.esc || {})[de] != null) return null;
       s.esc = s.esc || {}; s.esc[de] = +mv[1]; m.resp[de] = 1; m.nresp = Object.keys(m.resp).length; m.v++;
@@ -44,7 +46,7 @@
     ver(m, s) { const certa = (s.certa || [])[m.i]; m.fase = "ver"; m.cert = certa == null ? -1 : certa; m.dist = [0, 0, 0, 0];
       Object.values(s.esc || {}).forEach(k => { m.dist[k]++; }); m.acert = ativos(m).filter(id => (s.esc || {})[id] === certa);
       m.acert.forEach(id => { m.pl[id] = (m.pl[id] || 0) + 1; }); m.minha = {}; Object.keys(s.esc || {}).forEach(id => { m.minha[id] = s.esc[id]; });
-      m.expl = (((P.mesasCoop || {}).QUIZ || [])[m.qs[m.i]] || [])[2] || ""; m.v++; return { vez: null, prazoMs: VER }; },
+      m.expl = daVez(m, s).e; m.v++; return { vez: null, prazoMs: VER }; },
     tempo(m, s, cfg) { if (m.fase === "perg") return quizt.ver(m, s);
       if (m.i + 1 >= m.n) { const l = ativos(m), mx = Math.max(0, ...l.map(id => m.pl[id] || 0)); return { fim: l.filter(id => (m.pl[id] || 0) === mx), mot: "placar" }; }
       quizt.proxima(m, s); m.minha = {}; return { vez: null, prazoMs: ((cfg || {}).crTempo || 20) * 1000 }; },
@@ -501,7 +503,7 @@
     titulos: [["💪", "O REI VÍRUS ESCAPOU… MAS VOCÊS LUTARAM ATÉ O FIM!"], ["👍", "VOCÊS DEIXARAM O REI VÍRUS FRACO!"], ["🏆", "REI VÍRUS DERROTADO! MISSÃO CUMPRIDA, TURMA!"]],
     sabia: "Nos jogos, a <b>barra de vida</b> do chefão é só um número guardado na memória do computador. Cada golpe é uma <b>subtração</b>, e a barra é desenhada de novo na tela, do tamanho do número que sobrou.",
     novo(m, s, agora, cfg) { const c = cfg || {}; quizt.novo(m, s, agora, Object.assign({}, c, { crQuiz: c.crChefe || "normal" }));
-      const B = (P.mesasCoop || {}).QUIZ || []; m.n = Math.min(CH_N[c.crChefe] || 8, B.length); m.qs = embaralhar(B.map((_, i) => i)).slice(0, m.n); m.i = -1; quizt.proxima(m, s); m.vmax = Math.max(4, Math.ceil(m.js.length * m.n * (CH_F[c.crChefeF] || .6))); m.vida = m.vmax; m.cor = CH_COR; m.golpe = 0; m.ataque = false; m.ultI = -1; },
+      s.qz = P.mesasCoop.perguntas(CH_N[c.crChefe] || 8); m.n = s.qz.length; m.i = -1; quizt.proxima(m, s); m.vmax = Math.max(4, Math.ceil(m.js.length * m.n * (CH_F[c.crChefeF] || .6))); m.vida = m.vmax; m.cor = CH_COR; m.golpe = 0; m.ataque = false; m.ultI = -1; },
     efeito(m) { if (m.fase !== "ver" || m.ultI === m.i) return; m.ultI = m.i; const tot = ativos(m).length; m.golpe = m.acert.length; m.vida = Math.max(0, m.vida - m.golpe);
       m.ataque = m.vida > 0 && m.golpe * 2 < tot; if (m.ataque) m.cor = Math.max(0, m.cor - 1); },
     nivel: m => m.vida <= 0 ? 2 : m.vida * 2 <= m.vmax ? 1 : 0,

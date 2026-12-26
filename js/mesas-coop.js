@@ -140,6 +140,10 @@
   ];
   const QUIZ_NIV = { facil: { N: 5, mais: 15 }, normal: { N: 6, mais: 10 }, dificil: { N: 8, mais: 5 } };
   const qNiv = c => QUIZ_NIV[(c || {}).coopQuiz] || QUIZ_NIV.normal;
+  /* ❓ 26/12/2026: as perguntas vêm prontas do painel (js/quiz-turma.js: o assunto da turma) e a pergunta da vez viaja na partida (m.q).
+     Sem o arquivo, ou numa partida que já estava aberta, valem as 30 gerais. O Firebase não aceita lista dentro de lista: por isso { p, o, e }. */
+  const perguntas = n => P.quizTurma && P.quizTurma.sortear ? P.quizTurma.sortear(n, P.quizDe) : embaralhar(QUIZ).slice(0, n).map(q => ({ p: q[0], o: q[1], e: q[2] }));
+  const daVez = m => m.q ? [m.q.p, m.q.o, m.q.e] : QUIZ[(m.qs || [])[m.i]] || ["?", ["?", "?", "?", "?"], ""];
   const VER_QUIZ = 7000, LETRAS = ["A", "B", "C", "D"];
   const quiz = {
     coop: true, segredo: true, meta: "pelo menos 3 de cada 4 estrelas",
@@ -149,7 +153,7 @@
         ["🎯🤝", "Leia com calma: o time cumpre a missão com <b>3 de cada 4 estrelas</b>. Errou? Leia a explicação: a pergunta pode voltar outro dia!"]],
       tutTempo: "⏱️ Cada pergunta tem um tempo. Quem não responder a tempo não ganha a estrela daquela pergunta." },
     sabia: "O <b>ENIAC</b>, um dos primeiros computadores eletrônicos, ficou pronto em 1946 e pesava cerca de <b>27 toneladas</b>: ocupava uma sala inteira. Hoje, um celular faz muito mais contas por segundo do que ele.",
-    novo(m, s, agora, cfg) { const n = qNiv(cfg); m.N = n.N; m.qs = embaralhar(QUIZ.map((_, i) => i)).slice(0, n.N); m.ords = m.qs.map(() => embaralhar([0, 1, 2, 3]).join("")); m.i = 0; m.fase = "resp"; m.feito = {}; m.est = 0; m.hist = []; m.ult = null; m.vez = null;
+    novo(m, s, agora, cfg) { const n = qNiv(cfg); m.N = n.N; s.qz = perguntas(n.N); m.q = s.qz[0]; m.ords = s.qz.map(() => embaralhar([0, 1, 2, 3]).join("")); m.i = 0; m.fase = "resp"; m.feito = {}; m.est = 0; m.hist = []; m.ult = null; m.vez = null;
       m.prazo = agora + (((cfg || {}).tempo || 20) + n.mais) * 1000; s.r = {}; },
     revela(m, s, agora) { const ord = m.ords[m.i], r = s.r || {}, certa = ord.indexOf("0"), ok = id => r[id] != null && r[id] === certa ? 1 : 0, st = ok(m.a) + ok(m.b);
       m.ult = { i: m.i, ra: r[m.a] != null ? r[m.a] : -1, rb: r[m.b] != null ? r[m.b] : -1, certa, st }; m.est += st; m.hist = m.hist.concat(st); m.fase = "ver"; m.vez = null; s.r = {}; return agora + VER_QUIZ; },
@@ -159,7 +163,7 @@
       return { vez: null, prazo: quiz.revela(m, s, agora) }; },
     tempo(m, s, agora, cfg) {
       if (m.fase === "ver") { if (m.i + 1 >= m.N) return { fim: null, mot: "fim", nivel: nivelDe(m.est, m.N * 2, .75) };
-        m.i++; m.fase = "resp"; m.feito = {}; m.ult = null; return { vez: null, prazo: agora + (((cfg || {}).tempo || 20) + qNiv(cfg).mais) * 1000 }; }
+        m.i++; if (s.qz && s.qz[m.i]) m.q = s.qz[m.i]; m.fase = "resp"; m.feito = {}; m.ult = null; return { vez: null, prazo: agora + (((cfg || {}).tempo || 20) + qNiv(cfg).mais) * 1000 }; }
       const faltou = [m.a, m.b].filter(id => !m.feito[id]); return { vez: null, prazo: quiz.revela(m, s, agora), perdem: faltou }; },
     resumo: m => `fizeram ${m.est} de ${m.N * 2} estrelas no Quiz da dupla`,
     sub: m => `O time fez <b>${m.est} de ${m.N * 2}</b> estrelas ⭐ (a missão pedia ${Math.ceil(m.N * 2 * .75)}).`,
@@ -169,7 +173,7 @@
     faixa: () => "Responda",
     faixaToda: (m, eu, nO) => m.fase === "ver" ? "💡 <b>Leiam a explicação.</b> A próxima pergunta já vem" : m.feito[eu] ? `✅ Resposta enviada. Esperando <b>${nO}</b> responder…` : `❓ <b>RESPONDA!</b> Pergunta ${m.i + 1} de ${m.N}`,
     minha: (m, eu) => m.fase === "resp" && !m.feito[eu],
-    tela(m, u) { const q = QUIZ[m.qs[m.i]], ord = m.ords[m.i].split("").map(Number), ver = m.fase === "ver" && m.ult, eu = u.eu, ra = ver ? (eu === m.a ? m.ult.ra : m.ult.rb) : -1, ro = ver ? (eu === m.a ? m.ult.rb : m.ult.ra) : -1;
+    tela(m, u) { const q = daVez(m), ord = m.ords[m.i].split("").map(Number), ver = m.fase === "ver" && m.ult, eu = u.eu, ra = ver ? (eu === m.a ? m.ult.ra : m.ult.rb) : -1, ro = ver ? (eu === m.a ? m.ult.rb : m.ult.ra) : -1;
       if (!ver && m.feito[eu] == null) u.mem.marcou = null;
       const alt = (k, j) => { const cls = ver ? (j === m.ult.certa ? " certa" : j === ra || j === ro ? " errada" : "") : u.mem.marcou === j ? " marcada" : "";
         const marcas = ver ? `${j === ra ? `<i class="qd-eu">você</i>` : ""}${j === ro ? `<i class="qd-ele">${u.esc(u.nOutro)}</i>` : ""}` : "";
@@ -321,5 +325,5 @@
 
   P.mesasJogos = P.mesasJogos || {};
   Object.assign(P.mesasJogos, { cifra, quizdupla: quiz, revez, pixel });
-  P.mesasCoop = { cesar, PALAVRAS, QUIZ, FRASES, MODELOS, igual, contaPx, alvoDe, CIFRA_NIV, QUIZ_NIV, REV_NIV, PIX_NIV };
+  P.mesasCoop = { cesar, PALAVRAS, QUIZ, perguntas, FRASES, MODELOS, igual, contaPx, alvoDe, CIFRA_NIV, QUIZ_NIV, REV_NIV, PIX_NIV };
 })();

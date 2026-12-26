@@ -928,7 +928,7 @@
       "<b>👋 Aluno de fora: qual botão usar?</b> Veio <b>só hoje</b>: 🎟️ Chegou aluno de outra turma (é o do dia a dia). Vem <b>toda semana</b> na aula de outra turma: ficha do aluno › 🏫 frequenta a aula de outra turma. <b>Não é de nenhuma turma</b>: 🎒 Agregados. <b>Duas turmas no mesmo horário</b>: inicie uma de cada vez, trocando a turma na janela do ▶️ Iniciar.",
       "<b>⏰ Relógio do computador</b>: se a hora do Windows estiver errada, o portal corrige sozinho a contagem de quem está dentro e avisa no 📊 Status, para você acertar. O aviso se desliga no ⚙️ do quadro.",
       "<b>🧩 Apoios</b>: o que fazer com cada aluno atípico da turma. Só você vê.",
-      "<b>🔔 Avisos em dois grupos</b> (04/12/2026): <b>📣 Avisos para os alunos</b> = o que os alunos veem (📢 faixa da semana na gaveta da 🚦 Sala de espera + 📣 avisos de uma vez, pelo botão da mesma gaveta ou em 🏫 Turmas); <b>🔔 Para mim hoje</b> = o que só você vê (🟧 recados da turma e o atalho para 🔔 datas, feriados e prazos), num quadro só no alto da aba Aula.",
+      "<b>🔔 Avisos em dois grupos</b> (04/12/2026): <b>📣 Avisos para os alunos</b> = o que os alunos veem (📢 faixa da semana na gaveta da 🚦 Sala de espera + 📣 avisos de uma vez, pelo botão da mesma gaveta ou em 🏫 Turmas); <b>🔔 Para mim hoje</b> = o que só você vê (🟧 recados da turma, ⏰ Meus prazos (no 🔔: escreva o que não pode esquecer e o dia) e o atalho para 🔔 datas, feriados e prazos), num quadro só no alto da aba Aula.",
       "<b>📢 Aviso da semana</b> (gaveta 📣 Avisos para os alunos, no quadro 🚦 Sala de espera): uma faixa bem visível no lobby (tela dos alunos e projetor) até você tocar o vídeo do aviso. Ligado, o 🎬 Começar pelo vídeo passa primeiro o aviso e, quando ele acaba, o vídeo da aula começa sozinho (na Aula ao vivo também há 📢 Tocar só o aviso). Na gaveta: ligar/desligar, vídeo antes sim/não, até que dia vale, os textos (geral e do 9º) e os códigos dos vídeos. Depois do dia escolhido, some sozinho.",
       "<b>🗄️ Controles da sala de espera em gavetas</b> (no quadro 🚦 Sala de espera): cada gaveta tem um nome que diz o que tem dentro e abre ao tocar no título: 🎉 Interações (pausa tudo o que aparece na tela dos colegas), 🎮 Lobby vivo (meta, comemorar, pontos, tempo do desafio e 🛡️ anti-bagunça), 👤 Jogos de sozinho, 🎮 Servidor da turma e 📡 Salas jogando agora. A gaveta que você abriu continua aberta. ⭐ marca o padrão.",
       "<b>🎮 Servidor da turma</b> (jogos com os colegas; antes se chamava Praça das Mesas): o aluno toca em 🎮 Servidor da turma na sala de espera (ou, depois do Básico, na 🎮 Sala de jogos). No 👥 <b>Duo</b> (em dupla) ele escolhe uma sala: ⭕ Jogo da velha, 🔴 Lig 4, ✊ Pedra, papel e tesoura, 🃏 Jogo da memória (a peça e o que ela faz), 👑 Damas (regras brasileiras) ou 🚢 Batalha naval (coordenadas como na planilha); e, nas salas 🤝 de fazer <b>juntos</b> (os dois jogam do mesmo lado e ganham os mesmos pontos), 🔐 Mensagem secreta (cifra de César: um cifra, o outro decifra), ❓ Quiz da dupla, 🏃 Revezamento do teclado (uma palavra cada um) ou 🎨 Pixel art em dupla (cada um pinta uma metade do desenho). Chama um colega livre ou entra e espera. No 🛡️ <b>Squad</b> (2 a 4 colegas) ficam o <b>Dominó</b> e o <b>Ludo</b>: quem quer jogar entra na sala, e a partida começa quando a sala enche, quando alguém toca em ▶️ Começar ou sozinha depois de um tempo; no dominó, a mão de cada um chega embaralhada (cifrada) e só a tela dele abre; no ludo, o dado é sorteado por este painel e a partida tem hora para acabar (vence quem andou mais). No 🎉 <b>Evento</b> (a turma toda) ficam o 🧠 <b>Quiz da turma</b> (todos respondem a mesma pergunta ao mesmo tempo; vence quem acerta mais) a 🤖 <b>Forca do robô</b> (todos votam numa letra, vale a mais votada; a turma joga do mesmo lado para salvar o robô) e o 🛑 <b>Stop</b> (letra sorteada, cada um escreve uma palavra por categoria; na conferência a turma anula o que não vale com 👎; palavrão vira 🙊 e vale 0), o ✏️ <b>Desenhe e adivinhe</b> (um colega monta a palavra só com figurinhas e a turma toca na palavra certa entre 6; +1 para quem acerta e até +2 para o desenhista) e o ✊ <b>Torneio de pedra, papel e tesoura</b> (chave de eliminação sorteada, todas as partidas da rodada ao mesmo tempo, a chave aparece no projetor; o campeão ganha os pontos de vitória), o 👾 <b>Chefão da turma</b> (a turma toda contra o Rei Vírus: cada acerto é um golpe; com menos da metade acertando, ele ataca e a turma perde um ❤️) e o 🖼️ <b>Mural de pixels</b> (a turma copia junto um desenho nosso em pixel art, cada um com o seu pedaço; quem termina ajuda os colegas). No 👥 Duo, o 🎁 <b>Parceiro surpresa</b> sorteia um colega com quem o aluno ainda não jogou hoje e um jogo de fazer juntos (+1 ⭐ extra para cada um, jogando até o fim). A ⚔️ <b>Copa das turmas</b> (média de pontos por aluno presente, entre as turmas da mesma série) aparece no lobby e no projetor do servidor; liga e desliga em 🎛️ Ajustes da aula. Nos jogos do 🎉 evento, quando 2 entram na sala, começa a contagem e quem entrar até o fim joga; o projetor do servidor mostra a sala aberta e o jogo em tela grande. Na gaveta 🎮 Servidor da turma você escolhe: ligada ou desligada, quem pode jogar (sala de espera, quem terminou o Básico ou os dois), quais salas abrem, o tempo de cada vez (passou o tempo, perde a vez; perdendo várias seguidas, sai da sala), os pontos (venceu · empate · jogou até o fim), a regra da mesma dupla (depois de algumas partidas juntos, metade dos pontos), o 🛡️ anti-bagunça (mais calmo, normal ou mais solto), melhor de 3 ou de 5, o nível de cada jogo de fazer juntos (fácil, normal ⭐ ou difícil), o dominó com ou sem compra do monte, o ludo (peões de cada um, o número que tira da casinha e o tempo da partida), quando o squad começa sozinho, o evento (contagem da sala, quantas perguntas e o tempo de cada uma, quantas palavras na forca e o tempo da votação, e as rodadas, o tempo de escrever e o da conferência do Stop), as vitórias no projetor, o tutorial e o 🤖 guia do tutorial (o Byte mostra um passo por vez ⭐, todos os passos de uma vez ou fica de fora). Em 📡 Salas jogando agora: ver quem joga, ⏹ encerrar uma ou todas (+ pontos de participação) e 📽️ abrir o servidor no projetor. Na 🏁 largada, as salas abertas na sala de espera acabam sozinhas. O servidor só funciona com este painel aberto nesta aba."]],
@@ -1774,7 +1774,7 @@
     dlg.querySelector("#pv-t").onchange = e => { tid = e.target.value; carregarT(); };
     dlg.querySelector("#pv-placar").onclick = () => window.open("#/painel/placar/" + tid, "_blank");
     dlg.querySelector("#pv-fim").onclick = async () => { if (!estado || !await P.confirmar("Finalizar a aula agora? As tarefas fecham e o pódio aparece no placar e na tela dos alunos.")) return;
-      try { await finalizarAula(estado.t, estado.alunos, estado.prog, estado.mid); toast("🏁 Aula finalizada! O pódio está no placar."); finalizarJuntas(estado.t).catch(() => {}); } catch (err) { toast("Não foi possível finalizar: " + (err.message || err)); } };
+      try { await finalizarAula(estado.t, estado.alunos, estado.prog, estado.mid); oferecerRelatorio(estado.t, dlg); finalizarJuntas(estado.t).catch(() => {}); } catch (err) { toast("Não foi possível finalizar: " + (err.message || err)); } };
     iv = setInterval(() => { pinta(); if (estado) botaoFinalizar(dlg.querySelector("#pv-fim"), estado.t.id); }, 30000);
     try { await carregarT(); } catch (err) { dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Erro: ${esc(err.message || err)}</p>`; }
   }
@@ -1834,6 +1834,13 @@
     }
     toast("🏁 Finalizada também: " + outras.map(nomeTurma).join(" e ") + ".");
   }
+  /* 📄 26/12/2026 (lista curta aprovada): depois de 🏁 Finalizar, uma faixa com o botão do relatório. Nada abre sozinho: o relatório mostra nomes de quem faltou
+     e o projetor pode estar repetindo a tela. */
+  function oferecerRelatorio(t, dlg) {   // dlg: com o 🔴 Ao vivo aberto, a faixa fica dentro dele (senão fica escondida atrás)
+    const v = document.getElementById("pp-fim-rel"); if (v) v.remove();
+    const b = h(`<div class="net-voltou pp-fim-rel" id="pp-fim-rel" role="status"><span>🏁 <b>Aula finalizada: ${esc(nomeTurma(t.id))}.</b> O pódio está no 🏆 Placar.</span><span class="row-btns"><a class="btn btn-ok" href="#/painel/diario/${t.id}/aula">📄 Ver o relatório desta aula</a><button type="button" class="btn btn-sec">Fechar</button></span></div>`);
+    (dlg || document.body).appendChild(b); const tira = () => b.remove(); b.querySelector("button").onclick = tira; b.querySelector("a").addEventListener("click", () => { tira(); if (dlg) dlg.close(); }); setTimeout(tira, 10 * 60000);
+  }
   // 🏁 finalizar à força pelo cabeçalho do painel (turma do horário; dá para trocar)
   async function finalizarAgora() {
     if (document.querySelector(".pp-fim-dlg")) return;
@@ -1852,7 +1859,7 @@
       try { const [hj, PT] = await Promise.all([missaoDeHoje(t), participantes(t)]);
         const prog = await lerProg(PT.turmasProg); await carregarAids(prog);
         await finalizarAula(t, PT.alunos, prog, hj.fixo ? hj.mid : missaoDaTurmaHoje(prog, hj.mid));
-        dlg.close(); toast("🏁 Aula finalizada! Abra o 🏆 Placar para ver o pódio."); finalizarJuntas(t).catch(() => {});
+        dlg.close(); oferecerRelatorio(t); finalizarJuntas(t).catch(() => {});
       } catch (err) { const e = dlg.querySelector("#ff-e"); e.textContent = "Não foi possível finalizar: " + (err.message || err); e.hidden = false; b.disabled = false; b.textContent = "🏁 Sim, finalizar agora"; }
     };
   }
@@ -3484,6 +3491,13 @@
   }
   let familiaRelogio = null;
   function vigiarFamilias() { if (familiaRelogio) return; lembrarFamilias().catch(() => {}); familiaRelogio = setInterval(() => lembrarFamilias().catch(() => {}), 60000); }
+  // ▶️ tem aula iniciada agora? (a turma do horário ou a que está escolhida no painel)
+  async function emAula() {
+    try { const g = await config(); if (g.modoAula === false) return false; const h = N.hoje(), ts = turmasDeAula(), a = turmaAgora(ts);
+      const ids = [...new Set([a && a.id, ss.get("painel:turma")].filter(x => x && ts.some(t => t.id === x)))];
+      const D = await Promise.all(ids.map(id => db().collection("config").doc("hoje_" + id).get().then(x => x.exists ? x.data() : {}).catch(() => ({}))));
+      return D.some(d => d.iniciadaDia === h); } catch (e) { return false; }
+  }
   // 🏖️ 26/12/2026: o lembrete do SIGE só vem em semana que teve aula (férias, recesso e semana sem aula ficam de fora)
   function semanaComAula(sexta) { const R = P.calendario.rede(); return [4, 3, 2, 1, 0].some(n => { const d = P.calendario.mais(sexta, -n); return (!R.ini || d >= R.ini) && (!R.fimAulas || d <= R.fimAulas) && !(R.semAula || []).includes(d); }); }
   async function mostrarAvisos(op = {}) {
@@ -3504,6 +3518,10 @@
         : `<b>Cópia de segurança:</b> ${n == null ? "você ainda não fez nenhuma" : "a última foi " + quandoTxt(cp.ultimaEm)}. Faça em ⚙️ Configurar › 📅 Ano letivo › 💾 Cópia de segurança.` }); } } catch (e) { console.warn("cópia", e); }
     if (d0.getDay() === 5 && semanaComAula(hoje)) lista.push({ id: "sige-" + hoje, ic: "🏛️", txt: "<b>Sexta-feira: dia de registrar no SIGE</b> as aulas da semana, para não acumular. <a href=\"#/painel/sige\">🏛️ Abrir o SIGE da semana</a>, com os textos prontos." });
     PRAZOS.forEach(([de, ate, id, txt]) => { if (hoje >= de && hoje <= ate) lista.push({ id, ic: "⏰", txt }); });
+    // ⏰ Meus prazos (26/12/2026, lista curta aprovada): escritos por ele no próprio 🔔; guardados em prof/prazos
+    const refPz = db().collection("prof").doc("prazos"); let PZ = []; try { const sn = await refPz.get(); PZ = ((sn.exists && sn.data().lista) || []).filter(x => x && x.id && x.ate); } catch (e) {}
+    PZ.forEach(x => { if (hoje < (x.de || x.ate) || hoje > x.ate) return; const n = dif(x.ate);
+      lista.push({ id: "prazo-" + x.id + "-" + hoje, ic: "⏰", txt: `<b>${n === 0 ? "É hoje" : n === 1 ? "Até amanhã" : "Até " + dataBR(x.ate) + " (faltam " + n + " dias)"}:</b> ${esc(x.txt)}` }); });
     // recados das turmas que têm aula hoje
     try { await Promise.all(todasTurmas().filter(t => t.aula && t.aula.dia === d0.getDay()).map(async t => { const sn = await db().collection(DIARIO).doc(t.id).get();
       ((sn.exists && sn.data().lembretes) || []).forEach((l, i) => { if (!l.feito) lista.push({ id: "lemb-" + t.id + "-" + (l.criadoEm || i) + "-" + hoje, lemb: { t: t.id, k: l.criadoEm || i }, ic: "🟧", txt: `<b>${esc(nomeTurma(t.id))} (${t.aula.ini}):</b> ${esc(l.texto)}` }); }); })); } catch (e) {}
@@ -3515,14 +3533,31 @@
     const naoLidos = lista.filter(a => !lidos[chave(a.id)]);
     contarSino(naoLidos.length);
     const mostrar = op.manual ? naoLidos.concat(lista.filter(a => lidos[chave(a.id)]).map(a => ({ ...a, jaLido: true }))) : naoLidos;
-    if (!mostrar.length) { if (op.manual) toast("🔔 Nenhum aviso para hoje."); return; }
+    if (!mostrar.length && !op.manual) return;
     if (op.contar) return;
     return new Promise(fim => {
       const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-avisos"><form method="dialog"><h2>🔔 Avisos de hoje · ${dataBR(hoje)}</h2>
-        <ul class="pp-av-lista">${mostrar.map((a, i) => `<li data-i="${i}"${a.jaLido ? ' class="lido"' : ""}><span class="pp-av-ic">${a.ic}</span><span class="pp-av-txt">${a.txt}</span>${a.jaLido ? '<span class="pp-av-ok">✔ lido</span>' : `<button type="button" class="btn btn-sec btn-peq" data-lido="${i}" title="Não mostrar mais este aviso">✔ Já li</button>`}</li>`).join("")}</ul>
-        <div class="row-btns"><button type="button" class="btn" id="av-todos">✔ OK, já li tudo</button><button class="btn btn-sec" value="x">⏰ Ver depois</button></div>
-        <p class="ajuda">"Já li": o aviso não aparece mais sozinho (feriados e datas que estão chegando voltam no dia seguinte, com a contagem nova, até o dia). Recado de turma (🟧): o "Já li" vale para sempre e manda o recado para o 📜 Histórico do 📒 Diário. "Ver depois": aparece de novo da próxima vez que você entrar no painel. A qualquer momento, o 🔔 lá em cima abre estes avisos de novo.</p></form></dialog>`);
+        <ul class="pp-av-lista">${mostrar.map((a, i) => `<li data-i="${i}"${a.jaLido ? ' class="lido"' : ""}><span class="pp-av-ic">${a.ic}</span><span class="pp-av-txt">${a.txt}</span>${a.jaLido ? '<span class="pp-av-ok">✔ lido</span>' : `<button type="button" class="btn btn-sec btn-peq" data-lido="${i}" title="Não mostrar mais este aviso">✔ Já li</button>`}</li>`).join("") || `<li class="lido"><span class="pp-av-ic">🔔</span><span class="pp-av-txt">Nenhum aviso para hoje.</span></li>`}</ul>
+        ${op.manual ? `<details class="pp-pz"><summary>➕ <b>Meus prazos</b> <small id="pz-n"></small></summary><div id="pz-l"></div>
+          <div class="pp-pz-f"><label>O que não posso esquecer<input type="text" id="pz-t" maxlength="140" placeholder="ex.: entregar as notas do 1º bimestre"></label>
+          <label>Até que dia<input type="date" id="pz-a" min="${hoje}"></label><label>Avisar a partir de<input type="date" id="pz-d"></label><button type="button" class="btn" id="pz-ok">➕ Guardar</button></div>
+          <p class="erro" id="pz-e" hidden></p><p class="ajuda">Sem o segundo dia, o aviso começa 7 dias antes. Ele aparece aqui no 🔔 todo dia, até a data. Só o senhor vê.</p></details>` : ""}
+        <div class="row-btns"><button type="button" class="btn" id="av-todos"${naoLidos.length ? "" : " hidden"}>✔ OK, já li tudo</button><button class="btn btn-sec" value="x">⏰ Ver depois</button></div>
+        <p class="ajuda">"Já li": o aviso não aparece mais sozinho (feriados e datas que estão chegando voltam no dia seguinte, com a contagem nova, até o dia). Recado de turma (🟧): o "Já li" vale para sempre e manda o recado para o 📜 Histórico do 📒 Diário. "Ver depois": aparece de novo da próxima vez que você entrar no painel. A qualquer momento, o 🔔 lá em cima abre estes avisos de novo. Com a aula iniciada, esta janela não abre sozinha.</p></form></dialog>`);
       document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => { dlg.remove(); fim(); });
+      if (op.manual) {
+        const L = dlg.querySelector("#pz-l"), E = dlg.querySelector("#pz-e"), erro = m => { E.textContent = m; E.hidden = !m; };
+        const guardar = async nova => { await refPz.set({ lista: nova }); PZ = nova; pinta(); mostrarAvisos({ contar: true }).catch(() => {}); };
+        const pinta = () => { const v = PZ.filter(x => x.ate >= hoje).sort((a, b) => a.ate < b.ate ? -1 : 1); dlg.querySelector("#pz-n").textContent = v.length ? `(${v.length})` : "";
+          L.innerHTML = v.map(x => `<p class="pp-pz-i"><span><b>${dataBR(x.ate)}</b> · ${esc(x.txt)}<small>avisa a partir de ${dataBR(x.de || x.ate)}</small></span><button type="button" class="btn btn-sec btn-peq" data-pz="${esc(x.id)}">🗑️ Tirar</button></p>`).join("") || `<p class="ajuda">Nenhum prazo guardado.</p>`;
+          L.querySelectorAll("[data-pz]").forEach(b => b.onclick = async () => { b.disabled = true; try { await guardar(PZ.filter(x => x.id !== b.dataset.pz)); } catch (e) { erro("Não deu para tirar: " + (e.message || e)); b.disabled = false; } }); };
+        dlg.querySelector("#pz-ok").onclick = async e => { const c = q => dlg.querySelector(q), txt = c("#pz-t").value.trim(), ate = c("#pz-a").value; let de = c("#pz-d").value;
+          if (!txt) return erro("Escreva o que o senhor não pode esquecer."); if (!ate || ate < hoje) return erro("Escolha o dia do prazo (de hoje em diante)."); if (de && de > ate) return erro("O aviso precisa começar antes do prazo."); erro("");
+          if (!de) de = P.calendario.mais(ate, -7); const b = e.currentTarget; b.disabled = true;
+          try { await guardar(PZ.filter(x => x.ate >= P.calendario.mais(hoje, -30)).concat([{ id: Date.now().toString(36), txt, de, ate }])); c("#pz-t").value = c("#pz-a").value = c("#pz-d").value = ""; toast("⏰ Prazo guardado."); } catch (err) { erro("Não deu para guardar: " + (err.message || err)); } b.disabled = false; };
+        dlg.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("#pz-t, #pz-a, #pz-d")) { e.preventDefault(); dlg.querySelector("#pz-ok").click(); } });
+        pinta();
+      }
       const marcar = async idx => {
         try { await ref.set({ lidos: Object.fromEntries(idx.map(i => [chave(mostrar[i].id), Date.now()])) }, { merge: true }); idx.forEach(i => { lidos[chave(mostrar[i].id)] = 1; });
           /* 🟧 01/12/2026 (bug relatado pelo professor): o "Já li" de um recado de turma valia só para o dia (a chave leva a data) e o recado voltava no dia seguinte.
@@ -3532,7 +3567,7 @@
             const nova = ls.map((l, j) => ks.includes(String(l.criadoEm || j)) && !l.feito ? { ...l, feito: true, lidoEm: new Date().toISOString() } : l);
             await dref.set({ lembretes: nova }, { merge: true }); })); contarSino(lista.filter(a => !lidos[chave(a.id)]).length); } catch (e) { toast("Não foi possível salvar: " + (e.message || e)); } };
       dlg.querySelectorAll("[data-lido]").forEach(b => b.onclick = async () => { const i = +b.dataset.lido; await marcar([i]); const li = b.closest("li"); li.classList.add("lido"); b.remove();
-        if (!dlg.querySelector("li:not(.lido)")) dlg.close(); });
+        if (!dlg.querySelector("li:not(.lido)") && !(dlg.querySelector(".pp-pz") || {}).open) dlg.close(); });
       dlg.querySelector("#av-todos").onclick = async () => { await marcar([...dlg.querySelectorAll("li:not(.lido)")].map(li => +li.dataset.i)); dlg.close(); };
     });
   }
@@ -4751,6 +4786,7 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261226-lista", ic: "🔔", titulo: "Avisos mais discretos, meus prazos e quiz da turma", texto: "🔔 Com a aula iniciada, nenhuma janela de aviso abre sozinha: só o número do sininho muda. 📄 Depois de 🏁 Finalizar, aparece o botão Ver o relatório desta aula. ⏰ No 🔔 há Meus prazos: escreva o que não pode esquecer e o dia; o portal lembra até lá. ❓ O Quiz da dupla, o Quiz da turma e o Chefão agora perguntam as palavras das missões que a turma já estudou; quando faltam, entram as gerais." },
     { id: "nov-20261226-ajustes", ic: "🧹", titulo: "Pequenos consertos da varredura", texto: "📋 No Resumo do que fiz, o aluno toca na tarefa que falta e vai direto para ela, ou em ▶ Continuar de onde parei. 🎮 No celular, os jogos que precisam de teclado avisam “só no computador”. ❓ A ajuda da aba Aula virou 6 passos curtos; o resto abre tocando no assunto. ⚙️ Configurar abre na última parte que o senhor usou. 🏛️ O lembrete do SIGE não aparece nas férias. 📝 Na aba Prova, a nota digitada no Boletim (prova em papel) também aparece. 📚 16 perguntas de 2027 que se repetiam na mesma missão viraram situações do dia a dia." },
     { id: "nov-20261226-telas", ic: "✨", titulo: "Mais seis telas no visual novo", texto: "📒 Meu boletim: a nota final num anel e cada parte com a sua cor. 🏠 Estudo em casa: a missão da semana e o botão ficam no alto, e o aluno vê o que já fez e quando abre a próxima. 📽️ Projetor: na espera, mostra a turma, a missão do dia e quantos já entraram. 👣 Trilhas: escolha a série e o bimestre, e só aquelas missões aparecem. 🧭 Explorador: carinhas grandes e coloridas. 📝 Prova no celular: Anterior e Próxima lado a lado." },
     { id: "nov-20261226-simples", ic: "📋", titulo: "Painel com menos rolagem", texto: "▶️ Iniciar a aula: o botão fica sempre à vista, e cada opção tem um “?” com a explicação. Depois de iniciar, a 🎛️ Mesa da aula aparece logo no alto, com a missão do dia e o botão 🏁 Dar a largada. A sala de espera virou duas linhas: quem entrou e quem falta, e ⚙️ Mais opções (toque para abrir; o computador lembra). Nas outras abas, o quadro 📊 fica numa linha só, e o ▾ abre tudo." },
@@ -4773,6 +4809,7 @@
     { id: "nov-20261225-diario", ic: "📒", titulo: "O que o Diário marca sozinho", texto: "Quem entra com o código ganha ⚡ presença. A falta vira J🔁 (justificada) quando o aluno faz depois o Básico da missão daquele dia. O que os alunos fizeram em casa hoje pode não aparecer ainda: toque em 🔄 Atualizar agora, no 📒 Diário." }
   ];
   async function novidadesProf() {
+    if (await emAula()) return;   // durante a aula, não abre sozinho: volta ao trocar de aba depois de 🏁 Finalizar
     for (let i = 0; i < 60 && document.querySelector("dialog[open]"); i++) await new Promise(r => setTimeout(r, 1000));   // espera as janelas do início
     const ref = db().collection("prof").doc("avisosLidos"), lidos = await ref.get().then(x => (x.exists && x.data().lidos) || {}).catch(() => ({}));
     const falta = NOVIDADES.filter(n => !lidos[n.id]); if (!falta.length) return;
@@ -5148,7 +5185,10 @@
       if (sub === "provatela") return await telaProvaProjetor(u, arg);   // 📽️ tela da prova no projetor: sem avisos nem perguntas por cima
       if (sub === "pracatela") return telaPracaProjetor(arg);
       if (sub === "avaltela") return telaAvalProjetor(arg);   // 📝 tela da aula avaliativa no projetor (30/11/2026)   // 🎲 Praça das Mesas no projetor (29/11/2026)
-      if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(async () => { if (await perguntarBimestre().catch(() => false)) { window.dispatchEvent(new HashChangeEvent("hashchange")); } perguntarInicio(u).finally(() => mostrarAvisos().finally(() => perguntarPendentes())); }, 900); }
+      if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(async () => { if (await perguntarBimestre().catch(() => false)) { window.dispatchEvent(new HashChangeEvent("hashchange")); } perguntarInicio(u).finally(async () => {
+          // 🔔 26/12/2026 (lista curta aprovada): com a aula iniciada, nenhuma janela de aviso abre sozinha (o projetor pode estar repetindo a tela); só o número do sininho muda
+          if (await emAula()) { ss.set("painel:pendencias", ""); return mostrarAvisos({ contar: true }).catch(() => {}); }
+          mostrarAvisos().finally(() => perguntarPendentes()); }); }, 900); }
       else setTimeout(() => { perguntarInicio(u); mostrarAvisos({ contar: true }).catch(() => {}); }, 900);
       setTimeout(() => ouvirCasa(), 3000);
       setTimeout(() => novidadesProf().catch(e => console.warn("novidades", e)), 2500);   // 📣 o que mudou no portal (lido e confirmado)

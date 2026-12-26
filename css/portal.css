@@ -4466,3 +4466,11 @@ html.vn .mis-nav .mn-status, html.vn .mis-nav .mn-status :is(li, strong) { color
 html.vn .mis-nav .mn-trilha a:not(.atual):hover { background: rgba(255,255,255,.14) !important; }
 html.vn .es-lobby .es-cards .es-card small { color: #fff !important; }
 @media (max-width: 640px) { .pp-status.mini .pp-st-cab { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; } .ms-larg .btn { flex: 1 1 100%; } }
+
+/* ⏰ Meus prazos (no 🔔) e a faixa depois de 🏁 Finalizar (26/12/2026) */
+.pp-pz { margin: 12px 0; border: 2px solid #dbe4f0; border-radius: 12px; padding: 4px 12px; } .pp-pz > summary { cursor: pointer; padding: 9px 0; }
+.pp-pz-f { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 10px 0; } .pp-pz-f label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: .95rem; } .pp-pz-f label:first-child { flex: 1 1 260px; }
+.pp-pz-f input { min-height: 44px; padding: 6px 10px; border: 2px solid #94a3b8; border-radius: 10px; font: inherit; font-weight: 400; width: 100%; box-sizing: border-box; }
+.pp-pz-i { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 0; } .pp-pz-i small { display: block; color: #475569; }
+.pp-fim-rel .row-btns { margin: 0; } .pp-fim-rel a.btn.btn-ok { color: #fff !important; }
+@media print { .pp-fim-rel { display: none; } }

@@ -119,6 +119,7 @@
     const publicarJa = () => { if (passivo || !estado) return Promise.resolve(); const e = estado; vivoPub = pubUlt = Date.now(); gravando = gravando.then(() => ref.set({ srv: { id: SRV, desde: SRV_DESDE }, dia: e.dia, liga: e.liga, eventos: e.eventos.slice(-MAX_EVENTOS), vistos: e.vistos, tocas: e.tocas, meta: e.meta, danca: e.danca || "vitoria", lobby: e.lobby, partidas: e.partidas, grupos: e.grupos, praca: pracaPub(), atualizado: Date.now() }).catch(err => console.warn("sala painel", err))); return gravando; };
     const guardarSegredo = () => { const e = {}; Object.values(estado.partidas).concat(Object.values(estado.grupos)).forEach(m => { if (!m.fim && (MJ[m.jogo] || GR[m.jogo]) && estado.pr.esc[m.id]) e[m.id] = estado.pr.esc[m.id]; });
       const dados = JSON.parse(JSON.stringify({ dia: estado.dia, esc: e })), txt = JSON.stringify(dados); if (txt === segUlt || passivo) return; segUlt = txt; gravando = gravando.then(() => refSeg.set(dados).catch(err => console.warn("praça segredo", err))); };
+    const quizPronto = () => { if (P.quizTurma) P.quizTurma.preparar(turmaId); }; quizPronto();   // ❓ 26/12/2026: perguntas com o assunto da turma (js/quiz-turma.js)
     const evento = ev => { estado.eventos.push(Object.assign({ id: novoId(), em: Date.now() }, ev)); };
 
     /* ---------- 🎲 Praça das Mesas: as mesas (partidas) ---------- */
@@ -126,10 +127,11 @@
     const nomeDe = id => (estado.pr.quem[id] || {}).n || "";
     const par = (a, b) => [a, b].sort().join("+");
     function abrirMesa(jogo, a, b) {
+      quizPronto();
       const r = estado.pr, pid = jogo + "-" + novoId(), comeca = Math.random() < .5 ? a : b;
       const m = { id: pid, jogo, a: comeca, b: comeca === a ? b : a, em: Date.now(), vez: comeca, prazo: P.relogio.agora() + r.cfg.tempo * 1000, perde: {}, fim: null };
       m.na = nomeDe(m.a); m.nb = nomeDe(m.b);
-      if (MJ[jogo]) { MJ[jogo].novo(m, r.esc[pid] = {}, P.relogio.agora(), r.cfg); }
+      if (MJ[jogo]) { P.quizDe = turmaId; MJ[jogo].novo(m, r.esc[pid] = {}, P.relogio.agora(), r.cfg); }
       else if (jogo === "velha") m.tab = Array(9).fill(0);
       else if (jogo === "lig4") m.tab = Array(42).fill(0);
       else { m.vez = null; m.rod = 1; m.placar = { [m.a]: 0, [m.b]: 0 }; m.alvo = Math.ceil((r.cfg.ppt === 5 ? 5 : 3) / 2); m.feito = {}; r.esc[pid] = {}; }
@@ -236,11 +238,12 @@
     const emGrupo = id => Object.values(estado.grupos || {}).find(g => !g.fim && g.js.includes(id) && !(g.fora || {})[id]);
     const tirarDasSalas = id => { const r = estado.pr; Object.keys(r.gsala).forEach(j => { r.gsala[j] = (r.gsala[j] || []).filter(x => x !== id); if (!r.gsala[j].length) { delete r.gsala[j]; delete r.gsalaEm[j]; } }); };
     function abrirGrupo(jogo) {
+      quizPronto();
       const r = estado.pr, G = GR[jogo], ids = (r.gsala[jogo] || []).filter(id => !G.segredo || r.chaves[id]).slice(0, G.mesa.max); if (ids.length < G.mesa.min) return null;
       ids.forEach(tirarDasSalas); Object.keys(r.espera).forEach(j => { if (ids.includes(r.espera[j])) delete r.espera[j]; });
       const gid = jogo + "-" + novoId(), g = { id: gid, jogo, grupo: 1, js: ids.slice().sort(() => Math.random() - .5), em: Date.now(), perde: {}, fora: {}, fim: null };
       g.ns = g.js.map(nomeDe); g.js.forEach(id => { g.perde[id] = 0; });
-      G.novo(g, r.esc[gid] = {}, P.relogio.agora(), r.cfg); g.prazo = P.relogio.agora() + (g.pz || r.cfg.tempo * 1000); if (G.maos) G.maos(g, r.esc[gid], r.chaves);
+      P.quizDe = turmaId; G.novo(g, r.esc[gid] = {}, P.relogio.agora(), r.cfg); g.prazo = P.relogio.agora() + (g.pz || r.cfg.tempo * 1000); if (G.maos) G.maos(g, r.esc[gid], r.chaves);
       estado.grupos[gid] = g; guardarSegredo();
       evento({ ac: "ginicio", de: g.js[0], jogo, nome: g.ns.join(", "), dados: { gid, js: g.js } });
       const ks = Object.keys(estado.grupos).sort((x, y) => estado.grupos[x].em - estado.grupos[y].em); while (ks.length > 6) { const k = ks.find(z => estado.grupos[z].fim); if (!k) break; delete estado.grupos[k]; ks.splice(ks.indexOf(k), 1); }
@@ -310,7 +313,7 @@
         m.rev = m.rev || {}; m.rev[de] = 1; const outro = de === m.a ? m.b : m.a;
         if (m.rev[outro] && podeJogar(de) && podeJogar(outro) && !ativa(de) && !ativa(outro) && r.cfg.jogos[m.jogo]) { m.rev = {}; const n = abrirMesa(m.jogo, de, outro);
           if (n.a === m.a) { [n.a, n.b, n.na, n.nb] = [n.b, n.a, n.nb, n.na]; n.vez = n.vez === null ? null : n.a;   // na revanche, começa quem não começou
-            if (MJ[n.jogo] && MJ[n.jogo].coop) { MJ[n.jogo].novo(n, r.esc[n.id] = {}, P.relogio.agora(), r.cfg); if (MJ[n.jogo].segredo) guardarSegredo(); } }   // 🤝 os papéis do cooperativo seguem a ordem nova
+            if (MJ[n.jogo] && MJ[n.jogo].coop) { P.quizDe = turmaId; MJ[n.jogo].novo(n, r.esc[n.id] = {}, P.relogio.agora(), r.cfg); if (MJ[n.jogo].segredo) guardarSegredo(); } }   // 🤝 os papéis do cooperativo seguem a ordem nova
         }
         return true;
       }
@@ -340,7 +343,7 @@
 
     async function processar(prog, nomeDe, avDe) {
       if (passivo) return; await carregar(); if (passivo || !estado) return; const d = hoje(); if (estado.dia !== d) { const c = estado.pr.cfg; estado = novo(d, estado); estado.pr.cfg = c; }
-      let mudou = lerPresenca(prog, nomeDe, avDe);
+      let mudou = lerPresenca(prog, nomeDe, avDe); if (Object.keys(estado.pr.quem).length) quizPronto();
       prog.forEach(p => {
         if (p.tipo !== "juntos" || p.dia !== d || !Array.isArray(p.fila)) return;
         const de = p.alunoId, ult = estado.vistos[de] || 0;
