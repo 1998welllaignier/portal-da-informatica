@@ -61,3 +61,16 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 1 i
 - **Final:** sete formigas (e não dez) trazem as letras de “CHEGOU!”; a última é a sete, com o “!”. As outras seguem com as peças pelo túnel.
 - **Contagem:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2 na imagem. Personagem em todas as cenas.
 - **Peças 3D:** só `celular`, `notebook` e `monitor`, que já existiam. Roteador, portão, formigas e foto são em 2D (nenhuma peça nova).
+
+### Rodada do júri (26/12/2026, nota 8,5 → consertos)
+- **Abertura e final:** a fila do túnel tem exatamente dez formigas, de 1 a 10, sem repetir nem faltar. No final, a dupla ficou um pouco menor e o Léo corre por baixo da faixa do professor, sem encostar nela.
+- **Cena 1:** o Léo chega perto do celular e a mão dele toca em ENVIAR.
+- **Cena 2:** a foto bate na quina do túnel, entorta e fica presa; a poeira sai da quina, e o Léo e a Bia ficam em quadro, com susto.
+- **Cena 5:** “Recebi tudo!” é balão do monitor.
+- **Cenas 7 e 13:** portão menor e mais à esquerda, com PROVEDOR sempre pintado (só some no clarão); a legenda não cobre a dupla nem a base do portão.
+- **Cena 9:** as guardas ficam em prateleiras, no alto, e as formigas passam por baixo; os títulos foram para o canto de baixo, à esquerda.
+- **Cena 10:** a formiga 9 desponta em “chegam”.
+- **Cena 12:** TCP, + e IP entram juntos.
+- **Cena 13:** a formiga nova volta para o túnel antes de a câmera fechar na foto; o Léo ri em “Missão cumprida!”.
+- **Cena 14:** “o 3 se atrasou · o 4 foi enviado de novo” fica até o fim da fala; os monitores não cobrem o roteador.
+- **Salas e túneis:** a sala é desenhada por cima das pontas dos túneis.
