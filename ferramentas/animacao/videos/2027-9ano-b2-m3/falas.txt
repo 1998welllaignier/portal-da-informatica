@@ -1,0 +1,31 @@
+Cifra de César: a mensagem secreta!
+
+Caça ao tesouro na escola! O Rafa descobriu uma pista e mandou um bilhete para a Júlia: corre para a horta! O bilhete passou de mão em mão. Quando os dois chegaram lá, a outra equipe já estava rindo. Todo mundo tinha lido o bilhete!
+
+Eles precisavam de criptografia: a técnica de transformar uma mensagem para que só quem tem a chave consiga ler. Se o bilhete cair em mãos erradas, ninguém entende nada. E quem ensina isso é um general.
+
+Bem-vindos à Roma antiga! O general Júlio César também mandava mensagens que os inimigos não podiam ler. Para isso, ele usava uma das criptografias mais antigas: a cifra de César.
+
+Imagine as letras como soldados. O acampamento tem vinte e seis casas em círculo, uma para cada letra do nosso alfabeto. César dá um número, e todas as letras marcham esse número de casas. O número é a chave: a informação secreta que permite cifrar e decifrar.
+
+Chave três. Marchem! A letra á sai de casa e anda três casas: bê, cê, dê. Parou! No bilhete, em vez de á, a gente escreve dê.
+
+E o zê, a última letra? As casas formam um círculo! Depois do zê, a marcha volta para o começo: á, bê, cê. Então, zê vira cê.
+
+A Júlia achou a próxima pista: lua. O éle marcha três casas: éme, éne, ó. A letra u marcha: vê, dáblio, xis. E o á já sabemos: vira dê. Ficou: ó, xis, dê. Isso é cifrar: transformar a mensagem normal em mensagem secreta.
+
+A mensagem normal, antes de cifrar, se chama texto claro: lua. A mensagem depois de cifrada se chama texto cifrado: ó, xis, dê. A outra equipe leu o bilhete e fez cara de paisagem.
+
+O Rafa já tinha combinado a chave com a Júlia. Empolgado, andou mais três casas para a frente com cada letra. Saiu: erre, á, gê. Hein? A mensagem ficou mais escondida ainda!
+
+Para decifrar, é o contrário: cada letra volta três casas. Meia-volta, soldados! A letra ó volta para éle. A letra xis, para u. A letra dê, para á. Lua! Decifrar é transformar a mensagem secreta de volta na normal.
+
+Mas a cifra de César tem um ponto fraco. O alfabeto tem vinte e seis letras. Quem marcha vinte e seis casas dá a volta inteira e para na própria casa: não esconde nada. Então, só existem vinte e cinco chaves úteis.
+
+E a outra equipe percebeu! Chave um: éne, dáblio, cê. Nada. Chave dois: éme, vê, bê. Nada. Chave três: lua! Isso é força bruta: tentar todas as chaves, uma por uma, até acertar. Com só vinte e cinco, são poucos minutos. Por isso, hoje os computadores usam criptografias muito mais fortes.
+
+Mas poucos minutos bastaram! A Júlia e o Rafa correram até a pintura da lua, no corredor, e o tesouro estava atrás dela. Quando a outra equipe chegou, só tinha sobrado o papel dos bombons. Missão cumprida!
+
+Onde eu uso isso? Em mensagens secretas entre amigos e em caças ao tesouro. Nos escape rooms, salas de fuga, em que o grupo resolve enigmas para sair. E nos aplicativos de mensagens, que protegem as conversas com uma criptografia muito mais forte que a de César.
+
+Agora é com vocês: abram a Missão 3 no portal e decifrem a mensagem secreta!

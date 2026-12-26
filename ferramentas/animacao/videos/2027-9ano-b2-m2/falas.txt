@@ -1,0 +1,31 @@
+Três ataques: engenharia social, força bruta e DDoS!
+
+A avó da Júlia recebeu uma mensagem: oi, vó, é a Júlia, troquei de número, me manda um Pix agora! Só que a Júlia estava do lado dela, comendo bolo. O Rafa riu: eu nunca cairia nessa! Guardem essa frase.
+
+É golpe: crime em que alguém engana outra pessoa para tirar vantagem. Para entender, vamos ao velho oeste! Aqui, o banco é um site, e cada cofre é uma conta com senha. Na parede, três cartazes de procurado, sem rosto: são os três ataques.
+
+O primeiro bandido não arromba nada. Ele sorri: oi, primo, troquei de cavalo, me empresta a senha? Isso é engenharia social: enganar uma pessoa para ela mesma entregar dados, senhas ou dinheiro.
+
+Apitou o celular do Rafa: sua conta do jogo será bloqueada, clique aqui! Ele correu para o banco, entregou a senha e olhou atrás da porta. Nada! Era só uma fachada de madeira. Logo ele, que nunca cairia nessa.
+
+O Rafa caiu num phishing, um tipo de engenharia social. Em inglês, soa igual a fishing, pescaria. É uma mensagem ou um site falso, que imita um banco, uma loja ou a escola e serve de isca.
+
+A Júlia mostrou os sinais de golpe. Pressa: é agora, é só hoje! Prêmio fácil. Pedido de código, senha ou dinheiro. Número ou endereço estranho. E erros de português.
+
+Regra de ouro: banco, escola e empresas sérias nunca pedem senha ou código por mensagem. Nem aquele código do SMS, Short Message Service, serviço de mensagens curtas: a mensagem de texto comum do celular. Na dúvida, ligue para o número oficial.
+
+O segundo bandido não conversa. Ele senta na frente do cofre e tenta: zero, zero, zero, zero. Zero, zero, zero, um. E continua. Isso é força bruta: tentar todas as senhas possíveis, uma por uma, até acertar. Na vida real, quem faz isso é um programa.
+
+Cada senha possível é uma combinação. O PIN, Personal Identification Number, número de identificação pessoal, é uma senha curta, só de números. Com quatro números, são só dez mil combinações. Um programa testa todas rapidinho!
+
+Como vencer o teimoso? Com uma senha longa, de letras, números e símbolos: são tantas combinações que levaria anos. E muitos sistemas bloqueiam depois de várias tentativas erradas. O cofre trava, e o bandido chora.
+
+O chão está tremendo? É o terceiro bandido, com uma boiada! Milhares de bois, de todos os lados, entopem a porta do banco. Ninguém mais entra. Um boi só não faria isso.
+
+É o DDoS, Distributed Denial of Service, negação de serviço distribuída. Distribuída, porque vem de milhares de computadores, que acessam o site ao mesmo tempo. Negação de serviço, porque o site cai e não atende ninguém.
+
+Três cartazes, três rostos! E a conta do Rafa? Ele parou de responder e guardou a prova: um print, a foto da tela. Avisou a mãe. Trocou a senha. Ativou a verificação em duas etapas, que também pede um código no celular. E avisou os contatos. Missão cumprida!
+
+Onde eu uso isso? A mensagem do parente com número novo pedindo dinheiro é engenharia social. O bloqueio do celular, depois de várias senhas erradas, protege da força bruta. E um site que cai pode ter excesso de visitas ou sofrer um DDoS.
+
+Agora é com vocês: abram a Missão 2 no portal e reconheçam cada ataque!
