@@ -10,11 +10,11 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 ## 📤 Na fila do YouTube (PC de casa, pasta `Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE`, só MP4; textos em `docs/fila-youtube/POSTAR-TODOS.txt`; posta quando o professor der o comando — regra em `docs/MAPA-DAS-CONVERSAS.md`)
 | Nº | Vídeo | Arquivo | Na fila desde |
 |---|---|---|---|
-| 01 | 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` (✅ versão corrigida de 19/12 já na pasta) | 19/12/2026 |
-| 02 | 8º ano · 1º bim. 2027 · M2 Inserir, remover e contar (4:06) | `02-8o-ano-M2-Mexendo-na-lista.mp4` | 19/12/2026 |
-| 03 | 8º ano · 1º bim. 2027 · M3 Busca sequencial (3:54) | `03-8o-ano-M3-Busca-sequencial.mp4` | 19/12/2026 |
-| 04 | 9º ano · 1º bim. 2027 · M1 Grafos e o melhor caminho (4:13) | `04-9o-ano-M1-Grafos.mp4` | 19/12/2026 |
-| 05 | 9º ano · 1º bim. 2027 · M2 Árvores (3:37) | `05-9o-ano-M2-Arvores.mp4` | 19/12/2026 |
+| 01 | ✅ **NO AR 26/12** (`nBu0uvQxFbw`, ligado no portal) · 8º ano · 1º bim. 2027 · M1 Listas (4:57) | `01-8o-ano-M1-Listas.mp4` (✅ versão corrigida de 19/12 já na pasta) | 19/12/2026 |
+| 02 | ✅ **NO AR 26/12** (`wdr5Nbl7bQ0`, ligado no portal) · 8º ano · 1º bim. 2027 · M2 Inserir, remover e contar (4:06) | `02-8o-ano-M2-Mexendo-na-lista.mp4` | 19/12/2026 |
+| 03 | ✅ **NO AR 26/12** (`2A4fROOxLE8`, ligado no portal) · 8º ano · 1º bim. 2027 · M3 Busca sequencial (3:54) | `03-8o-ano-M3-Busca-sequencial.mp4` | 19/12/2026 |
+| 04 | ✅ **NO AR 26/12** (`k2oxfwMGCv8`, ligado no portal) · 9º ano · 1º bim. 2027 · M1 Grafos e o melhor caminho (4:13) | `04-9o-ano-M1-Grafos.mp4` | 19/12/2026 |
+| 05 | ✅ **NO AR 26/12** (`DyS6PlOedX0`, ligado no portal) · 9º ano · 1º bim. 2027 · M2 Árvores (3:37) | `05-9o-ano-M2-Arvores.mp4` | 19/12/2026 |
 | 06 | ✅ **NO AR 25/12** (`QIZm_twRH5w`, ligado no portal) · ✅ na pasta 20/12 11h20 · 9º ano · 1º bim. 2027 · M3 Árvores de decisão (4:04) | `06-9o-ano-M3-Arvores-de-decisao.mp4` (✅ versão de 20/12 ~02h40, com os 8 consertos do júri; a 1ª entrega, sem a fonte Poppins, NÃO vale: trocar na pasta) | 20/12/2026 |
 | 07 | ✅ **NO AR 25/12** (`V5UpHaukktk`, ligado no portal) · ✅ na pasta 20/12 11h25 · 7º ano · 3º bim. 2027 · M4 Golpes e phishing (3:50) · **substitui** o vídeo antigo do 7º 3º bim M4 (troca aprovada) | `07-7o-ano-3bim-M4-Golpes-e-phishing.mp4` | 20/12/2026 |
 | 08 | ✅ **NO AR 23/12** (`X2q30Kv1KsM`, ligado no portal) · ✅ na pasta 20/12 11h27 · 7º ano · 2º bim. 2027 · M7 Mapa de Curionópolis em grafo (2:48) | `08-7o-ano-2bim-M7-Mapa-em-grafo.mp4` | 20/12/2026 |
@@ -43,6 +43,8 @@ e, no vídeo do estudo em casa, `catalogo.videoCasa`). Depois de ligado, o víde
 | 31 | 👀 **professor AINDA NÃO ASSISTIU** · ✅ **RECEBIDO pela 🏭 em 26/12 às 16h03**, pasta `1 - VIDEOS PARA ASSISTIR`, cópia conferida · feito 26/12 · 9º ano · M6 Programação por eventos (4:07) · vinheta "O Foguete" (rodízio) · objetos em 3D no nosso estilo · congelamento 0, −15,6 LUFS, pico −1,2 · júri independente: 11 pontos apontados e consertados | `31-9o-ano-M6-Programacao-por-eventos.mp4` (entregue ao professor no chat, para ele levar à 🏭 Produção) | 26/12/2026 |
 | 32 | 👀 **professor AINDA NÃO ASSISTIU** · ✅ **RECEBIDO pela 🏭 em 26/12 às 16h03**, pasta `1 - VIDEOS PARA ASSISTIR`, cópia conferida · feito 26/12 · 9º ano · M7 O semáforo (3:58) · vinheta "A Cidade" (rodízio) · objetos em 3D no nosso estilo · congelamento 0, −15,7 LUFS, pico −1,2 · júri independente: 10 pontos apontados e consertados | `32-9o-ano-M7-O-semaforo.mp4` (entregue ao professor no chat, para ele levar à 🏭 Produção) | 26/12/2026 |
 | 33 | 👀 **professor AINDA NÃO ASSISTIU** · ✅ **RECEBIDO pela 🏭 em 26/12 às 16h04**, pasta `1 - VIDEOS PARA ASSISTIR`, cópia conferida · feito 26/12 · 9º ano · M8 O mapa da escola em grafo (3:35) · vinheta "O Fliperama" (rodízio) · objetos em 3D no nosso estilo · congelamento 0, −15,6 LUFS, pico −1,4 · júri independente: 7 pontos apontados e consertados | `33-9o-ano-M8-O-mapa-da-escola-em-grafo.mp4` (entregue ao professor no chat, para ele levar à 🏭 Produção) | 26/12/2026 |
+**Situação 26/12: 21 no ar (01–21), todos ligados em `P.videosMissao`. A fila está vazia: os próximos (22–33) esperam o professor assistir e aprovar.**
+
 **Situação 25/12 16h: 16 no ar (06–21, ligados em `P.videosMissao`). Faltam 5 (01–05): o YouTube barrou por limite diário no 11º envio do dia (10 entraram). Tentar de novo a partir de 26/12, fim da tarde.**
 
 **Situação 23/12 19h45: 6 no ar (08–13, ligados em `P.videosMissao`; os antigos viraram "versão anterior"). Faltam 8 (01–07 e o 14): bateram no limite diário do YouTube. O envio travado do 07 foi cancelado no Studio (era só o rascunho vazio). Os 7 estão sozinhos na pasta `Downloads\2 - VIDEOS PARA ENVIAR AO YOUTUBE`. ⏳ Próxima tentativa: **24/12/2026 às 10h** (o professor seleciona tudo dessa pasta e diz "subi"; a 🏭 preenche e liga). O que o YouTube segurar de novo vai no dia seguinte.**

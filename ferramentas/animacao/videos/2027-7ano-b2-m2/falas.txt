@@ -1,0 +1,31 @@
+O caminho mais curto: a expedição dos rios!
+
+Fim de tarde na Amazônia. A Duda e o Caio foram de canoa, com a canoeira, ver os filhotes de tartaruga serem soltos no rio, ao pôr do sol. O Caio escolheu: vamos por este rio, que vai direto, sem parada! Chegaram atrasados! Na areia, só restavam as marcas das patinhas.
+
+Mas amanhã tem a última turma de tartaruguinhas! Da saída da canoa até o pôr do sol, só quinze minutos. Passou disso, perdeu. Como saber, antes de remar, qual é o caminho mais rápido?
+
+A Duda abriu o mapa dos rios e desenhou um grafo: pontos ligados por linhas. Cada lugar virou um ponto, o vértice. Cada rio virou uma linha, a aresta. E, em cada aresta, um número, o peso: aqui, são os minutos de canoa.
+
+Um caminho é uma sequência de vértices ligados por arestas, um depois do outro. Do Trapiche, onde ficam as canoas, até a Praia das Tartarugas, existem três caminhos. E aquele que a gente escolhe para ir de um lugar a outro se chama rota.
+
+E como escolher? Passo um: liste todos os caminhos possíveis. Passo dois: some os pesos das arestas de cada um. A soma dos pesos é o total do caminho. Passo três: escolha o menor total.
+
+Primeiro caminho: o rio do Caio, direto do Trapiche até a Praia. Uma aresta só. Peso: vinte minutos! É curva que não acaba mais! O nome dele? Rio Comprido. O nome já avisava!
+
+Segundo caminho: Trapiche, Vila, Praia. Oito mais seis: quatorze minutos. Dá tempo, mas bem apertadinho.
+
+Terceiro caminho: Trapiche, Lago, Ilha, Praia. O Caio torceu o nariz: três trechos? Esse vai demorar mais ainda! Olha a conta: cinco mais três mais dois… dez minutos!
+
+Que surpresa! O caminho com mais paradas ganhou do rio direto. Porque o caminho mais curto é o que tem a menor soma dos pesos. E ele nem sempre é o que tem menos paradas.
+
+No dia seguinte, todos na canoa, colete no peito, remo na mão, e… crec! Uma árvore caiu no igarapé, o riozinho estreito que liga a Ilha à Praia. Por ali, ninguém passa. Essa aresta está interditada, ou seja, fechada: não pode ser usada.
+
+O Caio gelou: vamos perder as tartarugas de novo? A Duda riscou a aresta e comparou o que sobrou: vinte minutos pelo Rio Comprido, ou quatorze pela Vila. Nova rota: pela Vila! A aresta fechou, e o caminho mais curto mudou.
+
+E se fossem milhares de rios? Testar tudo ia demorar demais! Em mil novecentos e cinquenta e seis, o holandês Edsger Dijkstra criou um algoritmo, uma sequência de passos para resolver um problema. Ele acha o caminho mais curto sem precisar testar todos, um por um.
+
+Rema, rema, rema! Trapiche, Vila… Praia! Quatorze minutos, e ainda sobrou um. O sol encostou na água, e as tartaruguinhas foram para o rio, de patinha em patinha. O Caio cochichou: dessa vez, eu somei! Missão cumprida!
+
+Onde eu uso isso? No aplicativo de mapa, um programa do celular que usa ideias vindas de Dijkstra. Se uma rua fecha, ele calcula outra rota. O aplicativo de transporte e o entregador de comida também procuram o caminho mais rápido. E o ônibus escolar passa pelas casas gastando menos tempo e combustível.
+
+Agora é com vocês: abram a Missão 2 no portal e achem o caminho mais curto!

@@ -158,7 +158,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim", {
         perguntas: [
           { p: "A maior parte dos dados entre continentes viaja por:", opcoes: ["Cabos submarinos", "Satélites", "Ondas de rádio de casa"], certo: 0 },
           { p: "O principal ponto de chegada de cabos submarinos no Brasil é:", opcoes: ["Fortaleza (CE)", "Brasília (DF)", "Manaus (AM)"], certo: 0, why: "Na Praia do Futuro." },
-          { p: "Os dados ficam guardados em mais de um lugar no data center para:", opcoes: ["Não sumirem se algo quebrar", "Ficarem mais pesados", "Ninguém conseguir ver"], certo: 0 }],
+          { p: "Os dados ficam guardados em mais de um lugar para:", opcoes: ["Não sumirem se algo quebrar", "Ficarem mais pesados", "Ninguém conseguir ver"], certo: 0 }],
         explicacao: "Cabos submarinos; Fortaleza; cópias para não perder nada." }
     ],
     desafio: [

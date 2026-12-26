@@ -46,7 +46,8 @@
     "informatica-6ano-2027-1bim": { m1: ["_SBhaLdNuD8", { id: "MGRoBzcxwX8", nome: "⌨️ Especial Teclado", sub: "a caça ao tesouro na Cidade Teclado, 8 min" }, { id: "9sPLQiecnHc", nome: "🎞️ Versão anterior", sub: "o vídeo antigo, no estilo de antes" }], m2: ["eiVGGKJl_Sg", { id: "oLgO5Zz0Bbg", nome: "🎞️ Versão anterior", sub: "o vídeo antigo, no estilo de antes" }], m3: ["8t_wXLLyigA", { id: "Z7urMeervDQ", nome: "🎞️ Versão anterior", sub: "o vídeo antigo, no estilo de antes" }], m4: "afM-s4f-jcc", m5: "MJODuLB3yhQ", m6: "u4NoLbLwrcI", m7: "41dhZJu855Y", m8: "u8VJn9Quj6o" },   // M1 (3:54), M2 (4:11) e M3 (3:46) refeitos no modelo novo, no ar em 23/12/2026 pela 🏭 (os de 16/11 ficam como versão anterior)
     "informatica-7ano-2027-2bim": { m7: "X2q30Kv1KsM" },   // M7 Mapa de Curionópolis em grafo (2:48), 23/12/2026
     "informatica-7ano-2027-3bim": { m4: "V5UpHaukktk" },   // M4 Golpes e phishing (3:50), 25/12/2026
-    "informatica-9ano-2027-1bim": { m3: "QIZm_twRH5w" },   // M3 Árvores de decisão (4:05), 25/12/2026
+    "informatica-8ano-2027-1bim": { m1: "nBu0uvQxFbw", m2: "wdr5Nbl7bQ0", m3: "2A4fROOxLE8" },   // M1 Listas (4:57), M2 Inserir, remover e contar (4:07), M3 Busca sequencial (3:55), 26/12/2026, 🏭 Produção 2.0
+    "informatica-9ano-2027-1bim": { m1: "k2oxfwMGCv8", m2: "DyS6PlOedX0", m3: "QIZm_twRH5w" },   // M1 Grafos (4:13) e M2 Árvores (3:37), 26/12/2026; M3 Árvores de decisão (4:05), 25/12/2026
     // ⭐ Aula especial "Meu papel de parede" (o mesmo vídeo nas 4 séries)
     "informatica-5ano-papel-de-parede": { ae: "Owm5cWrejQU" }, "informatica-6ano-papel-de-parede": { ae: "Owm5cWrejQU" }, "informatica-7ano-papel-de-parede": { ae: "Owm5cWrejQU" },
     "informatica-8ano-papel-de-parede": { ae: "Owm5cWrejQU" }, "informatica-9ano-papel-de-parede": { ae: "Owm5cWrejQU" }

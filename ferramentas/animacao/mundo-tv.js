@@ -10,6 +10,10 @@ const DAVI = { camisa: "#22a06b", cabelo: "#23150d", tipo: "curto", pele: "#a86b
 const LARA = { camisa: "#8b5cf6", cabelo: "#5a2e17", tipo: "longo", enfeite: "estrela" };
 const BIA = { camisa: "#f43f5e", cabelo: "#1c1310", tipo: "longo", pele: "#8a5534", calca: "#4c1d95" };
 const KAUA = { camisa: "#f59e0b", cabelo: "#7a4a1e", tipo: "curto", pele: "#f1c7a0", calca: "#0f766e" };
+/** cabelo preto cacheado do Miguel (cfg.cabeca): cachos em volta do topo da cabeça */
+function cachos() { g.save(); g.fillStyle = "#17100c"; g.strokeStyle = NAVY; g.lineWidth = 5; const C = [[-96, -322, 24], [-82, -358, 30], [-46, -386, 33], [-4, -397, 35], [40, -388, 33], [78, -360, 30], [95, -324, 24]]; C.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); }); C.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r - 3, 0, 7); g.fill(); }); g.beginPath(); g.ellipse(0, -366, 80, 26, 0, 0, 7); g.fill(); [[-62, -352, 17], [-28, -361, 18], [14, -362, 18], [54, -353, 17]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); g.strokeStyle = "#4a372c"; g.lineWidth = 5; g.lineCap = "round"; [[-70, -356, 13], [-34, -380, 14], [8, -386, 14], [48, -372, 13], [-14, -362, 9], [28, -362, 9]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 3.4, 5.6); g.stroke(); }); g.restore(); }
+/** Miguel: o menino do 6º ano, do 2º bimestre de 2027 em diante (amigo novo da Lara) */
+const MIGUEL = { camisa: "#2563eb", cabelo: "#17100c", tipo: "curto", pele: "#b9794a", calca: "#475569", cabeca: cachos };
 /** chapéu de detetive (usar em cfg.cabeca) */
 function chapeuDet() { g.fillStyle = "#a16207"; g.strokeStyle = NAVY; g.lineWidth = 5; g.beginPath(); g.ellipse(0, -352, 128, 24, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-78, -358); g.quadraticCurveTo(-76, -446, -24, -436); g.quadraticCurveTo(0, -424, 24, -436); g.quadraticCurveTo(76, -446, 78, -358); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#451a03"; g.fillRect(-77, -380, 154, 18); }
 const DET = { camisa: "#c08a4a", cabelo: "#3b1e0e", tipo: "curto", pele: "#f1c7a0", calca: "#78350f", cabeca: chapeuDet };

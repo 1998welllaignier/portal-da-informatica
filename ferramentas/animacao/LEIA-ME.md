@@ -54,7 +54,7 @@ CENAS[3] = { chip: "1 · ENTRADA",                               // etiqueta da 
 | `sons.js`, `audio.py` | lista de efeitos + música e efeitos sintetizados |
 | `verificar.mjs` | conferência de legenda, selo, etapa, bordas e palavras |
 | `montar.sh` | tudo num comando, com congelamentos, telas pretas, volume e folha de contato |
-| `conferencia/` | ⭐ (26/12/2026) conferir **antes** de gravar: `antes-de-gravar.sh <pasta>` roda tudo (regras, `palavras_marcadas.py`, `fino.mjs` = texto encostando a 20 quadros por segundo, `varre.mjs` = erros, `congela.mjs` = imagem parada, `quadros.mjs` = folha do vídeo inteiro). `erros.mjs` = por que a página não abre. `fila.sh <fila> <registros>` = grava vários, um por vez |
+| `conferencia/` | ⭐ (26/12/2026) conferir **antes** de gravar: `antes-de-gravar.sh <pasta>` roda tudo (regras, `palavras_marcadas.py`, `fino.mjs` = texto encostando a 20 quadros por segundo, `varre.mjs` = erros, `congela.mjs` = imagem parada, `quadros.mjs` = folha do vídeo inteiro). `erros.mjs` = por que a página não abre. `voz-nova.sh <pasta> <registro>` = a voz do Chilito chegou: cortes, tempo de cada palavra e crivo (`crivo.py`). `fila.sh <fila> <registros>` = grava vários, um por vez |
 | `modelo/` | ponto de partida |
 | `videos/6ano-m2/` | primeiro vídeo (referência: Lara atuando, cidade isométrica, tela grande dos adesivos) |
 

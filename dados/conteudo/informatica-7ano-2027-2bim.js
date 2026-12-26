@@ -196,7 +196,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Onde nasceu a ideia:</strong> em 1736, o matemático Leonhard Euler resolveu o problema das <strong>7 pontes</strong> da cidade de Königsberg. A cidade tinha <strong>4 pedaços de terra</strong> (as duas margens do rio e duas ilhas) ligados por 7 pontes. Euler percebeu que só importava <strong>o que estava ligado a quê</strong> e provou que <strong>não dava</strong> para passear atravessando cada ponte uma vez só. Esse estudo é considerado o começo dos grafos: hoje desenhamos o problema com cada pedaço de terra como um ponto e cada ponte como uma linha."
+     "h": "<strong>Onde nasceu a ideia:</strong> em 1736, o matemático Leonhard Euler resolveu o problema das <strong>7 pontes</strong> da cidade de Königsberg. A cidade tinha <strong>4 pedaços de terra</strong> (as duas margens do rio e duas ilhas) ligados por 7 pontes. Euler percebeu que só importava <strong>o que estava ligado a quê</strong> e provou que <strong>não dava</strong> para fazer um passeio por <strong>todas as pontes</strong>, passando em cada uma <strong>uma vez só</strong>. Esse estudo é considerado o começo dos grafos: hoje desenhamos o problema com cada pedaço de terra como um ponto e cada ponte como uma linha."
     }
    ],
    "termos": [

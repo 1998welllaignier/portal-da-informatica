@@ -1,0 +1,31 @@
+Malwares: os programas do mal!
+
+O Rafa achou um jogo pago, de graça, num site desconhecido. Baixou na hora! No dia seguinte, o celular estava lento, abrindo coisas sozinho e cheio de anúncios. Ele fechou um anúncio, e apareceram três. Fechou os três, e apareceram dez! O que entrou ali?
+
+A Júlia desconfiou: isso é coisa de malware! Malware é todo programa feito para prejudicar: estragar, espionar, roubar dados ou pedir dinheiro. O nome junta duas palavras do inglês: malicious, que é malicioso, e software, que é programa.
+
+Vamos entrar no celular. Imagine um castelo: a muralha protege tudo, e os arquivos são os pergaminhos. Em volta, cinco sombras. São cinco tipos de malware, e cada um ataca de um jeito. Para descobrir quem invadiu, é preciso acender a tocha e reconhecer os cinco.
+
+Primeira sombra: o vírus. Ele gruda nos arquivos e espera. Quando alguém abre um desses arquivos, ele se espalha para outros. Parece uma gripe, que passa de pessoa para pessoa.
+
+Segunda sombra: o worm. Em português, verme. Esse não espera ninguém abrir nada: ele se espalha sozinho, de castelo em castelo, cavando túneis. No mundo real, os castelos são os computadores, e os túneis são a rede.
+
+Terceira sombra: o cavalo de Troia, ou trojan. Na lenda grega, um cavalo de madeira parecia presente, mas escondia soldados na barriga. Aqui é igual: ele finge ser um programa bom e esconde um malware dentro. E quem abre o portão é o próprio dono do castelo!
+
+Quarta sombra: o spyware. Em inglês, spy é espião. Escondido atrás da cortina, ele anota o que você digita, rouba os seus dados e manda tudo para o criminoso.
+
+Quinta sombra: o adware. O nome vem de advertisement, propaganda em inglês. Ele sobe na torre e joga panfletos sem parar. É a tela cheia de anúncios!
+
+Jogo grátis? Tela cheia de anúncios? A Júlia juntou as pistas: um cavalo de Troia, com um adware na barriga! Jogo pago oferecido de graça é a isca preferida dele. O Rafa ficou vermelho: então fui eu que abri o portão!
+
+Hora de agir! Primeiro, o Rafa desinstalou o aplicativo suspeito: tirou do celular. Aplicativo, ou app, é um programa instalado no celular ou no computador. Depois, chamou o guarda do castelo: o antivírus, programa que procura e bloqueia malwares.
+
+Mas a muralha ainda tinha brechas. Quem fecha as brechas é a atualização: a nova versão de um programa, que corrige erros e falhas de segurança. Por isso, mantenha o sistema e os aplicativos sempre atualizados.
+
+E cuidado com as entradas! O malware chega em arquivos de sites desconhecidos, em links de mensagens estranhas, em aplicativos de fora da loja oficial e em pen drives de outras pessoas. Baixe só da loja oficial: lá, os aplicativos passam por verificação.
+
+O celular voltou ao normal. Aí, chegou outro presente no portão, com um laço enorme: outro jogo pago, de graça! O Rafa cruzou os braços: grátis demais? Hoje não, cavalinho! Missão cumprida!
+
+Onde eu uso isso? Antes de baixar um jogo, confira se ele é da loja oficial. Quando o celular pedir para atualizar, aceite: isso ajuda a proteger. E, se aparecerem propagandas do nada, pode ser um adware.
+
+Agora é com vocês: abram a Missão 1 no portal e desmascarem os malwares!

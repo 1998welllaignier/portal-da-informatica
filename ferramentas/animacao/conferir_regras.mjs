@@ -71,6 +71,7 @@ datado.length ? ruim("texto datado na tela (vídeo precisa ser reaproveitável):
 const arqFalas = path.join(pasta, "falas.txt");
 const cenasCaua = fs.existsSync(arqFalas) ? fs.readFileSync(arqFalas, "utf8").split(/\n\s*\n/).filter(f => /Cauã/.test(f)).length : 0;
 const trocasCaua = (html.match(/\[\s*["']Cauã["']\s*,\s*["']Kauã["']\s*\]/g) || []).length;
+if (cenasCaua && /6ano-b[2-4]/.test(path.resolve(process.argv[2] || ""))) ruim("o menino do 6º ano, do 2º bimestre em diante, é o Miguel (regra 46b)");
 if (trocasCaua < cenasCaua) ruim(`"Cauã" em ${cenasCaua} cena(s) do falas.txt e só ${trocasCaua} troca(s) ["Cauã", "Kauã"] em VIDEO.trocas (index.html): a legenda sairia com o nome errado (regra 47)`);
 else if (cenasCaua) bom(`legenda escreve "Kauã" nas ${cenasCaua} cena(s)`);
 if (telaTxt.some(x => /Cauã/.test(x))) ruim('texto de tela com "Cauã": na tela o nome é sempre "Kauã" (regra 47)');
