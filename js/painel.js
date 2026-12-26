@@ -397,10 +397,11 @@
     saPintar();
   }
   /* 🔑 P14 (08/12/2026): as tarefas da turma estão abertas AGORA? Usa a regra do próprio aluno (P.trava.regraTurma, js/trava.js) */
+  const aulaFim = H => !!(H && H.finalizadaEm && H.iniciadaDia !== N.hoje() && new Date(saMs(H.finalizadaEm)).toDateString() === new Date().toDateString());   // 🏁 já finalizada hoje
   function tarefasTurma(t, g, lib, H) {
     const ms = P.relogio.agora(), r = P.trava.regraTurma(t.id, g || {}, lib || {}, H && H.dia === N.hoje() ? H : null, ms);
     const so = Object.entries((lib || {}).alunos || {}).filter(([, ate]) => ate > ms).length, mais = so ? ` · 🔓 ${so} ${so === 1 ? "aluno liberado à parte" : "alunos liberados à parte"}` : "";
-    const fin = H && H.finalizadaEm && H.iniciadaDia !== N.hoje() && new Date(saMs(H.finalizadaEm)).toDateString() === new Date().toDateString();
+    const fin = aulaFim(H);
     const [c, txt] = r.fechada ? ["off", fin ? "🔒 fechadas (aula finalizada)" : `🔒 fechadas por você até ${saHm(lib.fechadaAte)}`]
       : r.sempre ? ["on", "🟢 sempre abertas (▶️ “só depois de Iniciar” está desligado)"]
       : r.liberada ? ["on", `🔓 liberadas por você até ${saHm(r.liberada)}`]
@@ -420,7 +421,7 @@
     const AV = H.dia === hoje && H.avaliativa && H.avaliativa.dia === hoje ? H.avaliativa : null;
     const provaOn = !!(PV.aberta && PV.dia === hoje && (!PV.ate || PV.ate > agora));
     const S = [], A = [];
-    S.push({ k: "aula", c: ini ? "on" : "off", txt: ini ? `▶️ Aula: iniciada${H.iniciadaEm ? " às " + saHm(saMs(H.iniciadaEm)) : ""}` : "▶️ Aula: não iniciada", ir: [aula, "#pp-barra-aula"], tit: "O ▶️ Iniciar a aula fica na 📌 Missão de hoje, na aba 🎤 Aula" });
+    S.push({ k: "aula", c: ini ? "on" : "off", txt: ini ? `▶️ Aula: iniciada${H.iniciadaEm ? " às " + saHm(saMs(H.iniciadaEm)) : ""}` : aulaFim(H) ? `🏁 Aula finalizada às ${saHm(saMs(H.finalizadaEm))}` : "▶️ Aula: não iniciada", ir: [aula, "#pp-barra-aula"], tit: "O ▶️ Iniciar a aula fica na 📌 Missão de hoje, na aba 🎤 Aula" });
     S.push(vivo ? { k: "momento", c: "on", txt: vivo === "video" ? "🎬 No telão: vídeo" : "📖 No telão: leitura guiada", ir: [aula, "#pp-ferr"], tit: "Aberto pela 🎤 Aula ao vivo" }
       : ini && H.espera && !H.largadaEm ? { k: "momento", c: "on", txt: "🚦 Sala de espera: aberta", ir: [aula, "#pp-barra-aula"], tit: "Os alunos esperam na sala de espera até a 🏁 largada" }
       : { k: "momento", c: "off", txt: "🚦 Telão: nada no ar", ir: [aula, "#pp-ferr"], tit: "Vídeo e leitura guiada começam pela 🎤 Aula ao vivo" });
@@ -490,14 +491,16 @@
         <p>🔐 <b>Aluno que trocou de computador</b>: o aviso aparece aqui, com data e hora; tocar nele 🔓 libera a entrada no computador novo (o antigo sai sozinho). Só libere se foi o próprio aluno que trocou.</p>
         <p>⚙️ escolhe quais sinais aparecem, deixa o quadro numa linha só ou esconde. Na 🎤 Aula ao vivo com 2 telas, ele aparece também no seu lado; com 1 tela não, porque essa tela vai para o projetor.</p></div>` : ""}`;
   }
-  /* 📊 25/12/2026 (aprovado): no 📒 Diário o quadro fica numa linha só (cobria mais da metade da tela); ▾ abre só ali, sem mudar o ⚙️ das outras abas */
+  /* 📊 25/12/2026 (aprovado): no 📒 Diário o quadro fica numa linha só (cobria mais da metade da tela); ▾ abre só ali, sem mudar o ⚙️.
+     26/12/2026 (folha 3, aprovada): vale em TODAS as abas, menos na 🎤 Aula, que segue o ⚙️ */
   let saAbertoDiario = false;
-  const saNoDiario = () => /^#\/painel\/(diario|sige)(\/|$)/.test(location.hash), saMini = () => saNoDiario() ? !saAbertoDiario : !!SA.cfg.mini;
+  const saNoDiario = () => !/^#\/painel\/aula(\/|$)/.test(location.hash), saMini = () => saNoDiario() ? !saAbertoDiario : !!SA.cfg.mini;
   function saPintar() {
     saPalco(); try { fhAplicar(); } catch (e) {}
     // 🔑 a linha 🚨 Se precisar acompanha a aula (antes ficava com o texto de quando a aba abriu)
     try { const em = document.querySelector(".painel-prof .pp-emerg"), tE = em && em.dataset.turma === SA.tid && turmasDeAula().find(x => x.id === SA.tid);
       if (tE && SA.d.geral && SA.d.hoje !== undefined && SA.d.liberar !== undefined) { const tx = tarefasTurma(tE, SA.d.geral, SA.d.liberar || {}, SA.d.hoje || {}).txt, sp = em.querySelector(".st"); if (sp.textContent !== tx) sp.textContent = tx; } } catch (e) {}
+    try { const st = document.querySelector(".painel-prof .pp-hoje .pp-ini-st.on"), tE = document.querySelector(".painel-prof .pp-emerg"); if (st && tE && tE.dataset.turma === SA.tid && aulaFim(SA.d.hoje)) { st.className = "pp-ini-st off"; st.textContent = `🏁 Aula finalizada às ${saHm(saMs(SA.d.hoje.finalizadaEm))}`; } } catch (e) {}
     try { mesaPintar(); } catch (e) { console.warn("mesa", e); }
     if (!SA.box || !SA.box.isConnected) return;
     if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; if (P.guarda) P.guarda.por(SA.box); medirTopo(); return; }
@@ -523,7 +526,8 @@
   function mesaMontar(el, t, u) {
     MESA.t = t; MESA.u = u;
     if (!MESA.box) { MESA.box = document.createElement("section"); MESA.box.className = "pp-mesa"; MESA.box.setAttribute("aria-label", "Mesa da aula"); MESA.box.addEventListener("click", mesaClique); }
-    const ferr = el.querySelector("#pp-ferr"); (ferr || el.querySelector("#aula")).before(MESA.box);
+    (el.querySelector("#pp-barra-aula") || el.querySelector("#pp-ferr") || el.querySelector("#aula")).before(MESA.box);   // 26/12/2026 (folha 3, aprovada): logo no alto (ficava duas telas para baixo)
+    { const esP = el.querySelector(".es-prof"); if (esP) MESA.box.after(esP); }   // e a 🚦 sala de espera (2 linhas) logo embaixo dela
     MESA.box._html = ""; mesaPintar();
   }
   function mesaTelaAgora(tid) {   // o que está na tela de todos agora: video | leitura | youtube | quadro | espelho | ""
@@ -554,7 +558,9 @@
     const ch = (k, on, tit, sub, extra) => `<button type="button" class="ms-it${on ? " on" : ""}${extra || ""}" data-ms="${k}" role="switch" aria-checked="${on}"><span class="ms-t"><b>${tit}</b><small>${sub}</small></span><span class="ms-est">${on ? "LIGADO" : "DESLIG."}</span><span class="ms-sw" aria-hidden="true"></span></button>`;
     const ac = (k, r, tit) => `<button type="button" class="ms-ac" data-ms="${k}"${tit ? ` title="${esc(tit)}"` : ""}>${r}</button>`;
     const fo = P.foraAula ? Object.keys(P.foraAula.lista(e.t.id)).length : 0;
-    return `<div class="ms-top"><h2>🎛️ Mesa da aula · ${esc(nomeTurma(e.t.id))}</h2><span class="ms-rel">▶️ Iniciada${e.ini ? " às " + e.ini : ""}</span>${ac("finalizar", "🏁 Finalizar a aula", "As tarefas fecham e o pódio aparece no placar e na tela dos alunos")}</div>
+    const naEsp = !e.tarefas && e.espera && !e.largada;   // 🏁 na sala de espera a largada é um botão grande no alto da Mesa (e a chave volta depois dela: cada comando num lugar só)
+    return `<div class="ms-top"><h2>🎛️ Mesa da aula · ${esc(nomeTurma(e.t.id))}</h2><span class="ms-mis">📌 ${e.H.mid ? esc(e.missao) : "Sem missão: cada aluno escolhe a sua"}</span><span class="ms-rel">▶️ Iniciada${e.ini ? " às " + e.ini : ""}</span>${ac("finalizar", "🏁 Finalizar a aula", "As tarefas fecham e o pódio aparece no placar e na tela dos alunos")}</div>
+      ${naEsp ? `<div class="ms-larg"><button type="button" class="btn btn-grande" data-ms="tarefas">🏁 Dar a largada</button><span>🚦 A turma está na sala de espera. A largada abre as tarefas para todos juntos.</span></div>` : ""}
       <div class="ms-grid">
         <div class="ms-g"><h3>📽️ Na tela de todos</h3><p class="ms-s">Só uma de cada vez: ligar uma desliga a outra. Desligar = a turma volta para a missão.</p>
           ${ch("video", e.tela === "video", "🎬 Vídeo da missão", "no projetor e em todos os computadores, juntos")}
@@ -565,7 +571,7 @@
           ${e.aviso ? ch("aviso", !e.avisoTocado, "📢 Aviso de hoje", e.avisoTocado ? "já passou nesta aula (ligar = tocar de novo)" : esc(e.aviso.faixa) + (e.aviso.video ? " · toca antes do vídeo" : ""), " ms-aviso") : ""}
           <p class="ms-acs">${ac("palco", "🎤 Aula ao vivo", "Sala de espera ao vivo, vídeo, leitura, ⚔️ Revanche, 🚂 Trem e 📢 aviso")}${ac("roleta", "🎡 Roleta", "Sorteia um aluno em todas as telas")}</p></div>
         <div class="ms-g"><h3>🔑 Tarefas e regras</h3><p class="ms-s">O que o aluno pode fazer agora.</p>
-          ${ch("tarefas", e.tarefas, "🏁 Tarefas abertas", e.tarefas ? (e.espera ? "a largada foi dada · desligar volta à 🚦 sala de espera" : "desligar leva a turma à 🚦 sala de espera") : e.espera && !e.largada ? "🚦 turma na sala de espera · ligar = dar a largada" : esc(e.tarefasTxt.replace(/^[^ ]+ /, "")))}
+          ${naEsp ? `<p class="ms-info">🏁 Tarefas <b>fechadas</b> até a largada</p>` : ch("tarefas", e.tarefas, "🏁 Tarefas abertas", e.tarefas ? (e.espera ? "a largada foi dada · desligar volta à 🚦 sala de espera" : "desligar leva a turma à 🚦 sala de espera") : esc(e.tarefasTxt.replace(/^[^ ]+ /, "")))}
           ${ch("travar", e.travar, "🔒 Só a missão de hoje", esc(e.missao))}
           ${ch("cheia", e.cheia, "🖥️ Tela cheia obrigatória", "quem sair fica travado até voltar")}
           ${ch("lab", e.lab, "♾️ Laboratório", "treino sem fim depois do Básico (todas as turmas)")}
@@ -715,7 +721,7 @@
         toast("🔓 Entrada liberada: o aluno digita o código de novo no computador novo; o antigo sai sozinho."); } catch (e) { toast("Não foi possível liberar: " + (e.message || e)); } })();
     if (b.dataset.stIr) {
       const [rota, alvo] = b.dataset.stIr.split("|"); if (!rota) return;   // aviso que só informa (ex.: ⏰ relógio)
-      const ir = () => { const el = alvo && document.querySelector(".painel-prof " + alvo); if (!el) return false; if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("pp-st-pisca"); setTimeout(() => el.classList.remove("pp-st-pisca"), 2200); return true; };
+      const ir = () => { const el = alvo && document.querySelector(".painel-prof " + alvo); if (!el) return false; for (let x = el; x; x = x.parentElement) if (x.tagName === "DETAILS") x.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.add("pp-st-pisca"); setTimeout(() => el.classList.remove("pp-st-pisca"), 2200); return true; };
       if (location.hash.split("?")[0] === rota || (rota === "#/painel" && location.hash === "#/painel")) { ir(); return; }
       location.hash = rota; let n = 0; const tenta = () => { if (ir() || ++n > 12) return; setTimeout(tenta, 400); }; setTimeout(tenta, 600);
     }
@@ -724,8 +730,8 @@
     const c = SA.cfg, dlg = h(`<dialog class="pp-dlg pp-st-dlg"><form method="dialog"><h2>⚙️ Quadro de status da aula</h2>
       <p class="ajuda">Mostra o que está valendo agora na turma escolhida, em todas as abas do painel. Vale para todos os seus computadores.</p>
       <p><label><input type="checkbox" id="st-mostrar" ${c.mostrar !== false ? "checked" : ""}> 📊 Mostrar o quadro <small>(⭐ padrão: ligado)</small></label></p>
-      <p><label><input type="radio" name="st-mini" value="0" ${!c.mini ? "checked" : ""}> Aberto, com todos os sinais e avisos <small>(⭐ padrão)</small></label><br>
-        <label><input type="radio" name="st-mini" value="1" ${c.mini ? "checked" : ""}> Numa linha só (aula, momento, nota e quem está dentro)</label></p>
+      <p><label><input type="radio" name="st-mini" value="0" ${!c.mini ? "checked" : ""}> Na aba 🎤 Aula: aberto, com todos os sinais e avisos <small>(⭐ padrão)</small></label><br>
+        <label><input type="radio" name="st-mini" value="1" ${c.mini ? "checked" : ""}> Na aba 🎤 Aula: numa linha só (aula, momento, nota e quem está dentro)</label><br><small>Nas outras abas ele fica sempre numa linha; toque no ▾ para abrir.</small></p>
       <fieldset><legend>Painel da aula</legend>
       <p><label><input type="checkbox" id="st-fh" ${c.foraHora !== false ? "checked" : ""}> 🚦 Deixar opacos os botões fora da hora, com o porquê (⭐ padrão: ligado)</label></p>
       <p><label><input type="checkbox" id="st-at" ${c.atalhos === true ? "checked" : ""}> 🎬 📖 Mostrar os atalhos Vídeo e Leitura nas 🧰 Ferramentas (⭐ padrão: desligado; os dois ficam dentro da 🎤 Aula ao vivo)</label></p>
@@ -1862,20 +1868,22 @@
     document.body.appendChild(dlg); dlg.showModal();
     const fechado = new Promise(r => dlg.addEventListener("close", () => { dlg.remove(); r(); }));
     const c = dlg.querySelector("#ini-c");
+    /* 26/12/2026 (folha 3 da varredura, desenho aprovado): cada opção numa linha curta, a explicação no "?" e o botão preso embaixo, sempre à vista */
+    const op1 = (id, on, rot, exp, sempre) => `<div class="ini-op"><label><input type="checkbox" id="${id}" ${on ? "checked" : ""}> <b>${rot}</b></label><button type="button" class="ini-q" aria-expanded="false" aria-label="O que é: ${rot.replace(/^\S+ /, "")}">?</button>${sempre ? `<p class="ini-ja">${sempre}</p>` : ""}<p class="ini-exp" hidden>${exp}</p></div>`;
     const passo2 = async () => {
       c.innerHTML = `<h2>▶️ Iniciar a aula</h2>
         <p><label>Turma <select id="ini-t">${turmas.map(x => `<option value="${x.id}" ${atual && x.id === atual.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label></p>
         <p class="pp-ini-rm" id="ini-rm" hidden></p>
         <p class="pp-ini-casa" id="ini-casa" hidden></p>
         <p><label>📌 Missão de hoje <select id="ini-m"><option value="">Carregando…</option></select></label></p>
-        <p><label class="pp-auto"><input type="checkbox" id="ini-trav" checked> 🔒 Travar nela (o aluno cai direto nesta missão e as outras ficam fechadas)</label></p>
         <div class="pp-ini-dupla" id="ini-dupla" hidden></div>
-        <p><label class="pp-auto"><input type="checkbox" id="ini-espera" checked> 🚦 Sala de espera: as tarefas só abrem quando você der a 🏁 largada (quem chega cedo joga o aquecimento, monta o avatar e ganha pontos)</label></p>
-        <p><label class="pp-auto"><input type="checkbox" id="ini-tela"> 🖥️ Exigir tela cheia dos alunos (fora da tela cheia, a apostila trava)</label></p>
-        <div class="pp-ini-av" id="ini-av"></div>
-        <p class="ajuda">Antes de você iniciar, os alunos já podem entrar e ler os textos, mas as tarefas ficam fechadas.</p>
-        <p class="erro" id="ini-e" hidden></p>
-        <div class="row-btns"><button type="button" class="btn btn-grande" id="ini-ok">▶️ Iniciar a aula</button><button class="btn btn-sec" value="x">Cancelar</button></div>`;
+        <div class="ini-ops">${op1("ini-trav", true, "🔒 Travar nesta missão", "O aluno cai direto nesta missão, e as outras ficam fechadas.")}
+          ${op1("ini-espera", true, "🚦 Sala de espera", "As tarefas só abrem quando você der a 🏁 largada. Quem chega cedo joga o aquecimento, monta o avatar e ganha pontos.")}
+          ${op1("ini-tela", false, "🖥️ Exigir tela cheia", "Fora da tela cheia, a apostila do aluno trava até ele voltar.")}
+          <div class="pp-ini-av" id="ini-av"></div></div>
+        <div class="ini-pe"><p class="ini-sem" id="ini-sem" hidden>⚠️ Sem missão: cada aluno escolhe a sua</p><p class="erro" id="ini-e" hidden></p>
+          <div class="row-btns"><button type="button" class="btn btn-grande" id="ini-ok">▶️ Iniciar a aula</button><button class="btn btn-sec" value="x">Cancelar</button></div></div>`;
+      c.addEventListener("click", ev => { const b = ev.target.closest(".ini-q"); if (!b) return; const x = b.closest(".ini-op").querySelector(".ini-exp"); x.hidden = !x.hidden; b.setAttribute("aria-expanded", String(!x.hidden)); });
       const selT = c.querySelector("#ini-t"), selM = c.querySelector("#ini-m"), trav = c.querySelector("#ini-trav");
       let ctx = null;
       const carregar = async () => {
@@ -1893,6 +1901,7 @@
           const alvo = rm.aid && (cat().apostilas.find(a => a.id === rm.aid) || {}).especial ? "esp|" + rm.aid : rm.mid || "";
           if (alvo && [...selM.options].some(o => o.value === alvo)) selM.value = alvo; }
         trav.disabled = !selM.value; if (!selM.value) trav.checked = false; else if (rm) trav.checked = true;
+        c.querySelector("#ini-sem").hidden = !!selM.value;
         const casa = ctx.alunos.filter(a => a.emCasa);
         const cx = c.querySelector("#ini-casa");
         await montarDupla(t).catch(e => console.warn("aula dupla", e));
@@ -1908,8 +1917,9 @@
         const rmAv = !!(P.remarcar && (P.remarcar.para(t.id, N.hoje()) || {}).avaliativa);   // 📆 a aula remarcada para hoje era a avaliação
         const modo = modoAvaliar(T), dia = diaAvaliacao(t, T), hj = N.hoje(), marcado = (modo === "aula" && dia === hj) || rmAv;
         avCtx = { T, modo, dia };
-        bx.innerHTML = `<p><label class="pp-auto"><input type="checkbox" id="ini-av-ck" ${marcado ? "checked" : ""}> 📝 <b>Esta aula é a AVALIAÇÃO do bimestre</b></label></p>
-          <p class="ajuda">${rmAv && !(modo === "aula" && dia === hj) ? `Já veio marcada porque a aula remarcada para hoje era a avaliação do bimestre. ` : marcado ? `Já veio marcada porque esta turma está em <b>“📝 Aula avaliativa”</b> e hoje é o dia da avaliação dela. ` : modo === "aula" ? `Esta turma está em <b>“📝 Aula avaliativa”</b>${dia ? `; o dia da avaliação dela é ${esc(dataBR(dia))}` : ""}. ` : `Marque só se esta aula valer a nota do bimestre, no lugar da prova (escolha de cada turma em 📝 Prova › 🧭 Como avaliar este bimestre?). `}A pontuação das atividades com correção automática do 🟢 Básico vira a nota de 0 a 10 (vale até 5,0 no boletim). Precisa de uma 📌 missão escolhida.</p>`;
+        // o porquê de já vir marcada fica sempre à vista; o resto, no "?"
+        bx.innerHTML = op1("ini-av-ck", marcado, "📝 Vale a nota do bimestre", `<b>Esta aula é a AVALIAÇÃO do bimestre</b>, no lugar da prova (a escolha de cada turma fica em 📝 Prova › 🧭 Como avaliar este bimestre?). A pontuação das atividades com correção automática do 🟢 Básico vira a nota de 0 a 10 (vale até 5,0 no boletim). Precisa de uma 📌 missão escolhida.`,
+          rmAv && !(modo === "aula" && dia === hj) ? `Já veio marcada porque a aula remarcada para hoje era a avaliação do bimestre.` : marcado ? `Já veio marcada porque esta turma está em <b>“📝 Aula avaliativa”</b> e hoje é o dia da avaliação dela.` : modo === "aula" ? `Esta turma está em <b>“📝 Aula avaliativa”</b>${dia ? `; o dia da avaliação dela é ${esc(dataBR(dia))}` : ""}.` : "");
       };
       // 👥 AULA DUPLA (17/11/2026): turmas com aula no mesmo dia e horário podem ser iniciadas juntas
       //    (cada uma com a sua missão e o seu diário) ou separadas. Desliga em Configurações › "Nunca juntar turmas".
@@ -1958,7 +1968,7 @@
       const lerTela = () => db().collection("config").doc("tela_" + selT.value).get().then(sn => { const d = sn.exists ? sn.data() : {}; c.querySelector("#ini-tela").checked = !!d.cheia; }).catch(() => {});
       lerTela(); selT.addEventListener("change", lerTela);
       selT.onchange = () => carregar().catch(e => console.warn(e));
-      selM.onchange = () => { trav.disabled = !selM.value; trav.checked = !!selM.value; };
+      selM.onchange = () => { trav.disabled = !selM.value; trav.checked = !!selM.value; c.querySelector("#ini-sem").hidden = !!selM.value; };
       await carregar();
       c.querySelector("#ini-ok").onclick = async () => {
         const b = c.querySelector("#ini-ok"); b.disabled = true; b.textContent = "Iniciando…";
@@ -4393,7 +4403,7 @@
           ${C.missoes.filter(m => m.id !== "rc").map(m => `<option value="${esc(m.id)}" ${hj && hj.mid === m.id ? "selected" : ""}>${esc(m.icone || "")} ${esc(SIG(m.id))} · ${esc(((m.titulo || "").replace(/^[^–]*–\s*/, "") || curto(m)).slice(0, 60))}${esc(sitMis(sit, m.id))}</option>`).join("")}</select></label>
         <label class="pp-auto" title="${hj ? "Só a missão de hoje fica com as tarefas abertas" : "Escolha primeiro a missão de hoje na lista"}"><input type="checkbox" data-hj="trav" ${hj && hj.travar ? "checked" : ""} ${hj ? "" : "disabled"}> 🔒 Travar só nela</label>
         <span class="st">${hj ? (hj.travar ? "🔒 os alunos só fazem as tarefas desta missão" : "✔ o aluno cai direto nela ao digitar o código") : "nenhuma missão definida para hoje"}</span>
-        <span class="pp-ini-st ${iniciada ? "on" : "off"}">${iniciada ? `▶️ Aula iniciada às ${new Date(hj0.iniciadaEm || Date.now()).toTimeString().slice(0, 5)}` : `⏳ Aula não iniciada: tarefas fechadas <button class="btn btn-peq" type="button" data-hj="ini">▶️ Iniciar a aula</button>`}</span>`;
+        <span class="pp-ini-st ${iniciada ? "on" : "off"}">${iniciada ? `▶️ Aula iniciada às ${new Date(hj0.iniciadaEm || Date.now()).toTimeString().slice(0, 5)}` : `${aulaFim(hj0) ? `🏁 Aula finalizada às ${saHm(saMs(hj0.finalizadaEm))}: tarefas fechadas` : "⏳ Aula não iniciada: tarefas fechadas"} <button class="btn btn-peq" type="button" data-hj="ini">▶️ Iniciar a aula</button>`}</span>`;
       { const bIni = box.querySelector('[data-hj="ini"]'); if (bIni) bIni.onclick = () => iniciarAula(u, { manual: true, tid: t.id }); }
       el.querySelector(".pp-barra").appendChild(box);
       const sel = box.querySelector('[data-hj="sel"]'), trav = box.querySelector('[data-hj="trav"]');

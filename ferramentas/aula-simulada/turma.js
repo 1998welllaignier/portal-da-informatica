@@ -37,6 +37,8 @@ async function pagina(browser, papel, vp) {
     window.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(real() + dz); } static now() { return real() + dz; } }; }, desvio[papel]);
   // 🎬📖 vinhetinhas (27/11/2026): desligadas nos roteiros antigos (eles testam o resto da aula sem esperar a vinheta); o roteiro-vinheta.js liga com VINHETA=1
   if (!process.env.VINHETA) await ctx.addInitScript(() => { try { localStorage.setItem("portal:vinhetas", "0"); } catch (e) {} });
+  // 📋 26/12/2026: no painel, a lista da sala de espera e as "Mais opções" nascem fechadas; nos roteiros ficam abertas (quem testa isso limpa portal:esAbertas)
+  await ctx.addInitScript(() => { try { if (!localStorage.getItem("portal:esAbertas")) localStorage.setItem("portal:esAbertas", '["lista","mais"]'); } catch (e) {} });
   // 📣 avisos "Li e entendi" (25/12/2026): desligados nos roteiros (senão a janela cobriria os cliques); quem testa os avisos chama T.comAvisos(pg)
   await ctx.addInitScript(() => { try { if (!localStorage.getItem("portal:avisosTeste")) localStorage.setItem("portal:avisosLidos", "0"); } catch (e) {} });
   await ctx.route("**/firebase-app-compat.js", r => r.fulfill({ body: FB, contentType: "application/javascript" }));

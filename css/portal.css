@@ -4412,3 +4412,21 @@ dialog.aviso-lido h2{margin:0 0 14px;font-size:1.5rem}
 .pp-virada-falta, .pp-fora-bim { background: #fef3c7 !important; color: #78350f; border-radius: 12px; padding: 12px 16px; } .pp-fora-bim .btn { margin: 0 0 0 8px; }
 .cal-t input, .cal-mais input, .pp-pend-faixa input { padding: 8px; border: 1.5px solid #cbd5e1; border-radius: 10px; font: inherit; } .cal-dias { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; } .cal-d { border: 0; border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 700; background: #e8edf5; color: #334155; cursor: pointer; } .cal-d.meu { background: #dbeafe; color: #1e3a8a; } .cal-d.tem { background: #dcfce7; color: #14532d; }
 .pp-status.mini .pp-guarda { padding: 3px 9px; font-size: .82rem; margin-right: 4px; } .pp-status.mini .pp-guarda.g-ok .g-longo { display: none; }
+
+/* 📋 FOLHA 3 DA VARREDURA (26/12/2026, desenho aprovado pelo professor): janela ▶️ Iniciar curta, 🎛️ Mesa no alto, sala de espera em duas linhas */
+.pp-ini-dlg { width: min(560px, calc(100vw - 20px)); max-width: none; }
+.ini-ops { border-top: 1px solid var(--linha); margin-top: 10px; }
+.ini-op { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid var(--linha); }
+.ini-op label { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; font-size: 1.05rem; } .ini-op input[type=checkbox] { width: 22px; height: 22px; flex: none; }
+.ini-q { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #e2e8f0; color: #14213d; font: inherit; font-weight: 800; cursor: pointer; } .ini-q:hover, .ini-q[aria-expanded="true"] { background: #bfdbfe; } .ini-q:focus-visible { outline: 3px solid #0d9488; outline-offset: 2px; }
+.ini-exp, .ini-ja { grid-column: 1 / -1; margin: 0 0 4px 32px; font-size: .95rem; color: #475569; } .ini-exp[hidden] { display: none; } .ini-ja { color: #1e3a8a; }
+.ini-pe { position: sticky; bottom: -22px; margin: 0 -22px -22px; padding: 10px 22px 16px; background: #f1f5f9; border-top: 1px solid var(--linha); z-index: 2; } .ini-pe .row-btns { margin: 0; } .ini-pe #ini-ok { flex: 1; background: #157a3f; border-color: #157a3f; }
+.ini-sem { margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; background: #fef3c7; color: #7c2d12; font-weight: 800; text-align: center; } .ini-sem[hidden] { display: none; }
+@media (max-width: 700px) { .ini-pe { bottom: -16px; margin: 0 -16px -16px; padding: 10px 16px 12px; } }
+.ms-mis { background: #dcfce7; color: #14532d; font-weight: 700; border-radius: 999px; padding: 6px 14px; }
+.ms-larg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; color: #fff; } .ms-larg .btn { background: #16a34a; border-color: #16a34a; color: #fff; } .ms-larg span { flex: 1 1 260px; }
+.es-linha > summary, .es-ajs > summary { align-items: center; padding: 10px 14px; } .es-linha .es-prof-topo { display: inline-flex; gap: .5rem; } .es-prof-h { font-size: 1.1rem; }
+.es-linha .es-prof-n { font-size: 1.05rem; padding: .1rem .7rem; } .es-linha > summary small { font-size: .95rem; color: #475569; }
+html.vn .pp-freq th .pp-vieram { color: #86efac; }
+body.com-mesa .es-prof .es-prof-acao { display: none; }   /* a largada e a 🎤 Aula ao vivo estão na Mesa */
+@media (min-width: 1300px) { body:has(.painel-prof) .mus-ui { left: 16px; bottom: 124px; } }   /* 🎵 no canto vazio: antes tapava o começo dos nomes e das chaves */

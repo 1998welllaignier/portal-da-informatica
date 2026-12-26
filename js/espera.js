@@ -557,7 +557,9 @@
     };
     /* 🗄️ CONTROLES EM GAVETAS (29/11/2026, pedido do professor: "abas de esconder, com um nome que diz o que tem dentro"):
        cada gaveta abre ao clicar no título; a que ele abriu continua aberta quando o quadro se redesenha. */
-    const abertas = new Set();
+    // 26/12/2026 (folha 3, aprovada): a lista de quem entrou e as gavetas de ajustes ficam em duas linhas; cada uma lembra, neste computador, se foi deixada aberta
+    const abertas = new Set((() => { try { return JSON.parse(localStorage.getItem("portal:esAbertas") || "[]"); } catch (e) { return []; } })());
+    const lembrarAbertas = () => { try { localStorage.setItem("portal:esAbertas", JSON.stringify(["lista", "mais"].filter(x => abertas.has(x)))); } catch (e) {} };
     const gav = (g, titulo, resumo, corpo) => `<details class="es-gav" data-g="${g}"${abertas.has(g) ? " open" : ""}><summary>${titulo} <small>${resumo}</small></summary><div class="es-gav-in">${corpo}</div></details>`;
     const gavetasLobby = () => !carteiro ? "" : gav("interacoes", "🎉 Interações entre os alunos", salaLiga ? "ligadas · figurinhas, toca aqui e jogos com colegas" : "🔕 desligadas",
         `<p class="ajuda">Desligue para pausar na hora tudo o que aparece na tela dos colegas (figurinhas, toca aqui, desafios e as salas do servidor).</p><button type="button" class="btn btn-sec btn-peq es-sala-liga" title="Figurinhas, toca aqui e jogos juntos entre os alunos">${salaLiga ? "🎉 Interações: ligadas" : "🔕 Interações: desligadas"}</button>`)
@@ -637,7 +639,7 @@
       ligarInteracoes: async v => { if (!carteiro) return; await carteiro.ligar(v); salaLiga = !!v; desenhar(); },
       largada: () => { if (carteiro) carteiro.largada().catch(() => {}); } };
     const ligarGavetas = () => {
-      box.querySelectorAll(".es-gav").forEach(d => { if (abertas.has(d.dataset.g)) d.open = true; d.addEventListener("toggle", () => { if (d.open) abertas.add(d.dataset.g); else abertas.delete(d.dataset.g); if (d.open && d.dataset.g === "mesas") pintarMesas(); }); });
+      box.querySelectorAll(".es-gav").forEach(d => { if (abertas.has(d.dataset.g)) d.open = true; d.addEventListener("toggle", () => { if (!d.isConnected) return; if (d.open) abertas.add(d.dataset.g); else abertas.delete(d.dataset.g); if (/^(lista|mais)$/.test(d.dataset.g)) lembrarAbertas(); if (d.open && d.dataset.g === "mesas") pintarMesas(); }); });
       box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const k = b.dataset.pc, v = JSON.parse(b.dataset.v); b.disabled = true;
         salvarPraca({ [k]: v }).then(() => P.toast && P.toast("🎮 Servidor da turma: " + (OPC.find(o => o[0] === k) || [])[1] + " → " + b.textContent.replace(" ⭐", ""))); });
       box.querySelectorAll("[data-av]").forEach(b => b.onclick = () => { b.disabled = true; salvarAviso({ [b.dataset.av]: JSON.parse(b.dataset.v) }).then(() => P.toast && P.toast("📢 Aviso da semana: salvo")); });
@@ -678,15 +680,16 @@
         carteiro.danca(dancaDe()).catch(e => console.warn("danca", e));
         carteiro.meta({ degraus: mt.map(x => Math.max(x * n, Math.round(120 * x / mt[0]))), soma: dentro.reduce((a, al) => a + (pe[al.id] || 0), 0) }).catch(e => console.warn("meta", e)); }
       box.className = "painel es-prof";
-      box.innerHTML = `<div class="es-prof-topo"><h2>🚦 Sala de espera · ${esc(rotulo)}</h2><span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span></div>
+      const faltam = fora.map(a => esc((a.nome || "").split(" ")[0])), fTx = faltam.length > 8 ? faltam.slice(0, 7).join(", ") + ` e mais ${faltam.length - 7}` : faltam.join(", ").replace(/, ([^,]*)$/, " e $1");
+      box.innerHTML = `<details class="es-gav es-linha" data-g="lista"${abertas.has("lista") ? " open" : ""}><summary><span class="es-prof-topo"><b class="es-prof-h">🚦 Sala de espera:</b> <span class="es-prof-n"><b>${dentro.length}</b> de ${dentro.length + fora.length} já entraram</span></span> <small>${fora.length ? (fora.length > 1 ? "faltam " : "falta ") + fTx : "todo mundo entrou 🎉"}</small></summary><div class="es-gav-in">
         <div class="es-prof-listas">
           <div><p class="es-prof-t">✅ Já entraram (${dentro.length})</p><p class="es-chips">${dentro.length ? dentro.map(a => `<span class="es-chip ok">${nome(a)}${pe[a.id] ? ` <small>${pe[a.id]} pts</small>` : ""}${tirar ? `<button type="button" class="es-tirar" data-fora-tirar="${esc(a.id)}" title="🚪 Tirar da aula" aria-label="Tirar ${nome(a)} da aula">🚪</button>` : ""}</span>`).join("") : `<span class="ajuda">ninguém ainda</span>`}</p></div>
           <div><p class="es-prof-t">⏳ Ainda não entraram (${fora.length})</p><p class="es-chips">${fora.length ? fora.map(a => `<span class="es-chip">${nome(a)}</span>`).join("") : `<span class="ajuda">todo mundo entrou 🎉</span>`}</p></div></div>
-        ${btVis()}${P.foraAula && (tirados.size || tirar) ? P.foraAula.bloco(t.id) : ""}
-        ${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
+        ${btVis()}${P.foraAula && (tirados.size || tirar) ? P.foraAula.bloco(t.id) : ""}</div></details>
+        <details class="es-gav es-ajs" data-g="mais"${abertas.has("mais") ? " open" : ""}><summary>⚙️ Mais opções da sala de espera <small>avisos, interações, jogos e servidor</small></summary><div class="es-gav-in">${(() => { const JE = P.jogosEspera; if (!JE) return ""; const lib = JE.liberados(), prox = JE.proximos();
           return `${gavetaAviso()}${gavetasLobby()}<details class="es-prof-jogos es-gav" data-g="sozinho"><summary>👤 Jogos de sozinho (Solo): <b>${lib.length}</b> liberados${prox[0] ? ` · próximo: ${esc(prox[0].ic + " " + prox[0].nome)} em ${prox[0].estreia.slice(8, 10)}/${prox[0].estreia.slice(5, 7)}/${prox[0].estreia.slice(0, 4)}` : ""}</summary>
             <p class="ajuda">Pontos, quantos jogos por dia e 🙈 esconder um jogo: <a href="#/painel/ajustes">⚙️ Configurar › 🎛️ Ajustes da aula</a>.</p><p class="ajuda">Os jogos estreiam sozinhos, pelo calendário. Se quiser, solte um antes da hora:</p>
-            <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>${gavetasPraca()}`; })()}
+            <p class="es-chips">${prox.map(j => `<button type="button" class="btn btn-sec btn-peq" data-lib="${esc(j.id)}" title="Estreia prevista: ${j.estreia.split("-").reverse().join("/")}">${esc(j.ic + " " + j.nome)} · ${j.estreia.slice(8, 10)}/${j.estreia.slice(5, 7)} → 🔓 liberar agora</button>`).join("") || "todos já estão liberados 🎉"}</p></details>${gavetasPraca()}`; })()}</div></details>
         <div class="es-prof-acao">${P.aulaAoVivo ? `${(geral.statusAula || {}).repetidos === true ? `<button type="button" class="btn btn-grande es-aovivo" data-m="video" ${vid ? "" : "disabled title=\"Esta missão ainda não tem vídeo\""}>🎬 Começar pelo vídeo</button><button type="button" class="btn btn-grande es-aovivo" data-m="leitura">📖 Começar pela leitura</button>` : `<button type="button" class="btn btn-grande es-aovivo" data-m="palco" data-fh="aovivo" title="Vídeo, leitura e largada ficam lá dentro">🎤 Abrir a Aula ao vivo</button>`}` : ""}<button type="button" class="btn btn-grande btn-ok es-largada">🏁 Dar a largada</button>
           <p class="ajuda">Na 🎤 Aula ao vivo, comece pelo 🎬 vídeo ou pela 📖 leitura: aparecem em todas as telas ao mesmo tempo; ao fechar, todos voltam para cá. A 🏁 largada abre as tarefas para todos juntos (cada um no seu ritmo). Quem chegar depois da largada entra direto na missão.</p></div>`;
       ligarGavetas();

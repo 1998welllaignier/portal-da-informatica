@@ -679,7 +679,7 @@ html.vn .bt-hoje .anel .meio i { color: rgba(255,255,255,.88); }
 
 /* 🎛️ 24/12/2026: com a Mesa da aula na tela, o quadro de status mostra só os avisos (os sinais já estão nas chaves) */
 html.vn body.com-mesa .painel-prof .pp-status .pp-st-sinais.bento-p, body.com-mesa .painel-prof .pp-status .pp-st-sinais { display: none !important; }
-html.vn .pp-mesa .ms-top h2, .pp-mesa .ms-top h2 { color: #fff !important; }
+html.vn body:not(.modo-placar) .painel-prof .pp-mesa .ms-top h2, .pp-mesa .ms-top h2 { color: #fff !important; }   /* 26/12/2026: a regra geral dos títulos do painel ganhava desta, e o título ficava azul no azul */
 
 /* 📊 quadro de status "numa linha só" de verdade (25/12/2026): antes os quadradinhos continuavam altos, em 3 linhas */
 html.vn .pp-status.mini .pp-st-sinais.bento-p,html.vn .pp-status.mini .pp-st-sinais{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}
