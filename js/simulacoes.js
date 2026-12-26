@@ -262,7 +262,7 @@
           <p class="cb-robo"><button type="button" class="btn btn-sec btn-peq" id="${at.id}-robo">🤖 Me ajuda, robô!</button> <span>${robo ? md(robo) : ""}</span></p>
           <p class="cb-cont">🧪 Testes feitos: <b>${testes}</b>${testes < minT ? ` · faça pelo menos ${minT} combinações diferentes para liberar as perguntas` : " · perguntas liberadas 👇"}</p>
           ${testes >= minT ? `<div class="cb-pergs"><b>3. Responda</b>${at.perguntas.map((q, i) => `<fieldset class="esc-q ${marcas[i] || ""}"><legend>${md(q.p)}</legend>
-            ${q.opcoes.map((o, k) => `<label class="esc-op"><input type="radio" name="${at.id}-q${i}" value="${k}" ${st.esc[i] === k ? "checked" : ""}> ${md(o)}</label>`).join("")}
+            ${P.util.ordemDe(at.id + "-q" + i, q.opcoes).map(k => [q.opcoes[k], k]).map(([o, k]) => `<label class="esc-op"><input type="radio" name="${at.id}-q${i}" value="${k}" ${st.esc[i] === k ? "checked" : ""}> ${md(o)}</label>`).join("")}
             ${marcas[i] === "certo" && q.why ? `<small class="why">${md(q.why)}</small>` : ""}${marcas[i] ? `<span class="marca">${marcas[i] === "certo" ? "✔" : "✖"}</span>` : ""}</fieldset>`).join("")}</div>` : ""}
         </div>`;
         c.querySelectorAll(".cb-cabo").forEach(b => b.onclick = () => { cabo = b.dataset.c; anim = 1; draw(); setTimeout(() => { anim = 0; st.t[cabo + "|" + eq] = 1; ctx.salvar(); draw(); }, 900); });
@@ -290,7 +290,7 @@
     },
     imprimir(at) {
       return `<table class="imp-tab"><tr><th>Cabo</th>${at.equip.map(x => `<th>${esc(x.nome)}</th>`).join("")}</tr>${at.cabos.map(k => `<tr><td>${esc(k.nome)}</td>${at.equip.map(() => "<td></td>").join("")}</tr>`).join("")}</table>`
-        + at.perguntas.map(q => `<p>${md(q.p)}</p><ul class="imp-op">${q.opcoes.map(o => `<li>☐ ${md(o)}</li>`).join("")}</ul>`).join("");
+        + at.perguntas.map(q => `<p>${md(q.p)}</p><ul class="imp-op">${P.util.ordemDe("imp" + q.p, q.opcoes).map(k => q.opcoes[k]).map(o => `<li>☐ ${md(o)}</li>`).join("")}</ul>`).join("");
     }
   };
 })();

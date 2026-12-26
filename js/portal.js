@@ -29,7 +29,19 @@
   const h = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.,;:!?"'“”]/g, " ").replace(/\s+/g, " ").trim();
   const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  P.util = { esc, md, h, norm, shuffle, semTags };
+  /* 🔀 26/12/2026 (varredura): a resposta certa vinha quase sempre em primeiro lugar (1.624 de 1.627 perguntas de 2027) e a tela mostrava na ordem do arquivo.
+     Ordem misturada desde a 1ª vez, sempre a mesma para o mesmo aluno e a mesma pergunta (recarregar não muda), diferente entre os colegas.
+     Quando a alternativa depende da ordem ("todas as anteriores"), fica como foi escrita. */
+  const FIXA = /\b(anteriores|acima)\b|\bnenhuma d[ae]s? (op|alt|resp|ant)|\btodas as (op|alt|resp)/i;
+  const ordemFixa = ts => ts.some(t => FIXA.test(semTags(t)));
+  function ordemDe(chave, textos) {
+    const n = Array.isArray(textos) ? textos.length : textos, o = Array.from({ length: n }, (_, k) => k); if (n < 2 || (Array.isArray(textos) && ordemFixa(textos))) return o;
+    let s = null; try { s = P.sess && P.sess.get(); } catch (e) {} const q = s ? ((s.alunoIds || []).join("+") || (s.nomes || []).join("+")) : "";
+    let h = 2166136261; for (const c of q + "|" + chave) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13;
+    const rnd = () => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o;
+  }
+  P.util = { esc, md, h, norm, shuffle, semTags, ordemDe, ordemFixa };
 
   const store = {
     get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },

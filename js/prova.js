@@ -26,7 +26,9 @@
 
   /* Escolhe as questões da prova: só das missões estudadas, divididas igualmente,
      múltipla escolha primeiro. Mesma escolha para o mesmo aluno e tentativa. */
-  function montar(Pv, missoes, seed, nq, nqTrilha) {
+  /* vistas (26/12/2026, varredura): na 2ª tentativa, as questões da 1ª. O banco tem poucas de múltipla escolha, e a 2ª prova repetia umas 9 das 10.
+     Agora entram antes as que o aluno não viu; as de V ou F ficam no máximo com metade da prova (são mais fáceis de chutar) e o resto completa com as já vistas. */
+  function montar(Pv, missoes, seed, nq, nqTrilha, vistas) {
     const rnd = semente(seed + "|montar");
     const todas = (Pv.missoes || []).map(m => m.id);
     let sel = (missoes || []).filter(m => todas.includes(m));
@@ -35,6 +37,11 @@
     const filas = sel.map(m => [...embaralhar(Pv.questoes.filter(q => q.m === m && q.tipo === "me"), rnd), ...embaralhar(Pv.questoes.filter(q => q.m === m && q.tipo !== "me"), rnd)]);
     const maxQ = Pv.trilha || /-trilha$/.test(Pv.aid || "") ? nqTrilha || MAX_Q_TRILHA : nq || MAX_Q;   // 🎛️ o número combinado no 📝 Ligar (config da prova)
     const total = Math.min(maxQ, filas.reduce((n, f) => n + f.length, 0)), out = [];
+    if (vistas && vistas.length) {
+      const viu = new Set(vistas), roda = teste => { const fs = filas.map(f => f.filter(teste)), r = []; for (let i = 0; fs.some(f => f.length); i++) { const f = fs[i % fs.length]; if (f.length) r.push(f.shift().id); } return r; };
+      const me = q => q.tipo === "me", novasMe = roda(q => me(q) && !viu.has(q.id)), novasVf = roda(q => !me(q) && !viu.has(q.id)), velhas = roda(q => me(q) && viu.has(q.id)), resto = roda(q => !me(q) && viu.has(q.id));
+      const a = novasMe.slice(0, total), b = novasVf.splice(0, Math.min(Math.floor(total / 2), total - a.length)); return [...a, ...b, ...velhas, ...novasVf, ...resto].slice(0, total);
+    }
     for (let i = 0; out.length < total; i++) { const f = filas[i % filas.length]; if (f.length) out.push(f.shift().id); }
     return out;
   }
@@ -224,7 +231,7 @@
     const Pv = P.provas[aid];
     const seed = e.alunoId + "|" + aid + "|" + e.tentativa;
     const rnd = semente(seed);
-    const qs = montar(Pv, e.missoes, seed, e.nq, e.nqTrilha), NQ = qs.length;
+    const qs = montar(Pv, e.missoes, seed, e.nq, e.nqTrilha, e.tentativa === 2 && e.feita ? e.feita.qs : null), NQ = qs.length;
     const escolhidas = qs.map(id => Pv.questoes.find(q => q.id === id));
     const ordem = embaralhar(escolhidas, rnd).map(q => ({ ...q, opcoes: q.tipo === "vf" ? q.opcoes : embaralhar(e.tres ? tresOpcoes(aid, q, rnd) : q.opcoes, rnd) }));
     const chave = "portalJK:prova:" + e.alunoId + ":" + aid + ":" + e.tentativa;

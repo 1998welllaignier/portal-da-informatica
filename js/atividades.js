@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   const P = window.PORTAL;
-  const { md, h, norm, shuffle, semTags } = P.util;
+  const { md, h, norm, shuffle, semTags, ordemDe } = P.util;
   const esc = s => P.util.esc(semTags(s));
   const T = P.tipos;
 
@@ -208,7 +208,7 @@
         if (!it.corrigir || !liberadas[i]) return md(it.t);
         const pl = semTags(it.t), k = pl.indexOf(it.corrigir.trecho); // 23/12/2026: compara com o texto puro (a apostila guarda "&gt;")
         if (k < 0) return md(it.t);
-        const sel = `<select class="corr-sel" data-i="${i}" aria-label="Escolha a palavra que deixa a frase verdadeira"><option value="">— escolha —</option>${it.corrigir.opcoes.map(o => `<option ${st.corr[i] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+        const sel = `<select class="corr-sel" data-i="${i}" aria-label="Escolha a palavra que deixa a frase verdadeira"><option value="">— escolha —</option>${ordemDe(at.id + "-c" + i, it.corrigir.opcoes).map(k => it.corrigir.opcoes[k]).map(o => `<option ${st.corr[i] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
         return P.util.esc(pl.slice(0, k)) + sel + P.util.esc(pl.slice(k + it.corrigir.trecho.length));
       };
       const draw = () => {
@@ -497,8 +497,8 @@
       const st = ctx.st; st.esc = st.esc || {};
       let marcas = {};
       // 🔀 contra o chute (20/11/2026): depois de um erro, as alternativas daquela pergunta trocam de lugar
-      const ordem = i => (st.ord && st.ord[i]) || at.perguntas[i].opcoes.map((_, k) => k);
-      const embaralha = i => { const n = at.perguntas[i].opcoes.length; if (n < 3) return; const ant = ordem(i).join(); let o;
+      const ordem = i => (st.ord && st.ord[i]) || ordemDe(at.id + "-" + i, at.perguntas[i].opcoes);
+      const embaralha = i => { const n = at.perguntas[i].opcoes.length; if (n < 2 || P.util.ordemFixa(at.perguntas[i].opcoes)) return; const ant = ordem(i).join(); let o;
         do { o = ordem(i).slice(); for (let a = n - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } } while (o.join() === ant);
         st.ord = st.ord || {}; st.ord[i] = o; };
       const draw = () => {
@@ -524,7 +524,7 @@
       ctx.resolver = () => { at.perguntas.forEach((q, i) => { if (q.certo >= 0) st.esc[i] = q.certo; marcas[i] = "certo"; }); draw(); };
       draw();
     },
-    imprimir(at) { return at.perguntas.map(q => `<p>${md(q.p)}</p><ul class="imp-op">${q.opcoes.map(o => `<li>☐ ${md(o)}</li>`).join("")}</ul>`).join(""); }
+    imprimir(at) { return at.perguntas.map(q => `<p>${md(q.p)}</p><ul class="imp-op">${ordemDe("imp" + q.p, q.opcoes).map(k => q.opcoes[k]).map(o => `<li>☐ ${md(o)}</li>`).join("")}</ul>`).join(""); }
   };
 
   /* ------------------------------------------------------------
@@ -536,7 +536,7 @@
       const st = ctx.st; st.m = st.m || {};
       let mostrar = !!st.status;
       const draw = () => {
-        c.innerHTML = `<p class="instr-arrastar">Marque <strong>todos</strong> os itens que se aplicam.</p><ul class="sinais">${at.opcoes.map((o, i) => `<li class="${mostrar ? (o.certo ? "certo" : "neutro") : ""}"><label><input type="checkbox" data-i="${i}" ${st.m[i] ? "checked" : ""}> ${md(o.t)}</label>${mostrar && o.why ? `<small class="why">${md(o.why)}</small>` : ""}</li>`).join("")}</ul>`;
+        c.innerHTML = `<p class="instr-arrastar">Marque <strong>todos</strong> os itens que se aplicam.</p><ul class="sinais">${ordemDe(at.id, at.opcoes.map(o => o.t)).map(i => [at.opcoes[i], i]).map(([o, i]) => `<li class="${mostrar ? (o.certo ? "certo" : "neutro") : ""}"><label><input type="checkbox" data-i="${i}" ${st.m[i] ? "checked" : ""}> ${md(o.t)}</label>${mostrar && o.why ? `<small class="why">${md(o.why)}</small>` : ""}</li>`).join("")}</ul>`;
         c.querySelectorAll("input").forEach(x => x.onchange = () => { st.m[x.dataset.i] = x.checked; ctx.salvar(); });
       };
       ctx.verificar = () => {
@@ -550,7 +550,7 @@
       ctx.resolver = () => { at.opcoes.forEach((o, i) => st.m[i] = !!o.certo); mostrar = true; draw(); };
       draw();
     },
-    imprimir(at) { return `<ul class="imp-op">${at.opcoes.map(o => `<li>☐ ${md(o.t)}</li>`).join("")}</ul>`; }
+    imprimir(at) { return `<ul class="imp-op">${ordemDe("imp" + at.id, at.opcoes.map(o => o.t)).map(k => at.opcoes[k]).map(o => `<li>☐ ${md(o.t)}</li>`).join("")}</ul>`; }
   };
 
   /* ------------------------------------------------------------
@@ -1391,7 +1391,7 @@
       ctx.resolver = () => { st.i = Q.length; draw(); };
       draw();
     },
-    imprimir(at) { return (at.perguntas || []).map(q => `<p>${md(q.p)}</p><ul class="imp-op">${q.opcoes.map(o => `<li>☐ ${md(o)}</li>`).join("")}</ul>`).join(""); },
+    imprimir(at) { return (at.perguntas || []).map(q => `<p>${md(q.p)}</p><ul class="imp-op">${ordemDe("imp" + q.p, q.opcoes).map(k => q.opcoes[k]).map(o => `<li>☐ ${md(o)}</li>`).join("")}</ul>`).join(""); },
     resumoResposta(at, st) { return `${Math.min(st.i || 0, (at.perguntas || []).length)} de ${(at.perguntas || []).length}${st.rel ? ` · ⚡ ${st.rel} relâmpago` : ""}`; }
   };
 

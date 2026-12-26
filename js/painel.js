@@ -1210,6 +1210,9 @@
     if (t.aula && t.aula.ini) { const d = new Date(), [H, M] = t.aula.ini.split(":").map(Number); d.setHours(H, M + durT(t) + P.ajustes.v("tol"), 0, 0); ate = Math.max(ate, d.getTime()); }
     await db().collection("config").doc("liberar_" + t.id).set({ fechadaAte: ate, ate: 0 }, { merge: true });
     try { await db().collection("config").doc("hoje_" + t.id).set({ iniciadaDia: "", finalizadaEm: Date.now() }, { merge: true }); } catch (e) {}
+    /* 📸 26/12/2026 (varredura): retrato de quem estava no portal quando a aula acabou (sem leitura a mais). Se depois a presença do dia mudar sozinha
+       (o aluno entrou de casa, por exemplo), a Chamada mostra 🔎 entrou depois da aula. Só avisa: não trava nem muda nada. */
+    try { const meus = alunos.filter(a => a.turma === t.id || !a.turma).map(a => a.id), dentro = new Set(prog.filter(p => p.dias && p.dias[hoje]).map(p => p.alunoId)); await db().collection(DIARIO + "/" + t.id + "/aulas").doc(hoje).set({ data: hoje, retrato: { em: Date.now(), p: meus.filter(id => dentro.has(id)) } }, { merge: true }); } catch (e) { console.warn("retrato", e); }
     await limparTelaoAoFinalizar(t.id);
     setTimeout(() => lembrarFamilias({ turma: t.id }).catch(e => console.warn("lembrete família", e)), 1500);   // 🎬 18/11/2026
     return rk;
@@ -2989,7 +2992,7 @@
     corpo.querySelectorAll("[data-recatv]").forEach(b => b.onclick = async () => {
       const id = b.dataset.recatv; if (recAtv.has(id)) recAtv.delete(id); else recAtv.add(id);
       const ms = [...corpo.querySelectorAll("[data-m]:checked")].map(c => c.dataset.m);
-      b.disabled = true; await cfgRef.set({ recAtv: [...recAtv], ...(ms.length ? { recMissoes: ms } : {}) }, { merge: true });
+      b.disabled = true; await cfgRef.set({ recAtv: [...recAtv], ...(recAtv.has(id) ? { recJa: { [id]: true } } : {}), ...(ms.length ? { recMissoes: ms } : {}) }, { merge: true });   // recJa: quem já foi liberado neste bimestre (fechar depois não tira a nota)
       toast(recAtv.has(id) ? "📝 Atividade de recuperação liberada (só com as missões marcadas)." : "Atividade de recuperação fechada para este aluno."); recarregar();
     });
     corpo.querySelectorAll("[data-rec]").forEach(b => b.onclick = async () => {
@@ -3543,7 +3546,7 @@
     const Pv = P.provas[d.aid]; if (!Pv) return d.nota || 0;
     const qs = d.qs ? Pv.questoes.filter(q => d.qs.includes(q.id)) : Pv.questoes;
     const ac = qs.filter(q => d.respostas && d.respostas[q.id] != null && P.provaHash(d.aid, q.id, d.respostas[q.id]) === q.h).length;
-    return P.prova.notaDe(ac, d.nq || qs.length);
+    return P.prova.notaDe(ac, Math.max(+d.nq || 0, (d.qs || []).length) || qs.length);   // o número de questões nunca é menor que o das enviadas
   }
   async function telaDiario(u, tid, aba, soCalcular) {   // soCalcular: só faz as contas (para publicar o 📒 Boletim), sem abrir a tela
     // 💾 soCalcular = { dados } (cópia de segurança, 15/12/2026): só as contas, com os dados que a cópia já leu; não publica nem grava nada
@@ -3669,7 +3672,12 @@
     const notas = notasDoBim(T);   // 📒 notas do bimestre em uso
     // 📝 nota da atividade de recuperação feita no portal (0 a 10), só das apostilas do bimestre em uso (15/11/2026)
     const aidsBim = new Set(cat().apostilas.filter(a => a.serie === t.serie.id && P.doPeriodo(a)).map(a => a.id));
-    const recPortal = {}; prog.forEach(p => { if (p.mid === "rc" && p.notaRec != null && aidsBim.has(p.aid)) recPortal[p.alunoId] = Math.max(recPortal[p.alunoId] ?? -1, +p.notaRec); });
+    /* 🔎 26/12/2026 (varredura): a nota da recuperação vem do computador do aluno; só entra a de quem o professor liberou neste bimestre (recAtv, ou recJa se já fechou).
+       O 4º bimestre de 2026 continua como era: a lista de quem já tinha sido liberado não era guardada. */
+    const cfgPv = await (soDados ? Promise.resolve((soDados.config || {})[P.docProva(t.id)] || {}) : db().collection("config").doc(P.docProva(t.id)).get().then(x => x.exists ? x.data() : {}).catch(() => ({})));
+    const recOk = id => P.ehLegado() || (cfgPv.recAtv || []).includes(id) || !!(cfgPv.recJa || {})[id], confira = {};
+    provasBim.forEach(x => { const d = x.data(), Pv = P.provas[d.aid]; if (!Pv || P.ehLegado()) return; const esp = P.prova.montar(Pv, cfgPv.missoes, "x", +cfgPv.nq || 0, +cfgPv.nqTrilha || 0).length, n = Math.max(+d.nq || 0, (d.qs || []).length); if (n < Math.min(esp, 4)) confira[d.alunoId] = `a prova chegou com ${n} ${n === 1 ? "questão" : "questões"}`; });
+    const recPortal = {}; prog.forEach(p => { if (p.mid === "rc" && p.notaRec != null && aidsBim.has(p.aid) && !recOk(p.alunoId)) { confira[p.alunoId] = "fez a recuperação sem estar liberado (não entrou na nota)"; return; } if (p.mid === "rc" && p.notaRec != null && aidsBim.has(p.aid)) recPortal[p.alunoId] = Math.min(10, Math.max(recPortal[p.alunoId] ?? -1, +p.notaRec || 0)); });
     const boletim = id => {
       const dias = [...new Set([...Object.keys(aulas), ...Object.keys(AUTO)])];
       let bas = 0, ext = 0; dias.forEach(d => { bas += carimbo(d, id).v; ext += extra(d, id).v; });
@@ -3688,6 +3696,7 @@
       if (deficit) falta.push(`Básico de ${deficit} aula${deficit > 1 ? "s" : ""}`);
       if (!tarefas && B == null && cron.some(c => /^Avalia/.test(c.encontro) && c.data <= hoje)) falta.push("fazer a prova (2ª chamada)");
       if (B != null && final < 5 && r == null) falta.push("recuperação");
+      if (confira[id]) falta.push("⚠️ confira: " + confira[id]);
       const sit = !tarefas && B == null && r == null ? { c: "wait", t: modoAv === "aula" ? "Aguardando a aula avaliativa" : "Aguardando prova" } : final >= 5 ? { c: "ok", t: "Aprovado" } : r == null ? { c: "bad", t: "Fazer recuperação" } : { c: "bad", t: "Abaixo da média" };
       return { bas, basC, nAulas, ext, bonus, A, B, provaManual: man != null && man !== "", recManual, nota, r, final, sit, falta, recUsada: r != null && r > nota, avUsada, av: avUsada ? avInfo[id] : null, tarefas };
     };
@@ -3762,8 +3771,9 @@
         ${carinhasDoDia(dia)}
         ${blocoVis(dia)}${blocoVeio(dia)}
         <ul class="pp-cham">${alunos.map((a, i) => { const p = pres(dia, a.id), c = carimbo(dia, a.id), x = extra(dia, a.id), pa = parcial(dia, a.id) && !c.v, fr = freq(a.id);
+          const rt = (aulas[dia] || {}).retrato, tarde = rt && rt.p && p.v === "P" && p.auto && !p.vis && !rt.p.includes(a.id);   // 📸
           const sd = ((aulas[dia] || {}).saidas || {})[a.id];   // 🚪 tirado da aula pelo painel (03/12/2026)
-          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${p.vis ? `<br><small class="pp-vis-rep">Faltou aqui, mas fez a aula do ${esc(nomeTurma(p.vis.turma))} (${ext(p.vis.dia)})</small>` : ""}${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
+          return `<li><span class="n">${i + 1}</span><span class="nm">${nomeA(a)}<br><small>${fr.pct == null ? "sem registros" : fr.pct + "% de presença"}</small>${p.vis ? `<br><small class="pp-vis-rep">Faltou aqui, mas fez a aula do ${esc(nomeTurma(p.vis.turma))} (${ext(p.vis.dia)})</small>` : ""}${tarde ? `<br><small class="pp-vis-rep">🔎 Entrou no portal depois da aula (ela acabou às ${new Date(rt.em).toTimeString().slice(0, 5)}). Se não veio, marque F.</small>` : ""}${sd ? `<br><small class="pp-saiu">🚪 saiu da aula às ${new Date(sd.em).toTimeString().slice(0, 5)} · ${esc(((P.foraAula && P.foraAula.MOT[sd.motivo]) || "").replace(/ \(.*\)/, ""))}</small>` : ""}</span>
             <span class="seg">${["P", "F", "J"].map(v => `<button type="button" data-pres="${a.id}" data-v="${v}" aria-pressed="${p.v === v}" class="${p.v === v && p.auto ? "auto" : ""}" title="${{ P: "Presente", F: "Falta", J: "Falta justificada" }[v]}">${p.v === v && p.auto && v === "P" ? "⚡P" : v}</button>`).join("")}</span>
             <button type="button" class="stamp ${c.auto ? "auto" : ""} ${pa ? "part" : ""}" data-car="${a.id}" aria-pressed="${c.v > 0 || pa}">${c.v === 2 ? "✓✓ Básico ×2" : c.v ? (c.auto ? "⚡ " : "✓ ") + "Básico" : pa ? "◐ Parcial" : "Básico"}</button>
             <button type="button" class="stamp x ${x.auto ? "auto" : ""}" data-ext="${a.id}" aria-pressed="${x.v > 0}">${x.v ? (x.auto ? "⚡" : "") + "★".repeat(x.v) : "☆"} Desafio/Turbo</button></li>`; }).join("")}</ul>
