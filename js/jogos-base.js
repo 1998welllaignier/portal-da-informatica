@@ -130,7 +130,7 @@
     const meu = r => r && (opc.eu || []).includes(r.id);
     const lerRecordes = () => { try { const db = P.nuvem && P.nuvem.app(0).db; if (!db || !opc.turma) return Promise.resolve();
       return Promise.all([db.collection("config").doc("recordes_" + opc.turma).get(), opc.serie ? db.collection("config").doc("recordes_s" + opc.serie).get() : null])
-        .then(([a, b]) => { recT = (a && a.exists && a.data().jogos) || {}; recS = (b && b.exists && b.data().jogos) || {}; }).catch(() => {}); } catch (e) { return Promise.resolve(); } };
+        .then(([a, b]) => { const doAno = P.calendario ? P.calendario.recDoAno : x => x; recT = doAno((a && a.exists && a.data().jogos) || {}); recS = doAno((b && b.exists && b.data().jogos) || {}); }).catch(() => {}); } catch (e) { return Promise.resolve(); } };
     function mural() {
       parar(); parar = () => {}; cheiaOff();
       const lin = liberados().map(j => { const t = recT[j.id], sr = recS[j.id], eu = recordes[j.id];

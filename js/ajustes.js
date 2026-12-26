@@ -65,7 +65,7 @@
   const escondidos = () => Array.isArray(atual.escondidos) ? atual.escondidos : [];
 
   /* g = o documento config/geral que alguém acabou de ler (só chamar quando a leitura deu certo) */
-  function aplicar(g) { atual = Object.assign({}, (g || {}).ajustes || {}); lido = true; if (P.rapido) P.rapido.aplicar(v("guardarPC")); return g; }
+  function aplicar(g) { atual = Object.assign({}, (g || {}).ajustes || {}); lido = true; if (P.calendario) P.calendario.aplicar(g); if (P.rapido) P.rapido.aplicar(v("guardarPC")); return g; }
   /* aluno que abre a missão direto: garante os valores antes de desenhar (usa a leitura que a trava já faz, guardada por 1 min) */
   async function carregar() { if (lido || !P.trava || !P.trava.geral || !P.nuvem || !P.nuvem.pronto) return;
     try { await Promise.race([P.trava.geral(), new Promise(ok => setTimeout(ok, 4000))]); } catch (e) {} }

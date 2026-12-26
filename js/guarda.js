@@ -21,7 +21,7 @@
   function pintar() {
     if (!chip) return; const e = estado(), n = esperando.size, coisas = n === 1 ? "1 coisa esperando" : n + " coisas esperando";
     const tx = { ok: "✅ Tudo guardado", indo: "⏳ Guardando…", fora: `⚠️ Sem internet: ${coisas}, não feche`, net: "⚠️ Sem internet", erro: "❌ Não foi guardado: faça de novo" }[e];
-    if (chip.textContent !== tx) { chip.textContent = tx; chip.className = "pp-guarda g-" + e; }
+    if (chip._tx !== tx) { chip._tx = tx; chip.className = "pp-guarda g-" + e; if (e === "ok") chip.innerHTML = '✅<span class="g-longo"> Tudo guardado</span>'; else chip.textContent = tx; chip.title = tx; }   // na faixa fina (Diário): só o ✅
     clearTimeout(prazo); if (n || e !== "ok") prazo = setTimeout(pintar, 700);
   }
   const embrulha = (C, m, caminho) => { const pr = F[C] && F[C].prototype, o = pr && pr[m]; if (!o || o._guarda) return; pr[m] = function () { return acompanhar(caminho(this), o.apply(this, arguments)); }; pr[m]._guarda = true; };

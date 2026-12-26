@@ -537,12 +537,14 @@
         Object.entries(p.recordes).forEach(([j, v]) => { v = +v || 0; if (v > 0 && (!melhor[j] || v > melhor[j].pts)) melhor[j] = { pts: v, nome: nomeDe[p.alunoId], id: p.alunoId }; }); });
       const chave = JSON.stringify(melhor); if (!Object.keys(melhor).length || chave === recPub) return; recPub = chave;
       try {
-        const rT = db.collection("config").doc("recordes_" + t.id), sT = (await rT.get()).data() || {}, jT = { ...(sT.jogos || {}) };
+        const rT = db.collection("config").doc("recordes_" + t.id), sT = (await rT.get()).data() || {}, doAno = P.calendario ? P.calendario.recDoAno : x => x, jT = { ...doAno(sT.jogos) };
+        // 🗂️ 26/12/2026: ano novo, mural novo; os recordes do ano anterior ficam guardados em antes[ano]
+        const guarda = (x, novos) => { const v = Object.entries(x.jogos || {}).filter(([j, r]) => !novos[j]), a = v.length && v[0][1].em ? String(new Date(v[0][1].em).getFullYear()) : ""; return a ? { antes: Object.assign({}, x.antes, { [a]: Object.assign({}, (x.antes || {})[a], Object.fromEntries(v)) }) } : x.antes ? { antes: x.antes } : {}; }, gT = guarda(sT, jT);
         Object.entries(melhor).forEach(([j, r]) => { if (!jT[j] || r.pts > jT[j].pts) jT[j] = { ...r, em: Date.now() }; });
-        await rT.set({ jogos: jT, atualizado: Date.now() });
-        const serie = (t.serie && t.serie.id) || String(t.id).replace(/\D/g, ""), rS = db.collection("config").doc("recordes_s" + serie), sS = (await rS.get()).data() || {}, jS = { ...(sS.jogos || {}) };
+        await rT.set({ jogos: jT, atualizado: Date.now(), ...gT });
+        const serie = (t.serie && t.serie.id) || String(t.id).replace(/\D/g, ""), rS = db.collection("config").doc("recordes_s" + serie), sS = (await rS.get()).data() || {}, jS = { ...doAno(sS.jogos) }, gS = guarda(sS, jS);
         Object.entries(jT).forEach(([j, r]) => { if (!jS[j] || r.pts > jS[j].pts) jS[j] = { ...r, turma: rotulo || t.id }; });
-        await rS.set({ jogos: jS, atualizado: Date.now() });
+        await rS.set({ jogos: jS, atualizado: Date.now(), ...gS });
       } catch (e) { recPub = ""; console.warn("recordes", e); }
     };
     // 👥 faixa da turma no lobby do aluno: 1º nome + avatar de quem já entrou (como o pódio), em config/espera_<turma>
