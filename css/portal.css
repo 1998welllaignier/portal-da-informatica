@@ -4479,3 +4479,41 @@ html.vn .es-lobby .es-cards .es-card small { color: #fff !important; }
    Vale para 🔔 Avisos de hoje, ⏰ lembretes da família, ❔ aulas sem registro, fim da aula, "alguém ficou para trás" e sessão caída. */
 html body dialog.pp-dlg.pp-avisos::backdrop, html body dialog.pp-dlg.pp-familia::backdrop, html body dialog.pp-dlg.pp-pend::backdrop, html body dialog.pp-dlg.fim-aula::backdrop, html body dialog.pp-dlg.atras-dlg::backdrop, html body dialog.pp-dlg.sessao-caiu::backdrop { background: rgba(15,18,34,.6) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 html body dialog.pp-dlg.pp-avisos, html body dialog.pp-dlg.pp-familia, html body dialog.pp-dlg.pp-pend, html body dialog.pp-dlg.fim-aula, html body dialog.pp-dlg.atras-dlg, html body dialog.pp-dlg.sessao-caiu { margin: auto; background: #fff !important; border-top: 8px solid #f59e0b !important; }
+
+/* ============ ✨ Os cinco efeitos escolhidos pelo professor (26/12/2026; js/efeitos.js) ============ */
+/* 1) segurar para confirmar: claro com letra escura; o vermelho entra da esquerda e a letra vira branca junto */
+html body button.seg-bt:not(:disabled) { position: relative; overflow: hidden; background: #fbdada !important; color: #7f1212 !important; border: 2px solid #c81e1e !important; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform: none !important; filter: none !important; }
+html body button.seg-bt:not(:disabled):is(:hover, :focus-visible) { background: #f7c5c5 !important; }
+.seg-bt .seg-t { position: relative; }
+.seg-bt .seg-i { position: absolute; inset: 0; background: #c81e1e; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.seg-bt .seg-e { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-style: normal; color: #fff; clip-path: inset(0 100% 0 0); transition: clip-path .35s cubic-bezier(.22,1,.36,1); }
+.seg-bt.seg-vai .seg-i { transform: none; transition: transform 1.3s linear; } .seg-bt.seg-vai .seg-e { clip-path: inset(0); transition: clip-path 1.3s linear; }
+.seg-bt:disabled .seg-i, .seg-bt:disabled .seg-e { display: none; }
+/* 2) chave da Mesa que estica */
+.ms-sw { overflow: hidden; } .ms-sw::before { content: ""; position: absolute; inset: 0; background: #16a34a; border-radius: 999px; transform: translateX(-101%); }
+.ms-it.on .ms-sw { background: #cbd5e1; } .ms-it.on .ms-sw::before { transform: none; }
+.ms-it:active .ms-sw::after { width: 30px; top: 5px; height: 18px; } .ms-it.on:active .ms-sw::after { left: 19px; }
+.ms-it .ms-sw.sw-era-on::before { transform: none; } .ms-it .ms-sw.sw-era-on::after { left: 27px; } .ms-it .ms-sw.sw-era-off::before { transform: translateX(-101%); } .ms-it .ms-sw.sw-era-off::after { left: 3px; }
+.ms-sw.sw-anda::before { transition: transform .32s cubic-bezier(.22,1,.36,1); } .ms-sw.sw-anda::after { transition: left .34s cubic-bezier(.34,1.56,.64,1); animation: sw-estica .34s ease-out; }
+@keyframes sw-estica { 40% { width: 34px; top: 6px; height: 16px; } }
+/* 3) molde */
+.molde { position: relative; display: grid; gap: 10px; padding: 4px 0; } .molde-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.molde i { display: block; border-radius: 8px; background: linear-gradient(90deg, #d3dbe7 35%, #e9eef5 50%, #d3dbe7 65%) 0 / 300% 100%; animation: molde-brilho 1.2s linear infinite; }
+@keyframes molde-brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.molde .m-it { display: flex; gap: 12px; align-items: center; } .molde .m-q { width: 46px; height: 46px; border-radius: 12px; flex: none; } .molde .m-it span { flex: 1; } .molde .m-it span i { height: 14px; width: 46%; } .molde .m-it span i + i { height: 11px; width: 28%; margin-top: 8px; }
+.molde .m-cab { height: 22px; width: 38%; margin-bottom: 6px; } .molde .m-l { display: grid; grid-template-columns: 2.4fr 1fr 1fr 1fr; gap: 14px; padding: 9px 0; border-top: 1px solid #dbe3ee; } .molde .m-l i { height: 14px; }
+.molde .m-b + .m-b { margin-top: 12px; } .molde .m-t { height: 20px; width: 30%; } .molde .m-f { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 10px; } .molde .m-f i { height: 74px; border-radius: 12px; }
+.chegou > * { animation: molde-chega .4s cubic-bezier(.22,1,.36,1); } @keyframes molde-chega { from { opacity: 0; transform: translateY(6px); } }
+/* 4) botão que vira progresso */
+html body button.btn.bt-prog { position: relative; overflow: hidden; max-width: 100%; background: #dbe6f6 !important; color: #0f1b33 !important; border: 2px solid #1f63c4 !important; opacity: 1 !important; box-shadow: none !important; }
+.bt-prog > i { position: absolute; inset: 0; background: #9cc0f3; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.22,1,.36,1); } .bt-prog > span { position: relative; }
+html body button.btn.bt-prog.bt-fim { color: #fff !important; border-color: #15803d !important; } .bt-prog.bt-fim > i { background: #15803d; }
+/* 5) medalha do Básico */
+.medalha svg { display: block; width: 100%; height: auto; } .medalha .med-n { transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.medalha .med-mexe path { animation: med-onda 1.1s linear 2; } @keyframes med-onda { to { transform: translateX(-120px); } }
+.medalha .med-v { opacity: 0; transform: scale(.4); transform-origin: 80px 88px; transition: transform .5s cubic-bezier(.34,1.56,.64,1) .7s, opacity .2s .7s; } .medalha.med-cheia .med-v { opacity: 1; transform: none; }
+.mn-med { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linha); } .mn-med[hidden] { display: none; } .mn-med-d { width: 74px; flex: none; }
+.mn-med p { margin: 0; font-size: .95rem; line-height: 1.35; } .mn-med p b { display: block; } html.vn .mis-nav .mn-med p, html.vn .mis-nav .mn-med p b { color: #f1f5f9 !important; }
+.bc-med { width: 104px; margin: 0 auto 6px; }
+@media print { .mn-med, .bc-med { display: none; } }
+@media (prefers-reduced-motion: reduce) { .molde i, .chegou > *, .ms-sw.sw-anda::after, .medalha .med-mexe path { animation: none; } .ms-sw.sw-anda::before, .ms-sw.sw-anda::after, .medalha .med-n, .medalha .med-v, .bt-prog > i { transition: none; } }

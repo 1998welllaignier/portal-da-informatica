@@ -197,11 +197,11 @@
   }
 
   /* ---------------- escrita ---------------- */
-  async function lotes(ops) {
+  async function lotes(ops, andar) {   // andar(0 a 1): para o ✨ botão que vira progresso
     for (let i = 0; i < ops.length; i += 400) {
       const b = db().batch();
       ops.slice(i, i + 400).forEach(f => f(b));
-      await b.commit();
+      await b.commit(); if (andar) andar(Math.min(1, (i + 400) / ops.length));
     }
   }
   /* 👣🧩 Marcações que passam de um ano para o outro (20/11/2026, pedido do professor):
@@ -222,10 +222,10 @@
     });
     return porNome;
   }
-  async function adicionarAlunos(tid, lista, ano, serieAG) {   // serieAG: só nos 🎒 Agregados (a série do aluno)
-    const usados = await codigosUsados(tid);
-    const atuais = await alunosDaTurma(tid);
-    const passados = await marcadosDoAnoPassado(ano).catch(() => new Map());
+  async function adicionarAlunos(tid, lista, ano, serieAG, andar) { const ir = andar || (() => {});   // serieAG: só nos 🎒 Agregados (a série do aluno)
+    const usados = await codigosUsados(tid); ir(.2);
+    const atuais = await alunosDaTurma(tid); ir(.4);
+    const passados = await marcadosDoAnoPassado(ano).catch(() => new Map()); ir(.6);
     /* 26/12/2026 (varredura): quem repete na mesma turma ficava de fora sem aviso, porque o cadastro desativado do ano passado contava como "já existe".
        Agora só conta quem está ativo ou foi desativado NESTE ano; o repetente entra com cadastro e código novos e com as marcas dele. */
     const doAno = a => a.ativo !== false || !(Number(a.ano) < Number(ano)), jaTem = new Set(atuais.filter(doAno).map(a => normNome(a.nome))), antigos = new Set(atuais.filter(a => !doAno(a)).map(a => normNome(a.nome)));
@@ -248,7 +248,7 @@
       feitos.push({ id, nome, codigo, trilha: !!marcas.trilha, atipico: !!marcas.atipico, helena: !!marcas.modoHelena, casa: !!(herda && herda.emCasa), repete: antigos.has(normNome(nome)), duvida: !!(ant && ant.repetido) });
     });
     if (Object.keys(helena).length) ops.push(b => b.set(db().collection("config").doc("liberar_" + tid), { helena }, { merge: true }));   // 🌟 o portal do aluno lê daqui
-    await lotes(ops);
+    await lotes(ops, f => ir(.6 + f * .4));
     feitos.estavam = estavam; return feitos;
   }
   async function mudarAtivo(a, ativo) {
@@ -308,7 +308,7 @@
      TELAS
      ============================================================ */
   let mountFn;
-  const tela = html => { const r = mountFn(`<section class="tela painel-prof">${html}</section>`); try { saMontar(); } catch (e) { console.warn("status da aula", e); } medirTopo(); return r; };
+  const tela = html => { const r = mountFn(`<section class="tela painel-prof">${html}</section>`); try { saMontar(); } catch (e) { console.warn("status da aula", e); } medirTopo(); if (P.molde) P.molde.vigiar(r); return r; };
   /* a barra do painel fica fixa logo abaixo da barra escura do portal; mede a altura dela (muda com a largura da tela) */
   function medirTopo() { try { const tb = document.getElementById("topbar"), pt = document.querySelector(".pp-topo"), st = document.documentElement.style;
     st.setProperty("--pp-top", (tb && getComputedStyle(tb).position === "sticky" ? tb.offsetHeight : 0) + "px");
@@ -559,7 +559,7 @@
     const ac = (k, r, tit) => `<button type="button" class="ms-ac" data-ms="${k}"${tit ? ` title="${esc(tit)}"` : ""}>${r}</button>`;
     const fo = P.foraAula ? Object.keys(P.foraAula.lista(e.t.id)).length : 0;
     const naEsp = !e.tarefas && e.espera && !e.largada;   // 🏁 na sala de espera a largada é um botão grande no alto da Mesa (e a chave volta depois dela: cada comando num lugar só)
-    return `<div class="ms-top"><h2>🎛️ Mesa da aula · ${esc(nomeTurma(e.t.id))}</h2><span class="ms-mis">📌 ${e.H.mid ? esc(e.missao) : "Sem missão: cada aluno escolhe a sua"}</span><span class="ms-rel">▶️ Iniciada${e.ini ? " às " + e.ini : ""}</span>${ac("finalizar", "🏁 Finalizar a aula", "As tarefas fecham e o pódio aparece no placar e na tela dos alunos")}</div>
+    return `<div class="ms-top"><h2>🎛️ Mesa da aula · ${esc(nomeTurma(e.t.id))}</h2><span class="ms-mis">📌 ${e.H.mid ? esc(e.missao) : "Sem missão: cada aluno escolhe a sua"}</span><span class="ms-rel">▶️ Iniciada${e.ini ? " às " + e.ini : ""}</span><button type="button" class="ms-ac seg-bt" data-ms="finalizar" data-segure="Finalizar a aula agora? As tarefas fecham e o pódio aparece no placar e na tela dos alunos." title="Segure até encher: as tarefas fecham e o pódio aparece no placar e na tela dos alunos">${P.segurar.html("🏁 Segure para finalizar")}</button></div>
       ${naEsp ? `<div class="ms-larg"><button type="button" class="btn btn-grande" data-ms="tarefas">🏁 Dar a largada</button><span>🚦 A turma está na sala de espera. A largada abre as tarefas para todos juntos.</span></div>` : ""}
       <div class="ms-grid">
         <div class="ms-g"><h3>📽️ Na tela de todos</h3><p class="ms-s">Só uma de cada vez: ligar uma desliga a outra. Desligar = a turma volta para a missão.</p>
@@ -591,7 +591,7 @@
     const e = mesaEstado(); const mostra = !!(e && !e.fora);
     box.hidden = !mostra; document.body.classList.toggle("com-mesa", mostra && /^#\/painel\/aula(\/|$)/.test(location.hash));
     if (!mostra) return;
-    const html = mesaHtml(e); if (html !== box._html) { box._html = html; box.innerHTML = html; }   // só redesenha quando uma chave muda (redesenhar à toa engolia o toque do professor)
+    const html = mesaHtml(e); if (html !== box._html) { const antes = P.chaves ? P.chaves.guardar(box) : {}; box._html = html; box.innerHTML = html; if (P.chaves) P.chaves.mexer(box, antes); }   // só redesenha quando uma chave muda (redesenhar à toa engolia o toque do professor)
     const dt = box.querySelector("[data-ms-dentro]"), txt = ((saEstado() || { S: [] }).S.find(x => x.k === "dentro") || {}).txt || "👥 Dentro agora: contando…"; if (dt && dt.textContent !== txt) dt.textContent = txt;
   }
   async function mesaSoltarTela() {   // desliga o que estiver na tela de todos (uma coisa só de cada vez)
@@ -600,6 +600,7 @@
     if (PR && PR.t) { if (P.lousa && P.lousa.estado && P.lousa.estado().modo === "quadro") P.lousa.fechar(); else await P.sala.parar(); }
     else { const SL = SA.d.sala || {}; if (SL.modo && MESA.t) await db().collection("config").doc("sala_" + MESA.t.id).set({ modo: null, dia: N.hoje(), sessao: null }).catch(() => {}); }   // aberta em outro computador
   }
+  document.addEventListener("segurou", ev => { if (ev.target.closest && ev.target.closest('[data-ms="finalizar"]')) mesaClique(ev); });   // ✨ 26/12/2026: segurar até encher (js/efeitos.js)
   async function mesaClique(ev) {
     const b = ev.target.closest("[data-ms]"); if (!b || MESA.ocupado) return;
     const k = b.dataset.ms, e = mesaEstado(); if (!e || e.fora) return; const t = e.t, on = b.classList.contains("on");
@@ -647,7 +648,7 @@
       else if (k === "roleta") await ferramentaLeitura(t, "roleta");
       else if (k === "placar") window.open("#/painel/placar/" + t.id, "_blank");
       else if (k === "vivo") await abrirAoVivo();
-      else if (k === "finalizar") await finalizarAgora();
+      else if (k === "finalizar") await finalizarTurma(t);
       else if (k === "visitante") { if (await P.visitante.abrir(t)) setTimeout(() => window.dispatchEvent(new HashChangeEvent("hashchange")), 300); }
     } catch (err) { toast("Não deu: " + (err.message || err)); }
     finally { MESA.ocupado = false; b.classList.remove("ms-ocupado"); setTimeout(mesaPintar, 300); }
@@ -900,7 +901,7 @@
       "<b>▶️ Iniciar a aula:</b> no horário, o painel pergunta sozinho. Fora do horário, use o botão verde da barra de cima.",
       "<b>🚦 Sala de espera:</b> os alunos vão entrando. Quando quiser, comece o 🎬 vídeo ou a 📖 leitura pela 🎤 Aula ao vivo.",
       "<b>🏁 Dar a largada:</b> o botão fica no alto da <b>🎛️ Mesa da aula</b>. Cada aluno vai para a missão, no próprio ritmo. Na Mesa, verde = ligado e cinza = desligado.",
-      "<b>🏁 Finalizar aula:</b> fecha as tarefas e mostra o pódio. Se esquecer, elas fecham sozinhas no fim do horário.",
+      "<b>🏁 Finalizar aula:</b> segure o botão até encher. Fecha as tarefas e mostra o pódio. Se esquecer, elas fecham sozinhas no fim do horário.",
       "<b>📒 Depois:</b> a chamada, os vistos e o relatório da aula ficam prontos no Diário."], [
       "<b>🎛️ Mesa da aula</b>: aparece no alto depois do ▶️ Iniciar. Cada coisa é uma chave: verde = ligado, cinza = desligado. Com a turma na 🚦 sala de espera, o botão <b>🏁 Dar a largada</b> fica no alto da Mesa; depois dele, a chave 🏁 Tarefas abertas volta para a lista. Logo abaixo ficam a linha da sala de espera (quem entrou e quem falta) e ⚙️ Mais opções, com os avisos, as interações, os jogos e o servidor.",
       "<b>🎤 Uma porta só para o telão</b>: vídeo e leitura guiada começam pela 🎤 Aula ao vivo (Começar pelo vídeo / Começar pela leitura). Os atalhos 🎬 e 📖 das Ferramentas podem voltar no ⚙️ do 📊 quadro de status. <b>🎡 Duas roletas</b>: a de dentro da leitura sorteia quem lê; a das 🧰 Ferramentas serve para qualquer coisa (“O escolhido foi…”, em todas as telas), com a sua própria lista de quem já saiu. Com a Aula ao vivo aberta, toque em ⬇ Ir ao painel e use a 🎡 das Ferramentas. Os botões repetidos (🎬 📖 na Sala de espera, 🏆 🏁 no 🔴 Ao vivo, 🎡 no placar, 🔗 Vídeo do YouTube nas Ferramentas) também voltam no ⚙️. <b>🚦 Botão opaco</b> = não combina com o momento (aula não iniciada, dia de prova, largada já dada): ao tocar, o painel diz o porquê e pergunta se quer usar mesmo assim.",
@@ -1138,7 +1139,7 @@
     const turmas = todasTurmas(); let tid = escolherTurma(null, turmas);
     const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-cod-dlg"><form method="dialog"><div class="pp-hor-top"><h2>🔑 Códigos dos alunos</h2><button class="btn btn-sec btn-peq" value="x">Fechar</button></div>
       <div class="row-btns"><label>Turma <select id="pc-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label>
-      <input type="search" id="pc-b" class="pp-cod-busca grow" placeholder="Procurar pelo nome…" autocomplete="off"></div><div id="pc-l"><p class="ajuda">Carregando…</p></div>
+      <input type="search" id="pc-b" class="pp-cod-busca grow" placeholder="Procurar pelo nome…" autocomplete="off"></div><div id="pc-l">${P.molde("lista")}</div>
       <p class="ajuda">Abre na turma do horário. O código é pessoal: mostre só para o próprio aluno.</p></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => dlg.remove());
     let lista = [];
@@ -1562,7 +1563,7 @@
       <div class="pl-marca-data"><span class="pl-data">📅 ${dataHoje()}</span><span class="pl-hora" id="pl-hora">🕒 ${horaAgora()}</span></div></div>`;
     const el = tela(`<div class="pl-tela">${marca}<header class="pl-cab"><div><p class="pl-sup">🏆 Placar ao vivo · ${esc(nomeTurma(t.id))}</p><h1 id="pl-h1">${esc(missao.icone || "")} ${esc(missao.titulo || SIG(mid))}</h1>
         <p class="pl-aviso">Pontos do pódio (não são nota) · ${esc(cat().professor)}</p></div>
-        <div class="pl-dir"><div class="pl-relogio" id="pl-rel"></div><div class="pl-bts"><button type="button" class="btn btn-peq btn-sec pl-som" id="pl-som"></button><button type="button" class="btn btn-peq pl-lg-bt" id="pl-leitura" title="Leitura guiada do “Para começar”: todos veem o mesmo trecho; a roleta escolhe quem lê">📖 Leitura guiada</button><button type="button" class="btn btn-peq pl-rol-bt" id="pl-roleta" title="Sorteia um aluno, entre os que estão online agora">🎡 Roleta</button><button type="button" class="btn btn-peq btn-sec" id="pl-tela">⛶ Tela cheia</button><button type="button" class="btn btn-peq" id="pl-fim">🏁 Finalizar aula</button><button type="button" class="btn btn-peq btn-sec" id="pl-volta" hidden>↩ Voltar ao placar</button></div></div></header>
+        <div class="pl-dir"><div class="pl-relogio" id="pl-rel"></div><div class="pl-bts"><button type="button" class="btn btn-peq btn-sec pl-som" id="pl-som"></button><button type="button" class="btn btn-peq pl-lg-bt" id="pl-leitura" title="Leitura guiada do “Para começar”: todos veem o mesmo trecho; a roleta escolhe quem lê">📖 Leitura guiada</button><button type="button" class="btn btn-peq pl-rol-bt" id="pl-roleta" title="Sorteia um aluno, entre os que estão online agora">🎡 Roleta</button><button type="button" class="btn btn-peq btn-sec" id="pl-tela">⛶ Tela cheia</button><button type="button" class="btn btn-peq seg-bt" id="pl-fim" data-segure="Finalizar a aula agora? As tarefas fecham e o pódio aparece aqui e na tela dos alunos.">${P.segurar.html("🏁 Segure para finalizar")}</button><button type="button" class="btn btn-peq btn-sec" id="pl-volta" hidden>↩ Voltar ao placar</button></div></div></header>
       <div class="pl-corpo" id="pl-corpo"></div></div>`);
     let prog = [], pod = null, vendoPodio = false, finalizando = false, reiAntes = null, jaCongelou = false;
     const corpo = el.querySelector("#pl-corpo");
@@ -1624,7 +1625,7 @@
       try { await finalizarAula(t, alunos, prog, mid); if (!auto) { toast("🏁 Aula finalizada!"); finalizarJuntas(t).catch(() => {}); } } catch (err) { toast("Não foi possível finalizar: " + (err.message || err)); } finalizando = false; };
     botaoFinalizar(el.querySelector("#pl-fim"), t.id);
     const ivFim = setInterval(() => { if (!document.body.contains(el)) { clearInterval(ivFim); return; } botaoFinalizar(el.querySelector("#pl-fim"), t.id); }, 30000);
-    el.querySelector("#pl-fim").onclick = async () => { if (await P.confirmar("Finalizar a aula agora? As tarefas fecham e o pódio aparece aqui e na tela dos alunos.")) finalizar(false); };
+    el.querySelector("#pl-fim").addEventListener("segurou", () => finalizar(false));
     const u1 = ouvirProg(PART.turmasProg, async lista => { prog = lista; await carregarAids(prog); pintarPlacar(); }, err => toast("Placar: " + (err.message || err)));
     let jaVi = 0;
     const u2 = db().collection("config").doc("podio_" + t.id).onSnapshot(sn => { const d = sn.exists ? sn.data() : null;
@@ -1648,8 +1649,8 @@
     if (document.querySelector(".pp-vivo-dlg")) return;
     const turmas = turmasDeAula(); let tid = escolherTurma(null, turmas), unsub = null, iv = null;
     const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-vivo-dlg"><form method="dialog"><div class="pp-hor-top"><h2>🔴 Ao vivo</h2><button class="btn btn-sec btn-peq" value="x">Fechar</button></div>
-      <div class="row-btns"><label>Turma <select id="pv-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label><span class="grow" id="pv-rel"></span><button type="button" class="btn btn-peq pp-placar-btn" id="pv-placar" ${SA.cfg && SA.cfg.repetidos === true ? "" : "hidden"}>🏆 Placar no projetor</button><button type="button" class="btn btn-peq" id="pv-fim" ${SA.cfg && SA.cfg.repetidos === true ? "" : "hidden"}>🏁 Finalizar aula</button></div>
-      <div id="pv-c"><p class="ajuda">Carregando…</p></div>
+      <div class="row-btns"><label>Turma <select id="pv-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label><span class="grow" id="pv-rel"></span><button type="button" class="btn btn-peq pp-placar-btn" id="pv-placar" ${SA.cfg && SA.cfg.repetidos === true ? "" : "hidden"}>🏆 Placar no projetor</button><button type="button" class="btn btn-peq seg-bt" id="pv-fim" data-segure="Finalizar a aula agora? As tarefas fecham e o pódio aparece no placar e na tela dos alunos." ${SA.cfg && SA.cfg.repetidos === true ? "" : "hidden"}>${P.segurar.html("🏁 Segure para finalizar")}</button></div>
+      <div id="pv-c">${P.molde("tabela")}</div>
       <p class="ajuda">Atualiza sozinho quando um aluno avança. “Parado” = sem nenhuma atividade há mais de 10 minutos.</p></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal();
     dlg.addEventListener("close", () => { if (unsub) unsub(); if (unsub0) unsub0(); clearInterval(iv); dlg.remove(); });
@@ -1773,8 +1774,8 @@
     };
     dlg.querySelector("#pv-t").onchange = e => { tid = e.target.value; carregarT(); };
     dlg.querySelector("#pv-placar").onclick = () => window.open("#/painel/placar/" + tid, "_blank");
-    dlg.querySelector("#pv-fim").onclick = async () => { if (!estado || !await P.confirmar("Finalizar a aula agora? As tarefas fecham e o pódio aparece no placar e na tela dos alunos.")) return;
-      try { await finalizarAula(estado.t, estado.alunos, estado.prog, estado.mid); oferecerRelatorio(estado.t, dlg); finalizarJuntas(estado.t).catch(() => {}); } catch (err) { toast("Não foi possível finalizar: " + (err.message || err)); } };
+    dlg.querySelector("#pv-fim").addEventListener("segurou", async () => { if (!estado) return;
+      try { await finalizarAula(estado.t, estado.alunos, estado.prog, estado.mid); oferecerRelatorio(estado.t, dlg); finalizarJuntas(estado.t).catch(() => {}); } catch (err) { toast("Não foi possível finalizar: " + (err.message || err)); } });
     iv = setInterval(() => { pinta(); if (estado) botaoFinalizar(dlg.querySelector("#pv-fim"), estado.t.id); }, 30000);
     try { await carregarT(); } catch (err) { dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Erro: ${esc(err.message || err)}</p>`; }
   }
@@ -1841,6 +1842,11 @@
     const b = h(`<div class="net-voltou pp-fim-rel" id="pp-fim-rel" role="status"><span>🏁 <b>Aula finalizada: ${esc(nomeTurma(t.id))}.</b> O pódio está no 🏆 Placar.</span><span class="row-btns"><a class="btn btn-ok" href="#/painel/diario/${t.id}/aula">📄 Ver o relatório desta aula</a><button type="button" class="btn btn-sec">Fechar</button></span></div>`);
     (dlg || document.body).appendChild(b); const tira = () => b.remove(); b.querySelector("button").onclick = tira; b.querySelector("a").addEventListener("click", () => { tira(); if (dlg) dlg.close(); }); setTimeout(tira, 10 * 60000);
   }
+  // 🏁 finaliza uma turma: o mesmo caminho para a 🎛️ Mesa (turma já escolhida) e para o cabeçalho
+  async function finalizarTurma(t) {
+    const [hj, PT] = await Promise.all([missaoDeHoje(t), participantes(t)]), prog = await lerProg(PT.turmasProg); await carregarAids(prog);
+    await finalizarAula(t, PT.alunos, prog, hj.fixo ? hj.mid : missaoDaTurmaHoje(prog, hj.mid)); oferecerRelatorio(t); finalizarJuntas(t).catch(() => {});
+  }
   // 🏁 finalizar à força pelo cabeçalho do painel (turma do horário; dá para trocar)
   async function finalizarAgora() {
     if (document.querySelector(".pp-fim-dlg")) return;
@@ -1849,19 +1855,16 @@
       <p><label>Turma <select id="ff-t">${turmas.map(x => `<option value="${x.id}" ${x.id === tid ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label></p>
       <p class="ajuda">As tarefas fecham, o pódio aparece no placar (com confete) e cada aluno vê na tela a sua posição, também com confete. Os pontos do pódio não são nota.</p>
       <p class="erro" id="ff-e" hidden></p>
-      <div class="row-btns"><button type="button" class="btn btn-grande" id="ff-ok">🏁 Sim, finalizar agora</button><button class="btn btn-sec" value="x">Cancelar</button></div></form></dialog>`);
+      <div class="row-btns"><button type="button" class="btn btn-grande seg-bt" id="ff-ok" data-segure="Finalizar a aula agora? As tarefas fecham e o pódio aparece no placar e na tela dos alunos.">${P.segurar.html("🏁 Segure para finalizar")}</button><button class="btn btn-sec" value="x">Cancelar</button></div></form></dialog>`);
     document.body.appendChild(dlg); dlg.showModal(); dlg.addEventListener("close", () => dlg.remove());
-    const conferir = async () => { const ok = dlg.querySelector("#ff-ok"), tt = dlg.querySelector("#ff-t").value; await botaoFinalizar(ok, tt, "🏁 Sim, finalizar agora");
+    const conferir = async () => { const ok = dlg.querySelector("#ff-ok"), tt = dlg.querySelector("#ff-t").value; await botaoFinalizar(ok, tt);
       const e = dlg.querySelector("#ff-e"); if (ok.disabled) { e.innerHTML = `A aula do <b>${esc(rotuloTurma(tt))}</b> não foi iniciada hoje, então não há o que finalizar.`; e.hidden = false; } else e.hidden = true; };
     dlg.querySelector("#ff-t").onchange = conferir; conferir();
-    dlg.querySelector("#ff-ok").onclick = async () => {
-      const b = dlg.querySelector("#ff-ok"), t = turmas.find(x => x.id === dlg.querySelector("#ff-t").value); b.disabled = true; b.textContent = "Finalizando…";
-      try { const [hj, PT] = await Promise.all([missaoDeHoje(t), participantes(t)]);
-        const prog = await lerProg(PT.turmasProg); await carregarAids(prog);
-        await finalizarAula(t, PT.alunos, prog, hj.fixo ? hj.mid : missaoDaTurmaHoje(prog, hj.mid));
-        dlg.close(); oferecerRelatorio(t); finalizarJuntas(t).catch(() => {});
-      } catch (err) { const e = dlg.querySelector("#ff-e"); e.textContent = "Não foi possível finalizar: " + (err.message || err); e.hidden = false; b.disabled = false; b.textContent = "🏁 Sim, finalizar agora"; }
-    };
+    dlg.querySelector("#ff-ok").addEventListener("segurou", async () => {
+      const b = dlg.querySelector("#ff-ok"), t = turmas.find(x => x.id === dlg.querySelector("#ff-t").value); b.disabled = true; b.innerHTML = "Finalizando…";
+      try { await finalizarTurma(t); dlg.close();
+      } catch (err) { const e = dlg.querySelector("#ff-e"); e.textContent = "Não foi possível finalizar: " + (err.message || err); e.hidden = false; b.disabled = false; b.innerHTML = P.segurar.html("🏁 Segure para finalizar"); }
+    });
   }
 
   /* ▶️ ASSISTENTE "INICIAR A AULA" (14/11/2026): as tarefas ficam fechadas até o professor iniciar a aula.
@@ -2309,7 +2312,7 @@
         <button class="btn btn-sec btn-peq" id="avs" type="button">📣 Avisos para os alunos</button><button class="btn btn-sec btn-peq" id="fimav" type="button" title="Recados para você mesmo, que aparecem na tela no fim de toda aula desta turma">⏰ Avisos para mim no fim da aula</button><button class="btn btn-sec btn-peq" id="cart" type="button">🖨️ Imprimir os códigos</button>
         <button class="btn btn-sec btn-peq" id="csv" type="button">📥 Planilha (CSV)</button>
         <button class="btn btn-sec btn-peq" id="att" type="button">🔄 Atualizar</button>${Object.values(P.catalogo.videosApresentacao || {}).some(Boolean) ? `<button class="btn btn-sec btn-peq" id="apr" type="button" title="Vídeos de apresentação do portal, para mostrar à direção, à Secretaria ou às famílias">🎬 Apresentação do portal</button>` : ""}</span></div>
-      <div id="corpo"><p class="painel">Carregando…</p></div>`);
+      <div id="corpo"><div class="painel">${P.molde("tabela")}</div></div>`);
     ligarSair(el);
     el.querySelector("#sel").onchange = e => { location.hash = "#/painel/turma/" + e.target.value; };
     el.querySelector("#att").onclick = () => telaTurmas(u, t.id);
@@ -2737,7 +2740,7 @@
     const t = turmas.find(x => x.id === tid) || turmas[0];
     const el = tela(topo(u, "presenca") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label></div>
       <details class="painel" id="atip"><summary><strong>🧩 Alunos atípicos que frequentam</strong> (todas as turmas)</summary><div id="atip-c"><p>Carregando…</p></div></details>
-      <div id="corpo"><p class="painel">Carregando…</p></div>`);
+      <div id="corpo"><div class="painel">${P.molde("tabela")}</div></div>`);
     ligarSair(el);
     el.querySelector("#sel").onchange = e => { try { sessionStorage.setItem("painel:turma", e.target.value); } catch (x) {} location.hash = "#/painel/presenca/" + e.target.value; };
     ligarAtipicos(el);
@@ -2819,7 +2822,7 @@
     try { sessionStorage.setItem("painel:turma", tid); } catch (e) {}
     const t = turmas.find(x => x.id === tid) || turmas[0];
     const el = tela(topo(u, "prova") + `<div class="painel pp-barra"><label>Turma <select id="sel">${turmas.map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(rotuloTurma(x.id))}</option>`).join("")}</select></label></div>
-      <div id="corpo"><p class="painel">Carregando…</p></div>`);
+      <div id="corpo"><div class="painel">${P.molde("tabela")}</div></div>`);
     ligarSair(el);
     el.querySelector("#sel").onchange = e => { location.hash = "#/painel/prova/" + e.target.value; };
     const hoje = N.hoje();
@@ -2908,7 +2911,7 @@
         <div class="pp-missoes-prova"><p><strong>A prova cobra só as missões marcadas</strong>. O painel já marcou as que foram dadas nas aulas (com a data de cada uma); confira antes de ligar. Pode desmarcar ou marcar à vontade.</p><div class="pp-mis-grade">${caixasM}</div></div>
         <details class="es-gav pp-nq-gav"><summary>📝 <b>Questões da prova</b> <small id="pv-nq-r"></small></summary><div class="es-gav-in" id="pv-nq"></div></details>
         <p class="ajuda">Ligado, o aluno digita o código e cai direto na prova. Um relógio mostra quanto falta até o horário-limite; quando o tempo acaba, a prova é enviada sozinha com as respostas marcadas. O que o aluno vê ao terminar se escolhe logo abaixo, em 📽️ Modo prova.</p>
-        <div class="row-btns">${ligada ? `<button class="btn btn-sec" id="pv-cx-tg" type="button" title="Liga ou desliga a caixa de ferramentas na prova de quem está fazendo agora">🧰 Caixa de ferramentas: <b>${cfg.ferramentas ? "LIGADA" : "DESLIGADA"}</b></button><button class="btn" id="pv-off" type="button">⏹️ Encerrar a prova</button>` : `<label class="pv-cx-op" title="Calculadora, conversor de tamanhos e rascunho. O dicionário não aparece na prova, porque daria as respostas."><input type="checkbox" id="pv-cx" ${cfg.ferramentas ? "checked" : ""}> 🧰 Com caixa de ferramentas (🧮 calculadora, 📏 conversor e 📝 rascunho)</label><label>A prova termina às <input type="time" id="pv-ate" value="${hm(fimPadrao)}"></label><button class="btn btn-grande" id="pv-on" type="button">📝 Ligar o Dia de prova</button>`}
+        <div class="row-btns">${ligada ? `<button class="btn btn-sec" id="pv-cx-tg" type="button" title="Liga ou desliga a caixa de ferramentas na prova de quem está fazendo agora">🧰 Caixa de ferramentas: <b>${cfg.ferramentas ? "LIGADA" : "DESLIGADA"}</b></button><button class="btn seg-bt" id="pv-off" type="button" data-segure="Encerrar a prova agora? Quem ainda está fazendo não consegue mais enviar.">${P.segurar.html("⏹️ Segure para encerrar a prova")}</button>` : `<label class="pv-cx-op" title="Calculadora, conversor de tamanhos e rascunho. O dicionário não aparece na prova, porque daria as respostas."><input type="checkbox" id="pv-cx" ${cfg.ferramentas ? "checked" : ""}> 🧰 Com caixa de ferramentas (🧮 calculadora, 📏 conversor e 📝 rascunho)</label><label>A prova termina às <input type="time" id="pv-ate" value="${hm(fimPadrao)}"></label><button class="btn btn-grande" id="pv-on" type="button">📝 Ligar o Dia de prova</button>`}
           <button class="btn btn-sec" id="pv-cp" type="button">📋 Copiar notas</button>
           <button class="btn btn-sec" id="pv-gab" type="button">👁️ Mostrar gabarito</button></div></div>
       <div class="painel pp-modoprova"><h2>📽️ Modo prova</h2>
@@ -3001,8 +3004,8 @@
         toast(cfg.semRevRapida ? "🚂 Revisão rápida antes da prova: ligada." : "🚂 Revisão rápida antes da prova: desligada."); recarregar(); }; }
     { const tg = corpo.querySelector("#pv-cx-tg"); if (tg) tg.onclick = async () => { tg.disabled = true; await cfgRef.set({ ferramentas: !cfg.ferramentas }, { merge: true });
         toast(cfg.ferramentas ? "🧰 Caixa de ferramentas desligada na prova." : "🧰 Caixa de ferramentas ligada na prova."); recarregar(); }; }
-    if (off) off.onclick = async () => { off.disabled = true; await cfgRef.set({ aberta: false, encerradaEm: Date.now() }, { merge: true }); toast("Prova encerrada. Preparando o 📒 Boletim…");
-      await telaDiario(u, t.id, null, true).catch(() => null); recarregar(); };   // 📒 publica o Boletim com as notas da prova
+    if (off) off.addEventListener("segurou", async () => { off.disabled = true; await cfgRef.set({ aberta: false, encerradaEm: Date.now() }, { merge: true }); toast("Prova encerrada. Preparando o 📒 Boletim…");
+      await telaDiario(u, t.id, null, true).catch(() => null); recarregar(); });   // 📒 publica o Boletim com as notas da prova
     /* 📒 Boletim dos alunos: segurar / liberar antes (29/11/2026) */
     { const bolRef = db().collection("config").doc("boletim_" + t.id + "_" + P.periodoAtual()), seg = corpo.querySelector("#pv-bol-seg"), lib = corpo.querySelector("#pv-bol-lib"), pub = corpo.querySelector("#pv-bol-pub");
       if (seg) seg.onclick = async () => { seg.disabled = true; await bolRef.set({ segurar: !bolCfg.segurar, liberarJa: false }, { merge: true }); toast(bolCfg.segurar ? "📒 Boletim volta a liberar sozinho." : "✋ Nota da prova segurada: os alunos ainda não veem."); recarregar(); };
@@ -3292,7 +3295,7 @@
     const el = tela(topo(u, "panorama") + `<div class="painel pp-barra"><label><input type="checkbox" id="pan-fut"> Mostrar também as próximas aulas</label><span id="pan-foto"></span>
         <span class="pan-leg">✅ dada · 🚫 ninguém veio · 🙋 eu não fui · 🎉 feriado · 🏫 sem aula na escola · 📆 remarcada (foi para outro dia) · ❔ sem registro · 📝 prova · M1, M2… = missão dada · “previsto” = só o que o cronograma planejou</span></div>
       <details class="painel" id="atip"><summary><strong>🧩 Alunos atípicos que frequentam</strong> (todas as turmas)</summary><div id="atip-c"><p>Carregando…</p></div></details>
-      <div id="corpo"><p class="painel">Carregando as aulas de todas as turmas…</p></div>`);
+      <div id="corpo"><div class="painel">${P.molde("cartoes", "Carregando as aulas de todas as turmas…")}</div></div>`);
     ligarSair(el); ligarAtipicos(el);
     const hoje = N.hoje();
     const [foto] = await Promise.all([fotoLigada(), P.remarcar ? P.remarcar.carregar() : null]);
@@ -4648,10 +4651,9 @@
       const nomes = el.querySelector("#lista").value.split(/\r?\n/).map(arrumarNome).filter(n => n.length > 2);
       if (!nomes.length) return await P.aviso("Cole pelo menos um nome.");
       if (!await viradaAntes(cfg)) return;
-      const b = el.querySelector("#imp1"); b.disabled = true; b.textContent = "Importando…";
-      try { const r = await adicionarAlunos(tid, nomes.map(nome => ({ nome })), cfg.ano); mostrar("Importação concluída", [[tid, r]]); el.querySelector("#lista").value = ""; }
-      catch (err) { await P.aviso("Erro: " + (err.message || err)); }
-      b.disabled = false; b.textContent = "📥 Importar para esta turma";
+      const pg = P.progresso(el.querySelector("#imp1"), "Importando…").passo(.08);
+      try { const r = await adicionarAlunos(tid, nomes.map(nome => ({ nome })), cfg.ano, null, f => pg.passo(f)); pg.fim("✅ Lista importada"); mostrar("Importação concluída", [[tid, r]]); el.querySelector("#lista").value = ""; }
+      catch (err) { pg.erro(); await P.aviso("Erro: " + (err.message || err)); }
     };
     el.querySelector("#imp2").onclick = async () => {
       const f = el.querySelector("#arq").files[0]; if (!f) return await P.aviso("Escolha o arquivo.");
@@ -4786,6 +4788,7 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261227-efeitos", ic: "✨", titulo: "Os cinco efeitos que o senhor escolheu", texto: "👆 Segurar para confirmar: Finalizar a aula, Encerrar a prova e Começar o ano só valem segurando o botão até encher. Um toque só não faz nada. 🎛️ As chaves da Mesa esticam ao ligar e desligar. ⬜ Enquanto os dados chegam, aparece o formato da tela em cinza. 💾 Na cópia de segurança e ao importar alunos, o botão vira a barra de progresso. 🏅 Na missão, a medalha do Básico enche a cada tarefa e ganha o ✔ junto com o visto." },
     { id: "nov-20261226-lista", ic: "🔔", titulo: "Avisos mais discretos, meus prazos e quiz da turma", texto: "🔔 Com a aula iniciada, nenhuma janela de aviso abre sozinha: só o número do sininho muda. 📄 Depois de 🏁 Finalizar, aparece o botão Ver o relatório desta aula. ⏰ No 🔔 há Meus prazos: escreva o que não pode esquecer e o dia; o portal lembra até lá. ❓ O Quiz da dupla, o Quiz da turma e o Chefão agora perguntam as palavras das missões que a turma já estudou; quando faltam, entram as gerais." },
     { id: "nov-20261226-ajustes", ic: "🧹", titulo: "Pequenos consertos da varredura", texto: "📋 No Resumo do que fiz, o aluno toca na tarefa que falta e vai direto para ela, ou em ▶ Continuar de onde parei. 🎮 No celular, os jogos que precisam de teclado avisam “só no computador”. ❓ A ajuda da aba Aula virou 6 passos curtos; o resto abre tocando no assunto. ⚙️ Configurar abre na última parte que o senhor usou. 🏛️ O lembrete do SIGE não aparece nas férias. 📝 Na aba Prova, a nota digitada no Boletim (prova em papel) também aparece. 📚 16 perguntas de 2027 que se repetiam na mesma missão viraram situações do dia a dia." },
     { id: "nov-20261226-telas", ic: "✨", titulo: "Mais seis telas no visual novo", texto: "📒 Meu boletim: a nota final num anel e cada parte com a sua cor. 🏠 Estudo em casa: a missão da semana e o botão ficam no alto, e o aluno vê o que já fez e quando abre a próxima. 📽️ Projetor: na espera, mostra a turma, a missão do dia e quantos já entraram. 👣 Trilhas: escolha a série e o bimestre, e só aquelas missões aparecem. 🧭 Explorador: carinhas grandes e coloridas. 📝 Prova no celular: Anterior e Próxima lado a lado." },
@@ -4816,7 +4819,7 @@
     await P.avisoLido(falta, { quem: "prof", registrar: (ids, ag) => { const o = {}; ids.forEach(i => { o[i] = ag; }); return ref.set({ lidos: o }, { merge: true }); } });
   }
   async function telaAvisos(u) {
-    const el = tela(topo(u, "config") + subConfig("avisos") + `<div class="painel" id="av-box"><p class="ajuda">Carregando…</p></div>`);
+    const el = tela(topo(u, "config") + subConfig("avisos") + `<div class="painel" id="av-box">${P.molde("lista")}</div>`);
     ligarSair(el);
     const box = el.querySelector("#av-box"), g = await config(), turmas = turmasDeAula().filter(t => !t.tirada);
     const series = [...new Map(turmas.map(t => [String(t.serie.id), t.serie.nome || t.serie.id + "º ano"])).entries()];
@@ -4987,16 +4990,16 @@
       <p class="ajuda">${drive ? "" : "Guarde os dois arquivos juntos numa pasta do seu Google Drive (ex.: “Cópias do portal”). "}⚠️ Os arquivos têm nomes e notas dos alunos: nunca no GitHub nem em grupo. ${lim ? `🔔 O painel lembra quando passar de ${lim} dias sem cópia` : "🔔 O lembrete está desligado"} (muda em 🎛️ Ajustes da aula › 💾).</p>`;
     const and = box.querySelector(".pp-cp-and"), btns = [...box.querySelectorAll("#cp-fazer,#cp-drive")];
     const fazer = async (b, drive) => {
-      btns.forEach(x => { x.disabled = true; }); and.hidden = false;
+      btns.forEach(x => { x.disabled = true; }); and.hidden = false; const pg = P.progresso(b, "Fazendo a cópia…").passo(.03);
       try {
-        const r = await P.copia.gerar(opcoesCopia(u, { drive, aoAndar: t => { and.textContent = t; } }));
+        const r = await P.copia.gerar(opcoesCopia(u, { drive, aoAndar: (t, f) => { and.textContent = t; if (f != null) pg.passo(f); } })); await pg.fim("✅ Cópia pronta");
         await P.aviso(drive ? `☁️ Cópia salva no seu Google Drive! ${fimTxt(r)}\n\nPasta: ${P.copia.PASTA_NOME}` + (r.falhas.length ? `\n\n⚠️ Não consegui: ${r.falhas.join("; ")}` : "")
           : `💾 Cópia feita! ${fimTxt(r)}\n\nO navegador baixou:\n• ${r.arquivos.join("\n• ")}\n\nGuarde os dois na pasta de cópias do seu Drive.` + (r.falhas.length ? `\n\n⚠️ Não consegui ler: ${r.falhas.join("; ")}` : ""));
-      } catch (e) { await P.aviso("Não foi possível fazer a cópia: " + (e.message || e)); }
+      } catch (e) { pg.erro(); await P.aviso("Não foi possível fazer a cópia: " + (e.message || e)); }
       caixaCopia(u, box);
     };
-    box.querySelector("#cp-fazer").onclick = e => fazer(e.target, null);
-    if (drive) box.querySelector("#cp-drive").onclick = e => { const tok = P.copia.pedirToken(); tok.catch(() => {}); fazer(e.target, tok); };   // ⚠️ a permissão é pedida já no clique
+    box.querySelector("#cp-fazer").onclick = e => fazer(e.currentTarget, null);
+    if (drive) box.querySelector("#cp-drive").onclick = e => { const tok = P.copia.pedirToken(); tok.catch(() => {}); fazer(e.currentTarget, tok); };   // ⚠️ a permissão é pedida já no clique
   }
 
   /* 🤖 Cópia automática no Drive (15/12/2026): o portal não tem servidor, então ela acontece quando o professor abre o painel
@@ -5103,8 +5106,8 @@
       <div class="painel" id="virada"><h2>📅 Ano letivo em uso: ${esc(cfg.ano)}</h2>
       ${atrasada ? `<p class="pp-virada-falta">⚠️ <b>A virada para ${esc(cfg.ano + 1)} ainda não foi feita.</b> Os alunos de ${esc(cfg.ano)} continuam ativos.</p>` : ""}
       <details class="pp-perigo"${atrasada ? " open" : ""}><summary>⚠️ Virada de ano letivo (só no começo do ano: desativa todos os alunos)</summary>
-      ${podeVirar ? `<p>Ao tocar em <strong>Começar o ano ${esc(cfg.ano + 1)}</strong>, todos os alunos ativos são desativados (os códigos param de funcionar). O histórico, as notas e as presenças ficam guardados. Depois, siga a lista 🎒 Preparar ${esc(cfg.ano + 1)}, no alto.</p>
-      <div class="row-btns"><button class="btn" id="novo" type="button">📅 Começar o ano ${esc(cfg.ano + 1)}</button></div>` : `<p>O ano de ${esc(cfg.ano)} já começou. O botão para ${esc(cfg.ano + 1)} aparece aqui em novembro.</p>`}</details>
+      ${podeVirar ? `<p>Segure o botão <strong>Começar o ano ${esc(cfg.ano + 1)}</strong> até encher e confirme digitando o ano. Aí todos os alunos ativos são desativados (os códigos param de funcionar). O histórico, as notas e as presenças ficam guardados. Depois, siga a lista 🎒 Preparar ${esc(cfg.ano + 1)}, no alto.</p>
+      <div class="row-btns"><button class="btn seg-bt" id="novo" type="button" data-segure="Começar o ano letivo ${esc(cfg.ano + 1)}? Todos os alunos ativos de ${esc(cfg.ano)} serão desativados.">${P.segurar.html(`📅 Segure para começar o ano ${esc(cfg.ano + 1)}`)}</button></div>` : `<p>O ano de ${esc(cfg.ano)} já começou. O botão para ${esc(cfg.ano + 1)} aparece aqui em novembro.</p>`}</details>
       <p class="ajuda">👣 Trilha, 🧩, 🌟 Modo Helena, 📝 apoios e prova com 3 alternativas voltam já marcados quando você importa as listas do ano novo (o 9º ano sai da escola e fica fora do relatório; quem repetir volta marcado igual). Confira no relatório abaixo.</p></div>
       <div class="painel" id="calendario"></div>
       <div class="painel" id="copia"><h2>💾 Cópia de segurança</h2><p class="ajuda">Carregando…</p></div>
@@ -5145,22 +5148,21 @@
       await db().collection("config").doc("geral").set({ travaHorario: !cfg.travaHorario }, { merge: true });
       toast(cfg.travaHorario ? "Trava desligada." : "Trava ligada."); telaAno(u);
     };
-    if (el.querySelector("#novo")) el.querySelector("#novo").onclick = async () => {
+    if (el.querySelector("#novo")) el.querySelector("#novo").addEventListener("segurou", async () => {
       const cp = P.copia ? await P.copia.ultima(db()) : {};   // 💾 15/12/2026: a virada é o pior momento para estar sem cópia
       if (!(cp.ultimaEm && Date.now() - cp.ultimaEm < 864e5) && !await P.confirmar("💾 Você não fez uma cópia de segurança hoje. O ideal é fazer antes de virar o ano (botão logo acima, em 💾 Cópia de segurança). Virar o ano mesmo assim?")) return;
-      if (!await P.confirmar(`Começar o ano letivo ${cfg.ano + 1}? Todos os alunos ativos de ${cfg.ano} serão desativados.`)) return;
-      if (await P.perguntar(`Para confirmar, digite ${cfg.ano + 1}:`) !== String(cfg.ano + 1)) return await P.aviso("Cancelado.");
-      const b = el.querySelector("#novo"); b.disabled = true; b.textContent = "Desativando…";
+      if (await P.perguntar(`Começar o ano letivo ${cfg.ano + 1}? Todos os alunos ativos de ${cfg.ano} serão desativados. Para confirmar, digite ${cfg.ano + 1}:`) !== String(cfg.ano + 1)) return await P.aviso("Cancelado.");
+      const pg = P.progresso(el.querySelector("#novo"), "Lendo os alunos…").passo(.1);
       try {
         const q = await db().collection("alunos").where("ativo", "==", true).get();
         const ops = [];
         q.docs.forEach(d => { const a = d.data(); ops.push(x => x.update(d.ref, { ativo: false })); ops.push(x => x.set(db().collection("acessos").doc(a.turma + "_" + a.codigo), { alunoId: d.id, turma: a.turma, ativo: false, nome: a.nome, ...(a.trilha ? { trilha: true } : {}) })); });
         ops.push(x => x.set(db().collection("config").doc("geral"), { ano: cfg.ano + 1, viradaEm: Date.now() }, { merge: true })); _anoUso = null;
-        await lotes(ops);
+        await lotes(ops, f => pg.passo(.2 + f * .8, "Desativando…")); await pg.fim("✅ Pronto");
         await P.aviso(`Pronto! ${q.size} alunos desativados. Agora siga a lista 🎒 Preparar ${cfg.ano + 1}: ela mostra o que falta.`);
         telaAno(u);
-      } catch (err) { await P.aviso("Erro: " + (err.message || err)); b.disabled = false; }
-    };
+      } catch (err) { pg.erro(); await P.aviso("Erro: " + (err.message || err)); }
+    });
   }
 
   /* 📡 26/12/2026 (varredura; desenho aprovado): sem internet ou sem cota, a lista voltava vazia e parecia que os alunos tinham sumido */

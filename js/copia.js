@@ -92,6 +92,7 @@
       catch (e) { if (P.guarda && P.guarda.semServidor(e)) throw Object.assign(new Error(SEM_REDE), { code: "sem-servidor" }); if (!opcional) falhas.push(caminho + ": " + (e.message || e)); }
       aoAndar && aoAndar(caminho);
     };
+    let feitas = 0, total = COLECOES.length + EXPLORADOR.length + 1 + (turmaIds || []).length; const avisa = aoAndar; aoAndar = c => { feitas++; if (avisa) avisa(c, Math.min(1, feitas / total)); };
     for (const c of COLECOES) await ler(c);
     for (const c of EXPLORADOR) await ler(c, true);
     // 📒 Diário: o documento de cada turma e as aulas (a pasta "aulas" pode existir mesmo sem o documento da turma)
@@ -214,32 +215,32 @@
      devolve { arquivos: [nomes], contagem, total, turmas, falhas, pastaLink?, faxina? } e grava prof/copia */
   async function gerar(op) {
     const agora = new Date(), carimbo = agora.toISOString().slice(0, 10) + "_" + String(agora.getHours()).padStart(2, "0") + "h" + String(agora.getMinutes()).padStart(2, "0");
-    const andar = t => op.aoAndar && op.aoAndar(t);
+    const andar = (t, f) => op.aoAndar && op.aoAndar(t, f);   // f: 0 a 1 (✨ o botão vira a barra)
     andar("📥 Lendo os dados…");
-    let n = 0; const { dados, falhas } = await lerTudo(op.db, op.turmas.map(t => t.id), () => andar(`📥 Lendo os dados… (${++n})`));
+    let n = 0; const { dados, falhas } = await lerTudo(op.db, op.turmas.map(t => t.id), (c, f) => andar(`📥 Lendo os dados… (${++n})`, .05 + f * .6));
     const contagem = {}; Object.keys(dados).forEach(k => { contagem[k] = Object.keys(dados[k]).length; });
     // a cópia tem de vir inteira: sem alunos, ou bem menor que a anterior, algo faltou
     const somaDocs = Object.values(contagem).reduce((s, x) => s + x, 0), anterior = await ultima(op.db);
     if (!contagem.alunos) throw new Error("a lista de alunos veio vazia. A cópia NÃO foi feita. Tente de novo em alguns minutos");
     if (anterior.total > 50 && somaDocs < anterior.total * 0.6) falhas.push(`Atenção: esta cópia tem ${somaDocs} documentos e a anterior tinha ${anterior.total}. As cópias antigas do Drive foram mantidas.`);
     const inteira = !falhas.length;
-    andar("🧮 Fazendo as contas das notas…");
+    andar("🧮 Fazendo as contas das notas…", .7);
     const R = [];
     for (const t of op.turmas) { try { const r = await op.resumoTurma(t.id, dados); if (r && r.linhas.length) R.push(Object.assign({ nome: t.nome }, r)); } catch (e) { falhas.push("notas de " + t.nome + ": " + (e.message || e)); } }
     const quando = agora.toLocaleString("pt-BR");
     const completo = { portal: "Portal da Informática", professor: "Prof. Welington Laignier", formato: 1, geradoEm: agora.toISOString(), bimestre: op.bim || "", contagem, falhas, colecoes: dados };
-    andar("📦 Montando os arquivos…");
+    andar("📦 Montando os arquivos…", .8);
     const texto = JSON.stringify(completo), xlsx = planilha(abasDaPlanilha(R, { quando, bim: op.bim || "", contagem, falhas }));
     const total = Object.values(contagem).reduce((s, x) => s + x, 0), reg = Object.assign({ turmas: R.length, falhas: falhas.length }, inteira ? { ultimaEm: Date.now(), total } : { parcialEm: Date.now() });   // só a cópia inteira conta como "feita" (o 🔔 continua lembrando)
     let arquivos, extra = {};
     if (op.drive) {
       const tok = await op.drive, ant = await ultima(op.db);
-      andar("☁️ Enviando para o seu Google Drive…");
+      andar("☁️ Enviando para o seu Google Drive…", .85);
       const pid = await pasta(tok, ant.pastaId), z = await gz(texto), props = { portal: "copia", copia: carimbo, em: agora.toISOString(), periodo: op.periodo || "" };
       const nJson = `Copia-Portal-${carimbo}-completo.json${z ? ".gz" : ""}`, nXlsx = `Copia-Portal-${carimbo}-planilha.xlsx`;
       await enviar(tok, pid, nJson, z || new Blob([texto], { type: "application/json" }), Object.assign({ tipo: "completo" }, props));
       await enviar(tok, pid, nXlsx, xlsx, Object.assign({ tipo: "planilha" }, props));
-      andar("🧹 Arrumando a pasta (apagando as cópias antigas)…");
+      andar("🧹 Arrumando a pasta (apagando as cópias antigas)…", .95);
       if (inteira) try { extra.faxina = await faxina(tok, pid); } catch (e) { falhas.push("faxina da pasta: " + (e.message || e)); }
       arquivos = [nJson, nXlsx]; extra.pastaLink = "https://drive.google.com/drive/folders/" + pid;
       Object.assign(reg, { destino: "drive", pastaId: pid, auto: !!op.auto });

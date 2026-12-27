@@ -1945,6 +1945,7 @@
           <p class="mn-tit">${esc(m.icone)} ${esc(m.titulo)}</p>
           <div class="mn-xp" id="mn-xp"></div>
           <ol class="mn-trilha">${pages.map(navItem).join("")}</ol>
+          <div class="mn-med" id="mn-med" hidden><div class="mn-med-d"></div><p></p></div>
           <div class="mn-status" id="mn-status"></div>
         </aside>
         <article class="mis-pag">
@@ -2058,19 +2059,24 @@
         return `<div class="banner-concluida" role="status"><p class="bc-tit">🟡 DESAFIO CONCLUÍDO! +0,25</p>
           <p>Falta só o <strong>Turbo</strong> para completar a missão e ganhar mais <strong>+0,25</strong> na nota do bimestre. Se preferir, você já pode ir para os <strong>jogos livres</strong>. 🎮</p>
           <div class="bc-bts">${ir("turbo", "🔴 Ir para o Turbo →", "btn-ok")}</div>${resumo}</div>`;
-      return `<div class="banner-concluida" role="status"><p class="bc-tit">✅ BÁSICO CONCLUÍDO!</p>
+      return `<div class="banner-concluida" role="status"><div class="bc-med" aria-hidden="true"></div><p class="bc-tit">✅ BÁSICO CONCLUÍDO!</p>
         <p>Você terminou a parte <strong>obrigatória</strong> desta aula e garantiu <strong>1,0 ponto</strong>. Já ficou tudo <strong>registrado sozinho</strong> para o professor: não precisa chamar ninguém.</p>
         <p><strong>Agora você escolhe:</strong></p>
         <ul class="bc-opcoes"><li>🟡 <strong>Desafio</strong> (+0,25) e depois 🔴 <strong>Turbo</strong> (+0,25): quem faz todos termina o bimestre com a <strong>nota maior</strong>.</li>
         <li>🎮 <strong>Jogos livres</strong> no fim da aula: com o Básico pronto, você já tem direito.</li></ul>
         <div class="bc-bts">${ir("desafio", "🟡 Ir para o Desafio →", "btn-ok")}</div>${resumo}</div>`;
     }
+    let medAntes = null;
     function atualizarStatus() {
       const x = statusMissao(aid, mid);
       const linha = (r, k) => x[k][1] ? `<li>${r} <strong>${x[k][0]}/${x[k][1]}</strong>${k === "basico" && x.aprov != null ? ` <span class="mn-aprov ${x.basicoOk ? "ok" : ""}" title="Aproveitamento do Básico: para o visto, ${Math.round(x.limiar * 100)}%">🎯 ${Math.round(x.aprov * 100)}%${x.basicoOk ? "" : ` · visto com ${Math.round(x.limiar * 100)}%`}</span>` : ""}${(k === "basico" ? x.basicoOk : x[k][0] === x[k][1]) ? " ✔" : ""}</li>` : "";
       el.querySelector("#mn-status").innerHTML = `<ul>${linha("📖 Leitura", "leitura")}${linha("🟢 Básico", "basico")}${linha("🟡 Desafio", "desafio")}${linha("🔴 Turbo", "turbo")}${linha("✅ Revisão", "revisao")}</ul>`;
       const ok = x.basicoOk, feito = x.basico[1] && x.basico[0] === x.basico[1];
-      el.querySelector("#banner-ok").innerHTML = ok && pg.tipo === "missao" ? bannerNivel(x) : feito && x.aprov != null && pg.tipo === "missao" ? bannerDominio(x) : "";
+      // 🏅 26/12/2026 (efeito escolhido pelo professor): a medalha enche a cada tarefa do Básico; o ✔ vem junto com o visto
+      const [bn, bN] = x.basico, mm = el.querySelector("#mn-med"), eraMed = medAntes; medAntes = bN ? bn / bN : 0;
+      if (mm && bN && P.medalha) { mm.hidden = false; P.medalha(mm.firstElementChild, bn, bN, ok); const tm = ok ? "<b>Medalha do Básico</b>Conquistada!" : feito ? "<b>Medalha do Básico</b>Falta só o visto: refaça as mais fracas" : `<b>Medalha do Básico</b>${bn} de ${bN} tarefas`; if (mm.lastElementChild.innerHTML !== tm) mm.lastElementChild.innerHTML = tm; }
+      { const bo = el.querySelector("#banner-ok"), hb = ok && pg.tipo === "missao" ? bannerNivel(x) : feito && x.aprov != null && pg.tipo === "missao" ? bannerDominio(x) : ""; if (bo._h !== hb) { bo._h = hb; bo.innerHTML = hb; } }   // só redesenha quando muda (senão a medalha pararia no meio)
+      const bm = el.querySelector(".bc-med"); if (bm && P.medalha) P.medalha(bm, bn, bN, ok, eraMed == null ? undefined : eraMed);
       const tb = document.querySelector(".tb-info"); if (tb) tb.classList.toggle("tb-ok", !!ok);
     }
     atualizarStatus();

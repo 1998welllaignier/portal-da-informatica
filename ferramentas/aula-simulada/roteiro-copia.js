@@ -21,7 +21,7 @@ const fs = require("fs"), os = require("os"), path = require("path"), { execFile
   // 2) a caixa e a virada de ano
   await pr.goto(T.BASE + "/#/painel/ano"); await pr.waitForTimeout(3500); await T.fecharJanelas(pr);
   R.caixaAntes = (await pr.locator("#copia").innerText()).replace(/\s+/g, " ");
-  await pr.evaluate(() => { document.querySelector("details.pp-perigo").open = true; }); await pr.locator("#novo").click(); await pr.waitForTimeout(1200);
+  await pr.evaluate(() => { document.querySelector("details.pp-perigo").open = true; }); await T.segurar(pr.locator("#novo")); await pr.waitForTimeout(1200);
   R.virada = await pr.locator(".pp-caixa-msg").innerText().catch(() => "");
   await pr.locator(".pp-caixa button", { hasText: "Não, voltar" }).click().catch(() => {}); await pr.waitForTimeout(500);
   R.ninguemDesativado = (await T.loja())["alunos/sim1"].ativo === true;

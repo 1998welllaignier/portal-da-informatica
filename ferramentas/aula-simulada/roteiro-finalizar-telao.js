@@ -8,8 +8,11 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
     "config/palco_9A": { dia: d, momento: "video", vivoEm: ag },
     "config/sala_9A": { dia: d, modo: "youtube", vid: "dQw4w9WgXcQ", vivoEm: ag, sessao: "x1" } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(4000); await T.fecharJanelas(prof);
-  await prof.locator('.pp-mesa:not([hidden]) [data-ms="finalizar"], #pp-fim:visible').first().click(); await prof.waitForTimeout(800);
-  await prof.locator("#ff-t").selectOption("9A").catch(() => {}); await prof.waitForTimeout(1500); await prof.locator("#ff-ok:not([disabled])").click(); await prof.waitForTimeout(2500);
+  // 27/12/2026: na 🎛️ Mesa, segurar até encher finaliza direto; sem a Mesa, abre a janela do cabeçalho
+  const mesa = prof.locator('.pp-mesa:not([hidden]) [data-ms="finalizar"]');
+  if (await mesa.count()) await T.segurar(mesa.first());
+  else { await prof.locator("#pp-fim:visible").first().click(); await prof.waitForTimeout(800); await prof.locator("#ff-t").selectOption("9A").catch(() => {}); await prof.waitForTimeout(1500); await T.segurar(prof.locator("#ff-ok:not([disabled])")); }
+  await prof.waitForTimeout(2500);
   await prof.waitForTimeout(3000);
   const L = await T.loja(), R = { podio: !!(L["config/podio_9A"] || {}).finalizadaEm, palco: (L["config/palco_9A"] || {}).momento, sala: (L["config/sala_9A"] || {}).modo };
   R.CONFERE = { finalizou: R.podio, palcoFechou: R.palco === "espera", salaFechou: !R.sala };

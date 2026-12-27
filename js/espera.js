@@ -500,7 +500,7 @@
   }
 
   async function espiar(palco, h) {
-    palco.innerHTML = `<p>Carregando…</p>`;
+    palco.innerHTML = P.molde ? P.molde("lista") : `<p>Carregando…</p>`;
     if (!h || !h.mid || !h.aid) { palco.innerHTML = `<p class="es-fato">👀 O professor ainda não escolheu a missão de hoje. Volte aqui daqui a pouquinho!</p>`; return; }
     try { await P.carregarApostila(h.aid); } catch (e) {}
     const C = P.conteudo && P.conteudo[h.aid], m = C && C.missoes.find(x => x.id === h.mid);

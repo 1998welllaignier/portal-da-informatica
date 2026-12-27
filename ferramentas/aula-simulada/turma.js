@@ -65,4 +65,6 @@ async function aluno(browser, i, vp) {
   pg.aluno = a; return pg;
 }
 async function comAvisos(pg) { await pg.evaluate(() => { localStorage.setItem("portal:avisosTeste", "1"); localStorage.removeItem("portal:avisosLidos"); }); }
-module.exports = { comAvisos, desvio, fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };
+// 👆 26/12/2026: botões que só valem segurando até encher (js/efeitos.js)
+async function segurar(loc, ms) { await loc.scrollIntoViewIfNeeded(); await loc.click({ delay: ms || 1500 }); }
+module.exports = { segurar, comAvisos, desvio, fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };
