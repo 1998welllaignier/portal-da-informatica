@@ -40,3 +40,21 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 3 i
 2. A apostila diz que a fibra é de vidro “ou plástico”. A voz diz só “vidro”, porque fala do cabo submarino, que é de vidro.
 3. A voz não cita quais continentes os cabos do Brasil alcançam; o mapa da cena 2 mostra os da apostila (América do Sul, América do Norte, Europa e África).
 4. Na tarefa do Básico (m3, 3ª pergunta), o enunciado diz que os dados ficam “em mais de um lugar no data center”; a apostila diz só “em mais de um lugar”. A voz segue a apostila. Vale conferir a frase da tarefa.
+
+## O que mudou na montagem (27/12/2026)
+- **Tempos:** tudo se prende a `wt()`, `INI`, `FIMC` ou `FIM_VOZ`; as folgas são pequenos ajustes em volta da palavra.
+- **Lados:** o Léo está sempre à esquerda da Bia. O outro país fica à esquerda e o Brasil à direita, para o vídeo sempre viajar da esquerda para a direita (praia, corte do mar e volta para casa).
+- **Cena 1:** começa na sala (o vídeo de outro país com a rodinha) e sobe ao telhado por dentro da casa. O telhado é um terraço com guarda-corpo e escada, para não ensinar nada perigoso. O satélite vira uma janelinha redonda com a órbita em volta da Terra.
+- **Cena 2:** “muita gente” são cinco pessoas com um satélite no pensamento. As costas dos continentes foram desenhadas por longitude e latitude; as rotas são sem escala, sem quantidade e sem nome de cabo. “No fundo do mar” e “milhares de quilômetros” aparecem num corte do mar.
+- **Cena 3:** o mapa molhado só abre em “Ali” e as vagas começam com “?”; ESTAÇÃO EM FORTALEZA e CABO SUBMARINO ganham nome e ✓ quando a voz os diz. DATA CENTER ganha o ✓ na cena 9; as outras três, na 13.
+- **Cena 5:** na passagem, a lanterna do peixe vira o pulso de luz (match cut 1). O fio de vidro e o fio de cabelo ficam um embaixo do outro, com a mesma espessura. O peixe tenta piscar junto com a fibra.
+- **Cena 6:** o corte e a região lenta são duas lembranças em moldura. A internet fica mais lenta (rodinha devagar), nunca desligada. O navio desce uma garra e os fios ganham uma luva de emenda.
+- **Cena 7:** o satélite começa sozinho, em paisagem; os dois cartões entram em “Mas”.
+- **Cena 8:** a entrada na fibra é por uma lente de raio-x no cabo. O nome do prédio só aparece na cena 9.
+- **Cenas 9 a 12:** a dupla tira o escafandro; o peixe segue no capacete cheio de água.
+- **Cena 11:** a Bia entra na frente do botão e segura a mão do Léo. O gerador fica atrás de um portão, que só sobe em “entram”.
+- **Cena 12:** a porta começa aberta, fecha em “portas” e tranca em “trancadas”.
+- **Cena 13:** o caminho é um tubo de vidro (raio-x) que atravessa tudo; o mapa molhado acompanha no alto. O match cut 2 leva a última vaga até a tela do Léo.
+- **Final:** o clique acende o cabo em raio-x e o peixe escreve “CHEGOU A LUZ!” com a lanterna; a dupla bate as mãos ao lado.
+- **Contagem:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 1/2. Léo e Bia em todas as cenas.
+- **Peças 3D:** só `navio` e `servidor`, que já existiam. Escafandro, peixe, satélite, âncora, gerador, câmeras e celular são em 2D (nenhuma peça nova).

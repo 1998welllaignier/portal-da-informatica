@@ -41,3 +41,35 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 2 i
 2. A apostila dá Chrome, Edge e Firefox como exemplos de navegador, e .pt e .ar como finais de outros países. Ficaram fora da voz (marcas e tamanho).
 3. “-sorteio.net” é invenção minha: na tela, só como placa de exemplo riscada, nunca como link.
 4. O navegador costuma guardar na memória, por um tempo, os IPs que já perguntou; por isso nem toda visita gera pergunta nova. A apostila diz “toda vez”; a voz não diz.
+
+## O que mudou na montagem (26/12/2026)
+- **Tempos:** tudo se prende a `wt()`, `INI`, `FIMC` ou `FIM_VOZ`; as folgas são pequenos ajustes em volta da palavra.
+- **Lados:** o Léo está sempre à esquerda da Bia, até dentro do trenó. O trenó vai para a direita e volta para a esquerda, onde fica a telona.
+- **O DNS tem cara:** quem atende na recepção é um computador de quepe (o servidor DNS). Apagado, ele fica de tela escura; aceso, sorri e responde.
+- **O trenó é o navegador:** a lateral dele é uma janela de navegador. A regra do jogo, NOME → NÚMERO, é o painel dele.
+- **Endereços:** 203.0.113.x e 198.51.100.x são faixas reservadas para exemplos. O segundo site que o Léo tenta é example.com, também reservado. O telefone da agenda usa o DDD 00, que não existe.
+- **Cena 1:** o mapa pedia o grito com a câmera no rosto; entrou também um balão com as três partes da frase, cada uma na palavra.
+- **Cena 2:** o chalé aberto mostra o computador, o relógio que dispara em “o tempo todo”, as prateleiras (guardar) e a esteira que sai pela porta (entregar). Em “nunca apaga”, amanhece e anoitece, e as luzes continuam acesas.
+- **Cena 3:** cada aparelho ganha o seu número, e “as regras da conversa” viram o notebook pedindo a página e o servidor entregando.
+- **Cena 4:** o Léo troca 25 por 52, e por isso cai no chalé do urso. A câmera vai ao rosto dele antes de mostrar quem abriu.
+- **Cena 5:** “usamos nomes” também aparece em gente (as plaquinhas LÉO e BIA), antes da placa do site.
+- **Cena 6:** a recepção acesa aparece num **folheto** do hotel, porque na cena 7 a de verdade está apagada. O match cut vai do computador do DNS para o celular da agenda.
+- **Cena 7:** os dois vão a pé, com o trenó parado (sem o número ele não anda). Uma janelinha redonda mostra o computador desligado dentro do monte.
+- **Cenas 8 e 9:** são o mesmo lugar, sem corte: o trenó parte de onde perguntou. Na 9, um mapinha mostra a ida com o pedido e a volta com a página, enquanto os números das portas passam.
+- **Cena 10:** neve cobre as tábuas e escorrega na palavra, para nenhuma ficar em branco. A chegada ao Registro.br entra com três nomes de exemplo.
+- **Cena 11:** a raposa sobe num monte, para a placa não tapar o rosto dela. A lupa é 2D (dá para ampliar a letra por dentro).
+- **Cena 12:** os dois endereços ficam um em cima do outro; o de baixo só entra em “Mas”.
+- **Cena 13:** fica toda no mundo da neve: a página pula do trenó para a telona (a tela do computador, vista de dentro). Por isso não houve o segundo match cut para o quarto.
+- **Cena 14:** três cartões, com a dupla ao lado.
+- **Final:** o clique acorda a recepção, a placa ABERTA! aparece e o urso puxa a cordinha da sineta, duas vezes.
+- **Contagem:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 2/2. Léo e Bia em todas as cenas.
+- **Peças 3D:** só `celular`, `notebook`, `monitor` e `servidor`, que já existiam. Trenó, sineta, pá, chalé e lupa são em 2D (nenhuma peça nova).
+
+### Rodada do júri (27/12/2026)
+- **Cena 3:** o notebook diz “Quero a página!” e o servidor responde “Aqui está!” (antes perguntava o IP, o que contradizia o papel do DNS).
+- **Cena 7:** o monte e a janelinha do computador ficaram menores, com RECEPÇÃO inteira; o carimbo PARADO! cai no pé do computador, e não na ficha.
+- **Cena 9:** mapinha 1,4 vez maior, com letras de 46 a 50 px; um pedido na ida, um número e uma página na volta.
+- **Cena 10:** os nomes de exemplo ganharam a categoria (escola.com.br, loja.com.br, museu.org.br), porque o registro direto no .br é exceção; eles entram por trás do chalé.
+- **Cena 11:** “zero ≠ letra O” aparece completo em “no lugar” e fica até perto de “trocam”; só então entra GOLPISTAS.
+- **Cena 12:** placa e chalé maiores e mais baixos até o “Mas”; a caixinha do fim do nome não encosta na letra de trás, e o .net ganha a mesma caixinha e etiqueta.
+- **Cena 14:** a página sobe por cima do teclado, que não some antes.

@@ -38,3 +38,21 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 1 i
 3. “Fechou um anúncio, e apareceram três” é exagero de humor.
 4. “Quando o celular pedir para atualizar, aceite” é da apostila. Existem avisos falsos de atualização em sites; na cena 14, desenhar o aviso dentro das **Configurações** do celular, não numa página.
 5. A lenda do cavalo é contada só no que a apostila cita (presente de madeira) mais o fato conhecido de esconder soldados.
+
+## O que mudou na montagem (27/12/2026)
+- **Tempos:** tudo se prende a `wt()`, `INI`, `FIMC` ou `FIM_VOZ`; as folgas são pequenos ajustes em volta da palavra.
+- **Placar das 5 tochas:** a regra do jogo ficou fixa no alto da tela, da cena 3 à 9, e volta na 15 (“desmascarem os malwares”). Cada nome acende uma medalha com ✓; na 9, só o cavalo e o adware brilham.
+- **A luz conta a história:** noite enquanto há invasor (0 a 9), amanhece quando o Rafa age (10 e 11), dia claro da 12 em diante (a 14 é na tela grande dos adesivos).
+- **Lados e figurino:** o Rafa está sempre à esquerda da Júlia. No castelo, ele usa coroa (é “o dono do castelo” da cena 6) e ela, chapéu de pena e tocha.
+- **Cena 1:** o contador mostra quantos anúncios estão na tela: 1, fecha, 3, fecha um a um, 10. Os 10 são desenhados e contados de verdade.
+- **Cena 5:** a dupla entrou (o mapa não pedia), olhando os três castelos. Os portões ficam com cadeado, para provar que o worm não espera ninguém abrir nada. O verme deixa uma cópia em cada castelo.
+- **Cena 7:** a dupla também entrou: o Rafa digita e a tocha da Júlia mostra o espião. O que ele digita é só “OI, JÚLIA!”; os dados roubados aparecem como fichas (NOME, ENDEREÇO, SENHA), e uma **cópia** de cada uma vai para o espião, porque roubar dado é copiar.
+- **Cena 9:** o cavalo já está no pátio como sombra com “?” e só ganha cor na palavra “cavalo”. Entrou o anzol com o jogo de graça na ponta (a isca).
+- **Cena 10:** a dupla não “apaga” o ícone sem mostrar como: aparece o botão Desinstalar, e o ícone cai na lixeira.
+- **Cena 11:** a barra de atualização do mapa saiu; quem mostra o andamento são as 4 brechas, fechadas em “corrige”, “erros”, “falhas” e “segurança”.
+- **Cena 12:** as placas têm três linhas, com as palavras da voz (“arquivos de sites desconhecidos”, e não só “sites”). Na loja oficial, um aplicativo disfarçado é barrado na verificação.
+- **Cena 14:** o aviso de atualização fica dentro de **Configurações** do celular (dúvida 4 do mapa).
+- **Despedida (15):** o cavalinho volta sem laço, com a etiqueta “TCHAU!”, e vai embora rolando pela direita, longe da dupla.
+- **Efeitos usados:** pullback 2/2 · match cut 1/2 (os três castelos viram computadores) · track matte 1/1 · glitch 1/2 (só nos anúncios da cena 1). O “split text” virou cartões que colam na palavra.
+- **3D:** celular, notebook, monitor e pen drive (peças que já existiam; nenhuma nova). Cavalo, invasores, guarda e pedreiros em 2D, porque mudam de cara e de cor.
+- **Legenda (trocas):** nenhuma.
