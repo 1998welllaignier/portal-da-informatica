@@ -35,7 +35,7 @@ const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String
   conf(await ate(async () => await al[0].locator(".ch-arena .ch-rei svg").count() === 1 && await proj.locator(".ch-arena.grande").count() === 1), "o Rei Vírus em pixel art, com a barra de vida, na tela e no projetor");
   let q = 0, viuAtaque = false;
   while (!(await ch()).fim && q++ < 12) { await ate(async () => (await ch()).fase === "perg", 12000); const g = await ch(); if (g.fim) break; const certa = ((((await segredo()).esc || {})[g.id] || {}).certa || [])[g.i];
-    for (const [k, p] of al.entries()) { const op = g.i === 0 ? (k === 0 ? certa : (certa + 1) % 4) : certa; await ate(async () => await p.locator(`.cr-op[data-a="${op}"]:not([disabled])`).count() === 1, 5000); await p.locator(`.cr-op[data-a="${op}"]`).click().catch(() => {}); }
+    await Promise.all(al.map(async (p, k) => { const op = g.i === 0 ? (k === 0 ? certa : (certa + 1) % 4) : certa; await ate(async () => await p.locator(`.cr-op[data-a="${op}"]:not([disabled])`).count() === 1, 9000); await p.locator(`.cr-op[data-a="${op}"]`).click().catch(() => {}); }));   // os 4 respondem juntos, como na sala (um por vez, num computador lento, o tempo da pergunta acabava)
     await ate(async () => (await ch()).fase === "ver" || !!(await ch()).fim, 8000); const v = await ch();
     if (g.i === 0) { viuAtaque = v.ataque && v.cor === 2 && v.vida === v.vmax - 1; await espera(700); await al[0].screenshot({ path: DIR + "/chefao-ataque.png" }); await proj.screenshot({ path: DIR + "/chefao-projetor.png" }); }
     await ate(async () => (await ch()).fase === "perg" || !!(await ch()).fim, 9000); }

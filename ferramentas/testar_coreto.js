@@ -11,14 +11,14 @@ const semUndef = (o, cam = "") => { if (o === undefined) return cam || "raiz"; i
 const nova = (J, n, cfg) => { const m = { id: "c1", js: ["A", "B", "C", "D", "E", "F"].slice(0, n), fora: {}, fim: null }, s = {}; J.novo(m, s, 0, cfg || {}); return [m, s]; };
 conf(P.mesasGrupo.stop.mesa.turma && Q.mesa.turma && Q.simultaneo && F.mesa.turma && F.simultaneo && F.coop && Q.mesa.max >= 30 && P.mesasGrupo.domino && P.mesasGrupo.ludo, "os 2 jogos entram no coreto (turma toda, ao mesmo tempo) sem tirar o dominó e o ludo");
 /* ---------- 🧠 quiz ---------- */
-{ const [m, s] = nova(Q, 3); const B = P.mesasCoop.QUIZ;
-  conf(m.n === 8 && new Set(m.qs).size === 8 && m.fase === "perg" && m.i === 0 && m.pz === 23000, "quiz: 8 perguntas diferentes (padrão), a 1ª com 3 s a mais");
-  const pub = JSON.stringify(m), q = B[m.qs[0]]; conf(m.q.ops.length === 4 && q[1].every(o => m.q.ops.includes(o)) && !("certa" in m) && m.cert === -1 && typeof s.certa[0] === "number" && m.q.ops[s.certa[0]] === q[1][0], "as 4 alternativas embaralhadas; a certa fica só no segredo do professor");
+{ const [m, s] = nova(Q, 3); const B = s.qz;   // 27/12/2026: as perguntas vêm prontas do painel e ficam no segredo (js/quiz-turma.js)
+  conf(m.n === 8 && new Set(B.map(q => q.p)).size === 8 && m.fase === "perg" && m.i === 0 && m.pz === 23000, "quiz: 8 perguntas diferentes (padrão), a 1ª com 3 s a mais");
+  const pub = JSON.stringify(m), q = B[0]; conf(m.q.ops.length === 4 && q.o.every(o => m.q.ops.includes(o)) && !("certa" in m) && m.cert === -1 && typeof s.certa[0] === "number" && m.q.ops[s.certa[0]] === q.o[0], "as 4 alternativas embaralhadas; a certa fica só no segredo do professor");
   conf(Q.jogar(m, "Z", "a0", s) === null && Q.jogar(m, "A", "a7", s) === null, "quem não está na partida, ou alternativa que não existe, não vale");
   let x = Q.jogar(m, "A", "a" + s.certa[0], s); conf(x && x.mantem && m.nresp === 1 && m.resp.A && !JSON.stringify(m).includes('"minha"'), "respondeu: conta quem respondeu, sem mostrar o quê");
   conf(Q.jogar(m, "A", "a1", s) === null, "não dá para mudar a resposta");
   Q.jogar(m, "B", "a" + ((s.certa[0] + 1) % 4), s); x = Q.jogar(m, "C", "a" + s.certa[0], s);
-  conf(x && x.prazoMs && m.fase === "ver" && m.cert === s.certa[0] && m.pl.A === 1 && m.pl.B === 0 && m.pl.C === 1 && m.dist[s.certa[0]] === 2 && m.expl === q[2], "todos responderam: mostra a certa, quantos marcaram cada uma, a explicação e o placar");
+  conf(x && x.prazoMs && m.fase === "ver" && m.cert === s.certa[0] && m.pl.A === 1 && m.pl.B === 0 && m.pl.C === 1 && m.dist[s.certa[0]] === 2 && m.expl === q.e, "todos responderam: mostra a certa, quantos marcaram cada uma, a explicação e o placar");
   conf(Q.jogar(m, "B", "a0", s) === null, "vendo a resposta, ninguém responde");
   x = Q.tempo(m, s, {}); conf(m.i === 1 && m.fase === "perg" && m.nresp === 0 && x.prazoMs === 20000, "o tempo da tela da resposta acaba: vem a próxima pergunta (20 s, padrão)");
   x = Q.tempo(m, s, {}); conf(m.fase === "ver" && m.acert.length === 0, "ninguém respondeu e o tempo acabou: mostra a certa assim mesmo");

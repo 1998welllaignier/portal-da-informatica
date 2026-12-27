@@ -1366,7 +1366,7 @@
     render(c, at, ctx) {
       const st = ctx.st; st.i = st.i || 0; st.rel = st.rel || 0;
       if (ctx.esconderVerificar) ctx.esconderVerificar();
-      const Q = at.perguntas || [], TEMPO = 20, CORES = ["#2563eb", "#ea580c", "#7c3aed"];
+      const Q = at.perguntas || [], TEMPO = 20, CORES = ["#2563eb", "#c2410c", "#7c3aed"];
       let ordem = null, t0 = 0, iv = null, travado = false;
       const nova = () => { const q = Q[st.i]; ordem = q.opcoes.map((_, k) => k); for (let a = ordem.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [ordem[a], ordem[b]] = [ordem[b], ordem[a]]; } };
       const draw = (msg) => {
@@ -1418,7 +1418,7 @@
       const draw = (anim, fb) => {
         if (st.status || st.hp <= 0) { c.innerHTML = `<div class="chf-fim"><p class="chf-emo">💥🏆</p><h3>Você derrotou o Bugzão!</h3><p>${st.golpes} golpes certeiros com o que aprendeu no bimestre inteiro.</p></div>`; return; }
         if (!q) q = nova(); if (!q) { c.innerHTML = "<p>Sem perguntas.</p>"; return; } trava = false;
-        c.innerHTML = `${cena(anim)}<p class="chf-de">🔁 ${esc(String(q.tit || "").replace(/ –.*/, ""))}</p><div class="show-ops">${q.opcoes.map((o, k) => `<button type="button" class="show-op" data-k="${k}" style="--cor:${["#2563eb", "#ea580c", "#7c3aed"][k % 3]}"><b>${"ABC"[k]}</b><span>${md(o)}</span></button>`).join("")}</div>
+        c.innerHTML = `${cena(anim)}<p class="chf-de">🔁 ${esc(String(q.tit || "").replace(/ –.*/, ""))}</p><div class="show-ops">${q.opcoes.map((o, k) => `<button type="button" class="show-op" data-k="${k}" style="--cor:${["#2563eb", "#c2410c", "#7c3aed"][k % 3]}"><b>${"ABC"[k]}</b><span>${md(o)}</span></button>`).join("")}</div>
           <p class="show-q chf-q">${md(q.p)}</p><div class="chf-fb">${fb || ""}</div>`;
         const qEl = c.querySelector(".chf-q"); c.querySelector(".show-ops").before(qEl);
         c.querySelectorAll(".show-op").forEach(b => b.onclick = () => { if (trava) return; trava = true; const k = +b.dataset.k, ok = k === q.certo;

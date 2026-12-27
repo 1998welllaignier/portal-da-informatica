@@ -813,3 +813,10 @@ html .pp-status.mini .pp-st-sinais .pp-st-s.grande { box-shadow: none !important
 @media (max-width: 1299px) { body:has(.painel-prof) .mus-ui { left: auto; right: 14px; bottom: 22px; } body:has(.painel-prof) .mus-ui > :not(.mus-bt) { left: auto; right: 0; } }
 html .pp-status.mini:not(.pp-st-palco) { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; } html .pp-status.mini:not(.pp-st-palco) .pp-st-sinais { margin-top: 0; }
 select { max-width: 100%; }   /* celular: lista com nome comprido não empurra a página para o lado */
+/* 📐 27/12/2026 (certeza): as missões de 2027 têm mais etapas; em 641 px o menu ainda passava 50 px */
+.mis-nav.mini .mn-tit { font-size: .8rem; padding: 3px 7px; line-height: 1.2; } .mis-nav.mini .xp-cab { font-size: .74rem; white-space: nowrap; gap: 6px; } .mis-nav.mini .xp-bonus { font-size: .7rem; padding: 0 5px; } .mis-nav.mini .mn-xp { margin: 3px 0 2px; }
+.mis-nav.mini .mn-trilha a, .mis-nav.mini .mn-trilha .mn-tranca { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0; } .mis-nav.mini .mn-trilha li { margin-top: 0; margin-bottom: 0; } .mis-nav.mini .mn-trilha a::before { flex-basis: 22px; height: 22px; border-width: 2px; }
+.mis-nav.mini .mn-status li { font-size: .74rem; } .mis-nav.mini .mn-status .mn-aprov { font-size: .68rem; padding: 0 4px; } .mis-nav.mini .mn-status { margin-top: 3px; padding-top: 3px; } .mis-nav.mini .mn-med { margin-top: 3px; padding-top: 3px; } .mis-nav.mini .mn-med-d { width: 26px; } .mis-nav.mini .mn-med p { font-size: .78rem; white-space: nowrap; }
+html.vn .pag-mis { color: #9a2f1d !important; }
+html.vn .r-cod span { opacity: 1; }
+.tg-obj small, .ex-ic-desk small, .ex-desk .ex-cont { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); }   /* letra branca na área de trabalho dos simuladores */

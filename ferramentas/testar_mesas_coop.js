@@ -45,7 +45,7 @@ conf(C.QUIZ.length >= 30 && C.QUIZ.every(q => q[1].length === 4 && new Set(q[1])
 { const fins = {}; let ruim = 0; for (let p = 0; p < 500; p++) { const [m, s] = nova("quizdupla", { tempo: 20, coopQuiz: sorteia(["facil", "normal", "dificil"]) }); let x, q = 0;
     do { if (m.fase === "ver") x = J.quizdupla.tempo(m, s, agora, cfg); else { const quem = ["A", "B"].find(id => !m.feito[id] && Math.random() < .9); x = quem ? J.quizdupla.jogar(m, quem, Math.random() < .7 ? m.ords[m.i].indexOf("0") : sorteia([0, 1, 2, 3]), s, agora) : J.quizdupla.tempo(m, s, agora, cfg); }
       if (!x) { ruim++; break; } aplica(m, x); } while (!("fim" in x) && ++q < 200);
-    if (!x || m.hist.length !== m.N || m.est !== m.hist.reduce((a, b) => a + b, 0) || new Set(m.qs).size !== m.N) ruim++; fins[x && x.nivel] = (fins[x && x.nivel] || 0) + 1; }
+    if (!x || m.hist.length !== m.N || m.est !== m.hist.reduce((a, b) => a + b, 0) || new Set(s.qz.map(q => q.p)).size !== m.N) ruim++; fins[x && x.nivel] = (fins[x && x.nivel] || 0) + 1; }
   conf(!ruim, "quiz da dupla: 500 partidas aleatórias, sem pergunta repetida e com as estrelas somando certo " + JSON.stringify(fins)); }
 
 // 🏃 revezamento do teclado

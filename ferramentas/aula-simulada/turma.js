@@ -27,10 +27,11 @@ async function semear(extra) { await fetch(BASE + "/fb/semente", { method: "POST
 const desvio = { prof: 0, aluno: 0, lembrar: false };   // lembrar: o login do aluno volta depois de recarregar
 const loja = async () => (await fetch(BASE + "/fb/tudo")).json();
 async function pagina(browser, papel, vp) {
-  const ctx = await browser.newContext({ viewport: vp || { width: 1366, height: 768 } });
-  const pg = await ctx.newPage(); pg.erros = [];
+  // 🔎 27/12/2026: ALTURA=641 roda o roteiro na tela baixa; PENTE=1 leva o verificador de telas junto (ferramentas/telas/pente-carona.js)
+  const v0 = vp || { width: 1366, height: 768 }, alt = +process.env.ALTURA; const ctx = await browser.newContext({ viewport: alt && v0.width > 1000 ? { width: v0.width, height: alt } : v0 });
+  const pg = await ctx.newPage(); pg.erros = []; if (process.env.PENTE) require("../telas/pente-carona.js").ligar(pg);
   pg.on("pageerror", e => pg.erros.push(e.message)); pg.on("dialog", d => d.dismiss().catch(() => {}));
-  ctx.on("page", p2 => { p2.erros = []; p2.on("pageerror", e => p2.erros.push(e.message)); });
+  ctx.on("page", p2 => { if (process.env.PENTE && p2 !== pg) require("../telas/pente-carona.js").ligar(p2); p2.erros = []; p2.on("pageerror", e => p2.erros.push(e.message)); });
   await ctx.addInitScript(p => { window.__fbPapel = p; }, papel);
   if (desvio.lembrar) await ctx.addInitScript(() => { window.__fbLembra = true; });
   if (desvio[papel]) await ctx.addInitScript(dz => { const D0 = Date, real = D0.now.bind(D0); window.__horaReal = real;
