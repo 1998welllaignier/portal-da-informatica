@@ -26,6 +26,7 @@
 | 14 | 6º 1º bim M5 · Tipos de dados | aprovado em 23/12: "ficou perfeito" (a palavra "assisti" não está escrita) |
 | 36 | 6º 2º bim M2 · Sequência: o circo dos passos trocados | recebeu para assistir em 26/12 à noite e respondeu: "Circo aprovado 👏👏" |
 | 37 | 6º 2º bim M3 · Repetição: o cachecol que não acabava mais | viu inteiro em 26/12: "Esse eu assisti do começo ao final. O do cachecol! Perfeito! Os detalhes. Parabéns." |
+| 38 | 7º 2º bim M2 · O caminho mais curto: a expedição dos rios | 26/12: "foi esse que eu assisti e aprovei. Da expedição na Amazônia." |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
@@ -66,4 +67,3 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 33 | 9º 1º bim M8 · O mapa da escola em grafo | 3:35 |
 | 34 | 6º 2º bim M1 · Algoritmos: o robô que faz tudo ao pé da letra | 4:31 |
 | 35 | 7º 2º bim M1 · Grafos: a constelação do bairro | 4:33 |
-| 38 | 7º 2º bim M2 · O caminho mais curto: a expedição dos rios | 4:26 |
