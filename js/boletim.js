@@ -44,7 +44,7 @@
     const el = mount(`<section class="tela bol-tela"><div class="tl-hero bol-cab"><div class="bol-topo" id="bol-topo"><div class="bol-tit"><h1>📒 Meu boletim</h1></div></div>
         <div class="bol-sel"><label><span class="so-leitor">Ano</span> <select id="bol-ano">${anos.map(a => `<option ${String((pers.find(p => p.id === pid) || {}).inicio || "").startsWith(a) ? "selected" : ""}>${a}</option>`).join("")}</select></label>
         <label><span class="so-leitor">Bimestre</span> <select id="bol-bim"></select></label></div></div>
-      <div id="bol-corpo"><p class="painel">Carregando o seu boletim…</p></div>
+      <div id="bol-corpo"><div class="painel">${P.molde ? P.molde("lista", "Carregando o seu boletim…") : "Carregando o seu boletim…"}</div></div>
       <p class="bol-pe"><a class="btn btn-sec" href="#/apostilas">← Voltar</a> <span>Só você vê as suas notas. Dúvida em alguma nota? Fale com o ${esc(cat.professor || "professor")}.</span></p></section>`);
     const topo = el.querySelector("#bol-topo"), porTopo = (cls, anel, txt) => { topo.className = "bol-topo " + cls; topo.innerHTML = `${anel}<div class="bol-tit"><h1>📒 Meu boletim</h1>${txt}</div>`; };
     const anel = (nota, max, cor) => { const f = Math.max(0, Math.min(1, nota / max)); return `<div class="tl-anel" role="img" aria-label="${fmt(nota)} de ${max}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="v" style="stroke:${cor}" stroke-dasharray="${(326.7 * f).toFixed(1)} 400"/></svg><span class="m"><b>${fmt(nota)}</b><i>de ${max}</i></span></div>`; };
@@ -57,7 +57,7 @@
     encherBim();
 
     async function carregar() {
-      porTopo("", "", ""); corpo.innerHTML = `<p class="painel">Carregando o seu boletim…</p>`;
+      porTopo("", "", ""); corpo.innerHTML = `<div class="painel">${P.molde ? P.molde("lista", "Carregando o seu boletim…") : "Carregando o seu boletim…"}</div>`;
       const per = pers.find(p => p.id === pid) || {}, bimNome = per.nome || "bimestre";
       let ap = null, pv = null, bloqueada = false, erro = false;
       try { const x = await db().collection("boletins").doc(alunoId + "_" + pid).get(); ap = x.exists ? x.data() : null; } catch (e) { erro = true; }
@@ -90,7 +90,7 @@
       if (pv && pv.aid && pv.acertos != null) correcao(pv.aid, el.querySelector("#bol-cor"));
     }
     async function correcao(aid, alvo) {
-      alvo.innerHTML = `<p class="painel">Carregando a correção…</p>`;
+      alvo.innerHTML = `<div class="painel">${P.molde ? P.molde("lista", "Carregando a correção…") : "Carregando a correção…"}</div>`;
       let d = null; try { const x = await db().collection("provas").doc(alunoId + "_" + aid + "_1").get(); d = x.exists ? x.data() : null; } catch (e) {}
       if (!d) { alvo.innerHTML = ""; return; }
       await (P.prova && P.prova.carregar ? P.prova.carregar(aid).catch(() => null) : null);

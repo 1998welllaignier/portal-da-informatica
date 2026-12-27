@@ -67,12 +67,12 @@
     st.textContent = `
 .av-faixa{position:sticky;top:var(--av-top,58px);z-index:29;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#7a3ff2;color:#fff;padding:7px 18px;font-size:16px}
 .av-faixa b{font-size:17px}.av-faixa .av-rel{margin-left:auto;background:#fff;color:#7a3ff2;border-radius:20px;padding:2px 12px;font-weight:800;white-space:nowrap}
-.av-fundo{position:fixed;inset:0;z-index:2000;background:rgba(20,26,45,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.av-caixa{background:#fff;color:#1d2233;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:24px 28px;max-width:680px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;text-align:center}
+.av-fundo{position:fixed;inset:0;z-index:2000;background:rgba(15,18,34,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+.av-caixa{background:#fff;color:#1d2233;border-radius:22px;border-top:8px solid #f59e0b;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:24px 28px;max-width:680px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;text-align:center}
 .av-caixa h2{font-size:28px;margin:6px 0 8px}.av-ic{font-size:56px;line-height:1}
 .av-lista{text-align:left;background:#efe7ff;border-radius:14px;padding:10px 16px;margin:12px 0}.av-lista p{margin:7px 0}
-.av-btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-size:19px;font-weight:800;color:#fff;background:#7a3ff2;cursor:pointer;margin:4px}
-.av-btn.av-azul{background:#2f7de1}
+.av-btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-size:19px;font-weight:800;color:#fff;background:#157a3f;cursor:pointer;margin:4px}
+.av-btn.av-azul{background:#157a3f}
 .av-lembra{position:fixed;right:18px;bottom:18px;z-index:1900;max-width:440px;background:#fff6e0;border:2px solid #f2a900;border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:16px}
 .av-nota{font-size:78px;font-weight:900;color:#7a3ff2;line-height:1;margin:6px 0 0}
 .av-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}.av-tab td{padding:6px 8px;border-bottom:1px solid #d9dbe3;text-align:left}.av-tab td:last-child{text-align:right;font-weight:700}
@@ -100,6 +100,8 @@
     document.body.appendChild(f);
     return new Promise(ok => f.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { f.remove(); const x = botoes[+b.dataset.i]; ok(x[2]); if (x[3]) x[3](); }));
   }
+  // 📣 27/12/2026: como todo aviso importante, fica gravado quem leu e confirmou (progresso/<aluno>_avisos; sai no 📄 Relatório do aluno)
+  function confirmou(s, id, titulo) { try { if (!(s && s.nuvem && P.nuvem && P.nuvem.pronto)) return; (s.alunoIds || []).forEach((a, i) => P.nuvem.app(i).db.collection("progresso").doc(a + "_avisos").set({ alunoId: a, turma: s.turma, tipo: "avisos", lidos: { [id]: { em: Date.now(), t: titulo } } }, { merge: true }).catch(() => {})); } catch (e) {} }
   function lembrete(html, ms) {
     estilo(); document.querySelectorAll(".av-lembra").forEach(x => x.remove());
     const d = document.createElement("div"); d.className = "av-lembra"; d.setAttribute("role", "status"); d.innerHTML = html;
@@ -160,7 +162,7 @@
           <div class="av-lista"><p>✅ <b>Contam para a nota:</b> as atividades da apostila que o portal corrige sozinho${(A.atividades(r.aid, r.mid) || {}).final && A.atividades(r.aid, r.mid).final.length ? " (as estações e o 🏆 Grande final)" : ""}.</p>
           <p>🎯 <b>Acertar de primeira vale mais.</b> Errou? Leia de novo com calma e tente outra vez: ainda conta, só um pouquinho menos.</p>
           <p>🙅 <b>Não contam:</b> ler em voz alta, a roleta, os votos e quem termina primeiro. Não precisa correr!</p>
-          <p>⏰ A aula termina às <b>${hm(x.av.fimMs)}</b>. O que não for feito até lá conta como não feito.</p></div>`, [["👍 Entendi, vamos lá!"]]);
+          <p>⏰ A aula termina às <b>${hm(x.av.fimMs)}</b>. O que não for feito até lá conta como não feito.</p></div>`, [["✅ Li e entendi", "", true, () => confirmou(x.s, "avaliativa-" + x.av.dia, "Hoje a aula vale a sua nota")]]);
       }
     }
     // ⏳ lembrete dos 15 min e ⏰ fim do tempo
@@ -198,7 +200,7 @@
     const c = box.querySelector("#avt-c");
     const desenhar = () => {
       if (!av) { c.innerHTML = `<div class="avt-espera"><p style="font-size:64px;margin:0">📝</p><p>A aula avaliativa desta turma ainda não começou.</p><p style="opacity:.7;font-size:22px">Ela começa no ▶️ Iniciar aula (caixinha “📝 Esta aula é a avaliação do bimestre”). Esta tela acompanha sozinha.</p></div>`; return; }
-      const ag = Date.now(), resto = Math.max(0, av.fimMs - ag), mm = Math.floor(resto / 60000), ss = Math.floor(resto % 60000 / 1000);
+      const ag = P.relogio ? P.relogio.agora() : Date.now(), resto = Math.max(0, av.fimMs - ag), mm = Math.floor(resto / 60000), ss = Math.floor(resto % 60000 / 1000);
       const daMis = docs.filter(p => (p.aid === av.aid || (P.apostila(p.aid) || {}).base === av.aid) && (!av.mid || p.mid === av.mid) && p.dias && p.dias[hoje]);
       const naAula = new Set(daMis.map(p => p.alunoId)).size, prontos = new Set(daMis.filter(p => p.basico && p.basico[1] && p.basico[0] === p.basico[1]).map(p => p.alunoId)).size;
       c.innerHTML = `<div class="avt-grade"><div class="avt-card"><span>⏰ Termina às</span><b>${hm(av.fimMs)}</b></div>

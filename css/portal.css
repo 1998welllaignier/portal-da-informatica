@@ -4477,8 +4477,8 @@ html.vn .es-lobby .es-cards .es-card small { color: #fff !important; }
 
 /* 📣 26/12/2026 (professor): os quadros de AVISO seguem o estilo oficial: cartão no centro, faixa laranja no alto e tudo em volta borrado e escurecido.
    Vale para 🔔 Avisos de hoje, ⏰ lembretes da família, ❔ aulas sem registro, fim da aula, "alguém ficou para trás" e sessão caída. */
-html body dialog.pp-dlg.pp-avisos::backdrop, html body dialog.pp-dlg.pp-familia::backdrop, html body dialog.pp-dlg.pp-pend::backdrop, html body dialog.pp-dlg.fim-aula::backdrop, html body dialog.pp-dlg.atras-dlg::backdrop, html body dialog.pp-dlg.sessao-caiu::backdrop { background: rgba(15,18,34,.6) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-html body dialog.pp-dlg.pp-avisos, html body dialog.pp-dlg.pp-familia, html body dialog.pp-dlg.pp-pend, html body dialog.pp-dlg.fim-aula, html body dialog.pp-dlg.atras-dlg, html body dialog.pp-dlg.sessao-caiu { margin: auto; background: #fff !important; border-top: 8px solid #f59e0b !important; }
+html body dialog.pp-dlg.pp-avisos::backdrop, html body dialog.pp-dlg.pp-familia::backdrop, html body dialog.pp-dlg.pp-pend::backdrop, html body dialog.pp-dlg.fim-aula::backdrop, html body dialog.pp-dlg.atras-dlg::backdrop, html body dialog.pp-dlg.sessao-caiu::backdrop, html body dialog.dlg-aviso::backdrop { background: rgba(15,18,34,.6) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+html body dialog.pp-dlg.pp-avisos, html body dialog.pp-dlg.pp-familia, html body dialog.pp-dlg.pp-pend, html body dialog.pp-dlg.fim-aula, html body dialog.pp-dlg.atras-dlg, html body dialog.pp-dlg.sessao-caiu, html body dialog.dlg-aviso { margin: auto; background: #fff !important; border-top: 8px solid #f59e0b !important; }
 
 /* ============ ✨ Os cinco efeitos escolhidos pelo professor (26/12/2026; js/efeitos.js) ============ */
 /* 1) segurar para confirmar: claro com letra escura; o vermelho entra da esquerda e a letra vira branca junto */

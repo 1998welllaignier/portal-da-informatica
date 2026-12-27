@@ -17,7 +17,7 @@
 - [ ] Testar as regras afetadas (ex.: trava em `js/trava.js`) e avisar o professor do que precisa conferir com o login dele.
 
 ## Mudou o horário de uma turma (dia/hora)
-- [ ] `dados/catalogo.js` → `aula: { dia, ini }` da turma.
+- [ ] Painel → ⚙️ Configurar › 🗓️ Horários (vale para o portal inteiro na hora). O `dados/catalogo.js` guarda só o horário de partida.
 - [ ] Quadro **🕘 Horários** do painel e da página inicial (`professorwell.com.br`, outro repositório).
 - [ ] Datas do Panorama/Prova se recalculam sozinhas pelo calendário da rede — conferir o dia da prova da turma.
 - [ ] Avisar os alunos (📣 Avisos para os alunos) se for preciso.

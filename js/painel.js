@@ -543,7 +543,7 @@
     const t = MESA.t; if (!t || SA.tid !== t.id) return null;
     const hoje = N.hoje(), H = SA.d.hoje || {}, g = SA.d.geral, PV = SA.d.prova || {}, TL = SA.d.tela || {};
     if (!g || SA.d.hoje === undefined || SA.d.liberar === undefined) return null;   // ainda lendo
-    const ini = H.dia === hoje && H.iniciadaDia === hoje, provaOn = !!(PV.aberta && PV.dia === hoje && (!PV.ate || PV.ate > Date.now()));
+    const ini = H.dia === hoje && H.iniciadaDia === hoje, provaOn = !!(PV.aberta && PV.dia === hoje && (!PV.ate || PV.ate > P.relogio.agora()));
     if (!ini || provaOn) return { fora: true };
     const tf = tarefasTurma(t, g, SA.d.liberar || {}, H), ctl = P.espera && P.espera.ctl && P.espera.ctl.tid === t.id && P.espera.ctl.vivo() ? P.espera.ctl : null;
     const pc = P.juntos && P.juntos.cfgPraca ? P.juntos.cfgPraca(g.praca) : { liga: true };
@@ -611,7 +611,7 @@
         if (on) { await mesaSoltarTela(); toast("⏹ A turma voltou para a missão."); }
         else {
           let vid = "";
-          if (k === "youtube") { const l = prompt("🔗 Cole aqui o link do vídeo do YouTube:"); if (!l) return; const m = l.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || l.trim().match(/^([\w-]{11})$/); vid = m && m[1]; if (!vid) return toast("Esse link não parece do YouTube."); }
+          if (k === "youtube") { const l = await P.perguntar("🔗 Cole aqui o link do vídeo do YouTube:"); if (!l) return; const m = l.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || l.trim().match(/^([\w-]{11})$/); vid = m && m[1]; if (!vid) return toast("Esse link não parece do YouTube."); }
           const ab = P.palco && P.palco.aberto();
           if ((k === "video" || k === "leitura") && ab) { const PR = P.sala && P.sala._PR; if (PR && PR.t) await mesaSoltarTela(); ab.ir(k); }   // a Aula ao vivo já aberta só troca de momento
           else { if (e.tela) await mesaSoltarTela();
@@ -908,10 +908,10 @@
       "<b>🎟️ Chegou aluno de outra turma</b> (na caixa da 🚦 Sala de espera): busca pelo nome em <b>todas as turmas e séries</b> e põe o aluno nesta aula, <b>só hoje</b> (sala de espera, vídeo e leitura ao vivo, roleta e tarefas). Amanhã ele volta sozinho para a turma dele. A visita aparece na ✅ Chamada desta aula. As tarefas que ele fizer (de qualquer série) valem presença e visto na turma dele, no lugar da última aula que ele perdeu (🎟️ no diário dele). Para tirar: 🚪. ⚙️ no bloco 🚪 Fora da aula mostra ou esconde o botão.",
       "<b>🚪 Tirar o aluno da aula</b> (botão 🚪 ao lado do nome, na 🎤 Aula ao vivo › 👥 A turma agora e na 🚦 Sala de espera): para quem precisa ir embora ou por comportamento. O painel para de esperar a resposta dele na leitura e ele sai da contagem e da roleta (os pontos já feitos continuam). Motivo: 🚶 foi embora = a tela dele fica parada com “Você saiu da aula”; ⚠️ comportamento = o aluno foi retirado da sala: a tela dele também para, e fica anotado no diário (na chamada) e na ficha dele (“⚠️ Retirado da sala por comportamento”, com data e hora); 📌 outro = as tarefas dele travam. Na hora você escolhe a ✅ Chamada (presente ou falta), e fica a anotação “🚪 saiu às…”. ↩️ Trazer de volta desfaz tudo; no dia seguinte volta ao normal sozinho. ⚙️ (no bloco 🚪 Fora da aula): mostrar ou esconder o botão, perguntar ou não o motivo e o que o ⚠️ comportamento faz (padrão: tela parada + anotação; desligado, só travam as tarefas).",
       "<b>🎒 Preparar o ano</b> (⚙️ Configurar › 📅 Ano letivo): a lista da virada, na ordem certa; cada linha tem um botão que leva ao lugar. <b>📅 Calendário da escola</b>, na mesma tela: começo e fim dos bimestres, semana de prova e dias sem aula. Sem ele, o portal planeja as aulas pelo horário, sem data de prova.",
-      "<b>🛟 Guardado ou não?</b> No canto do quadro 📊: <b>✅ Tudo guardado</b> · <b>⏳ Guardando…</b> · <b>⚠️ Sem internet: N coisas esperando, não feche</b>. Sem internet, o que você marca fica esperando neste computador e segue sozinho quando ela voltar; se fechar a página antes, perde. Se aparecer <b>📡 Sem resposta do servidor</b>, os dados estão guardados: é só tentar de novo.",
+      "<b>💾 Guardado ou não?</b> No canto do quadro 📊: <b>✅ Tudo guardado</b> · <b>⏳ Guardando…</b> · <b>⚠️ Sem internet: N coisas esperando, não feche</b>. Sem internet, o que você marca fica esperando neste computador e segue sozinho quando ela voltar; se fechar a página antes, perde. Se aparecer <b>📡 Sem resposta do servidor</b>, os dados estão guardados: é só tentar de novo.",
       "<b>📊 Status da aula</b> (quadrinho logo abaixo dos botões do alto, em todas as abas): mostra o que está valendo <b>agora</b> na turma escolhida: ▶️ aula iniciada · 🚦 sala de espera, 🎬 vídeo ou 📖 leitura no telão · 🏁 largada · 🔑 tarefas abertas ou fechadas · 📝 valendo nota (aula avaliativa ou dia de prova) · 🖥️ tela cheia · 👥 quem está dentro · 🎮 Servidor · 🌟 Modo Helena · 🧭 avaliação do bimestre. Embaixo vêm os avisos quando algo não combina (ex.: leitura no telão sem ▶️ Iniciar) e as regras da aula avaliativa <b>de hoje</b>. Ele só mostra: tocar num sinal leva ao lugar onde aquilo se liga. ⚙️ escolhe os sinais, deixa numa linha só ou esconde (⭐ padrão: tudo, aberto). Na 🎤 Aula ao vivo com 2 telas, aparece também no seu lado.",
       "<b>📆 Remarcar</b> (botão amarelo na barra do topo): muda <b>qualquer aula de qualquer turma</b> para outro dia e horário, até em dia sem aula da turma (ex.: sexta). Escolha a turma, <b>qual aula</b> (a lista mostra as aulas da turma, inclusive as que caíram em feriado), o que a aula vai ter, o <b>novo dia</b> e o <b>horário</b> (⭐ o da turma). Ela vai com tudo: 📝 avaliação (o dia da avaliação muda junto), sem revisão rápida, a missão já escolhida e um 📣 aviso para os alunos. Dá para fazer o mesmo para <b>outras turmas</b> de uma vez. No dia novo, o ▶️ Iniciar a aula abre sozinho no horário novo, já preenchido. Na mesma janela, a lista <b>📆 Aulas remarcadas</b> tem ✏️ Mudar e ↩️ Desfazer (volta tudo ao normal). Regras em ⚙️ Regras do 📆 Remarcar aula (ligar/desligar o aviso, marcar as outras turmas, abrir o Iniciar sozinho).",
-      "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 15 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
+      "<b>🎒 Agregados</b> (botão na barra da turma): depois do ▶️ Iniciar aula, se tiver agregado no portal o painel pergunta sozinho se quer incluir; quem chegar no meio da aula aparece numa faixa com <b>✔ Incluir na aula</b>. O agregado incluído participa como aluno da turma (sala de espera, vídeo, leitura guiada, roleta, placar e pódio), <b>sem diário, sem nota e sem prova</b>, e a tela dele entra na aula em até 30 segundos. Vale só nesta aula: quando ela acaba, ele volta às missões da série dele.",
       "<b>✏️ Pincel e ⬜ Quadro branco</b>: os botões redondos no canto direito (nesta aba, na 👀 apostila do aluno e no 🎬 modo apresentação). ✏️ = riscar, sublinhar, passar marca-texto, formas, texto, laser e carimbos <b>por cima da página</b> (os riscos acompanham a rolagem; 🖱️ Mouse deixa a página clicável de novo; ⇄ muda a barra de lugar; Ctrl+Z desfaz). ⬜ = quadro branco em tela cheia, com fundos (branco, quadriculado, pautado, lousa verde), páginas, colar imagem (Ctrl+V) e 💾 salvar em imagem. Espelhando a tela, os alunos veem tudo.",
       "<b>🎤 Aula ao vivo</b> (o caminho do começo da aula): ▶️ Iniciar a aula → 🚦 os alunos esperam na <b>sala de espera</b> → <b>🎬 Vídeo</b> ou <b>📖 Leitura guiada</b> em todas as telas ao mesmo tempo (troque quando quiser) → ✕ fechar = todos voltam para a sala de espera → <b>🏁 Dar a largada</b> (cada um vai para a missão, no próprio ritmo; a largada não abre vídeo). Use os botões do quadro 🚦 Sala de espera ou da barra 🧰. <b>Telas</b>: 🖥️ <b>1 tela</b> (o projetor repete o seu monitor; comandos numa barra embaixo e 👥 A turma num botão) ou 🖥️📽️ <b>2 telas</b> (abre a janela do projetor, só com o conteúdo e o vídeo com som: clique uma vez nela; no seu monitor ficam o slide, os comandos e a turma). Na leitura: 🎡 sortear quem lê (com o <b>🎙️ Duelo do Microfone</b> ligado no botão 🎡 Roleta da sala de espera ou no ⚙️ da roleta: 2 ou 3 roletas sorteiam nomes diferentes e eles disputam no pedra, papel e tesoura, no par ou ímpar ou no zerinho ou um; quem vence lê), ✔ Leu, ◀ ▶ slides, ✏️ Riscar, 🔴 Laser, 🧽 Apagar, 🖱️ Mouse (para clicar na palavra pontilhada e abrir para todos). As 🤔 perguntas relâmpago são slides: quando todos responderem, a certa aparece sozinha com quem acertou e quem errou. No vídeo: ▶️/⏸, 🔇/🔊, ⏮ voltar ao início (pausado). Os alunos não precisam clicar em nada. 🖥️ Mostrar minha tela e ⬜ Quadro continuam na barra 🧰. <b>👥 Aluno que chega depois</b>: quem você cadastra (ou que entra) com a Aula ao vivo já aberta aparece sozinho na lista da turma e na roleta, sem F5. <b>↩️ Continuar de onde parou</b>: se a página recarregar (F5) no meio da leitura ou do vídeo, os alunos voltam para a sala de espera; ao abrir de novo a Aula ao vivo (até 20 min, na mesma aba), aparece “↩️ Continuar de onde parou”, com os pontos e as respostas de antes (ou “✕ Não, começar do zero”). Ligar/desligar: ⚙️ do 📊 quadro de status. <b>🏁 Largada no fim</b>: no último slide da leitura e quando o vídeo acaba aparece “🏁 Dar a largada”, que fecha a leitura (ou o vídeo) e dá a largada de uma vez, igual a fazer pela sala de espera (ligar/desligar no mesmo ⚙️).",
       "<b>▶️ Iniciar a aula</b>: as tarefas da turma só abrem quando você inicia a aula. No horário, o painel pergunta sozinho (turma, 📌 missão, 🔒 travar). Fora do horário (reposição), use o botão verde <b>▶️ Iniciar aula</b> na barra de cima (é o único; nesta aba ele já vem com a turma que está aberta). O <b>🏁 Finalizar aula</b> fecha na hora e mostra o pódio; se você não finalizar, <b>as tarefas fecham sozinhas no fim do horário da aula</b> (+ a tolerância, ⭐ 15 min: ⚙️ Configurar › 🎛️ Ajustes da aula). Aula iniciada fora do horário (reposição) dura 1h15 (+ a tolerância) a partir do início. Antes de iniciar, os alunos entram e leem, mas veem “Aguardando o professor”.",
@@ -936,7 +936,7 @@
     "": ["A lista de alunos de cada turma, com códigos e progresso.", [
       "<b>Toque no nome do aluno</b> para: gerar novo código, corrigir o nome, mudar de turma, marcar 🧩 (tem PEI), escrever os 📝 Apoios, usar a 👣 Trilha Passo a Passo, marcar 🧪 aluno de teste, liberar as tarefas fora do horário só para ele marcar que ele frequenta a aula de outra turma (🏫 sempre) ou 🎟️ <b>só hoje</b> (o aluno de outra turma que vem a uma aula só: recebe o vídeo ao vivo, a sala de espera e as tarefas dessa aula, e no dia seguinte volta sozinho para a turma dele).",
       "<b>🎒 Agregados</b> (turma livre, sem horário): para quem não é seu aluno oficial (o antigo 5º ano e alunos do 6º ao 9º de fora das turmas). Cada aluno faz as missões <b>da série dele</b>, na hora que quiser, <b>uma por vez</b> (a que começou fica aberta até terminar o 🟢 Básico; as outras ficam 🔒), e a 🎮 Sala de jogos fica sempre aberta. Ao <b>➕ Adicionar aluno</b> ou <b>🔀 Mudar de turma</b> para os Agregados, o painel pergunta a série; para trocar depois, use <b>🎓 Mudar a série</b> no ⚙️. Os Agregados não aparecem nas telas de aula (Aula, Placar, Diário, Prova).",
-      "<b>🏠 Estuda em casa</b>: o aluno faz as missões de casa, sem trava de aula: ao entrar vê a tela “🏠 Estudo em casa” (vídeo de instruções na 1ª vez, prazo e sugestão de semanas), faz <b>uma missão por dia, até 2 horas</b> (cronômetro no canto), assiste ao vídeo da missão até o fim antes das tarefas (o longo, quando houver). No Diário fica J (justificada) sozinho.",
+      "<b>🏠 Estuda em casa</b>: o aluno faz as missões de casa, sem trava de aula: ao entrar vê a tela “🏠 Estudo em casa” (vídeo de instruções na 1ª vez, prazo e sugestão de semanas), faz as missões <b>liberadas na semana, até 2 horas por dia</b> (cronômetro no canto), assiste ao vídeo da missão até o fim antes das tarefas (o longo, quando houver). No Diário fica J (justificada) sozinho.",
       "<b>📣 Avisos para os alunos</b> (botão nesta aba): para todos, só presenciais, só os de casa ou um aluno; escolha quantas vezes aparece (1, 2, 3, 5 ou até apagar) e uma data para sumir. O aluno lê um aviso de cada vez, com um cronômetro de leitura antes do “OK, já li”. Aqui você vê 👀 quem já leu.",
       "<b>🧪 Aluno de teste</b> não conta na presença, no diário, nas notas nem nos relatórios. Use nos seus próprios cadastros.",
       "<b>👣 Trilha</b>: o aluno passa a abrir a apostila mais simples da série (e faz a prova da Trilha)."]],
@@ -1003,7 +1003,7 @@
   const COR_S = { "5": ["#16a34a", "#dcfce7"], "6": ["#2563eb", "#dbeafe"], "7": ["#7c3aed", "#ede9fe"], "8": ["#ea580c", "#ffedd5"], "9": ["#db2777", "#fce7f3"] };
   const DIAS_L = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"], EMO_D = ["", "🌅", "🚀", "⚡", "🎯", "🎉"]; let DUR = 75;
   const hm = x => { const [a, b] = x.split(":").map(Number); return a * 60 + b; }, fhm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
-  function agoraBR() { const d = new Date(Date.now() + (new Date().getTimezoneOffset() - 180) * 60000); return { dia: d.getDay(), m: d.getHours() * 60 + d.getMinutes() }; }
+  function agoraBR() { const d = new Date((P.relogio ? P.relogio.agora() : Date.now()) + (new Date().getTimezoneOffset() - 180) * 60000); return { dia: d.getDay(), m: d.getHours() * 60 + d.getMinutes() }; }
   function abrirHorarios() {
     DUR = cat().duracaoAula || 75;   // 🗓️ 17/12/2026: cada aula tem o seu fim (durT)
     if (document.querySelector(".pp-hor-dlg")) return;
@@ -1532,7 +1532,7 @@
       q("#pt-espera").hidden = on; q("#pt-corpo").hidden = !on;
       q("#pt-agora").textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" });
       if (!on) return;
-      const ate = cfg.ate || null, falta = ate ? ate - Date.now() : null;
+      const ate = cfg.ate || null, falta = ate ? ate - P.relogio.agora() : null;
       q("#pt-ate").textContent = ate ? hmm(ate) : "fim da aula";
       const fb = q("#pt-falta"); fb.textContent = falta == null ? "—" : falta > 0 ? dur(falta) : "Acabou!";
       fb.closest(".pt-card").classList.toggle("acabando", falta != null && falta <= 5 * 60000);
@@ -1575,7 +1575,7 @@
     el.addEventListener("click", async e => { if (So && e.target !== bSom && So.ligado && !So.pronto()) { await So.destravar(); pintaSom(); } });
     pintaSom();
     const relogio = () => { const { dia, m } = agoraBR(); const ini = t.aula && t.aula.ini ? hm(t.aula.ini) : null; if (ini == null || t.aula.dia !== dia) return { fora: true };
-      const s = new Date(Date.now() + (new Date().getTimezoneOffset() - 180) * 60000), seg = s.getHours() * 3600 + s.getMinutes() * 60 + s.getSeconds(), fim = (ini + DUR) * 60;
+      const s = new Date((P.relogio ? P.relogio.agora() : Date.now()) + (new Date().getTimezoneOffset() - 180) * 60000), seg = s.getHours() * 3600 + s.getMinutes() * 60 + s.getSeconds(), fim = (ini + DUR) * 60;
       return { antes: seg < ini * 60, depois: seg >= fim, r: fim - seg, fimTxt: fhm(ini + DUR) }; };
     const pintarPlacar = () => {
       if (vendoPodio) return;
@@ -1791,7 +1791,7 @@
     const dlg = h(`<dialog class="pp-dlg pp-tema-dlg"><form method="dialog"><h2>🎨 Tema do portal</h2>
       <p class="ajuda">Vale para todos os computadores (alunos, placar e o seu), a partir da próxima vez que a página abrir.</p>
       <label class="pp-auto pp-tema-livre"><input type="checkbox" id="tm-vn" ${visual ? "checked" : ""}> ✨ <b>Visual novo 🅳+</b> (cores, letras e cartões novos; aprovado em 17/12/2026) <small>· desmarcado: o portal volta ao visual de antes, em todos os computadores</small></label>
-      <label class="pp-auto pp-tema-livre"><input type="checkbox" id="tm-obr" ${livre ? "" : "checked"}> 📚 <b>Leitura obrigatória</b> da janela de curiosidades do tema (1 min 30 s + desafio na primeira entrada) <small>· desmarcado: libera na hora quem está com a janela aberta e não abre mais sozinha</small></label>
+      <label class="pp-auto pp-tema-livre"><input type="checkbox" id="tm-obr" ${livre ? "" : "checked"}> 📚 <b>Leitura obrigatória</b> da janela de curiosidades do tema (o desafio, na primeira entrada) <small>· desmarcado: libera na hora quem está com a janela aberta e não abre mais sozinha</small></label>
       <div class="pp-tema-ops pp-tema-rolar">${ops.map(([v, r, d]) => `<label class="pp-tema-op"><input type="radio" name="tm" value="${v}" ${v === atual ? "checked" : ""}><span><b>${r}</b><small>${d}</small></span></label>`).join("")}</div>
       <p class="erro" id="tm-e" hidden></p>
       <div class="row-btns"><button type="button" class="btn" id="tm-ok">Salvar</button><button class="btn btn-sec" value="x">Fechar</button></div>
@@ -2836,7 +2836,7 @@
       db().collection("progresso").where("turma", "==", t.id).where("mid", "==", "rc").get().catch(() => ({ docs: [] }))]);
     const cfg = cfgSnap.exists ? cfgSnap.data() : {};
     const bolCfg = await db().collection("config").doc("boletim_" + t.id + "_" + P.periodoAtual()).get().then(x => x.exists ? x.data() : {}).catch(() => ({}));
-    const agora = Date.now();
+    const agora = P.relogio.agora();
     const ligada = !!cfg.aberta && cfg.dia === hoje && !(cfg.ate && agora > cfg.ate + 3 * 60000);
     const tempoAcabou = !!cfg.aberta && cfg.dia === hoje && !ligada;
     const hm = ms => new Date(ms).toTimeString().slice(0, 5);
@@ -2947,7 +2947,7 @@
     if (on) on.onclick = async () => {
       const v = (corpo.querySelector("#pv-ate").value || hm(fimPadrao)).split(":").map(Number);
       const fim = new Date(); fim.setHours(v[0], v[1], 0, 0);
-      if (fim.getTime() <= Date.now() + 5 * 60000) { toast("Escolha um horário-limite pelo menos 5 minutos à frente."); return; }
+      if (fim.getTime() <= P.relogio.agora() + 5 * 60000) { toast("Escolha um horário-limite pelo menos 5 minutos à frente."); return; }
       const missoes = [...corpo.querySelectorAll("[data-m]:checked")].map(c => c.dataset.m);
       if (!missoes.length) { toast("Marque pelo menos uma missão que a turma estudou."); return; }
       on.disabled = true;
@@ -2981,7 +2981,7 @@
       toast(b.dataset.fim === "ficar" ? "🎮 Quem terminar pode ficar nos jogos individuais." : "🏠 Quem terminar vai para casa."); recarregar(); });
     { const b = corpo.querySelector("#pv-avisos"); b.onclick = async () => { b.disabled = true; await cfgRef0.set({ semAvisos: !cfg.semAvisos }, { merge: true }); recarregar(); }; }
     { const b = corpo.querySelector("#pv-nota"); b.onclick = async () => { b.disabled = true; await cfgRef0.set({ mostrarNota: !cfg.mostrarNota }, { merge: true }); recarregar(); }; }
-    { const b = corpo.querySelector("#pv-mais5"); if (b) b.onclick = async () => { b.disabled = true; const nv = (cfg.ate || Date.now()) + 5 * 60000, mx = Math.max(0, ...Object.values(cfg.extra || {}).map(Number)), ts = nv + mx * 60000;
+    { const b = corpo.querySelector("#pv-mais5"); if (b) b.onclick = async () => { b.disabled = true; const nv = (cfg.ate || P.relogio.agora()) + 5 * 60000, mx = Math.max(0, ...Object.values(cfg.extra || {}).map(Number)), ts = nv + mx * 60000;
         await cfgRef.set({ ate: nv, ateTs: firebase.firestore.Timestamp ? firebase.firestore.Timestamp.fromMillis(ts) : ts }, { merge: true }); toast("⏱️ +5 minutos: agora vai até as " + hm(nv) + "."); recarregar(); }; }
     { const tb = corpo.querySelector("#pv-vivo-c"); if (tb) {
       const nomeDe = id => { const a = alunosTodos.find(x => x.id === id); return a ? a.nome : id; };
@@ -4282,7 +4282,7 @@
       dlg.addEventListener("close", async () => {
         const v = dlg.returnValue, ids = [...dlg.querySelectorAll("input:checked")].map(i => i.value); dlg.remove();
         if (v === "ok") { try { await gravar(ids); const nomes = x.lista.filter(a => ids.includes(a.id)).map(a => a.nome.split(" ")[0]);
-            toast(ids.length ? `🎒 Na aula: ${nomes.join(", ")}. Em até 15 segundos a tela deles entra na aula.` : "🎒 Nenhum agregado nesta aula."); } catch (e) { P.aviso("Não deu para incluir: " + (e.message || e)); } }
+            toast(ids.length ? `🎒 Na aula: ${nomes.join(", ")}. Em até 30 segundos a tela deles entra na aula.` : "🎒 Nenhum agregado nesta aula."); } catch (e) { P.aviso("Não deu para incluir: " + (e.message || e)); } }
         marcarNao(x.lista.filter(a => a.on).map(a => a.id));
         faixa.hidden = true; pintar(await ler());
       });
@@ -4299,7 +4299,7 @@
       faixa.innerHTML = `<p>🎒 <b>Chegou agregado:</b> ${novos.map(a => `${esc(a.nome.split(" ")[0])} <small>(${esc(serieNome(a))})</small>`).join(", ")}. Incluir nesta aula?</p>
         <div class="row-btns"><button type="button" class="btn btn-ok btn-peq" data-ag="sim">✔ Incluir na aula</button><button type="button" class="btn btn-peq" data-ag="nao">Agora não</button></div>`;
       faixa.hidden = false;
-      faixa.querySelector('[data-ag="sim"]').onclick = async () => { try { await gravar([...new Set([...x.dentro, ...novos.map(a => a.id)])]); toast(`🎒 Na aula: ${novos.map(a => a.nome.split(" ")[0]).join(", ")}. Em até 15 segundos a tela entra na aula.`); } catch (e) { P.aviso("Não deu para incluir: " + (e.message || e)); } faixa.hidden = true; pintar(await ler()); };
+      faixa.querySelector('[data-ag="sim"]').onclick = async () => { try { await gravar([...new Set([...x.dentro, ...novos.map(a => a.id)])]); toast(`🎒 Na aula: ${novos.map(a => a.nome.split(" ")[0]).join(", ")}. Em até 30 segundos a tela entra na aula.`); } catch (e) { P.aviso("Não deu para incluir: " + (e.message || e)); } faixa.hidden = true; pintar(await ler()); };
       faixa.querySelector('[data-ag="nao"]').onclick = () => { marcarNao(novos.map(a => a.id)); faixa.hidden = true; };
       primeira = false;
     }
@@ -4797,7 +4797,7 @@
     { id: "nov-20261226-justas", ic: "🔀", titulo: "Notas mais justas", texto: "As alternativas agora vêm em ordem diferente para cada aluno desde a primeira vez, inclusive na folha impressa. A 2ª prova (recuperação) dá preferência a questões que o aluno ainda não viu. A nota de recuperação só entra para quem o senhor liberou. Ao finalizar a aula, o portal guarda quem estava presente: se alguém entrar no portal só depois, a Chamada mostra 🔎 Entrou no portal depois da aula, e o senhor decide." },
     { id: "nov-20261226-veloz", ic: "⚡", titulo: "Portal mais leve", texto: "O computador do aluno não baixa mais os arquivos do painel. O tema (Natal e os outros) fica parado durante a missão, a prova e no painel, e continua animado na página inicial, na sala de espera e no projetor. O placar na tela do aluno se atualiza a cada 30 segundos, e o portal gasta menos do limite grátis do Google." },
     { id: "nov-20261226-virada", ic: "🎒", titulo: "Preparar 2027: a virada do ano passo a passo", texto: "Em ⚙️ Configurar › 📅 Ano letivo há uma lista que se confere sozinha: cópia, ano novo, bimestre, horários, calendário, listas de alunos, marcas, recados e cartões. Ali também fica o 📅 Calendário da escola, com os feriados já prontos. O portal avisa quando o bimestre venceu, e quem repete de ano não fica mais de fora da lista." },
-    { id: "nov-20261226-guardado", ic: "🛟", titulo: "O portal avisa quando algo ainda não foi guardado", texto: "No quadro 📊 do alto há um sinal: ✅ Tudo guardado, ⏳ Guardando ou ⚠️ Sem internet. Se estiver em ⚠️, não feche a página: ela grava sozinha quando a internet voltar. Se o servidor não responder, aparece 📡 em vez de uma turma vazia. Para o aluno: a prova continua de onde parou, mesmo em outro computador, e a internet lenta não apaga mais tarefas." },
+    { id: "nov-20261226-guardado", ic: "💾", titulo: "O portal avisa quando algo ainda não foi guardado", texto: "No quadro 📊 do alto há um sinal: ✅ Tudo guardado, ⏳ Guardando ou ⚠️ Sem internet. Se estiver em ⚠️, não feche a página: ela grava sozinha quando a internet voltar. Se o servidor não responder, aparece 📡 em vez de uma turma vazia. Para o aluno: a prova continua de onde parou, mesmo em outro computador, e a internet lenta não apaga mais tarefas." },
     { id: "nov-20261225-relturma", ic: "📊", titulo: "Relatório da turma no bimestre", texto: "Em 📒 Diário › 📊 Relatório da turma: presença, notas, assuntos mais difíceis, quem precisa de atenção e destaques, tudo pronto sozinho. 🙈 Esconder nomes serve para mostrar a alguém sem expor os alunos. Tem PDF e 📋 Copiar." },
     { id: "nov-20261225-convidados", ic: "🎲", titulo: "Sala de convidados", texto: "Novo botão 🎲 no topo do painel: abre uma sala com códigos e QR para jogar os jogos do portal com quem não é aluno (amigos, família). A sua tela é o servidor dos jogos; ao fechar a sala, os códigos deixam de valer e tudo é apagado." },
     { id: "nov-20261225-visita", ic: "🎟️", titulo: "Aluno de outra turma ou série vale na turma dele", texto: "Quem assiste à aula de outra turma (🎟️ Chegou aluno de outra turma, ou 🎟️ Só hoje na ficha) faz as tarefas daquela aula, e elas valem presença e visto na turma dele, no lugar da última aula que ele perdeu. No 📒 Diário da turma dele fica escrito por extenso: quem faltou, em qual turma fez a aula, o que fez e como conta (na Chamada, no Registro e num quadro na Frequência). O aluno recebe um aviso explicando." },

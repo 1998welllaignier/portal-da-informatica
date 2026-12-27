@@ -99,7 +99,7 @@
   function girarTodas(box, rodas) { if (!P.rodaGirar) return; box.querySelectorAll(".du-roda").forEach((el, i) => P.rodaGirar(el, rodas[i])); }
   function placaJog(D, j) {
     const fora = (D.sai || []).includes(j.id), esc1 = D.mostra && D.mostra[j.id] != null, venceu = D.vence === j.id, perdeu = D.vence && !venceu;
-    const est = fora ? `<span class="du-est fora">🫧 Saiu</span>` : D.fase === "escolha" ? ((D.feito || {})[j.id] ? `<span class="du-est ok">✅ Já escolheu</span>` : `<span class="du-est pensa">🤔 Pensando…</span>`)
+    const est = fora ? `<span class="du-est fora">🔵 Saiu</span>` : D.fase === "escolha" ? ((D.feito || {})[j.id] ? `<span class="du-est ok">✅ Já escolheu</span>` : `<span class="du-est pensa">🤔 Pensando…</span>`)
       : D.fase === "conta" ? `<span class="du-est ok">✅ Pronto</span>` : "";
     return `<div class="du-jog${fora ? " fora" : ""}${venceu ? " ganhou" : ""}${perdeu ? " perdeu" : ""}" data-id="${esc(j.id)}"><div class="du-av">${avHTML(j)}</div><h3>${esc(curto(j.nome))}</h3>
       ${j.papel ? `<span class="du-papel">${esc(j.papel)}</span>` : ""}${esc1 ? `<div class="du-mao">${icDe(D.jogoR || D.jogo, D.mostra[j.id])}</div>` : est}
@@ -177,7 +177,7 @@
     }
     // quem assiste (ou quem já saiu, ou a revelação): o mesmo palco do projetor, menor
     cx.className = "du-cobre aluno" + (euJ ? " eu" : "");
-    const aviso = euFora && D.fase !== "fim" ? `<p class="du-saiu">🫧 Você saiu desta disputa. Fique de olho: pode sair de novo no próximo trecho!</p>` : "";
+    const aviso = euFora && D.fase !== "fim" ? `<p class="du-saiu">🔵 Você saiu desta disputa. Fique de olho: pode sair de novo no próximo trecho!</p>` : "";
     const eu = D.fase === "fim" && ids.includes(D.vence) ? `<p class="du-saiu vc">🎤 É VOCÊ que vai ler! Prepare-se para ler em voz alta.</p>` : "";
     cx.innerHTML = `<div class="du-cx du-ve">${palcoHTML(r, "mini")}${aviso}${eu}</div>`; ligarRelogio(cx);
     return true;

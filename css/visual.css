@@ -751,3 +751,42 @@ html .ex-nome .ex-bicho { display: grid; place-items: center; width: 78px; heigh
   html .ex-hero.ex-entra { justify-content: center; text-align: center; } html .ex-lista-nomes { grid-template-columns: 1fr 1fr; max-height: none; }
 }
 @media (max-width: 640px) { .pv-nav { display: grid; grid-template-columns: 1fr 1.3fr; } .pv-nav > :not(button):not(.btn) { grid-column: 1 / -1; grid-row: 1; text-align: center; margin: 0; } .pv-nav .btn { width: 100%; } .prova-cab h1, .pv-topo h1 { font-size: 1.15rem; } }
+
+/* ============ 🔎 PENTE-FINO (27/12/2026; ferramentas/telas/pente-fino.js): textos difíceis de ler e peças que ficaram de fora do visual novo ============ */
+/* botões: o alto do degradê era claro demais para a letra branca */
+html.vn body:not(:has(.painel-prof)) .btn:not(.btn-sec):not(.btn-ok):not(.btn-link):not(.vc-btn) { background-image: linear-gradient(180deg, #0f8579, #0c625b); }
+html.vn body:not(:has(.painel-prof)) .btn-ok { background: linear-gradient(180deg, #178542, #126b35) !important; }
+html.vn .cx-bl-ok, html.vn .cod-pe .btn-grande.btn { text-shadow: 0 1px 2px rgba(0,0,0,.25); } html.vn .cx-bl-ok { background: linear-gradient(180deg, #0f8579, #0c625b); }
+/* ⌨️ "Aqui você digita": a letra virava branca no fundo creme */
+html.vn .atv > .atv-cab .atv-digite { color: #7c2d12 !important; background: #fef3c7; }
+/* faixa verde das tarefas (Básico) um pouco mais escura */
+html.vn .atv.nivel-basico { --nc: #15803d; }
+html.vn .pag-mis { color: #b13a26 !important; }
+html.vn .mis-nav .xp-bonus { color: #1c1917 !important; } html.vn .mn-xp .xp-partes { opacity: 1; }
+html.vn .topbar .tb-turma { opacity: 1; font-size: .82rem; }
+html.vn .rodape a { color: #0b5a54; } html.vn .form-cod legend, html.vn .form-id legend { color: #0b5a54 !important; }
+html.vn .jogos5-cta { background: linear-gradient(100deg, #c73d28, #d9560c) !important; } html.vn .bol-cta { background: linear-gradient(100deg, #047857, #0a7f5c) !important; }
+html.vn .es-lobby .es-card.c-jogos { background: linear-gradient(160deg, #c73d28, #d9560c) !important; } html.vn .es-lobby .es-card.c-sabia { background: linear-gradient(160deg, #a14f05, #b86206) !important; } html.vn .es-lobby .es-card.c-praca { background: linear-gradient(160deg, #6d28d9, #8b3fe8) !important; }
+html.vn .es-lobby .es-card.es-skin { background: linear-gradient(135deg, #c73d28, #d9560c) !important; }
+html.vn .jg-ola { color: #0b5a54; } html.vn body .btn.vc-btn { background: linear-gradient(180deg, #d42222, #a81616) !important; }
+html.vn .cod-pe .btn-grande.btn { background: linear-gradient(135deg, #c73d28, #cf5209) !important; }
+/* 🏆 placar: o botão que pisca "Toque para ligar o som" ficava com letra escura no vermelho */
+html.vn body.modo-placar .pl-som.pisca-som { background: #facc15 !important; color: #422006 !important; animation: none; }
+/* 🎮 selinhos do servidor: letra branca legível */
+.pr-selo.azul { background: #2563eb; } .pr-selo.lar { background: #c2410c; } .pr-selo.verde { background: #15803d; }
+html.vn .pl-ok { background: #15803d !important; } html.vn .vc-btn-dur { opacity: 1; }
+/* 📋 Resumo do que fiz: o quadro do fim e o cabeçalho tinham as cores antigas */
+html.vn .rel-fim:not(.rel-fim-nao) { background: linear-gradient(110deg, #0c2a4a, #134e6f 55%, #0f766e); } html.vn .r-cab { background: linear-gradient(110deg, #0c2a4a, #0f766e); }
+/* 🎮 jogos para visitantes: o campo do nome estava sem estilo */
+#cv-nome { min-height: 44px; padding: 6px 12px; border: 2px solid #94a3b8; border-radius: 12px; font: inherit; max-width: 100%; }
+html.vn .atv.nivel-desafio { --nc: #b45309; } html.vn .es-selo.azul { background: #2563eb; }
+/* painel: azul, dourado e verde-água um pouco mais escuros atrás de letra branca */
+html.vn body:not(.modo-placar) .painel-prof, html.vn dialog.pp-dlg { --cor: #1f63c4; }
+html.vn .painel-prof .pp-placar-btn:not([disabled]) { background: #8f5a06 !important; border-color: #8f5a06 !important; color: #fff !important; }
+html.vn .pp-mis.atual { background: linear-gradient(180deg, #0f8579, #0c625b) !important; }
+html.vn .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(1) { background: #15803d; } html.vn .pp-cont:has(> span:nth-child(3):last-child) span:nth-child(3) { background: #92400e; color: #fff; } html.vn .pp-reg li.reg-semreg .reg-selo { background: #475569; } html.vn .pp-cham .stamp:not([aria-pressed="true"]) { color: #475569; } html.vn .ms-est { color: #475569; } html.vn .ph-aula .t, html.vn .pv-fora summary { color: #475569; }
+html.vn .pp-cham .nm small { color: #475569; }
+/* celular: a barra dos relatórios quebra a linha em vez de passar da tela; a janelinha da conta fechada não ocupa largura */
+@media (max-width: 700px) { .ra-barra .row-btns, .pp-barra .row-btns { flex-wrap: wrap; max-width: 100%; } .ra-barra select { max-width: 100%; } }
+html.vn .pr-sair { background: #c81e1e !important; } html.vn .pr-topo .pr-sub { color: #fff; opacity: 1; } html.vn .ij-rotulo small { color: #fff; opacity: 1; } html.vn .continuar small { color: #fff; opacity: 1; }
+html.vn .pular { background: #0b5a54; color: #fff; } html.vn .jogos5-cta small, html.vn .bol-cta small { color: #fff; opacity: 1; } html.vn .ca-un { opacity: 1; }

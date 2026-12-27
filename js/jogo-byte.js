@@ -488,7 +488,7 @@
     controle: "⌨️ ⬅️ ➡️ andar · ⬆️ ou Espaço pular (segure para pular mais alto). 🖱️ No mapa, clique na fase.",
     como: ["🤖 Ajude o robozinho Byte a atravessar 4 mundos e salvar a Princesa Pixel do Rei Vírus!",
       "⬅️ ➡️ andar · ⬆️ ou Espaço PULAR (segure para pular mais alto).",
-      "🪙 Pegue os chips, pule EM CIMA dos bugs 🐞 e chegue ao portal do fim. Você tem 3 vidas!",
+      "🔹 Pegue os chips, pule EM CIMA dos bugs 🐞 e chegue ao portal do fim. Você tem 3 vidas!",
       "💾 Cada fase vencida fica SALVA: na próxima aula você continua de onde parou.",
       "📜 Na primeira vez, a equipe da escola conta a história e explica cada coisa (no mapa, aperte H para ver de novo)."],
     criar });

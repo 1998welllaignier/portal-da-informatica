@@ -124,7 +124,7 @@ Turmas do 5º ao 9º ano, 4º bimestre de 2026.
 - Cada missão é uma aula. Páginas: 💡 Para começar → 🎮 Mão na massa (simulação) →
   📖 O que significa? → 🌎 Onde eu uso isso? → 🟢 Básico → 🟡 Desafio → 🔴 Turbo →
   ✅ Perguntas rápidas → 🧠 Resumo.
-- **Básico** (obrigatório) = 1,0 ponto por missão e libera os jogos livres no fim da aula.
+- **Básico** (obrigatório): somados, os vistos valem até 4,0 (4,0 ÷ aulas de missão que a turma teve; com 4 aulas = 1,0 cada) e libera os jogos livres no fim da aula.
   **Desafio** = +0,25. **Turbo** = +0,25. Quando o Básico termina, aparece a faixa verde
   "Básico concluído", explicando ao aluno o que fazer depois.
 - A correção é automática. **Não existe mais carimbo nem apostila impressa.**
@@ -250,7 +250,7 @@ o portal troca a apostila da turma pela Trilha Passo a Passo da série (catálog
 - ⚡ Automático (desligável por turma): presença = entrou no portal num dia de aula da turma; Básico = `basicoOkEm`;
   Desafio/Turbo = completos (contam no último dia em que o aluno mexeu na missão). O que o professor marca à mão
   sempre vale mais. A nota da prova vem de `provas` (maior entre a prova e a recuperação).
-- Nota (igual ao diário antigo): Básico 1,0 por visto (até 4) + Desafio/Turbo 0,25 (até 1,0) + prova até 5,0;
+- Nota (igual ao diário antigo): Básico até 4,0, dividido pelas aulas de missão que a turma teve, M1…M4 e Revisão (4 aulas = 1,0 por visto) + Desafio/Turbo 0,25 (até 1,0) + prova até 5,0;
   a Recuperação (0–10) substitui quando é maior.
 
 ## 3.1 ✅ Checklist de CADA bimestre novo (não pular nenhum item)
@@ -299,7 +299,7 @@ Combinado com o professor em 08/11/2026. Ao criar o material de um bimestre, ent
 - **Não** criar um tipo de atividade com nome que já existe (`T.grafo`, `T.bolha`, `T.cesar`…):
   o novo apaga o antigo e quebra as atividades que usam o antigo. Antes de criar, procure
   `T.<nome> =` em `js/`. O verificador também acusa isso.
-- **Não** mudar a regra de nota (Básico 1,0 · Desafio 0,25 · Turbo 0,25 · prova no portal
+- **Não** mudar a regra de nota (Básico até 4,0 dividido pelas aulas · Desafio 0,25 · Turbo 0,25 · prova no portal
   até 5,0) sem o professor pedir.
 - **Não** mudar o `CNAME` nem as configurações do GitHub Pages.
 - **Não** tirar a correção automática para pôr "o professor confere".

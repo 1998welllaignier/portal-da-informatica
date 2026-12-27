@@ -1,7 +1,7 @@
 # 🌀 Novo modelo das apostilas — "nenhuma aula é uma ilha" (currículo em espiral)
 
 Planta aprovada pelo professor Welington em **20/11/2026**. Piloto: **6º ano · 1º bimestre de 2027** (`modelo: "espiral"` no `dados/catalogo.js`).
-As outras apostilas continuam no modelo antigo até o piloto ser aprovado.
+Aprovado: desde 22/11/2026 o ano de 2027 inteiro está neste modelo (e as missões do 4º bimestre de 2026 que ainda não tinham sido dadas).
 
 ## Por que mudar (avaliação sincera de 20/11/2026)
 O modelo de 10 etapas não é falho no desenho, mas falha na **dosagem**: comprido demais para a aula real (1h15), começa lendo em vez de pensando,

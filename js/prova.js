@@ -80,7 +80,7 @@
     P.caixaProva = !!cfg.ferramentas; if (P.caixa) P.caixa.atualizar();   // 🧰 26/11/2026: caixa de ferramentas só se o professor ligou
     const hojeStr = N.hoje();
     const ate = cfg.ate || null;
-    const aberta = !!cfg.aberta && cfg.dia === hojeStr && !(ate && Date.now() > ate);
+    const aberta = !!cfg.aberta && cfg.dia === hojeStr && !(ate && P.relogio.agora() > ate);   // ⏰ 27/12/2026: a hora do servidor; com o relógio do computador errado, a prova fechava antes ou dava tempo a mais
     const alunoId = s.alunoIds[0];
     const aid = aidDaProva(s);
     const t1 = await db().collection("provas").doc(alunoId + "_" + aid + "_1").get();
@@ -289,7 +289,7 @@
       if (!el.isConnected && !enviando) { limpar(); return; }   // tela aberta de novo: só a nova conta o tempo e envia
       const r = el.querySelector("#pv-rel"), L = limite(); if (!r || !L) { if (r) r.hidden = true; return; }
       if (pausado) { r.textContent = "⏸️ Prova pausada pelo professor"; return; }
-      const falta = L - Date.now(), min = Math.ceil(falta / 60000);
+      const falta = L - P.relogio.agora(), min = Math.ceil(falta / 60000);
       if (falta <= 0) { clearInterval(ivRel); r.textContent = "⏰ O tempo acabou"; if (!enviando) enviar(true); return; }
       r.textContent = `⏰ Até ${hm(L)} · ${falta < 60000 ? "menos de 1 minuto" : "faltam " + min + " min"}${extraMin ? ` (+${extraMin} min)` : ""}`;
       // 🔔 avisos de 10 e 5 minutos (modo prova, 28/11/2026; o professor desliga em 📝 Prova)

@@ -122,7 +122,7 @@
         festa: "Isso! Travada ou liberada: esses são os estados da catraca." },
       { id: "gira", tipo: "simnao", pergunta: "Depois que uma pessoa passa, a catraca trava de novo?", certo: true,
         festa: "Sim! Uma pessoa passa e ela trava de novo, esperando o próximo cartão." },
-      { id: "maquina", tipo: "imagem", pergunta: "Qual destes também muda de estado?", opcoes: [{ ic: "🚦", txt: "Semáforo" }, { ic: "🪨", txt: "Pedra" }], certo: 0,
+      { id: "maquina", tipo: "imagem", pergunta: "Qual destes também muda de estado?", opcoes: [{ ic: "🚦", txt: "Semáforo" }, { ic: "🗿", txt: "Pedra" }], certo: 0,
         festa: "Isso! O semáforo muda: verde, amarelo, vermelho. É uma máquina de estados." },
       { id: "explica", tipo: "explica", pergunta: "Conte como a catraca do ônibus funciona." }
     ],

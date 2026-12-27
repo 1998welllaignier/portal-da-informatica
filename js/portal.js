@@ -1133,7 +1133,7 @@
       const el = document.getElementById("tb-relogio"); if (!el) return clearInterval(relogioIv);
       const s = sess.get(), t = s && turma(s.turma), a = t && t.aula;
       if (!a || !a.ini) { el.hidden = true; return; }
-      const d = new Date(Date.now() + (new Date().getTimezoneOffset() - 180) * 60000);
+      const d = new Date((P.relogio ? P.relogio.agora() : Date.now()) + (new Date().getTimezoneOffset() - 180) * 60000);
       const [hh, mm] = a.ini.split(":").map(Number), ini = hh * 3600 + mm * 60, fim = ini + (P.horarios ? P.horarios.dur(t) : (cat().duracaoAula || 75)) * 60, agora = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
       if (d.getDay() !== a.dia || agora < ini || agora >= fim) { el.hidden = true; return; }
       const r = fim - agora, mi = Math.floor(r / 60), se = r % 60, hf = `${Math.floor(fim / 3600)}h${String(Math.floor(fim % 3600 / 60)).padStart(2, "0")}`;
@@ -1695,9 +1695,9 @@
      Para não virar fuga da aula: fechado no horário de qualquer aula do catálogo (15 min antes até 15 min depois) e quando o
      professor fecha a 🎮 Sala de jogos fora da aula (⚙️ Configurar › Ajustes da aula). Os jogos em grupo continuam só com código. */
   function horaDeAula() {
-    const z = new Date(Date.now() + (new Date().getTimezoneOffset() - 180) * 60000), dia = z.getDay(), m = z.getHours() * 60 + z.getMinutes(), dur = cat().duracaoAula || 75;
+    const z = new Date((P.relogio ? P.relogio.agora() : Date.now()) + (new Date().getTimezoneOffset() - 180) * 60000), dia = z.getDay(), m = z.getHours() * 60 + z.getMinutes(), tol = (P.ajustes && +P.ajustes.v("tol")) || 15, dur = t => P.horarios && P.horarios.durMs ? P.horarios.durMs(t) / 60000 : cat().duracaoAula || 75;   // 27/12/2026: o fim de cada turma e a tolerância escolhida, não 75 e 15 fixos
     const hm = x => { const [h, mm] = String(x || "").split(":").map(Number); return h * 60 + (mm || 0); };
-    return cat().series.some(se => (se.turmas || []).some(t => !t.arquivada && t.aula && t.aula.dia === dia && m >= hm(t.aula.ini) - 15 && m <= hm(t.aula.ini) + dur + 15));
+    return cat().series.some(se => (se.turmas || []).some(t => !t.arquivada && t.aula && t.aula.dia === dia && m >= hm(t.aula.ini) - 15 && m <= hm(t.aula.ini) + dur(t) + tol));
   }
   /* 🎲 SALA DE CONVIDADOS, lado do convidado (25/12/2026): …/#/sala/<código>. O código vem do painel do professor (🎲 no topo do painel).
      Entra como um "aluno de mentira" da turma "CV" só de hoje; joga os jogos em grupo (Servidor, cujo servidor é a tela do professor) e os de sozinho. */

@@ -179,6 +179,7 @@
           <ul><li>🧮 <b>Calculadora</b>: para as contas</li><li>📏 <b>Conversor</b>: KB, MB, GB e TB</li><li>📖 <b>Dicionário</b>: as palavras da aula</li><li>📝 <b>Rascunho</b>: para anotar</li></ul>
           <p class="cx-bl-p">Ela abre por cima da tarefa e você pode arrastar para o lado. Não sai da tela cheia. 😉</p><button type="button" class="cx-bl-ok">👍 OK, entendi</button>`;
         document.body.appendChild(balao); balao.querySelector(".cx-bl-ok").onclick = () => { marcaHoje("aviso"); tiraBalao(); }; }
+    if (balao && !document.querySelector(".missao .atv")) tiraBalao();   // saiu da tarefa sem tocar em OK: o aviso não cobre o resumo; volta na próxima tarefa
     if (cx && naProva() && aba === "dic") { fechar(); abrir(); }   // entrou na prova com o dicionário aberto: tira o dicionário
   }
   addEventListener("hashchange", () => setTimeout(atualizar, 50));
