@@ -184,13 +184,30 @@
   }
   const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 
+  /* 27/12/2026: variáveis que a solução usa e que não vêm prontas na área — o aluno precisa criar */
+  function variaveisNovas(at) {
+    if (!at.solucao) return [];
+    const nomes = (x, s, laco) => {
+      if (Array.isArray(x)) {
+        if ((x[0] === "definir" || x[0] === "mudar") && typeof x[1] === "string") s.add(x[1]);
+        if (x[0] === "paracada" && typeof x[1] === "string") laco.add(x[1]);
+        x.forEach(y => nomes(y, s, laco));
+      } else if (x && typeof x === "object" && x.v) s.add(x.v);
+      return s;
+    };
+    const laco = new Set(), prontas = nomes(at.inicio || [], new Set(), laco);
+    return [...nomes(at.solucao, new Set(), laco)].filter(n => !prontas.has(n) && !laco.has(n));
+  }
+
   /* ---------- a atividade ---------- */
   T.blocos = {
     auto: true,
     render(c, at, ctx) {
       const st = ctx.st;
       try { if (c._blkWs) c._blkWs.dispose(); } catch (e) { /* já descartado */ }
-      c.innerHTML = `<div class="blk"><div class="blk-area" style="height:${at.altura || (at.eventos || (at.inicio || []).length > 4 ? 460 : 380)}px"><p class="blk-carrega">🧱 Abrindo o editor de blocos…</p></div>
+      const novas = variaveisNovas(at);
+      const criar = novas.length ? `<details class="blk-meta"><summary>📦 Como criar ${novas.length > 1 ? "as variáveis" : "a variável"} ${novas.map(esc).join(" e ")}?</summary><ol class="blk-criar"><li>Abra a gaveta <strong>📦 Variáveis</strong>.</li><li>Clique em <strong>Criar variável…</strong></li><li>Escreva <strong>${esc(novas[0])}</strong> e confirme.${novas.length > 1 ? " Faça de novo para <strong>" + novas.slice(1).map(esc).join("</strong> e <strong>") + "</strong>." : ""}</li><li>Os blocos <strong>definir</strong> e <strong>alterar</strong> aparecem na gaveta. Na setinha ▾ do bloco, escolha a variável.</li></ol></details>` : "";
+      c.innerHTML = `<div class="blk">${criar}<div class="blk-area" style="height:${at.altura || (at.eventos || (at.inicio || []).length > 4 ? 460 : 380)}px"><p class="blk-carrega">🧱 Abrindo o editor de blocos…</p></div>
         <div class="blk-bts"><button type="button" class="btn btn-ok" data-rodar>▶️ Rodar o programa</button>
         <button type="button" class="btn" data-limpar>${at.inicio ? "↩️ Voltar ao programa inicial" : "🧹 Limpar tudo"}</button></div>
         <div class="blk-tela" aria-live="polite"><div class="blk-tela-tit">📺 Tela do programa</div><pre class="blk-saida">(aperte ▶️ Rodar para ver)</pre></div>

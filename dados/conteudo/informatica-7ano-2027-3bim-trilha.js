@@ -675,7 +675,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-3bim-trilha", {
     {
      "termo": "Wi-Fi público",
      "rotulo": "<strong>Wi-Fi público</strong>",
-     "def": "rede de um lugar aberto."
+     "def": "rede da praça ou da rodoviária."
     },
     {
      "termo": "Rede aberta",

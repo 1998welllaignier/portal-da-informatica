@@ -115,13 +115,14 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 - **💾 Progresso:** ação demorada usa `P.progresso(botão)` com o andamento de verdade (nunca uma barra de mentira).
 - **🎛️ Chave e 🏅 medalha:** só se mexem quando algo muda, e param. Nada fica animando sozinho em missão ou prova.
 
-## 💡 REGRA: qualidade das perguntas (27/12/2026; feito no 1º e no 2º bim. de 2027, segue um bimestre por vez)
+## 💡 REGRA: qualidade das perguntas (27/12/2026; feito no 1º, no 2º e no 3º bim. de 2027, segue um bimestre por vez)
 - Toda pergunta tem o **porquê** curto, também na Revisão, na Recuperação e na Trilha. O porquê explica; não repete a resposta.
 - A certa **não pode ser a mais comprida** de longe, e as erradas são **enganos que o aluno costuma ter** (nada de piada, nada de palavra que ele ainda não estudou).
 - Frase falsa do Fechamento: **3 opções** para corrigir. A situação do “Onde eu uso isso?” é **nova**, nunca a pergunta do Básico repetida.
 - No máximo **2 tarefas de marcar seguidas**. Toda missão da turma tem **⭐ Bônus** (memória, caça-palavras, trava-língua no teclado, simulador curto).
 - **Tempo da missão:** o Básico (visto) não cresce. Desafio e Turbo têm **3 ou 4 tarefas cada**, com os jogos e simuladores do portal; 1 ou 2 do Turbo juntam **missões passadas** (🔁 no título). Memória, caça-palavras e completar ficam no ⭐ Bônus ou no Básico (no máximo uma memória até o Turbo). Conta: `node ferramentas/auditoria/tempo_missao.js 2027-2bim` (estimativa, faixa de 20 a 42 min).
 - Toda tarefa tem **enunciado** (não só título), e memória, caça-palavras, tabela e completar têm **dica**.
+- O **Onde eu uso isso?** traz situações **novas**: não repete os itens da Mão na massa, do Básico nem do Desafio da mesma missão. No **completar**, nenhuma palavra pode caber em duas lacunas. Em tarefa de separar, cada item serve em **uma** caixa só (na dúvida, o enunciado diz a ordem ou “o problema principal”). (27/12/2026, achados dos leitores do 3º bim.)
 - Verificador: `node ferramentas/auditoria/qualidade_perguntas.js 2027-2bim` tem de dar **0 avisos**. Depois: `aluno_robo.js`, `verificar_modelo.js` e uma releitura por quem não escreveu.
 
 ## 🔎 REGRA: decidido fica decidido, em todo tamanho de tela (27/12/2026, pedido do professor: "não quero… fazer as coisas e a coisa não pegar e ficar voltando para o anterior")

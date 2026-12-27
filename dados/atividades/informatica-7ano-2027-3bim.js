@@ -41,9 +41,9 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Alô → apresentar → conversar → despedir. Protocolo é isso: regras na ordem combinada." },
       { tipo: "escolha", titulo: "Protocolos",
         perguntas: [
-          { p: "Protocolo é:", opcoes: ["Um conjunto de regras para os aparelhos conversarem", "Um tipo de cabo", "Uma marca de celular"], certo: 0 },
-          { p: "Um celular de uma marca conversa com um computador de outra porque:", opcoes: ["Os dois seguem o mesmo protocolo", "São da mesma cor", "Estão na mesma mesa"], certo: 0 },
-          { p: "O erro 404 quer dizer:", opcoes: ["Página não encontrada", "Internet muito rápida", "Bluetooth ligado"], certo: 0 }],
+          { p: "Protocolo é:", opcoes: ["Um conjunto de regras", "Um tipo de cabo", "Uma marca de celular"], certo: 0, why: "Como as regras do telefonema: todos seguem." },
+          { p: "Um celular de uma marca conversa com um computador de outra porque:", opcoes: ["Seguem o mesmo protocolo", "Têm a mesma cor e tamanho", "Estão na mesma mesa"], certo: 0, why: "Marcas diferentes, mesmas regras." },
+          { p: "O erro 404 quer dizer:", opcoes: ["Página não encontrada", "Internet muito rápida", "Bluetooth desligado"], certo: 0, why: "O servidor respondeu: essa página não existe aqui." }],
         explicacao: "Protocolo = regras; o mesmo protocolo deixa marcas diferentes conversarem; 404 = página não encontrada." }
     ],
     desafio: [
@@ -64,10 +64,10 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "Só aparelhos da mesma marca conseguem", opcoes: ["Só aparelhos da mesma marca conseguem", "Aparelhos de marcas diferentes conseguem"], certo: "Aparelhos de marcas diferentes conseguem" }, why: "Basta seguir o mesmo protocolo." },
+      { v: false, corrigir: { trecho: "Só aparelhos da mesma marca conseguem", opcoes: ["Só aparelhos da mesma marca conseguem", "Aparelhos de marcas diferentes conseguem", "Nenhum aparelho sem fio consegue"], certo: "Aparelhos de marcas diferentes conseguem" }, why: "Basta seguir o mesmo protocolo." },
       { v: true, why: "É o protocolo das páginas." },
       { v: true, why: "Página não encontrada." },
-      { v: false, corrigir: { trecho: "muito longe, em outra cidade", opcoes: ["muito longe, em outra cidade", "bem perto um do outro"], certo: "bem perto um do outro" }, why: "Bluetooth é para aparelhos pertinho." }
+      { v: false, corrigir: { trecho: "muito longe, em outra cidade", opcoes: ["muito longe, em outra cidade", "bem perto um do outro", "só com cabo"], certo: "bem perto um do outro" }, why: "Bluetooth é para aparelhos pertinho." }
     ]
   },
 
@@ -85,17 +85,17 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     basico: [
       { tipo: "sinais", titulo: "Antes de digitar a senha: o que conferir?",
         robo: BIT("🔎 A pergunta", [["Isso me ajuda a saber se o site é o verdadeiro e se a conversa é cifrada? Então confiro.", "nome + https ✔"], ["A cor do site não prova nada.", "cor → não prova", true]]),
-        enunciado: "<p>Marque <strong>só</strong> o que vale conferir.</p>",
-        opcoes: [{ t: "Se tem https e o cadeado", certo: true }, { t: "O nome do site, letra por letra", certo: true }, { t: "Digitar o endereço eu mesmo, em vez de clicar no link", certo: true },
-          { t: "Se o site é bonito e colorido", certo: false, why: "Site falso também pode ser bonito." }, { t: "Se o link veio de um número desconhecido, então pode digitar", certo: false, why: "Isso não é motivo para confiar; é motivo para desconfiar." }],
+        enunciado: "<p>Marque <strong>só</strong> o que <strong>protege a sua senha</strong>.</p>",
+        opcoes: [{ t: "Ver se tem https e o cadeado", certo: true }, { t: "Ler o nome do site, letra por letra", certo: true }, { t: "Digitar o endereço eu mesmo, em vez de clicar no link", certo: true },
+          { t: "Ver se o site é bonito e colorido", certo: false, why: "Site falso também pode ser bonito." }, { t: "Confiar no link de um número desconhecido", certo: false, why: "Link de desconhecido é motivo para desconfiar." }],
         explicacao: "Confira https e cadeado, o nome do site e prefira digitar o endereço." },
       { tipo: "ligar", titulo: "Cada parte e o que ela é",
         pares: [{ a: "http://", b: "Cartão-postal: dados abertos" }, { a: "https://", b: "Carta lacrada: dados cifrados" }, { a: "🔒", b: "Mostra que a conversa é cifrada" }, { a: "S do HTTPS", b: "Secure, “seguro”" }],
         explicacao: "http = aberto; https = cifrado; o cadeado mostra a conversa cifrada; S = secure." },
       { tipo: "escolha", titulo: "O cadeado",
         perguntas: [
-          { p: "O cadeado 🔒 mostra que:", opcoes: ["A conversa com o site é cifrada", "O site é honesto", "A internet está rápida"], certo: 0 },
-          { p: "Um site falso pode ter cadeado?", opcoes: ["Pode: por isso confiro o nome do site", "Não, nunca", "Só se for de jogos"], certo: 0 }],
+          { p: "O cadeado 🔒 mostra que:", opcoes: ["A conversa com o site é cifrada", "O site é honesto", "A internet está rápida"], certo: 0, why: "Cifrada: quem espia no caminho não entende." },
+          { p: "Um site falso pode ter cadeado?", opcoes: ["Sim, pode", "Não, nunca", "Só os de jogos"], certo: 0, why: "O cadeado cuida do caminho, não de quem é o dono." }],
         explicacao: "O cadeado mostra a conversa cifrada, mas site falso também pode ter cadeado." }
     ],
     desafio: [
@@ -119,7 +119,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     vf: [
       { v: true, why: "Quem pegar no caminho lê." },
       { v: true, why: "Secure = seguro." },
-      { v: false, corrigir: { trecho: "prova que o site é honesto", opcoes: ["prova que o site é honesto", "mostra que a conversa é cifrada"], certo: "mostra que a conversa é cifrada" }, why: "Site falso também pode ter cadeado." },
+      { v: false, corrigir: { trecho: "prova que o site é honesto", opcoes: ["prova que o site é honesto", "mostra que a conversa é cifrada", "mostra que o site é bonito"], certo: "mostra que a conversa é cifrada" }, why: "Site falso também pode ter cadeado." },
       { v: true, why: "Trocam uma letra para enganar." },
       { v: true, why: "É a carta lacrada." }
     ]
@@ -145,8 +145,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Duas etapas = senha + prova; frase-senha = palavras misturadas; PIN = números; código = só seu." },
       { tipo: "escolha", titulo: "Duas etapas",
         perguntas: [
-          { p: "Alguém descobriu a sua senha, mas a conta tem duas etapas. Ele:", opcoes: ["Não entra sem a segunda prova", "Entra na hora", "Apaga a conta"], certo: 0 },
-          { p: "Um “amigo” pede o código que chegou ao seu celular. Isso é:", opcoes: ["Golpe", "Normal", "Uma brincadeira sem risco"], certo: 0 }],
+          { p: "Alguém descobriu a sua senha, mas a conta tem duas etapas. Ele:", opcoes: ["Não entra só com a senha", "Entra e troca a senha", "Recebe o código no celular dele"], certo: 0, why: "Falta a segunda prova, que só você tem." },
+          { p: "Um “amigo” pede o código que chegou ao seu celular. Isso é:", opcoes: ["Golpe", "Normal", "Uma brincadeira sem risco"], certo: 0, why: "O código é só seu. Quem pede quer entrar na sua conta." }],
         explicacao: "Sem a segunda prova, ninguém entra; quem pede o código é golpista." }
     ],
     desafio: [
@@ -165,10 +165,10 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Sabe: senha e PIN. Tem: o código no celular. É: digital e rosto." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "é forte", opcoes: ["é forte", "é fraca"], certo: "é fraca" }, why: "Nada pessoal na senha." },
+      { v: false, corrigir: { trecho: "é forte", opcoes: ["é forte", "é fraca", "é uma frase-senha"], certo: "é fraca" }, why: "Nada pessoal na senha." },
       { v: true, why: "Mistura deixa forte." },
       { v: true, why: "É a segunda prova." },
-      { v: false, corrigir: { trecho: "Pode passar", opcoes: ["Pode passar", "Nunca passe"], certo: "Nunca passe" }, why: "O código é só seu." },
+      { v: false, corrigir: { trecho: "Pode passar", opcoes: ["Pode passar", "Nunca passe", "Só passe a metade"], certo: "Nunca passe" }, why: "O código é só seu." },
       { v: true, why: "Algo que você é." }
     ]
   },
@@ -224,7 +224,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "Sinais clássicos." },
-      { v: false, corrigir: { trecho: "são uma boa oferta", opcoes: ["são uma boa oferta", "são um golpe"], certo: "são um golpe" }, why: "Pedem a senha." },
+      { v: false, corrigir: { trecho: "são uma boa oferta", opcoes: ["são uma boa oferta", "são um golpe", "são um presente da loja"], certo: "são um golpe" }, why: "Pedem a senha." },
       { v: true, why: "Um adulto ajuda a resolver." },
       { v: true, why: "Golpistas costumam errar." }
     ]
@@ -254,16 +254,16 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Ao vivo: rosto e tom de voz. Escrito: brincadeira vira ofensa e o texto se espalha." },
       { tipo: "escolha", titulo: "Empatia",
         perguntas: [
-          { p: "Empatia é:", opcoes: ["Se colocar no lugar do outro", "Ter muitos seguidores", "Responder rápido"], certo: 0 },
-          { p: "Antes de postar, as três perguntas são:", opcoes: ["É verdade? É gentil? É necessário?", "Vai ter curtida? É engraçado? É rápido?", "Quem viu? Quem curtiu? Quem comentou?"], certo: 0 }],
+          { p: "Empatia é:", opcoes: ["Se colocar no lugar do outro", "Ter muitos amigos na rede", "Responder bem rápido"], certo: 0, why: "Como eu me sentiria se fosse comigo?" },
+          { p: "Antes de postar, as três perguntas são:", opcoes: ["É verdade? É gentil? É necessário?", "Vai ter curtida? É engraçado? É rápido?", "Quem viu? Quem curtiu? Quem comentou?"], certo: 0, why: "Um “não” já basta para não postar." }],
         explicacao: "Empatia = lugar do outro; antes de postar: verdade, gentil, necessário." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 No grupo da turma: qual é a melhor resposta?",
         perguntas: [
-          { p: "Um colega manda: “Não entendi a tarefa…”. A melhor resposta:", opcoes: ["Explicar com gentileza e oferecer ajuda", "Responder “Ninguém merece, kkk”", "Responder “LÊ DIREITO!”"], certo: 0 },
-          { p: "Você ficou com raiva de uma mensagem. O melhor:", opcoes: ["Esperar a raiva passar antes de responder", "Responder na hora, em maiúsculas", "Mandar a mensagem para todo mundo"], certo: 0 },
-          { p: "Você postou uma brincadeira e o colega ficou chateado. O melhor:", opcoes: ["Pedir desculpas e apagar a mensagem", "Dizer que ele não sabe brincar", "Postar outra"], certo: 0 }],
+          { p: "Um colega manda: “Não entendi a tarefa…”. A melhor resposta:", opcoes: ["“Eu te explico, vem cá!”", "“Ninguém merece, kkk”", "“LÊ DIREITO!”"], certo: 0, why: "Ajudar quem não entendeu é um dos combinados." },
+          { p: "Você ficou com raiva de uma mensagem. O melhor:", opcoes: ["Esperar a raiva passar", "Responder na hora, em maiúsculas", "Mandar para todo mundo ver"], certo: 0, why: "Com raiva, a gente escreve o que machuca." },
+          { p: "Você postou uma brincadeira e o colega ficou chateado. O melhor:", opcoes: ["Pedir desculpas e apagar", "Dizer que ele não sabe brincar", "Postar outra mais engraçada"], certo: 0, why: "Machucou sem querer? Desculpas e apagar." }],
         explicacao: "Ajudar com gentileza, esperar a raiva passar e pedir desculpas são atitudes de empatia." }
     ],
     turbo: [
@@ -275,9 +275,9 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "Maiúsculas parecem grito." },
-      { v: false, corrigir: { trecho: "sempre dá para perceber", opcoes: ["sempre dá para perceber", "nem sempre dá para perceber"], certo: "nem sempre dá para perceber" }, why: "Não se ouve a voz." },
+      { v: false, corrigir: { trecho: "sempre dá para perceber", opcoes: ["sempre dá para perceber", "nem sempre dá para perceber", "é fácil de perceber"], certo: "nem sempre dá para perceber" }, why: "Não se ouve a voz." },
       { v: true, why: "As três perguntas." },
-      { v: false, corrigir: { trecho: "o melhor é responder na hora", opcoes: ["o melhor é responder na hora", "o melhor é esperar a raiva passar"], certo: "o melhor é esperar a raiva passar" }, why: "Com raiva, a gente machuca." }
+      { v: false, corrigir: { trecho: "o melhor é responder na hora", opcoes: ["o melhor é responder na hora", "o melhor é esperar a raiva passar", "o melhor é sair do grupo xingando"], certo: "o melhor é esperar a raiva passar" }, why: "Com raiva, a gente machuca." }
     ]
   },
 
@@ -305,8 +305,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Alvo pede ajuda; espectador não repassa e apoia; autor para e pede desculpas." },
       { tipo: "escolha", titulo: "Cyberbullying e a lei",
         perguntas: [
-          { p: "Desde 2024, no Brasil, o cyberbullying:", opcoes: ["É crime", "É permitido", "Só vale fora da escola"], certo: 0 },
-          { p: "O print serve para:", opcoes: ["Guardar a prova do que aconteceu", "Espalhar a ofensa", "Deixar a tela bonita"], certo: 0 }],
+          { p: "Desde 2024, no Brasil, o cyberbullying:", opcoes: ["É crime", "É permitido", "Só vale fora da escola"], certo: 0, why: "Lei nº 14.811, de 2024." },
+          { p: "O print serve para:", opcoes: ["Guardar a prova", "Espalhar a ofensa", "Enfeitar a tela"], certo: 0, why: "Mesmo que apaguem, a prova fica com você." }],
         explicacao: "É crime desde 2024 (Lei nº 14.811/2024); o print guarda a prova." }
     ],
     desafio: [
@@ -329,7 +329,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "ajuda a resolver", opcoes: ["ajuda a resolver", "piora a situação"], certo: "piora a situação" }, why: "Repassar espalha." },
+      { v: false, corrigir: { trecho: "ajuda a resolver", opcoes: ["ajuda a resolver", "piora a situação", "não muda nada"], certo: "piora a situação" }, why: "Repassar espalha." },
       { v: true, why: "O print é a prova." },
       { v: true, why: "Lei nº 14.811/2024." },
       { v: true, why: "É o papel do espectador." }
@@ -361,8 +361,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Aberta = sem senha; falsa = nome parecido; dados móveis = operadora; esquecer = não entra sozinho." },
       { tipo: "escolha", titulo: "Redes abertas",
         perguntas: [
-          { p: "Numa rede aberta, alguém na mesma rede pode tentar ver:", opcoes: ["O que não está cifrado", "Só a bateria do celular", "Nada, nunca"], certo: 0 },
-          { p: "Para evitar a rede falsa, o melhor é:", opcoes: ["Perguntar ao lugar o nome certo da rede", "Escolher a rede com o nome mais bonito", "Entrar em todas"], certo: 0 }],
+          { p: "Numa rede aberta, alguém na mesma rede pode tentar ver:", opcoes: ["O que não está cifrado", "Só a bateria do celular", "Só as fotos apagadas"], certo: 0, why: "O que vai cifrado vira bagunça para quem espia." },
+          { p: "Para evitar a rede falsa, o melhor é:", opcoes: ["Perguntar o nome certo", "Escolher o nome mais bonito", "Entrar em todas e testar"], certo: 0, why: "Quem trabalha lá sabe o nome certo." }],
         explicacao: "O que não está cifrado pode ser visto; pergunte o nome certo da rede." }
     ],
     desafio: [
@@ -377,13 +377,13 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     turbo: [
       { tipo: "memoria", titulo: "🔴 Jogo da memória do Wi-Fi",
         enunciado: "<p>Vire duas cartas e ache os pares.</p>", dicas: ["Os significados estão no 📖 O que significa?."],
-        pares: [{ a: "Wi-Fi público", b: "Rede de um lugar aberto" }, { a: "Rede aberta", b: "Sem senha" }, { a: "Dados móveis", b: "3G, 4G, 5G" }, { a: "Rede falsa", b: "Nome parecido" }],
+        pares: [{ a: "Wi-Fi público", b: "Rede da praça ou da rodoviária" }, { a: "Rede aberta", b: "Sem senha" }, { a: "Dados móveis", b: "3G, 4G, 5G" }, { a: "Rede falsa", b: "Nome parecido" }],
         explicacao: "Wi-Fi público, rede aberta, dados móveis e rede falsa." }
     ],
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "É a rede falsa." },
-      { v: false, corrigir: { trecho: "o melhor é entrar no banco e digitar todas as senhas", opcoes: ["o melhor é entrar no banco e digitar todas as senhas", "o melhor é evitar o banco e as senhas importantes"], certo: "o melhor é evitar o banco e as senhas importantes" }, why: "Use os dados móveis." },
+      { v: false, corrigir: { trecho: "o melhor é entrar no banco e digitar todas as senhas", opcoes: ["o melhor é entrar no banco e digitar todas as senhas", "o melhor é evitar o banco e as senhas importantes", "o melhor é mandar a senha por mensagem"], certo: "o melhor é evitar o banco e as senhas importantes" }, why: "Use os dados móveis." },
       { v: true, why: "Não são compartilhados com estranhos." },
       { v: true, why: "Ele não entra sozinho." }
     ]
@@ -411,16 +411,16 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         explicacao: "Debate, argumento, ataque pessoal e fonte." },
       { tipo: "escolha", titulo: "Debate respeitoso",
         perguntas: [
-          { p: "No debate respeitoso, a gente critica:", opcoes: ["A ideia", "A pessoa", "A roupa da pessoa"], certo: 0 },
-          { p: "No fim do debate, se ninguém mudou de opinião:", opcoes: ["Tudo bem: cada um pode continuar com a sua", "Alguém tem que ser xingado", "O debate foi inútil"], certo: 0 }],
+          { p: "No debate respeitoso, a gente critica:", opcoes: ["A ideia", "A pessoa", "A roupa da pessoa"], certo: 0, why: "A pessoa merece respeito, mesmo quando discorda." },
+          { p: "No fim do debate, se ninguém mudou de opinião:", opcoes: ["Tudo bem", "Alguém perdeu", "O debate foi inútil"], certo: 0, why: "Aceitar discordar também é uma regra." }],
         explicacao: "Critique a ideia; aceitar discordar faz parte." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 Qual é a melhor resposta para continuar o debate?",
         perguntas: [
-          { p: "Colega: “Acho que o celular devia ser liberado na aula.” A melhor resposta:", opcoes: ["Discordar e dar um motivo", "Responder “Que ideia burra.”", "Responder “Você nem estuda.”"], certo: 0 },
-          { p: "Alguém diz um número sem dizer de onde tirou. O melhor:", opcoes: ["Perguntar: “Qual é a fonte?”", "Mandar calar a boca", "Sair do grupo"], certo: 0 },
-          { p: "Duas pessoas falam ao mesmo tempo. O combinado é:", opcoes: ["Esperar a vez", "Falar mais alto", "Escrever em maiúsculas"], certo: 0 }],
+          { p: "Colega: “Acho que o celular devia ser liberado na aula.” A melhor resposta:", opcoes: ["“Discordo, porque distrai a turma.”", "“Que ideia burra, hein?”", "“Você nem estuda para falar.”"], certo: 0, why: "Critica a ideia, com um motivo." },
+          { p: "Alguém diz um número sem dizer de onde tirou. O melhor:", opcoes: ["Perguntar: “Qual é a fonte?”", "Responder: “É mentira sua!”", "Sair do grupo sem falar nada"], certo: 0, why: "A fonte mostra se dá para confiar." },
+          { p: "Duas pessoas falam ao mesmo tempo. O combinado é:", opcoes: ["Esperar a vez", "Falar mais alto", "Escrever em maiúsculas"], certo: 0, why: "Um fala de cada vez." }],
         explicacao: "Discordar com motivo, pedir a fonte e esperar a vez." }
     ],
     turbo: [
@@ -432,7 +432,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "Ideia, não pessoa." },
-      { v: false, corrigir: { trecho: "é um bom argumento", opcoes: ["é um bom argumento", "é um ataque pessoal"], certo: "é um ataque pessoal" }, why: "Ofende a pessoa." },
+      { v: false, corrigir: { trecho: "é um bom argumento", opcoes: ["é um bom argumento", "é um ataque pessoal", "é uma boa fonte"], certo: "é um ataque pessoal" }, why: "Ofende a pessoa." },
       { v: true, why: "É a definição." },
       { v: true, why: "Aceitar discordar." },
       { v: true, why: "É a definição." }
@@ -451,22 +451,22 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
       { tipo: "relembre", de: "m4" },
       { tipo: "sinais", de: "m4", titulo: "M4 · Sinais de golpe", enunciado: "<p>Marque os sinais de golpe.</p>", opcoes: [{ t: "Pressa", certo: true }, { t: "Pede o código do SMS", certo: true }, { t: "Aviso da reunião de pais", certo: false }], explicacao: "Pressa e pedido de código." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · Empatia", perguntas: [{ p: "Tudo em maiúsculas parece que você está:", opcoes: ["Gritando", "Elogiando"], certo: 0 }], explicacao: "Gritando." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · Empatia", perguntas: [{ p: "Tudo em maiúsculas parece que você está:", opcoes: ["Gritando", "Elogiando"], certo: 0, why: "Na internet, letra grande é grito." }], explicacao: "Gritando." },
       { tipo: "relembre", de: "m6" },
       { tipo: "ligar", de: "m6", titulo: "M6 · Papéis", enunciado: "<p>Ligue cada papel ao que ele pode fazer.</p>", pares: [{ a: "Alvo", b: "Guardar prints e contar para um adulto" }, { a: "Espectador", b: "Não repassar e apoiar o colega" }], explicacao: "Alvo pede ajuda; espectador não repassa." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Wi-Fi público", perguntas: [{ p: "Para entrar no banco, use:", opcoes: ["Os dados móveis", "A rede aberta da praça"], certo: 0 }], explicacao: "Dados móveis." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Wi-Fi público", perguntas: [{ p: "Para entrar no banco, use:", opcoes: ["Os dados móveis", "A rede aberta da praça"], certo: 0, why: "A internet do celular não é dividida com estranhos." }], explicacao: "Dados móveis." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Debate", perguntas: [{ p: "No debate, a gente critica:", opcoes: ["A ideia", "A pessoa"], certo: 0 }], explicacao: "A ideia." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Debate", perguntas: [{ p: "No debate, a gente critica:", opcoes: ["A ideia", "A pessoa"], certo: 0, why: "A pessoa, não: isso é ataque pessoal." }], explicacao: "A ideia." }
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Simulado: protege ou arrisca?",
         enunciado: "<p>Para cada atitude, decida.</p>",
         app: "🛡️ Rede segura", botoes: [{ id: "P", rot: "✅ Protege" }, { id: "R", rot: "🚩 Arrisca" }],
         itens: [{ de: "", t: "Conferir o nome do site antes de digitar a senha", c: "P" }, { de: "", t: "Passar o código do SMS para um “amigo”", c: "R" }, { de: "", t: "Ativar a verificação em duas etapas", c: "P" },
-          { de: "", t: "Repassar a montagem que zomba do colega", c: "R" }, { de: "", t: "Usar os dados móveis para entrar no banco", c: "P" }],
+          { de: "", t: "Repassar a montagem que zomba do colega", c: "R" }, { de: "", t: "Contar a um adulto que caiu num golpe", c: "P" }],
         okMsg: "Você está pronto para a prova! 🛡️",
-        explicacao: "Conferir o site, duas etapas e dados móveis protegem; passar o código e repassar a montagem arriscam." }
+        explicacao: "Conferir o site, usar duas etapas e contar a um adulto protegem; passar o código e repassar a montagem arriscam." }
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do bimestre",
@@ -486,14 +486,14 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Protocolos", [{ p: "As regras combinadas para os aparelhos conversarem se chamam:", opcoes: ["Protocolo", "Cabo", "Senha"], certo: 0 }, { p: "Na conversa do HTTP, quem responde mandando a página é o:", opcoes: ["Servidor", "Fone", "Mouse"], certo: 0 }]), pega("m1"),
-    Q("m2", "HTTPS", [{ p: "No http, os dados viajam como:", opcoes: ["Um cartão-postal, abertos", "Uma carta lacrada", "Um cofre"], certo: 0 }, { p: "Além do cadeado, antes de digitar a senha, confira:", opcoes: ["O nome do site, letra por letra", "A cor do site", "O tamanho da letra"], certo: 0 }]), pega("m2"),
-    Q("m3", "Senhas", [{ p: "Qual é a senha mais forte?", opcoes: ["Lago#Sol55Peixe", "123456", "julia2014"], certo: 0 }, { p: "O código do celular, na verificação em duas etapas, é algo que você:", opcoes: ["Tem", "É", "Sabe"], certo: 0 }]), pega("m3"),
-    Q("m4", "Golpes", [{ p: "O golpe da mensagem ou do site falso se chama:", opcoes: ["Phishing", "Protocolo", "Bluetooth"], certo: 0 }, { p: "Caiu num golpe? A primeira coisa é:", opcoes: ["Parar de responder", "Mandar mais dinheiro", "Repassar a mensagem"], certo: 0 }]), pega("m4"),
-    Q("m5", "Empatia", [{ p: "Se colocar no lugar do outro é:", opcoes: ["Empatia", "Phishing", "Debate"], certo: 0 }, { p: "Antes de postar, pergunte se é verdade, se é gentil e se é:", opcoes: ["Necessário", "Engraçado", "Rápido"], certo: 0 }]), pega("m5"),
-    Q("m6", "Cyberbullying", [{ p: "Cyberbullying é humilhar alguém pela internet:", opcoes: ["De propósito e várias vezes", "Uma vez, sem querer", "Só com elogios"], certo: 0 }, { p: "O espectador ajuda quando:", opcoes: ["Não repassa e apoia o colega", "Curte a montagem", "Ri junto"], certo: 0 }]), pega("m6"),
-    Q("m7", "Wi-Fi público", [{ p: "Rede com nome parecido, criada por golpista, é a:", opcoes: ["Rede falsa", "Rede da escola", "Dados móveis"], certo: 0 }, { p: "Para não entrar sozinho de novo numa rede, o celular deve:", opcoes: ["Esquecer a rede", "Ficar ligado", "Trocar de capa"], certo: 0 }]), pega("m7"),
-    Q("m8", "Debate", [{ p: "O motivo que explica a sua opinião é o:", opcoes: ["Argumento", "Ataque pessoal", "Print"], certo: 0 }, { p: "“Você não sabe nada” é um:", opcoes: ["Ataque pessoal", "Argumento", "Protocolo"], certo: 0 }]), pega("m8")
+    Q("m1", "Protocolos", [{ p: "As regras combinadas para os aparelhos conversarem se chamam:", opcoes: ["Protocolo", "Cabo", "Senha"], certo: 0, why: "Com as mesmas regras, marcas diferentes se entendem." }, { p: "Na conversa do HTTP, quem responde mandando a página é o:", opcoes: ["Servidor", "Fone", "Mouse"], certo: 0, why: "O navegador pede; o servidor responde." }]), pega("m1"),
+    Q("m2", "HTTPS", [{ p: "No http, os dados viajam como:", opcoes: ["Um cartão-postal", "Uma carta lacrada", "Um cofre fechado"], certo: 0, why: "Sem o S, quem pegar no caminho lê." }, { p: "Além do cadeado, antes de digitar a senha, confira:", opcoes: ["O nome do site", "A cor do site", "O tamanho da letra"], certo: 0, why: "Uma letra trocada já é outro site." }]), pega("m2"),
+    Q("m3", "Senhas", [{ p: "Qual é a senha mais forte?", opcoes: ["Lago#Sol55Peixe", "123456", "julia2014"], certo: 0, why: "Comprida, misturada e sem nada pessoal." }, { p: "O código do celular, na verificação em duas etapas, é algo que você:", opcoes: ["Tem", "É", "Sabe"], certo: 0, why: "Ele chega ao aparelho que está com você." }]), pega("m3"),
+    Q("m4", "Golpes", [{ p: "O golpe da mensagem ou do site falso se chama:", opcoes: ["Phishing", "Protocolo", "Bluetooth"], certo: 0, why: "Lembra pescaria: usa uma isca." }, { p: "Caiu num golpe? A primeira coisa é:", opcoes: ["Parar de responder", "Mandar mais dinheiro", "Repassar a mensagem"], certo: 0, why: "Depois: print, adulto, senha nova." }]), pega("m4"),
+    Q("m5", "Empatia", [{ p: "Se colocar no lugar do outro é:", opcoes: ["Empatia", "Phishing", "Debate"], certo: 0, why: "É imaginar o que ele sente." }, { p: "Antes de postar, pergunte se é verdade, se é gentil e se é:", opcoes: ["Necessário", "Engraçado", "Rápido"], certo: 0, why: "São as três perguntas." }]), pega("m5"),
+    Q("m6", "Cyberbullying", [{ p: "Cyberbullying é humilhar alguém pela internet:", opcoes: ["De propósito e várias vezes", "Uma vez só, sem querer", "Só com elogios falsos"], certo: 0, why: "Sem querer, uma vez só, não é cyberbullying." }, { p: "O espectador ajuda quando:", opcoes: ["Não repassa e apoia", "Curte a montagem", "Ri junto no grupo"], certo: 0, why: "Sem plateia, a ofensa perde a força." }]), pega("m6"),
+    Q("m7", "Wi-Fi público", [{ p: "Rede com nome parecido, criada por golpista, é a:", opcoes: ["Rede falsa", "Rede da escola", "Dados móveis"], certo: 0, why: "O nome quase igual é a armadilha." }, { p: "Para não entrar sozinho de novo numa rede, o celular deve:", opcoes: ["Esquecer a rede", "Ficar ligado", "Trocar de capa"], certo: 0, why: "Esquecida, ela sai da lista do celular." }]), pega("m7"),
+    Q("m8", "Debate", [{ p: "O motivo que explica a sua opinião é o:", opcoes: ["Argumento", "Ataque pessoal", "Print"], certo: 0, why: "Discordo, porque… O “porque” traz o argumento." }, { p: "“Você não sabe nada” é um:", opcoes: ["Ataque pessoal", "Argumento", "Protocolo"], certo: 0, why: "Fala da pessoa, e não da ideia." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -517,20 +517,20 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
   /* ---------- M1 · protocolos ---------- */
   A.m1.gancho = { html: "<p>🎧 O fone sem fio do Rafa é de uma marca e funciona direitinho no celular da mãe dele, que é de outra marca.</p><p>🤔 Como aparelhos de marcas diferentes conseguem “conversar”? Quem combinou as regras?</p>" };
   A.m1.lembra = [perg("🔍 O que você já sabe?", "Começou o 3º bimestre! Responda o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
-    ["O <b>Wi-Fi</b> serve para…", ["Ligar os aparelhos à rede sem fio", "Imprimir", "Carregar a bateria"], "Wi-Fi liga os aparelhos à <b>rede sem fio</b>."],
+    ["O <b>Wi-Fi</b> serve para…", ["Ligar à rede sem fio", "Imprimir um trabalho", "Carregar a bateria"], "Wi-Fi liga os aparelhos à <b>rede sem fio</b>."],
     ["O programa que usamos para abrir sites é o…", ["Navegador", "Servidor", "Bluetooth"], "É o <b>navegador</b>."],
     ["O fone sem fio conversa com o celular pelo…", ["Bluetooth", "Cabo de rede", "HTTP"], "Pelo <b>Bluetooth</b>, para aparelhos pertinho um do outro."])];
   A.m1.aplicar = [
     msg("🛠️ Na vida real: qual protocolo está trabalhando?", "🌐 Protocolos", [["H", "🌐 HTTP"], ["S", "🔒 HTTPS"], ["I", "🏠 IP"], ["W", "📶 Wi-Fi"], ["B", "🎧 Bluetooth"]],
       "Em cada situação, qual protocolo está trabalhando?",
-      [["O fone sem fio toca a música do celular", "B", "Aparelhos pertinho: Bluetooth."], ["O celular entra na rede sem fio da escola", "W", "Rede sem fio: Wi-Fi."],
-        ["O navegador pede a página de um site antigo, sem o S no endereço, e recebe a página", "H", "Pedir e receber páginas: HTTP."], ["Você entra no portal e os dados viajam cifrados (embaralhados)", "S", "Dados cifrados: HTTPS."],
+      [["O teclado sem fio escreve no tablet ao lado", "B", "Aparelhos pertinho: Bluetooth."], ["A TV da sala entra na internet sem cabo", "W", "Rede sem fio: Wi-Fi."],
+        ["O navegador pede a página de receitas em http:// e a recebe", "H", "Pedir e receber páginas, sem o S: HTTP."], ["Você entra no e-mail, e ninguém consegue ler a senha no caminho", "S", "Dados cifrados: HTTPS."],
         ["Os dados chegam ao aparelho certo pelo endereço dele", "I", "Endereço de cada aparelho: IP."]],
       "Mandou bem! 🌐", "Cada protocolo é um conjunto de regras combinadas para os aparelhos conversarem."),
     VIDA(
-      ["As regras combinadas para os aparelhos conversarem se chamam…", ["Protocolo", "Bateria", "Link"], "São o <b>protocolo</b>."],
-      ["Você clicou num link e apareceu “erro 404”. O que quer dizer?", ["Página não encontrada", "Bluetooth desligado", "Internet rápida"], "O servidor respondeu: a página <b>não existe</b>."],
-      ["Um celular de uma marca conversa com um computador de outra marca porque…", ["Os dois seguem o mesmo protocolo", "São da mesma cor", "Têm a mesma bateria"], "Seguem o <b>mesmo protocolo</b>."])
+      ["No rádio, um fala, diz <b>“câmbio”</b> e só então o outro responde. Isso parece…", ["Um protocolo", "Um erro 404", "Um cabo de rede"], "É uma <b>regra combinada</b> para conversar, como nos aparelhos."],
+      ["Você digitou <b>/misao</b> em vez de <b>/missao</b> no endereço da página. O que o servidor responde?", ["Erro 404", "Uma página parecida", "A senha está errada"], "A página <b>/misao</b> não existe: <b>404</b>, página não encontrada."],
+      ["O fone da Bia é de uma marca, e o celular, de <b>outra</b>. O fone sem fio toca do mesmo jeito. Por quê?", ["Os dois usam Bluetooth", "Os dois têm a mesma cor", "O fone copia a música"], "Os dois seguem o <b>mesmo protocolo</b>, o Bluetooth."])
   ];
   mais("m1", "desafio",
     rota("🌐 A conversa do navegador com o site", "Clique nos passos da conversa (HTTP) <b>na ordem</b>.",
@@ -544,14 +544,14 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
   /* ---------- M2 · HTTP, HTTPS e o cadeado ---------- */
   A.m2.gancho = { html: "<p>🔒 A Lara ia digitar a senha do jogo e reparou que o endereço começava com <b>http://</b>, sem o S e sem o cadeado.</p><p>🤔 Faz diferença? O que pode acontecer com a senha dela no caminho?</p>" };
   A.m2.aplicar = [
-    msg("🛠️ Na vida real: digitar a senha aqui?", "🌐 Navegador", [["S", "✅ Pode digitar"], ["N", "🚫 Não digite"]],
-      "O site do jogo é <b>www.jogoverde.com.br</b>. Confira o https, o cadeado e o nome, letra por letra.",
-      [["🔒 https://www.jogoverde.com.br/entrar", "S", "Tem https, cadeado e o nome certo."], ["http://www.jogoverde.com.br/entrar", "N", "Sem https: a senha viaja aberta, como cartão-postal."],
-        ["🔒 https://www.jogov3rde.com.br/entrar", "N", "Tem cadeado, mas o nome trocou uma letra: site falso."], ["Link de mensagem: “entre aqui para ganhar moedas”", "N", "Prefira digitar o endereço você mesmo."]],
-      "Senha protegida! 🔒", "Confira o https e o cadeado, leia o nome do site letra por letra e prefira digitar o endereço você mesmo."),
+    msg("🛠️ Na vida real: comprar o livro aqui?", "🌐 Navegador", [["S", "✅ Pode comprar"], ["N", "🚫 Não compre"]],
+      "Você e a sua família vão comprar um livro. O site da loja é <b>livrariaazul.exemplo</b>. Em quais páginas dá para pôr os dados?",
+      [["🔒 https://livrariaazul.exemplo/carrinho", "S", "Tem https, cadeado e o nome certo."], ["http://livrariaazul.exemplo/pagar", "N", "Sem https: os dados viajam abertos, como cartão-postal."],
+        ["🔒 https://livrariaazu1.exemplo/carrinho", "N", "Tem cadeado, mas trocaram a letra l pelo número 1: site falso."], ["Link de mensagem: “livro por 1 real, pague aqui”", "N", "Prefira digitar o endereço da loja você mesmo."]],
+      "Compra protegida! 🔒", "Confira o https e o cadeado, leia o nome do site letra por letra e prefira digitar o endereço você mesmo."),
     VIDA(
-      ["O http:// sem o S é como…", ["Um cartão-postal: quem pegar no caminho lê", "Uma carta lacrada", "Um cofre"], "Os dados viajam abertos, como um <b>cartão-postal</b>."],
-      ["Um site com cadeado 🔒 é sempre honesto?", ["Não: um site falso também pode ter cadeado", "Sim, sempre", "Só se for de jogo"], "O cadeado mostra que a conversa é cifrada, mas <b>não prova</b> que o site é honesto."],
+      ["O http:// sem o S é como…", ["Um cartão-postal", "Uma carta lacrada", "Um cofre fechado"], "Os dados viajam abertos, como um <b>cartão-postal</b>."],
+      ["Uma loja tem 🔒, mas se chama <b>lojaverd3.exemplo</b>, com 3 no lugar do E. Você compra?", ["Não: o nome está trocado", "Sim: tem cadeado", "Sim, se o preço for bom"], "O cadeado cuida do caminho. O <b>nome trocado</b> mostra que o site é falso."],
       ["Recebeu um link com o nome de um site conhecido. O mais seguro é…", ["Digitar o endereço você mesmo", "Clicar rápido", "Mandar para os amigos"], "Prefira <b>digitar o endereço</b> você mesmo."])
   ];
   mais("m2", "desafio",
@@ -575,17 +575,17 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         ["O PIN do celular", "S", "Você sabe de cabeça."], ["O seu rosto para desbloquear", "E", "Algo que você é."]],
       "Mandou bem! 🔐", "Com duas provas de tipos diferentes, mesmo quem descobrir a senha não entra."),
     VIDA(
-      ["Alguém pediu o código que chegou ao seu celular. Isso é…", ["Golpe: o código é só seu", "Normal entre amigos", "Um sorteio de verdade"], "Regra de ouro: o código é só seu. Se alguém pedir, <b>é golpe</b>."],
-      ["Uma senha forte tem…", ["12 caracteres ou mais, misturando maiúsculas, minúsculas, números e símbolos", "Só o seu nome", "Só números"], "Comprida e <b>misturada</b>, sem nada pessoal."],
-      ["Usar a mesma senha em todos os sites é…", ["Fraco: o certo é uma diferente para cada conta importante", "O mais seguro", "Obrigatório"], "Use <b>uma senha diferente</b> para cada conta importante."])
+      ["Chegou um código no seu celular, e <b>você não pediu nada</b>. O que pode ser?", ["Alguém tentou entrar na conta", "Um presente da operadora", "O celular se atualizando"], "Alguém já tem a sua senha, e a 2ª etapa <b>segurou</b> o ladrão. Troque a senha e não passe o código."],
+      ["Uma senha forte tem…", ["12 caracteres ou mais", "Só o seu nome", "Só 4 números"], "Comprida e <b>misturada</b>, sem nada pessoal."],
+      ["Usar a mesma senha em todos os sites é…", ["Perigoso", "O mais seguro", "Obrigatório"], "Use <b>uma senha diferente</b> para cada conta importante."])
   ];
   mais("m3", "desafio",
     sin("💪 Marque as senhas fortes (inventadas)", "São senhas <b>inventadas</b>, só para treinar. Marque só as fortes.",
-      ["Pipa!Verde8Voa", "Lago#Sol55Peixe", "Bola?Azul29Gol"],
-      [["123456", "Curta e só números."], ["bia2014", "Tem nome e data."], ["senha", "Curta e fácil demais."]],
+      ["Rede!Milho7Nuvem", "Mesa#Trem48Doce", "Bola?Azul29Gol"],
+      [["777777", "Curta e só números."], ["bia2014", "Tem nome e data."], ["futebol", "Só letras e fácil demais."]],
       "Forte: comprida, misturada e sem nada pessoal."));
   /* 🔎 conferida à mão (10/12/2026): Bola?Azul29Gol é aplicação da regra da tabela "Senha fraca × Senha forte" */
-  A.m3.desafio[A.m3.desafio.length - 1].autonomia = { ok: ["Pipa!Verde8Voa", "Lago#Sol55Peixe", "Bola?Azul29Gol"], onde: "💡 Para começar: tabela Senha fraca × Senha forte e a dica da frase-senha" };
+  A.m3.desafio[A.m3.desafio.length - 1].autonomia = { ok: ["Rede!Milho7Nuvem", "Mesa#Trem48Doce", "Bola?Azul29Gol"], onde: "💡 Para começar: tabela Senha fraca × Senha forte e a dica da frase-senha" };
   mais("m3", "turbo",
     msg("🚨 Pedido de código: o que fazer?", "📱 Mensagens", [["F", "✅ Faça"], ["N", "🚫 Não faça"]],
       "Chegou um código por SMS e alguém está pedindo. Para cada atitude, faça ou não faça?",
@@ -598,15 +598,15 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
   A.m4.aplicar = [
     msg("🛠️ Na vida real: golpe ou não?", "💬 Mensagens", [["G", "⚠️ É golpe"], ["O", "✅ Parece confiável"]],
       "Procure os sinais: pressa, prêmio fácil, pedido de senha, código ou dinheiro, erros de português, endereço estranho.",
-      [["Ganhe moedas grátis do jogo: entre com a sua senha neste site", "G", "Moedas grátis pedindo senha: isca.", "Chat do jogo"],
-        ["Oi, troquei de número. Me manda um Pix?", "G", "Falso parente pedindo dinheiro.", "Número desconhecido"],
+      [["Seu jogo vai ser apagado! Confirme a senha aqui", "G", "Assusta, dá pressa e pede a senha.", "Chat do jogo"],
+        ["Tia, o meu celular quebrou. Paga este boleto para mim hoje?", "G", "Falso parente, com pressa e pedindo dinheiro.", "Número desconhecido"],
         ["Promossão! Celular por 1 real, só hoje!", "G", "Prêmio fácil, pressa e erro de português.", "Loja estranha"],
-        ["A reunião de pais é sexta, às 19h", "O", "Não pede nada.", "Escola"]],
+        ["Amanhã tem jogo da turma na quadra", "O", "Não pede nada.", "Professora de Educação Física"]],
       "Nenhuma isca te pegou! 🎣", "Phishing usa iscas: mensagens e sites falsos. Os sinais denunciam o golpe."),
     VIDA(
       ["Caí num golpe. Qual é o primeiro passo?", ["Parar de responder", "Mandar mais dinheiro", "Apagar o celular"], "Pare de responder e tire print, conte a um adulto, troque a senha, ative as duas etapas e avise os contatos."],
-      ["Por que o golpe se chama <b>phishing</b>?", ["Parece fishing, pescaria: usa uma isca", "É o nome de um jogo", "É o nome do golpista"], "Parecido com <b>fishing</b>, pescaria: a mensagem falsa é a isca."],
-      ["“Promossão” escrito assim é…", ["Um sinal de golpe (erro de português)", "Normal em promoções", "Um código"], "Erros de português são <b>sinal de golpe</b>."])
+      ["Por que o golpe se chama <b>phishing</b>?", ["Parece “pescaria” em inglês", "É o nome de um jogo antigo", "É o nome do golpista"], "Parecido com <b>fishing</b>, pescaria: a mensagem falsa é a isca."],
+      ["“Promossão” escrito assim é…", ["Um sinal de golpe", "Normal em promoções", "Um código de desconto"], "Erros de português são <b>sinal de golpe</b>."])
   ];
   mais("m4", "desafio",
     rota("🆘 Caí num golpe: e agora?", "Coloque <b>na ordem</b> o que fazer.",
@@ -628,7 +628,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
       "Grupo em paz! 🤝", "Na mensagem escrita, não dá para ver o rosto nem ouvir o tom: os combinados evitam mal-entendidos."),
     VIDA(
       ["Escrever TUDO EM MAIÚSCULAS na internet parece…", ["Que você está gritando", "Que você está feliz", "Que você está com pressa"], "Parece <b>grito</b>."],
-      ["Quais são as 3 perguntas antes de postar?", ["É verdade? É gentil? É necessário?", "É engraçado? É rápido? É grande?", "Tem foto? Tem emoji? Tem link?"], "<b>Verdade, gentileza e necessidade.</b>"],
+      ["Alguém escreveu: “A prova foi cancelada!”, mas <b>ninguém confirmou</b>. Que pergunta faltou fazer?", ["É verdade?", "É curto?", "Tem emoji?"], "Sem confirmar, pode ser <b>boato</b>. Se a resposta não for “sim”, não poste."],
       ["Machucou alguém sem querer numa mensagem. O que fazer?", ["Pedir desculpas e apagar a mensagem", "Fingir que nada aconteceu", "Mandar outra pior"], "<b>Pedir desculpas e apagar</b>."])
   ];
   mais("m5", "desafio",
@@ -645,14 +645,14 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
   /* ---------- M6 · cyberbullying ---------- */
   A.m6.gancho = { html: "<p>🖼️ No grupo da turma, alguém postou uma montagem com a foto de uma colega para zombar. Várias pessoas riram e repassaram. A colega não quis mais ir à escola.</p><p>🤔 Isso é “só brincadeira”? O que cada pessoa do grupo poderia ter feito?</p>" };
   A.m6.aplicar = [
-    msg("🛠️ Na vida real: você é o espectador", "👀 Você viu a montagem", [["A", "✅ Ajuda"], ["P", "❌ Piora"]],
-      "Você viu a montagem da colega no grupo. Cada atitude ajuda ou piora?",
-      [["Curtir e repassar a montagem", "P", "Espalha a humilhação."], ["Não curtir nem repassar", "A", "Não alimenta o cyberbullying."],
-        ["Mandar uma mensagem de apoio para a colega", "A", "Apoiar o colega."], ["Avisar um adulto de confiança", "A", "É o que o espectador pode fazer."], ["Rir no grupo para não ficar de fora", "P", "Também machuca."]],
-      "Você fez a diferença! 💪", "O espectador não curte nem repassa, apoia o colega e avisa um adulto."),
+    msg("🛠️ Na vida real: e se fosse com você?", "🎯 Você é o alvo", [["A", "✅ Ajuda"], ["P", "❌ Piora"]],
+      "Criaram um <b>perfil falso</b> para zombar de você. Cada atitude ajuda ou piora?",
+      [["Guardar prints do perfil", "A", "É a prova, mesmo se apagarem."], ["Xingar de volta nos comentários", "P", "A briga cresce, e você também ofende."],
+        ["Bloquear e denunciar o perfil", "A", "A plataforma pode tirar do ar."], ["Contar para um adulto de confiança", "A", "Você não precisa resolver sozinho."], ["Ficar calado, com vergonha", "P", "A culpa não é sua: conte a alguém."]],
+      "Você sabe se proteger! 💪", "O alvo guarda a prova, bloqueia, denuncia e conta a um adulto. A culpa nunca é dele."),
     VIDA(
-      ["O que o <b>alvo</b> deve fazer?", ["Não responder com ofensa, guardar prints, bloquear, denunciar e contar a um adulto", "Responder com mais ofensas", "Apagar a própria conta e não contar a ninguém"], "Guardar <b>prints</b>, bloquear, denunciar e contar a um adulto de confiança."],
-      ["Desde 2024, no Brasil, o cyberbullying é…", ["Crime (Lei nº 14.811/2024)", "Permitido", "Só falta de educação"], "É <b>crime</b> desde 2024 (Lei nº 14.811/2024)."],
+      ["O que o <b>alvo</b> deve fazer?", ["Guardar prints e contar a um adulto", "Responder com mais ofensas", "Apagar a conta e não contar a ninguém"], "Guardar <b>prints</b>, bloquear, denunciar e contar a um adulto de confiança."],
+      ["Zombam da Lia todo dia no grupo. Ela quer <b>apagar tudo</b> para esquecer. O que fazer antes?", ["Guardar os prints", "Responder com ofensas", "Trocar o nome do grupo"], "O <b>print é a prova</b>. Depois: bloquear, denunciar e contar a um adulto."],
       ["Uma discussão em que os dois discordam com respeito é cyberbullying?", ["Não", "Sim", "Depende do horário"], "Discordar com respeito <b>não</b> é cyberbullying."])
   ];
   mais("m6", "desafio",
@@ -675,9 +675,9 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
         ["Perguntar no guichê o nome certo da rede", "S", "Evita a rede falsa."], ["Usar os dados móveis para o que é importante", "S", "A conexão do celular não é compartilhada com estranhos."], ["Deixar o celular entrar sozinho em qualquer rede", "N", "Pode entrar numa rede falsa com o mesmo nome."]],
       "Viagem segura! 📶", "No Wi-Fi público: nada de senha importante, nome certo da rede, dados móveis para o importante e esquecer a rede depois."),
     VIDA(
-      ["Um golpista criou a rede “Wi-Fi Gratis Praca”. Isso é…", ["Uma rede falsa para espiar quem entrar", "A rede oficial da praça", "Um protocolo"], "É uma <b>rede falsa</b>, com nome parecido."],
+      ["Um golpista criou a rede “Wi-Fi Gratis Praca”. Isso é…", ["Uma rede falsa", "A rede oficial da praça", "Um protocolo novo"], "É uma <b>rede falsa</b>, com nome parecido."],
       ["Depois de usar o Wi-Fi da lanchonete, o melhor é…", ["Esquecer a rede", "Deixar ela salva para sempre", "Contar a senha para todos"], "<b>Esquecer a rede</b>: o celular não entra sozinho de novo."],
-      ["Você está no Wi-Fi aberto da praça e precisa pôr a senha num site sem cadeado. O que faz?", ["Espera e entra depois, numa rede de confiança", "Põe a senha bem rápido", "Põe a senha e apaga o histórico"], "Sem o cadeado, a senha <b>não vai cifrada</b>, e alguém na mesma rede pode tentar ver."])
+      ["Você está no Wi-Fi aberto da praça e precisa pôr a senha num site sem cadeado. O que faz?", ["Não põe a senha nesse site", "Põe a senha bem rápido", "Põe a senha e apaga o histórico"], "Sem o cadeado, a senha <b>viaja aberta</b>, como um cartão-postal, em qualquer rede."])
   ];
   mais("m7", "desafio",
     sin("⚠️ Os riscos do Wi-Fi público", "Marque só os <b>riscos</b> do Wi-Fi público.",
@@ -695,12 +695,12 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     msg("🛠️ Na vida real: argumento ou ataque pessoal?", "💬 Comentários", [["A", "✅ Argumento (ataca a ideia)"], ["P", "❌ Ataque pessoal"]],
       "Cada comentário critica a ideia ou ataca a pessoa?",
       [["Eu discordo, porque o jogo fica lento com tantos jogadores.", "A", "Dá um motivo sobre a ideia."], ["Você não sabe nada, seu burro.", "P", "Ataca a pessoa."],
-        ["Entendi o seu ponto, mas penso diferente, porque a quadra fica longe para muita gente.", "A", "Respeita, discorda e dá um motivo."], ["Ninguém liga para o que você fala.", "P", "Ataca a pessoa."], ["Acho melhor esperar, porque li no jornal da cidade que a praça vai reabrir.", "A", "Dá um motivo e a fonte da informação."]],
+        ["Penso diferente, porque nesse horário muita gente trabalha.", "A", "Discorda da ideia e dá um motivo."], ["Ninguém liga para o que você fala.", "P", "Ataca a pessoa."], ["Acho melhor esperar, porque li no jornal da cidade que a praça vai reabrir.", "A", "Dá um motivo e a fonte da informação."]],
       "Debate de respeito! 🤝", "Critique a ideia, não a pessoa. Dê um motivo e, se puder, a fonte."),
     VIDA(
       ["No debate, enquanto o outro fala, você…", ["Ouve até o fim", "Interrompe", "Grita mais alto"], "<b>Ouvir até o fim</b> e esperar a vez."],
-      ["No fim do debate, cada um continuou com a sua opinião. Isso é…", ["Normal: aceitar discordar", "Proibido", "Briga"], "<b>Aceitar discordar</b>, e tudo bem."],
-      ["Para dar força ao seu argumento, você pode…", ["Dizer o motivo e de onde veio a informação (a fonte)", "Xingar o outro", "Escrever em maiúsculas"], "Dar o <b>motivo</b> e a <b>fonte</b>."])
+      ["A turma discutiu o passeio com respeito, votou, e a sua ideia <b>perdeu</b>. O que fazer?", ["Aceitar e participar", "Dizer que a votação não valeu", "Parar de falar com a turma"], "<b>Aceitar discordar</b>: dá para pensar diferente e continuar junto."],
+      ["Para dar força ao seu argumento, você pode…", ["Dizer o motivo e a fonte", "Xingar quem discorda", "Escrever em maiúsculas"], "Dar o <b>motivo</b> e a <b>fonte</b>."])
   ];
   mais("m8", "desafio",
     sin("🤝 As atitudes do bom debate", "Marque só as atitudes de um <b>debate respeitoso</b>.",
@@ -711,4 +711,98 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim", {
     mem("🧩 Jogo da memória do debate", [["Argumento", "Ataca a ideia, com um motivo"], ["Ataque pessoal", "Ataca a pessoa"], ["Fonte", "De onde veio a informação"],
       ["👂 Ouvir até o fim", "Esperar o outro terminar"], ["✋ Esperar a vez", "Um fala de cada vez"], ["🤝 Aceitar discordar", "Cada um pode manter a opinião"]],
       "Critique a ideia, não a pessoa."));
+})();
+
+/* ---------- ✨ Melhorias do 3º bimestre (27/12/2026, "Autorizo"): Desafio e Turbo com mais tarefas (a aula tem 35 min de missão), ⭐ Bônus
+   em toda missão, Turbo que junta missões passadas, Revisão com formatos variados e enunciado em toda tarefa. O Básico não cresceu. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-7ano-2027-3bim"]; if (!A) return;
+  const poe = (m, nivel, i, ...novas) => A[m][nivel].splice(i, 0, ...novas);                                 // entra na posição i
+  const tira = (m, nivel, i) => A[m][nivel].splice(i, 1)[0];
+  const bonus = (m, b) => { b.titulo = "⭐ Bônus: " + b.titulo.replace(/^\S+\s(?=[A-ZÁÉÍÓÚ])/u, x => /[a-zà-ú]/i.test(x) ? x : ""); b.titulo = b.titulo.replace(/: (.)/u, (x, c) => ": " + c.toUpperCase()); delete b.maisTempo; A[m].bonus = [b]; };
+  const M = (titulo, app, botoes, texto, itens, explicacao) => ({ tipo: "mensagens", titulo, app, enunciado: "<p>" + texto + "</p>", botoes: botoes.map(([id, rot]) => ({ id, rot })), itens: itens.map(([t, c, why]) => ({ de: "", t, c, why })), explicacao });
+  const C = (titulo, texto, cats, itens, explicacao) => ({ tipo: "classificar", titulo, enunciado: "<p>" + texto + "</p>", categorias: cats.map(([id, rot, ic, desc]) => ({ id, rot, ic, desc })), itens: itens.map(([t, ic, c]) => ({ t, ic, c })), explicacao });
+  const L = (titulo, texto, pares, explicacao) => ({ tipo: "ligar", titulo, enunciado: "<p>" + texto + "</p>", pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const O = (titulo, texto, itens, dica, explicacao) => ({ tipo: "ordenar", titulo, enunciado: "<p>" + texto + "</p>", itens, dicas: [dica], explicacao });
+  const S = (titulo, texto, ops, dica, explicacao) => ({ tipo: "sinais", titulo, enunciado: "<p>" + texto + "</p>", opcoes: ops.map(([t, x]) => x === true ? { t, certo: true } : { t, certo: false, why: x }), dicas: [dica], explicacao });
+  const T = (titulo, texto, colunas, linhas, dica, explicacao) => ({ tipo: "tabela", titulo, enunciado: "<p>" + texto + "</p>", colunas, linhas: linhas.map(([t, op, r]) => [t, op ? { op, r } : { r }]), dicas: [dica], explicacao });
+  const ME = (titulo, pares, explicacao) => ({ tipo: "memoria", titulo, porRodada: 3, pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const de = (m, x) => Object.assign(x, { de: m });
+
+  /* M1 · protocolos */
+  bonus("m1", tira("m1", "turbo", 1)); tira("m1", "turbo", 0); tira("m1", "desafio", 1);   // a 1ª memória e a conversa do HTTP repetiam o Básico e a Mão na massa
+  A.m1.desafio.push(T("Quem faz: navegador ou servidor?", "Na conversa do HTTP, cada um tem o seu trabalho.", ["Tarefa", "Quem faz"], [["Pede a página", ["navegador", "servidor"], "navegador"], ["Guarda o site", ["navegador", "servidor"], "servidor"], ["Manda a página ou o erro 404", ["navegador", "servidor"], "servidor"], ["Mostra a página na tela", ["navegador", "servidor"], "navegador"]], "Um está no seu computador; o outro está longe, guardando o site.", "O navegador pede e mostra. O servidor guarda e responde."),
+  M("🩺 Por que a página não abriu?", "🆘 Pedidos de ajuda", [["4", "🔎 A página não existe (404)"], ["W", "📶 Falta a rede"]], "Leia o sintoma e descubra a causa.", [["Apareceu “página não encontrada”.", "4", "O servidor respondeu, mas não tem essa página."], ["O roteador está desligado da tomada.", "W", "Sem roteador, não há rede sem fio."], ["O link leva a uma página que foi apagada.", "4", "O site existe; a página, não."], ["Nenhum site abre, e o desenho do Wi-Fi sumiu.", "W", "O aparelho está sem rede."], ["O endereço do site está certo, mas errei o nome da página.", "4", "Página com nome errado não existe."]], "404 é uma resposta: a rede funciona! Sem rede, nem resposta chega."));
+  A.m1.turbo.push(O("A conversa que termina em 404", "Você clicou num link velho. O que acontece, na ordem?", ["Você clica no link", "O navegador pede a página ao servidor", "O servidor procura e não acha", "O servidor responde: erro 404", "O navegador mostra “página não encontrada”"], "Quem procura a página é o servidor.", "O protocolo funciona até quando dá errado: há um pedido e há uma resposta."),
+  S("Também é regra combinada?", "Protocolo é uma regra que <strong>todos seguem</strong> para se entender. Marque o que se parece com um protocolo.", [["Levantar a mão para falar na sala", true], ["Dizer “câmbio” no rádio para passar a vez", true], ["Parar quando o sinal fica vermelho", true], ["O time para o qual cada um torce", "É gosto de cada um: não há regra."], ["A cor da mochila", "Cada um escolhe a sua."]], "Pergunte: se alguém não seguir, vira confusão?", "Mão levantada, câmbio e sinal vermelho são combinados. Gosto pessoal não é."),
+  T("A rede da escola em grafo (com o 2º bimestre 🔁)", "Ligações: <strong>Celular – Roteador · Notebook – Roteador · Impressora – Roteador · Roteador – Servidor</strong>.", ["Pergunta", "Resposta"], [["Quantos vértices (aparelhos)?", ["4", "5", "6"], "5"], ["Quantas arestas (ligações)?", ["4", "5", "6"], "4"], ["Quem tem o maior grau?", ["Celular", "Roteador", "Servidor"], "Roteador"], ["Que protocolo liga o notebook sem cabo?", ["Wi-Fi", "HTTP", "Bluetooth"], "Wi-Fi"]], "Conte os nomes diferentes e depois os pares.", "5 aparelhos e 4 ligações. O roteador aparece nas quatro: grau 4. Sem ele, ninguém conversa."));
+
+  /* M2 · HTTPS */
+  bonus("m2", tira("m2", "turbo", 0)); tira("m2", "desafio", 1);   // a lista do que conferir já está no Básico
+  A.m2.desafio.push(C("O cadeado cuida ou eu confiro?", "O 🔒 faz uma parte. A outra é com você.", [["C", "O cadeado cuida", "🔒", "do caminho"], ["E", "Eu confiro", "👀", "o site"]], [["Ninguém lê os dados no caminho", "🛣️", "C"], ["O nome do site está certo", "🔤", "E"], ["A senha viaja embaralhada", "🔀", "C"], ["A loja é honesta", "🤝", "E"], ["Quem espia no caminho só vê bagunça", "🙈", "C"], ["Fui eu que digitei o endereço", "⌨️", "E"]], "O cadeado cuida da viagem dos dados. Se o site é o certo, quem descobre é você."),
+  T("🔤 Qual é o nome do site?", "O nome vai <strong>até a primeira barra /</strong>, depois do https://. O que vem depois é uma página dele.", ["Endereço", "O nome do site é"], [["https://portal.professorwell.com.br/missao", ["portal.professorwell.com.br", "missao"], "portal.professorwell.com.br"], ["https://www.jogoverde.com.br/entrar", ["entrar", "www.jogoverde.com.br"], "www.jogoverde.com.br"], ["https://jogoverde.com.br.premio.xyz/entrar", ["jogoverde.com.br", "jogoverde.com.br.premio.xyz"], "jogoverde.com.br.premio.xyz"]], "No último, siga lendo até achar a barra.", "No último, o nome vai até .xyz: é outro site, que só <strong>começa</strong> parecido. É golpe!"));
+  A.m2.turbo.push({ tipo: "cesar", titulo: "🔐 Embaralhe como o https (um jeito bem simples)", chaveInicial: 3, enunciado: "<p>O https cifra com contas difíceis. Aqui vai um jeito antigo e fácil: cada letra <strong>anda 3 casas</strong> no alfabeto (A vira D). Para ler, a letra <strong>volta 3 casas</strong>. Use a tira.</p>", tarefas: [{ tipo: "cifrar", claro: "GOL", cifrado: "JRO" }, { tipo: "decifrar", claro: "SENHA", cifrado: "VHQKD" }], dicas: ["G anda para H, I, J.", "Para decifrar, vá para trás: V, U, T, S."], explicacao: "GOL → JRO e VHQKD → SENHA. Quem espia no caminho só vê letras embaralhadas. O https usa um segredo muito mais forte." },
+  L("Correio, telefone e internet (com a Missão 1 🔁)", "Ligue cada palavra da rede à comparação.", [["http://", "Cartão-postal"], ["https://", "Carta lacrada"], ["Protocolo", "As regras do telefonema"], ["IP", "O endereço escrito no envelope"]], "IP entrega no lugar certo; HTTP leva a página; o S lacra a carta."));
+
+  /* M3 · senhas */
+  bonus("m3", ME("memória da conta segura", [["Frase-senha", "Palavras misturadas, longa e fácil de lembrar"], ["PIN", "Senha curta de números"], ["SMS", "Mensagem de texto do celular"], ["Duas etapas", "A senha e mais uma prova"], ["Caractere", "Cada letra, número, símbolo ou espaço"], ["Digital", "Uma prova que você é"]], "Senha forte mais uma segunda prova: a conta fica muito mais segura."));
+  A.m3.desafio.push(T("🩺 Conserte a senha", "Todas são inventadas. O que cada uma precisa?", ["Senha", "Conserto"], [["pipaverdevoa", ["ficar mais comprida", "ter maiúsculas, números e símbolos", "tirar nome e data"], "ter maiúsculas, números e símbolos"], ["Rio#7", ["ficar mais comprida", "ter maiúsculas, números e símbolos", "tirar nome e data"], "ficar mais comprida"], ["Julia#14Maio2014", ["ficar mais comprida", "ter maiúsculas, números e símbolos", "tirar nome e data"], "tirar nome e data"]], "Confira: 12 caracteres, mistura e nada pessoal.", "pipaverdevoa só tem letras minúsculas. Rio#7 é curta. Julia#14Maio2014 é longa, mas tem nome e aniversário."),
+  S("Duas etapas: o que é verdade?", "Marque só as frases <strong>verdadeiras</strong>.", [["Quem descobre só a senha não consegue entrar", true], ["A digital pode ser a segunda prova", true], ["O código do SMS é só meu", true], ["Com duas etapas, 123456 já serve", "A senha continua importante: são duas portas."], ["Posso mostrar o código para um amigo", "Nem para o melhor amigo: quem pede é golpista."]], "Duas portas fechadas são melhores que uma.", "Senha forte e segunda prova trabalham juntas."));
+  A.m3.turbo[0] = T("As duas provas são diferentes?", "Duas etapas protegem mais quando as provas são de <strong>tipos diferentes</strong>: algo que você sabe, tem ou é.", ["As duas provas", "São…"], [["Senha + código no celular", ["de tipos diferentes", "do mesmo tipo"], "de tipos diferentes"], ["Senha + PIN", ["de tipos diferentes", "do mesmo tipo"], "do mesmo tipo"], ["Rosto + digital", ["de tipos diferentes", "do mesmo tipo"], "do mesmo tipo"], ["PIN + digital", ["de tipos diferentes", "do mesmo tipo"], "de tipos diferentes"]], "Escreva ao lado de cada prova: sabe, tem ou é.", "Senha e PIN: você sabe os dois. Rosto e digital: você é os dois. Misturando os tipos, o ladrão precisa de duas coisas bem diferentes.");
+  A.m3.turbo.push(T("🔢 Quantos PINs existem?", "Só com números, cada posição tem 10 opções. <strong>Regra:</strong> multiplique 10 × 10 × …, uma vez para cada posição.", ["PIN de…", "Combinações"], [["1 número", null, "10"], ["2 números", null, "100"], ["3 números", null, "1000"], ["4 números", null, "10000"]], "Escreva o 1 e tantos zeros quantas forem as posições.", "10 · 100 · 1000 · 10000. Cada número a mais deixa 10 vezes mais difícil de adivinhar."),
+  O("Entrar na conta, do jeito seguro (com a Missão 2 🔁)", "A conta da Bia tem duas etapas. Coloque em ordem.", ["Digitar o endereço e conferir o nome do site", "Digitar a senha", "O site pede a segunda prova", "Olhar o código que chegou ao celular", "Digitar o código, sem mostrar a ninguém"], "Antes da senha, confira onde você está.", "Site certo → senha → segunda prova → código. Se o site fosse falso, pararia no primeiro passo."));
+
+  /* M4 · golpes */
+  bonus("m4", tira("m4", "turbo", 0)); tira("m4", "turbo", 0); tira("m4", "desafio", 1);   // os sinais e a ordem do que fazer já estão no Básico
+  A.m4.desafio.push(C("Que sinal é este?", "Cada pedaço de mensagem mostra um sinal de golpe. Separe.", [["P", "Pressa", "⏰", "tem de ser já"], ["S", "Pede segredo", "🔑", "senha ou código"], ["D", "Pede dinheiro", "💸", "Pix, frete, taxa"], ["E", "Erro ou endereço estranho", "✍️", "algo mal escrito"]], [["“Só até meia-noite!”", "🕛", "P"], ["“Me manda o código que chegou”", "📲", "S"], ["“Pague só o frete”", "📦", "D"], ["“Promossão imperdivel”", "📝", "E"], ["“Últimos 5 minutos!”", "⏳", "P"], ["www.banc0-oficial.xyz", "🌐", "E"]], "Um sinal já pede cuidado. Dois ou mais: é quase certo que é golpe."),
+  L("Como conferir a verdade?", "Ligue a mensagem ao jeito <strong>seguro</strong> de conferir.", [["“Oi, troquei de número. Me manda um Pix?”", "Ligar para o número antigo da pessoa"], ["“Sua conta será bloqueada. Clique aqui.”", "Digitar o endereço do site oficial e olhar a conta"], ["“Moedas grátis do seu jogo!”", "Procurar a promoção dentro do próprio jogo"], ["“Você ganhou! Pague o frete.”", "Lembrar: quem ganha prêmio não paga"]], "Confira sempre por um caminho seu, e nunca pelo link ou número da mensagem."));
+  A.m4.turbo = [T("🕵️ O detetive do e-mail", "Remetente: suporte@jog0verde.xyz. Texto: <strong>“Olá, jogador do Jogo Verde! Sua conta será apagada HOJE. Clique e digite a sua senha.”</strong> Analise cada parte.", ["Parte do e-mail", "O que mostra"], [["Remetente jog0verde.xyz", ["sinal de golpe", "não prova nada"], "sinal de golpe"], ["Conta apagada HOJE", ["sinal de golpe", "não prova nada"], "sinal de golpe"], ["Pede a sua senha", ["sinal de golpe", "não prova nada"], "sinal de golpe"], ["Sabe o nome do jogo", ["sinal de golpe", "não prova nada"], "não prova nada"]], "Olhe letra por letra o endereço de quem mandou.", "Zero no lugar do O, pressa e pedido de senha: três sinais. Saber o nome do jogo não prova nada: qualquer um pode escrever."),
+    O("Por dentro do golpe", "Entender o truque ajuda a escapar dele. Coloque em ordem o que o golpista faz e o que acontece.", ["O golpista cria um site falso, bem parecido", "Ele manda a isca para muita gente", "Alguém com pressa clica no link", "A pessoa digita a senha no site falso", "O golpista usa a senha para entrar na conta"], "Sem site falso, o link não leva a lugar nenhum.", "Site falso → isca → clique → senha → conta roubada. Parou para conferir? A corrente quebra no 3º passo."),
+    S("Por que ele quer o código? (com a Missão 3 🔁)", "O golpista insiste: “me passa o código que chegou por SMS”. Marque os motivos <strong>verdadeiros</strong>.", [["Para passar pela segunda etapa da minha conta", true], ["Porque ele já pode ter a minha senha", true], ["Para entrar como se fosse eu", true], ["Para ver se o meu celular funciona", "Desculpa de golpista."], ["Porque a empresa precisa confirmar", "Empresa séria nunca pede o código."]], "Lembre: o código é a segunda prova.", "Com a senha e o código, ele abre as duas portas. Por isso o código é só seu.")];
+
+  /* M5 · empatia */
+  bonus("m5", tira("m5", "desafio", 1));
+  A.m5.desafio.push(M("Que combinado faltou?", "💬 Grupo da turma", [["M", "🔠 Não gritar"], ["L", "🔁 Ler antes"], ["R", "⏸️ Esperar a raiva"], ["T", "🙂 Mostrar o tom"]], "Deu confusão no grupo. Qual combinado teria ajudado?", [["“CADÊ O MEU CADERNO???”", "M", "Tudo em maiúsculas parece grito."], ["Era brincadeira, mas o amigo achou que era sério.", "T", "Um emoji mostraria o tom."], ["Mandou o recado no grupo errado.", "L", "Ler e olhar o grupo antes de enviar."], ["Logo depois da briga, escreveu algo que machucou.", "R", "Com calma, a resposta seria outra."], ["O texto foi com uma palavra trocada, que virou ofensa.", "L", "Uma lida antes de enviar resolvia."]], "Quase toda confusão no grupo começa num combinado esquecido."),
+  T("✏️ Reescreva com empatia", "A ideia é a mesma; muda o jeito de dizer. Escolha a melhor versão.", ["Mensagem que machuca", "Versão com empatia"], [["“VOCÊ NÃO FEZ NADA!”", ["“Falta a sua parte. Precisa de ajuda?”", "“Preguiçoso como sempre, né?”"], "“Falta a sua parte. Precisa de ajuda?”"], ["“Que desenho feio.”", ["“Nem criança desenha assim.”", "“Gostei das cores! E se o sol for maior?”"], "“Gostei das cores! E se o sol for maior?”"], ["“Você é muito lento.”", ["“Sem pressa, a gente espera.”", "“Anda logo, tartaruga!”"], "“Sem pressa, a gente espera.”"]], "Qual das duas você gostaria de receber?", "Dá para pedir, sugerir e até criticar sem machucar."));
+  A.m5.turbo.push(C("Qual pergunta deu “não”?", "Pergunte nesta ordem: é verdade? É gentil? É necessário? Marque a <strong>primeira</strong> que deu “não”.", [["V", "Não é verdade", "❓", "ninguém confirmou"], ["G", "Não é gentil", "💔", "machuca"], ["N", "Não é necessário", "📢", "não ajuda ninguém"]], [["“Dizem que a prova foi cancelada”", "📄", "V"], ["“Você canta muito mal, kkk”", "🎤", "G"], ["40 figurinhas no grupo de avisos", "🖼️", "N"], ["“Que cabelo estranho o dele, kkk”", "💇", "G"], ["“Ouvi que a cantina vai fechar”, sem confirmar", "🏪", "V"], ["Repetir o recado que todos já leram", "🔁", "N"]], "Um “não” já basta: não poste."),
+  S("O colega caiu num golpe (com a Missão 4 🔁)", "Ele está com vergonha de contar. O que ajuda?", [["“Isso acontece com muita gente. Vamos resolver.”", true], ["Ajudar a guardar os prints", true], ["Ir com ele contar para um adulto", true], ["“Eu nunca cairia nessa!”", "Aumenta a vergonha, e ele para de contar."], ["Contar para a turma rir", "Machuca e espalha."]], "Coloque-se no lugar dele.", "Quem se sente acolhido conta logo, e aí dá tempo de trocar a senha. Empatia também protege."));
+
+  /* M6 · cyberbullying */
+  bonus("m6", tira("m6", "turbo", 1)); tira("m6", "desafio", 1);   // repetia a Mão na massa
+  A.m6.desafio.push(C("Quem é quem nesta história?", "Fizeram uma montagem com a foto de um aluno e espalharam um boato sobre ele. Descubra o papel de cada um.", [["L", "Alvo", "🎯", "quem sofre"], ["E", "Espectador", "👀", "quem vê"], ["U", "Autor", "✋", "quem pratica"]], [["Fez a montagem", "🖼️", "U"], ["É a pessoa da foto", "📷", "L"], ["Recebeu no grupo e viu", "📱", "E"], ["Inventou o boato", "🗣️", "U"], ["Leu o boato e avisou o professor", "🙋", "E"], ["O boato é sobre ele", "😟", "L"]], "Autor faz, alvo sofre, espectador vê. O espectador pode mudar a história: não repassar, apoiar e avisar."),
+  L("Cada atitude tem um motivo", "Ligue o que fazer ao <strong>porquê</strong>.", [["Guardar o print", "Ter a prova, mesmo se apagarem"], ["Bloquear", "A pessoa não consegue mais falar com você"], ["Denunciar", "A plataforma pode tirar do ar"], ["Contar para um adulto", "Ter ajuda para resolver"], ["Apoiar o colega", "Ele não se sente sozinho"]], "Cada atitude faz uma parte. Juntas, elas param o cyberbullying."));
+  A.m6.turbo.push(T("🔢 A força de não repassar", "Cada pessoa que repassa uma montagem manda para <strong>10 pessoas</strong>. <strong>Multiplique</strong> por 10.", ["Situação", "Pessoas que recebem"], [["1 pessoa repassa", null, "10"], ["10 pessoas repassam", null, "100"], ["Dessas 10, só 4 repassam", null, "40"], ["Ninguém repassa", null, "0"]], "Conte quantos repassam e multiplique por 10.", "1 × 10 = 10 · 10 × 10 = 100 · 4 × 10 = 40 · 0. Cada um que não repassa protege 10 pessoas de ver e o colega de sofrer mais."),
+  S("Mensagem de apoio de verdade (com a Missão 5 🔁)", "Você vai escrever para o colega que está sofrendo. Marque as mensagens que <strong>ajudam</strong>.", [["“Vi o que fizeram. A culpa não é sua.”", true], ["“Quer que eu vá com você falar com a coordenação?”", true], ["“Estou do seu lado.”", true], ["“Deixa pra lá, foi só brincadeira.”", "Diminui o que ele está sentindo."], ["“No seu lugar, eu xingava de volta.”", "Responder com ofensa piora a situação."]], "Empatia: o que você gostaria de ouvir?", "Apoiar é acreditar no colega, ficar perto e ajudar a buscar um adulto."));
+
+  /* M7 · Wi-Fi público */
+  bonus("m7", tira("m7", "turbo", 0));
+  A.m7.desafio.push(M("Qual rede é a certa?", "📶 O atendente disse: a rede é Lanche_Cliente", [["S", "✅ É a certa"], ["N", "🎭 Pode ser falsa"]], "Compare o nome letra por letra com o que o atendente falou.", [["Lanche_Cliente", "S", "Igualzinha."], ["Lanche_Clientes_Gratis", "N", "Tem letras e palavra a mais."], ["Lanche-Cliente", "N", "O traço está no meio (-), e o certo é embaixo (_)."], ["Lanche_C1iente", "N", "Número 1 no lugar da letra l."]], "Uma letra diferente já é outra rede. Na dúvida, pergunte de novo."),
+  T("O celular entra sozinho?", "A Mia usou o Wi-Fi da praça ontem. Hoje ela passa por lá com o celular no bolso.", ["Situação", "O celular…"], [["Ela não esqueceu a rede, e o Wi-Fi está ligado", ["entra sozinho", "não entra sozinho"], "entra sozinho"], ["Ela mandou o celular esquecer a rede", ["entra sozinho", "não entra sozinho"], "não entra sozinho"], ["O Wi-Fi do celular está desligado", ["entra sozinho", "não entra sozinho"], "não entra sozinho"], ["Não esqueceu, e um golpista criou uma rede com o mesmo nome", ["entra sozinho", "não entra sozinho"], "entra sozinho"]], "O celular só conhece o nome da rede.", "O celular entra pelo nome: por isso cai até na rede falsa. Esquecer a rede ou desligar o Wi-Fi evita."));
+  A.m7.turbo.push(S("Na rede aberta, o https ajuda? (com as Missões 2 e 4 🔁)", "Marque só o que é <strong>verdade</strong>.", [["Com https, quem espia vê dados embaralhados", true], ["Sem https, a senha viaja aberta", true], ["Mesmo com https, confiro o nome do site", true], ["Com https, qualquer rede falsa fica segura", "Numa rede falsa, podem levar você a um site falso."], ["Na rede aberta, todo site perde o cadeado", "O cadeado é do site, não da rede."]], "O https cuida do caminho; o nome do site, quem confere é você.", "O https ajuda muito, mas não resolve tudo: rede certa, site certo e nada de senha importante."),
+  T("📱 Conta dos dados móveis", "O pacote da Mia é de <strong>1.000 MB</strong> (MB mede quanto de internet ela gasta). Cada vídeo gasta <strong>100 MB</strong>. <strong>Multiplique</strong> ou <strong>divida</strong>.", ["Situação", "Resposta"], [["Viu 3 vídeos com os dados móveis. Quantos MB gastou?", null, "300"], ["Quantos MB sobraram?", null, "700"], ["Quantos vídeos cabem no pacote inteiro?", null, "10"], ["Viu 5 vídeos no Wi-Fi de casa. Quantos MB do pacote gastou?", null, "0"]], "No Wi-Fi, o pacote do celular não é usado.", "3 × 100 = 300 · 1.000 − 300 = 700 · 1.000 ÷ 100 = 10 · no Wi-Fi de casa, 0. Guarde os dados móveis para o que é importante."));
+
+  /* M8 · debate */
+  bonus("m8", tira("m8", "turbo", 0)); A.m8.turbo = [];   // a memória repetia o Básico
+  A.m8.desafio.push(C("Opinião ou informação com fonte?", "Opinião é o que cada um pensa. Informação com <strong>fonte</strong> dá para conferir.", [["O", "Opinião", "💭", "o que cada um pensa"], ["F", "Informação com fonte", "📚", "dá para conferir"]], [["“O recreio devia ser maior.”", "⏰", "O"], ["“Li no jornal da cidade que a praça reabre em maio.”", "📰", "F"], ["“Futebol é melhor que vôlei.”", "⚽", "O"], ["“O site da prefeitura mostra 3 linhas de ônibus.”", "🚌", "F"], ["“Azul é a cor mais bonita.”", "💙", "O"]], "As duas podem entrar no debate. A informação com fonte deixa o argumento mais forte."),
+  T("✏️ De ataque para argumento", "Troque o ataque por um argumento que diga a mesma discordância.", ["Ataque", "Argumento"], [["“Só um bobo gosta desse jogo.”", ["“Não gosto, porque as fases se repetem.”", "“Bobo é quem inventou.”"], "“Não gosto, porque as fases se repetem.”"], ["“Você sempre escolhe errado.”", ["“Cala a boca e me deixa escolher.”", "“Prefiro o outro lugar, porque tem sombra.”"], "“Prefiro o outro lugar, porque tem sombra.”"], ["“Que ideia ridícula!”", ["“Acho caro: cada um pagaria 20 reais.”", "“Ridícula é a sua cara.”"], "“Acho caro: cada um pagaria 20 reais.”"]], "O argumento quase sempre tem um “porque”.", "Fale da ideia e diga o motivo: a conversa continua."));
+  A.m8.turbo.push(O("Monte uma boa resposta", "O colega acabou de dar a opinião dele, e você discorda. Coloque em ordem.", ["Ouvir até o fim", "Dizer que discorda, com respeito", "Dar o motivo: “porque…”", "Contar de onde veio a informação", "Ouvir a resposta do colega"], "Primeiro ouvidos, depois a voz.", "Ouvir → discordar → motivo → fonte → ouvir de novo. É uma conversa, não uma briga."),
+  S("🗳️ Debate: o recreio devia ser maior?", "Marque os bons <strong>argumentos</strong>, a favor ou contra.", [["“A fila da cantina é grande, e o tempo não dá.”", true], ["“Se o recreio aumentar, a aula termina mais tarde.”", true], ["“Perguntei a 20 colegas, e 18 querem.”", true], ["“Só preguiçoso quer isso.”", "É ataque pessoal."], ["“Porque sim.”", "Não diz o motivo."]], "Bom argumento tem motivo e não ataca ninguém.", "Dos dois lados há bons argumentos: motivo, informação e respeito."),
+  M("Debate, ataque ou cyberbullying? (com a Missão 6 🔁)", "💬 Comentários na rede", [["D", "🤝 Debate"], ["A", "💢 Ataque pessoal"], ["C", "🛑 Cyberbullying"]], "Lembre: cyberbullying é de propósito e <strong>várias vezes</strong>.", [["“Discordo, porque o ingresso ficou caro.”", "D", "Critica a ideia, com motivo."], ["“Você é burro!”, dito uma vez, na raiva", "A", "Ofende a pessoa. Peça desculpas e apague."], ["Todo dia, no grupo, zombam da opinião dela", "C", "Repetido e de propósito."], ["“Entendi, mas prefiro outro dia, porque chove muito em janeiro.”", "D", "Respeito e motivo."], ["Montagem com quem discordou, repassada toda semana", "C", "Humilhar, várias vezes."]], "O ataque repetido vira cyberbullying. Pare no começo: critique a ideia, nunca a pessoa."));
+
+  /* Revisão */
+  A.rv.desafio.push(de("m1", T("Desafio M1: que protocolo é?", "Escolha o protocolo de cada situação.", ["Situação", "Protocolo"], [["Ouvir música no fone sem fio", ["Bluetooth", "Wi-Fi", "HTTP"], "Bluetooth"], ["Entrar na rede da escola sem cabo", ["Bluetooth", "Wi-Fi", "HTTP"], "Wi-Fi"], ["Pedir uma página ao servidor", ["Bluetooth", "Wi-Fi", "HTTP"], "HTTP"]], "Pertinho, rede sem fio ou página?", "Fone: Bluetooth. Rede sem fio: Wi-Fi. Página: HTTP.")),
+    de("m3", C("Desafio M3: sabe, tem ou é?", "Separe as provas.", [["S", "Sabe", "🧠", "está na cabeça"], ["T", "Tem", "📱", "está com você"], ["E", "É", "👆", "faz parte de você"]], [["O PIN", "🔢", "S"], ["O código do SMS", "📩", "T"], ["O rosto", "🙂", "E"], ["A senha", "🔑", "S"]], "PIN e senha você sabe; o código chega ao celular que você tem; o rosto é seu.")),
+    de("m5", S("Desafio M5: antes de postar", "Marque o que ajuda a não machucar ninguém.", [["Ler antes de enviar", true], ["Esperar a raiva passar", true], ["Escrever em maiúsculas para chamar a atenção", "Parece grito."], ["Responder na hora da briga", "Com raiva, a gente machuca."]], "Pense nos combinados.", "Ler antes e esperar a raiva passar evitam quase toda confusão.")));
+  poe("rv", "turbo", 0, de("m2", T("Turbo M2: qual é o nome do site?", "O nome vai até a primeira barra /, depois do https://.", ["Endereço", "Nome do site"], [["https://www.lojaazul.com.br/ofertas", ["ofertas", "www.lojaazul.com.br"], "www.lojaazul.com.br"], ["https://lojaazul.com.br.brinde.xyz/entrar", ["lojaazul.com.br", "lojaazul.com.br.brinde.xyz"], "lojaazul.com.br.brinde.xyz"]], "Leia até a barra.", "O segundo termina em .xyz: é outro site, criado para enganar.")),
+    de("m4", M("Turbo M4: golpe ou normal?", "📩 Mensagens", [["G", "🎣 Golpe"], ["N", "✅ Normal"]], "Procure os sinais.", [["“Só hoje: celular grátis, pague o frete!”", "G", "Pressa, prêmio e dinheiro."], ["“A aula de quinta será no laboratório.”", "N", "Não pede nada estranho."], ["“Sou da empresa. Me diga o código do SMS.”", "G", "Empresa séria nunca pede o código."]], "Pressa, prêmio, dinheiro ou código: desconfie.")),
+    de("m6", L("Turbo M6: quem faz o quê?", "Ligue cada papel ao que ele pode fazer.", [["Alvo", "Guardar prints e contar a um adulto"], ["Espectador", "Não repassar e apoiar"], ["Autor", "Parar, apagar e pedir desculpas"]], "Cada papel pode ajudar a história a terminar bem.")),
+    de("m7", S("Turbo M7: Wi-Fi da rodoviária", "Marque as atitudes <strong>seguras</strong>.", [["Perguntar o nome certo da rede", true], ["Usar os dados móveis para o banco", true], ["Entrar na primeira rede com “grátis” no nome", "Pode ser rede falsa."]], "O que é importante fica longe da rede aberta.", "Rede certa para o simples, dados móveis para o importante.")),
+    de("m8", O("Turbo M8: discordar com respeito", "Coloque em ordem.", ["Ouvir até o fim", "Dizer que discorda", "Explicar o motivo"], "Primeiro, ouvir.", "Ouvir → discordar → motivo.")));
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. Todas as palavras estão no 🧠 Resumo da Aula.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

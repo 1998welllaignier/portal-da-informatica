@@ -415,6 +415,10 @@ PORTAL.registrarConteudo("informatica-6ano-2027-3bim", {
     },
     {
      "t": "p",
+     "h": "<strong>Para criar uma variável nova:</strong> abra a gaveta 📦 Variáveis, clique em <strong>Criar variável…</strong>, escreva o nome (por exemplo, <strong>jogador</strong>) e confirme. Os blocos dela aparecem na gaveta."
+    },
+    {
+     "t": "p",
      "h": "<strong>Juntar texto e variável:</strong> o bloco <strong>criar texto com</strong> (gaveta 🔤 Texto) junta pedaços: “Pontos: ” + pontos → <strong>Pontos: 2</strong>. Precisa de mais pedaços? Clique na ⚙️ <strong>engrenagem</strong> do bloco <strong>criar texto com</strong> e arraste mais um <strong>item</strong> para dentro."
     },
     {

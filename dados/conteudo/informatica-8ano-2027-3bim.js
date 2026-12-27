@@ -232,6 +232,11 @@ PORTAL.registrarConteudo("informatica-8ano-2027-3bim", {
      "termo": "ECA Digital",
      "rotulo": "<strong>ECA Digital</strong>",
      "def": "lei de 2025 que protege crianças e adolescentes na internet."
+    },
+    {
+     "termo": "Link",
+     "rotulo": "<strong>Link</strong>",
+     "def": "endereço que, ao ser tocado, abre uma página da internet."
     }
    ],
    "ondeUso": {

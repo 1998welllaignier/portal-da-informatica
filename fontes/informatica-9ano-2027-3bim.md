@@ -87,7 +87,7 @@ Isso é **decomposição** (dividir o problema em partes) e **pensamento computa
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque o método em ordem, ligue cada problema a uma solução e responda sobre dados e afetados.
 🟡 **Desafio** — no portal: monte o plano para um problema da cidade.
-🔴 **Turbo** — no portal: jogo da memória das soluções.
+🔴 **Turbo** — no portal: compare os problemas e decida por onde começar.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -134,7 +134,7 @@ Com essa tabela dá para **somar** (12 + 7 + 15 + 6 = **40** pedidos), descobrir
 ### 🎯 Missão
 🟢 **Básico** — no portal: leia a tabela dos bairros, separe dado aberto e dado pessoal e ligue cada site ao que ele tem.
 🟡 **Desafio** — no portal: analise outra tabela e decida onde começar.
-🔴 **Turbo** — no portal: complete o texto dos dados abertos.
+🔴 **Turbo** — no portal: leia a tabela dos bairros e tire conclusões.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Dados abertos podem ser vistos e usados por qualquer pessoa.
@@ -191,7 +191,7 @@ Quem chega primeiro à tecnologia nova ganha empregos, dinheiro e voz; quem fica
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe acesso, qualidade e habilidade, marque o que diminui a desigualdade e responda por que ela importa.
 🟡 **Desafio** — no portal: essa ação diminui ou aumenta a desigualdade digital?
-🔴 **Turbo** — no portal: caça-palavras da inclusão.
+🔴 **Turbo** — no portal: igual para todos ou com equidade?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Ter celular sempre significa ter acesso de qualidade.
@@ -246,7 +246,7 @@ A tecnologia sempre mudou o trabalho. **Automação** é quando uma máquina ou 
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que a máquina faz bem e o que é humano, ligue cada termo do trabalho ao que ele quer dizer e responda sobre automação.
 🟡 **Desafio** — no portal: a profissão muda, diminui ou surge?
-🔴 **Turbo** — no portal: complete o texto do trabalho do futuro.
+🔴 **Turbo** — no portal: compare a pessoa e a máquina no caixa.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Automação é quando uma máquina faz sozinha uma tarefa que era de uma pessoa.
@@ -353,7 +353,7 @@ A tecnologia tem **dois lados** para o meio ambiente:
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que prejudica e o que ajuda, ligue cada termo ao seu significado e marque as atitudes que cuidam do meio ambiente.
 🟡 **Desafio** — no portal: o celular quebrou: qual é o melhor caminho?
-🔴 **Turbo** — no portal: jogo da memória do meio ambiente.
+🔴 **Turbo** — no portal: quanto dura um celular?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Lixo eletrônico pode contaminar a terra e a água.
@@ -397,7 +397,7 @@ A tecnologia **prejudica** (o **lixo eletrônico** contamina; os **data centers*
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada recurso a quem ele ajuda, separe o que é acessível e o que não é e responda sobre a lei.
 🟡 **Desafio** — no portal: o que deixa o site da escola mais acessível?
-🔴 **Turbo** — no portal: caça-palavras da acessibilidade.
+🔴 **Turbo** — no portal: prepare um vídeo para todo mundo.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O leitor de tela lê em voz alta o que está na tela.
@@ -440,7 +440,7 @@ O Brasil usa a **urna eletrônica** desde **1996**. Ela registra os votos e, no 
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada termo ao seu significado, marque as atitudes contra a desinformação e responda sobre a urna e o voto.
 🟡 **Desafio** — no portal: o vídeo chocante na véspera da eleição: o que fazer?
-🔴 **Turbo** — no portal: complete o texto das eleições.
+🔴 **Turbo** — no portal: leia um boletim de urna.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O Brasil usa a urna eletrônica desde 1996.

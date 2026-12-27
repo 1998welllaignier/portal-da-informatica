@@ -148,6 +148,7 @@ Uma **variável** é uma **caixinha com nome** que guarda um valor.
 | ➕ **alterar pontos por 1** | Soma um valor ao que já estava | 0 vira 1; depois 1 vira 2 |
 | 👀 **pontos** (o bloco redondo) | Pega o valor que está na caixinha | Mostra 2 |
 
+**Para criar uma variável nova:** abra a gaveta 📦 Variáveis, clique em **Criar variável…**, escreva o nome (por exemplo, **jogador**) e confirme. Os blocos dela aparecem na gaveta.
 **Juntar texto e variável:** o bloco **criar texto com** (gaveta 🔤 Texto) junta pedaços: “Pontos: ” + pontos → **Pontos: 2**. Precisa de mais pedaços? Clique na ⚙️ **engrenagem** do bloco **criar texto com** e arraste mais um **item** para dentro.
 **Exemplo passo a passo:**
 | Bloco | Valor de pontos depois do bloco |

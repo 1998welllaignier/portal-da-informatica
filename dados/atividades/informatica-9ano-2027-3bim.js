@@ -41,9 +41,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Marcar lugares = mapa; medir sozinho = sensor; organizar e contar = planilha; avisar muita gente = mensagem." },
       { tipo: "escolha", titulo: "Quem sofre? Que dados?",
         perguntas: [
-          { p: "No problema das ruas escuras, quem é mais afetado?", opcoes: ["Quem volta da escola ou do trabalho à noite", "Quem só sai de dia", "Ninguém"], certo: 0 },
-          { p: "Que dado ajuda a consertar as lâmpadas?", opcoes: ["Onde está cada poste e há quanto tempo está apagado", "A cor dos postes", "O nome do eletricista"], certo: 0 },
-          { p: "Dividir um problema grande em partes menores é:", opcoes: ["Decomposição", "Multiplicação", "Pintura"], certo: 0 }],
+          { p: "No problema das ruas escuras, quem é mais afetado?", opcoes: ["Quem volta para casa à noite", "Quem só sai de casa de dia", "Quem mora em outra cidade"], certo: 0, why: "À noite, sem luz, a volta fica perigosa." },
+          { p: "Que dado ajuda a consertar as lâmpadas?", opcoes: ["Onde está o poste apagado", "A cor do poste apagado", "O nome da rua mais bonita"], certo: 0, why: "Sem saber onde, a equipe não sabe para onde ir." },
+          { p: "Dividir um problema grande em partes menores é:", opcoes: ["Decomposição", "Multiplicação", "Observação"], certo: 0, why: "Partes pequenas são mais fáceis de resolver." }],
         explicacao: "Afetados: quem anda à noite; dados: onde e há quanto tempo; dividir em partes = decomposição." },
       { tipo: "sinais", titulo: "Quando a tecnologia ajuda?",
         enunciado: "<p>A tecnologia ajuda quando <strong>organiza informações</strong>, <strong>avisa as pessoas certas</strong> ou <strong>mostra os dados</strong>. Marque <strong>só</strong> os casos em que ela ajuda.</p>",
@@ -70,9 +70,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É o passo 1." },
-      { v: false, corrigir: { trecho: "juntar vários problemas num só", opcoes: ["juntar vários problemas num só", "dividir um problema em partes menores"], certo: "dividir um problema em partes menores" }, why: "Decompor é dividir." },
+      { v: false, corrigir: { trecho: "juntar vários problemas num só", opcoes: ["juntar vários problemas num só", "dividir um problema em partes menores", "resolver todos os problemas de uma vez"], certo: "dividir um problema em partes menores" }, why: "Decompor é dividir." },
       { v: true, why: "A solução é para eles." },
-      { v: false, corrigir: { trecho: "sempre é a melhor resposta", opcoes: ["sempre é a melhor resposta", "nem sempre é a resposta"], certo: "nem sempre é a resposta" }, why: "Às vezes a solução é uma conversa ou um cartaz." },
+      { v: false, corrigir: { trecho: "sempre é a melhor resposta", opcoes: ["sempre é a melhor resposta", "nem sempre é a resposta", "nunca ajuda a cidade"], certo: "nem sempre é a resposta" }, why: "Às vezes a solução é uma conversa ou um cartaz." },
       { v: true, why: "É colaborativo." }
     ]
   },
@@ -102,8 +102,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Transparência = gastos; IBGE Cidades = números da cidade; dados.gov.br = tabelas; LAI = direito de pedir." },
       { tipo: "escolha", titulo: "Dados abertos",
         perguntas: [
-          { p: "Dados abertos são informações que qualquer pessoa pode:", opcoes: ["Ver, baixar e usar", "Só ver com autorização do prefeito", "Apagar"], certo: 0 },
-          { p: "A pesquisa que conta toda a população do país é o:", opcoes: ["Censo", "Sorteio", "Recreio"], certo: 0 }],
+          { p: "Dados abertos são informações que qualquer pessoa pode:", opcoes: ["Ver, baixar e usar", "Ver só com autorização", "Mudar e apagar"], certo: 0, why: "São públicos: não precisa de autorização." },
+          { p: "A pesquisa que conta toda a população do país é o:", opcoes: ["Censo", "Sorteio", "Cadastro"], certo: 0, why: "Quem faz é o IBGE." }],
         explicacao: "Qualquer pessoa pode usar; o censo conta a população." }
     ],
     desafio: [
@@ -123,10 +123,10 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "são dados abertos", opcoes: ["são dados abertos", "são dados pessoais"], certo: "são dados pessoais" }, why: "Identificam o aluno." },
+      { v: false, corrigir: { trecho: "são dados abertos", opcoes: ["são dados abertos", "são dados pessoais", "são dados do Censo"], certo: "são dados pessoais" }, why: "Identificam o aluno." },
       { v: true, why: "Lei nº 12.527/2011." },
       { v: true, why: "Com dados do censo." },
-      { v: false, corrigir: { trecho: "é o Bairro do Rio", opcoes: ["é o Bairro do Rio", "é o Bairro Novo"], certo: "é o Bairro Novo" }, why: "15 é o maior." }
+      { v: false, corrigir: { trecho: "é o Bairro do Rio", opcoes: ["é o Bairro do Rio", "é o Bairro Novo", "é o Bairro da Serra"], certo: "é o Bairro Novo" }, why: "15 é o maior." }
     ]
   },
 
@@ -153,8 +153,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Desigualdade, inclusão, gov.br e pacote de dados." },
       { tipo: "escolha", titulo: "Por que importa?",
         perguntas: [
-          { p: "Por que a desigualdade digital é um problema?", opcoes: ["Estudar, trabalhar e pedir documentos dependem cada vez mais da internet", "Porque todo mundo precisa jogar", "Não é um problema"], certo: 0 },
-          { p: "Ter celular sempre significa ter boa conexão?", opcoes: ["Não: a qualidade também conta", "Sim, sempre", "Só se for novo"], certo: 0 }],
+          { p: "Por que a desigualdade digital é um problema?", opcoes: ["Quem fica fora perde oportunidades", "Quem fica fora não consegue jogar", "Quem está dentro paga mais caro"], certo: 0, why: "Emprego, estudo e documentos estão cada vez mais on-line." },
+          { p: "Ter celular sempre significa ter boa conexão?", opcoes: ["Não", "Sim, sempre", "Só se for novo"], certo: 0, why: "A qualidade também conta: pode ser dividido ou sem pacote." }],
         explicacao: "Oportunidades dependem da internet; e ter aparelho não garante qualidade." },
       { tipo: "ligar", titulo: "No mundo: cada questão e o seu exemplo",
         enunciado: "<p>Use a tabela <strong>Questão · O que quer dizer · Exemplo</strong> do 💡 Para começar.</p>",
@@ -165,7 +165,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         perguntas: [
           { p: "Segundo a UIT, quantas pessoas ainda estavam <b>fora da internet</b> em 2025?", opcoes: ["Cerca de 2,2 bilhões", "Ninguém", "Só 10 pessoas"], certo: 0, why: "2,2 bilhões de pessoas ainda estavam desconectadas." },
           { p: "Nos países ricos, 94% estão conectados. E nos países mais pobres?", opcoes: ["Só 23%", "100%", "94% também"], certo: 0, why: "Só 23%: a desigualdade também separa os países." },
-          { p: "O que é <b>equidade</b>?", opcoes: ["Dar mais apoio a quem tem menos, para todos chegarem juntos", "Dar a internet só para quem já tem", "Tirar a internet de todos"], certo: 0, why: "Equidade é apoiar mais quem tem menos." }],
+          { p: "O que é <b>equidade</b>?", opcoes: ["Dar mais apoio a quem tem menos", "Dar a mesma coisa para todo mundo", "Dar mais a quem já tem"], certo: 0, why: "Equidade é apoiar mais quem tem menos." }],
         explicacao: "No mundo, a desigualdade digital levanta questões de acesso, equidade e poder." }
     ],
     desafio: [
@@ -181,15 +181,15 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       { tipo: "caca", titulo: "🔴 Caça-palavras da inclusão",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia o 🧠 Resumo da Aula."],
         palavras: ["ACESSO", "QUALIDADE", "HABILIDADE", "INCLUSAO", "WIFI"],
-        pistas: ["Ter aparelho e internet", "Conexão boa e aparelho próprio", "Saber usar com segurança", "Todos usando a tecnologia (sem acento)", "Rede sem fio gratuita na praça (sem hífen)"], tam: 11,
+        pistas: ["Ter aparelho e internet", "Conexão boa e aparelho próprio", "Saber usar com segurança", "Todos usando a tecnologia (sem til)", "Rede sem fio gratuita na praça (sem hífen)"], tam: 11,
         explicacao: "Acesso, qualidade, habilidade, inclusão e Wi-Fi." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "sempre significa ter acesso de qualidade", opcoes: ["sempre significa ter acesso de qualidade", "nem sempre significa ter acesso de qualidade"], certo: "nem sempre significa ter acesso de qualidade" }, why: "O aparelho pode ser dividido ou a conexão fraca." },
+      { v: false, corrigir: { trecho: "sempre significa ter acesso de qualidade", opcoes: ["sempre significa ter acesso de qualidade", "nem sempre significa ter acesso de qualidade", "nunca ajuda ninguém"], certo: "nem sempre significa ter acesso de qualidade" }, why: "O aparelho pode ser dividido ou a conexão fraca." },
       { v: true, why: "É a definição." },
       { v: true, why: "Mais gente conectada." },
       { v: true, why: "Muita coisa é pela internet." },
-      { v: false, corrigir: { trecho: "só tem a ver com ter ou não ter aparelho", opcoes: ["só tem a ver com ter ou não ter aparelho", "tem a ver com acesso, qualidade e habilidade"], certo: "tem a ver com acesso, qualidade e habilidade" }, why: "São três partes." }
+      { v: false, corrigir: { trecho: "só tem a ver com ter ou não ter aparelho", opcoes: ["só tem a ver com ter ou não ter aparelho", "tem a ver com acesso, qualidade e habilidade", "só acontece em outros países"], certo: "tem a ver com acesso, qualidade e habilidade" }, why: "São três partes." }
     ]
   },
 
@@ -211,9 +211,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Analista, desenvolvedor, piloto de drone e teletrabalho." },
       { tipo: "escolha", titulo: "Automação",
         perguntas: [
-          { p: "Automação é quando:", opcoes: ["Uma máquina ou programa faz sozinho uma tarefa que era de pessoa", "Uma pessoa faz tudo à mão", "O computador desliga sozinho"], certo: 0 },
-          { p: "As tarefas mais fáceis de automatizar são as:", opcoes: ["Repetitivas", "Criativas", "Que exigem empatia"], certo: 0 },
-          { p: "O que fazer para o futuro do trabalho?", opcoes: ["Aprender a usar a tecnologia e desenvolver as habilidades humanas", "Parar de estudar", "Fugir da tecnologia"], certo: 0 }],
+          { p: "Automação é quando:", opcoes: ["A máquina faz sozinha uma tarefa", "A pessoa faz tudo à mão", "O computador quebra"], certo: 0, why: "Tarefa repetitiva, máquina programada." },
+          { p: "As tarefas mais fáceis de automatizar são as:", opcoes: ["Repetitivas", "Criativas", "Que exigem empatia"], certo: 0, why: "Sempre iguais: fáceis de programar." },
+          { p: "O que fazer para o futuro do trabalho?", opcoes: ["Unir tecnologia e habilidades humanas", "Aprender só a mexer em máquinas", "Escolher só trabalho sem computador"], certo: 0, why: "Uma coisa completa a outra." }],
         explicacao: "Automação = máquina faz sozinha; repetitivas são as primeiras; aprender tecnologia + habilidades humanas." },
       { tipo: "sinais", titulo: "Quais são habilidades muito humanas?",
         enunciado: "<p>Marque <strong>só</strong> as habilidades que continuam muito humanas.</p>",
@@ -249,14 +249,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     turbo: [
       { tipo: "completar", titulo: "🔴 Complete: o trabalho e a tecnologia",
         enunciado: "<p>Complete cada espaço com a palavra certa. Todas estão no 🧠 Resumo da Aula.</p>", dicas: ["Releia o 🧠 Resumo da Aula."],
-        texto: "A **automação** faz as tarefas repetitivas. Profissões mudam e **novas** surgem, e o **teletrabalho** cresce. As máquinas são boas em repetir e calcular; as pessoas, em **criatividade** e **empatia**.",
+        texto: "A **automação** faz as tarefas repetitivas. Profissões mudam e **novas** surgem, e o **teletrabalho** cresce. As máquinas são boas em repetir e calcular; as pessoas, em **criatividade** (inventar ideias novas) e **empatia** (colocar-se no lugar do outro).",
         explicacao: "Automação, novas, teletrabalho, criatividade e empatia." }
     ],
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "Repetem sempre igual." },
       { v: true, why: "As máquinas não fazem isso bem." },
-      { v: false, corrigir: { trecho: "nunca criou profissões novas", opcoes: ["nunca criou profissões novas", "também cria profissões novas"], certo: "também cria profissões novas" }, why: "Como o analista de dados." },
+      { v: false, corrigir: { trecho: "nunca criou profissões novas", opcoes: ["nunca criou profissões novas", "também cria profissões novas", "só criou profissões para médicos"], certo: "também cria profissões novas" }, why: "Como o analista de dados." },
       { v: true, why: "É a definição." }
     ]
   },
@@ -304,9 +304,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Usa IA quando o programa aprendeu com muitos exemplos: recomendação, rosto, teclado e tradutor. Calculadora e interruptor seguem regras fixas." },
       { tipo: "escolha", titulo: "A IA também erra",
         perguntas: [
-          { p: "Uma IA de fotos foi treinada quase só com fotos de cachorros brancos. O que deve acontecer?", opcoes: ["Ela pode errar mais com cachorros de outras cores: isso é viés", "Ela acerta todos os cachorros do mundo", "Ela vira um cachorro"], certo: 0, why: "Exemplos de um tipo só ensinam errado: viés." },
-          { p: "O chatbot respondeu com toda a certeza a data de um fato histórico. O que eu faço?", opcoes: ["Confiro em outras fontes, porque o chatbot pode inventar respostas", "Copio sem conferir, porque IA nunca erra", "Apago o chatbot"], certo: 0 },
-          { p: "Como evitar o viés ao treinar uma IA?", opcoes: ["Usar muitos exemplos, de vários tipos diferentes", "Usar poucos exemplos, todos iguais", "Não usar exemplos"], certo: 0 }],
+          { p: "Uma IA de fotos foi treinada quase só com fotos de cachorros brancos. O que deve acontecer?", opcoes: ["Ela erra mais com os de outras cores", "Ela acerta todos os cachorros do mundo", "Ela para de reconhecer os brancos"], certo: 0, why: "Exemplos de um tipo só ensinam errado: viés." },
+          { p: "O chatbot respondeu com toda a certeza a data de um fato histórico. O que eu faço?", opcoes: ["Confiro em outras fontes", "Copio sem conferir", "Peço para ele repetir"], certo: 0, why: "Ele pode inventar com muita certeza." },
+          { p: "Como evitar o viés ao treinar uma IA?", opcoes: ["Usar exemplos bem variados", "Usar poucos exemplos, todos iguais", "Usar só os exemplos mais bonitos"], certo: 0, why: "Exemplos variados ensinam sobre todo mundo." }],
         explicacao: "Exemplos poucos ou de um tipo só causam viés; a solução é ter exemplos variados. O chatbot pode inventar: sempre confira." }
     ],
     desafio: [
@@ -322,9 +322,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "👍 Acessibilidade, saúde e campo. ⚠️ Dados pessoais sem autorização, deepfakes e gasto de energia e água." },
       { tipo: "escolha", titulo: "A IA na nossa cidade",
         perguntas: [
-          { p: "A prefeitura quer câmeras com reconhecimento facial na praça. Qual é a pergunta mais importante a fazer?", opcoes: ["Como os dados do rosto das pessoas serão guardados e protegidos?", "De que cor são as câmeras?", "Quantas câmeras cabem num poste?"], certo: 0, why: "Rosto é dado pessoal sensível (biometria)." },
-          { p: "Uma loja trocou o caixa por uma máquina com IA. O que pode acontecer com o trabalho?", opcoes: ["Algumas profissões mudam ou diminuem, e outras novas aparecem", "Nenhum trabalho muda", "Todas as pessoas perdem o emprego"], certo: 0 },
-          { p: "Semáforos com IA percebem onde tem mais carros. Qual é o impacto bom?", opcoes: ["Menos tempo parado no trânsito", "Mais engarrafamento", "Ruas sem semáforo"], certo: 0 }],
+          { p: "A prefeitura quer câmeras com reconhecimento facial na praça. Qual é a pergunta mais importante a fazer?", opcoes: ["Como os rostos serão protegidos?", "De que cor são as câmeras?", "Quantas câmeras cabem num poste?"], certo: 0, why: "Rosto é dado pessoal sensível (biometria)." },
+          { p: "Uma loja trocou o caixa por uma máquina com IA. O que pode acontecer com o trabalho?", opcoes: ["Algumas profissões mudam", "Nenhum trabalho muda", "Todas as pessoas perdem o emprego"], certo: 0, why: "Umas diminuem, outras mudam e outras surgem." },
+          { p: "Semáforos com IA percebem onde tem mais carros. Qual é o impacto bom?", opcoes: ["Menos tempo parado", "Mais engarrafamento", "Ruas sem semáforo"], certo: 0, why: "O verde dura mais onde a fila é maior." }],
         explicacao: "Toda tecnologia tem impactos: o reconhecimento facial pede cuidado com os dados; o trabalho muda; o semáforo inteligente pode diminuir o tempo no trânsito." }
     ],
     turbo: [
@@ -332,10 +332,10 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É assim que ela aprende." },
-      { v: false, corrigir: { trecho: "nunca erra, então não preciso", opcoes: ["nunca erra, então não preciso", "também erra, então preciso"], certo: "também erra, então preciso" }, why: "O chatbot pode inventar respostas." },
+      { v: false, corrigir: { trecho: "nunca erra, então não preciso", opcoes: ["nunca erra, então não preciso", "também erra, então preciso", "só erra em contas, então não preciso"], certo: "também erra, então preciso" }, why: "O chatbot pode inventar respostas." },
       { v: true, why: "Exemplos de um tipo só causam viés." },
       { v: true, why: "A recomendação aprende com o que você vê." },
-      { v: false, corrigir: { trecho: "Posso colocar", opcoes: ["Posso colocar", "Não devo colocar"], certo: "Não devo colocar" }, why: "Dados pessoais não vão para o chatbot." }
+      { v: false, corrigir: { trecho: "Posso colocar", opcoes: ["Posso colocar", "Não devo colocar", "Devo sempre colocar"], certo: "Não devo colocar" }, why: "Dados pessoais não vão para o chatbot." }
     ]
   },
 
@@ -362,8 +362,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Usar mais tempo, consertar, doar e levar ao ponto de coleta." },
       { tipo: "escolha", titulo: "Satélites e desmatamento",
         perguntas: [
-          { p: "O sistema do INPE que manda alertas de desmatamento quase em tempo real é o:", opcoes: ["DETER", "PRODES", "IBGE"], certo: 0 },
-          { p: "O PRODES calcula:", opcoes: ["Quanto foi desmatado em cada ano", "A população", "A velocidade da internet"], certo: 0 }],
+          { p: "O sistema do INPE que manda alertas de desmatamento quase em tempo real é o:", opcoes: ["DETER", "PRODES", "IBGE"], certo: 0, why: "DETER alerta; PRODES soma o ano." },
+          { p: "O PRODES calcula:", opcoes: ["O desmatamento de cada ano", "A população de cada cidade", "A velocidade da internet"], certo: 0, why: "É o total do ano, para comparar." }],
         explicacao: "DETER = alertas; PRODES = desmatamento de cada ano." }
     ],
     desafio: [
@@ -381,9 +381,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "Por causa dos metais." },
-      { v: false, corrigir: { trecho: "não gastam energia", opcoes: ["não gastam energia", "gastam muita energia"], certo: "gastam muita energia" }, why: "E água para resfriar." },
+      { v: false, corrigir: { trecho: "não gastam energia", opcoes: ["não gastam energia", "gastam muita energia", "só gastam energia de dia"], certo: "gastam muita energia" }, why: "E água para resfriar." },
       { v: true, why: "Com o DETER e o PRODES." },
-      { v: false, corrigir: { trecho: "devem ir para o lixo comum", opcoes: ["devem ir para o lixo comum", "devem ir para um ponto de coleta"], certo: "devem ir para um ponto de coleta" }, why: "Lá são reciclados com segurança." },
+      { v: false, corrigir: { trecho: "devem ir para o lixo comum", opcoes: ["devem ir para o lixo comum", "devem ir para um ponto de coleta", "devem ser enterrados no quintal"], certo: "devem ir para um ponto de coleta" }, why: "Lá são reciclados com segurança." },
       { v: true, why: "O aparelho dura mais." }
     ]
   },
@@ -407,9 +407,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Legenda e alto contraste: acessível. Foto sem descrição e site só com mouse: não." },
       { tipo: "escolha", titulo: "Acessibilidade e lei",
         perguntas: [
-          { p: "Pela Lei Brasileira de Inclusão, os sites de empresas e do governo precisam ser:", opcoes: ["Acessíveis", "Coloridos", "Pagos"], certo: 0 },
-          { p: "Texto alternativo é:", opcoes: ["A descrição de uma imagem", "Um tipo de letra", "Uma música"], certo: 0 },
-          { p: "A legenda ajuda:", opcoes: ["Todo mundo, inclusive quem está num lugar barulhento", "Só pessoas surdas", "Ninguém"], certo: 0 }],
+          { p: "Pela Lei Brasileira de Inclusão, os sites de empresas e do governo precisam ser:", opcoes: ["Acessíveis", "Gratuitos", "Coloridos"], certo: 0, why: "Todas as pessoas têm o direito de usar." },
+          { p: "Texto alternativo é:", opcoes: ["A descrição de uma imagem", "Um tipo de letra maior", "O resumo de um vídeo"], certo: 0, why: "O leitor de tela lê essa descrição em voz alta." },
+          { p: "A legenda ajuda:", opcoes: ["Todo mundo", "Só pessoas surdas", "Só quem lê rápido"], certo: 0, why: "Quem está num ônibus sem fone também usa." }],
         explicacao: "Sites acessíveis por lei; texto alternativo descreve imagens; acessibilidade ajuda todo mundo." },
       { tipo: "memoria", titulo: "Jogo da memória da acessibilidade",
         enunciado: "<p>Vire duas cartas e ache os pares.</p>", dicas: ["Os significados estão no 📖 O que significa?."],
@@ -433,7 +433,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É o que ele faz." },
-      { v: false, corrigir: { trecho: "só serve para pessoas surdas", opcoes: ["só serve para pessoas surdas", "ajuda todo mundo"], certo: "ajuda todo mundo" }, why: "Ajuda também em lugar barulhento." },
+      { v: false, corrigir: { trecho: "só serve para pessoas surdas", opcoes: ["só serve para pessoas surdas", "ajuda todo mundo", "só serve para enfeitar o vídeo"], certo: "ajuda todo mundo" }, why: "Ajuda também em lugar barulhento." },
       { v: true, why: "Com um avatar." },
       { v: true, why: "Lei nº 13.146/2015." },
       { v: true, why: "É a definição." }
@@ -456,9 +456,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         explicacao: "Conferir, desconfiar de raiva e medo, não repassar e respeitar." },
       { tipo: "escolha", titulo: "A urna e o voto",
         perguntas: [
-          { p: "Desde quando o Brasil usa a urna eletrônica?", opcoes: ["1996", "2020", "1950"], certo: 0 },
-          { p: "Aos 16 e 17 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório", "Proibido"], certo: 0 },
-          { p: "Quem organiza as eleições?", opcoes: ["A Justiça Eleitoral, com o TSE", "As redes sociais", "Os candidatos"], certo: 0 }],
+          { p: "Desde quando o Brasil usa a urna eletrônica?", opcoes: ["1996", "2020", "1950"], certo: 0, why: "Antes, o voto era no papel." },
+          { p: "Aos 16 e 17 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório", "Proibido"], certo: 0, why: "Facultativo: vota quem quiser." },
+          { p: "Quem organiza as eleições?", opcoes: ["A Justiça Eleitoral", "As redes sociais", "Os candidatos"], certo: 0, why: "O TSE é o tribunal da Justiça Eleitoral." }],
         explicacao: "Urna desde 1996; facultativo aos 16 e 17; Justiça Eleitoral e TSE." },
       { tipo: "classificar", modo: "tabela", titulo: "Pode na propaganda eleitoral?",
         colunaItem: "Na propaganda", colunaResp: "Pelas regras do TSE",
@@ -471,9 +471,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         enunciado: "<p>Na véspera da eleição, chega ao grupo um vídeo de um candidato dizendo algo absurdo. O vídeo causa muita raiva e pede: “Repasse para todos!”.</p>",
         dicas: ["Use a tabela Atitude · Por quê."],
         perguntas: [
-          { p: "Qual é o primeiro cuidado?", opcoes: ["Desconfiar: raiva e pressa são sinais de boato", "Repassar para todos", "Acreditar porque é vídeo"], certo: 0 },
-          { p: "O vídeo pode ser falso mesmo parecendo real?", opcoes: ["Pode: pode ser um deepfake", "Não: vídeo sempre é verdade", "Só se for em preto e branco"], certo: 0 },
-          { p: "Onde conferir?", opcoes: ["Na Justiça Eleitoral e nas agências de checagem", "No próprio grupo", "Em qualquer comentário"], certo: 0 }],
+          { p: "Qual é o primeiro cuidado?", opcoes: ["Desconfiar", "Repassar para todos", "Acreditar: é vídeo"], certo: 0, why: "Raiva e pressa são sinais de boato." },
+          { p: "O vídeo pode ser falso mesmo parecendo real?", opcoes: ["Sim, pode ser um deepfake", "Não: vídeo é sempre verdade", "Só se for em preto e branco"], certo: 0, why: "A IA consegue imitar rosto e voz: é o deepfake." },
+          { p: "Onde conferir?", opcoes: ["Na Justiça Eleitoral", "No próprio grupo", "Nos comentários do vídeo"], certo: 0, why: "E também nas agências de checagem." }],
         explicacao: "Desconfiar, lembrar do deepfake e conferir nas fontes oficiais e nas agências." }
     ],
     turbo: [
@@ -484,7 +484,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "Desde 1996." },
-      { v: false, corrigir: { trecho: "o voto é obrigatório", opcoes: ["o voto é obrigatório", "o voto é facultativo"], certo: "o voto é facultativo" }, why: "Aos 16 e 17 é opcional." },
+      { v: false, corrigir: { trecho: "o voto é obrigatório", opcoes: ["o voto é obrigatório", "o voto é facultativo", "o voto é proibido"], certo: "o voto é facultativo" }, why: "Aos 16 e 17 é opcional." },
       { v: true, why: "E exige aviso quando usa IA." },
       { v: true, why: "Emoções fortes fazem repassar sem pensar." },
       { v: true, why: "É impresso no fim da votação." }
@@ -501,30 +501,30 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       { tipo: "relembre", de: "m3" },
       { tipo: "classificar", de: "m3", titulo: "M3 · As 3 partes", enunciado: "<p>Separe.</p>", categorias: [{ id: "A", rot: "Acesso" }, { id: "Q", rot: "Qualidade" }, { id: "H", rot: "Habilidade" }], itens: [{ t: "Sem internet em casa", c: "A" }, { t: "Celular dividido por 4 irmãos", c: "Q" }, { t: "Não sabe usar o aplicativo", c: "H" }], explicacao: "Acesso, qualidade e habilidade." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Trabalho", perguntas: [{ p: "As tarefas mais fáceis de automatizar são as:", opcoes: ["Repetitivas", "Criativas"], certo: 0 }], explicacao: "Repetitivas." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Trabalho", perguntas: [{ p: "As tarefas mais fáceis de automatizar são as:", opcoes: ["Repetitivas", "Criativas"], certo: 0, why: "Sempre iguais: fáceis de programar." }], explicacao: "Repetitivas." },
       { tipo: "relembre", de: "m5" },
       { tipo: "ordenar", de: "m5", titulo: "M5 · Como a IA aprende", enunciado: "<p>Coloque em ordem.</p>", itens: ["Coletar dados", "Treinar", "Testar", "Usar"], explicacao: "Coletar, treinar, testar, usar." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Meio ambiente", perguntas: [{ p: "Pilhas e celulares velhos vão para:", opcoes: ["Um ponto de coleta", "O lixo comum"], certo: 0 }], explicacao: "Ponto de coleta." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Meio ambiente", perguntas: [{ p: "Pilhas e celulares velhos vão para:", opcoes: ["Um ponto de coleta", "O lixo comum"], certo: 0, why: "Eles soltam metais que contaminam." }], explicacao: "Ponto de coleta." },
       { tipo: "relembre", de: "m7" },
       { tipo: "ligar", de: "m7", titulo: "M7 · Acessibilidade", enunciado: "<p>Ligue cada recurso.</p>", pares: [{ a: "Leitor de tela", b: "Pessoas cegas" }, { a: "Legenda", b: "Pessoas surdas" }], explicacao: "Leitor de tela e legenda." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Eleições", perguntas: [{ p: "Aos 16 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório"], certo: 0 }], explicacao: "Facultativo." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Eleições", perguntas: [{ p: "Aos 16 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório"], certo: 0, why: "Só é obrigatório a partir dos 18." }], explicacao: "Facultativo." }
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Simulado: ajuda a sociedade ou atrapalha?",
         enunciado: "<p>Para cada atitude, decida.</p>",
         app: "🏙️ Sociedade", botoes: [{ id: "A", rot: "✅ Ajuda" }, { id: "T", rot: "🚩 Atrapalha" }],
-        itens: [{ de: "", t: "Marcar os buracos da rua num mapa colaborativo", c: "A" }, { de: "", t: "Jogar o celular velho no lixo comum", c: "T" }, { de: "", t: "Colocar legenda nos vídeos da escola", c: "A" },
-          { de: "", t: "Repassar um vídeo de eleição sem conferir", c: "T" }, { de: "", t: "Conferir a resposta do chatbot em outra fonte", c: "A" }],
+        itens: [{ de: "", t: "Marcar os buracos da rua num mapa colaborativo", c: "A" }, { de: "", t: "Jogar o celular velho no lixo comum", c: "T" }, { de: "", t: "Abrir o laboratório da escola para a comunidade", c: "A" },
+          { de: "", t: "Pôr o endereço dos colegas no chatbot", c: "T" }, { de: "", t: "Conferir a resposta do chatbot em outra fonte", c: "A" }],
         okMsg: "Você está pronto para a prova! 🏙️",
-        explicacao: "Mapa, legenda e conferir ajudam; lixo comum e repassar sem conferir atrapalham." }
+        explicacao: "Mapa, laboratório aberto e conferir ajudam; lixo comum e dado pessoal no chatbot atrapalham." }
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do bimestre",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia os 🧠 Resumos da Aula."],
-        palavras: ["SENSOR", "CENSO", "INCLUSAO", "AUTOMACAO", "VIES", "LIBRAS"],
-        pistas: ["Mede sozinho", "Conta toda a população", "Todos usando a tecnologia (sem acento)", "Máquina faz sozinha (sem acento)", "Quando a IA aprende de forma injusta (sem acento)", "Língua Brasileira de Sinais"], tam: 11,
+        palavras: ["SENSOR", "CENSO", "INCLUSAO", "AUTOMACAO", "VIES", "SATELITE"],
+        pistas: ["Mede sozinho", "Conta toda a população", "Todos usando a tecnologia (sem til)", "Máquina faz sozinha (sem til e sem cedilha)", "Quando a IA aprende de forma injusta (sem acento)", "Vigia o desmatamento lá de cima (sem acento)"], tam: 11,
         explicacao: "As palavras principais do bimestre." }
     ]
   }
@@ -538,14 +538,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Problemas da cidade", [{ p: "Dividir um problema grande em partes menores é:", opcoes: ["Decomposição", "Automação", "Censo"], certo: 0 }, { p: "Para marcar onde estão os problemas da cidade, use um:", opcoes: ["Mapa colaborativo", "Sensor de chuva", "Leitor de tela"], certo: 0 }]), pega("m1"),
-    Q("m2", "Dados abertos", [{ p: "A lei que garante o direito de pedir informações públicas é a:", opcoes: ["LAI", "LGPD", "LBI"], certo: 0 }, { p: "O nome e a nota de um aluno são:", opcoes: ["Dados pessoais", "Dados abertos", "Dados do censo"], certo: 0 }]), pega("m2"),
-    Q("m3", "Desigualdade digital", [{ p: "Um celular dividido por 4 irmãos é um problema de:", opcoes: ["Qualidade", "Acesso", "Habilidade"], certo: 0 }, { p: "Qual ação diminui a desigualdade digital?", opcoes: ["Wi-Fi gratuito em praças", "Fechar o laboratório", "Exigir tudo só pela internet"], certo: 0 }]), pega("m3"),
-    Q("m4", "Trabalho", [{ p: "Automação é quando:", opcoes: ["Uma máquina faz sozinha uma tarefa de pessoa", "Uma pessoa faz tudo à mão", "O computador quebra"], certo: 0 }, { p: "Uma habilidade muito humana é a:", opcoes: ["Empatia", "Conta repetitiva", "Cópia de arquivos"], certo: 0 }]), pega("m4"),
-    Q("m5", "IA", [{ p: "A IA aprende com:", opcoes: ["Muitos exemplos (dados)", "Mágica", "Nenhum dado"], certo: 0 }, { p: "O chatbot respondeu com certeza. Eu:", opcoes: ["Confiro em outra fonte", "Copio sem conferir", "Apago o computador"], certo: 0 }]), pega("m5"),
-    Q("m6", "Meio ambiente", [{ p: "Quem vigia o desmatamento da Amazônia com satélites é o:", opcoes: ["INPE", "TSE", "IBGE Cidades"], certo: 0 }, { p: "Celulares velhos devem ir para:", opcoes: ["Um ponto de coleta", "O lixo comum", "O rio"], certo: 0 }]), pega("m6"),
-    Q("m7", "Acessibilidade", [{ p: "O VLibras traduz textos para:", opcoes: ["A Libras", "O inglês", "Números"], certo: 0 }, { p: "Texto alternativo é:", opcoes: ["A descrição de uma imagem", "Uma senha", "Uma legenda de música"], certo: 0 }]), pega("m7"),
-    Q("m8", "Eleições", [{ p: "Aos 16 e 17 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório", "Proibido"], certo: 0 }, { p: "Na propaganda eleitoral, o TSE proíbe:", opcoes: ["Deepfake", "Usar cores", "Falar das propostas"], certo: 0 }]), pega("m8")
+    Q("m1", "Problemas da cidade", [{ p: "Dividir um problema grande em partes menores é:", opcoes: ["Decomposição", "Multiplicação", "Observação"], certo: 0, why: "Partes pequenas são mais fáceis de resolver." }, { p: "Para marcar onde estão os problemas da cidade, use um:", opcoes: ["Mapa colaborativo", "Sensor de chuva", "Leitor de tela"], certo: 0, why: "Cada morador marca o ponto que viu." }]), pega("m1"),
+    Q("m2", "Dados abertos", [{ p: "A lei que garante o direito de pedir informações públicas é a:", opcoes: ["LAI", "LGPD", "LBI"], certo: 0, why: "LAI: Lei de Acesso à Informação." }, { p: "O nome e a nota de um aluno são:", opcoes: ["Dados pessoais", "Dados abertos", "Dados do censo"], certo: 0, why: "Mostram quem é a pessoa." }]), pega("m2"),
+    Q("m3", "Desigualdade digital", [{ p: "Um celular dividido por 4 irmãos é um problema de:", opcoes: ["Qualidade", "Acesso", "Habilidade"], certo: 0, why: "Há aparelho, mas não dá para usar bem." }, { p: "Qual ação diminui a desigualdade digital?", opcoes: ["Wi-Fi gratuito em praças", "Fechar o laboratório", "Exigir tudo só pela internet"], certo: 0, why: "Mais gente conectada." }]), pega("m3"),
+    Q("m4", "Trabalho", [{ p: "Automação é quando:", opcoes: ["A máquina faz sozinha uma tarefa", "A pessoa faz tudo à mão", "O computador quebra"], certo: 0, why: "Tarefa repetitiva, máquina programada." }, { p: "Uma habilidade muito humana é a:", opcoes: ["Empatia", "Conta repetitiva", "Cópia de arquivos"], certo: 0, why: "Máquina não sente o que o outro sente." }]), pega("m4"),
+    Q("m5", "IA", [{ p: "A IA aprende com:", opcoes: ["Muitos exemplos", "Um só exemplo", "Nenhum dado"], certo: 0, why: "Ela procura padrões nos exemplos." }, { p: "O chatbot respondeu com certeza. Eu:", opcoes: ["Confiro em outra fonte", "Copio sem conferir", "Apago o computador"], certo: 0, why: "Certeza não é prova." }]), pega("m5"),
+    Q("m6", "Meio ambiente", [{ p: "Quem vigia o desmatamento da Amazônia com satélites é o:", opcoes: ["INPE", "TSE", "IBGE Cidades"], certo: 0, why: "Instituto Nacional de Pesquisas Espaciais." }, { p: "Celulares velhos devem ir para:", opcoes: ["Um ponto de coleta", "O lixo comum", "O rio"], certo: 0, why: "Lá os materiais são reaproveitados." }]), pega("m6"),
+    Q("m7", "Acessibilidade", [{ p: "O VLibras traduz textos para:", opcoes: ["A Libras", "O inglês", "Números"], certo: 0, why: "Um avatar faz os sinais." }, { p: "Texto alternativo é:", opcoes: ["A descrição de uma imagem", "Um tipo de letra maior", "O resumo de um vídeo"], certo: 0, why: "O leitor de tela lê essa descrição em voz alta." }]), pega("m7"),
+    Q("m8", "Eleições", [{ p: "Aos 16 e 17 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório", "Proibido"], certo: 0, why: "Facultativo: vota quem quiser." }, { p: "Na propaganda eleitoral, o TSE proíbe:", opcoes: ["Deepfake", "Usar cores", "Falar das propostas"], certo: 0, why: "Vídeo falso engana quem vota." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -569,7 +569,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
   /* ---------- M1 · problemas da cidade ---------- */
   A.m1.gancho = { html: "<p>🌧️ Toda vez que chove forte, a rua da escola alaga e metade da turma falta. Todo mundo reclama, mas nada muda.</p><p>🤔 Por onde começar para resolver um problema assim? Um aplicativo resolveria, ou a solução é outra?</p>" };
   A.m1.lembra = [perg("🔍 O que você já sabe?", "Começou o 3º bimestre! Responda o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
-    ["Dividir um problema grande em partes menores é…", ["Decomposição", "Multiplicação", "Pintura"], "É a <b>decomposição</b>."],
+    ["A turma vai fazer a festa junina e separou: <b>comida, música e enfeites</b>. O que a turma fez com o problema?", ["Dividiu em partes menores", "Deixou mais difícil", "Juntou tudo num só"], "Dividir em partes é a <b>decomposição</b>."],
     ["Para organizar e contar muitos casos numa tabela, usamos uma…", ["Planilha", "Lanterna", "Urna"], "Uma <b>planilha</b>."],
     ["Um programa do celular que recebe pedidos das pessoas é um…", ["Aplicativo", "Satélite", "Teclado"], "Um <b>aplicativo</b>."])];
   A.m1.aplicar = [
@@ -585,8 +585,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
   mais("m1", "desafio",
     msg("🧰 Qual tipo de solução?", "🏙️ Problemas da cidade", [["A", "📲 Aplicativo"], ["M", "🗺️ Mapa colaborativo"], ["P", "📋 Planilha"], ["S", "📡 Sensor"], ["W", "💬 Mensagem automática"]],
       "Para cada problema, escolha o tipo de solução da tabela do 💡 Para começar.",
-      [["Lâmpadas queimadas espalhadas pela cidade", "M", "Marcar onde estão os problemas."], ["Mudou o horário do ônibus escolar", "W", "Avisar muita gente ao mesmo tempo."],
-        ["O rio sobe com a chuva e ninguém percebe a tempo", "S", "Medir sozinho."], ["Pedir o conserto de um buraco com foto", "A", "Avisar e receber pedidos."], ["Muitos pedidos de conserto sem controle", "P", "Organizar e contar os casos."]],
+      [["Mostrar em que ruas há buracos", "M", "Marcar onde estão os problemas."], ["Avisar que vai faltar água amanhã", "W", "Avisar muita gente ao mesmo tempo."],
+        ["Medir o barulho perto do hospital, dia e noite", "S", "Medir sozinho."], ["Pedir o conserto de um buraco com foto", "A", "Avisar e receber pedidos."], ["Contar quantos livros cada turma pegou", "P", "Organizar e contar os casos."]],
       "Cada problema com a sua ferramenta! 🧰", "Aplicativo, mapa colaborativo, planilha, sensor ou mensagem automática: depende do problema."));
   mais("m1", "turbo",
     mem("🧩 Jogo da memória do método", [["Observar", "Listar os problemas que você vê"], ["Quem sofre?", "Descobrir quem é afetado"], ["Que dados?", "O que ajudaria a entender o problema"],
@@ -598,13 +598,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
   A.m2.aplicar = [
     msg("🛠️ Na vida real: dado aberto ou dado pessoal?", "🗂️ Dados", [["A", "🔓 Dado aberto"], ["P", "🔒 Dado pessoal"]],
       "Pode ser publicado para todo mundo ver?",
-      [["Quantos alunos tem a escola", "A", "É dado aberto."], ["O endereço de um aluno", "P", "É dado pessoal."], ["Quanto a prefeitura gastou com a merenda", "A", "Está no Portal da Transparência."],
-        ["A nota de um aluno na prova", "P", "É dado pessoal."], ["Quantas pessoas moram na cidade", "A", "Está no IBGE Cidades."]],
-      "Dados bem separados! 🗂️", "Números públicos são dados abertos; nome, endereço e nota de um aluno são dados pessoais."),
+      [["O valor do contrato da obra da praça", "A", "Está no Portal da Transparência."], ["O CPF de um morador", "P", "Identifica uma pessoa."], ["Quantas escolas tem o município", "A", "É um número geral da cidade."],
+        ["O telefone da família de um aluno", "P", "É de uma família só."], ["Quantas árvores foram plantadas no ano", "A", "Não identifica ninguém."]],
+      "Dados bem separados! 🗂️", "Números gerais da cidade são dados abertos; CPF, telefone e endereço de alguém são dados pessoais."),
     VIDA(
-      ["A lei que garante a qualquer pessoa o direito de pedir informações públicas é a…", ["LAI (Lei de Acesso à Informação)", "Lei do Inquilinato", "Lei da Gravidade"], "É a <b>LAI</b>, Lei nº 12.527/2011."],
-      ["Para ver quanto a prefeitura gastou, você procura no…", ["Portal da Transparência", "Grupo da família", "Jogo do celular"], "No <b>Portal da Transparência</b>."],
-      ["Na tabela inventada, o Bairro Novo teve 15 pedidos e o Bairro da Serra, 6. Onde começar o conserto?", ["No Bairro Novo, que tem mais pedidos", "No Bairro da Serra", "Em nenhum"], "Comece onde há <b>mais pedidos</b>: o Bairro Novo."])
+      ["A lei que garante a qualquer pessoa o direito de pedir informações públicas é a…", ["Lei de Acesso à Informação", "Lei Geral de Proteção de Dados", "Lei Brasileira de Inclusão"], "É a <b>LAI</b>, Lei nº 12.527/2011."],
+      ["A turma quer saber <b>quanto custou</b> a reforma da praça. Onde procurar?", ["No Portal da Transparência", "No perfil do prefeito", "No grupo da família"], "O <b>Portal da Transparência</b> mostra gastos e contratos públicos."],
+      ["Na tabela inventada, o Bairro Novo teve 15 pedidos e o Bairro da Serra, 6. Onde começar o conserto?", ["No Bairro Novo", "No Bairro da Serra", "Em nenhum deles"], "Comece onde há <b>mais pedidos</b>: o Bairro Novo."])
   ];
   mais("m2", "desafio",
     msg("🔎 Onde encontrar?", "🗂️ Pesquisa", [["T", "🏛️ Portal da Transparência"], ["I", "📈 IBGE Cidades"], ["D", "🗂️ dados.gov.br"]],
@@ -614,9 +614,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       "Pesquisador de dados! 🔎", "Transparência para gastos, IBGE Cidades para números da cidade, dados.gov.br para tabelas do governo."));
   mais("m2", "turbo",
     perg("🧮 Lendo a tabela dos bairros", "Use a tabela inventada do 💡 Para começar (Flores 12, Rio 7, Novo 15, Serra 6).",
-      ["Quantos pedidos ao todo?", ["40", "35", "15"], "12 + 7 + 15 + 6 = <b>40</b>."],
-      ["Qual bairro teve menos pedidos?", ["Bairro da Serra", "Bairro Novo", "Bairro das Flores"], "O Bairro da Serra, com <b>6</b>."],
-      ["Quantos pedidos o Bairro das Flores teve a mais que o Bairro do Rio?", ["5", "19", "3"], "12 − 7 = <b>5</b>."]));
+      ["Que bairro teve o <b>dobro</b> de pedidos da Serra?", ["Bairro das Flores", "Bairro Novo", "Bairro do Rio"], "6 × 2 = <b>12</b>: Flores."],
+      ["O Bairro Novo já consertou 9 lâmpadas. Quantos pedidos dele faltam?", ["6", "24", "9"], "15 − 9 = <b>6</b>."],
+      ["Quantos pedidos o Bairro do Rio tem a menos que o Bairro Novo?", ["8", "22", "5"], "15 − 7 = <b>8</b>."]));
 
   /* ---------- M3 · desigualdade digital ---------- */
   A.m3.gancho = { html: "<p>📱 O professor mandou a tarefa pelo celular. O Pedro tem celular, mas divide com 3 irmãos e o pacote de dados acabou no dia 10.</p><p>🤔 Ter celular é o mesmo que estar conectado? O que mais faz diferença?</p>" };
@@ -627,7 +627,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         ["O pacote de dados acaba no meio do mês", "Q", "A conexão não é boa."], ["Uma comunidade sem nenhum sinal de internet", "A", "Não tem acesso."]],
       "Mandou bem! 📶", "Desigualdade digital tem 3 partes: acesso, qualidade e habilidade."),
     VIDA(
-      ["Quem fica fora da internet hoje pode perder…", ["Oportunidades: estudar, procurar emprego, pedir documentos", "Nada", "Só os jogos"], "Perde <b>oportunidades</b>."],
+      ["Quem fica fora da internet hoje pode perder…", ["Oportunidades de estudo e emprego", "Só os jogos e os vídeos", "Nada importante"], "Perde <b>oportunidades</b>."],
       ["Um curso para quem não sabe usar o computador ajuda na…", ["Habilidade", "Qualidade da conexão", "Mineração"], "Desenvolve a <b>habilidade</b>."],
       ["Wi-Fi gratuito em praças e escolas ajuda a…", ["Ter mais gente conectada", "Gastar o pacote de dados", "Fechar a escola"], "<b>Mais gente conectada</b>."])
   ];
@@ -650,15 +650,15 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         ["Inventar uma ideia nova para a feira de ciências", "H", "Criatividade: humano."], ["Carimbar o mesmo papel o dia todo", "M", "Tarefa repetitiva: máquina."]],
       "Mandou bem! 💼", "Máquinas: tarefas repetitivas, contas e dados. Humanos: criatividade, empatia, comunicação, equipe e problemas novos."),
     VIDA(
-      ["O mercado trocou dois caixas por um caixa em que o cliente passa as compras. O que ajuda quem trabalhava ali?", ["Aprender a cuidar das máquinas e a atender o cliente", "Fingir que nada mudou", "Quebrar a máquina"], "A <b>automação</b> muda as tarefas; aprender coisas novas abre outras portas."],
-      ["Trabalhar de casa pela internet é o…", ["Teletrabalho", "Autoatendimento", "Recreio"], "É o <b>teletrabalho</b>."],
-      ["O que isso quer dizer para você?", ["Aprender tecnologia e desenvolver as habilidades humanas, a vida toda", "Parar de estudar", "Só aprender a jogar"], "Tecnologia + <b>habilidades humanas</b>, aprendendo a vida toda."])
+      ["O mercado trocou dois caixas por um caixa em que o cliente passa as compras. O que ajuda quem trabalhava ali?", ["Aprender uma nova função", "Fingir que nada mudou", "Quebrar a máquina"], "A <b>automação</b> muda as tarefas; aprender coisas novas abre outras portas."],
+      ["A tia do Caio atende clientes de <b>outro estado</b> sem sair de Curionópolis. O que torna isso possível?", ["O teletrabalho", "O caixa eletrônico", "O sensor de chuva"], "Trabalhar a distância, pela internet, é <b>teletrabalho</b>. E precisa de boa conexão."],
+      ["O que isso quer dizer para você?", ["Aprender a vida toda", "Parar de estudar", "Só aprender a jogar"], "Tecnologia + <b>habilidades humanas</b>, aprendendo a vida toda."])
   ];
   mais("m4", "desafio",
     msg("🔄 O que está acontecendo?", "💼 Mundo do trabalho", [["R", "🔁 Tarefa automatizada"], ["U", "🔄 Profissão mudou"], ["N", "🆕 Profissão nova"], ["D", "🏠 Trabalho a distância"]],
       "Use a tabela do 💡 Para começar.",
-      [["O caixa eletrônico faz o que o caixa da agência fazia", "R", "Tarefa repetitiva automatizada."], ["O mecânico usa computador para achar o defeito", "U", "A profissão mudou."],
-        ["Piloto de drone", "N", "Profissão nova."], ["A vendedora atende os clientes de casa, pela internet", "D", "Teletrabalho."], ["Analista de dados", "N", "Profissão nova."]],
+      [["O robô solda as peças do carro, no lugar de uma pessoa", "R", "Tarefa repetitiva automatizada."], ["O fotógrafo trocou o filme pela câmera digital", "U", "A profissão continua, de outro jeito."],
+        ["Criador de jogos para celular", "N", "Profissão nova."], ["A vendedora atende os clientes de casa, pela internet", "D", "Teletrabalho."], ["Quem cuida das redes sociais de uma loja", "N", "Profissão nova."]],
       "Você entendeu o mundo do trabalho! 🔄", "Tarefas são automatizadas, profissões mudam, surgem novas e o trabalho pode ser a distância."));
   mais("m4", "turbo",
     sin("🧑 Habilidades muito humanas", "Marque só as habilidades que <b>continuam muito humanas</b>.",
@@ -669,14 +669,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
   /* ---------- M5 · IA: impactos ---------- */
   A.m5.gancho = { html: "<p>📧 Um e-mail dizendo “Você ganhou um PRÊMIO GRÁTIS, clique já!” foi direto para a pasta Spam. Ninguém mexeu em nada.</p><p>🤔 Como o programa “sabia” que era spam? E se ele errar e esconder um e-mail importante?</p>" };
   A.m5.aplicar = [
-    rota("🛠️ Na vida real: como o filtro de spam aprende", "Coloque as etapas da IA <b>na ordem</b>.",
-      [["1️⃣", "Coletar dados: milhares de e-mails marcados como “spam” ou “normal”"], ["2️⃣", "Treinar: descobrir que “grátis” e “prêmio” aparecem muito no spam"],
-        ["3️⃣", "Testar: separar e-mails novos e conferir os erros"], ["4️⃣", "Usar: mandar sozinho para a pasta Spam"]],
+    rota("🛠️ Na vida real: o aplicativo que conhece as plantas", "Coloque as etapas da IA <b>na ordem</b>.",
+      [["1️⃣", "Coletar dados: milhares de fotos de folhas, cada uma com o nome da planta"], ["2️⃣", "Treinar: descobrir o formato e as bordas de cada folha"],
+        ["3️⃣", "Testar: mostrar fotos novas e conferir os erros"], ["4️⃣", "Usar: você aponta a câmera, e ele diz o nome da planta"]],
       "A IA aprendeu! 🤖", "Coletar dados, treinar, testar e usar."),
     VIDA(
       ["O chatbot deu uma resposta para o seu trabalho. O certo é…", ["Conferir em outra fonte: a IA também erra", "Copiar sem ler", "Acreditar porque ele falou com certeza"], "<b>Confira em outra fonte</b>: a IA também erra."],
-      ["Uma IA treinada quase só com fotos de um tipo de pessoa erra mais com as outras. Isso é…", ["Viés", "Teletrabalho", "Plágio"], "É o <b>viés</b>."],
-      ["A legenda automática ajuda…", ["Pessoas com deficiência auditiva e quem está num lugar barulhento", "Só quem não gosta de vídeo", "Ninguém"], "Ajuda <b>pessoas com deficiência</b>."])
+      ["O corretor do teclado troca sempre o nome <b>Curionópolis</b> por outra palavra. Por que isso acontece?", ["Ele viu poucos exemplos desse nome", "O teclado está com defeito", "A palavra está escrita errada"], "A IA aprende com exemplos: o que aparece pouco, ela <b>erra mais</b>."],
+      ["A legenda automática ajuda…", ["Quem não ouve bem o vídeo", "Só quem não gosta de vídeo", "Só quem fala outra língua"], "Ajuda <b>pessoas com deficiência</b>."])
   ];
   mais("m5", "desafio",
     msg("⚖️ Ajuda ou pede cuidado?", "🤖 IA na sociedade", [["A", "👍 Ajuda"], ["C", "⚠️ Pede cuidado"]],
@@ -694,11 +694,11 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
   A.m6.aplicar = [
     msg("🛠️ Na vida real: prejudica ou ajuda?", "🌱 Meio ambiente", [["P", "⚠️ Pode prejudicar"], ["A", "🌱 Pode ajudar"]],
       "Cada uso da tecnologia prejudica ou ajuda o meio ambiente?",
-      [["Satélites vigiando o desmatamento da Amazônia", "A", "Ajuda a proteger a floresta."], ["Celular jogado no lixo comum", "P", "Solta metais que contaminam a terra e a água."],
-        ["Sensor que rega só quando a terra está seca", "A", "Economiza água."], ["Trocar de celular sem precisar", "P", "Mais lixo e mais mineração."], ["Data center gastando muita energia e água", "P", "Para resfriar os computadores."]],
+      [["Aplicativo de rota que encurta o caminho do caminhão", "A", "Gasta menos combustível."], ["Carregador velho jogado no rio", "P", "Solta metais que contaminam a água."],
+        ["Vizinhos que combinam a carona pelo celular", "A", "Menos carros na rua."], ["TV ligada o dia todo, sem ninguém ver", "P", "Gasta energia à toa."], ["Computador novo comprado sem precisar", "P", "Mais lixo e mais mineração."]],
       "Mandou bem! 🌱", "A tecnologia tem dois lados para o meio ambiente."),
     VIDA(
-      ["O que fazer com os celulares velhos que não funcionam?", ["Levar a um ponto de coleta de lixo eletrônico", "Jogar no lixo da cozinha", "Enterrar no quintal"], "Leve a um <b>ponto de coleta</b>."],
+      ["O que fazer com os celulares velhos que não funcionam?", ["Levar a um ponto de coleta", "Jogar no lixo da cozinha", "Enterrar no quintal"], "Leve a um <b>ponto de coleta</b>."],
       ["O celular velho ainda funciona. Uma boa atitude é…", ["Doar", "Jogar no rio", "Quebrar"], "<b>Doar</b> ajuda alguém e evita o lixo."],
       ["O INPE usa imagens de satélite para…", ["Acompanhar o desmatamento da Amazônia", "Fazer a previsão das notas", "Jogar online"], "Para acompanhar o <b>desmatamento</b>."])
   ];
@@ -721,9 +721,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
         ["Uma pessoa surda que usa a Libras quer ler um site do governo", "V", "Traduz para a Libras com um avatar."], ["Uma pessoa com dificuldade de movimento não usa o mouse", "T", "Navega com a tecla Tab."]],
       "Tecnologia para todos! ♿", "Acessibilidade é fazer todas as pessoas conseguirem usar a tecnologia."),
     VIDA(
-      ["Você vai postar uma foto. Para quem usa leitor de tela, você escreve…", ["Um texto alternativo descrevendo a foto", "Nada", "Só figurinhas"], "Escreva o <b>texto alternativo</b>."],
-      ["A lei que diz que os sites precisam ser acessíveis é a…", ["Lei Brasileira de Inclusão (Lei nº 13.146/2015)", "LAI", "Lei do Inquilinato"], "É a <b>Lei Brasileira de Inclusão</b>."],
-      ["Você vai postar o vídeo da feira de ciências. Por que pôr legenda?", ["Mais gente entende: quem é surdo e quem está no ônibus sem fone", "Para o vídeo ficar mais pesado", "Só para enfeitar"], "Acessibilidade <b>ajuda todo mundo</b>."])
+      ["Você vai postar uma foto. Para quem usa leitor de tela, você escreve…", ["Um texto alternativo", "Só a data da foto", "Vários emojis"], "Escreva o <b>texto alternativo</b>."],
+      ["A lei que diz que os sites precisam ser acessíveis é a…", ["Lei Brasileira de Inclusão", "Lei de Acesso à Informação", "Lei Geral de Proteção de Dados"], "É a <b>Lei Brasileira de Inclusão</b>."],
+      ["Você vai postar o vídeo da feira de ciências. Por que pôr legenda?", ["Mais gente entende o vídeo", "O vídeo fica mais pesado", "O vídeo fica mais curto"], "Acessibilidade <b>ajuda todo mundo</b>."])
   ];
   mais("m7", "desafio",
     sin("🌐 Um site acessível", "Marque só o que deixa um site <b>acessível</b>.",
@@ -745,7 +745,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
       "Eleitor bem informado! 🗳️", "Conferir, desconfiar do que dá raiva ou medo, não repassar sem conferir e respeitar quem vota diferente."),
     VIDA(
       ["Quem organiza as eleições no Brasil é…", ["A Justiça Eleitoral, com o TSE", "O grupo da família", "A escola"], "É a <b>Justiça Eleitoral</b>, com o <b>TSE</b>."],
-      ["Sua prima fez 16 anos e quer votar. O que você diz a ela?", ["Pode, se tirar o título no prazo; não é obrigada", "Só com 18 anos", "É obrigada, senão paga multa"], "Aos 16 e 17 anos o voto é <b>facultativo</b>: ela escolhe."],
+      ["Sua prima fez 16 anos e quer votar. O que você diz a ela?", ["Pode, mas não é obrigada", "Só com 18 anos", "É obrigada, senão paga multa"], "Aos 16 e 17 anos o voto é <b>facultativo</b>: ela escolhe."],
       ["No fim da votação, a urna eletrônica imprime o…", ["Boletim de urna", "Título de eleitor", "Boleto"], "O <b>boletim de urna</b>."])
   ];
   mais("m8", "desafio",
@@ -757,4 +757,95 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim", {
     mem("🧩 Jogo da memória das eleições", [["TSE", "Tribunal Superior Eleitoral"], ["Urna eletrônica", "Registra os votos desde 1996"], ["Boletim de urna", "O total de votos daquela urna"],
       ["Voto facultativo", "Aos 16 e 17 anos"], ["e-Título", "O título de eleitor no celular"], ["Desinformação", "Boatos, montagens e vídeos falsos"]],
       "Informação confiável é parte da democracia."));
+})();
+
+/* ---------- ✨ Melhorias do 3º bimestre (27/12/2026, "Autorizo"): Desafio e Turbo com mais tarefas (a aula tem 35 min de missão), ⭐ Bônus
+   em toda missão, Turbo que junta missões passadas, Revisão com formatos variados e enunciado em toda tarefa. O Básico não cresceu. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-3bim"]; if (!A) return;
+  const poe = (m, nivel, i, ...novas) => A[m][nivel].splice(i, 0, ...novas);                                 // entra na posição i
+  const tira = (m, nivel, i) => A[m][nivel].splice(i, 1)[0];
+  const bonus = (m, b) => { b.titulo = "⭐ Bônus: " + b.titulo.replace(/^\S+\s(?=[A-ZÁÉÍÓÚ])/u, x => /[a-zà-ú]/i.test(x) ? x : ""); b.titulo = b.titulo.replace(/: (.)/u, (x, c) => ": " + c.toUpperCase()); delete b.maisTempo; A[m].bonus = [b]; };
+  const M = (titulo, app, botoes, texto, itens, explicacao) => ({ tipo: "mensagens", titulo, app, enunciado: "<p>" + texto + "</p>", botoes: botoes.map(([id, rot]) => ({ id, rot })), itens: itens.map(([t, c, why]) => ({ de: "", t, c, why })), explicacao });
+  const C = (titulo, texto, cats, itens, explicacao) => ({ tipo: "classificar", titulo, enunciado: "<p>" + texto + "</p>", categorias: cats.map(([id, rot, ic, desc]) => ({ id, rot, ic, desc })), itens: itens.map(([t, ic, c]) => ({ t, ic, c })), explicacao });
+  const L = (titulo, texto, pares, explicacao) => ({ tipo: "ligar", titulo, enunciado: "<p>" + texto + "</p>", pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const O = (titulo, texto, itens, dica, explicacao) => ({ tipo: "ordenar", titulo, enunciado: "<p>" + texto + "</p>", itens, dicas: [dica], explicacao });
+  const S = (titulo, texto, ops, dica, explicacao) => ({ tipo: "sinais", titulo, enunciado: "<p>" + texto + "</p>", opcoes: ops.map(([t, x]) => x === true ? { t, certo: true } : { t, certo: false, why: x }), dicas: [dica], explicacao });
+  const T = (titulo, texto, colunas, linhas, dica, explicacao) => ({ tipo: "tabela", titulo, enunciado: "<p>" + texto + "</p>", colunas, linhas: linhas.map(([t, op, r]) => [t, op ? { op, r } : { r }]), dicas: [dica], explicacao });
+  const de = (m, x) => Object.assign(x, { de: m });
+
+  /* M1 · método */
+  bonus("m1", tira("m1", "turbo", 1)); A.m1.turbo = [];   // a memória das soluções repetia o Básico
+  A.m1.desafio.push(M("Precisa mesmo de tecnologia?", "🏙️ Problemas do bairro", [["T", "💻 Tecnologia ajuda"], ["C", "🤝 Uma conversa resolve"]], "A tecnologia ajuda quando <strong>organiza informações, avisa muita gente ou mostra dados</strong>.", [["O vizinho ouve música alta à noite.", "C", "Uma conversa com respeito vem primeiro."], ["Saber em que ruas mais lâmpadas queimam.", "T", "Um mapa ou uma planilha organiza."], ["Avisar 300 famílias que a aula foi cancelada.", "T", "Uma mensagem automática chega a todas."], ["Dois colegas querem a mesma mesa.", "C", "Os dois combinam na hora."], ["Descobrir a que hora o rio começa a subir.", "T", "Um sensor mede sozinho, até de madrugada."]], "Nem todo problema pede aplicativo. Escolher bem também é pensar como programador."));
+  A.m1.turbo.push(T("🔢 Por onde começar?", "Um jeito de comparar problemas: <strong>multiplique</strong> as pessoas afetadas pelos dias do mês em que ele acontece (dados inventados).", ["Problema", "Resultado"], [["Rua escura: 50 pessoas, 30 dias", null, "1500"], ["Poça na chuva: 200 pessoas, 4 dias", null, "800"], ["Ônibus atrasado: 40 pessoas, 25 dias", null, "1000"], ["Por esta conta, qual vem primeiro?", ["Rua escura", "Poça na chuva", "Ônibus atrasado"], "Rua escura"]], "50 × 30: faça 5 × 3 e ponha os dois zeros.", "1500, 800 e 1000: a rua escura afeta menos gente por dia do que a poça, mas acontece todo dia. O número ajuda a decidir; o perigo de cada caso também conta."),
+  C("Decomponha: lixo na rua fora do dia", "Separe as anotações da turma nas partes do método.", [["Q", "Quem sofre?", "🙋", "pessoas afetadas"], ["D", "Que dados?", "📊", "o que medir"], ["S", "Que solução?", "💡", "o que fazer"]], [["Moradores e garis", "🧑‍🔧", "Q"], ["Em que dia o caminhão passa em cada rua", "🚛", "D"], ["Mensagem na véspera da coleta", "💬", "S"], ["Crianças que brincam na calçada", "🧒", "Q"], ["Quantos sacos aparecem fora do dia", "🗑️", "D"], ["Placa com o dia da coleta", "🪧", "S"]], "Uma lista bagunçada virou um plano: isso é decomposição."),
+  S("🧪 Testar de verdade", "O aplicativo da turma está quase pronto. Marque o que é um <strong>bom teste</strong>.", [["Pedir a uma pessoa idosa que use, e observar", true], ["Perguntar o que ficou difícil", true], ["Mudar e testar de novo", true], ["Mostrar só para amigos que elogiam tudo", "Elogio não mostra o que precisa melhorar."], ["Só mostrar quando estiver perfeito", "Sem teste, nunca se sabe se está bom."]], "Quem vai usar precisa testar.", "Observar, perguntar, mudar e testar de novo: o passo 6 volta para o começo."));
+
+  /* M2 · dados abertos */
+  bonus("m2", tira("m2", "turbo", 0));
+  A.m2.desafio.push(T("🔢 Tire mais da tabela", "Pedidos (inventados): <strong>Flores 12 · Rio 7 · Novo 15 · Serra 6</strong>. Total: 40. Faça as contas; a média é o total <strong>dividido</strong> pelos 4 bairros.", ["Pergunta", "Resposta"], [["Quantos pedidos o Novo tem a mais que o da Serra?", null, "9"], ["Qual é a média por bairro?", null, "10"], ["Quantos bairros ficaram acima da média?", null, "2"], ["Consertando 5 por dia, em quantos dias os 40 ficam prontos?", null, "8"]], "Média: 40 ÷ 4.", "15 − 6 = 9 · 40 ÷ 4 = 10 · Flores e Novo passam de 10 · 40 ÷ 5 = 8 dias. A mesma tabela responde a muitas perguntas."));
+  A.m2.turbo.push(S("O que a tabela permite concluir?", "Tabela: <strong>Flores 12 · Rio 7 · Novo 15 · Serra 6</strong> pedidos no mês. Marque só o que os dados <strong>mostram</strong>.", [["O Bairro Novo fez mais pedidos neste mês", true], ["Rio e Serra, juntos, têm menos pedidos que o Novo", true], ["A tabela não diz o tamanho de cada bairro", true], ["No mês que vem, será tudo igual", "A tabela só fala deste mês."], ["No Bairro da Serra, não há lâmpada queimada", "Há 6 pedidos lá. E pode haver quem não pediu."]], "Só vale o que está nos números.", "7 + 6 = 13, menos que 15. Dado bom não fala mais do que mostra: cuidado com a conclusão apressada."),
+  M("Pode publicar? (com a Missão 1 🔁)", "📂 Dados do projeto da turma", [["S", "✅ Pode publicar"], ["N", "🙈 Tire os dados pessoais antes"]], "A turma vai publicar os dados do projeto. O que precisa de cuidado?", [["Quantas lâmpadas queimadas há em cada rua", "S", "Não identifica ninguém."], ["Nome e telefone de quem fez cada pedido", "N", "São dados pessoais."], ["O gasto da prefeitura com lâmpadas", "S", "É dado aberto."], ["O endereço da casa de quem reclamou", "N", "Mostra onde a pessoa mora."], ["A média de dias até o conserto", "S", "É um número da cidade."]], "Junte e conte: o número ajuda a todos. O nome fica protegido."));
+
+  /* M3 · desigualdade digital */
+  bonus("m3", tira("m3", "turbo", 0)); A.m3.turbo = []; tira("m3", "desafio", 1);   // a lista do que diminui já está no Básico
+  A.m3.desafio.push(C("Cada parte pede uma solução", "A solução ajuda mais em qual parte da desigualdade digital?", [["A", "Acesso", "📱", "ter aparelho e internet"], ["Q", "Qualidade", "⚡", "conexão e aparelho bons"], ["H", "Habilidade", "🧠", "saber usar"]], [["Levar internet ao povoado que não tem sinal", "📡", "A"], ["Curso de celular para os avós", "👵", "H"], ["Trocar a conexão que cai toda hora", "🔌", "Q"], ["Doar computador a quem não tem nenhum", "💻", "A"], ["Oficina para reconhecer golpes", "🎣", "H"], ["Um aparelho para cada irmão, em vez de um para quatro", "👨‍👩‍👧‍👦", "Q"]], "Dar o aparelho não basta: sem conexão boa e sem saber usar, a desigualdade continua."),
+  T("🔢 Os números do mundo", "Em 2025, de cada <strong>100</strong> pessoas, estavam conectadas <strong>94</strong> nos países ricos e <strong>23</strong> nos mais pobres. <strong>Tire</strong> de 100 para achar quem está fora. Depois, <strong>subtraia</strong> os conectados: 94 − 23.", ["De cada 100 pessoas…", "Quantas"], [["Fora da internet nos países ricos", null, "6"], ["Fora da internet nos países mais pobres", null, "77"], ["Diferença de conectados entre os dois", null, "71"]], "100 menos os conectados.", "100 − 94 = 6 · 100 − 23 = 77 · 94 − 23 = 71. Nascer num lugar ou em outro muda muito a chance de estar conectado."));
+  A.m3.turbo.push(M("Igual ou com equidade?", "⚖️ Como dividir?", [["E", "⚖️ Equidade"], ["I", "➖ Igual para todos"]], "Equidade é dar <strong>mais apoio a quem tem menos</strong>.", [["5 computadores para cada escola, sem olhar quantos alunos ela tem", "I", "Todas recebem o mesmo."], ["Mais computadores para a escola que não tem nenhum", "E", "Quem tem menos recebe mais."], ["Wi-Fi gratuito primeiro no povoado sem internet", "E", "Começa por quem está fora."], ["Uma aula extra para quem nunca usou o computador", "E", "Apoio a mais para chegar junto."], ["O mesmo folheto entregue em todas as casas", "I", "Todos recebem igual."]], "Às vezes, dar igual é certo. Mas, quando alguns estão muito atrás, só o apoio a mais faz todos chegarem juntos."),
+  T("🔢 A conta do laboratório", "Uma turma de <strong>30 alunos</strong> usa um laboratório com <strong>15 computadores</strong>, em aulas de <strong>50 minutos</strong>. <strong>Divida</strong>.", ["Situação", "Resposta"], [["Alunos por computador", null, "2"], ["Minutos de uso para cada um, revezando", null, "25"], ["5 computadores quebraram: alunos por computador", null, "3"], ["Quantos computadores faltam para ter 1 por aluno, com os 15 funcionando?", null, "15"]], "30 ÷ 15 e depois 50 ÷ 2.", "30 ÷ 15 = 2 · 50 ÷ 2 = 25 · 30 ÷ 10 = 3 · 30 − 15 = 15. Aparelho quebrado também é desigualdade: consertar conta!"),
+  S("Onde pôr o Wi-Fi gratuito? (com as Missões 1 e 2 🔁)", "A cidade só pode instalar em 3 lugares. Que <strong>dados</strong> ajudam a escolher?", [["Quantas casas de cada bairro têm internet", true], ["Quantas pessoas moram em cada bairro", true], ["Onde ficam as escolas e as praças", true], ["O nome e a senha de cada morador", "É dado pessoal, e a senha nunca se pede."], ["A cor das casas de cada rua", "Não ajuda na decisão."]], "Quem sofre mais? Onde muita gente passa?", "Quem está sem internet, quantos são e onde se reúnem: com esses dados, a escolha tem equidade."));
+
+  /* M4 · trabalho */
+  bonus("m4", tira("m4", "turbo", 0)); A.m4.turbo = [];   // as habilidades humanas já estão no Básico
+  A.m4.desafio.push(M("Proposta possível ou vaga?", "🗳️ Ideias da turma", [["P", "✅ Ação possível"], ["V", "🌫️ Vaga demais"]], "Boa proposta diz <strong>o que fazer</strong>, onde, quando ou para quem.", [["“Alguém devia resolver isso.”", "V", "Quem? Como?"], ["“Curso gratuito à noite, na escola, para quem perdeu a vaga.”", "P", "Diz o quê, quando, onde e para quem."], ["“As pessoas precisam se conscientizar.”", "V", "Não diz o que fazer."], ["“Combinar que mensagem de trabalho só vai até as 20h.”", "P", "É clara e dá para cumprir."], ["“Caixa de coleta de pilhas na entrada da escola, toda sexta.”", "P", "Lugar e dia certos."]], "Desafio, quem é afetado e ação possível: com os três passos, a ideia sai do papel."));
+  A.m4.turbo.push(T("🔢 A máquina e o caixa", "Uma pessoa no caixa atende <strong>20 clientes por hora</strong>; a máquina, <strong>30</strong>. O dia tem <strong>8 horas</strong>. <strong>Multiplique</strong>.", ["Situação", "Clientes"], [["A pessoa, num dia", null, "160"], ["A máquina, num dia", null, "240"], ["A máquina, num dia em que ficou 3 horas quebrada", null, "150"], ["A pessoa e a máquina juntas, num dia normal", null, "400"]], "Com 3 horas paradas, sobram 5 horas.", "20 × 8 = 160 · 30 × 8 = 240 · 30 × 5 = 150 · 160 + 240 = 400. A máquina é rápida, mas alguém precisa consertar, e juntas elas atendem mais."),
+  M("Pessoa, máquina ou os dois?", "👥 Quem faz melhor?", [["P", "🧑 Pessoa"], ["M", "🤖 Máquina"], ["J", "🤝 Os dois juntos"]], "Nem sempre é um <strong>ou</strong> outro.", [["Somar 10 mil notas fiscais", "M", "Repetitivo e com muitos números."], ["Acalmar um cliente que está chorando", "P", "Pede empatia."], ["O programa mostra o defeito do carro, e o mecânico decide o conserto", "J", "A máquina acha; a pessoa resolve."], ["O tradutor automático traduz, e a professora corrige o sentido", "J", "Um acelera; a outra cuida da qualidade."], ["Criar uma brincadeira nova para a festa", "P", "Pede criatividade."]], "O trabalho do futuro costuma ser em dupla: a máquina repete e calcula; a pessoa decide, cria e cuida."),
+  S("Trabalho e desigualdade (com a Missão 3 🔁)", "Marque o que é <strong>verdade</strong>.", [["Quem não tem internet perde vagas que só aparecem on-line", true], ["Curso gratuito ajuda quem perdeu a vaga a recomeçar", true], ["O teletrabalho precisa de uma conexão boa", true], ["A automação afeta todo mundo do mesmo jeito", "Quem faz tarefa repetitiva é mais afetado."], ["Quem sabe tecnologia não precisa de habilidade humana", "As duas se completam."]], "Pense em acesso, qualidade e habilidade.", "A desigualdade digital vira desigualdade no emprego. Por isso, internet e curso também são política de trabalho."));
+
+  /* M5 · inteligência artificial */
+  bonus("m5", tira("m5", "turbo", 1)); tira("m5", "desafio", 2);   // repetia a 1ª tarefa do Desafio
+  A.m5.desafio.push(M("Treino bom ou com viés?", "🧪 Exemplos usados no treino", [["B", "✅ Treino bom"], ["V", "⚠️ Vai ter viés"]], "A IA só conhece o que viu nos exemplos. Como vai ficar cada uma?", [["Vozes de pessoas de todas as regiões do Brasil", "B", "Exemplos variados."], ["Só vozes de adultos, para um aplicativo de crianças", "V", "Vai errar com voz de criança."], ["Fotos de ruas com sol, com chuva e à noite", "B", "Conhece várias situações."], ["Só fotos de gatos pretos, para reconhecer qualquer gato", "V", "Vai errar com gatos de outras cores."]], "Pergunte sempre: quem ou o que ficou <strong>de fora</strong> dos exemplos?"));
+  A.m5.turbo.push(T("🔢 O viés em números", "Uma IA aprende a separar gatos e cachorros com <strong>90 fotos de gatos</strong> e <strong>10 de cachorros</strong>. <strong>Some</strong> e compare.", ["Pergunta", "Resposta"], [["Quantas fotos ao todo?", null, "100"], ["Com quem ela deve errar mais?", ["Gatos", "Cachorros"], "Cachorros"], ["Quantas fotos de cachorros faltam para igualar?", null, "80"], ["Se ela responder “gato” para todas as 100 fotos, quantas acerta?", null, "90"]], "Para igualar, os dois grupos precisam ter 90.", "90 + 10 = 100 · 90 − 10 = 80. E veja o perigo: chutando sempre “gato”, ela acerta 90 de 100 e parece boa, sem ter aprendido nada sobre cachorros!"),
+  M("Uso honesto da IA?", "🏫 Trabalho de História", [["H", "✅ Honesto e seguro"], ["N", "🚫 Não pode"]], "Cada aluno usou o chatbot de um jeito.", [["Pediu para explicar de outro jeito o que não entendeu.", "H", "Usou para estudar."], ["Copiou a resposta inteira e entregou como sua.", "N", "Não aprendeu, e pode ser plágio."], ["Conferiu a data no livro antes de usar.", "H", "A IA pode inventar."], ["Mandou a foto do próprio documento para o chatbot.", "N", "Dado pessoal não vai para o chatbot."], ["Escreveu o texto e contou que pediu ideias à IA.", "H", "Foi honesto com o professor."]], "Conferir, estudar, proteger os dados e contar que usou: as quatro regras."),
+  S("📷 Câmeras que reconhecem rostos (com a Missão 2 🔁)", "A cidade quer instalar. Que perguntas a turma deve fazer?", [["Onde os dados do rosto ficam guardados?", true], ["Por quanto tempo ficam guardados?", true], ["Ela erra mais com algum grupo de pessoas?", true], ["A câmera combina com a cor da praça?", "A cor não protege os dados de ninguém."], ["Qual é a marca preferida do prefeito?", "Não protege ninguém."]], "Pense em dados pessoais e em viés.", "Guarda, tempo e erro: perguntar isso é ser cidadão na era da IA."));
+
+  /* M6 · meio ambiente */
+  bonus("m6", tira("m6", "turbo", 1)); A.m6.turbo = []; tira("m6", "desafio", 1);   // as atitudes já estão no Básico
+  A.m6.desafio.push(M("Consertar, doar ou levar à coleta?", "♻️ A gaveta de eletrônicos", [["C", "🔧 Consertar"], ["D", "🎁 Doar"], ["P", "♻️ Ponto de coleta"]], "A família abriu a gaveta. Qual é o melhor destino de cada um?", [["Pilhas gastas", "P", "Não têm conserto e contaminam a terra."], ["Um tablet que liga bem, mas ninguém usa", "D", "Ainda serve para alguém."], ["O fone com o fio solto", "C", "Um conserto simples resolve."], ["O carregador queimado, sem conserto", "P", "É lixo eletrônico."], ["O computador lento, que só precisa de limpeza", "C", "Ganha mais vida."]], "Consertar, depois doar e, por último, a coleta. No lixo comum, nunca."),
+  T("🔢 Lendo os números do desmatamento", "Dados <strong>inventados</strong>, em km²: <strong>ano 1: 100 · ano 2: 80 · ano 3: 90</strong>. <strong>Some</strong> e compare.", ["Pergunta", "Resposta"], [["Total dos três anos", null, "270"], ["Quanto diminuiu do ano 1 para o ano 2", null, "20"], ["Quanto aumentou do ano 2 para o ano 3", null, "10"], ["Que sistema do INPE calcula o total do ano?", ["DETER", "PRODES"], "PRODES"]], "DETER é de alerta; PRODES, de ano.", "100 + 80 + 90 = 270 · 100 − 80 = 20 · 90 − 80 = 10. O PRODES mostra se o ano foi melhor ou pior; o DETER avisa a tempo de agir."));
+  A.m6.turbo.push(T("🔢 Quanto dura um celular?", "Compare quem troca de celular <strong>a cada 2 anos</strong> com quem troca <strong>a cada 4</strong>, durante <strong>12 anos</strong>. <strong>Divida</strong>.", ["Situação", "Celulares"], [["Trocando a cada 2 anos", null, "6"], ["Trocando a cada 4 anos", null, "3"], ["Quantos cada pessoa evita de jogar fora", null, "3"], ["Quantos uma turma de 30 alunos evita", null, "90"]], "12 ÷ 2 e 12 ÷ 4.", "12 ÷ 2 = 6 · 12 ÷ 4 = 3 · 6 − 3 = 3 · 3 × 30 = 90. Usar por mais tempo é a atitude mais simples e a que mais evita lixo."),
+  M("Um lado ou os dois? (com a Missão 5 🔁)", "⚖️ A tecnologia e o planeta", [["A", "🌱 Só ajuda"], ["P", "⚠️ Só prejudica"], ["D", "🔁 Os dois lados"]], "Muitas tecnologias ajudam <strong>e</strong> custam caro para a natureza.", [["A IA prevê pragas na plantação, e o treino dela gasta muita energia.", "D", "Ajuda o agricultor, mas tem um custo."], ["Pilha jogada no rio.", "P", "Só contamina."], ["Desligar os monitores no recreio.", "A", "Economiza energia, sem custo."], ["O data center guarda aulas on-line e usa muita água para resfriar.", "D", "É útil e gasta."], ["Trocar de celular só porque saiu outro modelo.", "P", "Mais lixo e mais mineração, sem precisar."]], "Pensar nos dois lados ajuda a escolher melhor: usar quando vale a pena e gastar menos."),
+  S("Antes de doar o celular (com a segurança do 2º bimestre 🔁)", "Doar é ótimo, mas os seus dados não vão junto. O que fazer antes?", [["Copiar as fotos para outro lugar", true], ["Sair de todas as contas", true], ["Apagar tudo do aparelho", true], ["Deixar a senha num papel para quem receber", "Quem recebe cria as contas dele."], ["Entregar com o seu e-mail aberto", "A pessoa veria todas as suas mensagens."]], "Backup, contas e limpeza.", "Primeiro a cópia, depois sair das contas e apagar tudo. Aí, sim, o aparelho começa vida nova."));
+
+  /* M7 · acessibilidade */
+  bonus("m7", tira("m7", "turbo", 0)); A.m7.turbo = []; tira("m7", "desafio", 1);   // a memória e a 2ª lista repetiam as tarefas de antes
+  A.m7.desafio.push(M("Quem fica de fora?", "🌐 Problemas encontrados no site", [["V", "👁️ Quem não enxerga"], ["O", "👂 Quem não ouve"], ["T", "🖐️ Quem não usa o mouse"]], "Cada falha deixa alguém de fora. Quem?", [["Foto sem descrição", "V", "O leitor de tela não tem o que ler."], ["Vídeo sem legenda", "O", "A fala se perde."], ["Menu que só abre com o mouse", "T", "O teclado também precisa funcionar."], ["Aviso dado só por áudio", "O", "Falta o texto."], ["Botão que é só um desenho, sem nome", "V", "O leitor de tela não sabe o que é."]], "Descrição, legenda e teclado: três cuidados simples que incluem muita gente."),
+  T("🖼️ O melhor texto alternativo", "O leitor de tela vai ler a descrição em voz alta. Qual ajuda mais?", ["A foto", "Descrição"], [["O time de futsal com a taça", ["“foto123.jpg”", "“Time de futsal da escola levanta a taça na quadra”", "“Que lindo!”"], "“Time de futsal da escola levanta a taça na quadra”"], ["O cartaz da feira de ciências", ["“Cartaz: Feira de Ciências, 12 de agosto, às 8h, no pátio”", "“Cartaz colorido”", "“Clique aqui”"], "“Cartaz: Feira de Ciências, 12 de agosto, às 8h, no pátio”"], ["Um gráfico que mostra a chuva subindo", ["“Gráfico”", "“Imagem de números”", "“Gráfico: a chuva sobe de 50 para 90 mm em três meses”"], "“Gráfico: a chuva sobe de 50 para 90 mm em três meses”"]], "Feche os olhos e imagine só ouvindo a frase.", "A boa descrição diz o que importa na imagem: quem, o quê, onde e, no cartaz, a informação escrita."));
+  A.m7.turbo.push(O("Um vídeo para todo mundo", "A turma vai publicar o vídeo da feira com legenda. Coloque em ordem.", ["Gravar o vídeo com som claro", "Gerar a legenda automática", "Corrigir os erros da legenda", "Pedir a um colega que assista sem som, já com a legenda corrigida", "Publicar o vídeo"], "O colega testa a legenda já corrigida.", "Gravar → legendar → corrigir → testar → publicar. O teste sem som mostra se a legenda dá conta."),
+  T("🔢 Quanto custa legendar?", "Corrigir a legenda leva <strong>4 minutos para cada minuto</strong> de vídeo. <strong>Multiplique</strong>.", ["Situação", "Minutos"], [["Um vídeo de 10 minutos", null, "40"], ["3 vídeos de 5 minutos: total de vídeo", null, "15"], ["Tempo para corrigir esses 3 vídeos", null, "60"], ["Dividindo entre 4 alunos, quanto para cada um?", null, "15"]], "3 × 5 = 15 minutos de vídeo.", "10 × 4 = 40 · 3 × 5 = 15 · 15 × 4 = 60 · 60 ÷ 4 = 15. Em equipe, 15 minutos de cada um incluem muita gente."),
+  S("Tudo se liga (com as Missões 3 e 5 🔁)", "Marque o que é <strong>verdade</strong>.", [["A IA escreve a legenda, e uma pessoa confere", true], ["Acessibilidade diminui a desigualdade digital", true], ["O leitor de tela precisa da descrição da foto", true], ["A legenda automática nunca erra", "A IA também erra: confira os nomes."], ["Acessibilidade só serve para pessoas com deficiência", "A legenda ajuda até quem está num lugar barulhento."]], "Lembre: a IA também erra.", "Tecnologia, mais uma pessoa que confere, mais respeito: isso é inclusão."));
+
+  /* M8 · eleições e informação */
+  bonus("m8", tira("m8", "turbo", 1)); { const comp = tira("m8", "turbo", 0); tira("m8", "desafio", 1); A.m8.desafio.push(comp,   // as atitudes já estão no Básico
+    T("🎂 Pode votar?", "Imagine que quem já pode votar tem o título em dia. O que vale para cada idade?", ["Idade", "O voto é"], [["15 anos", ["ainda não pode", "opcional", "obrigatório"], "ainda não pode"], ["16 anos", ["ainda não pode", "opcional", "obrigatório"], "opcional"], ["30 anos", ["ainda não pode", "opcional", "obrigatório"], "obrigatório"], ["75 anos", ["ainda não pode", "opcional", "obrigatório"], "opcional"]], "Releia a linha “Idade para votar” do 💡 Para começar.", "Antes dos 16, ainda não. Aos 16 e 17, vota quem quiser. Dos 18 em diante, é obrigatório, e depois dos 70 volta a ser opcional.")); }
+  A.m8.turbo.push(T("🧾 Leia o boletim de urna", "Eleição <strong>inventada</strong> do grêmio da escola: <strong>Chapa Azul 120 · Chapa Verde 95 · brancos e nulos 15</strong>. Podiam votar <strong>250</strong> alunos. <strong>Some</strong> e compare.", ["Pergunta", "Votos"], [["Quantos votaram ao todo?", null, "230"], ["Diferença entre as duas chapas", null, "25"], ["Quantos alunos não votaram?", null, "20"]], "Some as três linhas do boletim.", "120 + 95 + 15 = 230 · 120 − 95 = 25 · 250 − 230 = 20. O boletim existe para qualquer pessoa poder conferir o total."),
+  M("Que emoção o boato usa?", "📲 Mensagens que chegam em toda eleição", [["R", "😡 Raiva"], ["E", "😨 Medo"], ["P", "⏰ Pressa"]], "Boato mexe com a gente para ser repassado. Que botão ele aperta?", [["“É revoltante! Olhem isso e divulguem!”", "R", "Quer que você se irrite."], ["“Repasse antes que apaguem!”", "P", "Não quer que você confira."], ["“Vão acabar com tudo! Tenham medo!”", "E", "Assusta para espalhar."], ["“Só hoje dá tempo de avisar todo mundo!”", "P", "Pressa de novo."], ["“Que absurdo, que ódio!”", "R", "Com raiva, ninguém confere."]], "Sentiu raiva, medo ou pressa? Pare. É aí que se confere, seja qual for o lado."),
+  S("O vídeo parece real… (com a Missão 5 🔁)", "Pode ser um deepfake feito com IA. O que ajuda a <strong>descobrir</strong>?", [["Procurar a mesma fala em fontes oficiais e jornais", true], ["Ver se as agências de checagem falaram dele", true], ["Reparar se a boca combina com a voz", true], ["Confiar, porque a voz é igualzinha", "A IA também imita a voz."], ["Perguntar só no grupo que mandou", "Todos viram a mesma mensagem."]], "Procure fora do lugar em que o vídeo apareceu.", "Fonte oficial, checagem e olhar atento. Enquanto não souber, não repasse."));
+
+  /* Revisão */
+  A.rv.desafio.push(de("m2", T("Desafio M2: leia a tabela", "Livros emprestados (inventado): <strong>6º ano 20 · 7º ano 35 · 8º ano 15 · 9º ano 30</strong>. <strong>Some</strong> e compare.", ["Pergunta", "Resposta"], [["Total de livros", null, "100"], ["Ano que mais pegou livros", ["6º ano", "7º ano", "9º ano"], "7º ano"], ["Quantos o 7º pegou a mais que o 8º", null, "20"]], "20 + 35 + 15 + 30.", "Total 100. O 7º ano lidera com 35, e 35 − 15 = 20.")),
+    de("m3", C("Desafio M3: que parte falta?", "Separe os casos.", [["A", "Acesso", "📱", "não tem"], ["Q", "Qualidade", "⚡", "tem, mas é ruim"], ["H", "Habilidade", "🧠", "não sabe usar"]], [["Não há internet no povoado", "🏞️", "A"], ["O vídeo da aula trava o tempo todo", "⏳", "Q"], ["Tem celular, mas não sabe marcar a consulta", "🩺", "H"]], "Falta ter, falta ser bom ou falta saber.", "Sem sinal: acesso. Trava: qualidade. Não sabe marcar: habilidade.")),
+    de("m5", M("Desafio M5: o chatbot e eu", "🤖 Regras da IA", [["S", "✅ Certo"], ["N", "🚫 Errado"]], "Julgue cada atitude.", [["Conferir a resposta em outra fonte", "S", "Ela pode inventar."], ["Colocar o meu endereço para a resposta ficar melhor", "N", "É dado pessoal."], ["Contar ao professor que usei", "S", "É ser honesto."]], "Conferir, proteger e ser honesto.")));
+  poe("rv", "turbo", 0, de("m1", L("Turbo M1: que parte do método é esta?", "O problema é o <strong>ônibus atrasado</strong>. Ligue cada anotação à parte do método.", [["Os alunos que chegam tarde à aula", "Quem sofre"], ["A hora em que o ônibus passou em cada dia", "Que dados"], ["Mensagem que avisa o atraso", "Que solução"], ["Perguntar às famílias se o aviso ajudou", "Testar"]], "Quem sofre → dados → solução → teste: cada anotação tem o seu lugar no método.")),
+    de("m4", L("Turbo M4: o que aconteceu?", "Ligue o exemplo ao que a tecnologia fez.", [["O aplicativo faz o que o caixa da agência fazia", "A tarefa foi automatizada"], ["O mecânico usa computador", "A profissão mudou"], ["Piloto de drone", "Surgiu uma profissão nova"], ["A vendedora atende de casa", "Trabalho a distância"]], "Automatizar, mudar, surgir e trabalhar de longe: quatro efeitos.")),
+    de("m6", S("Turbo M6: menos lixo eletrônico", "Marque o que ajuda.", [["Consertar antes de trocar", true], ["Doar o que ainda funciona", true], ["Trocar de celular todo ano", "Mais lixo e mais mineração."], ["Pôr a bateria no lixo comum", "Ela contamina a terra e a água."]], "Quanto mais tempo de uso, melhor.", "Consertar e doar fazem o aparelho durar.")),
+    de("m7", T("Turbo M7: que recurso ajuda?", "Escolha o recurso.", ["Quem", "Recurso"], [["Pessoa cega que quer ouvir a tela", ["leitor de tela", "legenda"], "leitor de tela"], ["Pessoa surda que vê um vídeo", ["alto contraste", "legenda"], "legenda"], ["Avó que não enxerga letra pequena", ["alto contraste e letra grande", "leitor de Libras"], "alto contraste e letra grande"]], "Ouvir, ler ou enxergar melhor?", "Leitor de tela lê; legenda escreve a fala; contraste e letra grande ajudam a enxergar.")),
+    de("m8", M("Turbo M8: antes de repassar", "🗳️ Véspera de eleição", [["C", "🔎 Conferir antes"], ["R", "🚫 Não ajuda"]], "Que atitude protege a informação?", [["Olhar o site da Justiça Eleitoral", "C", "É a fonte oficial."], ["Repassar porque veio de um parente", "R", "Parente também se engana."], ["Procurar numa agência de checagem", "C", "Elas conferem boatos."]], "Fonte oficial e checagem, sempre, seja qual for o candidato.")));
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. Todas as palavras estão no 🧠 Resumo da Aula.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

@@ -79,6 +79,7 @@ Compartilhar leva **um segundo**. Desfazer pode ser **impossível**: alguém pod
 - **Expor**: deixar alguém (ou você) visível de um jeito que pode trazer problema.
 - **Localização em tempo real**: mostrar no mapa onde você está naquele momento.
 - **ECA Digital**: lei de 2025 que protege crianças e adolescentes na internet.
+- **Link**: endereço que, ao ser tocado, abre uma página da internet.
 ### 🌎 Onde eu uso isso?
 - Ao repassar um **vídeo engraçado** de alguém no grupo.
 - Ao postar uma **foto com o uniforme** da escola.
@@ -86,7 +87,7 @@ Compartilhar leva **um segundo**. Desfazer pode ser **impossível**: alguém pod
 ### 🎯 Missão
 🟢 **Básico** — no portal: decida o que compartilhar, marque o que expõe você numa foto e coloque as perguntas em ordem.
 🟡 **Desafio** — no portal: o grupo da turma: compartilhar ou não?
-🔴 **Turbo** — no portal: complete o texto do compartilhar com responsabilidade.
+🔴 **Turbo** — no portal: faça a conta do repasse.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -147,7 +148,7 @@ Compartilhar leva um segundo; desfazer pode ser impossível (**prints**). Antes,
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe as fontes mais e menos confiáveis, ligue cada pergunta ao que ela procura e marque os sinais de alerta.
 🟡 **Desafio** — no portal: duas notícias sobre o mesmo assunto: qual é mais confiável?
-🔴 **Turbo** — no portal: caça-palavras das fontes.
+🔴 **Turbo** — no portal: coloque em ordem as 5 perguntas da fonte.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Fonte é de onde vem a informação.
@@ -192,7 +193,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que é dentro e fora da bolha, ligue cada termo ao seu significado e responda sobre o viés de confirmação.
 🟡 **Desafio** — no portal: essa atitude fura a bolha ou reforça?
-🔴 **Turbo** — no portal: complete o texto da bolha.
+🔴 **Turbo** — no portal: veja a bolha se fechar, em números.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Viés de confirmação é acreditar mais rápido no que combina com o que já pensamos.
@@ -240,7 +241,7 @@ A **LGPD** (Lei Geral de Proteção de Dados) dá direitos a você: **saber** qu
 ### 🎯 Missão
 🟢 **Básico** — no portal: no simulador, escolha os cookies e leia os termos do FotoTop; classifique cada frase dos termos (👍 tranquila ou ⚠️ atenção) e use os seus direitos da LGPD.
 🟡 **Desafio** — no portal: compare os termos de dois jogos e decida qual protege melhor os seus dados.
-🔴 **Turbo** — no portal: jogo da memória das perguntas antes de aceitar os termos.
+🔴 **Turbo** — no portal: leia os termos de um aplicativo inventado.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Clicar em “Li e aceito” é concordar com um contrato.
@@ -327,7 +328,7 @@ Como os pés deixam marcas na areia, tudo o que você faz na internet deixa **ra
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe pegada ativa e passiva, marque o que cuida bem da pegada e responda sobre os rastros.
 🟡 **Desafio** — no portal: essa atitude deixa a pegada melhor ou pior?
-🔴 **Turbo** — no portal: jogo da memória da pegada digital.
+🔴 **Turbo** — no portal: daqui a 10 anos, você teria orgulho?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Pegada digital é o conjunto de rastros que deixamos na internet.
@@ -367,7 +368,7 @@ A **pegada digital** é o conjunto de **rastros** na internet. **Ativa**: o que 
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque os passos da checagem em ordem, ligue cada termo ao seu significado e marque o que ajuda a checar uma foto.
 🟡 **Desafio** — no portal: cheque a notícia: verdadeira ou falsa?
-🔴 **Turbo** — no portal: caça-palavras da checagem.
+🔴 **Turbo** — no portal: dê o veredito da checagem.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Checagem de fatos é conferir se uma informação é verdadeira.
@@ -405,7 +406,7 @@ O **feed** não mostra tudo na ordem em que foi postado. Um **algoritmo de recom
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada ação ao que o algoritmo entende, marque o que treina o algoritmo e responda sobre o objetivo dele.
 🟡 **Desafio** — no portal: o feed da Bia: por que apareceu isso?
-🔴 **Turbo** — no portal: complete o texto do algoritmo.
+🔴 **Turbo** — no portal: seja o algoritmo e some os pontos.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O feed mostra tudo na ordem em que foi postado.

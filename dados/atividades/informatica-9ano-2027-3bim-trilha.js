@@ -19,13 +19,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         pares: [{ a: "Marcar onde estão os problemas", b: "🗺️ Mapa" }, { a: "Medir sozinho a chuva", b: "📡 Sensor" }, { a: "Avisar muita gente", b: "💬 Mensagem" }],
         explicacao: "Marcar = mapa; medir = sensor; avisar = mensagem." },
       { tipo: "escolha", titulo: "Passo 2 · O primeiro passo",
-        perguntas: [{ p: "O primeiro passo é:", opcoes: ["Observar", "Testar"], certo: 0 }],
+        perguntas: [{ p: "O primeiro passo é:", opcoes: ["Observar", "Testar"], certo: 0, why: "Antes de resolver, é preciso ver." }],
         explicacao: "Observar." },
       { tipo: "escolha", titulo: "Passo 3 · Quem sofre?",
-        perguntas: [{ p: "Nas ruas escuras, quem sofre?", opcoes: ["Quem anda à noite", "Ninguém"], certo: 0 }],
+        perguntas: [{ p: "Nas ruas escuras, quem sofre?", opcoes: ["Quem anda à noite", "Ninguém"], certo: 0, why: "Sem luz, fica perigoso." }],
         explicacao: "Quem anda à noite." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Não importa", opcoes: ["Não importa", "Importa"], certo: "Importa" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Não importa", opcoes: ["Não importa", "Importa", "É segredo"], certo: "Importa" } }]
   },
 
   m2: {
@@ -43,13 +43,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         itens: [{ t: "Pedidos de conserto por bairro", c: "A" }, { t: "A nota de um aluno", c: "P" }, { t: "O nome de um aluno", c: "P" }],
         explicacao: "Números gerais = aberto; nome e nota = pessoal." },
       { tipo: "escolha", titulo: "Passo 2 · Dados abertos",
-        perguntas: [{ p: "Dados abertos são:", opcoes: ["Públicos", "Secretos"], certo: 0 }],
+        perguntas: [{ p: "Dados abertos são:", opcoes: ["Públicos", "Secretos"], certo: 0, why: "Qualquer pessoa pode ver." }],
         explicacao: "Públicos." },
       { tipo: "escolha", titulo: "Passo 3 · O maior",
-        perguntas: [{ p: "Na tabela, o Bairro Novo tem:", opcoes: ["15 pedidos", "6 pedidos"], certo: 0 }],
+        perguntas: [{ p: "Na tabela, o Bairro Novo tem:", opcoes: ["15 pedidos", "6 pedidos"], certo: 0, why: "Olhe a linha do Bairro Novo." }],
         explicacao: "15 pedidos." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "é dado aberto", opcoes: ["é dado aberto", "é dado pessoal"], certo: "é dado pessoal" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "é dado aberto", opcoes: ["é dado aberto", "é dado pessoal", "é dado do Censo"], certo: "é dado pessoal" } }, { v: true }]
   },
 
   m3: {
@@ -70,11 +70,11 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         pares: [{ a: "Acesso", b: "Ter aparelho e internet" }, { a: "Wi-Fi", b: "Rede sem fio que liga ao roteador" }, { a: "Desigualdade digital", b: "Nem todos têm o mesmo acesso" }],
         explicacao: "Acesso, Wi-Fi e desigualdade digital." },
       { tipo: "escolha", titulo: "Passo 3 · Todos iguais?",
-        perguntas: [{ p: "Todo mundo tem o mesmo acesso à tecnologia?", opcoes: ["Não", "Sim"], certo: 0 }],
+        perguntas: [{ p: "Todo mundo tem o mesmo acesso à tecnologia?", opcoes: ["Não", "Sim"], certo: 0, why: "Muita gente ainda não tem internet." }],
         explicacao: "Não: por isso existe a desigualdade digital." },
-      { tipo: "escolha", titulo: "Passo 4 · E no mundo?", enunciado: "<p>Veja o texto <strong>E no mundo?</strong>.</p>", perguntas: [{ p: "Quantas pessoas ainda estavam fora da internet em 2025?", opcoes: ["Cerca de 2,2 bilhões", "Ninguém"], certo: 0, why: "Segundo a UIT, 2,2 bilhões." }, { p: "O que é equidade?", opcoes: ["Mais apoio a quem tem menos", "Dar tudo só a quem já tem"], certo: 0, why: "Equidade é apoiar mais quem tem menos." }], explicacao: "2,2 bilhões fora da internet; equidade é apoiar mais quem tem menos." }
+      { tipo: "escolha", titulo: "Passo 4 · E no mundo?", enunciado: "<p>Veja o texto <strong>E no mundo?</strong>.</p>", perguntas: [{ p: "Quantas pessoas ainda estavam fora da internet em 2025?", opcoes: ["2,2 bilhões", "Ninguém"], certo: 0, why: "Segundo a UIT, 2,2 bilhões." }, { p: "O que é equidade?", opcoes: ["Mais apoio a quem tem menos", "Dar tudo só a quem já tem"], certo: 0, why: "Equidade é apoiar mais quem tem menos." }], explicacao: "2,2 bilhões fora da internet; equidade é apoiar mais quem tem menos." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Todo mundo tem o mesmo acesso", opcoes: ["Todo mundo tem o mesmo acesso", "Nem todos têm o mesmo acesso"], certo: "Nem todos têm o mesmo acesso" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Todo mundo tem o mesmo acesso", opcoes: ["Todo mundo tem o mesmo acesso", "Nem todos têm o mesmo acesso", "Ninguém tem acesso"], certo: "Nem todos têm o mesmo acesso" } }]
   },
 
   m4: {
@@ -88,17 +88,17 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
-        pares: [{ a: "Automação", b: "A máquina faz sozinha" }, { a: "Repetitiva", b: "Repete-se sempre igual" }, { a: "Empatia", b: "Se colocar no lugar do outro" }],
+        pares: [{ a: "Automação", b: "A máquina faz sozinha" }, { a: "Repetitiva", b: "Repete-se sempre igual" }, { a: "Empatia", b: "Colocar-se no lugar do outro" }],
         explicacao: "Automação, repetitiva e empatia." },
       { tipo: "escolha", titulo: "Passo 2 · Profissão nova",
-        perguntas: [{ p: "Uma profissão nova é:", opcoes: ["Piloto de drone", "Nenhuma"], certo: 0 }],
+        perguntas: [{ p: "Uma profissão nova é:", opcoes: ["Piloto de drone", "Vendedor de feira"], certo: 0, why: "Drone é uma aeronave pequena, sem gente dentro." }],
         explicacao: "Piloto de drone." },
       { tipo: "escolha", titulo: "Passo 3 · Muito humano",
-        perguntas: [{ p: "Uma habilidade muito humana é a:", opcoes: ["Empatia", "Conta repetida"], certo: 0 }],
+        perguntas: [{ p: "Uma habilidade muito humana é a:", opcoes: ["Empatia", "Conta repetida"], certo: 0, why: "Máquina não sente." }],
         explicacao: "Empatia." },
       { tipo: "ligar", titulo: "Passo 4 · Desafio e proposta", enunciado: "<p>Veja a tabela <strong>Desafio · Uma proposta</strong>.</p>", pares: [{ a: "Vagas diminuem com as máquinas", b: "Cursos gratuitos" }, { a: "Mais aparelhos e energia gasta", b: "Consertar e reaproveitar" }, { a: "Trabalhar pelo celular a qualquer hora", b: "Combinar horários e pausas" }], explicacao: "Cada desafio tem uma proposta possível." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "nunca cria profissões novas", opcoes: ["nunca cria profissões novas", "também cria profissões novas"], certo: "também cria profissões novas" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "nunca cria profissões novas", opcoes: ["nunca cria profissões novas", "também cria profissões novas", "só cria brinquedos"], certo: "também cria profissões novas" } }]
   },
 
   m5: {
@@ -115,13 +115,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         itens: ["Coletar exemplos", "Treinar", "Usar"],
         explicacao: "Coletar → treinar → usar." },
       { tipo: "escolha", titulo: "Passo 2 · A IA erra?",
-        perguntas: [{ p: "O chatbot respondeu. Eu:", opcoes: ["Confiro em outra fonte", "Copio sem conferir"], certo: 0 }],
+        perguntas: [{ p: "O chatbot respondeu. Eu:", opcoes: ["Confiro em outra fonte", "Copio sem conferir"], certo: 0, why: "Ele pode inventar." }],
         explicacao: "Confira: a IA também erra." },
       { tipo: "escolha", titulo: "Passo 3 · Dados pessoais",
-        perguntas: [{ p: "No chatbot, eu:", opcoes: ["Não coloco dados pessoais", "Coloco o endereço dos colegas"], certo: 0 }],
+        perguntas: [{ p: "No chatbot, eu:", opcoes: ["Não coloco dados pessoais", "Coloco o endereço dos colegas"], certo: 0, why: "Não sei onde vão parar." }],
         explicacao: "Sem dados pessoais." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "nunca erra", opcoes: ["nunca erra", "também erra"], certo: "também erra" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "nunca erra", opcoes: ["nunca erra", "também erra", "só erra de noite"], certo: "também erra" } }, { v: true }]
   },
 
   m6: {
@@ -138,13 +138,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         pares: [{ a: "Lixo eletrônico", b: "Aparelhos velhos jogados fora" }, { a: "Satélite", b: "Fotografa a Terra lá de cima" }, { a: "Ponto de coleta", b: "Recebe o lixo eletrônico" }],
         explicacao: "Lixo eletrônico, satélite e ponto de coleta." },
       { tipo: "escolha", titulo: "Passo 2 · A pilha velha",
-        perguntas: [{ p: "A pilha velha vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0 }],
+        perguntas: [{ p: "A pilha velha vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0, why: "Ela solta veneno na terra." }],
         explicacao: "Ponto de coleta." },
       { tipo: "escolha", titulo: "Passo 3 · Os satélites",
-        perguntas: [{ p: "Os satélites ajudam a vigiar:", opcoes: ["A Amazônia", "A merenda"], certo: 0 }],
+        perguntas: [{ p: "Os satélites ajudam a vigiar:", opcoes: ["A Amazônia", "A merenda"], certo: 0, why: "Lá de cima, mostram as árvores cortadas." }],
         explicacao: "A Amazônia." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "vai para o lixo comum", opcoes: ["vai para o lixo comum", "vai para o ponto de coleta"], certo: "vai para o ponto de coleta" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "vai para o lixo comum", opcoes: ["vai para o lixo comum", "vai para o ponto de coleta", "vai para o rio"], certo: "vai para o ponto de coleta" } }, { v: true }]
   },
 
   m7: {
@@ -156,17 +156,17 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
     ],
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · O leitor de tela",
-        perguntas: [{ p: "O leitor de tela:", opcoes: ["Lê a tela em voz alta", "Apaga a tela"], certo: 0 }],
+        perguntas: [{ p: "O leitor de tela:", opcoes: ["Lê a tela em voz alta", "Apaga a tela"], certo: 0, why: "Ajuda quem não enxerga." }],
         explicacao: "Lê em voz alta." },
       { tipo: "ligar", titulo: "Passo 2 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
         pares: [{ a: "Libras", b: "Língua Brasileira de Sinais" }, { a: "Legenda", b: "O texto do que é falado" }, { a: "Acessibilidade", b: "Todas as pessoas conseguirem usar" }],
         explicacao: "Libras, legenda e acessibilidade." },
       { tipo: "escolha", titulo: "Passo 3 · A Libras",
-        perguntas: [{ p: "A Libras é a língua de sinais:", opcoes: ["Do Brasil", "De outro país"], certo: 0 }],
+        perguntas: [{ p: "A Libras é a língua de sinais:", opcoes: ["Do Brasil", "De outro país"], certo: 0, why: "Língua Brasileira de Sinais." }],
         explicacao: "Língua Brasileira de Sinais." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é uma língua de outro país", opcoes: ["é uma língua de outro país", "é a Língua Brasileira de Sinais"], certo: "é a Língua Brasileira de Sinais" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é uma língua de outro país", opcoes: ["é uma língua de outro país", "é a Língua Brasileira de Sinais", "é um jogo"], certo: "é a Língua Brasileira de Sinais" } }]
   },
 
   m8: {
@@ -182,33 +182,33 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
         opcoes: [{ t: "Conferir", certo: true }, { t: "Não repassar sem conferir", certo: true }, { t: "Repassar logo", certo: false }],
         explicacao: "Conferir e não repassar." },
       { tipo: "escolha", titulo: "Passo 2 · Facultativo",
-        perguntas: [{ p: "Facultativo quer dizer:", opcoes: ["Opcional", "Obrigatório"], certo: 0 }],
+        perguntas: [{ p: "Facultativo quer dizer:", opcoes: ["Opcional", "Obrigatório"], certo: 0, why: "Vota quem quiser." }],
         explicacao: "Opcional." },
       { tipo: "escolha", titulo: "Passo 3 · A urna",
-        perguntas: [{ p: "A urna eletrônica é usada desde:", opcoes: ["1996", "2025"], certo: 0 }],
+        perguntas: [{ p: "A urna eletrônica é usada desde:", opcoes: ["1996", "2025"], certo: 0, why: "Já faz muito tempo." }],
         explicacao: "1996." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "o voto é obrigatório", opcoes: ["o voto é obrigatório", "o voto é facultativo"], certo: "o voto é facultativo" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "o voto é obrigatório", opcoes: ["o voto é obrigatório", "o voto é facultativo", "o voto é proibido"], certo: "o voto é facultativo" } }, { v: true }]
   },
 
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "escolha", de: "m1", titulo: "M1 · Problemas", perguntas: [{ p: "O primeiro passo é:", opcoes: ["Observar", "Testar"], certo: 0 }], explicacao: "Observar." },
+      { tipo: "escolha", de: "m1", titulo: "M1 · Problemas", perguntas: [{ p: "O primeiro passo é:", opcoes: ["Observar", "Testar"], certo: 0, why: "Antes de resolver, é preciso ver." }], explicacao: "Observar." },
       { tipo: "relembre", de: "m2" },
       { tipo: "classificar", de: "m2", titulo: "M2 · Dados", categorias: [{ id: "A", rot: "Dado aberto" }, { id: "P", rot: "Dado pessoal" }], itens: [{ t: "Pedidos por bairro", c: "A" }, { t: "Nota de um aluno", c: "P" }], explicacao: "Geral = aberto; nota = pessoal." },
       { tipo: "relembre", de: "m3" },
-      { tipo: "escolha", de: "m3", titulo: "M3 · Desigualdade", perguntas: [{ p: "Família sem internet é problema de:", opcoes: ["Acesso", "Habilidade"], certo: 0 }], explicacao: "Acesso." },
+      { tipo: "escolha", de: "m3", titulo: "M3 · Desigualdade", perguntas: [{ p: "Família sem internet é problema de:", opcoes: ["Acesso", "Habilidade"], certo: 0, why: "Falta a conexão." }], explicacao: "Acesso." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Trabalho", perguntas: [{ p: "A máquina faz bem tarefas:", opcoes: ["Repetitivas", "De cuidar de pessoas"], certo: 0 }], explicacao: "Repetitivas." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Trabalho", perguntas: [{ p: "A máquina faz bem tarefas:", opcoes: ["Repetitivas", "De cuidar de pessoas"], certo: 0, why: "Ela não se cansa de repetir." }], explicacao: "Repetitivas." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · IA", perguntas: [{ p: "A IA aprende com:", opcoes: ["Exemplos", "Mágica"], certo: 0 }], explicacao: "Exemplos." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · IA", perguntas: [{ p: "A IA aprende com:", opcoes: ["Exemplos", "Mágica"], certo: 0, why: "Quanto mais, melhor." }], explicacao: "Exemplos." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Meio ambiente", perguntas: [{ p: "Pilha velha vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0 }], explicacao: "Ponto de coleta." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Meio ambiente", perguntas: [{ p: "Pilha velha vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0, why: "Lá é separada com segurança." }], explicacao: "Ponto de coleta." },
       { tipo: "relembre", de: "m7" },
       { tipo: "ligar", de: "m7", titulo: "M7 · Acessibilidade", pares: [{ a: "Leitor de tela", b: "Pessoas cegas" }, { a: "Legenda", b: "Pessoas surdas" }], explicacao: "Leitor de tela e legenda." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Eleições", perguntas: [{ p: "Aos 16 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório"], certo: 0 }], explicacao: "Facultativo." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Eleições", perguntas: [{ p: "Aos 16 anos, o voto é:", opcoes: ["Facultativo", "Obrigatório"], certo: 0, why: "Vota quem quiser." }], explicacao: "Facultativo." }
     ]
   }
 });
@@ -221,14 +221,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Problemas", [{ p: "O primeiro passo é:", opcoes: ["Observar", "Testar"], certo: 0 }, { p: "Para medir sozinho, uso um:", opcoes: ["Mapa", "Sensor"], certo: 1 }]), pega("m1"),
-    Q("m2", "Dados", [{ p: "Dados abertos são:", opcoes: ["Públicos", "Secretos"], certo: 0 }, { p: "A nota de um aluno é dado:", opcoes: ["Aberto", "Pessoal"], certo: 1 }]), pega("m2"),
-    Q("m3", "Desigualdade", [{ p: "Família sem internet: problema de", opcoes: ["Acesso", "Habilidade"], certo: 0 }, { p: "O que ajuda?", opcoes: ["Fechar o laboratório", "Wi-Fi gratuito na praça"], certo: 1 }]), pega("m3"),
-    Q("m4", "Trabalho", [{ p: "Automação é:", opcoes: ["A máquina fazer sozinha", "A pessoa fazer à mão"], certo: 0 }, { p: "Muito humana é a:", opcoes: ["Conta repetida", "Empatia"], certo: 1 }]), pega("m4"),
-    Q("m5", "IA", [{ p: "A IA aprende com:", opcoes: ["Exemplos", "Mágica"], certo: 0 }, { p: "O chatbot respondeu. Eu:", opcoes: ["Copio", "Confiro"], certo: 1 }]), pega("m5"),
-    Q("m6", "Meio ambiente", [{ p: "Satélites vigiam:", opcoes: ["A Amazônia", "A merenda"], certo: 0 }, { p: "A pilha velha vai para:", opcoes: ["O lixo comum", "O ponto de coleta"], certo: 1 }]), pega("m6"),
-    Q("m7", "Acessibilidade", [{ p: "O leitor de tela:", opcoes: ["Lê em voz alta", "Apaga a tela"], certo: 0 }, { p: "A Libras é a língua de sinais:", opcoes: ["De outro país", "Do Brasil"], certo: 1 }]), pega("m7"),
-    Q("m8", "Eleições", [{ p: "A urna é usada desde:", opcoes: ["1996", "2025"], certo: 0 }, { p: "Aos 16 anos, o voto é:", opcoes: ["Obrigatório", "Facultativo"], certo: 1 }]), pega("m8")
+    Q("m1", "Problemas", [{ p: "O primeiro passo é:", opcoes: ["Observar", "Testar"], certo: 0, why: "Antes de resolver, é preciso ver." }, { p: "Para medir sozinho, uso um:", opcoes: ["Mapa", "Sensor"], certo: 1, why: "Ele mede a chuva, o rio, o barulho." }]), pega("m1"),
+    Q("m2", "Dados", [{ p: "Dados abertos são:", opcoes: ["Públicos", "Secretos"], certo: 0, why: "Qualquer pessoa pode ver." }, { p: "A nota de um aluno é dado:", opcoes: ["Aberto", "Pessoal"], certo: 1, why: "É só dele e da escola." }]), pega("m2"),
+    Q("m3", "Desigualdade", [{ p: "Família sem internet é um problema de:", opcoes: ["Acesso", "Habilidade"], certo: 0, why: "Falta a conexão." }, { p: "O que ajuda?", opcoes: ["Fechar o laboratório", "Wi-Fi gratuito na praça"], certo: 1, why: "Mais gente conectada." }]), pega("m3"),
+    Q("m4", "Trabalho", [{ p: "Automação é:", opcoes: ["A máquina fazer sozinha", "A pessoa fazer à mão"], certo: 0, why: "Como o caixa eletrônico." }, { p: "Uma habilidade muito humana é a:", opcoes: ["Conta repetida", "Empatia"], certo: 1, why: "É sentir com o outro." }]), pega("m4"),
+    Q("m5", "IA", [{ p: "A IA aprende com:", opcoes: ["Exemplos", "Mágica"], certo: 0, why: "Quanto mais, melhor." }, { p: "O chatbot respondeu. Eu:", opcoes: ["Copio", "Confiro"], certo: 1, why: "Ele pode inventar." }]), pega("m5"),
+    Q("m6", "Meio ambiente", [{ p: "Satélites vigiam:", opcoes: ["A Amazônia", "A merenda"], certo: 0, why: "De lá de cima, veem a floresta." }, { p: "A pilha velha vai para:", opcoes: ["O lixo comum", "O ponto de coleta"], certo: 1, why: "Ela solta veneno na terra." }]), pega("m6"),
+    Q("m7", "Acessibilidade", [{ p: "O leitor de tela:", opcoes: ["Lê em voz alta", "Apaga a tela"], certo: 0, why: "Ajuda quem não enxerga." }, { p: "A Libras é a língua de sinais:", opcoes: ["De outro país", "Do Brasil"], certo: 1, why: "Língua Brasileira de Sinais." }]), pega("m7"),
+    Q("m8", "Eleições", [{ p: "A urna é usada desde:", opcoes: ["1996", "2025"], certo: 0, why: "A primeira eleição com ela foi nesse ano." }, { p: "Aos 16 anos, o voto é:", opcoes: ["Obrigatório", "Facultativo"], certo: 1, why: "Vota quem quiser." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -266,7 +266,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
   ];
   A.m3.aplicar = [
     msg("🛠️ Na vida real: que parte?", "📶 Desigualdade digital", [["A", "📱 Acesso"], ["Q", "⚡ Qualidade"], ["H", "🧠 Habilidade"]], "Use a tabela do 💡 Para começar.",
-      [["Família sem internet", "A", "Não tem acesso."], ["Celular dividido por 4 irmãos", "Q", "A conexão e o aparelho não são bons para todos."], ["O avô não sabe usar o aplicativo", "H", "Falta saber usar."]],
+      [["Família sem internet", "A", "Não tem acesso."], ["Celular dividido por 4 irmãos", "Q", "O aparelho é dividido: não é só de um."], ["O avô não sabe usar o aplicativo", "H", "Falta saber usar."]],
       "Mandou bem! 📶", "Acesso, qualidade e habilidade."),
     VIDA(["O que ajuda a diminuir a desigualdade digital?", ["Wi-Fi gratuito na praça", "Desligar a internet da escola"], "<b>Wi-Fi gratuito</b> ajuda."], ["Um curso ajuda na…", ["Habilidade", "Qualidade"], "Desenvolve a <b>habilidade</b>."])
   ];
@@ -298,6 +298,33 @@ PORTAL.registrarAtividades("informatica-9ano-2027-3bim-trilha", {
     msg("🛠️ Na vida real: protege ou espalha?", "🗳️ Grupo da família", [["P", "🛡️ Protege"], ["E", "📢 Espalha o boato"]], "Desconfiar, conferir e não repassar sem conferir.",
       [["Conferir antes de repassar", "P", "Protege."], ["Repassar na hora o vídeo chocante", "E", "Ajuda o boato a crescer."], ["Desconfiar do vídeo chocante", "P", "Protege."]],
       "Mandou bem! 🗳️", "Contra boatos: desconfiar, conferir e não repassar sem conferir."),
-    VIDA(["Aos 16 e 17 anos, o voto é…", ["Facultativo (opcional)", "Proibido"], "É <b>facultativo</b>."], ["O TSE proíbe na propaganda…", ["O deepfake", "A urna eletrônica"], "Proíbe o <b>deepfake</b>."])
+    VIDA(["Aos 16 e 17 anos, o voto é…", ["Opcional", "Proibido"], "É <b>facultativo</b>."], ["O TSE proíbe na propaganda…", ["O deepfake", "A urna eletrônica"], "Proíbe o <b>deepfake</b>."])
   ];
+})();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-3bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["Antes de resolver, é preciso ver.", "Ninguém precisa ficar anotando.", "Quem sofre sabe o que precisa mudar."],
+    m2: ["Qualquer pessoa pode consultar.", "Nota de aluno é particular.", "Está na linha do Bairro Novo."],
+    m3: ["Sem conexão, falta acesso.", "Quem não tem em casa pode usar.", "Muita gente ainda está sem internet."],
+    m4: ["Ela não se cansa de repetir.", "É entender o que o outro sente.", "Programador é um exemplo."],
+    m5: ["Quanto mais exemplos, mais ela aprende.", "Ela pode inventar ou se enganar.", "Não dá para saber onde vão parar."],
+    m6: ["Lá de cima, mostram onde há corte.", "Ela solta veneno na terra e na água.", "Lá o material é separado e reaproveitado."],
+    m7: ["Ajuda quem não enxerga a tela.", "O som vira texto.", "Libras é do Brasil."],
+    m8: ["Foi a primeira eleição com ela.", "Obrigatório é a partir dos 18.", "Assim a mentira não se espalha."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();
+
+/* ---------- ✨ Melhorias do 3º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-3bim-trilha"]; if (!A) return;
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. As palavras estão no 💡 Para começar.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

@@ -49,9 +49,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
         explicacao: "Sequência: pegar a escova → colocar a pasta → escovar → enxaguar. Em outra ordem, não funciona!" },
       { tipo: "escolha", titulo: "Como o computador lê os blocos?",
         perguntas: [
-          { p: "O computador lê os blocos:", opcoes: ["De cima para baixo", "De baixo para cima", "Na ordem que quiser"], certo: 0 },
-          { p: "Um bloco solto, que não está encaixado no programa:", opcoes: ["Não roda", "Roda primeiro", "Roda duas vezes"], certo: 0 },
-          { p: "Para ver o resultado do programa, eu aperto:", opcoes: ["▶️ Rodar o programa", "🧹 Limpar tudo", "Nada"], certo: 0 }],
+          { p: "O computador lê os blocos:", opcoes: ["De cima para baixo", "De baixo para cima", "Na ordem que quiser"], certo: 0, why: "O primeiro de cima é o primeiro a rodar." },
+          { p: "Um bloco solto, que não está encaixado no programa:", opcoes: ["Não roda", "Roda primeiro", "Roda duas vezes"], certo: 0, why: "O computador só lê o que está encaixado." },
+          { p: "Para ver o resultado do programa, eu aperto:", opcoes: ["▶️ Rodar o programa", "🧹 Limpar tudo", "🗑️ Apagar o bloco"], certo: 0, why: "O resultado aparece na Tela do programa." }],
         explicacao: "De cima para baixo; bloco solto não roda; ▶️ Rodar mostra o resultado." }
     ],
     desafio: [
@@ -75,9 +75,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a sequência." },
-      { v: false, corrigir: { trecho: "não muda o resultado", opcoes: ["não muda o resultado", "muda o resultado"], certo: "muda o resultado" }, why: "A ordem importa." },
+      { v: false, corrigir: { trecho: "não muda o resultado", opcoes: ["não muda o resultado", "muda o resultado", "apaga o resultado"], certo: "muda o resultado" }, why: "A ordem importa." },
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "também é executado", opcoes: ["também é executado", "não é executado"], certo: "não é executado" }, why: "Bloco solto não roda." },
+      { v: false, corrigir: { trecho: "também é executado", opcoes: ["também é executado", "não é executado", "é executado por último"], certo: "não é executado" }, why: "Bloco solto não roda." },
       { v: true, why: "É o botão de rodar." }
     ]
   },
@@ -115,9 +115,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { tipo: "escolha", titulo: "Dentro ou fora do repita?",
         enunciado: "<p>Programa: <em>repita 3 vezes: [mostrar “pula”] · mostrar “fim”</em>.</p>",
         perguntas: [
-          { p: "Se o “mostrar fim” estiver EMBAIXO do repita (fora dele), “fim” aparece:", opcoes: ["1 vez", "3 vezes", "Nenhuma"], certo: 0 },
-          { p: "Se o “mostrar fim” estiver DENTRO do repita, “fim” aparece:", opcoes: ["3 vezes", "1 vez", "4 vezes"], certo: 0 },
-          { p: "A condição do se é:", opcoes: ["Uma pergunta de sim ou não", "Um número de vezes", "Um texto qualquer"], certo: 0 }],
+          { p: "Se o “mostrar fim” estiver EMBAIXO do repita (fora dele), “fim” aparece:", opcoes: ["1 vez", "3 vezes", "Nenhuma"], certo: 0, why: "Fora do repita, roda uma vez só, no fim." },
+          { p: "Se o “mostrar fim” estiver DENTRO do repita, “fim” aparece:", opcoes: ["3 vezes", "1 vez", "4 vezes"], certo: 0, why: "Tudo o que está dentro roda a cada volta." },
+          { p: "A condição do se é:", opcoes: ["Uma pergunta de sim ou não", "Um número de vezes", "Um texto qualquer"], certo: 0, why: "Se a resposta for sim, faz o que está dentro." }],
         explicacao: "Fora = 1 vez; dentro = 3 vezes; a condição é uma pergunta de sim ou não." }
     ],
     desafio: [
@@ -142,7 +142,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a repetição." },
-      { v: false, corrigir: { trecho: "O se serve para repetir", opcoes: ["O se serve para repetir", "O se serve para escolher um caminho"], certo: "O se serve para escolher um caminho" }, why: "Quem repete é o repita." },
+      { v: false, corrigir: { trecho: "O se serve para repetir", opcoes: ["O se serve para repetir", "O se serve para escolher um caminho", "O se serve para guardar um valor"], certo: "O se serve para escolher um caminho" }, why: "Quem repete é o repita." },
       { v: true, why: "Verdadeiro ou falso." },
       { v: true, why: "Fora do repita, uma vez." },
       { v: true, why: "10 é maior que 5." }
@@ -203,7 +203,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "apaga o valor e coloca 1", opcoes: ["apaga o valor e coloca 1", "soma 1 ao valor que já estava"], certo: "soma 1 ao valor que já estava" }, why: "Alterar por soma." },
+      { v: false, corrigir: { trecho: "apaga o valor e coloca 1", opcoes: ["apaga o valor e coloca 1", "soma 1 ao valor que já estava", "tira 1 do valor"], certo: "soma 1 ao valor que já estava" }, why: "Alterar por soma." },
       { v: true, why: "Número ou texto." },
       { v: true, why: "0 + 5 + 3 = 8." },
       { v: true, why: "Junta texto e variável." }
@@ -237,8 +237,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
         explicacao: "Meu bloco, chamar, parâmetro e reaproveitar." },
       { tipo: "escolha", titulo: "Para que serve o meu bloco?",
         perguntas: [
-          { p: "Quero mudar a saudação de “Olá” para “Oi”. Com o bloco saudar, eu mudo:", opcoes: ["Em um lugar só", "Em todos os lugares do programa", "Não dá para mudar"], certo: 0 },
-          { p: "Na receita de suco, a fruta é:", opcoes: ["O parâmetro", "O bloco", "O erro"], certo: 0 }],
+          { p: "Quero mudar a saudação de “Olá” para “Oi”. Com o bloco saudar, eu mudo:", opcoes: ["Em um lugar só", "Em cada chamada, uma por uma", "No nome de cada pessoa"], certo: 0, why: "Mudou dentro do bloco, mudou em todas as chamadas." },
+          { p: "Na receita de suco, a fruta é:", opcoes: ["O parâmetro", "O bloco", "O erro"], certo: 0, why: "A receita é a mesma; só a fruta muda." }],
         explicacao: "Mudar em um lugar só; o que muda (a fruta) é o parâmetro." }
     ],
     desafio: [
@@ -265,7 +265,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { v: true, why: "Gaveta 🧩 Meus blocos." },
       { v: true, why: "É o que chamar faz." },
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "preciso criar um bloco diferente", opcoes: ["preciso criar um bloco diferente", "uso o mesmo bloco, mudando o parâmetro"], certo: "uso o mesmo bloco, mudando o parâmetro" }, why: "É um bloco para muitos casos." },
+      { v: false, corrigir: { trecho: "preciso criar um bloco diferente", opcoes: ["preciso criar um bloco diferente", "uso o mesmo bloco, mudando o parâmetro", "preciso apagar o bloco antigo"], certo: "uso o mesmo bloco, mudando o parâmetro" }, why: "É um bloco para muitos casos." },
       { v: true, why: "Reaproveita." }
     ]
   },
@@ -318,7 +318,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     ],
     turbo: [
       { tipo: "blocos", titulo: "🔴 Some os pontos da lista",
-        enunciado: "<p>A lista <strong>pontos</strong> é [3, 5, 2]. Some todos com o <strong>para cada</strong> e mostre <strong>Total: 10</strong>.</p>",
+        enunciado: "<p>A lista <strong>pontos</strong> é [3, 5, 2]. Crie a variável <strong>total</strong> com 0. Com o <strong>para cada</strong>, some cada item em total e, no fim, mostre <strong>Total: 10</strong>.</p>",
         caixa: ["mostrar", "texto", "numero", "variavel", "lista", "paracada"],
         inicio: [["definir", "pontos", L(3, 5, 2)]],
         esperado: ["Total: 10"], exige: ["paracada", "variavel"],
@@ -328,9 +328,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "o item 2 é “caju”", opcoes: ["o item 2 é “caju”", "o item 2 é “uva”"], certo: "o item 2 é “uva”" }, why: "Caju é o item 3." },
+      { v: false, corrigir: { trecho: "o item 2 é “caju”", opcoes: ["o item 2 é “caju”", "o item 2 é “uva”", "o item 2 é “maçã”"], certo: "o item 2 é “uva”" }, why: "Caju é o item 3." },
       { v: true, why: "São 3 itens." },
-      { v: false, corrigir: { trecho: "é um dado do tipo número", opcoes: ["é um dado do tipo número", "é um dado do tipo texto"], certo: "é um dado do tipo texto" }, why: "Nome é texto." },
+      { v: false, corrigir: { trecho: "é um dado do tipo número", opcoes: ["é um dado do tipo número", "é um dado do tipo texto", "é um dado do tipo lógico"], certo: "é um dado do tipo texto" }, why: "Nome é texto." },
       { v: true, why: "Tipo lógico." }
     ]
   },
@@ -394,7 +394,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "Quando acontecer, faça." },
-      { v: false, corrigir: { trecho: "testar é a primeira etapa", opcoes: ["testar é a primeira etapa", "planejar é a primeira etapa"], certo: "planejar é a primeira etapa" }, why: "Primeiro se planeja." },
+      { v: false, corrigir: { trecho: "testar é a primeira etapa", opcoes: ["testar é a primeira etapa", "planejar é a primeira etapa", "melhorar é a primeira etapa"], certo: "planejar é a primeira etapa" }, why: "Primeiro se planeja." },
       { v: true, why: "Bomba tira 1." },
       { v: true, why: "É a definição." }
     ]
@@ -415,7 +415,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { tipo: "escolha", titulo: "Preveja antes de rodar",
         perguntas: [
           { p: "repita 2 vezes: [mostrar “oi”] · mostrar “tchau” (fora do repita). Quantas linhas aparecem?", opcoes: ["3", "2", "4"], certo: 0, why: "oi, oi, tchau." },
-          { p: "definir n para 10 · alterar n por 5 · mostrar n. Aparece:", opcoes: ["15", "10", "5"], certo: 0 },
+          { p: "definir n para 10 · alterar n por 5 · mostrar n. Aparece:", opcoes: ["15", "10", "5"], certo: 0, why: "Alterar soma: 10 + 5." },
           { p: "definir nota para 5 · se nota ≥ 5: mostrar “passou”. Aparece:", opcoes: ["passou", "nada", "recuperação"], certo: 0, why: "5 ≥ 5 é verdadeiro." }],
         explicacao: "Siga de cima para baixo e anote os valores." },
       { tipo: "ligar", titulo: "Cada erro e o seu conserto",
@@ -454,7 +454,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { v: true, why: "É a definição." },
       { v: true, why: "Bug = erro." },
       { v: true, why: "2 → 4 → 6 → 8." },
-      { v: false, corrigir: { trecho: "a comparação deve ser nota > 5", opcoes: ["a comparação deve ser nota > 5", "a comparação deve ser nota ≥ 5"], certo: "a comparação deve ser nota ≥ 5" }, why: "5 > 5 é falso." },
+      { v: false, corrigir: { trecho: "a comparação deve ser nota > 5", opcoes: ["a comparação deve ser nota > 5", "a comparação deve ser nota ≥ 5", "a comparação deve ser nota < 5"], certo: "a comparação deve ser nota ≥ 5" }, why: "5 > 5 é falso." },
       { v: true, why: "É a definição." }
     ]
   },
@@ -487,9 +487,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
         explicacao: "Começo → meio → fim." },
       { tipo: "escolha", titulo: "Histórias com blocos",
         perguntas: [
-          { p: "Na Tela do programa, cada linha da história é uma:", opcoes: ["Cena", "Variável", "Lista"], certo: 0 },
-          { p: "Para o “toc” aparecer 3 vezes, uso o:", opcoes: ["repita", "se", "senão"], certo: 0 },
-          { p: "Mudando a variável heroi, o nome:", opcoes: ["Muda em todas as cenas", "Não muda", "Some"], certo: 0 }],
+          { p: "Na Tela do programa, cada linha da história é uma:", opcoes: ["Cena", "Variável", "Lista"], certo: 0, why: "Cada mostrar põe uma cena na tela." },
+          { p: "Para o “toc” aparecer 3 vezes, uso o:", opcoes: ["repita", "se", "senão"], certo: 0, why: "repita 3 vezes: mostrar “toc”." },
+          { p: "Mudando a variável heroi, o nome:", opcoes: ["Muda em todas as cenas", "Muda só na primeira cena", "Não muda em nenhuma cena"], certo: 0, why: "Todas as cenas pegam o nome da mesma caixinha." }],
         explicacao: "Linha = cena; repita = repetir; variável = o nome em todas as cenas." }
     ],
     desafio: [
@@ -517,7 +517,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { v: true, why: "É o que o repita faz." },
       { v: true, why: "É a vantagem da variável." },
       { v: true, why: "Começo, meio e fim." },
-      { v: false, corrigir: { trecho: "não pode ter repetição", opcoes: ["não pode ter repetição", "pode ter repetição"], certo: "pode ter repetição" }, why: "Como o toc, toc, toc." }
+      { v: false, corrigir: { trecho: "não pode ter repetição", opcoes: ["não pode ter repetição", "pode ter repetição", "só pode ter uma cena"], certo: "pode ter repetição" }, why: "Como o toc, toc, toc." }
     ]
   },
 
@@ -525,9 +525,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "escolha", de: "m1", titulo: "M1 · Sequência", perguntas: [{ p: "O computador lê os blocos:", opcoes: ["De cima para baixo", "De baixo para cima"], certo: 0 }, { p: "Bloco solto:", opcoes: ["Não roda", "Roda primeiro"], certo: 0 }], explicacao: "De cima para baixo; bloco solto não roda." },
+      { tipo: "escolha", de: "m1", titulo: "M1 · Sequência", perguntas: [{ p: "O computador lê os blocos:", opcoes: ["De cima para baixo", "De baixo para cima"], certo: 0, why: "O primeiro de cima é o primeiro a rodar." }, { p: "Bloco solto:", opcoes: ["Não roda", "Roda primeiro"], certo: 0, why: "Só roda o que está encaixado." }], explicacao: "De cima para baixo; bloco solto não roda." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Repita e se", perguntas: [{ p: "repita 4 vezes: mostrar “oi” mostra “oi”:", opcoes: ["4 vezes", "1 vez"], certo: 0 }, { p: "O se escolhe o caminho pela:", opcoes: ["Condição", "Cor do bloco"], certo: 0 }], explicacao: "4 vezes; pela condição." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Repita e se", perguntas: [{ p: "repita 4 vezes: mostrar “oi” mostra “oi”:", opcoes: ["4 vezes", "1 vez"], certo: 0, why: "Uma vez a cada volta: 4 voltas." }, { p: "O se escolhe o caminho pela:", opcoes: ["Condição", "Cor do bloco"], certo: 0, why: "A condição é a pergunta de sim ou não." }], explicacao: "4 vezes; pela condição." },
       { tipo: "relembre", de: "m3" },
       { tipo: "tabela", de: "m3", titulo: "M3 · Variável", dicas: ["Releia a tabela Exemplo passo a passo."], colunas: ["Bloco", "pontos"], linhas: [["definir pontos para 0", { r: "0", tipo: "num" }], ["alterar pontos por 5", { r: "5", tipo: "num" }], ["alterar pontos por 3", { r: "8", tipo: "num" }]], explicacao: "0 → 5 → 8." },
       { tipo: "relembre", de: "m4" },
@@ -537,9 +537,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { tipo: "relembre", de: "m6" },
       { tipo: "ordenar", de: "m6", titulo: "M6 · O projeto", itens: ["Planejar", "Montar", "Testar", "Melhorar"], explicacao: "Planejar, montar, testar, melhorar." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Depurar", perguntas: [{ p: "Bug é:", opcoes: ["Um erro no programa", "Um bloco novo"], certo: 0 }], explicacao: "Erro no programa." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Depurar", perguntas: [{ p: "Bug é:", opcoes: ["Um erro no programa", "Um bloco novo"], certo: 0, why: "Depurar é achar e consertar o bug." }], explicacao: "Erro no programa." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · História", perguntas: [{ p: "Cada linha da tela é uma:", opcoes: ["Cena", "Lista"], certo: 0 }], explicacao: "Cena." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · História", perguntas: [{ p: "Cada linha da tela é uma:", opcoes: ["Cena", "Lista"], certo: 0, why: "Cada mostrar vira uma cena." }], explicacao: "Cena." }
     ],
     desafio: [
       { tipo: "blocos", titulo: "🟡 Simulado: repita, variável e se",
@@ -554,8 +554,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do bimestre",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia os 🧠 Resumos da Aula."],
-        palavras: ["BLOCO", "REPITA", "VARIAVEL", "LISTA", "EVENTO", "BUG"],
-        pistas: ["Peça do editor", "Faz várias vezes", "Caixinha com nome (sem acento)", "Vários valores em ordem", "Algo que acontece, como apertar um botão", "Erro no programa"], tam: 10,
+        palavras: ["BLOCO", "REPITA", "VARIAVEL", "LISTA", "EVENTO", "PARAMETRO"],
+        pistas: ["Peça do editor", "Faz várias vezes", "Caixinha com nome (sem acento)", "Vários valores em ordem", "Algo que acontece, como apertar um botão", "O valor que muda a cada uso do bloco (sem acento)"], tam: 10,
         explicacao: "As palavras principais do bimestre." }
     ]
   }
@@ -569,14 +569,14 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Programa", [{ p: "O computador executa os blocos:", opcoes: ["De cima para baixo", "De baixo para cima", "Em qualquer ordem"], certo: 0 }, { p: "Programa é:", opcoes: ["Um algoritmo numa linguagem que o computador entende", "Um mouse", "Um desenho"], certo: 0 }]), pega("m1"),
-    Q("m2", "Repita e se", [{ p: "repita 3 vezes: [mostrar “pula”] · mostrar “fim” (fora do repita). “fim” aparece:", opcoes: ["1 vez", "3 vezes", "Nenhuma"], certo: 0 }, { p: "10 > 5 é:", opcoes: ["Verdadeiro", "Falso", "Um texto"], certo: 0 }]), pega("m2"),
-    Q("m3", "Variáveis", [{ p: "definir pontos para 0 · alterar pontos por 5 · alterar pontos por 3. pontos vale:", opcoes: ["8", "3", "0"], certo: 0 }, { p: "Variável é:", opcoes: ["Uma caixinha com nome que guarda um valor", "Um erro", "Uma lista de cores"], certo: 0 }]), pega("m3"),
-    Q("m4", "Meu bloco", [{ p: "O valor que muda a cada vez que o bloco é usado é o:", opcoes: ["Parâmetro", "Bug", "Evento"], certo: 0 }, { p: "Para executar o meu bloco, eu:", opcoes: ["Chamo o bloco", "Apago o bloco", "Desligo o computador"], certo: 0 }]), pega("m4"),
-    Q("m5", "Listas", [{ p: "Na lista [“maçã”, “uva”, “caju”], o item 3 é:", opcoes: ["caju", "maçã", "uva"], certo: 0 }, { p: "verdadeiro e falso são do tipo:", opcoes: ["Lógico", "Texto", "Lista"], certo: 0 }]), pega("m5"),
-    Q("m6", "Joguinho", [{ p: "Apertar um botão é um:", opcoes: ["Evento", "Bug", "Parâmetro"], certo: 0 }, { p: "A primeira etapa do projeto é:", opcoes: ["Planejar", "Testar", "Melhorar"], certo: 0 }]), pega("m6"),
-    Q("m7", "Lógica", [{ p: "Achar e consertar o erro é:", opcoes: ["Depurar", "Planejar", "Juntar"], certo: 0 }, { p: "Para a nota 5 passar, a condição é:", opcoes: ["nota ≥ 5", "nota > 5", "nota < 5"], certo: 0 }]), pega("m7"),
-    Q("m8", "História", [{ p: "O roteiro tem:", opcoes: ["Começo, meio e fim", "Só o fim", "Só números"], certo: 0 }, { p: "Para o nome mudar em todas as cenas, uso uma:", opcoes: ["Variável", "Lista vazia", "Comparação"], certo: 0 }]), pega("m8")
+    Q("m1", "Programa", [{ p: "O computador executa os blocos:", opcoes: ["De cima para baixo", "De baixo para cima", "Em qualquer ordem"], certo: 0, why: "Começa no primeiro bloco de cima." }, { p: "Programa é:", opcoes: ["Um algoritmo para o computador", "Uma peça do computador", "Um desenho feito no papel"], certo: 0, why: "Passos em ordem, escritos para o computador." }]), pega("m1"),
+    Q("m2", "Repita e se", [{ p: "repita 3 vezes: [mostrar “pula”] · mostrar “fim” (fora do repita). “fim” aparece:", opcoes: ["1 vez", "3 vezes", "Nenhuma"], certo: 0, why: "Está fora do repita: roda uma vez só." }, { p: "10 > 5 é:", opcoes: ["Verdadeiro", "Falso", "Um texto"], certo: 0, why: "10 é maior que 5." }]), pega("m2"),
+    Q("m3", "Variáveis", [{ p: "definir pontos para 0 · alterar pontos por 5 · alterar pontos por 3. pontos vale:", opcoes: ["8", "3", "0"], certo: 0, why: "0 + 5 + 3 = 8." }, { p: "Variável é:", opcoes: ["Uma caixinha com nome", "Um erro no programa", "Uma lista de cores"], certo: 0, why: "O valor de dentro pode mudar." }]), pega("m3"),
+    Q("m4", "Meu bloco", [{ p: "O valor que muda a cada vez que o bloco é usado é o:", opcoes: ["Parâmetro", "Bug", "Evento"], certo: 0, why: "O bloco é o mesmo; só esse valor muda." }, { p: "Para executar o meu bloco, eu:", opcoes: ["Chamo o bloco", "Apago o bloco", "Desligo o computador"], certo: 0, why: "Sem chamar, ele fica parado." }]), pega("m4"),
+    Q("m5", "Listas", [{ p: "Na lista [“maçã”, “uva”, “caju”], o item 3 é:", opcoes: ["caju", "maçã", "uva"], certo: 0, why: "Conte: 1 maçã, 2 uva, 3 caju." }, { p: "verdadeiro e falso são do tipo:", opcoes: ["Lógico", "Texto", "Lista"], certo: 0, why: "Lógico: só tem dois valores." }]), pega("m5"),
+    Q("m6", "Joguinho", [{ p: "Apertar um botão é um:", opcoes: ["Evento", "Bug", "Parâmetro"], certo: 0, why: "É algo que acontece e o programa percebe." }, { p: "A primeira etapa do projeto é:", opcoes: ["Planejar", "Testar", "Melhorar"], certo: 0, why: "Primeiro as regras, depois os blocos." }]), pega("m6"),
+    Q("m7", "Lógica", [{ p: "Achar e consertar o erro é:", opcoes: ["Depurar", "Planejar", "Juntar"], certo: 0, why: "Depurar é tirar o bug." }, { p: "Para a nota 5 passar, a condição é:", opcoes: ["nota ≥ 5", "nota > 5", "nota < 5"], certo: 0, why: "O ≥ inclui o próprio 5; o > não inclui." }]), pega("m7"),
+    Q("m8", "História", [{ p: "O roteiro tem:", opcoes: ["Começo, meio e fim", "Só o fim", "Só números"], certo: 0, why: "Quem é, o que acontece e como termina." }, { p: "Para o nome mudar em todas as cenas, uso uma:", opcoes: ["Variável", "Lista vazia", "Comparação"], certo: 0, why: "Muda a caixinha, mudam todas as cenas." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -599,15 +599,15 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
   /* ---------- M1 · meu primeiro programa ---------- */
   A.m1.gancho = { html: "<p>🎂 O robô da festa devia dizer <b>“Parabéns!”</b> e depois <b>“Hora do bolo!”</b>. Mas ele disse ao contrário, e todo mundo riu.</p><p>🤔 Por que o robô trocou? Ele entende o que a gente quer, ou só faz exatamente o que está escrito?</p>" };
   A.m1.lembra = [perg("🔍 O que você já sabe?", "Começou o 3º bimestre! Responda o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
-    ["Um <b>programa</b> é…", ["Um algoritmo escrito numa linguagem que o computador entende", "Um computador novo", "Uma pasta de fotos"], "Programa = <b>algoritmo</b> numa linguagem que o computador entende."],
+    ["Um <b>programa</b> é…", ["Um algoritmo para o computador", "Um computador bem pequeno", "Uma pasta cheia de fotos"], "Programa = <b>algoritmo</b> numa linguagem que o computador entende."],
     ["O computador lê os blocos…", ["De cima para baixo, um de cada vez", "De baixo para cima", "Todos ao mesmo tempo, em qualquer ordem"], "De <b>cima para baixo</b>, um de cada vez: é a sequência."],
-    ["A ordem dos passos importa?", ["Sim: trocar a ordem muda o resultado", "Não, nunca", "Só no celular"], "A ordem importa: “Bom dia” e depois “Tchau” é diferente do contrário."])];
+    ["A ordem dos passos importa?", ["Sim: muda o resultado", "Não: dá no mesmo", "Só no celular importa"], "A ordem importa: “Bom dia” e depois “Tchau” é diferente do contrário."])];
   A.m1.aplicar = [
     blk("🛠️ Na vida real: o aviso no telão da escola", `<p>Monte o aviso que vai aparecer no telão da escola, nesta ordem:</p>${tela(["Atenção, turma!", "Amanhã tem passeio.", "Tragam lanche."])}<p>Arraste 3 blocos <b>mostrar na tela</b> e encaixe um embaixo do outro.</p>`,
       ["mostrar", "texto"], ["Atenção, turma!", "Amanhã tem passeio.", "Tragam lanche."], [["mostrar", "Atenção, turma!"], ["mostrar", "Amanhã tem passeio."], ["mostrar", "Tragam lanche."]],
       ["Encaixe os blocos: eles grudam um embaixo do outro.", "Clique no texto do bloco para escrever."], "O computador mostrou as frases na ordem dos blocos, de cima para baixo: é a sequência."),
     VIDA(
-      ["Um bloco ficou <b>solto</b>, sem encaixar no programa. O que acontece com ele?", ["Não roda: o computador não o executa", "Roda primeiro", "Roda duas vezes"], "O bloco solto <b>não roda</b>."],
+      ["O robô devia dizer <b>“Oi!”</b> e depois <b>“Tchau!”</b>, mas disse “Tchau!” primeiro. O que você faz?", ["Troco os dois blocos de lugar", "Aperto Rodar mais vezes", "Solto o bloco do “Oi!”"], "O computador lê de cima para baixo: o “Oi!” precisa ficar <b>em cima</b>."],
       ["Para ver o resultado do programa, você aperta…", ["▶️ Rodar o programa", "O botão de desligar", "A gaveta 🔤 Texto"], "Aperte <b>▶️ Rodar o programa</b> e veja a 📺 Tela do programa."],
       ["Na receita de bolo, trocar a ordem dos passos…", ["Pode estragar o resultado", "Não muda nada", "Deixa o bolo maior"], "A <b>ordem importa</b>, na receita e no programa."])
   ];
@@ -631,8 +631,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       ["O se fica embaixo do repita (fora dele).", "Na condição do se, encaixe o bloco redondo chovendo."], "O repita fez os polichinelos; o se escolheu o caminho: como chovendo é falso, foi o senão.",
       { inicio: [["definir", "chovendo", false]], exige: ["repita", "se"] }),
     VIDA(
-      ["O “mostrar fim” está <b>dentro</b> do repita 3 vezes. Quantas vezes aparece “fim”?", ["3 vezes", "1 vez", "Nenhuma"], "Dentro do repita, aparece <b>3 vezes</b>; fora (embaixo), aparece 1 vez."],
-      ["A comparação 10 &gt; 5 é…", ["Verdadeira: 10 é maior que 5", "Falsa", "Um texto"], "10 é maior que 5: <b>verdadeiro</b>."],
+      ["Na aula de Educação Física: <b>repita 3 vezes</b> [5 polichinelos]; depois, <b>fora</b> do repita, beber água. Quantas vezes você bebe água?", ["1 vez", "3 vezes", "5 vezes"], "Beber água está <b>fora</b> do repita: só acontece no fim."],
+      ["A comparação 10 &gt; 5 é…", ["Verdadeira", "Falsa", "Um texto"], "10 é maior que 5: <b>verdadeiro</b>."],
       ["No jogo: <b>se</b> a vida acabar, aparece “Fim de jogo”. Isso é uma…", ["Seleção", "Repetição", "Sequência só"], "Escolher um caminho pela condição é <b>seleção</b>."])
   ];
   mais("m2", "desafio",
@@ -658,7 +658,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { inicio: [["definir", "viagens", 10]], exige: ["variavel", "repita"] }),
     VIDA(
       ["O placar de um jogo, que muda a cada gol, é uma…", ["Variável", "Repetição", "Gaveta"], "O placar é uma <b>variável</b>: uma caixinha com nome que guarda um valor que muda."],
-      ["definir pontos para 0 → alterar pontos por 5 → alterar pontos por 3. Quanto vale pontos?", ["8", "5", "3"], "0 + 5 + 3 = <b>8</b>."],
+      ["O cartão do ônibus tinha <b>4</b> passagens. Você usou 1 e depois comprou <b>10</b>. Quantas há agora?", ["13", "14", "10"], "4 − 1 = 3 e 3 + 10 = <b>13</b>. O saldo é uma variável: muda a cada uso."],
       ["Uma variável pode guardar…", ["Um número ou um texto", "Só números", "Só fotos"], "Pode guardar um <b>número</b> (8) ou um <b>texto</b> (“Ana”)."])
   ];
   mais("m3", "desafio",
@@ -685,7 +685,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
     VIDA(
       ["No bloco que mostra “Olá, ” + nome, o valor que muda a cada vez (nome) é o…", ["Parâmetro", "Programa", "Bloco solto"], "O valor que muda é o <b>parâmetro</b>."],
       ["O botão “curtir” é o mesmo em todos os posts; só muda o post. Isso lembra…", ["Um bloco para muitos casos", "Um bloco solto", "Uma sequência sem blocos"], "É a ideia de <b>reaproveitar</b> um bloco: o mesmo bloco, com parâmetros diferentes."],
-      ["A saudação precisa mudar. Com o seu próprio bloco, você muda…", ["Em um lugar só", "Em todos os lugares, um por um", "Em nenhum lugar"], "Muda <b>em um lugar só</b>: dentro do bloco."])
+      ["A cantina usa o bloco <b>etiqueta</b>, que mostra “R$ ” + preço. São 30 salgados. Quantos blocos novos ela precisa criar?", ["Nenhum: só muda o preço", "30, um por salgado", "2: um caro e um barato"], "É <b>um bloco para muitos casos</b>: só o parâmetro (o preço) muda."])
   ];
   mais("m4", "desafio",
     blk("🍊 A receita de suco para muitas frutas", `<p>Crie o bloco <b>suco</b> que mostra “Suco de ” + <b>fruta</b>. Chame para <b>laranja</b>, <b>caju</b> e <b>açaí</b>:</p>${tela(["Suco de laranja", "Suco de caju", "Suco de açaí"])}`,
@@ -734,7 +734,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       { eventos: [["🏀 cesta", "cesta"], ["🎯 lance livre", "livre"]], disparos: ["cesta", "livre", "cesta"], inicio: [["definir", "pontos", 0]], exige: ["evento"] }),
     VIDA(
       ["Apertar um botão do controle remoto é um…", ["Evento", "Programa", "Item de lista"], "É algo que acontece e o programa percebe: um <b>evento</b>."],
-      ["Qual é a <b>primeira</b> etapa do projeto?", ["Planejar: escrever as regras (evento → ação)", "Testar", "Melhorar"], "1. Planejar; 2. Montar; 3. Testar; 4. Melhorar."],
+      ["A turma vai fazer a barraca da <b>festa junina</b>. O que vem antes de tudo?", ["Planejar: o que vender e quem faz", "Montar a barraca bem rápido", "Contar o dinheiro da venda"], "Todo projeto começa pelo <b>plano</b>."],
       ["Depois de montar, para conferir se os pontos estão certos, você…", ["Testa: roda e confere", "Apaga tudo", "Desliga o computador"], "Testar é <b>rodar e conferir</b>."])
   ];
   mais("m6", "desafio",
@@ -753,7 +753,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
   /* ---------- M7 · desafios de lógica ---------- */
   A.m7.gancho = { html: "<p>🔍 Antes de rodar o programa, a Ana disse: “vai aparecer 8!”. O Leo disse: “vai aparecer 6!”. Só um acertou.</p><p>🤔 Dá para saber o resultado <b>sem rodar</b>? E, se o programa estiver errado, como achar o bug?</p>" };
   A.m7.aplicar = [
-    blk("🛠️ Na vida real: o brinde da loja", `<p>A loja dá brinde para compras de <b>100 reais ou mais</b>. A compra foi de <b>100</b>, mas o programa mostrou “Sem brinde”. Ache o bug (comparação errada) e conserte:</p>${tela(["Ganhou brinde!"])}`,
+    blk("🛠️ Na vida real: o brinde da loja", `<p>A loja dá brinde para compras de <b>100 reais ou mais</b>. A compra foi de <b>100</b>, mas o programa mostrou “Sem brinde”. Ache o bug e conserte:</p>${tela(["Ganhou brinde!"])}`,
       ["mostrar", "texto", "numero", "variavel", "se", "comparar"], ["Ganhou brinde!"],
       [["definir", "compras", 100], ["se", [">=", v("compras"), 100], [["mostrar", "Ganhou brinde!"]], [["mostrar", "Sem brinde"]]]],
       ["“100 ou mais” inclui o 100. O sinal &gt; (maior que) deixa o 100 de fora.", "Troque para ≥."], "Era uma comparação errada: 100 &gt; 100 é falso, mas 100 ≥ 100 é verdadeiro.",
@@ -779,15 +779,15 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
   /* ---------- M8 · minha história animada ---------- */
   A.m8.gancho = { html: "<p>📚 O Caio escreveu uma história com o nome do personagem, <b>Tito</b>, em 10 cenas. No fim, resolveu trocar o nome para <b>Nina</b>.</p><p>🤔 Ele vai ter que trocar o nome 10 vezes? Ou existe um jeito de trocar em um lugar só?</p>" };
   A.m8.aplicar = [
-    blk("🛠️ Na vida real: a história da Nina", `<p>Use a variável <b>heroi</b> com o valor <b>Nina</b> e monte a história: começo, meio (3 batidas na porta, com o repita) e fim:</p>${tela(["Era uma vez Nina", "toc", "toc", "toc", "Nina abriu a porta"])}`,
-      ["mostrar", "texto", "numero", "variavel", "repita"], ["Era uma vez Nina", "toc", "toc", "toc", "Nina abriu a porta"],
-      [["definir", "heroi", "Nina"], ["mostrar", ["juntar", "Era uma vez ", v("heroi")]], ["repita", 3, [["mostrar", "toc"]]], ["mostrar", ["juntar", v("heroi"), " abriu a porta"]]],
-      ["Use “criar texto com” para juntar o nome com o resto da frase.", "As batidas vão num repita 3 vezes."], "A variável heroi aparece em várias cenas: para trocar o nome, basta trocar em um lugar só.",
+    blk("🛠️ Na vida real: o Davi no mercado", `<p>Use a variável <b>heroi</b> com o valor <b>Davi</b> e monte a história: começo, meio (2 pães no cesto, com o repita) e fim:</p>${tela(["Davi foi ao mercado", "pão", "pão", "Davi voltou para casa"])}`,
+      ["mostrar", "texto", "numero", "variavel", "repita"], ["Davi foi ao mercado", "pão", "pão", "Davi voltou para casa"],
+      [["definir", "heroi", "Davi"], ["mostrar", ["juntar", v("heroi"), " foi ao mercado"]], ["repita", 2, [["mostrar", "pão"]]], ["mostrar", ["juntar", v("heroi"), " voltou para casa"]]],
+      ["Use “criar texto com” para juntar o nome com o resto da frase.", "Os pães vão num repita 2 vezes."], "A variável heroi aparece em várias cenas: para trocar o nome, basta trocar em um lugar só.",
       { exige: ["variavel", "repita"] }),
     VIDA(
       ["Toda história tem…", ["Começo, meio e fim", "Só fim", "Só começo"], "O roteiro tem <b>começo</b>, <b>meio</b> e <b>fim</b>."],
       ["O nome do herói aparece em várias cenas. Para trocar fácil, use…", ["Uma variável", "Um bloco solto", "Uma repetição"], "Com a <b>variável</b> heroi, troca em um lugar só."],
-      ["Na Tela do programa, cada linha é uma…", ["Cena", "Variável", "Lista"], "Cada linha é uma <b>cena</b>."])
+      ["Na sua história, o sino toca <b>10 vezes</b>. Qual é o jeito mais curto de montar?", ["repita 10 vezes: mostrar “blim!”", "10 blocos mostrar “blim!”", "se 10: mostrar “blim!”"], "O que se repete igual pede o <b>repita</b>."])
   ];
   mais("m8", "desafio",
     blk("🚶 O caminho da Bia até a escola", `<p>Monte a história com a variável <b>heroi</b> = Bia e 4 passos no meio (repita):</p>${tela(["Bia saiu de casa", "passo", "passo", "passo", "passo", "Bia chegou à escola"])}`,
@@ -799,4 +799,49 @@ PORTAL.registrarAtividades("informatica-6ano-2027-3bim", {
       ["mostrar", "texto", "variavel"], ["Tito encontrou Lua", "Lua disse: oi!", "Tito disse: oi!", "Tito e Lua foram brincar"],
       [["definir", "heroi", "Tito"], ["definir", "amigo", "Lua"], ["mostrar", ["juntar", v("heroi"), " encontrou ", v("amigo")]], ["mostrar", ["juntar", v("amigo"), " disse: oi!"]], ["mostrar", ["juntar", v("heroi"), " disse: oi!"]], ["mostrar", ["juntar", v("heroi"), " e ", v("amigo"), " foram brincar"]]],
       ["Use a engrenagem do “criar texto com” para ter 3 ou 4 pedaços.", "Cuidado com os espaços: “ encontrou ” tem espaço antes e depois."], "Duas variáveis, várias cenas: trocar um nome muda a história inteira.", { exige: ["variavel"] }));
+})();
+
+/* ---------- ✨ Melhorias do 3º bimestre (27/12/2026, "Autorizo"): Desafio e Turbo com mais tarefas (a aula tem 35 min de missão), ⭐ Bônus
+   em toda missão, Turbo que junta missões passadas, Revisão com formatos variados e enunciado em toda tarefa. O Básico não cresceu. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-6ano-2027-3bim"]; if (!A) return;
+  const poe = (m, nivel, i, ...novas) => A[m][nivel].splice(i, 0, ...novas);                                 // entra na posição i
+  const tira = (m, nivel, i) => A[m][nivel].splice(i, 1)[0];
+  const bonus = (m, b) => { b.titulo = "⭐ Bônus: " + b.titulo.replace(/^\S+\s(?=[A-ZÁÉÍÓÚ])/u, x => /[a-zà-ú]/i.test(x) ? x : ""); b.titulo = b.titulo.replace(/: (.)/u, (x, c) => ": " + c.toUpperCase()); delete b.maisTempo; A[m].bonus = [b]; };
+  const M = (titulo, app, botoes, texto, itens, explicacao) => ({ tipo: "mensagens", titulo, app, enunciado: "<p>" + texto + "</p>", botoes: botoes.map(([id, rot]) => ({ id, rot })), itens: itens.map(([t, c, why]) => ({ de: "", t, c, why })), explicacao });
+  const C = (titulo, texto, cats, itens, explicacao) => ({ tipo: "classificar", titulo, enunciado: "<p>" + texto + "</p>", categorias: cats.map(([id, rot, ic, desc]) => ({ id, rot, ic, desc })), itens: itens.map(([t, ic, c]) => ({ t, ic, c })), explicacao });
+  const L = (titulo, texto, pares, explicacao) => ({ tipo: "ligar", titulo, enunciado: "<p>" + texto + "</p>", pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const S = (titulo, texto, ops, dica, explicacao) => ({ tipo: "sinais", titulo, enunciado: "<p>" + texto + "</p>", opcoes: ops.map(([t, x]) => x === true ? { t, certo: true } : { t, certo: false, why: x }), dicas: [dica], explicacao });
+  const T = (titulo, texto, colunas, linhas, dica, explicacao) => ({ tipo: "tabela", titulo, enunciado: "<p>" + texto + "</p>", colunas, linhas: linhas.map(([t, op, r]) => [t, op ? { op, r } : { r }]), dicas: [dica], explicacao });
+  const de = (m, x) => Object.assign(x, { de: m });
+  /* o 2º programa do Turbo virou ⭐ Bônus (a missão passava do tempo da aula); no lugar, uma leitura de programa que junta missões passadas */
+  ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8"].forEach(m => bonus(m, tira(m, "turbo", 1)));
+  A.m1.turbo.push(T("Leia sem rodar (com a Sequência do 2º bimestre 🔁)", "Agora <strong>você</strong> é o computador: leia os blocos de cima para baixo.", ["O programa", "Resposta"], [["mostrar “Oi!” · mostrar “Tchau!” → o que aparece primeiro?", ["Oi!", "Tchau!", "os dois juntos"], "Oi!"], ["mostrar “1” · mostrar “3” · mostrar “2” → qual é a última linha?", ["1", "2", "3"], "2"], ["mostrar “Olá!” e um bloco solto mostrar “Eu!” → o que aparece?", ["só Olá!", "só Eu!", "Olá! e Eu!"], "só Olá!"], ["mostrar “Ana” · mostrar “Bia” · mostrar “Caio” → quantas linhas?", ["1", "2", "3"], "3"]],
+    "O computador não adivinha nem arruma a ordem: ele só lê.", "A ordem dos blocos é a ordem das linhas. Bloco solto não roda, e cada mostrar faz uma linha."));
+  A.m2.turbo.push(T("Quantas linhas aparecem?", "Leia cada programa e <strong>conte</strong> as linhas da tela, sem rodar.", ["O programa", "Linhas"], [["repita 4 vezes: [mostrar “oi”]", null, "4"], ["repita 3 vezes: [mostrar “oi” · mostrar “tchau”]", null, "6"], ["repita 2 vezes: [mostrar “oi”] · mostrar “fim” (fora)", null, "3"], ["se 2 > 5: mostrar “A”; senão: mostrar “B”", null, "1"]],
+    "Conte as linhas de uma volta e multiplique pelo número de voltas.", "4 × 1 = 4 · 3 × 2 = 6 · 2 + 1 = 3. No se… senão, só um dos caminhos acontece: 1 linha."));
+  A.m3.turbo.push(T("Siga a caixinha (com a Missão 2 🔁)", "A variável é <strong>pontos</strong>. Vá de cima para baixo: cada linha continua a anterior. <strong>Definir</strong> troca o valor; <strong>alterar</strong> soma.", ["Bloco", "pontos vale"], [["definir pontos para 4", null, "4"], ["alterar pontos por 3", null, "7"], ["repita 2 vezes: [alterar pontos por 1]", null, "9"], ["definir pontos para 1", null, "1"]],
+    "No repita, some 1 a cada volta.", "4 → 4 + 3 = 7 → 7 + 1 + 1 = 9 → definir joga fora o valor velho e coloca 1."));
+  A.m4.turbo.push(L("O que cada chamada mostra? (com a Missão 2 🔁)", "O bloco <strong>saudar</strong> mostra “Olá, ” + nome. Ligue o programa ao que aparece na tela.", [["saudar Ana", "Olá, Ana"], ["saudar Leo · saudar Ana", "Olá, Leo e depois Olá, Ana"], ["repita 2 vezes: [saudar Bia]", "Olá, Bia duas vezes"], ["O bloco foi criado, mas ninguém chamou", "Nada aparece"]], "O bloco só trabalha quando é chamado. Quem decide o nome é o parâmetro."));
+  A.m5.turbo.push(T("Leia a lista (com as Missões 2 e 3 🔁)", "A lista <strong>cores</strong> é [azul, verde, rosa]. A lista <strong>notas</strong> é [2, 4, 1]. <strong>Conte</strong> e responda.", ["Pergunta", "Resposta"], [["Qual é o item 2 de cores?", ["azul", "verde", "rosa"], "verde"], ["para cada cor: mostrar cor → quantas linhas?", ["1", "2", "3"], "3"], ["Somando todas as notas, total vale…", ["3", "6", "7"], "7"], ["De que tipo é o item 1 de cores?", ["número", "texto", "lógico"], "texto"]],
+    "O para cada faz uma volta por item da lista.", "Item 2: verde. Três cores: três linhas. 2 + 4 + 1 = 7. “azul” é feito de letras: texto."));
+  A.m6.turbo.push(T("Jogue sem o computador (com a Missão 3 🔁)", "Regras: <strong>pontos</strong> começa em 0; 🟢 verde <strong>soma 1</strong>; 🔴 vermelho <strong>tira 1</strong>. <strong>Conte</strong> os pontos no fim de cada partida.", ["Botões apertados", "pontos"], [["🟢 🟢", null, "2"], ["🟢 🔴", null, "0"], ["🟢 🟢 🟢 🔴", null, "2"], ["Nenhum botão", null, "0"]],
+    "Cada partida começa de novo em 0.", "1 + 1 = 2 · 1 − 1 = 0 · 3 − 1 = 2. Sem evento, nada muda: fica 0."));
+  A.m7.turbo.push(C("Que conserto cada bug pede? (com as Missões 1, 2 e 3 🔁)", "Leia o sintoma e descubra o conserto.", [["L", "Mudar de lugar", "🔀", "bloco fora do lugar"], ["N", "Mudar o número", "🔢", "número errado"], ["C", "Trocar a comparação", "⚖️", "> ou ≥"]], [["Era para mostrar 5 vezes, e mostrou 4", "🔁", "N"], ["“pula” saiu 3 vezes, certo, mas o “fim” também saiu 3 vezes, e era 1", "🏁", "L"], ["Quem tirou 5 devia passar, e não passou", "📝", "C"], ["O “tchau” saiu antes do “oi”", "👋", "L"], ["A moeda vale 5, e somou só 2", "🪙", "N"], ["10 pontos ou mais ganha, e quem fez 10 não ganhou", "🏅", "C"]],
+    "Repetiu a mais ou a menos: olhe o número. Fora de hora, ou repetindo sem precisar: olhe o lugar. Errou bem no limite: olhe a comparação."));
+  A.m8.turbo.push(L("Que bloco conta esta cena? (com o bimestre todo 🔁)", "Ligue cada cena ao bloco que ajuda a contar.", [["O herói bate na porta 3 vezes", "repita"], ["Com chave, a porta abre; sem chave, não abre", "se… senão"], ["O nome do herói aparece em todas as cenas", "variável"], ["Ao clicar no dragão, ele ruge", "⚡ quando (evento)"]], "Repetição, seleção, variável e evento: com eles dá para contar qualquer história."));
+
+  /* Revisão */
+  A.rv.desafio.push(de("m2", T("Desafio M2: quantas linhas?", "<strong>Conte</strong> as linhas que aparecem na tela.", ["O programa", "Linhas"], [["repita 5 vezes: [mostrar “pula”]", null, "5"], ["repita 2 vezes: [mostrar “a” · mostrar “b”]", null, "4"], ["repita 3 vezes: [mostrar “oi”] · mostrar “fim” (fora)", null, "4"]], "Conte uma volta e multiplique.", "5 × 1 = 5 · 2 × 2 = 4 · 3 + 1 = 4.")),
+    de("m5", C("Desafio M5: qual é o tipo?", "Separe os dados.", [["N", "Número", "🔢", "dá para fazer conta"], ["T", "Texto", "🔤", "letras"], ["L", "Lógico", "✅", "verdadeiro ou falso"], ["S", "Lista", "📋", "vários valores"]], [["12", "🔢", "N"], ["“escola”", "🏫", "T"], ["falso", "❌", "L"], ["[2, 4, 6]", "📋", "S"], ["“Leo”", "👦", "T"]], "Aspas: texto. Colchetes: lista. Verdadeiro ou falso: lógico.")));
+  poe("rv", "turbo", 0, de("m3", T("Turbo M3: siga a caixinha", "Cada linha continua a anterior. <strong>Definir</strong> troca; <strong>alterar</strong> soma.", ["Bloco", "vidas vale"], [["definir vidas para 3", null, "3"], ["alterar vidas por −1", null, "2"], ["alterar vidas por 5", null, "7"]], "Somar −1 é tirar 1.", "3 → 3 − 1 = 2 → 2 + 5 = 7.")),
+    de("m4", S("Turbo M4: o seu próprio bloco", "Marque o que é <strong>verdade</strong>.", [["O bloco só roda quando é chamado", true], ["O parâmetro é o valor que muda", true], ["Mudou dentro do bloco, mudou em todas as chamadas", true], ["Cada nome precisa de um bloco novo", "O mesmo bloco serve: só muda o parâmetro."]], "Pense no bloco saudar.", "Um bloco para muitos casos: chame quantas vezes quiser, mudando o parâmetro.")),
+    de("m6", M("Turbo M6: evento ou ação?", "🎮 Um jogo por dentro", [["E", "⚡ Evento"], ["A", "🎬 Ação"]], "Separe o que acontece do que o programa faz.", [["O jogador aperta a seta", "E", "É o que acontece."], ["O personagem anda", "A", "É a resposta do programa."], ["O programa soma 1 ponto", "A", "É o que o programa faz."], ["Alguém clica no baú", "E", "O programa percebe o clique."]], "Quando (evento), faça (ação).")));
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. Todas as palavras estão no 🧠 Resumo da Aula.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

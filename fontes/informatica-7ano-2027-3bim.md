@@ -95,7 +95,7 @@ Se a página não existe, o servidor responde com o famoso **erro 404**: “pág
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada protocolo ao que ele faz, coloque o telefonema em ordem e responda sobre protocolos.
 🟡 **Desafio** — no portal: o que aconteceu? Descubra o protocolo de cada situação.
-🔴 **Turbo** — no portal: jogo da memória dos protocolos.
+🔴 **Turbo** — no portal: siga uma conversa que termina em erro 404.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -136,7 +136,7 @@ O **S** do HTTPS vem de *secure*, “seguro” em inglês. O 🔒 **cadeado** ap
 ### 🎯 Missão
 🟢 **Básico** — no portal: marque o que conferir antes de digitar a senha, ligue cada parte ao que ela é e responda sobre o cadeado.
 🟡 **Desafio** — no portal: posso digitar a senha aqui? Decida para cada site.
-🔴 **Turbo** — no portal: complete o texto do cadeado.
+🔴 **Turbo** — no portal: confira o nome certo do site e cifre uma palavra.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) No http, os dados viajam abertos, como um cartão-postal.
@@ -180,7 +180,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe as senhas fortes e fracas, ligue cada proteção ao que ela faz e responda sobre as duas etapas.
 🟡 **Desafio** — no portal: invente 2 senhas fortes (que você não vai usar de verdade).
-🔴 **Turbo** — no portal: sabe, tem ou é? Separe as provas das duas etapas.
+🔴 **Turbo** — no portal: as duas provas são de tipos diferentes?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Uma senha com o seu nome e o ano em que você nasceu é forte.
@@ -226,7 +226,7 @@ Senha forte é **comprida**, **misturada** e sem nada **pessoal**; a **frase-sen
 ### 🎯 Missão
 🟢 **Básico** — no portal: marque os sinais de golpe, descubra o tipo de cada golpe e coloque em ordem o que fazer quando cair num golpe.
 🟡 **Desafio** — no portal: caixa de entrada: golpe ou mensagem normal?
-🔴 **Turbo** — no portal: ache as palavras do golpe no caça-palavras.
+🔴 **Turbo** — no portal: analise um e-mail como um detetive.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Phishing é o golpe que usa uma mensagem ou um site falso como isca.
@@ -358,7 +358,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 ### 🎯 Missão
 🟢 **Básico** — no portal: marque o que protege, ligue cada termo ao seu significado e responda sobre as redes abertas.
 🟡 **Desafio** — no portal: Wi-Fi público ou dados móveis? E marque os riscos do Wi-Fi público.
-🔴 **Turbo** — no portal: jogo da memória do Wi-Fi.
+🔴 **Turbo** — no portal: use o Wi-Fi da lanchonete com segurança.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Rede aberta é a rede em que se entra sem senha.
@@ -399,7 +399,7 @@ Discordar é normal e até bom: é assim que as ideias melhoram. O importante é
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque as regras do debate em ordem, ligue cada palavra ao seu significado e responda sobre o debate respeitoso.
 🟡 **Desafio** — no portal: escolha a melhor resposta para continuar o debate.
-🔴 **Turbo** — no portal: caça-palavras do debate.
+🔴 **Turbo** — no portal: monte uma boa resposta para o debate.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) No debate respeitoso, a gente critica a ideia, não a pessoa.

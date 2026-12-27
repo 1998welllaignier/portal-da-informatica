@@ -23,7 +23,10 @@
     if (tipo === "num") { const n = numero(resp); return lista.some(a => Math.abs(numero(a) - n) < 1e-9); }
     if (tipo === "letras") { const so = x => norm(x).replace(/[^a-z0-9]/g, ""); return lista.some(a => so(a) === so(resp)); }
     const r = norm(resp);
-    return lista.some(a => norm(a) === r);
+    if (lista.some(a => norm(a) === r)) return true;
+    // 27/12/2026: resposta que é só número aceita também "1.000" e a unidade junto ("300 MB")
+    if (!tipo && /^\s*\d[\d.\s]*[a-zç%°]*\s*$/i.test(String(resp))) { const n = numero(resp); return lista.some(a => /^(0|[1-9]\d*)$/.test(String(a).trim()) && Number(a) === n); }
+    return false;
   };
   P.util.igual = igual;
   // confere um campo por expressão regular (ex.: formato de IP, de data, nome de arquivo)

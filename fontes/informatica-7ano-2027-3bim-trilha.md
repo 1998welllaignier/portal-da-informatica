@@ -209,7 +209,7 @@ Desde 2024, o cyberbullying é **crime** no Brasil.
 
 **Como se proteger:** pergunte o **nome certo** da rede e use os **dados móveis** para o banco e as senhas.
 ### 📖 O que significa?
-- **Wi-Fi público**: rede de um lugar aberto.
+- **Wi-Fi público**: rede da praça ou da rodoviária.
 - **Rede aberta**: rede sem senha.
 - **Dados móveis**: a internet da operadora do celular (4G, 5G), sem Wi-Fi.
 ### 🌎 Onde eu uso isso?

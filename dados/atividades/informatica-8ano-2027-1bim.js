@@ -796,9 +796,9 @@
       ["No fim de cada passada, o <b>maior</b> número que ainda faltava…", ["Já está no final", "Vai para o começo", "Some da lista"], "A cada passada, o maior que falta “sobe” para o <b>final</b>, como uma bolha."])
   ];
   mais("m5", "desafio",
-    { tipo: "bolha", titulo: "😵 A lista ao contrário: 4, 3, 2, 1", lista: [4, 3, 2, 1],
+    { tipo: "bolha", titulo: "😵 A lista ao contrário: 9, 7, 5, 2", lista: [9, 7, 5, 2],
       enunciado: "<p>Esta é a lista que dá <b>mais trabalho</b> para a bolha. Compare os vizinhos: se o da esquerda for <b>maior</b>, <b>troque</b>; senão, <b>mantenha</b>.</p>",
-      explicacao: "1ª passada: 3, 2, 1, 4 · 2ª: 2, 1, 3, 4 · 3ª: 1, 2, 3, 4 (com 4 itens, bastam 3 passadas). É o pior caso da bolha: o maior número de trocas (6)." });
+      explicacao: "1ª passada: 7, 5, 2, 9 · 2ª: 5, 2, 7, 9 · 3ª: 2, 5, 7, 9 (com 4 itens, bastam 3 passadas). É o pior caso da bolha: o maior número de trocas (6)." });
   mais("m5", "turbo",
     { tipo: "bolha", titulo: "🔥 Bolha com 5 números: 9, 4, 7, 1, 3", lista: [9, 4, 7, 1, 3],
       enunciado: "<p>Ordene em ordem <b>crescente</b>, passada por passada. Atenção: o maior que falta sobe para o fim a cada passada.</p>",
@@ -954,4 +954,24 @@
   Object.assign(A.m1.basico[2], { autonomia: { ok: ["Nomes da mesma estrutura"], onde: "📖 O que significa? (vetor e array)" } });
   Object.assign(A.m3.basico[2], { autonomia: { ok: ["Está no fim ou não existe"], onde: "💡 Para começar (pior caso)" } });
   Object.assign(A.m4.aplicar[1], { autonomia: { ok: ["Da página 1 à 200"], onde: "💡 Para começar (descartar a metade)" } });
+})();
+
+/* ---------- ✨ Missões curtas do 1º bimestre (27/12/2026, "Autorizo"): mais tarefas no Desafio e no Turbo. O Básico não cresceu. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-8ano-2027-1bim"]; if (!A) return;
+  const M = (titulo, app, botoes, texto, itens, explicacao) => ({ tipo: "mensagens", titulo, app, enunciado: "<p>" + texto + "</p>", botoes: botoes.map(([id, rot]) => ({ id, rot })), itens: itens.map(([t, c, why]) => ({ de: "", t, c, why })), explicacao });
+  const L = (titulo, texto, pares, explicacao) => ({ tipo: "ligar", titulo, enunciado: "<p>" + texto + "</p>", pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const O = (titulo, texto, itens, dica, explicacao) => ({ tipo: "ordenar", titulo, enunciado: "<p>" + texto + "</p>", itens, dicas: [dica], explicacao });
+  const S = (titulo, texto, ops, dica, explicacao) => ({ tipo: "sinais", titulo, enunciado: "<p>" + texto + "</p>", opcoes: ops.map(([t, x]) => x === true ? { t, certo: true } : { t, certo: false, why: x }), dicas: [dica], explicacao });
+  const T = (titulo, texto, colunas, linhas, dica, explicacao) => ({ tipo: "tabela", titulo, enunciado: "<p>" + texto + "</p>", colunas, linhas: linhas.map(([t, op, r]) => [t, op ? { op, r } : { r }]), dicas: [dica], explicacao });
+  A.m5.desafio.push(M("Troco ou mantenho?", "🔵 Ordem crescente (ou alfabética)", [["T", "🔄 Troco"], ["K", "✋ Mantenho"]], "Olhe só os dois vizinhos, da esquerda para a direita.", [["7 e 3", "T", "7 é maior e está à esquerda: troca."], ["2 e 8", "K", "Já estão em ordem."], ["5 e 5", "K", "São iguais: não precisa trocar."], ["Davi e Ana", "T", "A vem antes de D no alfabeto."], ["10 e 9", "T", "10 é maior que 9."]],
+    "Só troca quando o da esquerda é maior (ou vem depois no alfabeto). Iguais ficam como estão."),
+  T("Conte as trocas da bolha", "Faça o método da bolha (crescente) no caderno e <strong>conte</strong> cada troca até a lista ficar em ordem.", ["Lista", "Trocas"], [["1, 2, 3", null, "0"], ["3, 1, 2", null, "2"], ["2, 1, 4, 3", null, "2"], ["3, 2, 1", null, "3"]], "Escreva a lista de novo a cada troca.", "1, 2, 3: já pronta, 0. 3, 1, 2: o 3 passa por dois, 2 trocas. 2, 1, 4, 3: um par de cada lado, 2 trocas. 3, 2, 1: ao contrário, 3 trocas."));
+  A.m5.turbo.push(O("O filme da bolha: 5, 3, 4, 1", "Cada linha é a lista no fim de uma passada. Coloque em ordem, do início até a lista pronta.", ["5, 3, 4, 1 (início)", "3, 4, 1, 5", "3, 1, 4, 5", "1, 3, 4, 5"], "Na 1ª passada, o 5 vai até o fim.", "1ª passada: o 5 sobe para o fim. 2ª: o 4 troca com o 1 e chega ao lugar certo. 3ª: o 1 e o 3 trocam. Pronto!"),
+  S("Para que ordenar? (com as Missões 3 e 4 🔁)", "Marque só as frases <strong>verdadeiras</strong>.", [["A busca binária precisa da lista ordenada", true], ["Numa lista crescente, o menor é o primeiro", true], ["Com a lista em ordem, dá para achar um item mais rápido", true], ["A busca sequencial só funciona com a lista ordenada", "Ela olha um por um: funciona em qualquer lista."], ["Ordenar apaga os números repetidos", "Ordenar só muda os lugares: nada some."]], "Lembre: na busca binária, você descarta metade a cada vez.", "Ordenar dá trabalho uma vez, e depois a busca binária acha tudo depressa."));
+  A.m7.desafio.push(T("Qual é a troca desta rodada?", "Ordenação por <strong>seleção</strong>, crescente. Ache o menor do que sobrou e diga a troca.", ["Situação", "Troca"], [["1ª rodada: 9, 4, 6, 2", ["2 ↔ 9", "2 ↔ 6", "4 ↔ 9"], "2 ↔ 9"], ["2ª rodada: 1 (pronto), 8, 5, 3", ["3 ↔ 5", "3 ↔ 8", "5 ↔ 8"], "3 ↔ 8"], ["3ª rodada: 1, 2 (prontos), 9, 7", ["7 ↔ 9", "2 ↔ 7", "nenhuma"], "7 ↔ 9"], ["3ª rodada: 1, 3 (prontos), 5, 8", ["5 ↔ 8", "3 ↔ 5", "nenhuma"], "nenhuma"]],
+    "O menor do que sobrou troca com a primeira posição que ainda não está pronta.", "2 ↔ 9 · 3 ↔ 8 · 7 ↔ 9 · no último, o 5 já é o menor do que sobrou: nenhuma troca."),
+  M("Seleção: certo ou errado?", "🏅 Ordenação por seleção", [["S", "✅ Certo"], ["N", "❌ Errado"]], "Julgue cada frase sobre o método (ordem crescente).", [["Com 5 itens, faz no máximo 4 trocas.", "S", "No máximo uma por rodada: 4 rodadas."], ["Na 1ª rodada, o menor vai para o fim da lista.", "N", "Vai para o começo."], ["A parte já ordenada não muda mais.", "S", "Só o que sobrou continua mudando."], ["Se o menor já está no lugar, não troca.", "S", "Rodada sem troca também vale."], ["Só pode trocar vizinhos.", "N", "Trocar só vizinhos é a bolha."]], "Achar o menor, trocar uma vez, seguir em frente."));
+  A.m7.turbo.push(T("Bolha × seleção: quantas trocas?", "Faça os dois métodos no caderno e <strong>conte</strong> as trocas.", ["Lista e método", "Trocas"], [["3, 2, 1 com a bolha", null, "3"], ["3, 2, 1 com a seleção", null, "1"], ["5, 2, 3, 4, 1 com a bolha", null, "7"], ["5, 2, 3, 4, 1 com a seleção", null, "1"]], "Na seleção de 5, 2, 3, 4, 1, basta trocar o 1 com o 5.", "3, 2, 1: a bolha faz 3 trocas e a seleção faz 1. 5, 2, 3, 4, 1: a bolha faz 4 + 1 + 1 + 1 = 7 e a seleção, só 1 (o 1 com o 5)."),
+  L("Que método é este? (com as Missões 3, 4 e 5 🔁)", "Quatro métodos do bimestre. Ligue cada um ao jeito de trabalhar.", [["Olho um por um, do começo ao fim", "Busca sequencial"], ["Abro no meio e descarto metade", "Busca binária"], ["Comparo e troco os vizinhos", "Ordenação da bolha"], ["Procuro o menor do que sobrou", "Ordenação por seleção"]], "Os dois primeiros servem para achar; os dois últimos, para pôr em ordem."));
 })();
