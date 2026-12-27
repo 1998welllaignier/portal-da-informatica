@@ -58,3 +58,13 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 3 i
 - **Final:** o clique acende o cabo em raio-x e o peixe escreve “CHEGOU A LUZ!” com a lanterna; a dupla bate as mãos ao lado.
 - **Contagem:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 1/2. Léo e Bia em todas as cenas.
 - **Peças 3D:** só `navio` e `servidor`, que já existiam. Escafandro, peixe, satélite, âncora, gerador, câmeras e celular são em 2D (nenhuma peça nova).
+
+### Rodada do júri (27/12/2026)
+- **Peixe:** ganhou a fileira de pontinhos de luz na barriga (os do peixe-lanterna de verdade), em todas as aparições e na TV; a antena ficou como fantasia (quem tem antena é o peixe-pescador).
+- **Cena 6:** a câmera segue o cabo e só chega na âncora e no corte em “uma âncora!”. O navio puxa as duas pontas para o convés, a luva laranja entra a bordo em “emendou”, aparece “EMENDADO!” e o cabo desce. A chaminé do navio cabe na moldura.
+- **Cena 8:** a janela da fibra fica no meio da tela, os três entram maiores, o zoom no túnel ficou menor e, do outro lado, o cabo entra na parede do prédio.
+- **Cena 10:** as ondas de calor somem antes de as grades de ar frio aparecerem.
+- **Cena 11:** atrás do portão do gerador há céu com lua e estrelas.
+- **Cena 12:** o peixe tenta passar pela porta trancada e é barrado. O prédio quebra em “para”, e “a cópia continua!” entra em “não sumirem”.
+- **Cena 13:** o vídeo sai do data center já em pacotes (seis quadradinhos), que se soltam em “pacotes” e se juntam na tela. O roteador e a tela ficam na casa do Léo, em corte. A vaga TELA acende em “enfim”, e o mapa molhado sai antes de “O vídeo abriu”.
+- **Poses:** a dupla muda mais de pose nas cenas 7, 8 e 12. O título da abertura perdeu o espaço dobrado.
