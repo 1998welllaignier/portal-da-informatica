@@ -28,7 +28,7 @@ html.vn .tb-info {background: #f3f6fa !important; border: 1.5px solid rgba(15,27
 html.vn .tb-btn {border-color: var(--vd) !important; color: var(--vd) !important; border-radius: 999px !important; transition: all .25s var(--macio); }
 html.vn .tb-btn:hover {background: var(--vd) !important; color: #fff !important; }
 html.vn .topbar img, html.vn .topbar svg.avatar-svg {box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--vd2); border-radius: 50%; }
-html.vn body:not(:has(.painel-prof)) .btn {background: linear-gradient(180deg, #14a294, var(--vd)); border-color: transparent; color: #fff; border-radius: 12px;
+html.vn body:not(:has(.painel-prof)) .btn {background: linear-gradient(180deg, #0f8579, #0c625b); border-color: transparent; color: #fff; border-radius: 12px;
   box-shadow: 0 6px 16px -6px rgba(15,118,110,.6); transition: transform .3s var(--mola), box-shadow .3s var(--macio), filter .2s; }
 html.vn body:not(:has(.painel-prof)) .btn:hover {transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(15,118,110,.7); filter: brightness(1.05); }
 html.vn body:not(:has(.painel-prof)) .btn:active {transform: translateY(0) scale(.96); transition-duration: .08s; }
@@ -754,7 +754,6 @@ html .ex-nome .ex-bicho { display: grid; place-items: center; width: 78px; heigh
 
 /* ============ 🔎 PENTE-FINO (27/12/2026; ferramentas/telas/pente-fino.js): textos difíceis de ler e peças que ficaram de fora do visual novo ============ */
 /* botões: o alto do degradê era claro demais para a letra branca */
-html.vn body:not(:has(.painel-prof)) .btn:not(.btn-sec):not(.btn-ok):not(.btn-link):not(.vc-btn) { background-image: linear-gradient(180deg, #0f8579, #0c625b); }
 html.vn body:not(:has(.painel-prof)) .btn-ok { background: linear-gradient(180deg, #178542, #126b35) !important; }
 html.vn .cx-bl-ok, html.vn .cod-pe .btn-grande.btn { text-shadow: 0 1px 2px rgba(0,0,0,.25); } html.vn .cx-bl-ok { background: linear-gradient(180deg, #0f8579, #0c625b); }
 /* ⌨️ "Aqui você digita": a letra virava branca no fundo creme */
