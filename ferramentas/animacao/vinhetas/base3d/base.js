@@ -168,6 +168,8 @@ function desenha() {
 /** liga tudo: monta(t) põe cada coisa no lugar; sons = [[segundo, nome]] */
 export function iniciar(monta, sons) {
   const quadro = t => { t = Math.min(t, DUR - .001); U.tempo.value = t; monta(t); cam.updateProjectionMatrix(); desenha(); };
-  window.renderAt = async t => quadro(t); window.listaSons = () => sons.slice().sort((a, b) => a[0] - b[0]);
+  /* o 3D pode cair no meio da gravação (contexto perdido) e voltar sozinho: espera ele voltar e desenha de novo, senão sai tela branca (27/12/2026) */
+  const caiu = () => r.getContext().isContextLost();
+  window.renderAt = async t => { for (let n = 0; n < 5; n++) { for (let i = 0; caiu() && i < 200; i++) await new Promise(f => setTimeout(f, 50)); quadro(t); r.getContext().finish(); if (!caiu()) return; } throw new Error('o 3D caiu e não voltou'); }; window.listaSons = () => sons.slice().sort((a, b) => a[0] - b[0]);
   new FontFace('Poppins3D', 'url(../../fontes/Poppins-Black.ttf)').load().then(f => { document.fonts.add(f); placas.forEach(p => p()); identidades(); quadro(0); window.__ready = true; }).catch(e => console.error('a vinheta 3D não abriu:', e && e.stack || e));
 }

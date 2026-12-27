@@ -32,7 +32,18 @@ CONG=$(ffmpeg -i "$SAIDA" -vf "freezedetect=n=0.0005:d=0.4" -map 0:v -f null - 2
 PRETO=$(ffmpeg -i "$SAIDA" -vf "blackdetect=d=0.3:pix_th=0.05" -an -f null - 2>&1 | grep -c black_start || true)
 EBU=$(ffmpeg -i "$SAIDA" -af ebur128=peak=true -f null - 2>&1); LUFS=$(echo "$EBU" | grep -E "^\s+I:" | tail -1 | awk '{print $2}'); TP=$(echo "$EBU" | grep -A1 "True peak" | grep Peak | tail -1 | awk '{print $2}')
 echo "🎞️ $SAIDA ($DUR s) · congelamentos: $CONG · pretos: $PRETO · volume: $LUFS LUFS · pico: $TP dBTP"
+# tela branca (o 3D caiu durante a gravação): 3 quadros brancos seguidos ou mais, fora do clarão do fim; 1 quadro só é clarão de propósito
+BRANCO=$(ffmpeg -loglevel error -i "$SAIDA" -vf "scale=320:180,signalstats,metadata=print:file=-" -an -f null - | python3 -c "
+import sys,re
+t=0;s=0;m=0
+for l in sys.stdin:
+    a=re.search(r'pts_time:([\d.]+)',l); b=re.search(r'YLOW=(\d+)',l)
+    if a: t=float(a[1])
+    if b:
+        s=s+1 if int(b[1])>=228 and t<float(sys.argv[1])-.7 else 0; m=max(m,s)
+print(m)" "$DUR")
 rm -rf "$TMP"
 [ "$CONG" = "0" ] || { echo "⛔ congelamento"; exit 1; }
+[ "$BRANCO" -lt 3 ] || { echo "⛔ tela branca: $BRANCO quadros seguidos (o 3D caiu durante a gravação)"; exit 1; }
 awk -v p="$TP" 'BEGIN { exit !(p == "" || p + 0 > -1.0) }' && { echo "⛔ pico acima de −1 dBTP"; exit 1; }
 exit 0
