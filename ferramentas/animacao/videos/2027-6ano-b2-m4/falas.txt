@@ -1,0 +1,31 @@
+Seleção: o caminhão de sorvete que não sabia escolher!
+
+A Lara e o Bruno foram passear no caminhão de sorvete mais moderno do mundo. Ele não tem motorista: quem dirige e atende é um computador! Na praia, sucesso! Aí, a estrada subiu a serra. No frio, ele serviu sorvete para uma senhora de cachecol. Ela quase virou picolé!
+
+Defeito? Nenhum! O computador segue um algoritmo: a lista de passos para resolver um problema. E a lista do caminhão só tinha um passo: servir sorvete. Com sol ou com gelo, sorvete!
+
+A Lara olhou para a frente. Ali, a estrada se dividia em duas. E se cada pergunta da lista virasse uma placa? Se a resposta for sim, o caminhão vai por um lado. Se for não, pelo outro. Uma pergunta, dois caminhos!
+
+Ela escreveu: se estiver calor, então sirva sorvete. Senão, sirva chocolate quente. Próxima parada: vento gelado! O caminhão pegou o outro caminho e serviu chocolate quente, com fumacinha. A senhora do cachecol derreteu de alegria!
+
+Isso é uma seleção: a parte do algoritmo que escolhe o que fazer. Também se chama decisão. E não é no chute: o algoritmo escolhe de acordo com uma condição.
+
+Condição é uma pergunta que só pode ser respondida com sim ou não. Está calor? Se a resposta é sim, a condição é verdadeira. Se a resposta é não, a condição é falsa.
+
+Agora, as três palavrinhas da placa. A palavra se traz a condição. A palavra então diz o que fazer quando ela é verdadeira. E a palavra senão diz o que fazer quando ela é falsa. O caminhão nunca vai pelos dois lados ao mesmo tempo!
+
+O Bruno quis fazer uma placa também. Morrendo de fome, escreveu: que horas são? O caminhão leu, freou e travou! Eram onze e vinte. Onze e vinte é direita ou esquerda?
+
+Essa pergunta não é uma boa condição: a resposta não é sim nem não. O Bruno apagou e escreveu: se já passou do meio-dia, então pare para o almoço. Senão, siga em frente. Onze e vinte? Falso! O caminhão seguiu, e a barriga do Bruno roncou mais alto que o motor!
+
+Mais uma placa: se estiver chovendo, então abra o toldo. Senão, feche o toldo. Caiu a chuva: verdadeiro! O toldo abriu. A chuva passou: falso! O toldo fechou.
+
+O sol voltou, e uma família enorme pediu seis casquinhas. Hora de juntar a seleção com a repetição, que é fazer o mesmo passo várias vezes. Repita seis vezes: sirva uma casquinha. Se for a terceira ou a sexta, coloque uma cereja. Senão, coloque granulado.
+
+Olhe a bandeja! Granulado, granulado, cereja. Granulado, granulado, cereja. Saiu um padrão: algo que se repete sempre do mesmo jeito.
+
+De volta à praia, um calor de rachar. E quem era a primeira da fila? A senhora do cachecol, agora de chapéu de sol! Está calor? Verdadeiro! Então, sorvete! O caminhão aprendeu a escolher. Missão cumprida!
+
+Onde eu uso isso? No celular: se a bateria estiver abaixo de vinte por cento, então aparece o aviso. Na porta automática: se alguém chegar perto, então ela abre. Senão, fica fechada. No jogo: se você pegar a moeda, então ganha pontos. E, na escola: se a nota for cinco ou mais, então está aprovado!
+
+Agora é com vocês: abram a Missão 4 no portal e escolham o caminho certo!

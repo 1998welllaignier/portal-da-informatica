@@ -1,0 +1,31 @@
+Caça ao erro: o cuco que ficou maluco!
+
+Dia de festa na praça! O Bruno programou o cuco do relógio gigante da torre. Às três horas, o passarinho sai, canta três vezes e volta para casa. Mas, no ensaio, ele cantou dez vezes, deu de cara na portinha fechada e caiu tonto! Só faltava uma hora!
+
+A Lara e o Bruno subiram na torre. Entre as engrenagens, estava o algoritmo: a lista de passos do show. Abrir a portinha. Sair o cuco. Repita dez vezes: cantar. Fechar a portinha. Entrar o cuco. Tem coisa errada aí. Você já viu?
+
+Calma, Bruno! Até os melhores programadores erram. Um erro no algoritmo, ou no programa, se chama bug, e faz o resultado sair errado. Programa é o algoritmo escrito numa linguagem que o computador entende.
+
+Em inglês, bug quer dizer inseto. Em mil novecentos e quarenta e sete, um computador enorme dava defeito. A equipe em que trabalhava a cientista Grace Hopper, pioneira da programação, achou uma mariposa presa lá dentro! E colou a mariposa no caderno, com a anotação: primeiro caso real de bug encontrado. A palavra já era usada para defeitos, mas a história ficou famosa.
+
+O Bruno já saiu com uma rede, caçando mariposa. Mas o bug do cuco não tem asas: está na lista de passos! Achar e corrigir o erro se chama depurar. Em inglês, debug: tirar o inseto.
+
+Na pressa, o Bruno mudou todos os passos de uma vez. Pior! O cuco cantava trancado, e a portinha batia sem parar. Qual mudança estragou o quê? Ninguém sabia. Ele desfez tudo.
+
+A Lara ensinou o jeito certo. Primeiro, testar: executar o algoritmo para ver se o resultado é o esperado. Executar é fazer o que ele manda. Ela puxou a alavanca. A portinha abriu. Certo! O cuco saiu. Certo!
+
+Segundo, comparar. O esperado: cantar três vezes. O que aconteceu: dez! Onde ficou diferente? Terceiro, achar o primeiro passo errado. De plaquinha em plaquinha, lá estava: o número da repetição!
+
+Quarto, corrigir: mudar o passo errado para o algoritmo funcionar. E só esse passo! O Bruno trocou o dez pelo três e testou de novo. Cuco, cuco, cuco. Perfeito!
+
+Aí, a portinha fechou cedo demais, e o cuco bateu o bico. Toc! Outro bug! Pergunte em cada passo: dá para fazer isto agora, com o que já foi feito antes? Fechar a portinha? Não! O cuco ainda está lá fora.
+
+Era um passo fora de ordem, como calçar o sapato antes da meia. A Lara trocou as plaquinhas de lugar: primeiro, entrar o cuco. Só depois, fechar a portinha. Testou. Funcionou!
+
+Os erros mais comuns? Passo fora de ordem, como o da portinha. Número errado na repetição, como o dez. Passo que falta: esquecer de abrir a portinha. E passo a mais: mandar o cuco sair de novo no fim.
+
+Três horas! A praça inteira olhou para cima. A portinha abriu, o cuco saiu. Cuco, cuco, cuco! Entrou, e a portinha fechou. Aplausos! E, no ponteiro, pousou uma mariposa, só para assistir. Missão cumprida!
+
+Onde eu uso isso? Quando o aplicativo pede para atualizar, muitas vezes é para corrigir bugs. Quando a receita não dá certo, você confere passo a passo onde errou. E o personagem do jogo que atravessa a parede? É bug!
+
+Agora é com vocês: abram a Missão 7 no portal e cacem os bugs!
