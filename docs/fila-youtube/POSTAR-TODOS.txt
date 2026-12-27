@@ -772,3 +772,45 @@ Depois do vídeo, abra a Missão 1 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 44 · 44-9o-ano-2o-bim-M2-Tres-ataques.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 2: Três ataques: você cairia nessa? | Prof. Welington Laignier
+DESCRIÇÃO:
+A avó da Júlia recebeu uma mensagem: oi, vó, é a Júlia, me manda um Pix! Só que a Júlia estava do lado dela, comendo bolo. O Rafa riu: eu nunca cairia nessa! Será? Vamos ao velho oeste conhecer três bandidos procurados: um sorri, outro teima, e o terceiro chega com uma boiada.
+
+Neste vídeo:
+• golpe e engenharia social: enganar uma pessoa para ela mesma entregar os dados
+• phishing: a mensagem ou o site falso que serve de isca
+• os sinais de golpe
+• a regra de ouro: ninguém sério pede senha ou código por mensagem
+• força bruta: tentar todas as senhas, uma por uma
+• PIN, combinações e por que a senha longa protege
+• DDoS: milhares de computadores derrubando um site
+• caí num golpe, e agora? O que fazer, passo a passo
+• onde eu uso isso: mensagem de número novo, bloqueio do celular e site fora do ar
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 45 · 45-9o-ano-2o-bim-M3-Cifra-de-Cesar.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 3: Cifra de César: a mensagem secreta! | Prof. Welington Laignier
+DESCRIÇÃO:
+Caça ao tesouro na escola! O Rafa mandou um bilhete para a Júlia, mas ele passou de mão em mão, e a outra equipe leu tudo. Eles precisam de uma mensagem que só os dois consigam ler. Quem ensina o truque é um general da Roma antiga, com as letras marchando como soldados!
+
+Neste vídeo:
+• criptografia: só quem tem a chave consegue ler
+• a cifra de César e o general Júlio César
+• a chave: quantas casas cada letra anda
+• o alfabeto em círculo: depois do Z, volta para o A
+• cifrar e decifrar
+• texto claro e texto cifrado
+• o ponto fraco: só vinte e cinco chaves úteis
+• força bruta e as criptografias mais fortes de hoje
+• onde eu uso isso: mensagens secretas, escape rooms e aplicativos de mensagens
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027

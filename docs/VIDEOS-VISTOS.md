@@ -72,3 +72,5 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 41 | 7º 2º bim M3 · Grafos de amizades: o Festival das Fitas | 4:19 |
 | 42 | 8º 2º bim M3 · Cabos submarinos e data centers | 4:22 |
 | 43 | 9º 2º bim M1 · Malwares: o castelo e as cinco sombras | 4:38 |
+| 44 | 9º 2º bim M2 · Três ataques: você cairia nessa? | 4:35 |
+| 45 | 9º 2º bim M3 · Cifra de César: a mensagem secreta | 4:30 |
