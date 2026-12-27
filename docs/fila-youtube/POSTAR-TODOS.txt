@@ -688,3 +688,24 @@ Depois do vídeo, abra a Missão 1 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 40 · 40-8o-ano-2o-bim-M2-DNS-a-agenda-da-internet.mp4
+TÍTULO: 8º ano · 2º bim. 2027 · Missão 2: DNS: a agenda da internet! | Prof. Welington Laignier
+DESCRIÇÃO:
+O Léo digitou o nome de um site e… nada! Será que a internet do mundo acabou? Ele e a Bia mergulham na tela e vão parar num hotel na neve, com chalés sem fim, onde cada chalé é um servidor. Só que a recepção, que sabe o número de todos, está apagada debaixo da neve!
+
+Neste vídeo:
+• servidor e navegador
+• endereço IP: o número de cada aparelho ligado à internet
+• domínio: o nome de um site
+• DNS, Domain Name System: traduz o nome no número
+• os cinco passos até a página abrir
+• como ler um endereço, da direita para a esquerda
+• Registro.br e os nomes com final .br
+• cuidado com o golpe: confira o nome letra por letra
+• onde eu uso isso: digitar um site, clicar num link e fugir de golpes
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 2º bimestre 2027
