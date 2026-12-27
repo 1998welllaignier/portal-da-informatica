@@ -15,7 +15,7 @@
   PORTAL.registrarRoteiro("informatica-7ano-4bim", {
     antes: [
       "🔊 Caixinha de som ligada (o vídeo da missão passa com som, em sincronia com os computadores)",
-      "📽️ Projetor ligado (com 3 telas: a janela do telão vai para o projetor)",
+      "📽️ Projetor ligado (com 2 telas: a janela do projetor vai para lá; com 1 tela, ele repete a sua)",
       "🖥️ Veyon aberto, todos os computadores aparecendo",
       "📇 Cartões com os códigos dos alunos",
       "🗺️ Mapa de lugares conferido",

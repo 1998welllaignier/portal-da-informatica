@@ -115,6 +115,10 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 - **💾 Progresso:** ação demorada usa `P.progresso(botão)` com o andamento de verdade (nunca uma barra de mentira).
 - **🎛️ Chave e 🏅 medalha:** só se mexem quando algo muda, e param. Nada fica animando sozinho em missão ou prova.
 
+## 🔎 REGRA: decidido fica decidido, em todo tamanho de tela (27/12/2026, pedido do professor: "não quero… fazer as coisas e a coisa não pegar e ficar voltando para o anterior")
+- Peça nova substitui a antiga em **todas** as situações: tela baixa (641 px), tela cheia, celular, com aviso aberto, com 1 e com 2 telas. Se a antiga ainda pode aparecer em algum caso, o trabalho não terminou.
+- Toda decisão visual ganha um teste que falha se o jeito antigo voltar. Antes de publicar mudança de visual, rodar o `ferramentas/telas/pente-fino.js`.
+
 ## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
 - Pode haver mais de um botão, em lugares diferentes, para a mesma função. **Desde que todos mostrem, claramente e do mesmo jeito, se ela está ligada ou desligada.** Nunca um lugar diz "ligado" e outro diz "desligado".
 - O estado vem de **um só registro** (fonte única da verdade). Todos os botões leem esse registro.

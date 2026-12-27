@@ -167,9 +167,9 @@
       ${x.total ? `<div class="pc-esp-anel"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="v" stroke-dasharray="${(326.7 * f).toFixed(1)} 400"/></svg><div><b>${n}</b><span>de ${x.total} ${n === 1 && x.total === 1 ? "entrou" : "entraram"}</span></div></div>` : `<div class="pc-esp-ic" aria-hidden="true">💻</div>`}
       <p class="pc-esp-pe">Prof. Welington Laignier · Sala de Informática</p></div>`; }
   function slideHTML(d, M, quem, minha) {   // quem: "aluno" | "telao" | "prof"
-    if (d.momento === "espera" && quem === "telao") return esperaTelao({ ...(d.on || {}), aviso: d.aviso, turma: d._turma, missao: d._missao });
-    if (d.momento === "espera") { const o = d.on || {};
-      return `<div class="pc-espera">${d.aviso ? `<p class="pc-aviso-semana">${esc(d.aviso)}</p>` : ""}<p class="pc-grande">🚦</p><h2>A aula já vai começar!</h2>${quem !== "aluno" && o.total ? `<p class="pc-esp-num">👥 <b>${o.n || 0}</b> de ${o.total} alunos já entraram</p>` : ""}<p class="pc-marca">💻 Aula de Informática com o Prof. Welington Laignier</p></div>`; }
+    if (d.momento === "espera" && quem !== "aluno") return esperaTelao(   /* 27/12/2026 (revisão): com 1 tela, o projetor repete a tela do professor e ainda mostrava a espera antiga */
+      { ...(d.on || {}), aviso: d.aviso, turma: d._turma, missao: d._missao });
+    if (d.momento === "espera") { return `<div class="pc-espera">${d.aviso ? `<p class="pc-aviso-semana">${esc(d.aviso)}</p>` : ""}<p class="pc-grande">🚦</p><h2>A aula já vai começar!</h2><p class="pc-marca">💻 Aula de Informática com o Prof. Welington Laignier</p></div>`; }
     if (d.momento === "video") return `<div class="pc-espera"><p class="pc-grande">🎬</p><h2>Agora vamos ver um vídeo</h2>${quem === "aluno" ? "" : `<p>${esc(d.video && d.video.titulo || "")}</p>`}</div>`;
     const sl = M.slides[d.slide || 0]; if (!sl) return `<div class="pc-espera"><h2>📖</h2></div>`;
     if (sl.t === "cp") return slideCorrecao(d, M, quem, minha);
@@ -492,11 +492,12 @@
         <div class="pc-st"></div><div class="pc-bts"></div><div class="pc-rel"></div></aside>
       <button type="button" class="pc-fab" hidden>👥 A turma</button></div>`);
     document.body.appendChild(cx);
+    const missaoTit = () => { const m = ((P.conteudo[d.aid || aid] || {}).missoes || []).find(x => x.id === (d.mid || mid)); return m ? m.titulo.replace(/^[^–]*–\s*/, "") : ""; };
     const st = montarPalco(cx.querySelector(".pc-area-p")), vbox = cx.querySelector(".pc-video-p"), lado = cx.querySelector(".pc-lado"), stEl = cx.querySelector(".pc-st"), bts = cx.querySelector(".pc-bts"), rel = cx.querySelector(".pc-rel"), fab = cx.querySelector(".pc-fab");
     if (P.foraAula) { P.foraAula.ouvir(t.id, () => { if (!cx.isConnected) return; try { relatorio(); contar(); } catch (e) {} });   // 🚪 tirar o aluno da aula
       P.foraAula.ligar(rel, t, id => ctx.alunos.find(a => a.id === id)); }
     fab.hidden = doisTelas;
-    const medirBarra = () => { if (!doisTelas) cx.style.setProperty("--pc-bar", lado.offsetHeight + "px"); };
+    const medirBarra = () => { if (!doisTelas) { cx.style.setProperty("--pc-bar", lado.offsetHeight + "px"); document.body.style.setProperty("--pc-bar", lado.offsetHeight + "px"); } };   // no body: a 🎡 roleta para em cima da barra de comandos
     try { new ResizeObserver(medirBarra).observe(lado); } catch (e) {} fab.onclick = () => { abrirTurma = !abrirTurma; cx.classList.toggle("pc-turma-aberta", abrirTurma); fab.textContent = abrirTurma ? "✕ Fechar a turma" : "👥 A turma"; relatorio(); };
     P.leituraAtual = { turmas: alvo, sessao: d.sessao };
     if (doisTelas) garantirTelao();   // 2 telas: a janela do projetor abre junto (ainda dentro do clique)   // ✏️ o pincel espelha para os alunos destas turmas
@@ -778,7 +779,7 @@
       cx.dataset.momento = d.momento;
       if (ehVideo && !doisTelas) { st.hidden = true; vbox.hidden = false; mestreLocal(d.video); }
       else { st.hidden = false; vbox.hidden = true;
-        if (d.momento !== "leitura" || M) { pintarSlide(st, d, M || { T: { lista: [], termos: [] }, slides: [] }, "prof");
+        if (d.momento !== "leitura" || M) { pintarSlide(st, d.momento === "espera" ? { ...d, _turma: ctx.nomeTurma || t.nome || t.id, _missao: missaoTit() } : d, M || { T: { lista: [], termos: [] }, slides: [] }, "prof");
           if (M && L().ligarPalavras) L().ligarPalavras(st, M.T.termos, "prof", x => { d.termo = { t: semTags(x.termo), slide: d.slide }; salvar(); });
           const fx = st.querySelector(".pc-termo-x"); if (fx) fx.onclick = () => { d.termo = null; salvar(); }; } }
       const sl = M && M.slides[d.slide];

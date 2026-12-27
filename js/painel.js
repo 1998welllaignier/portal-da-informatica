@@ -610,6 +610,8 @@
       if (["video", "leitura", "youtube", "quadro", "espelho"].includes(k)) {
         if (on) { await mesaSoltarTela(); toast("⏹ A turma voltou para a missão."); }
         else {
+          // 🏁 27/12/2026 (revisão, regra do P19): depois da largada, vídeo e leitura avisam antes de tirar a turma da tarefa (a Aula ao vivo já perguntava; a Mesa não)
+          const pq = k === "video" || k === "leitura" ? fhMotivos().comecar : ""; if (pq && !await P.confirmar(pq + "\n\nContinuar mesmo assim?", "Sim, continuar")) return;
           let vid = "";
           if (k === "youtube") { const l = await P.perguntar("🔗 Cole aqui o link do vídeo do YouTube:"); if (!l) return; const m = l.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || l.trim().match(/^([\w-]{11})$/); vid = m && m[1]; if (!vid) return toast("Esse link não parece do YouTube."); }
           const ab = P.palco && P.palco.aberto();
@@ -1145,7 +1147,7 @@
     let lista = [];
     const pintar = () => { const q = normNome(dlg.querySelector("#pc-b").value); const xs = lista.filter(a => !q || normNome(a.nome).includes(q));
       dlg.querySelector("#pc-l").innerHTML = xs.length ? `<ul class="pp-cod-lista">${xs.map(a => `<li${a.visitante ? ' class="visit"' : ""}><span>${a.atipico ? "🧩 " : ""}${esc(a.nome)}${tagVisitante(a)}${tagOutra(a)}</span><span class="cod">${esc(a.codigo || "—")}</span></li>`).join("")}</ul>` : `<p class="ajuda">Nenhum aluno encontrado.</p>`; };
-    const carregarT = async () => { dlg.querySelector("#pc-l").innerHTML = `<p class="ajuda">Carregando…</p>`;
+    const carregarT = async () => { dlg.querySelector("#pc-l").innerHTML = P.molde("lista");
       try { const [pr, vi] = await Promise.all([alunosDaTurma(tid), visitantesDe(tid)]); lista = pr.filter(a => a.ativo !== false && !a.teste).concat(vi); } catch (e) { lista = []; toast("Não foi possível carregar: " + (e.message || e)); } pintar(); };
     dlg.querySelector("#pc-t").onchange = e => { tid = e.target.value; carregarT(); };
     dlg.querySelector("#pc-b").oninput = pintar;
@@ -1753,7 +1755,7 @@
     const carregarT = async () => {
       const ger = ++gerT, velho = () => ger !== gerT || !dlg.isConnected || !dlg.open;
       if (unsub) { unsub(); unsub = null; } if (unsub0) { unsub0(); unsub0 = null; }
-      dlg.querySelector("#pv-c").innerHTML = `<p class="ajuda">Carregando…</p>`;
+      dlg.querySelector("#pv-c").innerHTML = P.molde("tabela");
       const t = turmas.find(x => x.id === tid);
       const ap = cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a) && !a.oculta && !a.trilha) || cat().apostilas.find(a => a.serie === t.serie.id && P.doPeriodo(a));
       await P.carregarApostila(ap.id); await carregarSerie(t);
@@ -3474,7 +3476,7 @@
   const familiaTxt = x => !x.a ? `<b>⏰ A aula do ${esc(nomeTurma(x.t.id))} terminou</b><br>${esc(x.texto)}` : `<b>🎬 A aula do ${esc(nomeTurma(x.t.id))} terminou: ${esc(x.a.nome)}</b><br>${esc(x.a.lembreteFamilia)}<br><small>${x.entrou ? "Entrou no portal hoje às " + new Date(x.entrou).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "Não entrou no portal hoje (confira a chamada)"}. <a href="#/painel/relatorio/${x.a.id}/${N.hoje()}">📄 Abrir o relatório de hoje</a></small>`;
   let familiaAberto = false;
   async function lembrarFamilias(op = {}) {
-    if (familiaAberto || (!op.turma && document.querySelector(".pp-avisos"))) return; const lista = await familiasPendentes(op).catch(() => []);
+    if (familiaAberto || (!op.turma && (document.querySelector("dialog.pp-avisos[open]") || await aulaCorrendo()))) return; const lista = await familiasPendentes(op).catch(() => []);
     const agora = Date.now(), novos = lista.filter(x => +(ss.get("painel:familia-adiado:" + x.id) || 0) < agora);
     if (!novos.length) return;
     familiaAberto = true;
@@ -3494,6 +3496,13 @@
   }
   let familiaRelogio = null;
   function vigiarFamilias() { if (familiaRelogio) return; lembrarFamilias().catch(() => {}); familiaRelogio = setInterval(() => lembrarFamilias().catch(() => {}), 60000); }
+  // ▶️⏱️ 27/12/2026 (revisão): tem aula ACONTECENDO agora (iniciada e ainda não terminada)? O lembrete da aula que já acabou espera: ele mostra nome de aluno, e o projetor pode estar ligado
+  async function aulaCorrendo() {
+    try { const h = N.hoje(), ts = turmasDeAula(), a = turmaAgora(ts), ids = [...new Set([a && a.id, ss.get("painel:turma")].filter(Boolean))], ag = Date.now();
+      for (const t of ts.filter(x => ids.includes(x.id))) { const s = await db().collection("config").doc("hoje_" + t.id).get(), d = s.exists ? s.data() : {}; if (d.iniciadaDia !== h) continue;
+        const em = saMs(d.iniciadaEm) || 0, f = t.aula && t.aula.dia === new Date().getDay() ? fimAula(t) || 0 : 0; if (ag < (f && em <= f ? f : em + (P.horarios ? P.horarios.durMs(t) : 75 * 60000))) return true; }
+    } catch (e) {} return false;
+  }
   // ▶️ tem aula iniciada agora? (a turma do horário ou a que está escolhida no painel)
   async function emAula() {
     try { const g = await config(); if (g.modoAula === false) return false; const h = N.hoje(), ts = turmasDeAula(), a = turmaAgora(ts);
@@ -4788,6 +4797,7 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261227-revisao", ic: "🔎", titulo: "Revisão completa do portal", texto: "O portal foi conferido tela por tela, em 3 tamanhos, para ver se tudo está como o senhor decidiu. 🧰 A caixa de ferramentas nova vale em qualquer tela, e abre no celular mesmo com o placar. 📽️ Com 1 tela, o projetor também mostra a espera nova. 🎡 Em tela baixa, o botão Girar a roleta não fica mais escondido. ⏰ A prova conta o tempo pela hora do servidor, mesmo com o relógio do computador errado. 📌 O cartão grande do aluno mostra a missão de hoje. 📐 O menu da missão encolhe para caber e acompanha a rolagem. 🔔 O lembrete da aula que acabou espera a aula seguinte terminar. 🎛️ Na Mesa, começar vídeo ou leitura depois da largada pergunta antes de tirar a turma da tarefa. 👁️ Letras apagadas ficaram mais fortes." },
     { id: "nov-20261227-efeitos", ic: "✨", titulo: "Os cinco efeitos que o senhor escolheu", texto: "👆 Segurar para confirmar: Finalizar a aula, Encerrar a prova e Começar o ano só valem segurando o botão até encher. Um toque só não faz nada. 🎛️ As chaves da Mesa esticam ao ligar e desligar. ⬜ Enquanto os dados chegam, aparece o formato da tela em cinza. 💾 Na cópia de segurança e ao importar alunos, o botão vira a barra de progresso. 🏅 Na missão, a medalha do Básico enche a cada tarefa e ganha o ✔ junto com o visto." },
     { id: "nov-20261226-lista", ic: "🔔", titulo: "Avisos mais discretos, meus prazos e quiz da turma", texto: "🔔 Com a aula iniciada, nenhuma janela de aviso abre sozinha: só o número do sininho muda. 📄 Depois de 🏁 Finalizar, aparece o botão Ver o relatório desta aula. ⏰ No 🔔 há Meus prazos: escreva o que não pode esquecer e o dia; o portal lembra até lá. ❓ O Quiz da dupla, o Quiz da turma e o Chefão agora perguntam as palavras das missões que a turma já estudou; quando faltam, entram as gerais." },
     { id: "nov-20261226-ajustes", ic: "🧹", titulo: "Pequenos consertos da varredura", texto: "📋 No Resumo do que fiz, o aluno toca na tarefa que falta e vai direto para ela, ou em ▶ Continuar de onde parei. 🎮 No celular, os jogos que precisam de teclado avisam “só no computador”. ❓ A ajuda da aba Aula virou 6 passos curtos; o resto abre tocando no assunto. ⚙️ Configurar abre na última parte que o senhor usou. 🏛️ O lembrete do SIGE não aparece nas férias. 📝 Na aba Prova, a nota digitada no Boletim (prova em papel) também aparece. 📚 16 perguntas de 2027 que se repetiam na mesma missão viraram situações do dia a dia." },

@@ -1701,10 +1701,10 @@
      professor fecha a 🎮 Sala de jogos fora da aula (⚙️ Configurar › Ajustes da aula). Os jogos em grupo continuam só com código. */
   // 27/12/2026 (revisão): a mesma conta das tarefas (horário do editor, 📆 remarcada, duração e tolerância); a 🧪 turma de teste, as férias e os feriados não fecham os jogos
   function horaDeAula() {
-    const ag = P.relogio ? P.relogio.agora() : Date.now(), d = new Date(ag - 180 * 60000).toISOString().slice(0, 10), K = P.calendario;
+    const ag = P.relogio ? P.relogio.agora() : Date.now(), d = new Date(ag - 180 * 60000).toISOString().slice(0, 10), K = P.calendario, br = ag + (new Date(ag).getTimezoneOffset() - 180) * 60000;   // br: a hora de Brasília, mesmo com outro fuso no aparelho
     const pd = (cat().periodos || []).find(p => (!p.inicio || d >= p.inicio) && (!p.fim || d <= p.fim)); if ((cat().periodos || []).length && !pd) return false;
     if (K && pd) { const R = K.rede(pd.id); if (R.semAula.includes(d) || (R.fimAulas && d > R.fimAulas) || !K.letivo(d, pd.id)) return false; }
-    return cat().series.some(se => (se.turmas || []).some(t => !t.teste && !t.arquivada && t.aula && t.aula.ini && P.trava.noHorario(t, ag)));
+    return cat().series.some(se => (se.turmas || []).some(t => !t.teste && !t.arquivada && t.aula && t.aula.ini && P.trava.noHorario(t, br)));
   }
   /* 🎲 SALA DE CONVIDADOS, lado do convidado (25/12/2026): …/#/sala/<código>. O código vem do painel do professor (🎲 no topo do painel).
      Entra como um "aluno de mentira" da turma "CV" só de hoje; joga os jogos em grupo (Servidor, cujo servidor é a tela do professor) e os de sozinho. */

@@ -801,3 +801,15 @@ html.vn :is(.es-lobby, .es-arena, .pr-tela, .pr-proj) { font-family: "Nunito", s
 /* 📱 celular: a faixa do tema não empurra a tarefa; a barra de cima fica numa linha; o botão do placar não cobre a 🧰 */
 @media (max-width: 640px) { .tm-quieto .tm-faixa { display: none; } .tm-faixa { padding: 8px 10px; gap: 6px; } .tm-faixa p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9rem; }
   .topbar:has(#tb-sair) .tb-info:not(:has(.tb-prog)) { display: none; } .plb-bola { left: 76px; right: 10px; justify-content: center; padding: 6px 10px; } }
+/* 🎡 com 1 tela, a roleta da leitura termina em cima da barra de comandos (em tela baixa, o botão Girar ficava atrás dela) */
+body.pc-aberto:not(.pc-2t):not(.pc-mini) .rl-cobre { bottom: var(--pc-bar, 0px); padding: 8px 16px; } body.pc-aberto:not(.pc-2t):not(.pc-mini) .rl-caixa { max-height: 100%; padding: 10px 24px 12px; } body.pc-aberto:not(.pc-2t):not(.pc-mini) .rl-caixa h2 { font-size: 1.5rem; }
+body.pc-aberto:not(.pc-2t):not(.pc-mini) .rl-area { min-height: 220px; } body.pc-aberto:not(.pc-2t):not(.pc-mini) .rl-roda { width: min(440px, calc(100vh - var(--pc-bar, 0px) - 200px)); } body.pc-aberto:not(.pc-2t):not(.pc-mini) .rl-bts { margin-top: 6px; }
+/* 📊 quadro "numa linha só": não quebra mais com a turma dentro; no celular a linha rola para o lado */
+html .pp-status.mini:not(.pp-st-palco) .pp-st-sinais, html.vn .pp-status.mini:not(.pp-st-palco) .pp-st-sinais.bento-p { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; } html .pp-status.mini:not(.pp-st-palco) .pp-st-sinais .pp-st-s { flex: 0 0 auto !important; white-space: nowrap; padding: 5px 9px !important; font-size: .82rem !important; }
+html .pp-status.mini .pp-st-sinais .pp-st-s.grande { box-shadow: none !important; font-family: inherit; } html .pp-status.mini .pp-st-cab > * { margin-top: 0; margin-bottom: 0; }
+@media (max-width: 640px) { html .painel-prof .pp-status.mini .pp-st-cab { flex-wrap: nowrap; } html .pp-status.mini .pp-st-tit { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html .pp-status.mini:not(.pp-st-palco) .pp-st-sinais, html.vn .pp-status.mini:not(.pp-st-palco) .pp-st-sinais.bento-p { flex: 1 1 100%; } }
+/* 📊 cópia no lado do professor (2 telas): volta para o alto da coluna */
+.pc-lado .pp-st-palco { order: 0; }
+/* 🎵 no painel, em tela menor: embaixo dos outros botões que flutuam, à direita, e não em cima dos comandos */
+@media (max-width: 1299px) { body:has(.painel-prof) .mus-ui { left: auto; right: 14px; bottom: 22px; } body:has(.painel-prof) .mus-ui > :not(.mus-bt) { left: auto; right: 0; } }
+html .pp-status.mini:not(.pp-st-palco) { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; } html .pp-status.mini:not(.pp-st-palco) .pp-st-sinais { margin-top: 0; }
