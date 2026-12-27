@@ -29,14 +29,14 @@
       const m = contas(p), f = m.reduce((s, x) => s + x[0], 0), t = m.reduce((s, x) => s + x[1], 0), ok = c.classList.contains("ok");
       const pct = ok ? 100 : t ? Math.round(f / t * 100) : 0;
       const a = document.createElement("span"); a.className = "anel-p"; a.innerHTML = anel(pct, 17) + `<span aria-hidden="true">${pct === 100 ? "✔" : pct + "%"}</span>`; p.prepend(a); });
-    const normais = cards.filter(c => !c.classList.contains("ag-trancada"));
-    const prox = normais.find(c => !c.classList.contains("ok")) || normais[normais.length - 1]; if (!prox) return;
+    const normais = cards.filter(c => !c.classList.contains("ag-trancada")), hoje = cards.find(c => c.classList.contains("da-hoje")), abertas = normais.filter(c => !c.classList.contains("repo-nao"));   // 📌 27/12/2026: a missão de hoje primeiro; na reposição, só as liberadas
+    const prox = hoje || abertas.find(c => !c.classList.contains("ok")) || normais.find(c => !c.classList.contains("ok")) || normais[normais.length - 1]; if (!prox) return;
     const m = contas(prox.querySelector(".cm-prog")), feitas = m.reduce((s, x) => s + x[0], 0), total = m.reduce((s, x) => s + x[1], 0);
     const pct = prox.classList.contains("ok") ? 100 : total ? Math.round(feitas / total * 100) : 0, todasOk = normais.every(c => c.classList.contains("ok"));
     const nOk = normais.filter(c => c.classList.contains("ok")).length;
     const tit = (prox.querySelector(".cm-tit") || {}).textContent || "", ic = (prox.querySelector(".cm-ic") || {}).innerHTML || "🎯";
     const b = document.createElement("div"); b.className = "bento";
-    b.innerHTML = `<a class="bt bt-hoje" href="${esc(prox.getAttribute("href"))}"><span class="txt"><small>${todasOk ? "🏆 Todas as missões feitas" : "🎯 Sua próxima missão"}</small><span class="mic">${ic}</span>
+    b.innerHTML = `<a class="bt bt-hoje" href="${esc(prox.getAttribute("href"))}"><span class="txt"><small>${todasOk ? "🏆 Todas as missões feitas" : prox === hoje ? "📌 Missão de hoje" : "🎯 Sua próxima missão"}</small><span class="mic">${ic}</span>
         <b>${esc(tit)}</b><span class="det">${total ? `${feitas} de ${total} atividades feitas${total > feitas ? ` · faltam ${total - feitas}` : ""}` : "Abra para começar"}</span><span class="ir">${feitas ? "Continuar ▶" : "Começar ▶"}</span></span>
         <span class="anel">${anel(pct, 60)}<span class="meio"><b>${pct}%</b><i>feito</i></span></span></a>
       <div class="bt bt-feitas"><small>Missões concluídas</small><span class="ic" aria-hidden="true">🏅</span><span class="num">${nOk}<sup>de ${normais.length}</sup></span><span class="leg">com o 🟢 Básico feito</span></div>`;

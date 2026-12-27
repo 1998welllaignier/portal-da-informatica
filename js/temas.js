@@ -184,7 +184,8 @@
   // nome do enfeite do avatar no tema atual (para o aviso na tela do avatar)
   P.temaAcessorio = function () { const t = tema && DEF[tema] && DEF[tema].avatar;
     return ({ gorro: ["🎅", "gorro de Papai Noel", "boné ou chapéu"], palha: ["👒", "chapéu de palha", "boné ou chapéu"], festa: ["🥳", "chapéu de festa", "boné ou chapéu"], carapuca: ["🌪️", "gorro vermelho do Saci", "boné ou chapéu"], mascara: ["🎭", "máscara de Carnaval", "óculos"] })[t] || null; };
-  P.enfeiteAvatar = function (a) {
+  P.enfeiteAvatar = a => { const x = enfeite(a || {}); return x ? `<g class="av-enf">${x}</g>` : ""; };   // o <g> deixa tirar o enfeite de quem já está na tela quando o tema muda
+  const enfeite = function (a) {
     const d = tema && DEF[tema], tipo = d && d.avatar; if (!tipo || (a && a.semEnfeite)) return "";   // 🎅 o aluno tirou o enfeite (02/12/2026)
     const livre = !(a.chapeu && a.chapeu !== "nenhum") && !(a.bone && a.bone !== "nenhum");
     if (tipo === "gorro" && livre) return `<path d="M36 25 Q44 4 66 6 Q86 8 92 20 L84 22 Q78 14 70 15 Q80 22 84 25 Z" fill="#dc2626"/><path d="M36 25 Q50 10 70 15 Q80 22 84 25 Z" fill="#b91c1c" opacity=".35"/><rect x="32" y="21" width="56" height="9" rx="4.5" fill="#fff" stroke="#e5e7eb"/><circle cx="92" cy="21" r="5" fill="#fff" stroke="#e5e7eb"/>`;
@@ -208,7 +209,7 @@
   }
   function aplicar(novo) {
     if (novo === tema) return;
-    limpar(); tema = novo; P.tema = novo;
+    limpar(); if (tema) document.querySelectorAll(".av-enf").forEach(x => x.remove()); tema = novo; P.tema = novo;
     if (!novo) return;
     document.documentElement.classList.add("tema-on", "tema-" + novo);
     if (document.body) enfeitar(); else document.addEventListener("DOMContentLoaded", enfeitar, { once: true });
@@ -277,9 +278,11 @@
   // ⚡ na missão, na prova e no painel os enfeites ficam parados (css/temas.css › .tm-quieto); no projetor e nas outras páginas, animados
   const quieto = () => document.documentElement.classList.toggle("tm-quieto", /^#\/(missao|prova|painel)(\/|$)/.test(location.hash) && !/^#\/painel\/(placar|pracatela|provatela|avaltela)/.test(location.hash));
   quieto(); addEventListener("hashchange", quieto);
-  aplicar(resolver(null));
+  // 27/12/2026 (revisão): guarda a última escolha do professor neste computador; com "Sem tema", o gorro da data aparecia nos bonecos até recarregar
+  let lembrada = null; try { lembrada = localStorage.getItem("pp-tema-g"); } catch (e) {}
+  aplicar(resolver(lembrada));
   // escolha do professor (painel → 🎨 Tema): lida da nuvem uma vez, quando o Firebase estiver pronto
-  P.aplicarTemaGlobal = g => aplicar(resolver(g));
+  P.aplicarTemaGlobal = g => { try { localStorage.setItem("pp-tema-g", g || "auto"); } catch (e) {} aplicar(resolver(g)); };
   let tent = 0;
   // fora do portal (página inicial, sem Firebase): lê a mesma escolha pela API pública do Firestore
   function lerREST() {

@@ -241,7 +241,10 @@
   }, true);
 
   /* 📐 a trilha da missão só fica "grudada" na tela se couber inteira; senão rola com a página (nada escondido), 18/11/2026 */
-  function ajustarTrilha() { const n = document.querySelector(".mis-nav"); if (!n) return; n.classList.remove("solta"); if (n.getBoundingClientRect().height > innerHeight - 86) n.classList.add("solta"); }
+  // 27/12/2026 (revisão): antes de soltar, o menu encolhe (medalha pequena, linhas mais juntas) para continuar acompanhando a rolagem em tela baixa
+  function ajustarTrilha() { const n = document.querySelector(".mis-nav"); if (!n) return; const cabe = () => n.getBoundingClientRect().height <= innerHeight - 86;
+    n.classList.remove("solta", "leve", "junta", "mini"); if (innerWidth <= 900) return;
+    for (const c of ["", "leve", "junta", "mini"]) { if (c) n.classList.add(c); if (cabe()) return; } n.classList.add("solta"); }
   addEventListener("resize", ajustarTrilha); addEventListener("hashchange", () => setTimeout(ajustarTrilha, 400)); setInterval(ajustarTrilha, 3000);
 
   /* ---------------- catálogo ---------------- */
@@ -1628,6 +1631,8 @@
     if (repo) { const nM = repo.mids.map(x => (((C.missoes || []).find(y => y.id === x) || {}).titulo || x).replace(/ –.*/, "")), q = new Date(repo.ate);
       P.avisoLidoAluno([{ id: "repo-" + repo.mids.join("-") + "-" + repo.ate, ic: "🏠", titulo: "O professor liberou missões para você fazer de casa", texto: `${nM.join(", ")}, até ${q.toLocaleDateString("pt-BR").slice(0, 5)}. São até ${Math.round((cat().casaMinutos || 120) / 60)} horas por dia, e o vídeo da missão vem antes das tarefas.` }], s); }
     const hAG = P.agEh(s) && P.trava ? await P.trava.hoje(s).catch(() => null) : null, naAulaAG = !!(hAG && (hAG.aid === aid || hAG.aid === a.base));
+    // 📌 27/12/2026 (revisão): a missão de hoje da turma vai no cartão grande (antes ele mandava para a 1ª sem fazer, que podia estar 🔒)
+    let midHoje = ""; if (P.trava && s.nuvem && !s.prof) { const hj = P.agEh(s) ? (naAulaAG ? hAG : null) : await Promise.race([P.trava.hoje(s).catch(() => null), new Promise(r => setTimeout(() => r(null), 3000))]); if (hj && hj.mid && (!hj.aid || hj.aid === aid || hj.aid === a.base)) midHoje = hj.mid; }
     const ehAG = P.agEh(s) && !naAulaAG, abAG = ehAG ? await missaoAbertaAG(s, true) : null;   // 🎒 na aula de uma turma, sem a trava de uma por vez
     const card = mm => {
       const st = statusMissao(aid, mm.id);
@@ -1639,7 +1644,7 @@
       const pct = st.basico[1] ? Math.round(st.basico[0] / st.basico[1] * 100) : 0;
       const ok = st.basicoOk;
       const ic = (((P.ilustracoes[aid] || {}).icones) || {})[mm.id];
-      return `<a class="card-missao ${ok ? "ok" : ""}${rpTag ? (repo.mids.includes(mm.id) ? " repo-sim" : " repo-nao") : ""}" href="#/missao/${aid}/${mm.id}">${rpTag}
+      return `<a class="card-missao ${ok ? "ok" : ""}${mm.id === midHoje ? " da-hoje" : ""}${rpTag ? (repo.mids.includes(mm.id) ? " repo-sim" : " repo-nao") : ""}" href="#/missao/${aid}/${mm.id}">${rpTag}
         <span class="cm-ic" aria-hidden="true">${ic ? `<span class="cm-svg">${ic}</span>` : esc(mm.icone)}</span>
         <span class="cm-tit">${esc(mm.titulo)}</span>
         <span class="cm-obj">${mm.objetivo}</span>
@@ -1694,10 +1699,12 @@
      direto da página inicial (#/jogar). Rodam só no aparelho: nada vai para o Firebase (recorde e nome ficam no navegador).
      Para não virar fuga da aula: fechado no horário de qualquer aula do catálogo (15 min antes até 15 min depois) e quando o
      professor fecha a 🎮 Sala de jogos fora da aula (⚙️ Configurar › Ajustes da aula). Os jogos em grupo continuam só com código. */
+  // 27/12/2026 (revisão): a mesma conta das tarefas (horário do editor, 📆 remarcada, duração e tolerância); a 🧪 turma de teste, as férias e os feriados não fecham os jogos
   function horaDeAula() {
-    const z = new Date((P.relogio ? P.relogio.agora() : Date.now()) + (new Date().getTimezoneOffset() - 180) * 60000), dia = z.getDay(), m = z.getHours() * 60 + z.getMinutes(), tol = (P.ajustes && +P.ajustes.v("tol")) || 15, dur = t => P.horarios && P.horarios.durMs ? P.horarios.durMs(t) / 60000 : cat().duracaoAula || 75;   // 27/12/2026: o fim de cada turma e a tolerância escolhida, não 75 e 15 fixos
-    const hm = x => { const [h, mm] = String(x || "").split(":").map(Number); return h * 60 + (mm || 0); };
-    return cat().series.some(se => (se.turmas || []).some(t => !t.arquivada && t.aula && t.aula.dia === dia && m >= hm(t.aula.ini) - 15 && m <= hm(t.aula.ini) + dur(t) + tol));
+    const ag = P.relogio ? P.relogio.agora() : Date.now(), d = new Date(ag - 180 * 60000).toISOString().slice(0, 10), K = P.calendario;
+    const pd = (cat().periodos || []).find(p => (!p.inicio || d >= p.inicio) && (!p.fim || d <= p.fim)); if ((cat().periodos || []).length && !pd) return false;
+    if (K && pd) { const R = K.rede(pd.id); if (R.semAula.includes(d) || (R.fimAulas && d > R.fimAulas) || !K.letivo(d, pd.id)) return false; }
+    return cat().series.some(se => (se.turmas || []).some(t => !t.teste && !t.arquivada && t.aula && t.aula.ini && P.trava.noHorario(t, ag)));
   }
   /* 🎲 SALA DE CONVIDADOS, lado do convidado (25/12/2026): …/#/sala/<código>. O código vem do painel do professor (🎲 no topo do painel).
      Entra como um "aluno de mentira" da turma "CV" só de hoje; joga os jogos em grupo (Servidor, cujo servidor é a tela do professor) e os de sozinho. */
