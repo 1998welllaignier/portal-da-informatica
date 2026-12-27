@@ -86,6 +86,11 @@ def fx(tipo):
     if tipo in ("bip", "bipvai"):  # bips da contagem 3, 2, 1 e do VAI! (iguais aos da vinheta do portal: 880 Hz e 1320 Hz)
         f, d, vol = (880, .18, .5) if tipo == "bip" else (1320, .6, .64)
         t = tt(d + .05); return (np.sin(2 * np.pi * f * t) + np.sin(2 * np.pi * 2 * f * t)) * np.minimum(t / .005, 1) * np.exp(-t * np.log(1000) / d) * vol * .5
+    if tipo == "cuco":  # um canto de cuco: duas notas de flautinha (terça maior para baixo, sol e mi bemol), .42 s
+        def nota_flauta(f, d):
+            t = tt(d); v = np.sin(2 * np.pi * f * t + .35 * np.sin(2 * np.pi * 5.5 * t)) + .18 * np.sin(2 * np.pi * 2 * f * t) + .06 * np.sin(2 * np.pi * 3 * f * t)
+            return (v + bp(ruido(d), 900, 4000)[:len(t)] * .05) * env(len(t), .018, .07)
+        return np.concatenate([nota_flauta(784, .15), np.zeros(int(SR * .03)), nota_flauta(622, .24)]) * .42
     if tipo == "glitch":  # estalo digital curto (acompanha o glitch() do efeitos.js)
         out = np.zeros(int(SR * .3))
         for k in range(6):
