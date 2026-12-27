@@ -65,3 +65,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 34 | 6º 2º bim M1 · Algoritmos: o robô que faz tudo ao pé da letra | 4:31 |
 | 35 | 7º 2º bim M1 · Grafos: a constelação do bairro | 4:33 |
 | 36 | 6º 2º bim M2 · Sequência: o circo dos passos trocados | 4:30 |
+| 37 | 6º 2º bim M3 · Repetição: o cachecol que não acabava mais | 4:28 |
