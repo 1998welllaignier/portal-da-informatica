@@ -564,3 +564,18 @@
   Object.assign(A.m4.aplicar[1], { autonomia: { ok: ["Trocar só a pilha"], onde: "💡 Para começar (mudar uma coisa só)" } });
   Object.assign(A.m5.basico[3], { autonomia: { ok: ["Na faxina, um varre e o outro lava", "Na festa, separar comida, música e enfeites"], onde: "💡 Para começar (decompor é dividir em partes)" } });
 })();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-7ano-2027-1bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["O de cima acontece primeiro.", "", "Como uma caixa com etiqueta: a etiqueta é o nome."],
+    m2: ["Uma variável só, com muitos itens dentro.", "", "Lista com 4 itens: o tamanho é 4."],
+    m3: ["Nome, idade e turma do mesmo aluno, por exemplo.", "", "Ele junta nome, número e foto de uma pessoa."],
+    m4: ["Bug quer dizer inseto, em inglês.", "", "Onde está diferente, está a pista do erro."],
+    m5: ["Cada parte pequena é mais fácil de resolver.", "", "Criar o bloco não basta: é preciso chamar."],
+    m6: ["O copiloto lê, pensa e confere.", "", "Assim os dois aprendem os dois papéis."],
+    m7: ["Pediu o item 2 e queria o 3? Só a posição mudou.", "Depois do palpite, é preciso testar."],
+    m8: ["O programa compara a resposta com ele.", "Começa sem nenhum acerto."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();

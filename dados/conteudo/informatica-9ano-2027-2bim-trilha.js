@@ -419,7 +419,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Atenção:</strong> o cadeado <strong>não prova</strong> que o site é honesto. Confira sempre o <strong>nome do site</strong>."
+     "h": "<strong>Atenção:</strong> o cadeado <strong>não prova</strong> que o site é honesto. Confira sempre o <strong>nome do site</strong>. Em alguns navegadores, o desenho é outro: olhe o <strong>https</strong>."
     }
    ],
    "termos": [
@@ -446,7 +446,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim-trilha", {
    ],
    "ondeUso": {
     "itens": [
-     "Ao entrar no <strong>portal da escola</strong>: olhe o cadeado.",
+     "Ao entrar no <strong>portal da escola</strong>: olhe o https.",
      "Nos <strong>aplicativos de mensagens</strong>."
     ],
     "reflexao": ""

@@ -207,7 +207,7 @@ Quando você pesquisa na internet, **muitos computadores** trabalham juntos para
 - Nos **jogos on-line**.
 ### ✅ Perguntas rápidas
 1. ( ) Num sistema distribuído, muitos computadores trabalham juntos.
-2. ( ) Se um computador quebra, tudo para sempre.
+2. ( ) Se um computador quebra, o sistema inteiro deixa de funcionar.
 3. ( ) O buscador usa muitos computadores.
 ### 🧠 Resumo da Aula
 Num **sistema distribuído**, muitos computadores trabalham juntos. Eles **dividem o trabalho**, e se um quebra, **outro assume**.

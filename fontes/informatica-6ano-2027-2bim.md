@@ -79,7 +79,7 @@ Todo algoritmo tem **começo**, **meio** e **fim**: começa num ponto, segue os 
 ### 🎯 Missão
 🟢 **Básico** — no portal: monte o algoritmo do copo de suco, separe as instruções claras das vagas, jogue a memória das palavras novas e responda às perguntas.
 🟡 **Desafio** — no portal: coloque em ordem o algoritmo de fazer um sanduíche.
-🔴 **Turbo** — no portal: ache as palavras do algoritmo no caça-palavras.
+🔴 **Turbo** — no portal: separe o começo, o meio e o fim de dois algoritmos.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -124,7 +124,7 @@ Na **sequência**, as instruções são feitas **uma depois da outra**, de cima 
 ### 🎯 Missão
 🟢 **Básico** — no portal: leve o robô até a estrela com setas, coloque em ordem o algoritmo de atravessar a rua e descubra o que acontece quando a ordem é trocada.
 🟡 **Desafio** — no portal: um labirinto maior, sem bater em nenhuma parede.
-🔴 **Turbo** — no portal: complete o texto sobre sequência.
+🔴 **Turbo** — no portal: leve o robô por uma ladeira que desce e sobe.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na sequência, as instruções são feitas uma depois da outra.
@@ -182,14 +182,14 @@ A **repetição** (ou **laço**) faz o mesmo passo várias vezes. Com o comando 
 Às vezes o algoritmo precisa **escolher** um caminho. Para isso usamos a **seleção**: **se** uma **condição** for verdadeira, **então** faz uma coisa; **senão**, faz outra.
 | Se… (condição) | então… (quando é verdade) | senão… (quando é falso) |
 | estiver chovendo | levo o guarda-chuva | vou sem guarda-chuva |
-| o sinal estiver verde | atravesso | espero |
+| o sinal do pedestre estiver verde | atravesso | espero |
 | a senha estiver certa | o celular abre | aparece “senha incorreta” |
 
 **A condição** é sempre uma pergunta que só pode ter duas respostas: **sim (verdadeiro)** ou **não (falso)**. “Está chovendo?” é uma boa condição. “Que horas são?” não é, porque a resposta não é sim nem não.
 **Seleção com repetição:** dá para juntar as duas ideias. “Repita 5 vezes: desenhe um quadrado; se for o 2º ou o 4º, pinte de preto; senão, deixe branco.” Assim o computador faz desenhos com padrões.
 ### 📖 O que significa?
 - **Seleção**: parte do algoritmo que escolhe o que fazer, de acordo com uma condição. Também se chama **decisão**.
-- **Condição**: pergunta que só pode ser respondida com sim (verdadeiro) ou não (falso). Exemplo: “O sinal está verde?”.
+- **Condição**: pergunta que só pode ser respondida com sim (verdadeiro) ou não (falso). Exemplo: “O sinal do pedestre está verde?”.
 - **Se… então… senão**: o jeito de escrever a seleção. **Se** a condição for verdadeira, **então** faz uma coisa; **senão** (se for falsa), faz outra.
 - **Verdadeiro**: quando a condição acontece (a resposta é sim).
 - **Falso**: quando a condição não acontece (a resposta é não).
@@ -252,8 +252,8 @@ No computador é igual. Na **calculadora**, as **entradas** são os números e a
 - Na **máquina de café** ou de **refrigerante**: você escolhe a bebida e põe o dinheiro (entradas); depois, recebe a bebida (saída).
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe as entradas e as saídas de problemas do dia a dia, ligue cada problema à sua saída e complete a tabela da calculadora.
-🟡 **Desafio** — no portal: complete o texto sobre entradas e saídas.
-🔴 **Turbo** — no portal: ache as palavras da missão no caça-palavras.
+🟡 **Desafio** — no portal: descubra a entrada que está faltando.
+🔴 **Turbo** — no portal: confira se a saída do programa está certa.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Entrada é tudo o que o algoritmo precisa receber para começar.
@@ -376,7 +376,7 @@ Hoje vamos desenhar no quadriculado: cada seta anda **uma casa**, e o caminho da
 ### 🎯 Missão
 🟢 **Básico** — no portal: desenhe um quadrado e um retângulo com a tartaruga e descubra o padrão de cada desenho.
 🟡 **Desafio** — no portal: desenhe o quadrado com poucos blocos, usando “repita”.
-🔴 **Turbo** — no portal: desenhe uma escada.
+🔴 **Turbo** — no portal: desenhe uma escada de degraus grandes.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na linguagem Logo, a tartaruga deixa um rastro que vira desenho.

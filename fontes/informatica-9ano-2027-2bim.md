@@ -89,7 +89,7 @@ Bem-vindo ao 2º bimestre! O tema agora é **Segurança**: os programas que atac
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada malware ao que ele faz, marque as atitudes que protegem e descubra o malware de cada caso.
 🟡 **Desafio** — no portal: investigue um celular infectado: o que o deixou assim?
-🔴 **Turbo** — no portal: ache os malwares no caça-palavras.
+🔴 **Turbo** — no portal: veja um worm dobrar a cada minuto.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -205,7 +205,7 @@ Qualquer pessoa pode **fechar** o cadeado, mas só o dono da chave privada conse
 | **http://** | Os dados viajam **sem** criptografia |
 | **https://** e um 🔒 cadeado | Os dados viajam **cifrados** (o S é de *secure*, “seguro”) |
 
-**Atenção:** o cadeado diz que a conversa com o site é **cifrada**, mas **não** garante que o site é honesto. Um site falso também pode ter cadeado. Confira sempre o **nome** do site.
+**Atenção:** o cadeado diz que a conversa com o site é **cifrada**, mas **não** garante que o site é honesto. Um site falso também pode ter cadeado. Confira sempre o **nome** do site. Alguns navegadores mostram outro desenho no lugar do 🔒: o que vale é o endereço ter **https** e o nome estar certo.
 ### 📖 O que significa?
 - **HTTPS** (do inglês *HyperText Transfer Protocol Secure*, “protocolo seguro de transferência de hipertexto”): o jeito seguro, com criptografia, de os sites conversarem com o navegador.
 - **Chave pública**: chave que todos podem ter; serve para **fechar** (cifrar).
@@ -214,13 +214,13 @@ Qualquer pessoa pode **fechar** o cadeado, mas só o dono da chave privada conse
 - **Interceptar**: pegar uma mensagem no meio do caminho.
 - **Criptografia de ponta a ponta**: só quem manda e quem recebe conseguem ler; nem a empresa do aplicativo lê.
 ### 🌎 Onde eu uso isso?
-- No **site do banco** e nas **lojas on-line**: confira o https e o cadeado.
+- No **site do banco** e nas **lojas on-line**: confira o https e o nome do site.
 - Os **aplicativos de mensagens** com criptografia de ponta a ponta protegem as conversas.
 - No **portal da escola**, o endereço começa com https.
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que é chave pública e chave privada, decida se cada endereço é seguro e responda às perguntas.
 🟡 **Desafio** — no portal: o cadeado garante que o site é honesto?
-🔴 **Turbo** — no portal: complete o texto da criptografia de hoje.
+🔴 **Turbo** — no portal: compare a cifra de César com a criptografia de hoje.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Com HTTPS, os dados viajam cifrados.
@@ -301,6 +301,7 @@ Muitos programas **esperam** alguma coisa acontecer para agir. Essa coisa é um 
 - **Sensor**: peça que percebe algo do ambiente: movimento, luz, temperatura.
 - **Regra**: a combinação “quando acontecer isso, faça aquilo”.
 - **Variável**: caixinha com nome que guarda um valor, como o número de erros.
+- **Condição**: pergunta de sim ou não, como “erros é igual a 3?”.
 - **Testar**: conferir se cada regra faz o que deveria.
 ### 🌎 Onde eu uso isso?
 - No **jogo**: quando aperto a tecla, o personagem pula.
@@ -343,6 +344,7 @@ O **ransomware** é um malware que **sequestra** os arquivos: ele **cifra cada u
 - **Regra 3-2-1**: 3 cópias, em 2 tipos de armazenamento, 1 fora do local.
 - **HD externo**: disco rígido (em inglês, *Hard Disk*) que fica fora do computador, ligado pelo cabo USB.
 - **Pen drive**: pequeno dispositivo de memória que se liga à entrada USB.
+- **Wi-Fi**: internet sem fio: liga o aparelho ao roteador pelo ar, sem cabo.
 - **USB** (do inglês *Universal Serial Bus*): a entrada padrão do computador para ligar pen drive, HD externo, mouse e teclado.
 - **Nuvem**: guardar arquivos em computadores de uma empresa, pela internet.
 ### 🌎 Onde eu uso isso?
@@ -352,7 +354,7 @@ O **ransomware** é um malware que **sequestra** os arquivos: ele **cifra cada u
 ### 🎯 Missão
 🟢 **Básico** — no portal: monte a regra 3-2-1, separe o que protege e o que não protege e responda às perguntas.
 🟡 **Desafio** — no portal: a escola foi atacada. Em que ordem agir?
-🔴 **Turbo** — no portal: complete o texto do ransomware.
+🔴 **Turbo** — no portal: descubra qual é o malware pelo sinal.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O ransomware cifra os arquivos e pede dinheiro.
@@ -393,7 +395,7 @@ Lendo de cima para baixo as primeiras letras: **SOL**.
 ### 🎯 Missão
 🟢 **Básico** — no portal: descubra as palavras escondidas nos bilhetes, separe criptografia e esteganografia e responda às perguntas.
 🟡 **Desafio** — no portal: o bilhete com a mensagem escondida na última letra.
-🔴 **Turbo** — no portal: jogo da memória da segurança.
+🔴 **Turbo** — no portal: esconda você mesmo uma palavra num bilhete.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na esteganografia, a mensagem fica escondida dentro de outra coisa.

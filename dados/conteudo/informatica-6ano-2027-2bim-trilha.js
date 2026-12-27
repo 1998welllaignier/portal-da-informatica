@@ -380,7 +380,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
        "vou sem guarda-chuva"
       ],
       [
-       "o sinal estiver verde",
+       "o sinal do pedestre estiver verde",
        "atravesso",
        "espero"
       ]
@@ -803,7 +803,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim-trilha", {
    "vf": [
     "A tartaruga deixa um rastro que vira desenho.",
     "O quadrado tem 4 lados iguais.",
-    "O retângulo tem 4 lados iguais."
+    "O retângulo da missão tem 4 lados iguais."
    ],
    "resumo": {
     "texto": "A **tartaruga** anda e deixa um **rastro**: o caminho vira desenho. O **quadrado** tem 4 lados iguais, e o repita deixa o desenho mais curto.",

@@ -616,7 +616,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Atenção:</strong> o cadeado diz que a conversa com o site é <strong>cifrada</strong>, mas <strong>não</strong> garante que o site é honesto. Um site falso também pode ter cadeado. Confira sempre o <strong>nome</strong> do site."
+     "h": "<strong>Atenção:</strong> o cadeado diz que a conversa com o site é <strong>cifrada</strong>, mas <strong>não</strong> garante que o site é honesto. Um site falso também pode ter cadeado. Confira sempre o <strong>nome</strong> do site. Alguns navegadores mostram outro desenho no lugar do 🔒: o que vale é o endereço ter <strong>https</strong> e o nome estar certo."
     }
    ],
    "termos": [
@@ -653,7 +653,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
    ],
    "ondeUso": {
     "itens": [
-     "No <strong>site do banco</strong> e nas <strong>lojas on-line</strong>: confira o https e o cadeado.",
+     "No <strong>site do banco</strong> e nas <strong>lojas on-line</strong>: confira o https e o nome do site.",
      "Os <strong>aplicativos de mensagens</strong> com criptografia de ponta a ponta protegem as conversas.",
      "No <strong>portal da escola</strong>, o endereço começa com https."
     ],
@@ -910,6 +910,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
      "def": "caixinha com nome que guarda um valor, como o número de erros."
     },
     {
+     "termo": "Condição",
+     "rotulo": "<strong>Condição</strong>",
+     "def": "pergunta de sim ou não, como “erros é igual a 3?”."
+    },
+    {
      "termo": "Testar",
      "rotulo": "<strong>Testar</strong>",
      "def": "conferir se cada regra faz o que deveria."
@@ -1030,6 +1035,11 @@ PORTAL.registrarConteudo("informatica-9ano-2027-2bim", {
      "termo": "Pen drive",
      "rotulo": "<strong>Pen drive</strong>",
      "def": "pequeno dispositivo de memória que se liga à entrada USB."
+    },
+    {
+     "termo": "Wi-Fi",
+     "rotulo": "<strong>Wi-Fi</strong>",
+     "def": "internet sem fio: liga o aparelho ao roteador pelo ar, sem cabo."
     },
     {
      "termo": "USB",

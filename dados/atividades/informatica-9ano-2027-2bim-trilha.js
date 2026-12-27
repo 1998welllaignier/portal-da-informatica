@@ -25,10 +25,10 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         opcoes: [{ t: "Atualizar o celular", certo: true }, { t: "Usar antivírus", certo: true }, { t: "Baixar de qualquer site", certo: false, why: "Pode trazer malware." }],
         explicacao: "Atualizar e usar antivírus protegem." },
       { tipo: "escolha", titulo: "Passo 3 · O que é malware?",
-        perguntas: [{ p: "Malware é:", opcoes: ["Um programa feito para prejudicar", "Um jogo novo"], certo: 0 }],
+        perguntas: [{ p: "Malware é:", opcoes: ["Um programa do mal", "Um jogo novo"], certo: 0, why: "“Mal” + “software”: programa do mal." }],
         explicacao: "Malware é programa do mal." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é seguro", opcoes: ["é seguro", "é perigoso"], certo: "é perigoso" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é seguro", opcoes: ["é seguro", "é perigoso", "é mais rápido"], certo: "é perigoso" } }]
   },
 
   m2: {
@@ -49,10 +49,10 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         pares: [{ a: "Engenharia social", b: "Enganar a pessoa" }, { a: "Força bruta", b: "Testar todas as senhas" }, { a: "DDoS", b: "Derrubar um site" }],
         explicacao: "Enganar, testar senhas e derrubar o site." },
       { tipo: "escolha", titulo: "Passo 3 · O banco pede a senha?",
-        perguntas: [{ p: "Por mensagem, o banco:", opcoes: ["Nunca pede a senha", "Sempre pede a senha"], certo: 0 }],
+        perguntas: [{ p: "Por mensagem, o banco:", opcoes: ["Nunca pede a senha", "Sempre pede a senha"], certo: 0, why: "Se pediu, é golpe." }],
         explicacao: "Banco nunca pede a senha por mensagem." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "pede a senha", opcoes: ["pede a senha", "nunca pede a senha"], certo: "nunca pede a senha" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "pede a senha", opcoes: ["pede a senha", "nunca pede a senha", "pede só a metade da senha"], certo: "nunca pede a senha" } }, { v: true }]
   },
 
   m3: {
@@ -71,14 +71,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         linhas: [["A", { op: ["D", "B"], r: "D" }], ["B", { op: ["E", "C"], r: "E" }], ["Z", { op: ["C", "A"], r: "C" }]],
         explicacao: "A → D; B → E; Z → C." },
       { tipo: "escolha", titulo: "Passo 2 · LUA cifrada",
-        perguntas: [{ p: "Com a chave 3, LUA vira:", opcoes: ["OXD", "MVB"], certo: 0 }],
+        perguntas: [{ p: "Com a chave 3, LUA vira:", opcoes: ["OXD", "MVB"], certo: 0, why: "L→O, U→X, A→D." }],
         explicacao: "LUA → OXD." },
       { tipo: "ligar", titulo: "Passo 3 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
         pares: [{ a: "Cifrar", b: "Esconder a mensagem" }, { a: "Decifrar", b: "Voltar para a mensagem normal" }, { a: "Chave", b: "O número de casas" }],
         explicacao: "Cifrar esconde; decifrar volta; a chave é o número de casas." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "andam mais casas para a frente", opcoes: ["andam mais casas para a frente", "voltam as casas"], certo: "voltam as casas" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "andam mais casas para a frente", opcoes: ["andam mais casas para a frente", "voltam as casas", "ficam paradas"], certo: "voltam as casas" } }, { v: true }]
   },
 
   m4: {
@@ -95,7 +95,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         itens: [{ t: "https:// com cadeado", c: "C" }, { t: "http:// sem S", c: "S" }],
         explicacao: "https e cadeado = cifrado." },
       { tipo: "escolha", titulo: "Passo 2 · O cadeado prova que o site é honesto?",
-        perguntas: [{ p: "O 🔒 prova que o site é honesto?", opcoes: ["Não: confira o nome do site", "Sim, sempre"], certo: 0 }],
+        perguntas: [{ p: "O 🔒 prova que o site é honesto?", opcoes: ["Não: confira o nome", "Sim: pode confiar"], certo: 0, why: "Site falso também pode ter cadeado. Confira o nome." }],
         explicacao: "O cadeado não prova honestidade." },
       { tipo: "memoria", titulo: "Passo 3 · Jogo da memória",
         enunciado: "<p>Vire duas cartas e ache os pares.</p>",
@@ -103,7 +103,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         pares: [{ a: "Chave pública", b: "Cadeado aberto" }, { a: "Chave privada", b: "Secreta" }, { a: "HTTPS", b: "Conversa cifrada" }],
         explicacao: "Pública = cadeado aberto. Privada = secreta. HTTPS = cifrada." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "é de todo mundo", opcoes: ["é de todo mundo", "é secreta"], certo: "é secreta" } }, { v: false, corrigir: { trecho: "prova que o site é honesto", opcoes: ["prova que o site é honesto", "não prova que o site é honesto"], certo: "não prova que o site é honesto" } }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "é de todo mundo", opcoes: ["é de todo mundo", "é secreta", "é do vizinho"], certo: "é secreta" } }, { v: false, corrigir: { trecho: "prova que o site é honesto", opcoes: ["prova que o site é honesto", "não prova que o site é honesto", "prova que o site é bonito"], certo: "não prova que o site é honesto" } }]
   },
 
   m5: {
@@ -124,10 +124,10 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         pares: [{ a: "Hash", b: "Resumo embaralhado" }, { a: "Duas etapas", b: "Senha + código no celular" }, { a: "Senha forte", b: "Comprida e misturada" }],
         explicacao: "Hash = resumo; duas etapas = código; senha forte = comprida e misturada." },
       { tipo: "escolha", titulo: "Passo 3 · Posso contar a senha?",
-        perguntas: [{ p: "A senha é:", opcoes: ["Pessoal: não conto para ninguém", "Para contar aos amigos"], certo: 0 }],
+        perguntas: [{ p: "A senha é:", opcoes: ["Só minha", "Dos meus amigos"], certo: 0, why: "Nem o melhor amigo precisa dela." }],
         explicacao: "Senha é pessoal." }
     ],
-    vf: [{ v: false, corrigir: { trecho: "é uma senha forte", opcoes: ["é uma senha forte", "é uma senha fraca"], certo: "é uma senha fraca" } }, { v: true }, { v: true }]
+    vf: [{ v: false, corrigir: { trecho: "é uma senha forte", opcoes: ["é uma senha forte", "é uma senha fraca", "é uma frase-senha"], certo: "é uma senha fraca" } }, { v: true }, { v: true }]
   },
 
   m6: {
@@ -144,13 +144,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         itens: [{ t: "A porta abre", c: "E" }, { t: "Tocar a sirene", c: "A" }, { t: "Apertar a tecla", c: "E" }],
         explicacao: "Acontece = evento; faz = ação." },
       { tipo: "escolha", titulo: "Passo 2 · O celular vibra",
-        perguntas: [{ p: "Quando chega mensagem, o celular vibra. Vibrar é:", opcoes: ["A ação", "O evento"], certo: 0 }],
+        perguntas: [{ p: "Quando chega mensagem, o celular vibra. Vibrar é:", opcoes: ["A ação", "O evento"], certo: 0, why: "Primeiro chega a mensagem; depois ele vibra." }],
         explicacao: "Chegar a mensagem é o evento; vibrar é a ação." },
       { tipo: "escolha", titulo: "Passo 3 · Teste a regra",
-        perguntas: [{ p: "São 20h e a porta abre. O alarme:", opcoes: ["Toca a sirene", "Fica quieto"], certo: 0 }],
+        perguntas: [{ p: "São 20h e a porta abre. O alarme:", opcoes: ["Toca a sirene", "Fica quieto"], certo: 0, why: "Depois das 18h, a porta não devia abrir." }],
         explicacao: "Depois das 18h, porta aberta = sirene." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "antes do evento", opcoes: ["antes do evento", "depois do evento"], certo: "depois do evento" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "antes do evento", opcoes: ["antes do evento", "depois do evento", "sem evento"], certo: "depois do evento" } }]
   },
 
   m7: {
@@ -168,56 +168,56 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
         pares: [{ a: "Ransomware", b: "Tranca os arquivos e pede resgate" }, { a: "Backup", b: "Cópia de segurança" }, { a: "Nuvem", b: "Guardar pela internet" }],
         explicacao: "Ransomware tranca; backup é cópia; nuvem é pela internet." },
       { tipo: "escolha", titulo: "Passo 2 · Pagar resolve?",
-        perguntas: [{ p: "Pagar o resgate:", opcoes: ["Não garante nada", "Garante os arquivos de volta"], certo: 0 }],
+        perguntas: [{ p: "Pagar o resgate:", opcoes: ["Não garante nada", "Garante os arquivos de volta"], certo: 0, why: "O ladrão pode receber e sumir." }],
         explicacao: "Pagar não garante nada." },
       { tipo: "sinais", titulo: "Passo 3 · O que protege?",
         enunciado: "<p>Marque <strong>só</strong> o que protege.</p>",
         opcoes: [{ t: "Fazer backup", certo: true }, { t: "Ter uma cópia na nuvem", certo: true }, { t: "Não ter nenhuma cópia", certo: false }],
         explicacao: "Backup e cópia na nuvem protegem." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "garante que os arquivos voltam", opcoes: ["garante que os arquivos voltam", "não garante nada"], certo: "não garante nada" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "garante que os arquivos voltam", opcoes: ["garante que os arquivos voltam", "não garante nada", "conserta o computador"], certo: "não garante nada" } }, { v: true }]
   },
 
   m8: {
     pratica: [
       { tipo: "escolha", titulo: "Ache a palavra escondida",
         enunciado: "<p>Leia as <strong>primeiras letras</strong>:<br><strong>R</strong>ecebi o livro.<br><strong>E</strong>stá ótimo.<br><strong>D</strong>evolvo amanhã.<br><strong>E</strong>nvio um abraço.</p>",
-        perguntas: [{ p: "A palavra escondida é:", opcoes: ["REDE", "LIVRO"], certo: 0 }],
+        perguntas: [{ p: "A palavra escondida é:", opcoes: ["REDE", "LIVRO"], certo: 0, why: "Leia a primeira letra de cada linha." }],
         explicacao: "R-E-D-E = REDE." }
     ],
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · O bilhete da apostila",
-        perguntas: [{ p: "No bilhete da apostila, as primeiras letras formam:", opcoes: ["SOL", "LUA"], certo: 0 }],
+        perguntas: [{ p: "No bilhete da apostila, as primeiras letras formam:", opcoes: ["SOL", "LUA"], certo: 0, why: "Saí, Ontem, Levei: S, O, L." }],
         explicacao: "S-O-L." },
       { tipo: "ligar", titulo: "Passo 2 · O que significa?",
         enunciado: "<p>Veja o <strong>📖 O que significa?</strong>.</p>",
         pares: [{ a: "Esteganografia", b: "Escrita escondida" }, { a: "Acróstico", b: "As primeiras letras formam uma palavra" }],
         explicacao: "Esteganografia = escrita escondida; acróstico = primeiras letras." },
       { tipo: "escolha", titulo: "Passo 3 · Alguém percebe?",
-        perguntas: [{ p: "Na esteganografia, a mensagem fica escondida:", opcoes: ["Dentro de outra coisa", "Num cartaz, à vista de todos"], certo: 0 }],
+        perguntas: [{ p: "Na esteganografia, a mensagem fica escondida:", opcoes: ["Dentro de outra coisa", "Num cartaz, à vista"], certo: 0, why: "Ninguém nem percebe." }],
         explicacao: "Dentro de outra coisa: ninguém percebe." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "todo mundo percebe o segredo", opcoes: ["todo mundo percebe o segredo", "ninguém percebe o segredo"], certo: "ninguém percebe o segredo" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "todo mundo percebe o segredo", opcoes: ["todo mundo percebe o segredo", "ninguém percebe o segredo", "só o carteiro percebe o segredo"], certo: "ninguém percebe o segredo" } }]
   },
 
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "escolha", de: "m1", titulo: "M1 · Malware", perguntas: [{ p: "Malware é:", opcoes: ["Programa do mal", "Um jogo"], certo: 0 }], explicacao: "Programa do mal." },
+      { tipo: "escolha", de: "m1", titulo: "M1 · Malware", perguntas: [{ p: "Malware é:", opcoes: ["Um programa do mal", "Um jogo novo"], certo: 0, why: "“Mal” + “software”: programa do mal." }], explicacao: "Um programa do mal." },
       { tipo: "relembre", de: "m2" },
       { tipo: "sinais", de: "m2", titulo: "M2 · Golpe", enunciado: "<p>Marque os sinais de golpe.</p>", opcoes: [{ t: "Pressa", certo: true }, { t: "Pede a senha", certo: true }, { t: "Aviso da aula", certo: false }], explicacao: "Pressa e pedido de senha." },
       { tipo: "relembre", de: "m3" },
-      { tipo: "escolha", de: "m3", titulo: "M3 · César", perguntas: [{ p: "Com a chave 3, A vira:", opcoes: ["D", "B"], certo: 0 }], explicacao: "A → D." },
+      { tipo: "escolha", de: "m3", titulo: "M3 · César", perguntas: [{ p: "Com a chave 3, A vira:", opcoes: ["D", "B"], certo: 0, why: "A → B, C, D: andou 3." }], explicacao: "A → D." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Chaves", perguntas: [{ p: "Quem abre é a chave:", opcoes: ["Privada", "Pública"], certo: 0 }], explicacao: "Privada abre." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Chaves", perguntas: [{ p: "Quem abre é a chave:", opcoes: ["Privada", "Pública"], certo: 0, why: "A privada é secreta: só o dono tem." }], explicacao: "Privada abre." },
       { tipo: "relembre", de: "m5" },
       { tipo: "classificar", de: "m5", titulo: "M5 · Senhas", categorias: [{ id: "F", rot: "Senha forte" }, { id: "R", rot: "Senha fraca" }], itens: [{ t: "Gato!Azul7Pula", c: "F" }, { t: "123456", c: "R" }], explicacao: "Comprida e misturada = forte." },
       { tipo: "relembre", de: "m6" },
       { tipo: "classificar", de: "m6", titulo: "M6 · Eventos", categorias: [{ id: "E", rot: "Evento" }, { id: "A", rot: "Ação" }], itens: [{ t: "A porta abre", c: "E" }, { t: "Tocar a sirene", c: "A" }], explicacao: "Acontece = evento; faz = ação." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Backup", perguntas: [{ p: "Backup é:", opcoes: ["Cópia de segurança", "Um vírus"], certo: 0 }], explicacao: "Cópia de segurança." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Backup", perguntas: [{ p: "Backup é:", opcoes: ["Cópia de segurança", "Um vírus"], certo: 0, why: "Perdeu o arquivo? A cópia salva." }], explicacao: "Cópia de segurança." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Escondida", perguntas: [{ p: "Esteganografia é:", opcoes: ["Escrita escondida", "Escrita rápida"], certo: 0 }], explicacao: "Escrita escondida." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Escondida", perguntas: [{ p: "Esteganografia é:", opcoes: ["Escrita escondida", "Escrita rápida"], certo: 0, why: "A mensagem fica dentro de outra coisa." }], explicacao: "Escrita escondida." }
     ]
   }
 });
@@ -230,14 +230,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Malware", [{ p: "Malware é:", opcoes: ["Programa do mal", "Um mouse"], certo: 0 }, { p: "O mais seguro é baixar:", opcoes: ["De qualquer site", "Da loja oficial"], certo: 1 }]), pega("m1"),
-    Q("m2", "Golpe", [{ p: "Pressa numa mensagem é:", opcoes: ["Sinal de golpe", "Sinal de amizade"], certo: 0 }, { p: "Testar todas as senhas é:", opcoes: ["DDoS", "Força bruta"], certo: 1 }]), pega("m2"),
-    Q("m3", "César", [{ p: "Com a chave 3, B vira:", opcoes: ["E", "C"], certo: 0 }, { p: "Para decifrar, a letra:", opcoes: ["Anda mais", "Volta"], certo: 1 }]), pega("m3"),
-    Q("m4", "Chaves", [{ p: "O cadeado aberto é a chave:", opcoes: ["Pública", "Privada"], certo: 0 }, { p: "O 🔒 prova que o site é honesto?", opcoes: ["Sim", "Não"], certo: 1 }]), pega("m4"),
-    Q("m5", "Senhas", [{ p: "Senha forte é:", opcoes: ["Comprida e misturada", "Curta"], certo: 0 }, { p: "Duas etapas pede:", opcoes: ["Uma foto", "Um código no celular"], certo: 1 }]), pega("m5"),
-    Q("m6", "Eventos", [{ p: "A porta abrir é:", opcoes: ["Um evento", "Uma ação"], certo: 0 }, { p: "Código certo:", opcoes: ["Toca a sirene", "Desliga a sirene"], certo: 1 }]), pega("m6"),
-    Q("m7", "Backup", [{ p: "O ransomware pede:", opcoes: ["Resgate", "Senha forte"], certo: 0 }, { p: "Na regra 3-2-1, fora de casa fica:", opcoes: ["3 cópias", "1 cópia"], certo: 1 }]), pega("m7"),
-    Q("m8", "Escondida", [{ p: "No acróstico, a palavra está:", opcoes: ["Nas primeiras letras", "No título"], certo: 0 }, { p: "O bilhete da apostila esconde:", opcoes: ["LUA", "SOL"], certo: 1 }]), pega("m8")
+    Q("m1", "Malware", [{ p: "Malware é:", opcoes: ["Um programa do mal", "Um jogo novo"], certo: 0, why: "“Mal” + “software”: programa do mal." }, { p: "O mais seguro é baixar:", opcoes: ["De qualquer site", "Da loja oficial"], certo: 1, why: "Os aplicativos de lá são conferidos." }]), pega("m1"),
+    Q("m2", "Golpe", [{ p: "Pressa numa mensagem é:", opcoes: ["Sinal de golpe", "Sinal de amizade"], certo: 0, why: "Com pressa, a pessoa não confere." }, { p: "Testar todas as senhas é:", opcoes: ["DDoS", "Força bruta"], certo: 1, why: "Tenta uma por uma até acertar." }]), pega("m2"),
+    Q("m3", "César", [{ p: "Com a chave 3, B vira:", opcoes: ["E", "C"], certo: 0, why: "B → C, D, E." }, { p: "Para decifrar, a letra:", opcoes: ["Anda mais", "Volta"], certo: 1, why: "É o caminho contrário." }]), pega("m3"),
+    Q("m4", "Chaves", [{ p: "O cadeado aberto é a chave:", opcoes: ["Pública", "Privada"], certo: 0, why: "Todo mundo pode ter e fechar." }, { p: "O 🔒 prova que o site é honesto?", opcoes: ["Sim", "Não"], certo: 1, why: "Site falso também pode ter cadeado. Confira o nome." }]), pega("m4"),
+    Q("m5", "Senhas", [{ p: "Senha forte é:", opcoes: ["Comprida e misturada", "Curta e com o meu nome"], certo: 0, why: "Quanto mais comprida, mais difícil." }, { p: "A verificação em duas etapas pede:", opcoes: ["Uma foto", "Um código no celular"], certo: 1, why: "Além da senha, o código." }]), pega("m5"),
+    Q("m6", "Eventos", [{ p: "A porta abrir é:", opcoes: ["Um evento", "Uma ação"], certo: 0, why: "É o que acontece." }, { p: "Alguém digita o código certo. O alarme:", opcoes: ["Toca a sirene", "Desliga a sirene"], certo: 1, why: "É o professor que chegou." }]), pega("m6"),
+    Q("m7", "Backup", [{ p: "O ransomware pede:", opcoes: ["Resgate", "Senha forte"], certo: 0, why: "É o dinheiro que o ladrão quer." }, { p: "Na regra 3-2-1, fora de casa fica:", opcoes: ["3 cópias", "1 cópia"], certo: 1, why: "O 1 é a cópia fora." }]), pega("m7"),
+    Q("m8", "Escondida", [{ p: "No acróstico, a palavra está:", opcoes: ["Nas primeiras letras", "No título"], certo: 0, why: "De cima para baixo." }, { p: "O bilhete da apostila esconde:", opcoes: ["LUA", "SOL"], certo: 1, why: "Saí, Ontem, Levei." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -269,7 +269,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
     msg("🛠️ Na vida real: golpe ou não?", "💬 Mensagens", [["G", "⚠️ Golpe"], ["O", "✅ Confiável"]], "Procure os sinais: pressa, prêmio fácil, pedido de senha ou de dinheiro.",
       [["URGENTE! Me manda um Pix agora!", "G", "Pressa e pedido de dinheiro."], ["Você ganhou um celular! Mande a sua senha", "G", "Prêmio fácil e pedido de senha."], ["A aula amanhã começa às 14h", "O", "Não pede nada."]],
       "Golpe nenhum passa! 🛡️", "Pressa, prêmio fácil e pedido de senha ou dinheiro são sinais de golpe."),
-    VIDA(["Banco pede a senha por mensagem?", ["Nunca", "Sempre"], "Banco <b>nunca</b> pede a senha por mensagem."], ["Enganar a pessoa para ela entregar os dados é…", ["Engenharia social", "DDoS"], "Isso é <b>engenharia social</b>."])
+    VIDA(["Banco pede a senha por mensagem?", ["Nunca", "Sempre"], "Banco <b>nunca</b> pede a senha por mensagem."], ["Enganar a pessoa para ela entregar os dados é…", ["Um golpe", "Um elogio"], "Isso é <b>engenharia social</b>."])
   ];
   A.m3.aplicar = [
     { tipo: "cesar", titulo: "🛠️ Na vida real: a pista da caça ao tesouro", chaveInicial: 3,
@@ -282,13 +282,13 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
     msg("🛠️ Na vida real: tem cadeado?", "🌐 Navegador", [["S", "🔒 Conversa cifrada"], ["N", "⚠️ Sem criptografia"]], "Olhe o começo do endereço.",
       [["🔒 https://www.lojafone.com.br", "S", "https e cadeado: cifrada."], ["http://www.lojafone.com.br", "N", "Sem o S e sem cadeado."], ["🔒 https://portal.professorwell.com.br", "S", "https e cadeado."]],
       "Mandou bem! 🔒", "https com cadeado: a conversa com o site é cifrada."),
-    VIDA(["Quem abre o cadeado fechado com a chave pública?", ["Só o dono da chave privada", "Todo mundo"], "Só o dono da <b>chave privada</b>."], ["O cadeado prova que o site é honesto?", ["Não: confira o nome do site", "Sim, sempre"], "O cadeado <b>não</b> prova isso."])
+    VIDA(["Quem abre o cadeado fechado com a chave pública?", ["O dono da chave privada", "Qualquer pessoa da rua"], "Só o dono da <b>chave privada</b>."], ["O endereço é <b>www.banc0.exemplo</b>, com um <b>zero</b> no lugar do O. Eu digito a senha?", ["Não", "Sim"], "O nome está trocado: é um site <b>falso</b>, mesmo com https."])
   ];
   A.m5.aplicar = [
     msg("🛠️ Na vida real: forte ou fraca?", "🔐 Senhas inventadas", [["F", "💪 Forte"], ["X", "😟 Fraca"]], "Todas são senhas <b>inventadas</b>, só para treinar.",
       [["Gato!Azul7Pula", "F", "Comprida e misturada."], ["123456", "X", "Curta e só números."], ["ana2011", "X", "Tem nome e aniversário."]],
       "Mandou bem! 🔐", "Senha forte é comprida, mistura letras, números e símbolos, e não tem nada pessoal."),
-    VIDA(["O site guarda a sua senha escrita?", ["Não: guarda um hash", "Sim"], "Ele guarda um <b>hash</b>, um resumo embaralhado."], ["Senha forte tem…", ["Letras, números e símbolos misturados", "Só o seu nome"], "Mistura letras, números e símbolos."])
+    VIDA(["O site guarda a sua senha escrita?", ["Não: guarda o hash", "Sim: num caderno"], "Ele guarda um <b>hash</b>, um resumo embaralhado."], ["Senha forte tem…", ["Letras, números e símbolos", "Só o nome do meu cachorro"], "Mistura letras, números e símbolos."])
   ];
   A.m6.aplicar = [
     msg("🛠️ Na vida real: evento ou ação?", "⚡ Alarme da sala", [["E", "⚡ Evento (QUANDO)"], ["A", "🎬 Ação (FAÇA)"]], "Cada parte da regra é o evento ou a ação?",
@@ -308,6 +308,33 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim-trilha", {
       colunas: ["Bilhete", "Palavra escondida"],
       linhas: [["Mais tarde eu ligo. / Amanhã tem prova. / Remédio na mesa.", { op: ["MAR", "RIO", "LUA"], r: "MAR" }]],
       explicacao: "M-A-R: as primeiras letras escondem a palavra MAR." },
-    VIDA(["Esconder uma mensagem sem ninguém perceber é…", ["Esteganografia", "DDoS"], "É a <b>esteganografia</b>."], ["No acróstico, a mensagem está…", ["Nas primeiras letras de cada linha", "No fim do bilhete"], "Nas <b>primeiras letras</b>."])
+    VIDA(["Esconder uma mensagem sem ninguém perceber é…", ["Esteganografia", "DDoS"], "É a <b>esteganografia</b>."], ["No acróstico, a mensagem está…", ["Nas primeiras letras", "No fim do bilhete"], "Nas <b>primeiras letras</b>."])
   ];
+})();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-2bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["O nome junta “mal” e “software”.", "Como o cavalo da história: a surpresa vem dentro.", "Baixe só da loja oficial."],
+    m2: ["Com pressa, a pessoa não confere.", "Se pediu a senha, é golpe.", "Por isso senha curta cai rápido."],
+    m3: ["A, B, C, D: andou 3.", "Ir foi para a frente; voltar é para trás.", "L→O, U→X, A→D."],
+    m4: ["Quem espiar no caminho não entende.", "A que todo mundo tem é a pública.", "Site falso também pode ter https. Confira o nome."],
+    m5: ["É a primeira que o ladrão testa.", "Assim fica muito mais difícil adivinhar.", "Mesmo com a senha, falta o código."],
+    m6: ["É o que acontece primeiro.", "É a resposta do sistema.", "Primeiro acontece, depois o sistema reage."],
+    m7: ["Perdeu um? A cópia salva.", "O ladrão pode receber e sumir.", "Se algo acontecer em casa, essa se salva."],
+    m8: ["A mensagem está lá, mas ninguém nota.", "Leia só a primeira letra de cada linha.", "A ideia é justamente não chamar atenção."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();
+
+/* ---------- ✨ Melhorias do 2º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-2bim-trilha"]; if (!A) return;
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. As palavras estão no 💡 Para começar.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

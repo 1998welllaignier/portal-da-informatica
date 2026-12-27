@@ -88,7 +88,7 @@ Os pacotes de uma mesma mensagem podem ir por **caminhos diferentes** e chegar f
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque em ordem o caminho do pacote, ligue cada termo ao seu significado e responda às perguntas.
 🟡 **Desafio** — no portal: monte de novo uma mensagem com os pacotes que chegaram fora de ordem.
-🔴 **Turbo** — no portal: ache as palavras da internet no caça-palavras.
+🔴 **Turbo** — no portal: ordene os pacotes com o método da bolha.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -137,7 +137,7 @@ Se o DNS parou de funcionar, a internet parece “fora do ar”, mesmo com o Wi-
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada nome ao que ele é, coloque em ordem os passos do DNS e separe as partes de um domínio.
 🟡 **Desafio** — no portal: descubra os nomes falsos, parecidos com sites de verdade.
-🔴 **Turbo** — no portal: jogo da memória dos termos da missão.
+🔴 **Turbo** — no portal: leia o nome do site de trás para a frente e ache o defeito da internet.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O DNS traduz o nome de um site no endereço IP.
@@ -184,7 +184,7 @@ Muita gente acha que a internet vem do **satélite**. Na verdade, a **maior part
 ### 🎯 Missão
 🟢 **Básico** — no portal: monte o caminho do vídeo até a sua tela, separe o que é do cabo e o que é do data center e responda às perguntas.
 🟡 **Desafio** — no portal: cabo ou satélite? Escolha o melhor para cada lugar.
-🔴 **Turbo** — no portal: complete o texto sobre a internet que atravessa o mar.
+🔴 **Turbo** — no portal: separe o mito da verdade e siga a viagem do vídeo.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) A maior parte dos dados entre continentes passa por cabos submarinos.
@@ -230,7 +230,7 @@ A **maior parte** dos dados entre continentes viaja por **cabos submarinos** de 
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que é do aparelho e o que é da nuvem, ligue cada termo ao seu significado e escolha a atitude segura.
 🟡 **Desafio** — no portal: com quem compartilhar? Decida em cada situação.
-🔴 **Turbo** — no portal: complete o texto da nuvem.
+🔴 **Turbo** — no portal: descubra se os arquivos cabem na nuvem.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) A nuvem é formada por servidores em data centers.
@@ -355,7 +355,7 @@ Quando você faz uma pesquisa no buscador, **não é um computador só** que res
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que é e o que não é sistema distribuído, ligue cada ideia ao seu exemplo e responda às perguntas.
 🟡 **Desafio** — no portal: um servidor quebrou. O que acontece?
-🔴 **Turbo** — no portal: ache as palavras no caça-palavras.
+🔴 **Turbo** — no portal: marque quem continua funcionando quando uma parte quebra.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Num sistema distribuído, vários computadores trabalham juntos como se fossem um só.

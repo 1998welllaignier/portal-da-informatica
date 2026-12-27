@@ -20,14 +20,14 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Pacote", b: "Pedacinho dos dados" }, { a: "Roteador", b: "Manda os pacotes pelo caminho" }, { a: "Provedor", b: "Empresa da internet" }],
         explicacao: "Pacote = pedacinho. Roteador = manda pelo caminho. Provedor = empresa da internet." },
       { tipo: "escolha", titulo: "Passo 2 · Para que serve o número do pacote?",
-        perguntas: [{ p: "O número de cada pacote serve para:", opcoes: ["Juntar os pacotes na ordem certa", "Deixar a foto colorida"], certo: 0 }],
+        perguntas: [{ p: "O número de cada pacote serve para:", opcoes: ["Juntar na ordem certa", "Deixar a foto colorida"], certo: 0, why: "1, 2, 3… e a foto fica inteira de novo." }],
         explicacao: "Com o número, o celular junta os pacotes na ordem." },
       { tipo: "memoria", titulo: "Passo 3 · Jogo da memória",
         enunciado: "<p>Vire duas cartas e ache os pares.</p>",
         pares: [{ a: "Internet", b: "Muitas redes ligadas" }, { a: "Pacote", b: "Pedacinho" }, { a: "Roteador", b: "Aparelho do Wi-Fi" }],
         explicacao: "Internet = redes ligadas. Pacote = pedacinho. Roteador = aparelho do Wi-Fi." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "não têm número", opcoes: ["não têm número", "têm um número"], certo: "têm um número" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "não têm número", opcoes: ["não têm número", "têm um número", "têm só uma cor"], certo: "têm um número" } }, { v: true }]
   },
 
   m2: {
@@ -44,13 +44,13 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Nome do contato", b: "Nome do site" }, { a: "Número do telefone", b: "Endereço IP" }, { a: "A agenda", b: "O DNS" }],
         explicacao: "Nome = nome do site. Telefone = IP. Agenda = DNS." },
       { tipo: "escolha", titulo: "Passo 2 · O que o DNS faz?",
-        perguntas: [{ p: "O DNS:", opcoes: ["Acha o número do site pelo nome", "Liga o computador"], certo: 0 }],
+        perguntas: [{ p: "O DNS:", opcoes: ["Acha o número do site", "Liga o computador"], certo: 0, why: "É como a agenda do celular." }],
         explicacao: "O DNS acha o IP pelo nome." },
       { tipo: "escolha", titulo: "Passo 3 · O que nós digitamos?",
-        perguntas: [{ p: "Para abrir um site, nós digitamos:", opcoes: ["O nome do site", "Só números"], certo: 0 }],
+        perguntas: [{ p: "Para abrir um site, nós digitamos:", opcoes: ["O nome do site", "Só números"], certo: 0, why: "O DNS acha o número para você." }],
         explicacao: "Digitamos o nome; o DNS acha o número." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "o número do site, nunca o nome", opcoes: ["o número do site, nunca o nome", "o nome do site"], certo: "o nome do site" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "o número do site, nunca o nome", opcoes: ["o número do site, nunca o nome", "o nome do site", "a senha do site"], certo: "o nome do site" } }]
   },
 
   m3: {
@@ -66,14 +66,14 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Cabo submarino", b: "Cabo no fundo do mar" }, { a: "Data center", b: "Prédio cheio de computadores" }, { a: "Fibra óptica", b: "Fio de vidro que leva luz" }],
         explicacao: "Cabo submarino = fundo do mar. Data center = prédio. Fibra = luz." },
       { tipo: "escolha", titulo: "Passo 2 · Onde chegam os cabos?",
-        perguntas: [{ p: "A cidade do Brasil onde chegam mais cabos submarinos é:", opcoes: ["Fortaleza (CE)", "Curionópolis (PA)"], certo: 0 }],
+        perguntas: [{ p: "A cidade do Brasil onde chegam mais cabos submarinos é:", opcoes: ["Fortaleza (CE)", "Curionópolis (PA)"], certo: 0, why: "Ela fica no litoral, perto da Europa e da África." }],
         explicacao: "Fortaleza, no Ceará." },
       { tipo: "sinais", titulo: "Passo 3 · O que o data center precisa?",
         enunciado: "<p>Marque só o que está na apostila.</p>",
         opcoes: [{ t: "Ficar ligado o tempo todo", certo: true }, { t: "Ar frio", certo: true }, { t: "Desligar toda noite", certo: false }],
         explicacao: "Os computadores ficam ligados o tempo todo e precisam de ar frio." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "desligam toda noite", opcoes: ["desligam toda noite", "ficam ligados o tempo todo"], certo: "ficam ligados o tempo todo" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "desligam toda noite", opcoes: ["desligam toda noite", "ficam ligados o tempo todo", "desligam no domingo"], certo: "ficam ligados o tempo todo" } }]
   },
 
   m4: {
@@ -94,17 +94,17 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Nuvem", b: "Computadores de empresas que guardam arquivos" }, { a: "Backup", b: "Cópia de segurança" }],
         explicacao: "Nuvem = computadores de empresas. Backup = cópia." },
       { tipo: "escolha", titulo: "Passo 3 · Celular quebrou",
-        perguntas: [{ p: "As fotos estavam na nuvem. O celular quebrou. As fotos:", opcoes: ["Continuam lá", "Sumiram"], certo: 0 }],
+        perguntas: [{ p: "As fotos estavam na nuvem. O celular quebrou. As fotos:", opcoes: ["Continuam lá", "Sumiram"], certo: 0, why: "Estão no computador da empresa. Entre com a sua conta." }],
         explicacao: "Na nuvem, as fotos continuam lá." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "some", opcoes: ["some", "continua lá"], certo: "continua lá" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "some", opcoes: ["some", "continua lá", "vai para o lixo"], certo: "continua lá" } }]
   },
 
   m5: {
     pratica: [
       { tipo: "escolha", titulo: "Arrumar a sala",
         enunciado: "<p>Veja a tabela do tempo.</p>",
-        perguntas: [{ p: "4 tarefas de 10 minutos, com 4 pessoas ao mesmo tempo, levam:", opcoes: ["10 minutos", "40 minutos"], certo: 0 }],
+        perguntas: [{ p: "4 tarefas de 10 minutos, com 4 pessoas ao mesmo tempo, levam:", opcoes: ["10 minutos", "40 minutos"], certo: 0, why: "Cada pessoa faz uma: todas terminam juntas." }],
         explicacao: "Cada pessoa faz 1 tarefa ao mesmo tempo: 10 minutos." }
     ],
     basico: [
@@ -117,10 +117,10 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         itens: [{ t: "4 colegas arrumam a sala ao mesmo tempo", c: "P" }, { t: "Todos querem a mesma impressora", c: "C" }],
         explicacao: "Dividir o trabalho = paralelismo. Querer a mesma coisa = concorrência." },
       { tipo: "escolha", titulo: "Passo 3 · A impressora",
-        perguntas: [{ p: "Muita gente mandou imprimir. A impressora:", opcoes: ["Faz uma fila", "Imprime tudo na mesma folha"], certo: 0 }],
+        perguntas: [{ p: "Muita gente mandou imprimir. A impressora:", opcoes: ["Faz uma fila", "Imprime tudo junto"], certo: 0, why: "Um pedido de cada vez." }],
         explicacao: "Ela atende um de cada vez, em fila." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "uma tarefa de cada vez", opcoes: ["uma tarefa de cada vez", "várias tarefas ao mesmo tempo"], certo: "várias tarefas ao mesmo tempo" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "uma tarefa de cada vez", opcoes: ["uma tarefa de cada vez", "várias tarefas ao mesmo tempo", "não fazer nada"], certo: "várias tarefas ao mesmo tempo" } }, { v: true }]
   },
 
   m6: {
@@ -137,21 +137,21 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Lista", b: "Itens em ordem" }, { a: "Tabela", b: "Linhas e colunas" }, { a: "Grafo", b: "Pontos e linhas" }],
         explicacao: "Lista = ordem. Tabela = linhas e colunas. Grafo = pontos e linhas." },
       { tipo: "escolha", titulo: "Passo 2 · A fila",
-        perguntas: [{ p: "Na fila, quem sai primeiro?", opcoes: ["Quem chegou primeiro", "Quem chegou por último"], certo: 0 }],
+        perguntas: [{ p: "Na fila, quem sai primeiro?", opcoes: ["Quem chegou primeiro", "Quem chegou por último"], certo: 0, why: "Como na fila da cantina." }],
         explicacao: "Quem chega primeiro sai primeiro." },
       { tipo: "memoria", titulo: "Passo 3 · Jogo da memória",
         enunciado: "<p>Vire duas cartas e ache os pares.</p>",
         pares: [{ a: "Playlist", b: "Lista" }, { a: "Mapa", b: "Grafo" }, { a: "Boletim", b: "Tabela" }],
         explicacao: "Playlist = lista. Mapa = grafo. Boletim = tabela." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é uma tabela", opcoes: ["é uma tabela", "é um grafo"], certo: "é um grafo" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é uma tabela", opcoes: ["é uma tabela", "é um grafo", "é uma fila"], certo: "é um grafo" } }]
   },
 
   m7: {
     pratica: [
       { tipo: "escolha", titulo: "Muitos computadores juntos",
         enunciado: "<p>Leia o <strong>💡 Para começar</strong>.</p>",
-        perguntas: [{ p: "Quando eu pesquiso na internet, quem responde?", opcoes: ["Muitos computadores juntos", "Um computador só"], certo: 0 }],
+        perguntas: [{ p: "Quando eu pesquiso na internet, quem responde?", opcoes: ["Muitos computadores", "Um computador só"], certo: 0, why: "Eles dividem o trabalho." }],
         explicacao: "Muitos computadores trabalham juntos: é um sistema distribuído." }
     ],
     basico: [
@@ -160,14 +160,14 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Sistema distribuído", b: "Muitos computadores juntos" }, { a: "Servidor", b: "Computador sempre ligado" }, { a: "Reserva", b: "Assume se um quebrar" }],
         explicacao: "Sistema distribuído = juntos. Servidor = sempre ligado. Reserva = assume." },
       { tipo: "escolha", titulo: "Passo 2 · Um computador quebrou",
-        perguntas: [{ p: "Um computador quebrou. O que acontece?", opcoes: ["Outro computador assume", "Tudo para para sempre"], certo: 0 }],
+        perguntas: [{ p: "Um computador quebrou. O que acontece?", opcoes: ["Outro assume o trabalho", "O sistema inteiro para"], certo: 0, why: "O sistema não para." }],
         explicacao: "Como no time: entra o reserva." },
       { tipo: "sinais", titulo: "Passo 3 · Onde tem sistema distribuído?",
         enunciado: "<p>Marque só o que está na apostila.</p>",
-        opcoes: [{ t: "O buscador da internet", certo: true }, { t: "Os jogos on-line", certo: true }, { t: "Uma calculadora de papel", certo: false }],
+        opcoes: [{ t: "O buscador da internet", certo: true }, { t: "Os jogos on-line", certo: true }, { t: "Uma calculadora sem internet", certo: false }],
         explicacao: "Buscador e jogos on-line usam muitos computadores." }
     ],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "tudo para sempre", opcoes: ["tudo para sempre", "outro computador assume"], certo: "outro computador assume" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "o sistema inteiro deixa de funcionar", opcoes: ["o sistema inteiro deixa de funcionar", "outro computador assume", "a internet acaba"], certo: "outro computador assume" } }, { v: true }]
   },
 
   m8: {
@@ -184,13 +184,13 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
         pares: [{ a: "Download", b: "Baixar" }, { a: "Upload", b: "Enviar" }, { a: "Ping", b: "Tempo de ida e volta" }],
         explicacao: "Download = baixar. Upload = enviar. Ping = ida e volta." },
       { tipo: "escolha", titulo: "Passo 2 · Qual ping é melhor?",
-        perguntas: [{ p: "Para jogar, o melhor ping é:", opcoes: ["Baixo", "Alto"], certo: 0 }],
+        perguntas: [{ p: "Para jogar, o melhor ping é:", opcoes: ["Baixo", "Alto"], certo: 0, why: "Ping baixo: responde na hora." }],
         explicacao: "Ping baixo = jogo rápido." },
       { tipo: "escolha", titulo: "Passo 3 · Divida por 8",
-        perguntas: [{ p: "80 Mbps ÷ 8 =", opcoes: ["10 MB por segundo", "80 MB por segundo"], certo: 0 }],
+        perguntas: [{ p: "80 Mbps ÷ 8 =", opcoes: ["10 MB por segundo", "80 MB por segundo"], certo: 0, why: "8 × 10 = 80." }],
         explicacao: "80 ÷ 8 = 10." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "mais rápido", opcoes: ["mais rápido", "mais lento"], certo: "mais lento" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "mais rápido", opcoes: ["mais rápido", "mais lento", "mais bonito"], certo: "mais lento" } }]
   },
 
   rv: {
@@ -198,17 +198,17 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
       { tipo: "relembre", de: "m1" },
       { tipo: "ligar", de: "m1", titulo: "M1 · Internet", pares: [{ a: "Pacote", b: "Pedacinho" }, { a: "Roteador", b: "Aparelho do Wi-Fi" }], explicacao: "Pacote = pedacinho. Roteador = Wi-Fi." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · DNS", perguntas: [{ p: "O DNS acha:", opcoes: ["O número do site", "A senha"], certo: 0 }], explicacao: "O número (IP) pelo nome." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · DNS", perguntas: [{ p: "O DNS acha:", opcoes: ["O número do site", "A senha"], certo: 0, why: "Pelo nome, ele acha o número." }], explicacao: "O número (IP) pelo nome." },
       { tipo: "relembre", de: "m3" },
-      { tipo: "escolha", de: "m3", titulo: "M3 · Cabos", perguntas: [{ p: "A internet atravessa o mar por:", opcoes: ["Cabos no fundo do mar", "Barcos"], certo: 0 }], explicacao: "Cabos submarinos." },
+      { tipo: "escolha", de: "m3", titulo: "M3 · Cabos", perguntas: [{ p: "A internet atravessa o mar por:", opcoes: ["Cabos", "Barcos"], certo: 0, why: "Eles ficam no fundo do mar." }], explicacao: "Cabos submarinos." },
       { tipo: "relembre", de: "m4" },
       { tipo: "sinais", de: "m4", titulo: "M4 · Proteger a conta", enunciado: "<p>Marque o que protege.</p>", opcoes: [{ t: "Senha forte", certo: true }, { t: "Conta aberta", certo: false }], explicacao: "Senha forte." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · Ao mesmo tempo", perguntas: [{ p: "Com mais pessoas ao mesmo tempo, o trabalho fica:", opcoes: ["Mais rápido", "Mais lento"], certo: 0 }], explicacao: "Mais rápido." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · Ao mesmo tempo", perguntas: [{ p: "Com mais pessoas ao mesmo tempo, o trabalho fica:", opcoes: ["Mais rápido", "Mais lento"], certo: 0, why: "Cada uma faz uma parte." }], explicacao: "Mais rápido." },
       { tipo: "relembre", de: "m6" },
       { tipo: "classificar", de: "m6", titulo: "M6 · Estruturas", categorias: [{ id: "L", rot: "Lista" }, { id: "G", rot: "Grafo" }], itens: [{ t: "Chamada", c: "L" }, { t: "Mapa", c: "G" }], explicacao: "Chamada = lista. Mapa = grafo." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Juntos", perguntas: [{ p: "Se um computador quebra:", opcoes: ["Outro assume", "Tudo para"], certo: 0 }], explicacao: "Outro assume." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Juntos", perguntas: [{ p: "Se um computador quebra:", opcoes: ["Outro assume", "Tudo para"], certo: 0, why: "Os outros continuam o trabalho." }], explicacao: "Outro assume." },
       { tipo: "relembre", de: "m8" },
       { tipo: "ligar", de: "m8", titulo: "M8 · Baixar e enviar", pares: [{ a: "Download", b: "Baixar" }, { a: "Upload", b: "Enviar" }], explicacao: "Download = baixar. Upload = enviar." }
     ]
@@ -223,14 +223,14 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Internet", [{ p: "A foto viaja cortada em:", opcoes: ["Pacotes", "Folhas"], certo: 0 }, { p: "O número do pacote serve para:", opcoes: ["Pintar", "Juntar na ordem"], certo: 1 }]), pega("m1"),
-    Q("m2", "DNS", [{ p: "O DNS é como:", opcoes: ["A agenda do celular", "A câmera"], certo: 0 }, { p: "O número do site é o:", opcoes: ["Ping", "Endereço IP"], certo: 1 }]), pega("m2"),
-    Q("m3", "Cabos", [{ p: "O cabo submarino fica:", opcoes: ["No fundo do mar", "No céu"], certo: 0 }, { p: "Os vídeos ficam guardados no:", opcoes: ["Mouse", "Data center"], certo: 1 }]), pega("m3"),
-    Q("m4", "Nuvem", [{ p: "Backup é:", opcoes: ["Cópia de segurança", "Um jogo"], certo: 0 }, { p: "No computador da escola, eu:", opcoes: ["Deixo a conta aberta", "Saio da conta"], certo: 1 }]), pega("m4"),
-    Q("m5", "Ao mesmo tempo", [{ p: "Várias tarefas ao mesmo tempo é:", opcoes: ["Paralelismo", "Backup"], certo: 0 }, { p: "Todos querem a mesma impressora:", opcoes: ["Paralelismo", "Concorrência"], certo: 1 }]), pega("m5"),
-    Q("m6", "Estruturas", [{ p: "O boletim é:", opcoes: ["Uma tabela", "Um grafo"], certo: 0 }, { p: "Na fila, sai primeiro:", opcoes: ["Quem chegou por último", "Quem chegou primeiro"], certo: 1 }]), pega("m6"),
-    Q("m7", "Juntos", [{ p: "Muitos computadores juntos é um:", opcoes: ["Sistema distribuído", "Pen drive"], certo: 0 }, { p: "Se um quebra:", opcoes: ["Tudo para", "Outro assume"], certo: 1 }]), pega("m7"),
-    Q("m8", "Velocidade", [{ p: "Postar um vídeo é:", opcoes: ["Upload", "Download"], certo: 0 }, { p: "O melhor ping é:", opcoes: ["Alto", "Baixo"], certo: 1 }]), pega("m8")
+    Q("m1", "Internet", [{ p: "A foto viaja cortada em:", opcoes: ["Pacotes", "Folhas"], certo: 0, why: "São pedacinhos com número." }, { p: "O número do pacote serve para:", opcoes: ["Pintar", "Juntar na ordem"], certo: 1, why: "1, 2, 3: na ordem." }]), pega("m1"),
+    Q("m2", "DNS", [{ p: "O DNS é como:", opcoes: ["A agenda do celular", "A câmera"], certo: 0, why: "Procura o nome e acha o número." }, { p: "O número do site é o:", opcoes: ["Ping", "Endereço IP"], certo: 1, why: "IP é o endereço em número." }]), pega("m2"),
+    Q("m3", "Cabos", [{ p: "O cabo submarino fica:", opcoes: ["No fundo do mar", "No céu"], certo: 0, why: "Submarino: debaixo do mar." }, { p: "Os vídeos ficam guardados no:", opcoes: ["Mouse", "Data center"], certo: 1, why: "Um prédio cheio de computadores." }]), pega("m3"),
+    Q("m4", "Nuvem", [{ p: "Backup é:", opcoes: ["Cópia de segurança", "Um jogo"], certo: 0, why: "Se perder, a cópia salva." }, { p: "No computador da escola, eu:", opcoes: ["Deixo a conta aberta", "Saio da conta"], certo: 1, why: "O próximo aluno não entra na sua conta." }]), pega("m4"),
+    Q("m5", "Ao mesmo tempo", [{ p: "Várias tarefas ao mesmo tempo é:", opcoes: ["Paralelismo", "Backup"], certo: 0, why: "Lado a lado, ao mesmo tempo." }, { p: "Todos querem a mesma impressora:", opcoes: ["Paralelismo", "Concorrência"], certo: 1, why: "Disputar a mesma coisa." }]), pega("m5"),
+    Q("m6", "Estruturas", [{ p: "O boletim é:", opcoes: ["Uma tabela", "Um grafo"], certo: 0, why: "Nome, notas e faltas de cada um." }, { p: "Na fila, sai primeiro:", opcoes: ["Quem chegou por último", "Quem chegou primeiro"], certo: 1, why: "Como na cantina." }]), pega("m6"),
+    Q("m7", "Juntos", [{ p: "Muitos computadores juntos é um:", opcoes: ["Sistema distribuído", "Pen drive"], certo: 0, why: "O trabalho é dividido entre eles." }, { p: "Se um quebra:", opcoes: ["Tudo para", "Outro assume"], certo: 1, why: "E o site continua no ar." }]), pega("m7"),
+    Q("m8", "Velocidade", [{ p: "Postar um vídeo é:", opcoes: ["Upload", "Download"], certo: 0, why: "Vai de você para a internet." }, { p: "O melhor ping é:", opcoes: ["Alto", "Baixo"], certo: 1, why: "Ping é demora: menos é melhor." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -266,7 +266,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
   A.m3.aplicar = [
     rota("🛠️ Na vida real: o vídeo de outro país", "Clique no caminho do vídeo <b>na ordem</b>.",
       [["🏭", "Data center lá fora"], ["🌊", "Cabo submarino, no fundo do mar"], ["🏖️", "Fortaleza (CE)"], ["📱", "A sua tela"]], "Vídeo carregado! 🎬", "O vídeo atravessa o mar por um cabo submarino."),
-    VIDA(["A internet de outros países chega ao Brasil por…", ["Cabos no fundo do mar", "Cartas"], "Pelos <b>cabos submarinos</b>."], ["Um data center é…", ["Um prédio cheio de computadores", "Um cabo"], "É um prédio cheio de computadores que guardam vídeos e sites."])
+    VIDA(["A internet de outros países chega ao Brasil por…", ["Cabos no mar", "Cartas"], "Pelos <b>cabos submarinos</b>."], ["Um data center é…", ["Um prédio de computadores", "Um cabo no fundo do mar"], "É um prédio cheio de computadores que guardam vídeos e sites."])
   ];
   A.m4.aplicar = [
     msg("🛠️ Na vida real: só no celular ou na nuvem?", "☁️ Onde está?", [["C", "📱 Só no celular"], ["N", "☁️ Na nuvem"]], "O celular quebrou. Onde o arquivo estava?",
@@ -275,14 +275,14 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
     VIDA(["Para proteger a nuvem, use…", ["Senha forte", "A senha 1234"], "Use <b>senha forte</b>."], ["No computador da escola, no fim, você…", ["Sai da conta", "Deixa a conta aberta"], "<b>Saia da conta</b>."])
   ];
   A.m5.aplicar = [
-    rota("🛠️ Na vida real: a fila da impressora", "Quem imprime primeiro? Clique na ordem de chegada.", [["1️⃣", "Ana"], ["2️⃣", "Bia"], ["3️⃣", "Caio"]], "Fila certa! 🖨️", "Quem chegou primeiro imprime primeiro."),
+    rota("🛠️ Na vida real: a fila da impressora", "A Ana mandou imprimir primeiro. Depois, a Bia. Por último, o Caio. Clique em quem imprime, <b>na ordem</b>.", [["🖨️", "Ana"], ["🖨️", "Bia"], ["🖨️", "Caio"]], "Fila certa! 🖨️", "Quem chegou primeiro imprime primeiro."),
     VIDA(["4 colegas, cada um com uma parte, ao mesmo tempo: isso é…", ["Paralelismo", "Concorrência"], "Dividir ao mesmo tempo é <b>paralelismo</b>."], ["Muita gente querendo a mesma impressora é…", ["Concorrência", "Paralelismo"], "Disputar a mesma coisa é <b>concorrência</b>."])
   ];
   A.m6.aplicar = [
     msg("🛠️ Na vida real: qual estrutura?", "📲 Aplicativo da escola", [["L", "📝 Lista"], ["F", "🚶 Fila"], ["T", "📋 Tabela"], ["G", "🕸️ Grafo"]], "Para cada parte, qual estrutura?",
       [["A chamada da turma", "L", "Nomes em ordem: lista."], ["A fila da impressora", "F", "Quem chega primeiro sai primeiro: fila."], ["O boletim", "T", "Linhas e colunas: tabela."], ["O mapa das ruas", "G", "Pontos ligados: grafo."]],
       "Mandou bem! 📲", "Cada parte com a sua estrutura."),
-    VIDA(["Na fila, quem sai primeiro?", ["Quem chegou primeiro", "Quem chegou por último"], "Na <b>fila</b>, quem chega primeiro sai primeiro."], ["A playlist é uma…", ["Lista", "Tabela"], "Músicas em ordem: <b>lista</b>."])
+    VIDA(["No posto de saúde, a Dona Rita chegou <b>antes</b> do Lucas. Quem é atendido primeiro?", ["Dona Rita", "Lucas"], "Na fila, quem chegou primeiro <b>sai primeiro</b>."], ["A playlist é uma…", ["Lista", "Tabela"], "Músicas em ordem: <b>lista</b>."])
   ];
   A.m7.aplicar = [
     msg("🛠️ Na vida real: o sistema distribuído", "🌐 Servidores", [["D", "🧩 Dividir o trabalho"], ["N", "💾 Não parar se um quebrar"]], "Qual ideia aparece em cada situação?",
@@ -296,4 +296,31 @@ PORTAL.registrarAtividades("informatica-8ano-2027-2bim-trilha", {
       "Mandou bem! 🌐", "Download é baixar; upload é enviar."),
     VIDA(["No jogo on-line, o melhor é ping…", ["Baixo", "Alto"], "<b>Ping baixo</b>: o jogo responde rápido."], ["Ping alto deixa o jogo…", ["Lento (lag)", "Mais bonito"], "Ping alto dá <b>lag</b>."])
   ];
+})();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-8ano-2027-2bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["Pedaços pequenos viajam melhor.", "O número serve para montar na ordem certa.", "Ele é o carteiro da internet."],
+    m2: ["Você escreve o nome; ele acha o número.", "Procura pelo nome e acha o número.", "O nome é fácil de lembrar; o número fica com o DNS."],
+    m3: ["Os cabos ficam no fundo do mar.", "Lá ficam guardados os sites e os vídeos.", "A internet é usada de dia e de noite."],
+    m4: ["Você abre pela internet, de qualquer aparelho.", "Senão, o próximo aluno entra na sua conta.", "O arquivo está na internet, não no aparelho."],
+    m5: ["Cada uma faz uma parte.", "“Paralelo” é lado a lado, ao mesmo tempo.", "Um documento de cada vez."],
+    m6: ["Um nome embaixo do outro.", "Como na fila da cantina.", "Lugares ligados por ruas: grafo."],
+    m7: ["Dividido entre muitos, ninguém fica sobrecarregado.", "Por isso o site continua no ar.", "Um só não daria conta de tantos pedidos."],
+    m8: ["Vem da internet para você.", "Vai de você para a internet.", "Ping é a demora: quanto maior, mais trava."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();
+
+/* ---------- ✨ Melhorias do 2º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-8ano-2027-2bim-trilha"]; if (!A) return;
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. As palavras estão no 💡 Para começar.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

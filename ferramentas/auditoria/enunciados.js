@@ -35,7 +35,7 @@ const SEM_INSTRUCAO = new Set(["escolha", "relembre", "info", undefined]);      
 const INSTRUI_SOZINHO = new Set(["ordenar", "tabela", "classificar", "ligar", "pintura", "lista_ops", "busca_binaria", "bolha", "pc", "senha", "arvore", "blocos", "sim_pc", "cartaz", "rota", "robo"]);
 const PRATICOS = /^(sim_|baloes|lampadas|duplo_clique|explorador_pastas|rota|cabo|sinais|bits|medidor_senha|senha|grafo|grafo_montar|arvore|busca_binaria|bolha|adivinhe|sequencial|permissoes|caminho|cesar|cesar_livre|teclado|pc|robo|blocos|pintura|lista_ops|mensagens|cartaz)$/;
 // tipos que ganham o robô padrão do portal quando não têm um próprio (js/robo-padrao.js)
-const ROBO_PADRAO = new Set(["blocos", "lista_ops", "sequencial", "busca_binaria", "bolha", "grafo", "grafo_montar", "arvore", "rota", "mensagens", "sinais", "explorador_pastas", "duplo_clique", "baloes", "pintura", "classificar", "ligar", "ordenar", "sim_bolha", "sim_adivinhe", "cesar", "sim_cesar", "senha"]);
+const ROBO_PADRAO = new Set(["robo", "memoria", "caca", "blocos", "lista_ops", "sequencial", "busca_binaria", "bolha", "grafo", "grafo_montar", "arvore", "rota", "mensagens", "sinais", "explorador_pastas", "duplo_clique", "baloes", "pintura", "classificar", "ligar", "ordenar", "sim_bolha", "sim_adivinhe", "cesar", "sim_cesar", "senha"]);
 const NUMERICA = /\b(quant[oa]s|tentativas|compara[cç][oõ]es|trocas|passos|vezes|posi[cç][aã]o|resultado|calcule|some|total)\b/i;
 const METODO = /(dobr|tabela|lista |som[ae]|soma|divid|multiplic|conte |grau|posi[cç][aã]o 1|busca bin[aá]ria|busca sequencial|m[eé]todo|bolha|um por um|meio|metade|algoritmo|regra|f[oó]rmula|usando|com a |pela |pelo )/i;
 const CITA = /\b(tabela|imagem|figura|desenho|lista)\s+(abaixo|acima|ao lado|a seguir)\b/i;

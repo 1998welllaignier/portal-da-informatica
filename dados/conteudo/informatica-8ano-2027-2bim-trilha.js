@@ -656,7 +656,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-2bim-trilha", {
    "alertas": [],
    "vf": [
     "Num sistema distribuído, muitos computadores trabalham juntos.",
-    "Se um computador quebra, tudo para sempre.",
+    "Se um computador quebra, o sistema inteiro deixa de funcionar.",
     "O buscador usa muitos computadores."
    ],
    "resumo": {

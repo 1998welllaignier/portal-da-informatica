@@ -469,3 +469,18 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
     itens: [{ t: "O texto fica no lugar", ic: "📌", c: "C" }, { t: "O texto sai do lugar", ic: "🚚", c: "R" }, { t: "Quero dois iguais", ic: "👯", c: "C" }, { t: "Quero mudar de lugar", ic: "➡️", c: "R" }],
     explicacao: "Copiar deixa o original e faz outro igual. Recortar tira do lugar." });
 })();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-6ano-2027-1bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["Dois cliques rápidos abrem a pasta ou o programa.", "", "O nome ajuda: Backspace volta e apaga."],
+    m2: ["", "Ele é o cérebro do computador.", "O papel sai pronto dela."],
+    m3: ["Dá para tocar no mouse: é uma peça.", "", "O Windows é um exemplo."],
+    m4: ["", "É como uma gaveta com nome.", "S de salvar."],
+    m5: ["Idade se conta: 11, 12, 13…", "", "Linhas deitadas e colunas em pé."],
+    m6: ["Na internet, letra grande é como gritar.", "", "Segredo com desconhecido é sinal de perigo."],
+    m7: ["Assim o dedo acha a tecla sem olhar.", "", "Solte o Shift depois: só aquela letra sai grande."],
+    m8: ["C de copiar; o V fica bem ao lado.", "Errou? Ctrl + Z e volta como estava."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();

@@ -87,7 +87,7 @@ Nesse grafo há **3 vértices** (Escola, Praça e Mercado) e **3 arestas**. A Pr
 ### 🎯 Missão
 🟢 **Básico** — no portal: monte o grafo do bairro clicando nas ligações, ligue cada parte do grafo ao seu significado, descubra o grau de cada vértice e responda às perguntas.
 🟡 **Desafio** — no portal: descubra o grau de cada lugar da escola seguindo as pistas.
-🔴 **Turbo** — no portal: ache as palavras do grafo no caça-palavras.
+🔴 **Turbo** — no portal: leia um grafo só pela lista de ligações.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -226,7 +226,7 @@ Antes de programar, o programador decide **como guardar os dados**. Esse jeito d
 ### 🎯 Missão
 🟢 **Básico** — no portal: classifique cada problema na estrutura certa, ligue cada estrutura ao seu exemplo e jogue a memória.
 🟡 **Desafio** — no portal: escolha a estrutura de cada parte de um aplicativo da escola.
-🔴 **Turbo** — no portal: complete o texto sobre as estruturas de dados.
+🔴 **Turbo** — no portal: use as três estruturas no mesmo campeonato.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Estrutura de dados é o jeito de organizar os dados dentro do programa.
@@ -429,7 +429,7 @@ Em cada missão, faça assim:
 | 🟢 2. Pratique | Faça as atividades daquela missão (correção automática) |
 | 🔁 3. Errou? | Leia a explicação, volte ao 📚 Relembre e tente de novo |
 
-Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** (um caminho mais curto, como na prova) e o 🔴 **Turbo** (caça-palavras do bimestre).
+Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 **Turbo**, com tarefas das missões que a sua turma estudou.
 **Dica de prova:** tudo o que cai está nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
 
 ## 📝 Atividade de recuperação

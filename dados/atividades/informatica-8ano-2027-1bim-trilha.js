@@ -484,3 +484,18 @@
   /* a resposta é aplicação de uma regra que está escrita (ferramentas/verificar_autonomia.js) */
   Object.assign(A.m7.basico[3], { autonomia: { ok: ["Pegar sempre a menor carta do monte"], onde: "💡 Para começar (achar o menor do que sobrou)" } });
 })();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-8ano-2027-1bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["Um nome só para todos os itens.", "", "Lista com 5 itens: tamanho 5."],
+    m2: ["Entrou um item: conta mais um.", "Como numa fila: quem está atrás anda."],
+    m3: ["Do primeiro ao último, sem pular.", "", "5, 8, 2 e 9: achou no 4º."],
+    m4: ["", "O meio divide a lista em duas partes.", "Só sobra a metade onde o número pode estar."],
+    m5: ["Compara dois de cada vez, lado a lado.", "Ele foi trocando de lugar até o fim, como uma bolha que sobe."],
+    m6: ["Como uma boneca dentro da outra.", "", "O caso base é o que manda parar."],
+    m7: ["Acha o menor e põe na frente.", "", "Lá já está o menor de todos."],
+    m8: ["Olhe um pedaço de perto: parece o todo.", "1 vira 3, 3 viram 9…"] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();

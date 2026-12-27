@@ -1243,7 +1243,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-2bim", {
     },
     {
      "t": "p",
-     "h": "Terminou o Básico de todas as missões? Siga para o 🟡 <strong>Desafio</strong> (um caminho mais curto, como na prova) e o 🔴 <strong>Turbo</strong> (caça-palavras do bimestre)."
+     "h": "Terminou o Básico de todas as missões? Siga para o 🟡 <strong>Desafio</strong> e o 🔴 <strong>Turbo</strong>, com tarefas das missões que a sua turma estudou."
     },
     {
      "t": "p",

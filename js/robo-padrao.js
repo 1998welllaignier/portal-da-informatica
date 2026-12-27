@@ -47,6 +47,18 @@
           L("4. Aperto <b>▶️ Rodar o programa</b> e comparo a tela com o 🎯.", "4. Rodar e comparar", true, 2600),
           F("O computador faz os blocos de cima para baixo. Se algo saiu fora de ordem, troco a posição dos blocos.")],
           "Agora é a sua vez: monte o seu programa e rode para conferir. 💪"),
+    robo: at => R([at.compacto ? "🤖 Outro caminho, com repita" : "🤖 Outro caminho: um labirinto DIFERENTE"], at.compacto ? [
+      T("Olha como eu junto as setas num caminho <b>diferente</b> do seu:", "4 casas para a direita, 2 para baixo"),
+      L("1. Conto as casas de cada reta <b>antes</b> de clicar: 4 para a direita e 2 para baixo.", "1. Contar as casas"),
+      L("2. Clico em ➡️ uma vez e aperto o <b>+</b> até aparecer repita 4×.", "2. repita 4× ➡️", true),
+      L("3. Clico em ⬇️ e aperto o <b>+</b> até aparecer repita 2×.", "3. repita 2× ⬇️", true, 2600),
+      F("Ficaram só 2 blocos, em vez de 6 setas!")] : [
+      T("Olha como eu levo o robô num labirinto <b>diferente</b> do seu:", "Do começo até a estrela"),
+      L("1. Sigo o caminho livre com o <b>dedo</b>, sem clicar em nada.", "1. Olhar o caminho"),
+      L("2. Clico numa seta para <b>cada casa</b>: ➡️ ➡️ anda duas casas.", "2. Uma seta por casa", true),
+      L("3. Aperto <b>▶ Executar</b> e olho onde ele parou.", "3. Executar e olhar"),
+      L("4. Bateu na parede? O aviso diz em qual passo. Apago essa seta no ✕ e testo de novo.", "4. Corrigir só o passo errado", true, 2600)],
+      "Agora é a sua vez: olhe o caminho, monte as setas e execute. 💪"),
     lista_ops: () => R(["📋 Outra lista: MATERIAL = 1 lápis · 2 borracha · 3 régua"], [
       T("Olha como eu leio <b>outra</b> lista. O número do lado é a <b>posição</b> (a primeira é a 1):", "MATERIAL"),
       L("“Qual item está na posição 2?” Olho o número 2: <b>borracha</b>.", "posição 2 → borracha", true),

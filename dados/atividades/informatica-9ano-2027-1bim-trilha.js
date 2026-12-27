@@ -532,3 +532,18 @@
   Object.assign(A.m6.basico[3], { autonomia: { ok: ["O que percebe o dedo na tela do celular"], onde: "📖 O que significa? (sensor)" } });
   Object.assign(A.rc.basico.find(x => (x.titulo || "").startsWith("M6 ·") && x.perguntas), { autonomia: { ok: ["3 vezes"], onde: "o número está na própria pergunta: uma vez para cada aperto" } });
 })();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-1bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["As ruas são as arestas que ligam as esquinas.", "", "Pode ser distância, tempo ou preço."],
+    m2: ["É ao contrário da árvore de verdade.", "", "Uma pasta tem outras pastas dentro."],
+    m3: ["Chegou à folha, acabaram as perguntas.", "", "“Digite 1 para…”: cada resposta leva a um ramo."],
+    m4: ["Cada lugar tem a sua listinha.", "3 vizinhos: grau 3."],
+    m5: ["Ligado ou desligado, por exemplo: sempre um deles.", "", "Ele passa de um estado para outro."],
+    m6: ["Como a campainha: só toca quando alguém aperta.", "", "O toque aconteceu, e o celular reage."],
+    m7: ["São três, e só um fica aceso de cada vez.", "", "Verde, amarelo, vermelho e verde de novo."],
+    m8: ["Lugares são pontos; corredores são linhas.", "Quatro corredores saem dele."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();

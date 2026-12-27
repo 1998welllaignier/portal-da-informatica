@@ -122,14 +122,14 @@ Hoje os sites usam **duas chaves**:
 | 🗝️ Chave privada | Secreta: só o dono **abre** |
 
 Quando o endereço começa com **https** e tem um **🔒 cadeado**, a conversa com o site é **cifrada**.
-**Atenção:** o cadeado **não prova** que o site é honesto. Confira sempre o **nome do site**.
+**Atenção:** o cadeado **não prova** que o site é honesto. Confira sempre o **nome do site**. Em alguns navegadores, o desenho é outro: olhe o **https**.
 ### 📖 O que significa?
 - **Criptografia**: embaralhar a mensagem para só quem tem a chave ler.
 - **HTTPS**: o endereço com cadeado; os dados viajam cifrados.
 - **Chave pública**: o cadeado aberto, que todos podem ter.
 - **Chave privada**: a chave secreta, que abre.
 ### 🌎 Onde eu uso isso?
-- Ao entrar no **portal da escola**: olhe o cadeado.
+- Ao entrar no **portal da escola**: olhe o https.
 - Nos **aplicativos de mensagens**.
 ### ✅ Perguntas rápidas
 1. ( ) O https mostra que a conversa é cifrada.

@@ -117,7 +117,7 @@ A **repetição** faz o mesmo passo várias vezes. O **repita** diz quantas veze
 Às vezes o computador precisa **escolher**. Ele faz uma pergunta de **sim ou não**, a **condição**.
 | Se… (condição) | então… (quando é verdade) | senão… (quando é falso) |
 | estiver chovendo | levo o guarda-chuva | vou sem guarda-chuva |
-| o sinal estiver verde | atravesso | espero |
+| o sinal do pedestre estiver verde | atravesso | espero |
 
 **Se** a resposta é **sim** (verdadeiro), faz o **então**. **Senão** (falso), faz o **senão**.
 “Está chovendo?” é uma boa condição. “Que horas são?” **não é**, porque a resposta não é sim nem não.
@@ -252,7 +252,7 @@ Um **quadrado** tem **4 lados iguais** e **4 cantos retos**. O **retângulo** do
 ### ✅ Perguntas rápidas
 1. ( ) A tartaruga deixa um rastro que vira desenho.
 2. ( ) O quadrado tem 4 lados iguais.
-3. ( ) O retângulo tem 4 lados iguais.
+3. ( ) O retângulo da missão tem 4 lados iguais.
 ### 🧠 Resumo da Aula
 A **tartaruga** anda e deixa um **rastro**: o caminho vira desenho. O **quadrado** tem 4 lados iguais, e o repita deixa o desenho mais curto.
 **Palavras-chave:** tartaruga · rastro · quadrado · retângulo

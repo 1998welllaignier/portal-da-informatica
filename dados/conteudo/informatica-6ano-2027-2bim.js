@@ -486,7 +486,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
        "vou sem guarda-chuva"
       ],
       [
-       "o sinal estiver verde",
+       "o sinal do pedestre estiver verde",
        "atravesso",
        "espero"
       ],
@@ -515,7 +515,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-2bim", {
     {
      "termo": "Condição",
      "rotulo": "<strong>Condição</strong>",
-     "def": "pergunta que só pode ser respondida com sim (verdadeiro) ou não (falso). Exemplo: “O sinal está verde?”."
+     "def": "pergunta que só pode ser respondida com sim (verdadeiro) ou não (falso). Exemplo: “O sinal do pedestre está verde?”."
     },
     {
      "termo": "Se… então… senão",
