@@ -371,6 +371,7 @@ Apostila no portal + ilustrada (PDF só para quem estuda em casa) · guia do pro
 - A aula especial vale agora do 5º ao 9º ano: o gerador (`ferramentas/aula_especial/gerar.py`) e os desenhos (`i_papel.py`) já incluem o 5º ano, junto com o catálogo, as explicações do professor e o vídeo.
 - O modelo `ferramentas/aula_especial/papel-de-parede.md` foi atualizado com os verbetes que tinham sido acrescentados direto nas fontes (Navegador, Pasta). Daqui para a frente, toda mudança na aula especial é feita no modelo, e depois o gerador é rodado de novo.
 - **Lição (18/11/2026):** ao mudar um arquivo carregado direto no `index.html` (como `dados/catalogo.js` ou `dados/explicacoes-prof.js`), trocar também o `?v=` dele. Se não trocar, o navegador dos alunos continua com a versão antiga guardada (foi o que escondeu a aula especial do 5º ano).
+- **Conferência (27/12/2026):** `dados/explicacoes-prof.js` é editado à mão. Mudou uma Pergunta rápida (V ou F), mude a explicação lá também e rode `node ferramentas/auditoria/explicacoes_prof.js` (certo = 0 diferenças). E não chame de “definição” o que só vale para os desenhos da missão (retângulo, quadrado).
 
 ## 📄 Relatório do aluno (18/11/2026)
 - **Onde fica:** no painel, em 🏫 Turmas, toque no nome do aluno e escolha **📄 Relatório do aluno (PDF)**. O endereço é `#/painel/relatorio/<alunoId>`, e o código fica em `js/relatorio.js`.

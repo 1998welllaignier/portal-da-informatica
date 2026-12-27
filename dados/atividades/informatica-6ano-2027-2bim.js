@@ -431,9 +431,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-2bim", {
     ],
     vf: [
       { v: true, why: "O rastro da tartaruga vira desenho." },
-      { v: true, why: "É a definição de quadrado." },
+      { v: true, why: "Os 4 lados do quadrado têm o mesmo tamanho." },
       { v: false, corrigir: { trecho: "não ajuda a desenhar figuras", opcoes: ["não ajuda a desenhar figuras", "ajuda a desenhar figuras", "só serve para fazer contas"], certo: "ajuda a desenhar figuras" }, why: "O quadrado é “ande e vire” repetido 4 vezes." },
-      { v: true, why: "É a definição de retângulo." },
+      { v: true, why: "Nos desenhos desta missão, o retângulo tem 2 lados compridos e 2 curtos." },
       { v: true, why: "Logo foi criada para crianças aprenderem a programar." }
     ]
   },

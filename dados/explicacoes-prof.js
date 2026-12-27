@@ -586,7 +586,7 @@
       "V: É a perceptiva.",
       "F: o certo é “estraga a bateria”. O calor estraga a bateria.",
       "V: Funciona? Dá para consertar?",
-      "F: o certo é “é comprar pensando no que precisa e no planeta”. Pensar antes de comprar."],
+      "F: o certo é “é comprar pensando no que é necessário e no planeta”. Pensar antes de comprar."],
     m6: ["V: Pilha é eletrônico.",
       "F: o certo é “vai para o ponto de coleta”. Pilha contamina.",
       "V: É a função dele.",
@@ -742,7 +742,7 @@
       "V: É a definição.",
       "F: o certo é “não posso usar fotos de colegas sem autorização”. Direito de imagem.",
       "V: Decompor ajuda.",
-      "F: o certo é “precisam de crédito ou autorização”. Direito autoral."],
+      "F: o certo é “Imagem da internet precisa de crédito ou autorização”. Direito autoral."],
     m6: ["F: o certo é “atrapalha o público”. Pouco texto e letra grande.",
       "V: Os critérios.",
       "V: Algo bom + sugestão.",
@@ -816,9 +816,9 @@
       "V: É um dos erros mais comuns.",
       "F: o certo é “também erram”. Até os melhores erram; por isso existe a depuração."],
     m8: ["V: O rastro da tartaruga vira desenho.",
-      "V: É a definição de quadrado.",
+      "V: Os 4 lados do quadrado têm o mesmo tamanho.",
       "F: o certo é “ajuda a desenhar figuras”. O quadrado é “ande e vire” repetido 4 vezes.",
-      "V: É a definição de retângulo.",
+      "V: Nos desenhos desta missão, o retângulo tem 2 lados compridos e 2 curtos.",
       "V: Logo foi criada para crianças aprenderem a programar."]
   } };
   E["informatica-6ano-2027-1bim-trilha"] = { vf: {
