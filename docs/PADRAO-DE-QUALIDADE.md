@@ -109,6 +109,12 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 - **Vale para todo quadro de aviso** (26/12/2026, cobrado pelo professor no 🔔): 🔔 Avisos de hoje, ⏰ lembretes da família, ❔ aulas sem registro, fim da aula, tarefa para trás e sessão caída usam o mesmo fundo borrado e a faixa laranja (fim do `css/portal.css`). Quadro de aviso novo entra nessa lista. Janela de trabalho (Iniciar, ficha do aluno, Ao vivo) não é aviso.
 - Já vem pronto: `P.avisoLido` / `P.avisoLidoAluno` (js/portal.js) e `dialog.aviso-lido` (css/portal.css). Não criar outro desenho de aviso. Quando avisar, uma vez só e sem trava: ver a regra 📣 no AGENTS.md.
 
+## ✨ Os cinco efeitos escolhidos pelo professor (27/12/2026; `js/efeitos.js`, amostra em `ferramentas/visual-novo/amostra-efeitos.html`)
+- **👆 Segurar para confirmar:** o que não pode acontecer sem querer (finalizar a aula, encerrar a prova, começar o ano). Botão com a classe `seg-bt`, o atributo `data-segure="pergunta"` e o conteúdo de `P.segurar.html(texto)`; ouvir o evento `segurou`. Não pôr outra pergunta depois. Nos testes: `T.segurar(botão)`.
+- **⬜ Molde:** tela que espera dados usa `P.molde("lista" | "tabela" | "cartoes")` no lugar de “Carregando…”.
+- **💾 Progresso:** ação demorada usa `P.progresso(botão)` com o andamento de verdade (nunca uma barra de mentira).
+- **🎛️ Chave e 🏅 medalha:** só se mexem quando algo muda, e param. Nada fica animando sozinho em missão ou prova.
+
 ## 🚦 REGRA: todo botão mostra se a função está LIGADA ou DESLIGADA (02/12/2026, pedido do professor)
 - Pode haver mais de um botão, em lugares diferentes, para a mesma função. **Desde que todos mostrem, claramente e do mesmo jeito, se ela está ligada ou desligada.** Nunca um lugar diz "ligado" e outro diz "desligado".
 - O estado vem de **um só registro** (fonte única da verdade). Todos os botões leem esse registro.
