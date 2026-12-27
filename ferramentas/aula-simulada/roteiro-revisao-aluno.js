@@ -1,7 +1,7 @@
 /* 🧪 Roteiro (27/12/2026): achados da REVISÃO COMPLETA na tela do aluno. "Nada volta ao estilo anterior sem a gente perceber."
-   PARTE=menu|resto|placar (sem nada: todas). Menu da missão acompanha a rolagem em 641 e 768 · missão de hoje no cartão grande · "Sem tema" sem gorro ·
+   PARTE=menu|resto|placar|conteudo (sem nada: todas). Menu da missão acompanha a rolagem em 641 e 768 · missão de hoje no cartão grande · "Sem tema" sem gorro ·
    letra nova na espera e no Servidor · jogos sem código no horário certo · celular: barra numa linha, faixa do tema curta. */
-const { chromium } = require("playwright"); const T = require("./turma.js"); const PARTE = process.env.PARTE || "menu,resto,placar";
+const { chromium } = require("playwright"); const T = require("./turma.js"); const PARTE = process.env.PARTE || "menu,resto,placar,conteudo";
 (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" }), C = {}, R = {}, AP = "informatica-9ano-4bim", d = T.hoje(); let erros = []; T.desvio.lembrar = true;
   const G = { modoAula: true, salaEspera: true, lobbyVivo: true }, H = x => Object.assign({ dia: d, iniciadaDia: d, iniciadaEm: Date.now() - 6e5, espera: false, largadaEm: Date.now() - 3e5, aid: AP, mid: "m3", titulo: "Missão 3", travar: true, fixo: true }, x);
   if (PARTE.includes("menu")) { await T.semear({ "config/geral": { modoAula: false, salaEspera: false }, "config/hoje_9A": null, "config/tema": { modo: "nenhum" } });
@@ -31,5 +31,11 @@ const { chromium } = require("playwright"); const T = require("./turma.js"); con
     await p.evaluate(() => { const x = document.querySelector(".cx-bl-ok"); x && x.click(); }); await p.waitForTimeout(500); C.placarApareceu = await p.locator(".plb-bola").count() === 1; await p.screenshot({ path: "/tmp/rv-placar-cel.png" });
     R.titulo = await p.evaluate(() => Math.round(document.querySelector(".pag-cab h1").getBoundingClientRect().top + scrollY)); C.tarefaNaoDesce = R.titulo < 260;
     C.caixaToca = await p.locator(".trilho .tr-cab").click({ timeout: 2500 }).then(() => true).catch(() => false); erros = erros.concat(pr.erros, p.erros); }
+  if (PARTE.includes("conteudo")) { await T.semear({ "config/geral": { modoAula: false, salaEspera: false }, "config/hoje_9A": null, "config/tema": { modo: "nenhum" } });   // ⭐ Bônus e 👾 Chefão mostravam "undefined"; menu de 2027 (mais etapas) em 641; folha impressa sem a 🧰
+    const p = await T.professor(b, "#/painel", { width: 1366, height: 641 });
+    for (const [ap, m, pg, k] of [["informatica-6ano-4bim", "m2", "bonus", "bonus"], ["informatica-6ano-2027-1bim", "rv", "chefao", "chefao"], ["informatica-6ano-2027-1bim", "m1", "basico", "menu27"]]) { await p.goto(T.BASE + "/#/testar/" + ap + "/" + m); await p.waitForTimeout(2500); await T.fecharJanelas(p);
+      await p.evaluate(([a, m, pg]) => { const P = PORTAL, { pages } = P.montarMissao(a, m), g = P.getProg(a); pages.forEach(x => { if (x.tipo === "leitura") g.visitas[m + "/" + x.id] = Date.now(); if (x.id !== pg) (x.atividades || []).forEach(y => { g.atv[y.id] = { status: "certo", quando: Date.now() }; }); }); P.setProg(a, g); location.hash = `#/missao/${a}/${m}/${pg}`; }, [ap, m, pg]); await p.waitForTimeout(1500);
+      const x = await p.evaluate(() => { dispatchEvent(new Event("resize")); return { t: (document.querySelector(".nivel-info") || {}).innerText || "", u: /undefined/.test(document.querySelector(".mis-pag").innerText), solta: document.querySelector(".mis-nav").classList.contains("solta") }; }); R[k] = x; C[k] = !x.u && !x.solta && (k === "menu27" || x.t.length > 30); }
+    await p.goto(T.BASE + "/#/missao/informatica-6ano-2027-1bim/m1/relatorio"); await p.waitForTimeout(1500); await p.emulateMedia({ media: "print" }); C.folhaSemCaixa = await p.evaluate(() => ![...document.querySelectorAll(".trilho, .cx-balao, .mus-ui")].some(e => e.checkVisibility())); erros = erros.concat(p.erros); }
   console.log(JSON.stringify(R, null, 1)); console.log("CONFERE", C); console.log("erros", erros); await b.close(); if (Object.values(C).some(x => !x) || erros.length) process.exit(1);
 })().catch(e => { console.error(e); process.exit(1); });
