@@ -1,0 +1,31 @@
+Planejar em equipe: parem as máquinas!
+
+Notícia urgente: aluno novo some na escola! Ele procurava a biblioteca e foi parar no armário das vassouras. A Duda e o Caio, do jornal da escola, prometeram: a próxima edição vai trazer um guia!
+
+Todo mundo saiu fazendo. O Caio desenhou a capa. A Marina desenhou a capa. O Beto… também desenhou a capa! A máquina de imprimir cuspiu um jornal com três capas e nenhum guia. Parem as máquinas!
+
+A Duda juntou a equipe: a gente tem um projeto, um trabalho com objetivo, etapas e prazo para terminar. Mas todo projeto bem feito começa com um plano. Planejar é decidir antes: o que fazer, quem faz e até quando.
+
+Na parede da redação, a sala onde se faz o jornal, ela pregou uma página com cinco espaços vazios. A máquina só volta a ligar com a página cheia! Espaço um: o problema. O que queremos resolver? Aluno novo se perde na escola.
+
+Espaço dois: a ideia. Como vamos resolver? Com o Guia de Rotas da Escola, um grafo: pontos ligados por linhas. Cada ponto é um lugar da escola. Cada linha é um caminho, com os minutos que ele leva. E dá para achar o mais curto.
+
+Espaço três: os dados. De que informações precisamos? Os lugares e o tempo entre eles. O Caio chutou: do portão até a biblioteca, uns mil minutos! Calma, repórter não chuta: vai lá e mede!
+
+Espaço quatro: as tarefas. Quem faz o quê? Cada pessoa ganha um papel. Não, Caio, não é papel de jornal! Papel, aqui, é a função de cada um na equipe. E todos são importantes.
+
+A Duda é a organizadora: cuida do tempo e lembra a equipe das tarefas. O Beto é o pesquisador: junta os dados, com o cronômetro na mão. A Marina é a construtora: monta o grafo. E o Caio é o testador: confere se os caminhos estão certos.
+
+Só que o Caio também queria o cronômetro! Puxa daqui, puxa dali… A equipe parou, conversou e decidiu junto: nesta edição, o Beto pesquisa. Na próxima, eles revezam.
+
+Espaço cinco: o prazo. Até quando? Prazo é o tempo limite para terminar uma tarefa. E a lista das tarefas, com o prazo de cada uma, é o cronograma. Segunda, medir. Quarta, montar. Quinta, testar. Sexta, imprimir!
+
+Página cheia! Mas, na quarta, o telefone tocou: a Marina pegou uma gripe. O Caio gelou: acabou o jornal! A Duda apontou para o plano: a gente sabe o que falta! A equipe dividiu de novo a tarefa dela, e cada um montou um pedaço.
+
+Uma equipe também é um grafo! Cada pessoa é um ponto, e o trabalho só funciona com as ligações entre elas. Por isso, os combinados: ouvir todos e decidir juntos. Dividir o trabalho com justiça. E ajudar quem travou.
+
+Sexta-feira, a máquina ligou: uma capa só, e o guia dentro! O aluno novo seguiu as linhas e achou a biblioteca. Nova manchete: aluno sumido é encontrado… lendo! Missão cumprida!
+
+Onde eu uso isso? No trabalho em grupo da escola: cada um faz uma parte. Na festa junina: uma equipe cuida da comida, outra da decoração, outra das brincadeiras. E as empresas de jogos planejam cada jogo com equipes de programadores, artistas e testadores.
+
+Agora é com vocês: abram a Missão 5 no portal e montem o plano da equipe!
