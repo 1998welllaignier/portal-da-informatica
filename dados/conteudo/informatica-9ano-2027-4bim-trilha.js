@@ -538,7 +538,7 @@ PORTAL.registrarConteudo("informatica-9ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "Mostrar as fontes é bom: é respeitar quem criou. No slide, use letra grande: letra pequena a turma não lê de longe. <strong>Feedback:</strong> algo bom + uma sugestão."
+     "h": "<strong>No fim</strong>, mostre as fontes: é respeitar quem criou. No slide, use letra grande: letra pequena a turma não lê de longe. <strong>Feedback:</strong> algo bom + uma sugestão."
     }
    ],
    "termos": [

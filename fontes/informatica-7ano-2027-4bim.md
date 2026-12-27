@@ -196,7 +196,7 @@ O **produto digital** (vídeo ou **podcast**) começa pelo **roteiro**: o que ap
 5. **Exportar**: salvar o vídeo pronto num arquivo, por exemplo **.mp4** (vídeo) ou **.mp3** (áudio).
 **Salve com nome bom:** “2027-7A-equipe-verde-reciclagem.mp4” se acha; “video final final2” se perde.
 ### 📖 O que significa?
-- **Editor**: programa que junta, corta e arruma vídeos ou áudios.
+- **Editor**: programa que junta, corta e arruma vídeos ou áudios (na equipe, editor também é quem monta o vídeo).
 - **Importar**: trazer um arquivo para dentro do programa.
 - **Linha do tempo**: a faixa do editor onde os trechos ficam em ordem.
 - **Cortar**: tirar um pedaço que sobra.
@@ -236,7 +236,7 @@ Grave com o celular **deitado**, **luz** de frente, lugar **silencioso** e cada 
 **Publicar com segurança:**
 | Pergunta | Se a resposta for “não”… |
 | Todos que aparecem **autorizaram** (e os responsáveis, se for menor)? | Não publique ou corte a pessoa |
-| Tem algum **dado pessoal** (endereço, telefone, uniforme com nome)? | Tire antes de publicar |
+| O vídeo está **sem dado pessoal** (endereço, telefone, uniforme com nome)? | Tire antes de publicar |
 | Tudo tem **crédito**? | Coloque os créditos |
 | O **lugar** de publicação é seguro (o portal da turma, a mostra da escola)? | Escolha outro lugar |
 
@@ -353,7 +353,7 @@ A foto é feita de **pixels**; cada um guarda a cor em **RGB** (0 a 255). **Reso
 **Objetivo:** conhecer o HTML, a linguagem das páginas da internet.
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
-Toda página da internet é escrita em **HTML**. O HTML usa **etiquetas** (as **tags**) entre os sinais **< >**. Quase toda tag abre e fecha: **<p>** abre e **</p>** fecha.
+Toda página da internet é escrita em **HTML**. O HTML usa **etiquetas** (as **tags**) entre os sinais **< >**. Quase toda tag abre e fecha: **<p>** abre e **</p>** fecha. A **<img>** é diferente: ela não tem fechamento.
 | Tag | Para que serve | Exemplo |
 | <h1> | Título grande | <h1>Cuide do planeta</h1> |
 | <p> | Parágrafo de texto | <p>Leve o celular velho ao ponto de coleta.</p> |
@@ -399,7 +399,7 @@ Em cada missão, faça assim:
 | 🔁 3. Errou? | Leia a explicação, volte ao 📚 Relembre e tente de novo |
 
 Terminou o Básico de todas as missões? Siga para o 🟡 **Desafio** e o 🔴 **Turbo**: eles misturam as missões, como na prova.
-**Dica de prova:** tudo o que cai está nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
+**Dica de prova:** tudo o que cai está no **💡 Para começar**, no **📖 O que significa?**, nos **Resumos da Aula** e nas **Perguntas rápidas** de cada missão. Você pode abrir a missão no portal para reler quando quiser.
 
 ## 📝 Atividade de recuperação
 **Objetivo:** mostrar o que você aprendeu nas missões que a sua turma estudou e recuperar a nota do bimestre.

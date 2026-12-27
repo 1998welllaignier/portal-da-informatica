@@ -206,6 +206,7 @@ A localização aparece na **foto**, no **tempo real** e no **check-in**. Tempo 
 | 📦 Falsa entrega | “Pague a taxa neste link” |
 
 **Regra de ouro:** saber o seu nome **não prova** que a pessoa é de confiança. Empresa séria **nunca pede** senha nem código.
+**Houve um vazamento?** Eu **troco a senha**. E você? **Troca** também!
 ### 📖 O que significa?
 - **Vazamento**: dados que escapam e caem nas mãos de criminosos.
 - **Golpe**: engano para tirar vantagem.
@@ -218,7 +219,7 @@ A localização aparece na **foto**, no **tempo real** e no **check-in**. Tempo 
 2. ( ) Se sabe o meu nome, é de confiança.
 3. ( ) Depois de um vazamento, troco a senha.
 ### 🧠 Resumo da Aula
-**Vazamento** ajuda o golpista a parecer confiável. **Falsa central** e **falsa entrega** são golpes. Empresa séria não pede senha nem código.
+**Vazamento** ajuda o golpista a parecer confiável. **Falsa central** e **falsa entrega** são golpes. Empresa séria não pede senha nem código. Depois de um vazamento, **troque a senha**.
 **Palavras-chave:** vazamento · golpe
 
 ## 🔁 Revisão para a prova

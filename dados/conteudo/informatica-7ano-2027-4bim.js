@@ -568,7 +568,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
     {
      "termo": "Editor",
      "rotulo": "<strong>Editor</strong>",
-     "def": "programa que junta, corta e arruma vídeos ou áudios."
+     "def": "programa que junta, corta e arruma vídeos ou áudios (na equipe, editor também é quem monta o vídeo)."
     },
     {
      "termo": "Importar",
@@ -680,7 +680,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
        "Não publique ou corte a pessoa"
       ],
       [
-       "Tem algum <strong>dado pessoal</strong> (endereço, telefone, uniforme com nome)?",
+       "O vídeo está <strong>sem dado pessoal</strong> (endereço, telefone, uniforme com nome)?",
        "Tire antes de publicar"
       ],
       [
@@ -1005,7 +1005,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
    "comecar": [
     {
      "t": "p",
-     "h": "Toda página da internet é escrita em <strong>HTML</strong>. O HTML usa <strong>etiquetas</strong> (as <strong>tags</strong>) entre os sinais <strong>&lt; &gt;</strong>. Quase toda tag abre e fecha: <strong>&lt;p&gt;</strong> abre e <strong>&lt;/p&gt;</strong> fecha."
+     "h": "Toda página da internet é escrita em <strong>HTML</strong>. O HTML usa <strong>etiquetas</strong> (as <strong>tags</strong>) entre os sinais <strong>&lt; &gt;</strong>. Quase toda tag abre e fecha: <strong>&lt;p&gt;</strong> abre e <strong>&lt;/p&gt;</strong> fecha. A <strong>&lt;img&gt;</strong> é diferente: ela não tem fechamento."
     },
     {
      "t": "tabela",
@@ -1142,7 +1142,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim", {
     },
     {
      "t": "p",
-     "h": "<strong>Dica de prova:</strong> tudo o que cai está nos <strong>Resumos da Aula</strong> e nas <strong>Perguntas rápidas</strong> de cada missão. Você pode abrir a missão no portal para reler quando quiser."
+     "h": "<strong>Dica de prova:</strong> tudo o que cai está no <strong>💡 Para começar</strong>, no <strong>📖 O que significa?</strong>, nos <strong>Resumos da Aula</strong> e nas <strong>Perguntas rápidas</strong> de cada missão. Você pode abrir a missão no portal para reler quando quiser."
     }
    ],
    "termos": [],

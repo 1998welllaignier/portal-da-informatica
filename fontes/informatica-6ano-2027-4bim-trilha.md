@@ -83,6 +83,7 @@ Caminho: aparelho → **roteador** → internet → **servidor**. Entre os conti
 O computador guarda tudo em **bits**: 0 ou 1.
 | Medida | Quanto é | Exemplo do que cabe |
 | 🔹 Byte (B) | 8 bits | Uma letra |
+| 📄 KB (quilobyte) | cerca de mil bytes | Um texto curto |
 | 🖼️ MB (megabyte) | cerca de mil KB | Uma foto |
 | 🎬 GB (gigabyte) | cerca de mil MB | Um filme |
 

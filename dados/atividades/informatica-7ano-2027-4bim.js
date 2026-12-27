@@ -189,7 +189,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
         explicacao: "Importar → ordenar → cortar → texto e som → exportar." },
       { tipo: "escolha", titulo: "Nomes e arquivos",
         perguntas: [
-          { p: "Qual é o melhor nome de arquivo?", opcoes: ["2027-7A-equipe-verde.mp4", "video final final2.mp4", "video-novo-da-turma.mp4"], certo: 0, why: "Diz o ano, a turma, a equipe e o assunto." },
+          { p: "Qual é o melhor nome de arquivo?", opcoes: ["2027-7A-equipe-verde.mp4", "video final final2.mp4", "video-novo-da-turma.mp4"], certo: 0, why: "Diz o ano, a turma e a equipe." },
           { p: "Um vídeo pronto costuma ser salvo em:", opcoes: [".mp4", ".mp3", ".txt"], certo: 0, why: "4 de vídeo; o .mp3 é de áudio." },
           { p: "Um podcast pronto costuma ser salvo em:", opcoes: [".mp3", ".mp4", ".zip"], certo: 0, why: "Podcast é só som: .mp3." }],
         explicacao: "Nome claro; vídeo em .mp4; áudio em .mp3." }
@@ -223,7 +223,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
     pratica: [
       { tipo: "classificar", modo: "tabela", titulo: "Mão na massa: pode publicar?",
         robo: BIT("🔎 As perguntas", [["Todos autorizaram? Não tem dado pessoal? Tudo tem crédito?", "3 perguntas"], ["Se alguma resposta for “não”, ainda não publica.", "um não → não publica", true]]),
-        enunciado: "<p>Use a tabela <strong>Pergunta · Se a resposta for “não”…</strong>.</p>",
+        enunciado: "<p>Use a tabela <strong>Publicar com segurança</strong>.</p>",
         colunaItem: "Situação", colunaResp: "Pode publicar?",
         categorias: [{ id: "S", rot: "✅ Pode" }, { id: "N", rot: "❌ Ainda não" }],
         itens: [{ t: "Todos autorizaram, tudo com crédito, no portal da turma", c: "S" }, { t: "Aparece o uniforme com o nome de um aluno", c: "N" }, { t: "A música não tem crédito", c: "N" }, { t: "Um colega aparece e não autorizou", c: "N" }],
@@ -334,7 +334,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
       { tipo: "escolha", titulo: "Resolução e som",
         perguntas: [
           { p: "Uma foto de 4000 × 3000 pixels tem:", opcoes: ["12 milhões de pixels", "7 mil pixels", "12 mil pixels"], certo: 0, why: "4000 × 3000 = 12.000.000." },
-          { p: "Mais pixels deixam a foto:", opcoes: ["Com mais detalhes", "Com menos cores", "Com menos detalhes"], certo: 0, why: "Mais quadradinhos, mais coisa para guardar." },
+          { p: "Mais pixels deixam a foto:", opcoes: ["Com mais detalhes", "Com menos cores", "Com menos detalhes"], certo: 0, why: "Mais quadradinhos mostram melhor cada parte da foto." },
           { p: "Num arquivo de música comum, o som é medido:", opcoes: ["44.100 vezes por segundo", "Uma vez por minuto", "10 vezes por segundo"], certo: 0, why: "São 44.100 amostras em cada segundo." }],
         explicacao: "4000 × 3000 = 12 megapixels; mais pixels, mais detalhes; música comum: 44.100 amostras por segundo." },
       { tipo: "classificar", titulo: "Foto ou som?",
@@ -396,7 +396,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
           { de: "Linha 3", t: "&lt;img src=\"pilhas.png\" alt=\"Pilhas na caixa de coleta\"&gt;", c: "C" },
           { de: "Linha 4", t: "&lt;a&gt;Saiba mais&lt;/h1&gt;", c: "E", why: "Abre com &lt;a&gt; e fecha com &lt;/a&gt;." }],
         okMsg: "Bugs encontrados! 🌐",
-        explicacao: "Toda tag que abre precisa fechar com a mesma tag." }
+        explicacao: "Quase toda tag que abre precisa fechar com a mesma tag. A &lt;img&gt; é diferente: ela não tem fechamento." }
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do HTML",
@@ -445,8 +445,8 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do bimestre",
         enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", dicas: ["Releia os 🧠 Resumos da Aula."],
-        palavras: ["RECICLAGEM", "LITIO", "ROTEIRO", "EXPORTAR", "RUBRICA", "PIXEL"],
-        pistas: ["Transformar o material usado em matéria-prima de novo", "Metal da bateria (sem acento)", "O plano do vídeo, cena por cena", "Salvar o trabalho pronto num arquivo", "Lista do que vai ser avaliado", "O menor ponto de cor de uma imagem"], tam: 11,
+        palavras: ["RECICLAGEM", "LITIO", "ROTEIRO", "EXPORTAR", "RUBRICA", "PLATEIA"],
+        pistas: ["Transformar o material usado em matéria-prima de novo", "Metal da bateria (sem acento)", "O plano do vídeo, cena por cena", "Salvar o trabalho pronto num arquivo", "Lista do que vai ser avaliado", "As pessoas que assistem à mostra"], tam: 11,
         explicacao: "As palavras principais do bimestre." }
     ]
   }
@@ -570,7 +570,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
     VIDA(
       ["No editor, tirar o “ãããh” e o silêncio do começo é…", ["Cortar", "Importar", "Exportar"], "É <b>cortar</b>."],
       ["Salvar o vídeo pronto num arquivo .mp4 é…", ["Exportar", "Importar", "Cortar"], "É <b>exportar</b>."],
-      ["Qual nome se acha depois?", ["2027-7A-equipe-verde.mp4", "video-final-final2.mp4", "novo-novo-video.mp4"], "Nome com ano, turma, equipe e tema."])
+      ["Qual nome se acha depois?", ["2027-7A-equipe-verde.mp4", "video-final-final2.mp4", "novo-novo-video.mp4"], "Diz o ano, a turma e a equipe."])
   ];
   mais("m4", "desafio",
     rota("✂️ Monte no editor", "Coloque os passos do editor <b>na ordem</b>.",
@@ -702,7 +702,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
   { const sinais = tira("m2", "turbo", 1); bonus("m2", tira("m2", "turbo", 0)); A.m2.desafio.push(sinais); }
   A.m2.turbo.push(T("🔢 Mineração urbana em números", "Numa reciclagem inventada, <strong>100 celulares</strong> rendem <strong>2 kg de cobre</strong> e <strong>3 gramas de ouro</strong>. <strong>Regra:</strong> veja quantas vezes cabem 100 celulares e <strong>multiplique</strong>.", ["Pergunta", "Resposta"], [["500 celulares: quantos kg de cobre?", null, "10"], ["500 celulares: quantos gramas de ouro?", null, "15"], ["Para juntar 30 gramas de ouro, quantos celulares?", null, "1000"]], "500 é 5 vezes 100.", "5 × 2 = 10 · 5 × 3 = 15 · 30 ÷ 3 = 10, e 10 × 100 = 1000. A gaveta de casa parece pouco; a de uma cidade é uma mina."),
   C("De onde veio?", "O mesmo cobre pode sair da mina ou do lixo. Separe o que acontece em cada caminho.", [["N", "Mina na terra", "⛏️", "tirar da natureza"], ["U", "Mineração urbana", "♻️", "tirar do lixo eletrônico"]], [["Abre um buraco grande no chão", "🕳️", "N"], ["Usa aparelhos que já foram feitos", "📱", "U"], ["Gasta menos natureza", "🌱", "U"], ["Tira o minério da região de Carajás", "🚂", "N"], ["Começa num ponto de coleta", "📦", "U"]], "Os dois dão metal. A mineração urbana aproveita o que já foi tirado."),
-  M("Qual é o destino certo? (com a Missão 1 🔁)", "🔧 A oficina da escola", [["D", "🎁 Doar ou consertar"], ["C", "♻️ Ponto de coleta"], ["A", "⚠️ Parar de usar já"]], "Decida o que fazer com cada aparelho.", [["Celular com a tampa levantada pela bateria", "A", "Bateria estufada: perigo. Leve à coleta ou assistência."], ["Placa queimada, sem conserto", "C", "Os metais dela voltam a ser usados."], ["Tablet que funciona, mas ninguém usa", "D", "Outra pessoa aproveita."], ["Notebook que cheira a queimado e esquenta muito", "A", "Pare de usar e peça ajuda a um adulto."], ["Teclado com uma tecla solta", "D", "Conserto simples."]], "Perigo primeiro, depois conserto ou doação, e a coleta para o que não tem jeito."));
+  M("O que fazer primeiro? (com a Missão 1 🔁)", "🔧 A oficina da escola", [["D", "🎁 Doar ou consertar"], ["C", "♻️ Ponto de coleta"], ["A", "⚠️ Parar de usar já"]], "Decida o que fazer <strong>primeiro</strong> com cada aparelho.", [["Celular com a tampa levantada pela bateria", "A", "Bateria estufada: perigo. Leve à coleta ou assistência."], ["Placa queimada, sem conserto", "C", "Os metais dela voltam a ser usados."], ["Tablet que funciona, mas ninguém usa", "D", "Outra pessoa aproveita."], ["Notebook que cheira a queimado e esquenta muito", "A", "Pare de usar e peça ajuda a um adulto."], ["Teclado com uma tecla solta", "D", "Conserto simples."]], "Perigo primeiro, depois conserto ou doação, e a coleta para o que não tem jeito."));
 
   /* M3 · roteiro */
   tira("m3", "turbo", 1); bonus("m3", ME("memória do roteiro", [["Roteiro", "O plano do vídeo, cena por cena"], ["Storyboard", "O roteiro em desenhos"], ["Podcast", "Programa só de áudio"], ["Narrador", "Quem fala o texto"], ["Cena", "Uma parte do vídeo"], ["Crédito", "Dizer de quem é a música ou a imagem"]], "Com o plano pronto, gravar fica muito mais fácil."));   // a soma dos tempos aparecia duas vezes
@@ -717,9 +717,9 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
   M("Que botão do editor?", "✂️ Editor de vídeo", [["I", "📥 Importar"], ["C", "✂️ Cortar"], ["L", "💬 Legenda"], ["E", "💾 Exportar"]], "A equipe diz o que quer fazer. Que passo é?", [["“Os vídeos estão no celular e precisam ir para o programa.”", "I", "Trazer os arquivos."], ["“Tira esse ãããh do começo.”", "C", "Sobrou, corta."], ["“Quem não ouve precisa entender a fala.”", "L", "A legenda escreve o que é dito."], ["“Acabou! Salva em .mp4.”", "E", "Vira um arquivo pronto."]], "Importar no começo, exportar no fim. No meio, você arruma."));
   A.m4.turbo.push({ id: "m4-sim-nomes", tipo: "sim_pc", titulo: "💾 Simulador: arrume os arquivos do vídeo", enunciado: "<p>A equipe Verde salvou tudo com nome ruim. No <strong>computador de mentira</strong>, dê um nome bom ao vídeo pronto e guarde na pasta certa. O <strong>Bit</strong> confere cada passo.</p>",
     abertas: ["exp"], inicioPasta: "Vídeos", pastas: { "Vídeos": [{ nome: "Projeto", tipo: "pasta" }, { nome: "video final final2", ext: "mp4", kb: 84000 }, { nome: "tomada-escura", ext: "mp4", kb: 32000 }, { nome: "musica-livre", ext: "mp3", kb: 3100 }] },
-    passos: [{ faca: "Clique com o <b>botão direito</b> em <b>video final final2</b>, escolha <b>Renomear</b> e escreva <b>2027-7A-equipe-verde</b>. Aperte <b>Enter</b>.", ok: "/^renomear:arq:.*>2027-7a-equipe-verde(\\.mp4)?$/", onde: "arq:video final final2", demo: [["renomear", "arq:video final final2", "2027-7A-equipe-verde"]], dica: "Escreva sem espaços, com os tracinhos." },
+    passos: [{ faca: "Clique com o <b>botão direito</b> em <b>video final final2</b>, escolha <b>Renomear</b> e escreva <b>2027-7A-equipe-verde</b>. Aperte <b>Enter</b>.", ok: "/^renomear:arq:.*>2027-7a-equipe-verde(\\.mp4)?$/", onde: "arq:video final final2", demo: [["renomear", "arq:video final final2", "2027-7A-equipe-verde"]], dica: "Escreva sem espaços, com os tracinhos. O .mp4 o computador mantém sozinho." },
       { faca: "<b>Arraste</b> o vídeo com o nome novo para a pasta <b>Projeto</b>.", ok: "mover:arq:2027-7A-equipe-verde*>Projeto", onde: "arq:2027-7A-equipe-verde" },
-      { faca: "Arraste também a <b>musica-livre</b>: ela faz parte do projeto.", ok: "mover:arq:musica-livre*>Projeto", onde: "arq:musica-livre" },
+      { faca: "Arraste também a <b>musica-livre</b>: ela faz parte do projeto.", ok: ["mover:arq:musica-livre*>Projeto", { estado: "pastaTem", pasta: "Projeto", item: "musica-livre" }], onde: "arq:musica-livre" },
       { faca: "A <b>tomada-escura</b> não vai ser usada. Clique nela com o <b>botão direito</b> e escolha <b>Excluir</b>.", ok: "excluir:arq:tomada-escura*", onde: "arq:tomada-escura" }],
     fimMsg: "Nome bom, pasta certa e só o que presta: ninguém mais perde este vídeo!", explicacao: "Nome com ano, turma e equipe; vídeo e música na mesma pasta; tomada ruim fora." },
   T("🔢 A linha do tempo", "Tomadas escolhidas: <strong>cena 1 com 14 s · cena 2 com 23 s · cena 3 com 22 s · cena 4 com 10 s</strong>. A equipe corta <strong>4 s</strong> da cena 1 e <strong>3 s</strong> da cena 2.", ["Pergunta", "Segundos"], [["Cena 1, depois do corte", null, "10"], ["Cena 2, depois do corte", null, "20"], ["O vídeo inteiro, depois dos cortes", null, "62"], ["Quanto falta cortar para ficar em 60 s?", null, "2"]], "Corte primeiro e some depois.", "14 − 4 = 10 · 23 − 3 = 20 · 10 + 20 + 22 + 10 = 62 · 62 − 60 = 2."),
@@ -737,7 +737,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
     M("Feedback que ajuda?", "💬 Depois do vídeo", [["B", "🌟 Ajuda"], ["R", "🌫️ Não ajuda"]], "Bom feedback tem <strong>algo bom</strong> e uma <strong>sugestão</strong>.", [["“Gostei da abertura! Sugiro falar mais devagar no fim.”", "B", "Tem as duas partes."], ["“Legal.”", "R", "Não diz o que ficou bom."], ["“Muito ruim, parece feito com sono.”", "R", "Machuca e não ajuda."], ["“Os desenhos explicam bem. Faltou o crédito da música.”", "B", "Elogia e mostra o que falta."], ["“O meu ficou melhor.”", "R", "Fala de si, e não do trabalho."]], "Elogio com motivo e uma ideia para melhorar: assim a equipe cresce.")); }
   A.m6.turbo.push(T("🔢 Some a rubrica", "Cada critério vale de 0 a 2 pontos: <strong>2 = cumpriu · 1 = em parte · 0 = não cumpriu</strong>. <strong>Some</strong>.", ["Equipe", "Total"], [["Amarela: mensagem 2, qualidade 1, tempo 0, créditos 0, segurança 2", null, "5"], ["Roxa: mensagem 2, qualidade 2, tempo 2, créditos 1, segurança 2", null, "9"], ["Quantos pontos faltaram para a Amarela chegar a 10?", null, "5"], ["Que critério a Roxa pode melhorar?", ["mensagem", "tempo", "créditos"], "créditos"]], "São 5 critérios: o máximo é 10.", "2 + 1 + 0 + 0 + 2 = 5 · 2 + 2 + 2 + 1 + 2 = 9 · 10 − 5 = 5. A rubrica mostra onde melhorar."),
   T("✏️ Transforme em feedback bom", "Escolha a versão com algo bom <strong>e</strong> uma sugestão.", ["O que o colega disse", "Versão que ajuda"], [["“Não ouvi nada.”", ["“O tema é ótimo! Sugiro gravar mais perto.”", "“O tema é ótimo! Parabéns a todos.”"], "“O tema é ótimo! Sugiro gravar mais perto.”"], ["“Que vídeo comprido!”", ["“Precisa cortar. Muito comprido mesmo.”", "“O final emociona. Cortem 20 s do meio.”"], "“O final emociona. Cortem 20 s do meio.”"]], "Procure as duas partes na mesma frase.", "Só elogio não mostra o caminho; só crítica desanima. Os dois juntos ajudam."),
-  S("Preparar a apresentação (com as Missões 3, 4 e 5 🔁)", "Amanhã é a mostra. O que a equipe confere hoje?", [["Se o arquivo .mp4 abre no computador", true], ["Quem vai dizer o título e o tema", true], ["Se a ficha técnica tem todos os créditos", true], ["Se dá para ler o roteiro inteiro em voz alta", "São 2 minutos: título, vídeo e uma coisa que aprenderam."], ["Se o vídeo da outra equipe tem erros para rir", "Plateia respeitosa ajuda, não ri."]], "Arquivo, fala e ficha.", "Quem confere antes apresenta com calma."));
+  S("Preparar a apresentação (com as Missões 3, 4 e 5 🔁)", "Amanhã é a mostra. O que a equipe confere hoje?", [["Se o arquivo .mp4 abre no computador", true], ["Quem vai dizer o título e o tema", true], ["Se a ficha técnica tem todos os créditos", true], ["Se sobra tempo para ler o roteiro inteiro para a plateia", "São 2 minutos: título, vídeo e uma coisa que aprenderam."], ["Se o vídeo da outra equipe tem erros para rir", "Plateia respeitosa ajuda, não ri."]], "Arquivo, fala e ficha.", "Quem confere antes apresenta com calma."));
 
   /* M7 · fotos e sons */
   { const mem = tira("m7", "turbo", 1), comp = tira("m7", "turbo", 0); bonus("m7", mem); A.m7.desafio.push(comp); }
@@ -747,13 +747,13 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
 
   /* M8 · HTML */
   bonus("m8", tira("m8", "turbo", 1)); A.m8.turbo = [];
-  A.m8.desafio.push(T("👀 O que o navegador mostra?", "Leia o código e escolha o que aparece na tela.", ["Código", "Na tela"], [["&lt;h1&gt;Pilhas&lt;/h1&gt;", ["Pilhas, em letra grande", "&lt;h1&gt;Pilhas&lt;/h1&gt;", "uma foto de pilhas"], "Pilhas, em letra grande"], ["&lt;p&gt;Leve à coleta.&lt;/p&gt;", ["Leve à coleta., em texto comum", "um link azul", "nada"], "Leve à coleta., em texto comum"], ["&lt;a href=\"mapa.html\"&gt;Ver o mapa&lt;/a&gt;", ["mapa.html", "Ver o mapa, para clicar", "a foto do mapa"], "Ver o mapa, para clicar"]], "As tags não aparecem: elas só mandam.", "O navegador lê as tags e mostra só o resultado. No link, aparece o texto que está entre as tags."));
+  A.m8.desafio.push(T("👀 O que o navegador mostra?", "Leia o código e escolha o que aparece na tela.", ["Código", "Na tela"], [["&lt;h1&gt;Pilhas&lt;/h1&gt;", ["Pilhas, em letra grande", "&lt;h1&gt;Pilhas&lt;/h1&gt;", "uma foto de pilhas"], "Pilhas, em letra grande"], ["&lt;p&gt;Leve à coleta&lt;/p&gt;", ["Leve à coleta, em texto comum", "um link azul", "nada"], "Leve à coleta, em texto comum"], ["&lt;a href=\"mapa.html\"&gt;Ver o mapa&lt;/a&gt;", ["mapa.html", "Ver o mapa, para clicar", "a foto do mapa"], "Ver o mapa, para clicar"]], "As tags não aparecem: elas só mandam.", "O navegador lê as tags e mostra só o resultado. No link, aparece o texto que está entre as tags."));
   A.m8.turbo.push({ id: "m8-sim-html", tipo: "sim_pc", titulo: "🌐 Simulador: escreva a sua primeira página", enunciado: "<p>No <strong>Bloco de Notas</strong> do computador de mentira, escreva uma página de duas linhas e salve. O <strong>Bit</strong> confere cada passo.</p>",
     abertas: ["notas"], passos: [{ faca: "Digite o título, com a tag que abre e a que fecha: <b>&lt;h1&gt;Planeta&lt;/h1&gt;</b>", ok: { estado: "notas", texto: "<h1>Planeta</h1>" }, dica: "O sinal &lt; fica junto da vírgula, e o &gt; junto do ponto: use com Shift. A barra / fecha a tag." },
       { faca: "Aperte <b>Enter</b> e escreva o parágrafo: <b>&lt;p&gt;Recicle.&lt;/p&gt;</b>", ok: { estado: "notas", texto: "<h1>Planeta</h1>\n<p>Recicle.</p>" }, dica: "São duas linhas: o título em cima e o parágrafo embaixo." },
       { faca: "Salve com <b>Ctrl + S</b>. O nome é <b>pagina.html</b>: a extensão <b>.html</b> avisa que é uma página.", ok: { estado: "salvo", nome: "pagina.html" } }],
     fimMsg: "Você escreveu HTML de verdade! Num computador, é só abrir o arquivo com o navegador.", explicacao: "&lt;h1&gt; faz o título, &lt;p&gt; faz o parágrafo, e a barra fecha cada tag. O arquivo termina em .html." },
-  O("Monte a página da equipe", "A página tem título, texto, imagem com descrição e link. Coloque as linhas em ordem.", ["&lt;h1&gt;Equipe Verde&lt;/h1&gt;", "&lt;p&gt;Assista ao nosso vídeo sobre pilhas.&lt;/p&gt;", "&lt;img src=\"pilhas.png\" alt=\"Caixa de coleta de pilhas\"&gt;", "&lt;a href=\"ficha.html\"&gt;Ver a ficha técnica&lt;/a&gt;"], "Título em cima, link embaixo.", "Título → parágrafo → imagem com alt → link."),
+  O("Monte a linha do link", "Estas peças formam <strong>uma linha</strong> de HTML. Coloque em ordem.", ["&lt;a", "href=\"ficha.html\"&gt;", "Ver a ficha técnica", "&lt;/a&gt;"], "Primeiro a tag abre; por último, ela fecha.", "&lt;a href=\"ficha.html\"&gt;Ver a ficha técnica&lt;/a&gt;: abre, diz para onde vai, mostra o texto e fecha."),
   S("A página pode ir ao ar? (com a Missão 5 🔁)", "Marque o que a página da equipe <strong>precisa</strong> ter.", [["Texto alternativo nas imagens", true], ["Crédito da música e das fotos", true], ["Todas as tags que abrem também fecham, quando precisam", true], ["O telefone de cada aluno, para contato", "É dado pessoal."], ["O nome completo de quem não autorizou", "Sem autorização, não aparece."]], "Junte o HTML de hoje com a segurança da Missão 5.", "Código certo, imagens com descrição, créditos e nada de dado pessoal."));
 
   /* Revisão */
@@ -771,6 +771,28 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
   A.m2.aplicar[0] = M("🛠️ Na vida real: a assistência técnica", "🔧 O celular está com defeito", [["B", "🔋 Bateria"], ["P", "🧩 Placa"], ["T", "📱 Tela"], ["C", "🧱 Corpo"]], "Em que parte está o problema?", [["A carga acaba em 20 minutos.", "B", "Ela guarda a energia."], ["O vidro trincou, e o toque falha.", "T", "A tela sente o toque."], ["Caiu na água e não liga mais: os circuitos molharam.", "P", "Os circuitos ficam na placa."], ["A tampa de plástico rachou, mas tudo funciona.", "C", "O corpo só protege."], ["Está inchado atrás e muito quente.", "B", "Bateria estufada: pare de usar!"]], "Saber as partes ajuda a explicar o defeito e a não jogar fora o que tem conserto.");
   A.m6.aplicar[0] = M("🛠️ Na vida real: você está na plateia", "🎪 Dia da mostra", [["S", "👏 Faço"], ["N", "🙅 Não faço"]], "Aconteceu durante a mostra. O que você faz?", [["O vídeo travou: esperar com calma, sem vaiar.", "S", "A equipe já está nervosa."], ["O colega errou uma palavra: imitar para a turma rir.", "N", "Machuca e atrapalha."], ["Não gostei do tema: conversar com o amigo do lado.", "N", "Silêncio é respeito, goste ou não."], ["Anotar uma coisa boa para dizer no fim.", "S", "Assim nasce um bom feedback."], ["Gravar a apresentação escondido e postar.", "N", "Só com autorização."]], "Respeito vale até quando algo dá errado.");
   A.m7.aplicar[0] = M("🛠️ Na vida real: qual foto escolher?", "📸 Fotos da feira", [["G", "🖼️ A de 12 megapixels"], ["P", "📱 A de 1 megapixel"]], "A mesma foto existe em dois tamanhos. Qual combina com cada uso?", [["Imprimir um cartaz bem grande", "G", "Precisa de muitos detalhes."], ["Mandar depressa, com a internet fraca", "P", "Arquivo menor chega antes."], ["Dar zoom para ler uma placa ao longe", "G", "Mais pixels, menos quadradinhos."], ["Usar de foto pequena no perfil", "P", "Ninguém vê a diferença num espaço pequeno."]], "Mais pixels nem sempre é melhor: depende do uso.");
+
+  /* achados dos leitores (27/12): tarefas repetidas e situações novas no Onde eu uso isso? */
+  const q7 = (m, i, p, opcoes, why) => { A[m].aplicar[1].perguntas[i] = { p, opcoes, certo: 0, why }; };
+  const I7 = l => l.map(([t, c, why]) => ({ de: "", t, c, why }));
+  A.m7.desafio[1].enunciado = "<p>Faça as contas.</p>";
+  A.m7.desafio[1].perguntas = [["São 44.100 amostras em 1 segundo. E em 2 segundos?", ["88.200", "44.102", "22.050"], "Dois segundos: 2 × 44.100 = <b>88.200</b>."], ["Cada pixel guarda 3 números. Quantos números em 5 pixels?", ["15", "8", "3"], "5 × 3 = <b>15</b>."], ["Uma foto de 2000 × 1000 pixels tem quantos megapixels?", ["2", "3", "2000"], "2000 × 1000 = 2 milhões: <b>2 megapixels</b>."]].map(([p, opcoes, why]) => ({ p, opcoes, certo: 0, why }));
+  A.m8.desafio[0].itens[2].why = "A img não precisa fechar.";
+  q7("m1", 0, "A tia do Davi tem 3 celulares quebrados na gaveta há 5 anos. O que você sugere?", ["Apagar os dados e levar à coleta", "Deixar lá: os metais se reciclam", "Pôr no lixo comum, um por semana"], "Na gaveta, os materiais ficam <b>parados</b>. Na coleta, voltam a ser usados.");
+  A.m3.aplicar[0].titulo = "🛠️ Na vida real: o podcast das sacolas"; A.m3.aplicar[0].enunciado = "<p>Outra equipe fez um <b>podcast</b>. Coloque as falas <b>na ordem</b>.</p>";
+  A.m3.aplicar[0].etapas = [["1️⃣", "“Quantas sacolas você jogou fora hoje?”"], ["2️⃣", "“A sacola suja os rios por muitos anos.”"], ["3️⃣", "“Leve uma sacola de pano ao mercado!”"], ["4️⃣", "“Este podcast foi feito pela equipe Azul.”"]].map(([ic, t]) => ({ ic, t }));
+  A.m3.aplicar[0].explicacao = "Abertura, problema, solução e fim: a mesma ordem serve para vídeo e podcast.";
+  q7("m3", 0, "A equipe quer ver como cada cena vai ficar antes de gravar. O que ela faz?", ["Um storyboard", "Um podcast", "A lista de créditos"], "O <b>storyboard</b> é o roteiro em desenhos.");
+  q7("m3", 1, "Ninguém da equipe quer aparecer na imagem. Que produto resolve?", ["Um podcast", "Um vídeo com o rosto de todos", "Um storyboard com nomes"], "O <b>podcast</b> é só áudio.");
+  q7("m4", 0, "O Caio tossiu no começo da gravação. No editor, ele deve…", ["Cortar", "Importar", "Exportar"], "<b>Cortar</b> tira o que sobra.");
+  q7("m4", 1, "O vídeo está montado, mas só abre dentro do editor. O que faltou?", ["Exportar em .mp4", "Importar outra cena", "Gravar com o celular em pé"], "<b>Exportar</b> salva o vídeo pronto num arquivo.");
+  q7("m4", 2, "Que nome a equipe Azul do 7º B dá ao podcast?", ["2027-7B-equipe-azul.mp3", "podcast-pronto-final.mp3", "audio-novo-da-equipe.mp3"], "Diz o <b>ano, a turma e a equipe</b>.");
+  A.m5.aplicar[0].itens = I7([["A avó da Nina aparece, e ninguém pediu a ela", "N", "A avó também precisa autorizar."], ["Na tela filmada aparece um número de telefone", "N", "Dado pessoal: tire antes."], ["Só aparecem desenhos da equipe, a música tem crédito, e o vídeo vai para o portal da turma", "S", "Nenhum problema nas quatro perguntas."], ["Uma foto da internet aparece sem o nome do autor", "N", "Falta o crédito."]]);
+  q7("m5", 2, "Outra escola quer usar o vídeo, que é CC BY. O que ela precisa fazer?", ["Dizer que é da equipe", "Pagar à equipe", "Trocar o título"], "<b>CC BY</b>: pode usar, dando o crédito.");
+  q7("m6", 0, "O vídeo da equipe Roxa é lindo, mas a música cobre a voz. O que você diz?", ["“Lindas imagens! Sugiro baixar a música.”", "“A música atrapalhou tudo, não entendi.”", "“Lindo demais, parabéns a toda a equipe!”"], "Algo bom <b>e</b> uma sugestão.");
+  q7("m7", 1, "A câmera da Nina tem 12 megapixels. O que isso quer dizer?", ["Cada foto tem 12 milhões de pixels", "Cabem 12 milhões de fotos nela", "A foto demora 12 segundos"], "<b>Megapixel</b>: um milhão de pixels.");
+  A.m8.aplicar[0].enunciado = "<p>A turma vai fazer uma página sobre a <b>feira</b>. Qual tag usar para cada coisa?</p>";
+  A.m8.aplicar[0].itens = I7([["“Feira de Ciências” em letras grandes", "H", "Título: h1."], ["“A feira é na sexta, na quadra.”", "P", "Parágrafo: p."], ["A foto da maquete do vulcão", "I", "Imagem: img."], ["“Ver o mapa da escola”, que abre outra página", "A", "Link: a."]]);
 
   /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
   const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };

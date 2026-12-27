@@ -265,6 +265,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-4bim-trilha", {
        "Uma letra"
       ],
       [
+       "📄 KB (quilobyte)",
+       "cerca de mil bytes",
+       "Um texto curto"
+      ],
+      [
        "🖼️ MB (megabyte)",
        "cerca de mil KB",
        "Uma foto"

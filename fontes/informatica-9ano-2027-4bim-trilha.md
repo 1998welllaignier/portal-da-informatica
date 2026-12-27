@@ -172,7 +172,7 @@ O plano tem **tema**, **público** e **tarefas**. Cada um faz uma parte.
 | 💬 Clareza | O 6º ano entende? |
 | 📚 Créditos | Tem as fontes? |
 
-Mostrar as fontes é bom: é respeitar quem criou. No slide, use letra grande: letra pequena a turma não lê de longe. **Feedback:** algo bom + uma sugestão.
+**No fim**, mostre as fontes: é respeitar quem criou. No slide, use letra grande: letra pequena a turma não lê de longe. **Feedback:** algo bom + uma sugestão.
 ### 📖 O que significa?
 - **Apresentar**: mostrar o trabalho.
 - **Feedback**: comentário que ajuda a melhorar.

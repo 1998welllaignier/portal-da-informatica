@@ -124,6 +124,8 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 - Toda tarefa tem **enunciado** (não só título), e memória, caça-palavras, tabela e completar têm **dica**.
 - O **Onde eu uso isso?** traz situações **novas**: não repete os itens da Mão na massa, do Básico nem do Desafio da mesma missão. No **completar**, nenhuma palavra pode caber em duas lacunas. Em tarefa de separar, cada item serve em **uma** caixa só (na dúvida, o enunciado diz a ordem ou “o problema principal”). (27/12/2026, achados dos leitores do 3º bim.)
 - **Simulador do computador (`sim_pc`) novo:** antes de publicar, rode a demonstração do Bit inteira (`PORTAL.tipos.sim_pc.demo`, com `PORTAL.__demoVel = .25`) no Windows 10 e no 11; `PORTAL.__demoFalhas` tem de ficar vazio. Passo de renomear pede `demo: [["renomear", "arq:nome antigo", "nome novo"]]`. (27/12/2026)
+- **Trocou alternativas? Confira o gabarito:** `node ferramentas/auditoria/gabarito_mudou.js <commit antigo> <bimestre>` mostra toda pergunta em que a certa mudou de texto, com a certa antiga ao lado. (27/12/2026: duas trocas erradas no 4º bim. foram pegas antes de publicar)
+- Na **Revisão**, o caça-palavras e o simulado (sem `de`) não usam palavra das extras M7 e M8.
 - Verificador: `node ferramentas/auditoria/qualidade_perguntas.js 2027-2bim` tem de dar **0 avisos**. Depois: `aluno_robo.js`, `verificar_modelo.js` e uma releitura por quem não escreveu.
 
 ## 🔎 REGRA: decidido fica decidido, em todo tamanho de tela (27/12/2026, pedido do professor: "não quero… fazer as coisas e a coisa não pegar e ficar voltando para o anterior")

@@ -60,7 +60,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Mostra", b: "Apresentação dos trabalhos" }, { a: "Plateia", b: "Quem assiste" }], explicacao: "Mostra e plateia." },
       E("Passo 2 · Na plateia", "Durante o vídeo do colega, eu:", ["Fico em silêncio", "Falo alto"], "Fico em silêncio.", "Assim todos escutam."),
-      E("Passo 3 · Feedback", "O melhor feedback é:", ["“Gostei! Mais som.”", "“Ficou muito ruim.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia.")],
+      E("Passo 3 · Feedback", "O melhor feedback é:", ["“Gostei! Sugiro aumentar o som.”", "“Ficou ruim. Não gostei do som.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Rio do vídeo do colega", opcoes: ["Rio do vídeo do colega", "Aplaudo o vídeo do colega", "Falo alto no vídeo do colega"], certo: "Aplaudo o vídeo do colega" } }]
   },
   m7: {
@@ -103,7 +103,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Descarte", [{ p: "A pilha gasta vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0, why: "De lá, vai para a reciclagem." }, { p: "Queimar fios:", opcoes: ["Solta fumaça ruim", "É seguro"], certo: 1, why: "Faz mal para respirar." }]), pega("m1"),
+    Q("m1", "Descarte", [{ p: "A pilha gasta vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0, why: "De lá, vai para a reciclagem." }, { p: "Queimar fios:", opcoes: ["É seguro", "Solta fumaça ruim"], certo: 1, why: "Faz mal para respirar." }]), pega("m1"),
     Q("m2", "Celular", [{ p: "A bateria usa:", opcoes: ["Lítio", "Vidro"], certo: 0, why: "O vidro fica na tela." }, { p: "Bateria estufada, eu:", opcoes: ["Furo com um lápis", "Levo à coleta"], certo: 1, why: "Furada, ela pode pegar fogo." }]), pega("m2"),
     Q("m3", "Roteiro", [{ p: "O plano do vídeo é o:", opcoes: ["Roteiro", "Editor"], certo: 0, why: "Cena por cena." }, { p: "Filmar o rosto do colega:", opcoes: ["Sem pedir", "Com autorização"], certo: 1, why: "A imagem é dele." }]), pega("m3"),
     Q("m4", "Gravar", [{ p: "Celular deitado:", opcoes: ["Ocupa a tela toda", "Fica escuro"], certo: 0, why: "A tela do computador é larga." }, { p: "Salvar o vídeo pronto é:", opcoes: ["Cortar", "Exportar"], certo: 1, why: "É o último passo." }]), pega("m4"),
@@ -200,6 +200,14 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
 /* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
 (function () {
   const A = PORTAL.atividades["informatica-7ano-2027-4bim-trilha"]; if (!A) return;
+  /* situações novas no Onde eu uso isso? (repetiam a Mão na massa) */
+  const N = l => l.map(([t, c, why]) => ({ de: "", t, c, why }));
+  A.m1.pratica[0].titulo = "Certo ou errado?"; A.m1.pratica[0].enunciado = "<p>Veja a tabela <strong>Destino · O que acontece</strong>. Esse destino é certo ou errado para o lixo eletrônico?</p>";
+  A.m1.aplicar[0].itens = N([["Levar as pilhas à caixa de coleta do mercado", "C", "O lugar certo."], ["Jogar o carregador no lixo da cozinha", "E", "Suja a terra e a água."], ["Queimar fios no quintal", "E", "Solta fumaça que faz mal."]]);
+  A.m2.aplicar[0].enunciado = "<p>Que parte faz isso?</p>"; A.m2.aplicar[0].explicacao = "Bateria: energia. Placa: eletricidade. Tela: imagem.";
+  A.m2.aplicar[0].itens = N([["Guarda a energia", "B", "É a bateria."], ["Leva a eletricidade", "P", "É a placa."], ["Mostra a imagem", "T", "É a tela."]]);
+  A.m3.aplicar[0].etapas = [["1️⃣", "Abertura: “Você viu esta sacola na rua?”"], ["2️⃣", "Problema: “Ela suja o rio.”"], ["3️⃣", "Solução: “Use uma sacola de pano!”"]].map(([ic, t]) => ({ ic, t }));
+  A.m7.aplicar[0].itens[2] = { de: "", t: "As três cores no máximo (255)", c: "B", why: "Tudo 255: branco." };
 
   /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
   const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };

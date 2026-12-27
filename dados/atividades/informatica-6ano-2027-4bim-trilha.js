@@ -203,6 +203,19 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim-trilha", {
 /* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
 (function () {
   const A = PORTAL.atividades["informatica-6ano-2027-4bim-trilha"]; if (!A) return;
+  /* situações novas no Onde eu uso isso? (repetiam a Mão na massa) */
+  const N = l => l.map(([t, c, why]) => ({ de: "", t, c, why })), q = (m, i, p, opcoes, why) => { A[m].aplicar[1].perguntas[i] = { p, opcoes, certo: 0, why }; };
+  q("m1", 0, "A Duda mandou um áudio para a avó. Como ele viaja?", ["Em pacotes", "Inteiro"], "Áudio, foto e vídeo viajam em <b>pacotes</b>.");
+  q("m1", 1, "Chegaram os pedaços 2, 1 e 3. Qual vem primeiro?", ["O 1", "O 2"], "O <b>número</b> mostra a ordem.");
+  A.m2.aplicar[0] = { tipo: "mensagens", titulo: "🛠️ Na vida real: quem faz isso?", app: "🌍 A viagem do pacote", enunciado: "<p>É o roteador ou o servidor?</p>", botoes: [{ id: "R", rot: "📶 Roteador" }, { id: "S", rot: "🖥️ Servidor" }], itens: N([["Guarda o site do jogo", "S", "O site fica no servidor."], ["Escolhe o caminho", "R", "É o trabalho do roteador."], ["Liga o celular ao Wi-Fi da casa", "R", "É o aparelho do Wi-Fi."]]), okMsg: "Viagem completa! 🌍", explicacao: "Roteador: caminho. Servidor: guarda o site." };
+  q("m2", 1, "Você vê um vídeo de Portugal. Por onde ele vem?", ["Por cabos no fundo do mar", "Pelo correio, numa caixa"], "Os <b>cabos</b> ligam os países.");
+  A.m4.aplicar[0].itens = N([["2027-matematica-fracoes", "B", "Ano e assunto."], ["aaaa", "R", "Não diz nada."], ["2027-historia-trabalho", "B", "Ano e assunto."]]);
+  A.m6.aplicar[0].enunciado = "<p>Aparelhos e pilhas vão para o ponto de coleta.</p>";
+  A.m6.aplicar[0].itens = N([["Fone quebrado", "E", "É aparelho eletrônico."], ["Guardanapo sujo", "L", "Não é eletrônico."], ["Controle remoto velho", "E", "É aparelho eletrônico."]]);
+  A.m7.aplicar[0].itens = N([["“Parabéns pelo gol, Ana!”", "S", "É gentil."], ["Foto do Beto dormindo, sem pedir", "N", "Só pedindo antes."], ["“Oi!” às 3 horas da madrugada", "N", "As pessoas descansam."]]);
+  q("m7", 0, "O Gui xingou um colega no grupo. Você…", ["Conta a um adulto", "Xinga também"], "O <b>adulto</b> ajuda a resolver.");
+  q("m7", 1, "Você quer postar a foto da turma. Antes, você…", ["Pergunta se todos deixam", "Escolhe a mais engraçada"], "<b>Pergunte antes</b>: a imagem é de cada um.");
+  q("m8", 1, "O computador queimou. Quem tem cópia na nuvem…", ["Não perde os trabalhos", "Perde tudo"], "A <b>cópia</b> está em outro lugar.");
 
   /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
   const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };

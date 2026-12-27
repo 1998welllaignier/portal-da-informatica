@@ -59,7 +59,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
     pratica: [{ tipo: "ligar", titulo: "Cada critério e a pergunta", enunciado: "<p>Veja a tabela <strong>Critério · Pergunta</strong>.</p>",
       pares: [{ a: "✅ Conteúdo", b: "Está certo?" }, { a: "💬 Clareza", b: "O 6º ano entende?" }, { a: "📚 Créditos", b: "Tem as fontes?" }], explicacao: "Conteúdo, clareza e créditos." }],
     basico: [
-      E("Passo 1 · Feedback", "O melhor feedback é:", ["“Gostei! Letra maior.”", "“Ficou muito ruim.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia."),
+      E("Passo 1 · Feedback", "O melhor feedback é:", ["“Gostei! Sugiro uma letra maior.”", "“Ficou ruim. Não gostei da letra.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia."),
       { tipo: "classificar", titulo: "Passo 2 · Ajuda ou atrapalha?", categorias: [{ id: "A", rot: "👍 Ajuda" }, { id: "T", rot: "👎 Atrapalha" }], itens: [{ t: "Letra grande", c: "A" }, { t: "Muito texto no slide", c: "T" }], explicacao: "Letra grande ajuda; muito texto atrapalha." },
       E("Passo 3 · No fim", "No fim da apresentação, eu mostro:", ["As fontes", "O meu telefone"], "As fontes.", "É respeitar quem criou.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Slide com letra pequena é melhor", opcoes: ["Slide com letra pequena é melhor", "Slide com letra grande é melhor", "Slide sem letra é melhor"], certo: "Slide com letra grande é melhor" } }]
@@ -187,7 +187,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
 (function () {
   const A = PORTAL.atividades["informatica-9ano-2027-4bim-trilha"]; if (!A) return;
   const PORQUE = {
-    m1: ["Quem faz é o dono da ideia.", "BY: diga por quem foi feita.", "Crédito é o contrário de plágio."],
+    m1: ["Quem cria é o dono da obra.", "BY: diga por quem foi feita.", "Crédito é o contrário de plágio."],
     m2: ["A imagem é da pessoa.", "Ele nem sabe que foi fotografado.", "O adulto ajuda a resolver."],
     m3: ["Outros sites ajudam a conferir.", "Depois, pesquise e decida.", "É para fazer rir."],
     m4: ["A IA imita o rosto ou a voz.", "Mas às vezes não há sinal: veja a fonte.", "Machuca, e pode ser crime."],
@@ -201,6 +201,16 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
 /* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
 (function () {
   const A = PORTAL.atividades["informatica-9ano-2027-4bim-trilha"]; if (!A) return;
+  /* situações novas no Onde eu uso isso? (repetiam a Mão na massa) */
+  const N = l => l.map(([t, c, why]) => ({ de: "", t, c, why }));
+  A.m1.aplicar[0].itens = N([["Desenho com ©", "N", "Só com autorização."], ["Poema antigo em domínio público", "S", "Livre."], ["Música CC BY", "C", "Dando o crédito."]]);
+  A.m2.aplicar[0].itens = N([["Os quatro da foto disseram sim", "S", "Todos autorizaram."], ["Vídeo do colega tropeçando, sem ele saber", "N", "Ele não autorizou."], ["A colega pediu: “apaga”", "N", "Se disser não, não poste."]]);
+  A.m3.aplicar[0].etapas = [["✋", "Não repasse na hora"], ["🔎", "Procure em outros sites"], ["✅", "Decida: repassar ou não"]].map(([ic, t]) => ({ ic, t }));
+  A.m4.aplicar[0].itens = N([["Fechou a boca, e a fala continua", "B", "Boca fora de hora."], ["A voz é igual à do GPS", "V", "Voz de robô."], ["“Mande um Pix e receba o dobro!”", "P", "Promessa fácil."]]);
+  A.m5.aplicar[0].itens = N([["Como reconhecer um golpe", "T", "Sobre o que é: tema."], ["Quem chega ao 6º ano", "P", "Para quem: público."], ["Rui grava, Lia escreve", "K", "Quem faz o quê: tarefas."]]);
+  A.m6.aplicar[0].app = "📏 Critérios"; A.m6.aplicar[0].enunciado = "<p>Use a tabela <strong>Critério · Pergunta</strong>.</p>";
+  A.m6.aplicar[0].itens = N([["“Esta dica está errada.”", "C", "Conteúdo: está certo?"], ["“Que palavra difícil!”", "L", "Clareza: o 6º ano entende?"], ["“De onde veio esta foto?”", "K", "Créditos: tem as fontes?"]]);
+  A.m7.aplicar[0].itens = N([["“Veja o segredo!”, num site cheio de anúncios", "D", "Cliques e anúncios."], ["Página de piadas", "H", "Piada."], ["O avô repassou, achando que ajudava", "E", "Ninguém ganha."]]);
 
   /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
   const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };

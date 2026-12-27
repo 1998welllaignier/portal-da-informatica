@@ -62,8 +62,8 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
       itens: [{ t: "Uma dica por slide", c: "A" }, { t: "Imagem em cada dica", c: "A" }, { t: "Passar muito do tempo", c: "T" }], explicacao: "Uma dica por slide e imagens ajudam." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Feedback", b: "Comentário que ajuda a melhorar" }, { a: "Rubrica", b: "Lista do que vai ser avaliado" }], explicacao: "Feedback e rubrica." },
-      E("Passo 2 · Feedback", "O melhor feedback é:", ["“Gostei! Mais imagens.”", "“Ficou muito ruim.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia."),
-      E("Passo 3 · O tempo", "Respeitar o tempo serve para:", ["Todos apresentarem", "Acabar mais cedo"], "Todas apresentam.", "O tempo é de todos.")],
+      E("Passo 2 · Feedback", "O melhor feedback é:", ["“Gostei! Sugiro mais imagens.”", "“Ficou muito ruim.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia."),
+      E("Passo 3 · O tempo", "Respeitar o tempo serve para:", ["Todos apresentarem", "Acabar mais cedo"], "Todos apresentarem.", "O tempo é de todos.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Passo do tempo à vontade", opcoes: ["Passo do tempo à vontade", "Respeito o tempo", "Falo o dobro do tempo"], certo: "Respeito o tempo" } }]
   },
   m7: {
@@ -107,7 +107,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Dados pessoais", [{ p: "O endereço é:", opcoes: ["Dado pessoal", "Dado de todos"], certo: 0, why: "Mostra onde você mora." }, { p: "Antes de dar um dado, pergunto:", opcoes: ["Quem pede? Para quê?", "Que cor é o site?"], certo: 1, why: "E se precisa mesmo." }]), pega("m1"),
+    Q("m1", "Dados pessoais", [{ p: "O endereço é:", opcoes: ["Dado pessoal", "Dado de todos"], certo: 0, why: "Mostra onde você mora." }, { p: "Antes de dar um dado, pergunto:", opcoes: ["Que cor é o site?", "Quem pede? Para quê?"], certo: 1, why: "E se precisa mesmo." }]), pega("m1"),
     Q("m2", "Dados sensíveis", [{ p: "A digital é:", opcoes: ["Biometria", "Senha"], certo: 0, why: "Usa o corpo." }, { p: "A LGPD:", opcoes: ["Não protege", "Protege os dados"], certo: 1, why: "É a lei dos dados." }]), pega("m2"),
     Q("m3", "Contas", [{ p: "Duas etapas:", opcoes: ["Protegem a conta", "Abrem a conta"], certo: 0, why: "Senha e mais o código." }, { p: "O código eu:", opcoes: ["Passo para o amigo", "Não passo"], certo: 1, why: "Nem para o amigo." }]), pega("m3"),
     Q("m4", "Configurar", [{ p: "Mais protegida é a conta:", opcoes: ["Privada", "Pública"], certo: 0, why: "Só vê quem eu aceito." }, { p: "Localização nos posts:", opcoes: ["Ligada", "Desligada"], certo: 1, why: "Ninguém vê onde estou." }]), pega("m4"),
@@ -146,7 +146,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
     msg("🛠️ Na vida real: sensível ou não?", "🗂️ Dados", [["S", "🔴 Dado sensível"], ["N", "📇 Dado pessoal comum"]], "Dados sensíveis são ainda mais delicados.",
       [["Uma doença", "S", "Saúde: sensível."], ["A digital", "S", "Biometria: sensível."], ["O endereço", "N", "Pessoal comum."]],
       "Mandou bem! 🔒", "Saúde, religião e biometria são dados sensíveis."),
-    VIDA(["A lei que protege os seus dados é a…", ["LGPD", "Um jogo"], "A <b>LGPD</b>."], ["Pela LGPD, você pode…", ["Apagar os seus dados", "Ver os dados dos outros"], "Pedir para <b>apagar</b> os seus dados."])
+    VIDA(["A lei que protege os seus dados é a…", ["LGPD", "Um jogo"], "A <b>LGPD</b>."], ["Pela LGPD, você pode…", ["Pedir para apagar os seus dados", "Pedir para ver os dados dos outros"], "Pedir para <b>apagar</b> os seus dados."])
   ];
   A.m3.aplicar = [
     msg("🛠️ Na vida real: seguro ou arriscado?", "🔐 Contas", [["S", "✅ Seguro"], ["R", "⚠️ Arriscado"]], "Use a tabela dos hábitos.",
@@ -204,6 +204,15 @@ PORTAL.registrarAtividades("informatica-8ano-2027-4bim-trilha", {
 /* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
 (function () {
   const A = PORTAL.atividades["informatica-8ano-2027-4bim-trilha"]; if (!A) return;
+  /* situações novas no Onde eu uso isso? (repetiam a Mão na massa) */
+  const N = l => l.map(([t, c, why]) => ({ de: "", t, c, why }));
+  A.m1.aplicar[0].itens = N([["Foto da carteirinha da escola", "S", "Tem o seu nome e a sua foto."], ["O número da sua casa", "S", "Diz onde você mora."], ["“Gosto de chuva”", "N", "Não diz quem você é."]]);
+  A.m2.aplicar[0].itens = N([["O remédio que a pessoa toma", "S", "Saúde: sensível."], ["O rosto que desbloqueia o celular", "S", "Biometria: sensível."], ["O número do telefone", "N", "Pessoal comum."]]);
+  A.m3.aplicar[0].itens = N([["A mesma senha em tudo", "R", "Se uma vazar, todas vazam."], ["Ler o aviso “novo acesso”", "S", "Pode ser invasão."], ["Deixar a conta aberta na biblioteca", "R", "O próximo entra nela."]]);
+  A.m4.aplicar[0].itens = N([["Todo mundo vê os meus posts", "E", "É conta pública."], ["Só amigos mandam mensagem", "P", "Protegida."], ["O post mostra a minha rua", "E", "A localização está ligada."]]);
+  A.m5.aplicar[0].itens = N([["Como sair da conta", "T", "Qual assunto: tema."], ["As famílias da turma", "P", "Para quem: público."], ["Bia grava, Rui escreve", "K", "Quem faz o quê: tarefas."]]);
+  A.m6.aplicar[0].itens = N([["Letra bem pequena", "X", "Ninguém lê de longe."], ["Um desenho que explica a dica", "A", "Ajuda a entender."], ["Terminar na hora combinada", "A", "Todas as equipes apresentam."]]);
+  A.m8.aplicar[0].itens = N([["“Aqui é da loja. Diga a sua senha.”", "C", "Falsa central."], ["“Seu pacote está preso. Pague 5 reais no link.”", "E", "Falsa entrega."], ["“Sou do banco. Qual é o código?”", "C", "Falsa central."]]);
 
   /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
   const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };

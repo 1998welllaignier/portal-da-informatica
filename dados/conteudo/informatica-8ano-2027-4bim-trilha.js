@@ -610,6 +610,10 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     {
      "t": "p",
      "h": "<strong>Regra de ouro:</strong> saber o seu nome <strong>não prova</strong> que a pessoa é de confiança. Empresa séria <strong>nunca pede</strong> senha nem código."
+    },
+    {
+     "t": "p",
+     "h": "<strong>Houve um vazamento?</strong> Eu <strong>troco a senha</strong>. E você? <strong>Troca</strong> também!"
     }
    ],
    "termos": [
@@ -643,7 +647,7 @@ PORTAL.registrarConteudo("informatica-8ano-2027-4bim-trilha", {
     "Depois de um vazamento, troco a senha."
    ],
    "resumo": {
-    "texto": "**Vazamento** ajuda o golpista a parecer confiável. **Falsa central** e **falsa entrega** são golpes. Empresa séria não pede senha nem código.",
+    "texto": "**Vazamento** ajuda o golpista a parecer confiável. **Falsa central** e **falsa entrega** são golpes. Empresa séria não pede senha nem código. Depois de um vazamento, **troque a senha**.",
     "chaves": [
      "vazamento",
      "golpe"
