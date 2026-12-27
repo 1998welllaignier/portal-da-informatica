@@ -122,7 +122,7 @@
         explicacao: "A raiz é o topo; quem tem filhos e também tem pai está no meio; quem não tem filhos é folha." },
       { tipo: "escolha", titulo: "É árvore ou não?",
         perguntas: [
-          { p: "Um grafo em que dá para sair de A, passar por B e C e voltar a A sem repetir nenhuma aresta:", opcoes: ["Não é árvore: tem ciclo", "É árvore", "É uma folha"], certo: 0, why: "Árvores não têm voltas." },
+          { p: "Um grafo em que dá para sair de A, passar por B e C e voltar a A sem passar duas vezes pela mesma aresta:", opcoes: ["Não é árvore: tem ciclo", "É árvore", "É uma folha"], certo: 0, why: "Árvores não têm voltas." },
           { p: "Numa árvore, entre dois vértices existe:", opcoes: ["Um único caminho", "Vários caminhos", "Nenhum caminho"], certo: 0, why: "Se houvesse dois caminhos, haveria uma volta, e árvore não tem voltas." },
           { p: "Por que as pastas do computador são uma árvore?", opcoes: ["Cada pasta fica dentro de uma só", "Cada pasta tem uma cor diferente", "Cada pasta se liga a todas as outras"], certo: 0, why: "Cada pasta tem um pai só, e nenhum caminho dá a volta." },
           { p: "O mata-mata da Copa é uma árvore em que o campeão fica:", opcoes: ["Na raiz", "Nas folhas", "Fora da árvore"], certo: 0, why: "As folhas são os times do começo." }],
