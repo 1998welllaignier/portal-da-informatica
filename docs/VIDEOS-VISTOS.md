@@ -24,7 +24,7 @@
 | 12 | 7º 1º bim M2 · Listas no programa | ficou "esperando o professor assistir"; aprovado em 21/12 (a palavra "assisti" não está escrita) |
 | 13 | 6º 1º bim M2 · Entrada, processamento e saída | ficou "esperando o professor assistir"; aprovado em 23/12 (a palavra "assisti" não está escrita) |
 | 14 | 6º 1º bim M5 · Tipos de dados | aprovado em 23/12: "ficou perfeito" (a palavra "assisti" não está escrita) |
-| 37 | 6º 2º bim M3 · Repetição: o cachecol que não acabava mais | viu inteiro em 27/12: "Esse eu assisti do começo ao final. O do cachecol! Perfeito! Os detalhes. Parabéns." |
+| 37 | 6º 2º bim M3 · Repetição: o cachecol que não acabava mais | viu inteiro em 26/12: "Esse eu assisti do começo ao final. O do cachecol! Perfeito! Os detalhes. Parabéns." |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
