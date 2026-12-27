@@ -53,3 +53,19 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 3 i
 2. O alfabeto dos romanos não tinha as nossas 26 letras; por isso a voz diz “nosso alfabeto”. O acampamento em círculo é imagem nossa, e a voz diz “imagine”.
 3. A outra equipe quebra a cifra e perde só porque chega depois. É de propósito: mostra que a cifra de César atrasa quem espia, mas não protege de verdade.
 4. As letras estão escritas pelo nome para a voz não errar (“A” viraria artigo, e “OXD” viraria palavra). Na gravação, conferir no ouvido cada uma, principalmente “éle” e “dáblio”.
+
+## O que mudou na montagem (27/12/2026)
+- **Tempos da voz corrigidos** no `palavras.js`/`palavras.json`, conferidos no som e com o Whisper em pedaços crescentes de 0,2 s. O marcador antigo adiantava ou atrasava as letras ditas uma a uma em até 1 s: cena 5 (“três casas: bê, cê, dê. Parou!”), 6 (“á, bê, cê… zê vira cê”), 7 (todas as letras), 8 (“lua”, “ó, xis, dê”), 9 (de “andou” até “Hein?”), 10 (de “contrário” até “Lua!”), 11 (“volta inteira… casa”) e 12 (as três tentativas). Também a cena 3 (“mandava… ler”, “uma das… antigas”).
+- **Todas as cifras da tela saem de uma conta** (`cif(texto, n)`), nunca digitadas: CORRE PARA A HORTA! → FRUUH SDUD D KRUWD!; MARCHEM → PDUFKHP; LUA → OXD → RAG; OXD → NWC, MVB, LUA; OI, AMIGO! → RL, DPLJR!. Todas com chave 3 (menos as tentativas 1 e 2). Nenhuma é resposta das atividades.
+- **As 26 casas formam um círculo de verdade:** o alfabeto anda no sentido do relógio e o Z é vizinho do A no desenho. De longe e de perto é o mesmo acampamento; a câmera gira em volta dele para chegar ao L, ao U e ao A.
+- **Cena 4:** “César dá um número” ganhou um exemplo, o 2: as 26 letras marcham duas casas e, em “decifrar”, voltam. Assim o 3 da cena 5 é novidade, e o aluno vê que a chave pode mudar.
+- **Cena 2:** quem pega o bilhete embaralhado é só a outra equipe (boné laranja), para “mãos erradas” ficar claro. O general aparece como vulto e só vira César na cena 3.
+- **Cena 3:** o rolo mostra MARCHEM virando PDUFKHP, e o inimigo segura o mesmo texto cifrado.
+- **Cena 7:** os trilhos se chamam PISTA e BILHETE, e viram NORMAL e SECRETA quando a voz define “cifrar”. “Texto claro” e “texto cifrado” só aparecem na 8, quando a voz ensina os nomes, e seguem na 10.
+- **Cena 8:** a dupla entrou (cartazes no corredor). “Cara de paisagem” virou uma moldura com paisagem que cai atrás da outra equipe.
+- **Cena 12:** a dupla entrou espiando de trás de um vaso. O “OXD” continua à vista durante as três tentativas.
+- **Cena 13:** o “último bombom” do mapa saiu: a voz diz que só tinha sobrado o papel. No fim, as duas equipes comemoram juntas.
+- **Dupla em 15 das 16 cenas**, com o Rafa sempre à esquerda da Júlia. Em Roma, ele usa capacete e ela, coroa de louros.
+- **Efeitos:** pullback 1/2 (cena 4; na 13 a câmera só afasta de leve) · match cut 2/2 (bilhete → rolo; chaveiro → relógio) · track matte 1/1 · glitch 0/2 · split text em “LUA → O X D”.
+- **3D:** nenhuma peça (os objetos mudam de forma ou de letra).
+- **Legenda (trocas):** as da lista do mapa, conferidas uma por uma na tela.
