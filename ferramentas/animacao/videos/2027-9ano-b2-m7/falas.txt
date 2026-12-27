@@ -1,0 +1,29 @@
+Ransomware e backup!
+
+Véspera da feira de ciências. O Rafa abriu o computador para terminar o trabalho da dupla. Não abriu. Nem o trabalho, nem as fotos, nem os documentos! Na tela, só um aviso: quer os seus arquivos de volta? Pague!
+
+Imagine uma loja de brinquedos, de noite. A loja é o computador, e cada brinquedo é um arquivo. Entra um ladrão de pantufas, com uma sacola de cadeados. Ele não leva nada! Tranca os brinquedos em caixas, um por um, e fica com a chave.
+
+Esse ladrão é o ransomware: um malware, ou seja, um programa feito para prejudicar. Ele cifra os arquivos, um por um: embaralha tudo, e ninguém consegue abrir. O nome junta ransom, que é resgate, e software, que é programa.
+
+Na parede, um bilhete de letras recortadas: quer o robô de volta? Pague o resgate! É o dinheiro que o criminoso pede para devolver os arquivos. O Rafa já ia quebrar o cofrinho. A Júlia salvou o porquinho: não pague! O criminoso pode receber e não devolver nada.
+
+Os especialistas em segurança recomendam não pagar e ter backup: a cópia de segurança dos arquivos, para recuperar se algo der errado. O Rafa abriu um sorriso: backup? Isso eu tenho!
+
+Era o HD externo. HD vem de hard disk, disco rígido. O externo fica fora do computador, ligado pelo cabo USB, Universal Serial Bus: a entrada padrão, onde também se ligam o teclado e o pen drive, um pequeno dispositivo de memória.
+
+Na loja, o HD é uma mala com um gêmeo de cada brinquedo. Abriram a mala: todos trancados! O Rafa tinha deixado o HD ligado ao computador, e o ladrão entrou na mala também. Terminou o backup? Desligue o HD!
+
+Acabou? A Júlia olhou para o céu. Uma cópia de tudo também estava na nuvem! Guardar na nuvem é guardar arquivos em computadores de uma empresa, pela internet. Lá em cima, longe do ladrão, os outros gêmeos dormiam tranquilos.
+
+O Rafa quis descer todos na hora. Calma, o ladrão ainda está na loja! Primeiro, tire o computador da rede: desligue o cabo e o Wi-Fi, para o ransomware não passar para os outros. Segundo, avise o responsável: em casa, um adulto; na escola, o professor.
+
+Terceiro, apague o sistema infectado: a loja ficou limpa, e o ladrão foi varrido junto. Só então, o quarto passo: recuperar os arquivos do backup. E o quinto: conferir se tudo voltou. O robô acordou e abriu os braços!
+
+Para não depender da sorte, existe a regra três, dois, um. Três cópias dos arquivos importantes: o original e mais duas. Em dois tipos de armazenamento, como o computador e o HD externo. E uma cópia fora de casa, como na nuvem.
+
+O trabalho chegou à feira a tempo. O porquinho ficou inteiro. E o ladrão de pantufas foi embora sem uma moedinha. Quem tem backup recupera os arquivos sem pagar! Missão cumprida!
+
+Onde eu uso isso? Hospitais e prefeituras já ficaram sem sistema por causa de ransomware. O backup do celular na nuvem recupera fotos e conversas. E guardar o trabalho da escola também no pen drive ou na nuvem já é um backup!
+
+Agora é com vocês: abram a Missão 7 no portal e salvem os brinquedos da loja!

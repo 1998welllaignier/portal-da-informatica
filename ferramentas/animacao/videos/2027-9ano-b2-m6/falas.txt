@@ -1,0 +1,31 @@
+Projeto: programa por eventos!
+
+Missão da turma: criar o alarme da sala de informática. A Júlia escreveu um programa de uma linha só: tocar a sirene. O Rafa se vestiu de ninja para tentar invadir. Mas, antes de ele sair do lugar, a sirene disparou. E não tinha ninguém na porta!
+
+O que faltou? Para descobrir, vamos à casa do ninja. Noite, portas de papel, silêncio. O Rafa pisa bem de leve, e o chão canta como um passarinho! Parece invenção, mas no Japão há corredores antigos em que o piso canta quando alguém pisa.
+
+Repare: o piso não canta à toa. Ele espera! Alguém pisou? Isso é o evento: algo que acontece e que o programa percebe. O piso cantou? Isso é a ação: o que o programa faz quando o evento acontece. Primeiro, o evento. Depois, a ação.
+
+Um programa por eventos é assim: fica esperando e responde a cada evento com uma ação. O evento pode ser um clique, uma tecla ou o relógio chegando a uma hora. Quando clicar no botão Entrar, faça: conferir a senha.
+
+E o sapo de pedra, no jardim? Tem um sensor na barriga! Sensor é uma peça que percebe algo do ambiente, como movimento, luz ou temperatura. O ninja se mexeu, o sapo acendeu os olhos. O ninja virou estátua.
+
+Agora, sim, o projeto! Primeiro passo: listar os eventos. A porta abre depois das dezoito horas. Alguém digita o código certo no teclado da porta. Alguém erra o código três vezes.
+
+Segundo passo: decidir a ação de cada um. Para a porta, tocar a sirene. Para o código certo, desligar a sirene. Para os três erros, mandar um aviso ao celular do professor.
+
+Terceiro passo: escrever as regras. Regra é a combinação: quando acontecer isso, faça aquilo. No editor, ela é um bloco da gaveta Eventos. Escolha o evento na setinha e coloque a ação dentro. Os blocos de dentro rodam toda vez que o evento acontece.
+
+Quarto passo: testar, que é conferir se cada regra faz o que deveria. O ninja adorou! De tarde, abriu a porta: silêncio. Certo! De noite, abriu a porta: sirene! Digitou o código certo: a sirene desligou.
+
+Faltava a terceira regra. O ninja errou o código uma vez, duas, três. Nada de aviso. Quatro, cinco, seis! E o celular do professor, quietinho. O Rafa fez a dancinha da vitória.
+
+A Júlia achou o problema: ninguém estava contando os erros! Para contar, o programa precisa de uma variável: uma caixinha com nome que guarda um valor. Ela criou a caixinha erros, que começa em zero. Errou o código? Alterar erros por um: a caixinha soma mais um.
+
+Logo abaixo, ela pôs o bloco se, que só faz a ação quando a condição é verdadeira. Se erros for igual a três, mandar o aviso. Teste de novo! Um: nada. Dois: nada. Três: o celular do professor apitou!
+
+Quinto passo: apresentar. A turma toda assistiu. O ninja tentou de tudo, e as três regras funcionaram. Ele se rendeu, de mãos para cima, e nunca alguém ficou tão feliz de perder. Missão cumprida!
+
+Onde eu uso isso? No jogo: quando aperto a tecla, o personagem pula. No celular: quando chega mensagem, ele vibra. No portão eletrônico: quando aperto o controle, ele abre.
+
+Agora é com vocês: abram a Missão 6 no portal e liguem esse alarme!
