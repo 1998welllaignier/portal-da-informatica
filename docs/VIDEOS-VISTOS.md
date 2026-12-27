@@ -74,3 +74,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 43 | 9º 2º bim M1 · Malwares: o castelo e as cinco sombras | 4:38 |
 | 44 | 9º 2º bim M2 · Três ataques: você cairia nessa? | 4:35 |
 | 45 | 9º 2º bim M3 · Cifra de César: a mensagem secreta | 4:30 |
+| 46 | 6º 2º bim M5 · Entradas e saídas: a máquina de monstrinhos | 4:26 |

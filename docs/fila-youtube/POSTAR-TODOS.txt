@@ -814,3 +814,23 @@ Depois do vídeo, abra a Missão 3 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 46 · 46-6o-ano-2o-bim-M5-Entradas-e-saidas.mp4
+TÍTULO: 6º ano · 2º bim. 2027 · Missão 5: Entradas e saídas: a máquina de monstrinhos! | Prof. Welington Laignier
+DESCRIÇÃO:
+Na loja de brinquedos, a máquina de monstrinhos ronca, treme e… não sai nada! O Bruno e a Lara descobrem o que ela precisa receber, o que deve entregar e por que o monstrinho saiu com as patas na cabeça.
+
+Neste vídeo:
+• entradas: tudo o que o algoritmo precisa receber
+• saída: o resultado que ele entrega
+• processamento: os passos do meio
+• problema: dadas estas entradas, eu quero esta saída
+• resultado esperado, para conferir se deu certo
+• dado e tipo de dado: número, texto e lógico
+• se falta uma entrada, o algoritmo não funciona
+• onde eu uso isso: calculadora, aplicativo de mapa e máquina de refrigerante
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 2º bimestre 2027
