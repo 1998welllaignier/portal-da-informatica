@@ -648,3 +648,23 @@ Depois do vídeo, abra a Missão 3 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 38 · 38-7o-ano-2o-bim-M2-O-caminho-mais-curto.mp4
+TÍTULO: 7º ano · 2º bim. 2027 · Missão 2: O caminho mais curto: a expedição dos rios! | Prof. Welington Laignier
+DESCRIÇÃO:
+Fim de tarde na Amazônia. A Duda e o Caio vão de canoa ver as tartaruguinhas serem soltas no rio, mas escolhem o caminho errado e chegam atrasados! Amanhã tem a última turma, e só quinze minutos até o pôr do sol. Qual rio é o mais rápido?
+
+Neste vídeo:
+• do mapa ao grafo: vértices, arestas e pesos
+• caminho e rota
+• os três passos: listar, somar e escolher o menor total
+• o caminho mais curto é o de menor soma dos pesos
+• menos paradas nem sempre é mais rápido
+• aresta interditada: quando o caminho fecha
+• Edsger Dijkstra e o seu algoritmo de 1956
+• onde eu uso isso: aplicativo de mapa, transporte, entregas e ônibus escolar
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 2º bimestre 2027
