@@ -12,6 +12,7 @@ async function olhar(pg) { try { if (pg.isClosed()) return; const a = await pg.e
   const add = (k, v) => { if (!R.erros[k]) { R.erros[k] = { v, hash, foto: n }; novos.push(k); } };
   Object.keys(g).forEach(k => add(k, 1)); if (m.largo) add("LARGO " + hash.replace(/[\w-]*\d[\w-]*/g, "#"), m.largo); Object.entries(m.letra).forEach(([q, v]) => add("LETRA " + q, v)); Object.entries(m.coberto).forEach(([q, v]) => add("COBERTO " + q, v));
   if (n < 60) await pg.screenshot({ path: `${dir}/${nome}-${n}.png`, animations: "allow", timeout: 4000 }).catch(() => {}); n++; } catch (e) {} }
-function ligar(pg) { fs.mkdirSync(dir, { recursive: true }); const real = pg.waitForTimeout.bind(pg); pg.waitForTimeout = async ms => { const t = Date.now(); if (ms >= 350) { await real(Math.min(ms, 350)); await olhar(pg); } const r = ms - (Date.now() - t); if (r > 0) await real(r); }; }
+function ligar(pg) { fs.mkdirSync(dir, { recursive: true }); const real = pg.waitForTimeout.bind(pg); pg.waitForTimeout = async ms => { const t = Date.now(); if (ms >= 350) { await real(Math.min(ms, 350)); await olhar(pg); } const r = ms - (Date.now() - t); if (r > 0) await real(r); };
+  const iv = setInterval(() => { if (pg.isClosed()) return clearInterval(iv); olhar(pg); }, 2500); iv.unref(); }   // os roteiros dos jogos em grupo esperam por fora da página
 process.on("exit", () => { if (process.env.PENTE) try { fs.writeFileSync(`${dir}/${nome}.json`, JSON.stringify(R)); } catch (e) {} });
 module.exports = { ligar };

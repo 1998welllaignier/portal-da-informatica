@@ -3476,7 +3476,7 @@
   const familiaTxt = x => !x.a ? `<b>⏰ A aula do ${esc(nomeTurma(x.t.id))} terminou</b><br>${esc(x.texto)}` : `<b>🎬 A aula do ${esc(nomeTurma(x.t.id))} terminou: ${esc(x.a.nome)}</b><br>${esc(x.a.lembreteFamilia)}<br><small>${x.entrou ? "Entrou no portal hoje às " + new Date(x.entrou).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "Não entrou no portal hoje (confira a chamada)"}. <a href="#/painel/relatorio/${x.a.id}/${N.hoje()}">📄 Abrir o relatório de hoje</a></small>`;
   let familiaAberto = false;
   async function lembrarFamilias(op = {}) {
-    if (familiaAberto || (!op.turma && (document.querySelector("dialog.pp-avisos[open]") || await aulaCorrendo()))) return; const lista = await familiasPendentes(op).catch(() => []);
+    if (familiaAberto || (!op.turma && noProjetor()) || (!op.turma && (document.querySelector("dialog.pp-avisos[open]") || await aulaCorrendo()))) return; const lista = await familiasPendentes(op).catch(() => []);
     const agora = Date.now(), novos = lista.filter(x => +(ss.get("painel:familia-adiado:" + x.id) || 0) < agora);
     if (!novos.length) return;
     familiaAberto = true;
@@ -3583,9 +3583,10 @@
       dlg.querySelector("#av-todos").onclick = async () => { await marcar([...dlg.querySelectorAll("li:not(.lido)")].map(li => +li.dataset.i)); dlg.close(); };
     });
   }
+  const noProjetor = () => document.body.classList.contains("modo-placar");   // tela do projetor aberta nesta aba
   async function perguntarPendentes() {
     let lista; try { lista = await aulasPendentes(); } catch (e) { console.warn("pendências", e); return; }
-    if (!lista.length) return;
+    if (!lista.length || noProjetor()) return;
     const todas = lista; const corte = P.calendario.mais(N.hoje(), -8); if (lista.length > 12 && lista.some(x => x.d >= corte)) lista = lista.filter(x => x.d >= corte); const resto = todas.length - lista.length;
     const porDia = {}; lista.forEach(x => { (porDia[x.d] = porDia[x.d] || []).push(x); });
     const dlg = h(`<dialog class="pp-dlg pp-dlg-larga pp-pend"><form method="dialog"><h2>❔ Aulas sem nenhum registro</h2>
@@ -4822,7 +4823,7 @@
     { id: "nov-20261225-diario", ic: "📒", titulo: "O que o Diário marca sozinho", texto: "Quem entra com o código ganha ⚡ presença. A falta vira J🔁 (justificada) quando o aluno faz depois o Básico da missão daquele dia. O que os alunos fizeram em casa hoje pode não aparecer ainda: toque em 🔄 Atualizar agora, no 📒 Diário." }
   ];
   async function novidadesProf() {
-    if (await emAula()) return;   // durante a aula, não abre sozinho: volta ao trocar de aba depois de 🏁 Finalizar
+    if (noProjetor() || await emAula()) return;   // durante a aula, não abre sozinho: volta ao trocar de aba depois de 🏁 Finalizar
     for (let i = 0; i < 60 && document.querySelector("dialog[open]"); i++) await new Promise(r => setTimeout(r, 1000));   // espera as janelas do início
     const ref = db().collection("prof").doc("avisosLidos"), lidos = await ref.get().then(x => (x.exists && x.data().lidos) || {}).catch(() => ({}));
     const falta = NOVIDADES.filter(n => !lidos[n.id]); if (!falta.length) return;
@@ -5197,6 +5198,7 @@
       if (sub === "provatela") return await telaProvaProjetor(u, arg);   // 📽️ tela da prova no projetor: sem avisos nem perguntas por cima
       if (sub === "pracatela") return telaPracaProjetor(arg);
       if (sub === "avaltela") return telaAvalProjetor(arg);   // 📝 tela da aula avaliativa no projetor (30/11/2026)   // 🎲 Praça das Mesas no projetor (29/11/2026)
+      if (sub !== "placar") {   // 🏆 27/12/2026: o placar vai para o projetor; nenhum aviso só do professor abre por cima
       if (!ss.get("painel:pendencias")) { ss.set("painel:pendencias", "1"); setTimeout(async () => { if (await perguntarBimestre().catch(() => false)) { window.dispatchEvent(new HashChangeEvent("hashchange")); } perguntarInicio(u).finally(async () => {
           // 🔔 26/12/2026 (lista curta aprovada): com a aula iniciada, nenhuma janela de aviso abre sozinha (o projetor pode estar repetindo a tela); só o número do sininho muda
           if (await emAula()) { ss.set("painel:pendencias", ""); return mostrarAvisos({ contar: true }).catch(() => {}); }
@@ -5206,6 +5208,7 @@
       setTimeout(() => novidadesProf().catch(e => console.warn("novidades", e)), 2500);   // 📣 o que mudou no portal (lido e confirmado)
       setTimeout(() => copiaAutomatica(u).catch(e => console.warn("cópia automática", e)), 1500);   // 🤖 💾 cópia semanal no Drive
       setTimeout(() => vigiarFamilias(), 6000);   // 🎬 lembrete da família no fim da aula (18/11/2026)
+      }
       try {
         if (sub === "aula") return await telaAula(u, arg, arg2);
         if (sub === "placar") return await telaPlacar(u, arg);

@@ -3352,7 +3352,7 @@ body.hz-aberta .cx-bt,body.hz-aberta .cx-caixa{z-index:9001}body.hz-aberta .cx-b
 @media (max-width: 760px) { .bol-duas { grid-template-columns: 1fr; } .bol-final { flex-direction: column; text-align: center; } }
 
 /* 🧾 CORREÇÃO COMENTADA DA PROVA na leitura guiada (29/11/2026) */
-.pc-cp .pc-perg-faixa { background: #0f766e; }
+.pc-cp .pc-perg-faixa { background: #0f766e; color: #fff; }
 .pc-cp h2 small { font-size: .6em; color: #64748b; display: block; }
 .pc-cp .pc-op { cursor: default; }
 .pc-cp .pc-op.certa.minha { border-color: #16a34a; }
@@ -3366,10 +3366,10 @@ body.hz-aberta .cx-bt,body.hz-aberta .cx-caixa{z-index:9001}body.hz-aberta .cx-b
 .pc-mapa-rv span.aqui { background: #7c3aed; color: #fff; }
 .pc-rv-tela { background: radial-gradient(circle at 50% 30%, #312e81, #0f172a 70%); color: #fff; }
 .pc-rv-tela .pc-est-t { color: #e0e7ff; } .pc-rv-tela .pc-est-info { color: #fde68a; }
-.pc-rv-tit { font-family: "PressStart", "Courier New", monospace; font-weight: 400; letter-spacing: .02em; color: #fde68a; text-shadow: 4px 4px 0 #db2777; line-height: 1.5; }
+.pc-rv-tit, .pc-est h2.pc-rv-tit { font-family: "PressStart", "Courier New", monospace; font-weight: 400; letter-spacing: .02em; color: #fde68a; text-shadow: 4px 4px 0 #db2777; line-height: 1.5; }
 .pc-rv-ic { animation: pc-rv-pulo 1.2s ease-in-out infinite; }
 @keyframes pc-rv-pulo { 50% { transform: translateY(-10px) scale(1.06); } }
-.pc-cp .pc-perg-faixa { background: #7c3aed; font-family: "PressStart", "Courier New", monospace; font-weight: 400; letter-spacing: .03em; }
+.pc-cp .pc-perg-faixa { background: #7c3aed; color: #fff; font-family: "PressStart", "Courier New", monospace; font-weight: 400; letter-spacing: .03em; }
 .pc-rv-pista { background: #ecfeff; border: 2px dashed #06b6d4; border-radius: 14px; padding: .35em .7em; margin: .2em 0 .35em; font-size: .8em; text-align: left; }
 .pc-rv-placar { text-align: center; font-size: .95em; margin: .35em 0 0; color: #1e3a8a; font-weight: 700; }
 .pc-rv-placar b { font-size: 1.3em; } .pc-rv-placar span { margin: 0 .3em; color: #7c3aed; }

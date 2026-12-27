@@ -822,3 +822,8 @@ html.vn .r-cod span { opacity: 1; }
 .tg-obj small, .ex-ic-desk small, .ex-desk .ex-cont { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); }   /* letra branca na área de trabalho dos simuladores */
 /* 📒 boletim da aula avaliativa: a tabela dentro do cartão colorido ficava branca com letra branca */
 html .tl-cor .bol-av, html .tl-cor .bol-av :is(tr, td, tbody) { background: transparent !important; } html .tl-cor .bol-av :is(td, b) { color: #fff !important; }
+/* 🎡 cartão da roleta no projetor: "A escolhida foi:" saía branco no branco */
+html body.modo-placar .rol-aluno.telao :is(.rol-sup, .rol-por) { color: #334155 !important; }
+/* 🧰 o aviso da caixa espera: não cobre a vez da Helena, a roleta, a aula ao vivo nem uma janela aberta */
+body:has(.hz-carta, .rol-aluno, .rl-cobre, .pc-aluno, .av-fundo, dialog[open]) .cx-balao { display: none !important; }
+html .es-pc-lin > .seg { width: auto; max-width: 100%; flex-wrap: wrap; }   /* opções compridas quebram a linha em vez de alargar a página do painel */
