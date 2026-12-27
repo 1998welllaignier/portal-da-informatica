@@ -175,7 +175,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
     VIDA(["Os quadradinhos de cor da foto são os…", ["Pixels", "Cabos"], "Os <b>pixels</b>."], ["Mais pixels deixam a foto…", ["Com mais detalhes", "Sem cor"], "<b>Mais detalhes</b>."])
   ];
   A.m8.aplicar = [
-    msg("🛠️ Na vida real: qual tag?", "🌐 Página", [["H", "&lt;h1&gt; Título"], ["P", "&lt;p&gt; Texto"], ["A", "&lt;a&gt; Link"]], "Qual tag usar?",
+    msg("🛠️ Na vida real: qual tag?", "🌐 Página", [["H", "<h1> Título"], ["P", "<p> Texto"], ["A", "<a> Link"]], "Qual tag usar?",
       [["“Recicle!” em letras grandes", "H", "Título."], ["“Pilha no ponto de coleta.”", "P", "Texto."], ["“Mais” levando para outra página", "A", "Link."]],
       "Página montada! 🌐", "h1 é título, p é texto e a é link."),
     VIDA(["As páginas da internet são escritas em…", ["HTML", "Pixel"], "Em <b>HTML</b>."], ["A tag &lt;a&gt; serve para…", ["Link", "Título"], "Para o <b>link</b>."])

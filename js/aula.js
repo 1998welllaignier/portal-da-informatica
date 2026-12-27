@@ -66,7 +66,7 @@
       }
       case "mensagens": {
         const rot = id => ((at.botoes || []).find(b => b.id === id) || {}).rot || id;
-        html = `<ul class="aula-lista">${(at.itens || []).map(i => `<li>${limpo(i.t)} → ${forte(rot(i.c))}</li>`).join("")}</ul>`; break;
+        html = `<ul class="aula-lista">${(at.itens || []).map(i => `<li>${limpo(i.t)} → ${forte(esc(rot(i.c)))}</li>`).join("")}</ul>`; break;
       }
       case "cartaz":
         html = `<ul class="aula-lista">${(at.campos || []).map(c => `<li>${limpo(c.rot)} → ${forte(c.gab || c.exemplo || "")}</li>`).join("")}${at.exigirDesenhos ? `<li>Desenhos: ${at.exigirDesenhos.join(" ")}</li>` : ""}</ul>`; break;

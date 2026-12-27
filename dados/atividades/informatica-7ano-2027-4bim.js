@@ -655,7 +655,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim", {
   /* ---------- M8 · HTML ---------- */
   A.m8.gancho = { html: "<p>🌐 A Mia clicou com o botão direito numa página e viu um monte de &lt;h1&gt;, &lt;p&gt; e &lt;img&gt;. Parecia uma língua secreta!</p><p>🤔 Que “língua” é essa? Dá para uma pessoa da turma escrever uma página?</p>" };
   A.m8.aplicar = [
-    msg("🛠️ Na vida real: qual tag usar?", "🌐 Montando a página", [["H", "&lt;h1&gt; Título grande"], ["P", "&lt;p&gt; Parágrafo"], ["I", "&lt;img&gt; Imagem"], ["A", "&lt;a&gt; Link"]],
+    msg("🛠️ Na vida real: qual tag usar?", "🌐 Montando a página", [["H", "<h1> Título grande"], ["P", "<p> Parágrafo"], ["I", "<img> Imagem"], ["A", "<a> Link"]],
       "A turma vai fazer uma página sobre reciclagem. Qual tag usar para cada coisa?",
       [["“Cuide do planeta” em letras grandes", "H", "Título grande."], ["“Leve o celular velho ao ponto de coleta.”", "P", "Parágrafo."], ["A foto do símbolo da reciclagem", "I", "Imagem."], ["“Saiba mais” levando para outra página", "A", "Link."]],
       "Página montada! 🌐", "h1, p, img e a: título, parágrafo, imagem e link."),

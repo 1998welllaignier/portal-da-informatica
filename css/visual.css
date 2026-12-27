@@ -820,3 +820,5 @@ select { max-width: 100%; }   /* celular: lista com nome comprido não empurra a
 html.vn .pag-mis { color: #9a2f1d !important; }
 html.vn .r-cod span { opacity: 1; }
 .tg-obj small, .ex-ic-desk small, .ex-desk .ex-cont { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.7); }   /* letra branca na área de trabalho dos simuladores */
+/* 📒 boletim da aula avaliativa: a tabela dentro do cartão colorido ficava branca com letra branca */
+html .tl-cor .bol-av, html .tl-cor .bol-av :is(tr, td, tbody) { background: transparent !important; } html .tl-cor .bol-av :is(td, b) { color: #fff !important; }
