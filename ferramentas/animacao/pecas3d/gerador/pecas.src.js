@@ -169,6 +169,14 @@ import fonteJson from './poppins-3d.json';
   function novelo(cor, cor2) { const g = new THREE.Group(), b = new THREE.Group(); b.position.y = 1.1; g.add(b); M(new THREE.SphereGeometry(1.0, 48, 36), plast(cor2), 0, 0, 0, b); [[.5, .3, 0, .0, 9], [1.62, .5, .5, .05, 8], [.9, 1.75, .2, .1, 6]].forEach(([rx, ry, rz, sai, n], k) => { const f = new THREE.Group(); f.rotation.set(rx, ry, rz); b.add(f); for (let i = 0; i < n; i++) { const d = (i - (n - 1) / 2) * .19, r = Math.sqrt(Math.max(.05, 1.02 + sai - d * d)); M(new THREE.TorusGeometry(r, .09, 14, 90), plast((i + k) % 3 ? cor : cor2), 0, 0, d, f); } }); return g; }
   /** manequim de costura: busto de tecido com pé de madeira */
   function manequim() { const g = new THREE.Group(); torno([[0, 0], [.95, 0], [.98, .08], [.9, .18], [.2, .3], [0, .32]], '#8a5a34', 0, 0, 0, g); M(cil(.09, .09, 1.6, 20), plast('#b7773f'), 0, .95, 0, g); const t = tornoLiso([[0, 1.55], [.66, 1.56], [.84, 1.8], [.8, 2.2], [.68, 2.72], [.7, 3.05], [.86, 3.5], [.88, 3.86], [.66, 4.14], [.32, 4.26], [.27, 4.5]], '#f3d3b0', 0, 0, 0, g); t.scale.z = .72; torno([[0, 4.46], [.3, 4.46], [.32, 4.54], [.22, 4.64], [.09, 4.72], [.1, 4.86], [0, 4.92]], '#b7773f', 0, 0, 0, g); return g; }
+  /* ---------- 🍦 o caminhão de sorvete (6º do 2º bim., M4, 27/12/2026) ---------- */
+  /** casquinha com uma bola de morango; cob = 'cereja' | 'granulado' | nada */
+  function casquinha(cob) { const g = new THREE.Group(); M(new THREE.CylinderGeometry(.66, .07, 2.0, 48), plast('#f0a94f'), 0, 1.0, 0, g); for (let i = 0; i < 10; i++) for (const d of [-1, 1]) { const a0 = i * PI2 / 10, pts = []; for (let k = 0; k <= 12; k++) { const u = k / 12, r = .07 + .59 * u + .012, a = a0 + d * u * 1.15; pts.push(new THREE.Vector3(Math.sin(a) * r, u * 2.0, Math.cos(a) * r)); } const m = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .024, 8), plast('#c97a2b'), 0, 0, 0, g); m.fino = true; } M(cil(.72, .68, .24), plast('#f7bd6a'), 0, 1.98, 0, g);
+    const bola = M(new THREE.SphereGeometry(.8, 56, 40), plast('#ff8fb8'), 0, 2.62, 0, g); for (let i = 0; i < 9; i++) { const a = i * PI2 / 9; M(new THREE.SphereGeometry(.24, 24, 18), plast('#ff8fb8'), Math.sin(a) * .64, 2.16 - (i % 3 === 1 ? .1 : 0), Math.cos(a) * .64, g); }
+    if (cob === 'cereja') { torno([[0, 3.2], [.44, 3.22], [.5, 3.32], [.4, 3.44], [.2, 3.5], [0, 3.52]], '#fffaf0', 0, 0, 0, g); M(new THREE.SphereGeometry(.34, 36, 26), plast('#e11d2e'), 0, 3.74, 0, g); const c = new THREE.CatmullRomCurve3([[0, 4.02, 0], [.05, 4.3, 0], [.24, 4.56, 0]].map(q => new THREE.Vector3(...q))); M(new THREE.TubeGeometry(c, 20, .045, 10), plast('#2f8f3a'), 0, 0, 0, g); }
+    if (cob === 'granulado') { const cores = ['#6b2f14', '#ffd21f', '#2f7bff', '#22b455', '#ffffff', '#7c3aed']; for (let i = 0; i < 74; i++) { const y = 1 - (i + .5) / 74 * 1.12, r = Math.sqrt(1 - y * y), a = i * 2.39996, m = M(new THREE.CapsuleGeometry(.05, .15, 6, 10), plast(cores[i % 6]), Math.sin(a) * r * .82, 2.62 + y * .82, Math.cos(a) * r * .82, g); m.lookAt(Math.sin(a) * r * 9, 2.62 + y * 9, Math.cos(a) * r * 9); m.rotateZ(i * 1.7); } } return g; }
+  /** caneca de chocolate quente */
+  function canecaChoc() { const g = new THREE.Group(); torno([[0, 0], [.86, 0], [.94, .08], [.98, 1.7], [1.0, 1.76], [.9, 1.78], [.88, 1.6], [0, 1.58]], '#e11d48', 0, 0, 0, g); M(cil(.99, .97, .34), plast('#fff3e0'), 0, .92, 0, g); M(cil(.9, .9, .04), plast('#6b3416'), 0, 1.66, 0, g); const h = M(new THREE.TorusGeometry(.46, .13, 18, 44), plast('#e11d48'), 1.06, .92, 0, g); h.scale.y = 1.15; for (const [x, z, r] of [[-.3, .22, .24], [.24, .36, .22], [.02, -.26, .24]]) { const m = M(caixa(.36, .3, .36, .1), plast('#fffaf0'), x, 1.78, z, g); m.rotation.y = x * 3; m.rotation.z = r - .2; } return g; }
   const vol = m => { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, v = b.getSize(new THREE.Vector3()); return Math.min(v.x, v.y); };
   const faixa = (a, p) => { const o = []; for (let x = -a; x <= a + 1e-6; x += p) o.push(x); return o; };
   // nome: [objeto, largura, altura (px), pixels por unidade, centro y, inclinação da câmera (graus), ângulos, contorno branco]
@@ -269,7 +277,11 @@ import fonteJson from './poppins-3d.json';
     noveloCoral: () => [novelo('#f4655f', '#d94a48'), 400, 400, 155, 1.1, 8, faixa(20, 2.5), 1],
     noveloAzul: () => [novelo('#3b82f6', '#2563eb'), 400, 400, 155, 1.1, 8, faixa(12, 3), 1],
     noveloAmarelo: () => [novelo('#ffd23f', '#f2b705'), 400, 400, 155, 1.1, 8, faixa(12, 3), 1],
-    manequim: () => [manequim(), 400, 860, 155, 2.45, 6, faixa(24, 2), 1] };
+    manequim: () => [manequim(), 400, 860, 155, 2.45, 6, faixa(24, 2), 1],
+    casquinha: () => [casquinha(), 380, 660, 155, 1.72, 8, faixa(24, 3), 1],
+    casquinhaCereja: () => [casquinha('cereja'), 380, 820, 155, 2.25, 8, faixa(24, 3), 1],
+    casquinhaGranulado: () => [casquinha('granulado'), 380, 660, 155, 1.75, 8, faixa(24, 3), 1],
+    canecaChoc: () => [canecaChoc(), 520, 460, 155, .98, 14, faixa(24, 3), 1] };
   const SS = 2, r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false }); r.setPixelRatio(1); r.toneMapping = THREE.NoToneMapping; r.setClearColor(0, 0);
   const S = new THREE.Scene(); S.add(new THREE.AmbientLight('#ffffff', 1.12)); const sol = new THREE.DirectionalLight('#ffffff', 2.06); sol.position.set(-3.5, 6, 6); S.add(sol);
   const Q = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
