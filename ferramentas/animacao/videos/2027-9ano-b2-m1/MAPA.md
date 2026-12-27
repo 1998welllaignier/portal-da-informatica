@@ -56,3 +56,6 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 1 i
 - **Efeitos usados:** pullback 2/2 · match cut 1/2 (os três castelos viram computadores) · track matte 1/1 · glitch 1/2 (só nos anúncios da cena 1). O “split text” virou cartões que colam na palavra.
 - **3D:** celular, notebook, monitor e pen drive (peças que já existiam; nenhuma nova). Cavalo, invasores, guarda e pedreiros em 2D, porque mudam de cara e de cor.
 - **Legenda (trocas):** nenhuma.
+
+### Depois do júri (27/12/2026)
+Abertura com a pergunta “QUEM ENTROU NO CELULAR?” no lugar de “OS PROGRAMAS DO MAL!” (que a legenda já mostra) · balão da Júlia cresce em “de malware!” · cadeados fechados com o verme já dentro dos castelos · placa dos soldados inteira em “escondia” · fichas roubadas no papel até “dados”, pombo só em “manda” · criminoso maior na janela, com seta · cena 8 termina com o adware e os anúncios no mesmo quadro · brechas na muralha desde o começo da cena 11 (os olhos acendem em “brechas”) · Júlia séria nos alertas · câmera da 6 e da 13 sem cobrir castelo nem pés · na cena 14, o jogo da loja oficial é outro (“Voa, pipa!”).

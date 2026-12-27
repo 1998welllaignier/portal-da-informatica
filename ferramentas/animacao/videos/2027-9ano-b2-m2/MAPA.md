@@ -40,3 +40,22 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 2 i
 3. O exemplo da apostila é “Oi, mãe”; na história, é a avó, para o caso não ficar igual ao da Mão na massa.
 4. “DDoS” é falado letra por letra. Muita gente diz “dê-dós”; se o senhor preferir assim, muda só a nota de pronúncia.
 5. Peças novas: a fachada vista por trás e a boiada. Mostrar as cenas 4 e 11 numa amostra de 20 a 30 s antes do vídeo inteiro.
+
+## O que mudou na montagem (27/12/2026)
+- **Tempos da voz corrigidos:** no `palavras.js`/`palavras.json`, a cena 8 estava até 1,9 s fora (“0000”, “0001”, “E continua”). Conferido no som e com o Whisper; também acertei “clique aqui”, “Nada!”, “oficial”, “um print” e “Avisou a mãe” (0,2 a 0,35 s).
+- **Placar dos 3 cartazes:** a regra do jogo fica no alto da tela da cena 2 à 13 e volta na 15. Cada nome falado dá rosto a um cartaz; ✓ na 13 e na 15.
+- **Bandidos:** chegam como vulto e ganham cor em “Ele sorri”, “Ele senta” e “terceiro”. O cartaz só ganha rosto quando a voz diz o nome do ataque. Nenhuma arma, em nenhum lugar.
+- **Dupla em todas as cenas** (a 4 é só do Rafa): na 3, atrás do feno; na 8 e na 10, atrás do balcão; na 9, dos lados do quadro; na 11, numa varanda com grade (no lugar do telhado, para ninguém imitar).
+- **Cena 3:** o banco fica com cadeado e ✓ o tempo todo; quem entrega documento, chave e dinheiro é o próprio morador. “Troquei de cavalo” virou um cavalinho de pau.
+- **Cena 4 (plano assinatura):** a fachada é projetada de verdade no giro. Atrás dela há um balde “SENHAS” com a chave do Rafa.
+- **Cena 5:** o Bom de Papo pesca por cima da fachada; MENSAGEM e SITE FALSO ficam pendurados na linha. O carimbo PHISHING aparece no cartaz grande da cena 13 (no pequeno ficaria ilegível).
+- **Cena 6:** os erros de português da mensagem (“Clike”, “nao”) são de propósito e só são sublinhados em “erros”.
+- **Cena 8:** o mostrador conta em ordem até “acertar”, e aí o cofre abre.
+- **Cena 9:** são 10.000 chaves desenhadas de verdade (100 fileiras de 100).
+- **Cena 11:** a vista do alto virou a rua inteira, com a boiada vindo dos dois lados e do fundo; a boa leitura da porta entupida pedia isso.
+- **Cena 12:** 8 computadores grandes e uma multidão de pequenos, todos ligados ao site.
+- **Cena 13:** a placa 2 diz “AVISAR A MÃE”, como a voz.
+- **Despedida (15):** no lugar do boizinho (que era a arma do ataque), quem volta é a **bola de mato** da abertura e da cena 4, de chapéu de xerife, rolando rumo ao pôr do sol.
+- **Efeitos:** pullback 2/2 · match cut 2/2 (cofre → programa; bois → computadores) · track matte 1/1 · glitch 1/2.
+- **3D:** monitor e telefone de mesa (já existiam; nenhuma peça nova).
+- **Legenda (trocas):** “0000” e “0001” na cena 8, “10.000” na cena 9, conferidas na tela.
