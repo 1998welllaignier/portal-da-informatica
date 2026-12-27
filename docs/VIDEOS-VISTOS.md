@@ -69,3 +69,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 34 | 6º 2º bim M1 · Algoritmos: o robô que faz tudo ao pé da letra | 4:31 |
 | 35 | 7º 2º bim M1 · Grafos: a constelação do bairro | 4:33 |
 | 40 | 8º 2º bim M2 · DNS: a agenda da internet | 4:28 |
+| 41 | 7º 2º bim M3 · Grafos de amizades: o Festival das Fitas | 4:19 |

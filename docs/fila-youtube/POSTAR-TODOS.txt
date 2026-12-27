@@ -709,3 +709,24 @@ Depois do vídeo, abra a Missão 2 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 41 · 41-7o-ano-2o-bim-M3-Grafos-de-amizades.mp4
+TÍTULO: 7º ano · 2º bim. 2027 · Missão 3: Grafos de amizades: o Festival das Fitas! | Prof. Welington Laignier
+DESCRIÇÃO:
+No Festival das Fitas da escola, cada amizade vira uma fita. Aí, a Caixa das Sugestões cospe uma fichinha para a Duda: talvez você conheça a Marina. Mas a Duda nunca falou com ela! Como a caixa escolheu esse nome? A resposta está nas fitas.
+
+Neste vídeo:
+• grafo de amizades: pessoas são vértices e amizades são arestas
+• grafo sem peso
+• grau: o número de amizades
+• amigo em comum
+• distância: o número de arestas do caminho mais curto
+• como nasce uma sugestão de amizade
+• rede social e a idade mínima
+• segurança: sugestão não quer dizer confiança
+• onde eu uso isso: redes sociais, grupo da turma e pesquisa de saúde
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 2º bimestre 2027
