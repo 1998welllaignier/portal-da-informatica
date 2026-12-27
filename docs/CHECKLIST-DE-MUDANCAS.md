@@ -5,7 +5,7 @@
 > Qualquer IA que mexer no portal segue esta lista **no fim de cada mudança**, antes do commit.
 
 ## Sempre, em qualquer mudança
-- [ ] **🔎 Mudou algo que aparece na tela?** Conferir em **3 tamanhos** (1366×641, 1366×768 e 390×844) e com os avisos abertos. A caixa de ferramentas antiga voltou em 12/2026 porque só foi testada em 1366×768. Verificador: `ferramentas/telas/pente-fino.js` (partes aluno1 a aluno4, prof1, prof2 e janelas) e os testes `roteiro-revisao-aluno` e `roteiro-revisao-prof`.
+- [ ] **🔎 Mudou algo que aparece na tela?** Conferir em **3 tamanhos** (1366×641, 1366×768 e 390×844) e com os avisos abertos. A caixa de ferramentas antiga voltou em 12/2026 porque só foi testada em 1366×768. Verificador: `ferramentas/telas/pente-fino.js` (partes aluno1 a aluno4, prof1, prof2 e janelas) e os testes `roteiro-revisao-aluno` e `roteiro-revisao-prof`. Mexeu em apostila: `pente-conteudo.js` (`AP="id"`); em jogo, história ou apresentação: `pente-extras.js`; em folha impressa: `folhas.js`; antes de uma publicação grande: a bateria com `ALTURA=641 PENTE=1` e o `pente-carona.py`.
 - [ ] **📋 `docs/QUADRO.md` (OBRIGATÓRIO):** a sua linha diz o que você está fazendo e em que etapa; ao terminar, o resultado vai para "✅ Feito" com data e hora e o próximo passo fica escrito.
 - [ ] **❓ "Para que serve esta aba e como usar"** da(s) aba(s) afetada(s) (`AJUDA` em `js/painel.js`) explica o jeito novo.
 - [ ] **`docs/PADRAO-DE-QUALIDADE.md`**: a regra nova entra no mesmo dia.
