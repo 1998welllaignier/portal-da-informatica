@@ -52,7 +52,7 @@ Lá vai o baú! O pirata interceptou, sacudiu, espiou pela fechadura e só viu u
 Na ilha, o gato tirou da coleira a chave privada: secreta, só do dono. Ela serve para abrir. Abrir é decifrar: a mensagem volta ao normal. A pública fecha. A privada abre. E ela nunca sai da ilha!
 
 [animado, juntando as peças; alertando no fim]
-Essa é a ideia do HTTPS. O S vem de secure, seguro em inglês: é o jeito seguro de o site e o navegador conversarem, com os dados cifrados. Procure o HTTPS no começo do endereço e o cadeado. Só tem HTTP? Não digite a senha!
+Essa é a ideia do HTTPS. O S vem de secure, seguro em inglês: é o jeito seguro de o site e o navegador conversarem, com os dados cifrados. Procure o HTTPS no começo do endereço. Do lado, costuma aparecer um cadeado, mas alguns navegadores mostram outro desenho. Só tem HTTP? Não digite a senha!
 
 [confiante, depois desconfiado; divertido ao revelar o rato]
 O Rafa viu uma ilha com um cadeadão na porta e remou para lá. A Júlia leu a placa: Loja do Rato! Era um rato, com orelhas de gato. O cadeado diz que a conversa é cifrada, mas não garante que o site é honesto. Confira sempre o nome!
@@ -64,7 +64,7 @@ Nas conversas entre amigos, existe a criptografia de ponta a ponta: só quem man
 O Rafa conferiu: HTTPS, cadeado e o nome certo, Loja do Gato. A senha viajou trancada, o pirata ficou a ver navios, e o controle chegou! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
-Onde eu uso isso? No site do banco e nas lojas on-line: confira o HTTPS e o cadeado. Nos aplicativos de mensagens com criptografia de ponta a ponta. E no portal da escola, que também começa com HTTPS.
+Onde eu uso isso? No site do banco e nas lojas on-line: confira o HTTPS e o nome do site. Nos aplicativos de mensagens com criptografia de ponta a ponta. E no portal da escola, que também começa com HTTPS.
 
 [animado, chamando a turma]
 Agora é com vocês: abram a Missão 4 no portal e protejam essa mensagem!
