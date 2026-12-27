@@ -180,7 +180,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     vf: [
       { v: true, why: "Duplo clique abre pastas, arquivos e programas." },
-      { v: false, corrigir: { trecho: "apenas esconde o programa na barra de tarefas", opcoes: ["apenas esconde o programa na barra de tarefas", "fecha a janela e o programa"], certo: "fecha a janela e o programa" }, why: "Quem esconde é o ➖ Minimizar; o ❌ fecha." },
+      { v: false, corrigir: { trecho: "apenas esconde o programa na barra de tarefas", opcoes: ["apenas esconde o programa na barra de tarefas", "fecha a janela e o programa", "deixa a janela do tamanho da tela toda"], certo: "fecha a janela e o programa" }, why: "Quem esconde é o ➖ Minimizar; o ❌ fecha." },
       { v: true, why: "Backspace apaga a letra antes do cursor." },
       { v: true, why: "Shift segurado faz maiúscula." },
       { v: true, why: "A rodinha rola a página." }
@@ -242,7 +242,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
       { tipo: "escolha", titulo: "RAM, armazenamento e touchscreen",
         perguntas: [
           { p: "A luz acabou e o trabalho que não estava salvo sumiu. Ele estava só na:", opcoes: ["Memória RAM", "HD", "Pen drive"], certo: 0, why: "A RAM apaga tudo quando o computador desliga." },
-          { p: "Onde os arquivos ficam guardados mesmo com o computador desligado?", opcoes: ["No armazenamento (HD ou SSD)", "Na memória RAM", "No monitor"], certo: 0, why: "Armazenamento guarda para depois." },
+          { p: "Onde os arquivos ficam guardados mesmo com o computador desligado?", opcoes: ["No armazenamento (HD ou SSD)", "Na memória RAM, que é bem rápida", "No processador, que faz as contas"], certo: 0, why: "Armazenamento guarda para depois." },
           { p: "A tela touchscreen do celular é:", opcoes: ["De entrada e de saída", "Só de entrada", "Só de saída"], certo: 0, why: "Recebe o toque (entrada) e mostra a imagem (saída)." },
           { p: "O SSD é mais rápido que o HD porque:", opcoes: ["Não tem disco girando", "É maior", "Fica fora do computador"], certo: 0, why: "SSD = unidade de estado sólido, sem disco girando." }],
         explicacao: "RAM = o que está aberto agora (apaga ao desligar). HD e SSD = armazenamento (guardam). Touchscreen = entrada e saída. SSD não tem disco girando, por isso é mais rápido." },
@@ -293,7 +293,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     turbo: [
       { tipo: "escolha", titulo: "Por que salvar?",
         perguntas: [
-          { p: "Por que a RAM perde tudo quando falta energia e o HD não?", opcoes: ["A RAM só guarda o que está aberto agora e precisa de energia; o HD guarda para depois", "O HD é maior que a RAM", "A RAM fica fora do gabinete"], certo: 0, why: "RAM = memória do momento; armazenamento = memória que fica." },
+          { p: "Por que a RAM perde tudo quando falta energia e o HD não?", opcoes: ["A RAM só guarda enquanto tem energia; o HD guarda para depois", "A RAM fica fora do gabinete, e o HD fica dentro, protegido", "O HD tem uma bateria própria, e a RAM não tem"], certo: 0, why: "RAM = memória do momento; armazenamento = memória que fica." },
           { p: "Qual é o jeito de não perder o trabalho se a luz acabar?", opcoes: ["Salvar sempre (Ctrl + S)", "Deixar o monitor ligado", "Aumentar o volume"], certo: 0, why: "Salvar leva o trabalho da RAM para o armazenamento." }],
         explicacao: "Quem está só na RAM se apaga ao desligar. Salvar guarda no armazenamento (HD/SSD), que não precisa de energia para manter os arquivos." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "sim_pc", titulo: "🧮 No computador: a conta da cantina",
@@ -321,11 +321,11 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "HD, SSD, pen drive e cartão de memória guardam arquivos. A RAM apaga ao desligar; monitor é saída e teclado é entrada." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "saída", opcoes: ["saída", "entrada"], certo: "entrada" }, why: "O microfone recebe a voz: é entrada." },
+      { v: false, corrigir: { trecho: "saída", opcoes: ["saída", "entrada", "armazenamento"], certo: "entrada" }, why: "O microfone recebe a voz: é entrada." },
       { v: true, why: "A CPU faz os cálculos." },
       { v: true, why: "A impressora entrega o resultado no papel." },
       { v: true, why: "Recebe o toque e mostra a imagem." },
-      { v: false, corrigir: { trecho: "A memória RAM", opcoes: ["A memória RAM", "O HD"], certo: "O HD" }, why: "A RAM apaga tudo ao desligar; quem guarda é o armazenamento (HD, SSD)." }
+      { v: false, corrigir: { trecho: "A memória RAM", opcoes: ["A memória RAM", "O HD", "O processador"], certo: "O HD" }, why: "A RAM apaga tudo ao desligar; quem guarda é o armazenamento (HD, SSD)." }
     ]
   },
 
@@ -335,7 +335,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     gancho: {"html": "<p>📱 O celular do Davi está com dois problemas: o <b>jogo fecha sozinho</b> toda hora, e a <b>tela está rachada</b>.</p><p>🤔 Um desses problemas é de <b>hardware</b> e o outro é de <b>software</b>. Qual é qual? E quem resolve cada um?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: o jogo travou e a tela rachou", "enunciado": "<p>Lembra do celular do Davi? O <b>jogo fecha sozinho</b> e a <b>tela está rachada</b>. Resolva cada problema do jeito certo: o que é de <b>software</b> e o que é de <b>hardware</b>.</p>", "abertas": ["web", "jogo"], "inicioWeb": "lojadeapps.app/corrida", "web": {"lojadeapps.app/corrida": {"titulo": "Loja de Aplicativos: Corrida Maluca", "html": "<p>🏎️ <b>Corrida Maluca</b> · versão 1.0</p><p>⚠️ Esta versão tem um erro que faz o jogo fechar sozinho. <b>Já existe uma versão nova que conserta o erro.</b></p><button data-ev='atualizar' data-k='pg:atualizar' class='pri'>⬆️ Atualizar o jogo</button><hr><p>📱 Tela quebrada, bateria estufada ou botão que não funciona?</p><button data-ev='assistencia' data-k='pg:assistencia' data-ir='lojadeapps.app/assistencia'>🔧 Procurar assistência técnica</button>"}, "lojadeapps.app/assistencia": {"titulo": "Assistência técnica", "html": "<p>🔧 <b>Assistência técnica</b></p><p>Peças quebradas (hardware) precisam de conserto ou troca feitos por um técnico. Nenhum programa conserta uma tela rachada!</p>"}}, "passos": [{"faca": "O jogo travou de novo! Programa com problema é <b>software</b>. Primeiro, <b>feche</b> o jogo no <b>X</b>.", "ok": "fechar:jan:jogo", "onde": "jan:jogo:fechar"}, {"faca": "Na loja de aplicativos, conserte o software: clique em <b>⬆️ Atualizar o jogo</b>.", "ok": "pagina:atualizar", "onde": "pg:atualizar", "dica": "Software se conserta com atualização: a versão nova corrige o erro."}, {"faca": "E a <b>tela rachada</b>? Tela é uma peça (<b>hardware</b>): atualização não conserta. Clique em <b>🔧 Procurar assistência técnica</b>.", "ok": "pagina:assistencia", "onde": "pg:assistencia"}], "fimMsg": "Problema de software (o jogo travando) se resolve com atualização; problema de hardware (a tela rachada) precisa de conserto da peça. Você resolveu os dois!", "explicacao": "Software é programa: conserta com atualização. Hardware é peça: conserta com técnico ou troca da peça."},
-      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "O aplicativo de mensagens travou e fechou sozinho. Esse problema é de…", "opcoes": ["Software", "Hardware", "Os dois ao mesmo tempo"], "certo": 0, "why": "O aplicativo é um programa: é <b>software</b>."}, {"p": "O cabo do carregador rompeu. Esse problema é de…", "opcoes": ["Hardware", "Software", "Sistema operacional"], "certo": 0, "why": "O cabo é uma peça física, dá para tocar: é <b>hardware</b>."}, {"p": "Você ligou o computador e apareceu a área de trabalho com as janelas. Quem comanda isso?", "opcoes": ["O sistema operacional (como o Windows)", "O mouse", "O navegador"], "certo": 0, "why": "O <b>sistema operacional</b> é o primeiro programa que você vê funcionar quando liga o computador e comanda o resto."}]}],
+      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "O aplicativo de mensagens travou e fechou sozinho. Esse problema é de…", "opcoes": ["Software", "Hardware", "Os dois ao mesmo tempo"], "certo": 0, "why": "O aplicativo é um programa: é <b>software</b>."}, {"p": "O cabo do carregador rompeu. Esse problema é de…", "opcoes": ["Hardware", "Software", "Sistema operacional"], "certo": 0, "why": "O cabo é uma peça física, dá para tocar: é <b>hardware</b>."}, {"p": "Você ligou o computador e apareceu a área de trabalho com as janelas. Quem comanda isso?", "opcoes": ["O sistema operacional", "O navegador de internet", "O monitor"], "certo": 0, "why": "O <b>sistema operacional</b> é o primeiro programa que você vê funcionar quando liga o computador e comanda o resto."}]}],
     pratica: [
       { tipo: "mensagens", titulo: "Hardware ou software?", app: "🧐 O que é isso?",
         botoes: [{ id: "H", rot: "🔧 Hardware" }, { id: "S", rot: "💿 Software" }],
@@ -396,7 +396,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         perguntas: [
           { p: "O computador sem nenhum software:", opcoes: ["Não faz nada", "Funciona normalmente", "Fica mais rápido"], certo: 0, why: "O hardware precisa dos programas para saber o que fazer." },
           { p: "Qual é o primeiro programa que você vê funcionar quando liga o computador e que comanda o resto?", opcoes: ["O sistema operacional", "O navegador", "O jogo"], certo: 0, why: "O sistema operacional é o primeiro programa que você vê funcionar quando liga o computador." },
-          { p: "O aviso “atualizar agora” no celular serve para:", opcoes: ["Melhorar o software, corrigir erros e aumentar a segurança", "Trocar a tela", "Apagar as fotos"], certo: 0, why: "Atualização melhora o software." }],
+          { p: "O aviso “atualizar agora” no celular serve para:", opcoes: ["Corrigir erros e aumentar a segurança", "Apagar as fotos para abrir espaço", "Avisar que o celular está velho"], certo: 0, why: "Atualização melhora o software." }],
         explicacao: "Hardware e software trabalham juntos. O sistema operacional comanda tudo. Atualizações melhoram e protegem o software." }
     ],
     desafio: [
@@ -473,10 +473,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     vf: [
       { v: true, why: "O mouse é uma peça física." },
-      { v: false, corrigir: { trecho: "hardware", opcoes: ["hardware", "software"], certo: "software" }, why: "Navegador é programa (aplicativo)." },
+      { v: false, corrigir: { trecho: "hardware", opcoes: ["hardware", "software", "sistema operacional"], certo: "software" }, why: "Navegador é programa (aplicativo)." },
       { v: true, why: "É o primeiro programa que você vê funcionar quando liga o computador e comanda tudo." },
       { v: true, why: "Android (celular) e Windows (computador)." },
-      { v: false, corrigir: { trecho: "funciona sozinho, sem nenhum software", opcoes: ["funciona sozinho, sem nenhum software", "precisa de software para funcionar"], certo: "precisa de software para funcionar" }, why: "Sem software o hardware não faz nada." }
+      { v: false, corrigir: { trecho: "funciona sozinho, sem nenhum software", opcoes: ["funciona sozinho, sem nenhum software", "precisa de software para funcionar", "só precisa do teclado e do mouse para funcionar"], certo: "precisa de software para funcionar" }, why: "Sem software o hardware não faz nada." }
     ]
   },
 
@@ -486,7 +486,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     gancho: {"html": "<p>📂 A Lara salvou o trabalho de Ciências, mas agora <b>não acha</b> o arquivo. Ela lembra só que era uma <b>foto</b> e que estava escrito “ciencias” no nome.</p><p>🤔 Como ela pode descobrir <b>onde</b> o arquivo foi parar e <b>que tipo</b> de arquivo ele é?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: ache o trabalho perdido da Lara", "enunciado": "<p>Lembra da Lara? Ela não acha o trabalho de Ciências. Ela lembra só que era uma <b>foto</b> e que tinha <b>ciencias</b> no nome. Use o Explorador de Arquivos para achar!</p>", "abertas": ["exp"], "inicioPasta": "Documentos", "pastas": {"Documentos": [{"nome": "redacao-ferias", "ext": "txt"}, {"nome": "tabuada", "ext": "txt"}, {"nome": "ciencias-planta-feijao", "ext": "jpg", "figura": "🌱"}, {"nome": "ciencias-resumo", "ext": "txt"}, {"nome": "hino-da-escola", "ext": "mp3"}, {"nome": "foto-do-time", "ext": "jpg", "figura": "⚽"}, {"nome": "lista-de-compras", "ext": "txt"}, {"nome": "desenho-mapa", "ext": "jpg", "figura": "🗺️"}]}, "passos": [{"faca": "Primeiro, ligue as <b>Extensões</b> (botão lá em cima, à direita) para ver o tipo de cada arquivo.", "ok": "extensoes:sim", "onde": "exp:ext"}, {"faca": "São muitos arquivos! Use a <b>busca</b> do Explorador: digite <b>ciencias</b> e aperte <b>Enter</b>.", "ok": "/^buscar:.*cienc/", "onde": "exp:busca", "dica": "A caixa de busca fica no alto da janela, à direita."}, {"faca": "Apareceram dois arquivos com <b>ciencias</b>. O trabalho era uma <b>foto</b>: abra o que termina em <b>.jpg</b>.", "ok": "/^abrir:arq:ciencias.*\\.jpg$/", "onde": "arq:ciencias-planta-feijao.jpg", "erros": {"abrir:arq:*": "Esse não é foto. Foto termina em <b>.jpg</b>."}}], "fimMsg": "Achou! Com a busca e a extensão (.jpg = foto), a Lara encontrou o trabalho em segundos.", "explicacao": "Para achar um arquivo: use a busca do Explorador com uma parte do nome e confira a extensão para saber o tipo (.jpg é foto, .txt é texto)."},
-      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Você baixou o boletim em PDF pelo navegador. Em que pasta ele costuma ir parar?", "opcoes": ["Downloads", "Área de trabalho", "Lixeira"], "certo": 0, "why": "O que você baixa da internet vai para a pasta <b>Downloads</b>."}, {"p": "O arquivo se chama <b>festa.jpg</b>. Que tipo de arquivo ele é?", "opcoes": ["Imagem (foto)", "Música", "Texto"], "certo": 0, "why": "A extensão <b>.jpg</b> mostra que é uma imagem."}, {"p": "Você está fazendo um trabalho e quer guardar o que já fez sem fechar nada. Qual atalho usa?", "opcoes": ["Ctrl + S", "Ctrl + Z", "Enter"], "certo": 0, "why": "<b>Ctrl + S</b> salva o trabalho na hora."}]}],
+      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Você baixou o boletim em PDF pelo navegador. Em que pasta ele costuma ir parar?", "opcoes": ["Downloads", "Área de trabalho", "Lixeira"], "certo": 0, "why": "O que você baixa da internet vai para a pasta <b>Downloads</b>."}, {"p": "O arquivo se chama <b>festa.jpg</b>. Que tipo de arquivo ele é?", "opcoes": ["Imagem (foto)", "Música", "Texto"], "certo": 0, "why": "A extensão <b>.jpg</b> mostra que é uma imagem."}, {"p": "Você está fazendo um trabalho e quer guardar o que já fez sem fechar nada. Qual atalho usa?", "opcoes": ["Ctrl + S", "Shift", "Enter"], "certo": 0, "why": "<b>Ctrl + S</b> salva o trabalho na hora."}]}],
     pratica: [
       { tipo: "sim_pc", titulo: "📁 No computador: crie a sua pasta e organize os arquivos",
         enunciado: "<p>No Explorador de Arquivos do computador de treino, você vai criar uma pasta, dar nome, guardar arquivos nela e usar a Lixeira. O <strong>Bit</strong> confere cada passo.</p>",
@@ -631,11 +631,11 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "Nome bom é claro: diz o assunto. Nomes como asdfgh ou novo arquivo (3) fazem você perder tempo procurando depois." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "imagem", opcoes: ["imagem", "áudio (música)"], certo: "áudio (música)" }, why: ".mp3 é áudio; imagem é .jpg ou .png." },
+      { v: false, corrigir: { trecho: "imagem", opcoes: ["imagem", "áudio (música)", "texto"], certo: "áudio (música)" }, why: ".mp3 é áudio; imagem é .jpg ou .png." },
       { v: true, why: "Pastas podem ter pastas dentro." },
       { v: true, why: "O caminho é o endereço do arquivo." },
       { v: true, why: "S de save (salvar)." },
-      { v: false, corrigir: { trecho: "um ótimo nome", opcoes: ["um ótimo nome", "um nome ruim"], certo: "um nome ruim" }, why: "Nome bom diz o assunto do arquivo." }
+      { v: false, corrigir: { trecho: "um ótimo nome", opcoes: ["um ótimo nome", "um nome ruim", "um nome que diz o assunto do arquivo"], certo: "um nome ruim" }, why: "Nome bom diz o assunto do arquivo." }
     ]
   },
 
@@ -645,7 +645,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     gancho: {"html": "<p>📝 Na ficha de cadastro do clube de futebol, a Yara escreveu o <b>telefone</b> na caixinha de “idade” e a <b>idade</b> na caixinha de “telefone”.</p><p>🤔 Por que o computador <b>reclamou</b>? Telefone não é número?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: a ficha do clube de futebol", "enunciado": "<p>Lembra da ficha da Yara? Agora é você que vai preencher o cadastro do clube, colocando <b>cada dado no tipo certo</b> (pode inventar os dados, não use os seus de verdade).</p>", "abertas": ["web"], "inicioWeb": "clubedabola.app/cadastro", "web": {"clubedabola.app/cadastro": {"titulo": "Clube da Bola: cadastro", "html": "<p>⚽ <b>Cadastro do Clube da Bola</b></p><label class='campo'>Nome do jogador (texto)<input data-campo='nome' data-k='pg:nome' placeholder='Ex.: Leo Souza'></label><label class='campo'>Idade (número)<input data-campo='idade' data-k='pg:idade' placeholder='Ex.: 11'></label><label class='campo'>Telefone (texto feito de algarismos)<input data-campo='telefone' data-k='pg:telefone' placeholder='Ex.: (94) 99999-0000'></label><label><input type='checkbox' data-ev='regras' data-k='pg:regras'> Li e aceito as regras do clube (sim ou não)</label><button data-ev='enviar' data-k='pg:enviar' class='pri'>Enviar cadastro</button>"}}, "passos": [{"faca": "Em <b>Nome</b>, digite um nome inventado (é um dado do tipo <b>texto</b>).", "ok": {"estado": "campo", "nome": "nome", "regex": "[a-zà-ú]{2,}"}, "onde": "pg:nome", "demo": [["digitar", "pg:nome", "Leo Souza"]]}, {"faca": "Em <b>Idade</b>, digite só o <b>número</b> (ex.: 11). Idade é número: dá para fazer conta com ela.", "ok": {"estado": "campo", "nome": "idade", "regex": "^\\d{1,2}$"}, "onde": "pg:idade", "demo": [["digitar", "pg:idade", "11"]], "dica": "Só algarismos, sem letras: 11."}, {"faca": "Em <b>Telefone</b>, digite um telefone inventado. Telefone é <b>texto</b> feito de algarismos: ninguém faz conta com ele!", "ok": {"estado": "campo", "nome": "telefone", "regex": "^[\\d() -]{8,}$"}, "onde": "pg:telefone", "demo": [["digitar", "pg:telefone", "(94) 99999-0000"]], "dica": "Use algarismos, parênteses e traço: (94) 99999-0000."}, {"faca": "Marque a caixinha <b>Li e aceito as regras</b>. Ela só pode ser <b>sim ou não</b>: é um dado <b>lógico</b>.", "ok": {"estado": "marcado", "nome": "regras"}, "onde": "pg:regras"}, {"faca": "Clique em <b>Enviar cadastro</b>.", "ok": "pagina:enviar", "onde": "pg:enviar"}], "fimMsg": "Cadastro feito com cada dado no tipo certo: nome é texto, idade é número, telefone é texto de algarismos e o aceite é lógico (sim ou não)!", "explicacao": "Cada campo de um cadastro espera um tipo de dado: texto, número, data ou lógico (sim/não). Dado no lugar errado faz o computador reclamar."},
-      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "No cadastro da loja, o campo “Aceita receber ofertas?” só pode ser sim ou não. Que tipo de dado é?", "opcoes": ["Lógico (verdadeiro ou falso)", "Texto", "Data"], "certo": 0, "why": "Sim ou não é o tipo <b>lógico</b> (verdadeiro ou falso)."}, {"p": "O CEP <b>68505-000</b> é feito de algarismos. Que tipo de dado ele é?", "opcoes": ["Texto", "Número", "Lógico"], "certo": 0, "why": "Ninguém faz contas com CEP: ele é um nome feito de algarismos, então é <b>texto</b>."}, {"p": "A playlist com as músicas, uma depois da outra, em ordem, é um exemplo de…", "opcoes": ["Lista", "Tabela", "Dado lógico"], "certo": 0, "why": "Vários dados em ordem, um depois do outro, formam uma <b>lista</b>."}]}],
+      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "No cadastro da loja, o campo “Aceita receber ofertas?” só pode ser sim ou não. Que tipo de dado é?", "opcoes": ["Lógico", "Texto", "Número"], "certo": 0, "why": "Sim ou não é o tipo <b>lógico</b> (verdadeiro ou falso)."}, {"p": "O CEP <b>68505-000</b> é feito de algarismos. Que tipo de dado ele é?", "opcoes": ["Texto", "Número", "Lógico"], "certo": 0, "why": "Ninguém faz contas com CEP: ele é um nome feito de algarismos, então é <b>texto</b>."}, {"p": "A playlist com as músicas, uma depois da outra, em ordem, é um exemplo de…", "opcoes": ["Lista", "Tabela", "Dado lógico"], "certo": 0, "why": "Vários dados em ordem, um depois do outro, formam uma <b>lista</b>."}]}],
     pratica: [
       { tipo: "mensagens", titulo: "Número ou texto?", app: "🔢 Que tipo é?",
         botoes: [{ id: "N", rot: "🔢 Número (faz conta)" }, { id: "T", rot: "🔤 Texto" }],
@@ -702,7 +702,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { p: "A lista de chamada é um exemplo de:", opcoes: ["Lista", "Imagem", "Dado lógico"], certo: 0, why: "Nomes um depois do outro, em ordem." },
           { p: "O boletim, com aluno, nota e faltas, é um exemplo de:", opcoes: ["Tabela", "Lista", "Som"], certo: 0, why: "Linhas (alunos) e colunas (nota, faltas)." },
           { p: "Numa tabela, as linhas são:", opcoes: ["Deitadas", "Em pé", "Apagadas"], certo: 0, why: "Linhas deitadas; colunas em pé." },
-          { p: "O que o computador consegue fazer com dados do tipo número?", opcoes: ["Contas, como somar e tirar a média", "Tocar", "Recortar"], certo: 0, why: "Número serve para conta." }],
+          { p: "O que o computador consegue fazer com dados do tipo número?", opcoes: ["Contas, como a média", "Tocar como música", "Trocar por imagens"], certo: 0, why: "Número serve para conta." }],
         explicacao: "Lista = dados em ordem, um depois do outro. Tabela = linhas (deitadas) e colunas (em pé). Números servem para contas." }
     ],
     desafio: [
@@ -771,7 +771,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { t: "R$ 12,00", certo: false, why: "É um valor em dinheiro: número." },
           { t: "6º ano", certo: false, why: "É texto que identifica a série." }],
         dicas: ["Data tem dia e mês (e às vezes ano)."],
-        explicacao: "Datas têm dia, mês e ano. Pontos (120), dinheiro (R$ 12,00) e série (6º ano) são outros tipos de dado." },
+        explicacao: "Data tem dia e mês (e pode ter o ano). Pontos (120), dinheiro (R$ 12,00) e série (6º ano) são outros tipos de dado." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "rota", titulo: "Do cadastro à confirmação",
         enunciado: "<p>Clique nas etapas <strong>na ordem</strong> do que acontece quando você se inscreve no clube de leitura pelo computador.</p>",
         etapas: [
@@ -785,7 +785,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     vf: [
       { v: true, why: "Idade serve para contas." },
-      { v: false, corrigir: { trecho: "um dado usado para fazer contas", opcoes: ["um dado usado para fazer contas", "um dado do tipo texto"], certo: "um dado do tipo texto" }, why: "Ninguém soma telefones: é texto." },
+      { v: false, corrigir: { trecho: "um dado usado para fazer contas", opcoes: ["um dado usado para fazer contas", "um dado do tipo texto", "um dado lógico (verdadeiro ou falso)"], certo: "um dado do tipo texto" }, why: "Ninguém soma telefones: é texto." },
       { v: true, why: "Lógico = verdadeiro ou falso." },
       { v: true, why: "Linhas e colunas." },
       { v: true, why: "Uma música depois da outra, em ordem." }
@@ -798,7 +798,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     gancho: {"html": "<p>💬 No grupo da turma, alguém escreveu <b>“VOCÊS SÃO MUITO CHATOS!!!”</b>, e outro colega postou uma foto de um amigo <b>sem pedir</b>.</p><p>🤔 O que deu errado nessas duas mensagens? E o que fazer quando algo ruim acontece na internet?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: as mensagens do chat do jogo", "enunciado": "<p>Chegaram mensagens no seu e-mail do jogo. Leia cada uma e faça o certo: <b>denunciar</b> o perigo, <b>excluir</b> o golpe e responder com educação a quem é do bem.</p>", "area": [{"nome": "Lixeira", "app": "lixeira"}, {"nome": "Email", "app": "email"}], "emails": [{"id": "estranho", "nome": "KingDoJogo99", "de": "kingdojogo99@email.com", "assunto": "ei, qual a sua escola?", "html": "<p>e aí!! qual o nome da sua <b>escola</b> e o seu <b>bairro</b>? quero te conhecer pessoalmente 😎 não conta pros seus pais</p>"}, {"id": "golpe", "nome": "Prêmios do Jogo", "de": "premios@jogo-gratis-agora.net", "assunto": "VOCÊ GANHOU 10.000 MOEDAS!!!", "html": "<p>Para receber, mande a sua <b>senha</b> do jogo respondendo este e-mail. Corra, a oferta acaba em 5 minutos!</p>"}, {"id": "colega", "nome": "Pedro (6º ano)", "de": "pedro.sexto@escola.edu.br", "assunto": "posso postar a foto?", "html": "<p>Oi! Posso postar no grupo da turma aquela foto em que a gente aparece no recreio? Só vou postar se você deixar. 🙂</p>"}], "passos": [{"faca": "Abra o <b>Email</b> (duplo clique no ícone 📧).", "ok": "abrir:app:email", "onde": "ic:Email"}, {"faca": "Leia a mensagem de <b>KingDoJogo99</b>.", "ok": "email:abrir:estranho", "onde": "email:estranho"}, {"faca": "Desconhecido pedindo <b>escola e bairro</b> (dados pessoais) e pedindo segredo: perigo! Clique em <b>🚩 Denunciar</b> e conte a um adulto de confiança.", "ok": "email:denunciar:estranho", "onde": "email:denunciar", "erros": {"email:excluir:estranho": "Excluir só some com a mensagem; <b>denunciar</b> protege outras crianças. Clique em ↺ Recomeçar e denuncie."}}, {"faca": "Abra a mensagem <b>VOCÊ GANHOU 10.000 MOEDAS!!!</b>.", "ok": "email:abrir:golpe", "onde": "email:golpe"}, {"faca": "Pedir senha e dar pressa é golpe: a senha é só sua. Clique em <b>🗑️ Excluir</b>.", "ok": "email:excluir:golpe", "onde": "email:excluir"}, {"faca": "Por fim, leia a mensagem do <b>Pedro</b>: ele pediu <b>permissão</b> antes de postar a foto, como manda a netiqueta! 👏", "ok": "email:abrir:colega", "onde": "email:colega"}], "fimMsg": "Você denunciou o perigo, excluiu o golpe e viu o Pedro fazendo o certo: pedir permissão antes de postar. Netiqueta e segurança na prática!", "explicacao": "Desconhecido pedindo dados pessoais: não responda, denuncie e conte a um adulto. Pedido de senha com pressa: é golpe. Foto de alguém: peça permissão antes de postar."},
-      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Um desconhecido no chat do jogo pergunta o nome da sua escola. O que você faz?", "opcoes": ["Não responde e conta para um adulto de confiança", "Responde, porque é só o nome da escola", "Passa também o seu telefone"], "certo": 0, "why": "O nome da escola é <b>dado pessoal</b>: não se passa para desconhecidos. Conte para um adulto de confiança."}, {"p": "Você quer postar uma foto da festa em que aparecem os seus amigos. O que fazer antes?", "opcoes": ["Pedir permissão a eles", "Postar e avisar depois", "Postar só no grupo da escola"], "certo": 0, "why": "A imagem é da pessoa: <b>peça permissão</b> antes de postar."}, {"p": "Seu melhor amigo pede a sua senha do jogo emprestada. O que fazer?", "opcoes": ["Não passar: a senha é só sua", "Passar, porque ele é seu amigo", "Passar e trocar depois"], "certo": 0, "why": "A senha é como a chave de casa: <b>é só sua</b>, nem para o melhor amigo."}]}],
+      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Um desconhecido no chat do jogo pergunta o nome da sua escola. O que você faz?", "opcoes": ["Não responde e conta para um adulto de confiança", "Responde, porque é só o nome da escola", "Passa também o seu telefone"], "certo": 0, "why": "O nome da escola é <b>dado pessoal</b>: não se passa para desconhecidos. Conte para um adulto de confiança."}, {"p": "Você quer postar uma foto da festa em que aparecem os seus amigos. O que fazer antes?", "opcoes": ["Pedir permissão a eles", "Postar e avisar depois", "Postar só no grupo da escola"], "certo": 0, "why": "A imagem é da pessoa: <b>peça permissão</b> antes de postar."}, { p: "O jogo pede para você <b>criar uma senha</b>. Qual é a mais difícil de adivinhar?", opcoes: ["Gato#Azul72lua", "ana2016", "12345678"], certo: 0, why: "Misturar letras, números e símbolos deixa a <b>senha forte</b>. Nome, ano e sequência são os primeiros palpites." }]}],
     pratica: [
       { tipo: "mensagens", titulo: "Chegou ao chat do jogo", app: "🎮 Chat do jogo",
         botoes: [{ id: "OK", rot: "🙂 Pode responder" }, { id: "PE", rot: "🚨 Perigo: parar e contar a um adulto" }],
@@ -855,14 +855,14 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
 
       { tipo: "escolha", titulo: "O que fazer?",
         perguntas: [
-          { p: "Um colega está sendo ofendido no grupo da turma. O que você faz?", opcoes: ["Não compartilhar, apoiar o colega, guardar o print e contar a um adulto", "Compartilho para todo mundo ver", "Entro na brincadeira"], certo: 0, why: "Apoiar, guardar a prova e denunciar." },
-          { p: "O meu melhor amigo pediu a minha senha do jogo. Eu:", opcoes: ["Não passo a senha: ela é como a chave de casa", "Passo, porque ele é meu amigo", "Mudo a senha para 123456"], certo: 0, why: "A senha é como a chave de casa." },
+          { p: "Um colega está sendo ofendido no grupo da turma. O que você faz?", opcoes: ["Não compartilho, guardo o print e conto a um adulto", "Respondo com outra ofensa, para defender o colega", "Saio do grupo e finjo que não vi nada"], certo: 0, why: "Apoiar, guardar a prova e denunciar." },
+          { p: "O meu melhor amigo pediu a minha senha do jogo. Eu:", opcoes: ["Não passo: senha é só minha", "Passo, porque confio nele", "Passo e troco no dia seguinte"], certo: 0, why: "A senha é como a chave de casa." },
           { p: "Para que serve o print de uma ofensa?", opcoes: ["Serve de prova para denunciar", "Para espalhar no grupo", "Para apagar a ofensa"], certo: 0, why: "Print = prova." }],
         explicacao: "Ofensa: não compartilhe, apoie, guarde o print e denuncie. Senha não se passa para ninguém." }
     ],
     desafio: [
-      {"tipo": "escolha", "titulo": "🟡 Desafio: o que está errado nesta mensagem?", "enunciado": "<p>Leia cada situação e descubra qual regra da netiqueta foi quebrada.</p>", "perguntas": [{"p": "No grupo da turma: <b>“OI GENTE, ALGUÉM TEM A LIÇÃO???”</b>", "opcoes": ["Está tudo em maiúsculas: parece grito", "Faltou pedir permissão para postar", "Passou um dado pessoal"], "certo": 0, "why": "Na internet, maiúsculas parecem <b>grito</b>."}, {"p": "O Davi postou uma foto do grupo de amigos sem falar com ninguém.", "opcoes": ["Faltou pedir permissão a quem aparece na foto", "Ele escreveu tudo em maiúsculas", "Ele passou a senha"], "certo": 0, "why": "A imagem é da pessoa: <b>peça permissão</b> antes de postar."}, {"p": "Alguém escreveu no chat do jogo: “manda o seu endereço que eu te mando um presente”.", "opcoes": ["Pede dado pessoal: não responda e conte a um adulto de confiança", "Pode responder, porque é um presente", "Responda só com o nome da rua"], "certo": 0, "why": "Endereço é <b>dado pessoal</b>: nunca passe para desconhecidos."}]},
-      {tipo:  "escolha", titulo:  "Escolha a versão respeitosa de cada mensagem", perguntas:  [{p:  "“QUE TRABALHO RUIM, VOCÊ NÃO SABE NADA”", opcoes:  ["“Acho que o trabalho pode melhorar. Quer ajuda?”", "“TRABALHO RUIM!!!”", "“Ninguém liga para o seu trabalho.”"], certo:  0, why:  "Mantém a ideia (dá para melhorar) sem gritar e oferece ajuda."}, {p:  "“Sai do grupo, ninguém te chamou”", opcoes:  ["“Vamos combinar juntos as regras do grupo?”", "“Sai logo daqui.”", "“Ninguém quer você aqui.”"], certo:  0, why:  "Combinar as regras juntos resolve sem excluir ninguém."}, {p:  "“kkkk olha a foto dele, que feio”", opcoes:  ["“Melhor não postar a foto sem ele deixar.”", "“kkkk que foto feia”", "“Manda para todo mundo!”"], certo:  0, why:  "Foto de alguém só com a permissão da pessoa."}], explicacao:  "Dá para dizer a mesma coisa <b>sem ofender</b> e <b>sem gritar</b> (tudo em maiúsculas parece grito)."},
+      {"tipo": "escolha", "titulo": "🟡 Desafio: o que está errado nesta mensagem?", "enunciado": "<p>Leia cada situação e descubra qual regra da netiqueta foi quebrada.</p>", "perguntas": [{"p": "No grupo da turma: <b>“OI GENTE, ALGUÉM TEM A LIÇÃO???”</b>", "opcoes": ["Está tudo em maiúsculas: parece grito", "Faltou pedir permissão para postar", "Passou um dado pessoal"], "certo": 0, "why": "Na internet, maiúsculas parecem <b>grito</b>."}, {"p": "O Davi postou uma foto do grupo de amigos sem falar com ninguém.", "opcoes": ["Faltou pedir permissão a quem aparece na foto", "Ele escreveu tudo em maiúsculas", "Ele passou a senha"], "certo": 0, "why": "A imagem é da pessoa: <b>peça permissão</b> antes de postar."}, {"p": "Alguém escreveu no chat do jogo: “manda o seu endereço que eu te mando um presente”.", "opcoes": ["É dado pessoal: não respondo e conto a um adulto", "Mando só o nome da rua, sem o número da casa", "Peço primeiro o endereço dele, para ser justo"], "certo": 0, "why": "Endereço é <b>dado pessoal</b>: nunca passe para desconhecidos."}]},
+      {tipo:  "escolha", titulo:  "Escolha a versão respeitosa de cada mensagem", perguntas:  [{p:  "“QUE TRABALHO RUIM, VOCÊ NÃO SABE NADA”", opcoes:  ["“Acho que o trabalho pode melhorar. Quer ajuda?”", "“TRABALHO RUIM!!!”", "“Ninguém liga para o seu trabalho.”"], certo:  0, why:  "Mantém a ideia (dá para melhorar) sem gritar e oferece ajuda."}, {p:  "“Sai do grupo, ninguém te chamou”", opcoes:  ["“Vamos combinar juntos as regras?”", "“Sai você, então!”", "“Ninguém quer você aqui.”"], certo:  0, why:  "Combinar as regras juntos resolve sem excluir ninguém."}, {p:  "“kkkk olha a foto dele, que feio”", opcoes:  ["“Apaga: ele não deixou postar.”", "“kkkk que foto feia mesmo”", "“Manda para todo mundo ver!”"], certo:  0, why:  "Foto de alguém só com a permissão da pessoa."}], explicacao:  "Dá para dizer a mesma coisa <b>sem ofender</b> e <b>sem gritar</b> (tudo em maiúsculas parece grito)."},
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "mensagens", titulo: "O que eu faço com essa mensagem?", app: "💬 Celular",
         botoes: [{ id: "R", rot: "💬 Responder com educação" }, { id: "A", rot: "🛑 Parar a conversa e contar a um adulto" }],
         enunciado: "<p>Chegaram várias mensagens. Escolha a <strong>melhor atitude</strong> para cada uma.</p>",
@@ -926,10 +926,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     vf: [
       { v: true, why: "Maiúsculas parecem grito." },
-      { v: false, corrigir: { trecho: "Posso", opcoes: ["Posso", "Não posso"], certo: "Não posso" }, why: "Senha é só sua, nem para o melhor amigo." },
+      { v: false, corrigir: { trecho: "Posso", opcoes: ["Posso", "Não posso", "Só posso no fim de semana"], certo: "Não posso" }, why: "Senha é só sua, nem para o melhor amigo." },
       { v: true, why: "A imagem é da pessoa." },
       { v: true, why: "Pedir segredo é sinal de perigo." },
-      { v: false, corrigir: { trecho: "ajuda a resolver", opcoes: ["ajuda a resolver", "piora"], certo: "piora" }, why: "Compartilhar espalha a ofensa." }
+      { v: false, corrigir: { trecho: "ajuda a resolver", opcoes: ["ajuda a resolver", "piora", "não muda nada"], certo: "piora" }, why: "Compartilhar espalha a ofensa." }
     ]
   },
 
@@ -976,7 +976,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { p: "Para escrever “mãe”, aperto:", opcoes: ["A tecla do til ( ~ ) e depois a", "A letra a e depois o til", "Shift + a"], certo: 0, why: "O acento vem antes da vogal." },
           { p: "Para escrever “você” (ê), aperto:", opcoes: ["Shift + a tecla do til (^) e depois e", "A tecla do acento agudo e depois e", "Caps Lock e depois e"], certo: 0, why: "O circunflexo (^) é Shift + til." },
           { p: "Onde fica o Ç no teclado brasileiro?", opcoes: ["Ao lado do L", "Ao lado do A", "No lugar do espaço"], certo: 0, why: "Fileira base direita: J K L Ç." },
-          { p: "Para que servem os risquinhos do F e do J?", opcoes: ["Achar a posição das mãos sem olhar", "Enfeitar", "Ligar o computador"], certo: 0, why: "São a referência dos indicadores." }],
+          { p: "Para que servem os risquinhos do F e do J?", opcoes: ["Achar a posição das mãos sem olhar", "Mostrar as teclas mais usadas", "Avisar onde ficam as vogais"], certo: 0, why: "São a referência dos indicadores." }],
         explicacao: "Til (~) para ã, õ; Shift + til (^) para â, ê, ô; Ç ao lado do L; os risquinhos do F e J guiam os indicadores." },
 
       { tipo: "tabela", titulo: "Digite as palavras com acento", robo: {"digitar": "pé mãe", "intro": "Olha como eu digito <b>outras</b> palavras com acento. O acento vem <b>antes</b> da letra!", "paineis": [], "passos": []},
@@ -1032,7 +1032,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     vf: [
       { v: true, why: "Os risquinhos guiam os indicadores." },
-      { v: false, corrigir: { trecho: "primeiro a letra e depois o acento", opcoes: ["primeiro a letra e depois o acento", "primeiro o acento e depois a letra"], certo: "primeiro o acento e depois a letra" }, why: "No ABNT2, o acento vem antes." },
+      { v: false, corrigir: { trecho: "primeiro a letra e depois o acento", opcoes: ["primeiro a letra e depois o acento", "primeiro o acento e depois a letra", "o acento e a letra ao mesmo tempo"], certo: "primeiro o acento e depois a letra" }, why: "No ABNT2, o acento vem antes." },
       { v: true, why: "J K L Ç." },
       { v: true, why: "Shift + letra = maiúscula." },
       { v: true, why: "Os polegares apertam o espaço." }
@@ -1045,7 +1045,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     gancho: {"html": "<p>⏳ A Lara está copiando <b>à mão</b>, letra por letra, um texto enorme da tela para o trabalho. O Kauã olha e diz: “Dá para fazer isso em <b>3 segundos</b>!”</p><p>🤔 Que mágica é essa? Quais teclas o Kauã vai apertar?</p>"},
     aplicar: [
       {"tipo": "sim_pc", "titulo": "🛠️ Na vida real: o código do PIX sem nenhum erro", "enunciado": "<p>A tia da cantina mandou o código do PIX para pagar o lanche da excursão. Digitar letra por letra dá erro fácil. Use os atalhos para <b>copiar e colar</b> o código sem errar nada!</p>", "abertas": ["notas"], "notas": "A1B2-C3D4-E5F6-G7H8", "passos": [{"faca": "Clique na folha e selecione <b>todo</b> o código com <b>Ctrl + A</b>.", "ok": "atalho:Ctrl+A", "onde": "notas:texto"}, {"faca": "Copie o código: <b>Ctrl + C</b>.", "ok": "atalho:Ctrl+C"}, {"faca": "Aperte a seta <b>→</b> para ir para o fim, aperte <b>Enter</b> e cole: <b>Ctrl + V</b>. O código deve aparecer duas vezes, igualzinho.", "ok": {"estado": "notas", "texto": "A1B2-C3D4-E5F6-G7H8\nA1B2-C3D4-E5F6-G7H8"}, "dica": "Depois do Ctrl + A, a seta → tira a seleção e leva o cursor para o fim."}, {"faca": "Guarde com <b>Ctrl + S</b>, com o nome <b>pix</b>.", "ok": {"estado": "salvo", "nome": "pix"}}], "fimMsg": "Código copiado e colado sem nenhum erro, em segundos! É assim que se faz com PIX, links e senhas grandes.", "explicacao": "Ctrl + A seleciona tudo, Ctrl + C copia, Ctrl + V cola e Ctrl + S salva. Copiar e colar não erra nenhuma letra."},
-      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Você vai pagar com PIX e precisa colocar um código enorme. O que evita erro de digitação?", "opcoes": ["Copiar (Ctrl + C) e colar (Ctrl + V)", "Digitar o código devagar", "Tirar um print"], "certo": 0, "why": "Copiar e colar não erra nenhuma letra: <b>Ctrl + C</b> e depois <b>Ctrl + V</b>."}, {"p": "Você apagou sem querer um parágrafo do trabalho. Qual atalho traz ele de volta?", "opcoes": ["Ctrl + Z", "Ctrl + S", "Ctrl + A"], "certo": 0, "why": "<b>Ctrl + Z</b> desfaz o último passo."}, {"p": "A letra do site está pequena demais para ler. Como aumentar?", "opcoes": ["Segurar Ctrl e girar a rodinha do mouse", "Clique triplo", "Alt + Tab"], "certo": 0, "why": "<b>Ctrl + rodinha do mouse</b> muda o tamanho (zoom) da página."}]}],
+      {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "Você vai pagar com PIX e precisa colocar um código enorme. O que evita erro de digitação?", "opcoes": ["Copiar (Ctrl + C) e colar (Ctrl + V)", "Digitar o código devagar", "Tirar um print"], "certo": 0, "why": "Copiar e colar não erra nenhuma letra: <b>Ctrl + C</b> e depois <b>Ctrl + V</b>."}, {"p": "Você apagou sem querer um parágrafo do trabalho. Qual atalho traz ele de volta?", "opcoes": ["Ctrl + Z", "Ctrl + S", "Ctrl + A"], "certo": 0, "why": "<b>Ctrl + Z</b> desfaz o último passo."}, {"p": "A letra do site está pequena demais para ler. Como aumentar?", "opcoes": ["Ctrl e girar a rodinha do mouse", "Clique triplo em cima do texto", "Ctrl + A e depois Enter"], "certo": 0, "why": "<b>Ctrl + rodinha do mouse</b> muda o tamanho (zoom) da página."}]}],
     pratica: [
       { tipo: "sim_pc", titulo: "⚡ No computador: copiar, colar, recortar e desfazer com atalhos",
         enunciado: "<p>No Bloco de Notas do computador de treino, use <strong>só atalhos</strong> do teclado. O <strong>Bit</strong> confere.</p>",
@@ -1082,8 +1082,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
       { tipo: "escolha", titulo: "Copiar ou recortar?",
         perguntas: [
           { p: "Quero o mesmo texto em dois lugares. Uso:", opcoes: ["Copiar (Ctrl + C) e colar", "Recortar (Ctrl + X) e colar", "Desfazer"], certo: 0, why: "Copiar mantém o original." },
-          { p: "Quero mudar o parágrafo de lugar. Uso:", opcoes: ["Recortar (Ctrl + X) e colar", "Copiar e colar", "Salvar"], certo: 0, why: "Recortar tira do lugar." },
-          { p: "Onde fica guardado o que copiei, antes de colar?", opcoes: ["Na área de transferência", "Na lixeira", "No monitor"], certo: 0, why: "É o lugar escondido que guarda até colar." }],
+          { p: "Quero mudar o parágrafo de lugar. Uso:", opcoes: ["Ctrl + X e depois Ctrl + V", "Ctrl + C e depois Ctrl + V", "Ctrl + Z e depois Ctrl + V"], certo: 0, why: "Recortar tira do lugar." },
+          { p: "Onde fica guardado o que copiei, antes de colar?", opcoes: ["Na área de transferência", "Na pasta Downloads", "Na área de trabalho"], certo: 0, why: "É o lugar escondido que guarda até colar." }],
         explicacao: "Copiar deixa o original; recortar tira do lugar. O que foi copiado ou recortado fica na área de transferência até colar." }
     ],
     desafio: [
@@ -1119,8 +1119,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     turbo: [
       { tipo: "escolha", titulo: "Atalhos do mouse",
         perguntas: [
-          { p: "Clique triplo num texto:", opcoes: ["Seleciona o parágrafo inteiro", "Apaga o texto", "Abre um programa"], certo: 0, why: "Duplo seleciona a palavra; triplo, o parágrafo." },
-          { p: "Ctrl + rodinha do mouse:", opcoes: ["Aumenta ou diminui o tamanho da página (zoom)", "Fecha a janela", "Salva"], certo: 0, why: "Zoom." },
+          { p: "Clique triplo num texto:", opcoes: ["Seleciona o parágrafo", "Seleciona uma palavra", "Apaga o parágrafo"], certo: 0, why: "Duplo seleciona a palavra; triplo, o parágrafo." },
+          { p: "Ctrl + rodinha do mouse:", opcoes: ["Muda o tamanho da página (zoom)", "Desce a página mais depressa", "Troca de janela aberta"], certo: 0, why: "Zoom." },
           { p: "Clico no 1º arquivo, seguro Shift e clico no 5º. O que acontece?", opcoes: ["Seleciona do 1º ao 5º", "Apaga os 5", "Abre só o 5º"], certo: 0, why: "Shift + clique seleciona tudo entre os dois." },
           { p: "No celular, tocar e segurar num texto mostra:", opcoes: ["Copiar e Colar", "Desligar", "Atualizar"], certo: 0, why: "É o mesmo atalho, em botão." }],
         explicacao: "Clique triplo = parágrafo; Ctrl + rodinha = zoom; Shift + clique = seleciona um intervalo; no celular, tocar e segurar mostra Copiar e Colar." },
@@ -1139,12 +1139,12 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { t: "Ctrl + B apaga o computador", certo: false, why: "Não existe atalho que apague o computador." },
           { t: "Ctrl + M desliga a internet", certo: false, why: "Esse atalho não desliga a internet." }],
         dicas: ["Lembre dos atalhos que você praticou na missão."],
-        explicacao: "Ctrl + C copia, Ctrl + Z desfaz, Alt + Tab troca de janela e Ctrl + A seleciona tudo. Os outros dois são inventados." }
+        explicacao: "Ctrl + C copia, Ctrl + Z desfaz, Alt + Tab troca de janela e Ctrl + A seleciona tudo. Nenhum atalho apaga o computador nem desliga a internet." }
     ],
     vf: [
       { v: true, why: "C copia, V cola." },
       { v: true, why: "Z desfaz." },
-      { v: false, corrigir: { trecho: "deixa o original no lugar", opcoes: ["deixa o original no lugar", "tira o original do lugar"], certo: "tira o original do lugar" }, why: "Quem deixa o original é copiar." },
+      { v: false, corrigir: { trecho: "deixa o original no lugar", opcoes: ["deixa o original no lugar", "tira o original do lugar", "apaga o texto para sempre"], certo: "tira o original do lugar" }, why: "Quem deixa o original é copiar." },
       { v: true, why: "Troca de janela." },
       { v: true, why: "A de all (tudo)." }
     ]
@@ -1166,7 +1166,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
       { tipo: "escolha", de: "m3", titulo: "M3 · Hardware e software",
         perguntas: [
           { p: "O teclado é:", opcoes: ["Hardware", "Software", "Sistema operacional"], certo: 0, why: "Dá para tocar." },
-          { p: "Android e Windows são:", opcoes: ["Exemplos de sistema operacional", "Aplicativos", "Peças"], certo: 0, why: "Comandam o aparelho." },
+          { p: "Android e Windows são:", opcoes: ["Sistemas operacionais", "Aplicativos de foto", "Peças do aparelho"], certo: 0, why: "Comandam o aparelho." },
           { p: "O aplicativo que abre sites é o:", opcoes: ["Navegador", "Processador", "Gabinete"], certo: 0, why: "Chrome, Edge, Firefox." }],
         explicacao: "Hardware = peça; software = programa; sistema operacional comanda; navegador abre sites." },
       { tipo: "relembre", de: "m4" },
@@ -1181,15 +1181,15 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
       { tipo: "relembre", de: "m6" },
       { tipo: "escolha", de: "m6", titulo: "M6 · Boa convivência",
         perguntas: [
-          { p: "Escrever TUDO EM MAIÚSCULAS na internet parece:", opcoes: ["Grito", "Educação", "Elogio"], certo: 0 },
-          { p: "Desconhecido pede foto e segredo. Eu:", opcoes: ["Parar a conversa e contar para um adulto de confiança", "Mando a foto", "Guardo segredo"], certo: 0 },
-          { p: "As boas maneiras na internet se chamam:", opcoes: ["Netiqueta", "Navegador", "Atalho"], certo: 0 }],
+          { p: "Escrever TUDO EM MAIÚSCULAS na internet parece:", opcoes: ["Grito", "Educação", "Elogio"], certo: 0, why: "Na internet, letra toda maiúscula é como falar gritando." },
+          { p: "Desconhecido pede foto e segredo. Eu:", opcoes: ["Paro a conversa e conto a um adulto", "Mando a foto, só desta vez", "Guardo segredo, para não levar bronca"], certo: 0, why: "Quem pede segredo sabe que está fazendo algo errado. Um adulto de confiança ajuda." },
+          { p: "As boas maneiras na internet se chamam:", opcoes: ["Netiqueta", "Navegador", "Atalho"], certo: 0, why: "Netiqueta junta “net” (rede) com “etiqueta” (boas maneiras)." }],
         explicacao: "Maiúsculas = grito. Pedido de foto e segredo = perigo: parar e contar. Netiqueta = boas maneiras na rede." },
       { tipo: "relembre", de: "m7" },
       { tipo: "escolha", de: "m7", titulo: "M7 · Digitação",
         perguntas: [
-          { p: "Os dedos descansam na:", opcoes: ["Fileira base (A S D F … J K L Ç)", "Fileira dos números", "Barra de espaço"], certo: 0 },
-          { p: "Para “é”, aperto:", opcoes: ["´ e depois e", "e e depois ´", "Shift + e"], certo: 0 }],
+          { p: "Os dedos descansam na:", opcoes: ["Fileira base (A S D F J K L Ç)", "Fileira de cima (Q W E R T Y)", "Fileira dos números (1 2 3 4)"], certo: 0, why: "Dali eles alcançam todas as outras teclas." },
+          { p: "Para “é”, aperto:", opcoes: ["´ e depois e", "e e depois ´", "Shift + e"], certo: 0, why: "No teclado brasileiro, o acento vem antes da letra." }],
         explicacao: "Fileira base: A S D F e J K L Ç. Acento antes da vogal." },
       { tipo: "relembre", de: "m8" },
       { tipo: "ligar", de: "m8", titulo: "M8 · Atalhos",
@@ -1213,8 +1213,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         perguntas: [{ p: "Times com pontos, vitórias e gols ficam melhor numa:", opcoes: ["Tabela", "Lista", "Imagem"], certo: 0, why: "Várias informações por item = tabela." }],
         explicacao: "Resposta: Tabela. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m6", titulo: "Desafio M6",
-        perguntas: [{ p: "Viram uma ofensa contra um colega. O certo é:", opcoes: ["Não compartilhar, apoiar o colega, guardar o print e denunciar", "Compartilhar", "Rir junto"], certo: 0 }],
-        explicacao: "Resposta: Não compartilhar, apoiar o colega, guardar o print e denunciar. Errou? Releia o 📚 Relembre da missão." },
+        perguntas: [{ p: "Viram uma ofensa contra um colega. O certo é:", opcoes: ["Não compartilhar, guardar o print e denunciar", "Compartilhar para mais gente ver e ajudar", "Apagar tudo e não contar para ninguém"], certo: 0, why: "Compartilhar espalha a ofensa. O print serve de prova para o adulto ajudar." }],
+        explicacao: "Resposta: Não compartilhar, guardar o print e denunciar. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "tabela", de: "m7", titulo: "Desafio M7", robo: {"digitar": "Oi, tudo bem?", "intro": "Olha como eu digito uma frase <b>diferente</b>: maiúscula no começo e pontuação no fim.", "paineis": [], "passos": []}, colunas: ["Frase", "Digite aqui"],
         linhas: [["Eu já sei digitar!", { r: "Eu já sei digitar!", exato: true, dica: "E maiúsculo, já com acento e ! no fim (Shift + 1)." }]],
         explicacao: "Shift para a maiúscula, acento antes da vogal, Shift + 1 para a exclamação." },
@@ -1224,28 +1224,28 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
     ],
     turbo: [
       { tipo: "escolha", de: "m1", titulo: "Turbo · Simulado M1",
-        perguntas: [{ p: "A barrinha que pisca onde a letra vai aparecer é o:", opcoes: ["Cursor", "Ponteiro", "Ícone"], certo: 0 }, { p: "Caps Lock ligado:", opcoes: ["Todas as letras maiúsculas", "Fecha a janela", "Apaga a letra"], certo: 0 }],
+        perguntas: [{ p: "A barrinha que pisca onde a letra vai aparecer é o:", opcoes: ["Cursor", "Ponteiro", "Ícone"], certo: 0, why: "O cursor pisca no texto. O ponteiro é a setinha do mouse." }, { p: "Caps Lock ligado:", opcoes: ["Todas as letras maiúsculas", "Fecha a janela", "Apaga a letra"], certo: 0, why: "Ele trava as maiúsculas até você apertar de novo." }],
         explicacao: "Resposta: Cursor · Todas as letras maiúsculas. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m2", titulo: "Turbo · Simulado M2",
-        perguntas: [{ p: "A tela touchscreen é:", opcoes: ["Entrada e saída", "Só saída", "Só armazenamento"], certo: 0 }, { p: "CPU significa:", opcoes: ["Unidade Central de Processamento", "Computador Pessoal Útil", "Cabo de Ponta Única"], certo: 0 }],
+        perguntas: [{ p: "A tela touchscreen é:", opcoes: ["Entrada e saída", "Só saída", "Só armazenamento"], certo: 0, why: "Ela mostra a imagem (saída) e sente o toque do dedo (entrada)." }, { p: "CPU significa:", opcoes: ["Unidade Central de Processamento", "Computador Pessoal Útil", "Cabo de Ponta Única"], certo: 0, why: "É o nome do processador, a peça que faz as contas." }],
         explicacao: "Resposta: Entrada e saída · Unidade Central de Processamento. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m3", titulo: "Turbo · Simulado M3",
-        perguntas: [{ p: "O programa principal, o primeiro que você vê funcionar quando liga o computador, é o:", opcoes: ["Sistema operacional", "Aplicativo", "Navegador"], certo: 0 }, { p: "A tela trincou. O problema é de:", opcoes: ["Hardware", "Software", "Atualização"], certo: 0 }],
+        perguntas: [{ p: "O programa principal, o primeiro que você vê funcionar quando liga o computador, é o:", opcoes: ["Sistema operacional", "Aplicativo", "Navegador"], certo: 0, why: "É ele que comanda as peças e abre os outros programas." }, { p: "A tela trincou. O problema é de:", opcoes: ["Hardware", "Software", "Atualização"], certo: 0, why: "Hardware é a parte que dá para tocar: a tela é uma peça." }],
         explicacao: "Resposta: Sistema operacional · Hardware. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m4", titulo: "Turbo · Simulado M4",
-        perguntas: [{ p: "O final .pdf é a:", opcoes: ["Extensão", "Pasta", "Senha"], certo: 0 }, { p: "Qual é o melhor nome?", opcoes: ["trabalho-historia.docx", "sem título 7.docx", "xxx.docx"], certo: 0 }],
+        perguntas: [{ p: "O final .pdf é a:", opcoes: ["Extensão", "Pasta", "Senha"], certo: 0, why: "A extensão é o final do nome e diz o tipo do arquivo." }, { p: "Qual é o melhor nome?", opcoes: ["trabalho-historia.docx", "sem título 7.docx", "xxx.docx"], certo: 0, why: "Ele diz o assunto; os outros não contam o que há dentro." }],
         explicacao: "Resposta: Extensão · trabalho-historia.docx. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m5", titulo: "Turbo · Simulado M5",
-        perguntas: [{ p: "Um dado que só pode ser verdadeiro ou falso é do tipo:", opcoes: ["Lógico", "Texto", "Vídeo"], certo: 0 }, { p: "A playlist é uma:", opcoes: ["Lista", "Tabela", "Data"], certo: 0 }],
+        perguntas: [{ p: "Um dado que só pode ser verdadeiro ou falso é do tipo:", opcoes: ["Lógico", "Texto", "Vídeo"], certo: 0, why: "Só duas respostas possíveis: verdadeiro ou falso." }, { p: "A playlist é uma:", opcoes: ["Lista", "Tabela", "Data"], certo: 0, why: "São músicas uma embaixo da outra, em ordem: uma lista." }],
         explicacao: "Resposta: Lógico · Lista. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m6", titulo: "Turbo · Simulado M6",
-        perguntas: [{ p: "Antes de postar a foto de um amigo, eu:", opcoes: ["Peço permissão", "Posto e pronto", "Posto escondido"], certo: 0 }, { p: "O print serve como:", opcoes: ["Prova", "Senha", "Atalho"], certo: 0 }],
+        perguntas: [{ p: "Antes de postar a foto de um amigo, eu:", opcoes: ["Peço permissão", "Posto e pronto", "Posto escondido"], certo: 0, why: "A imagem é dele: quem decide é ele." }, { p: "O print serve como:", opcoes: ["Prova", "Senha", "Atalho"], certo: 0, why: "Mesmo que apaguem a mensagem, o print mostra o que aconteceu." }],
         explicacao: "Resposta: Peço permissão · Prova. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m7", titulo: "Turbo · Simulado M7",
-        perguntas: [{ p: "O teclado brasileiro, com Ç, é o:", opcoes: ["ABNT2", "USB", "CPU"], certo: 0 }],
+        perguntas: [{ p: "O teclado brasileiro, com Ç, é o:", opcoes: ["ABNT2", "SSD", "CPU"], certo: 0, why: "ABNT2 é o modelo de teclado do Brasil." }],
         explicacao: "Resposta: ABNT2. Errou? Releia o 📚 Relembre da missão." },
       { tipo: "escolha", de: "m8", titulo: "Turbo · Simulado M8",
-        perguntas: [{ p: "Windows + E abre o:", opcoes: ["Explorador de Arquivos", "Navegador", "Bloco de Notas"], certo: 0 }, { p: "Ctrl + A:", opcoes: ["Seleciona tudo", "Apaga tudo", "Abre o arquivo"], certo: 0 }],
+        perguntas: [{ p: "Windows + E abre o:", opcoes: ["Explorador de Arquivos", "Navegador", "Bloco de Notas"], certo: 0, why: "E de Explorador: é onde ficam as pastas e os arquivos." }, { p: "Ctrl + A:", opcoes: ["Seleciona tudo", "Apaga tudo", "Abre o arquivo"], certo: 0, why: "A vem de “all”, que é “tudo” em inglês." }],
         explicacao: "Resposta: Explorador de Arquivos · Seleciona tudo. Errou? Releia o 📚 Relembre da missão." }
     ]
   }
@@ -1261,29 +1261,91 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   A.rc = { basico: [
-    { tipo: "escolha", de: "m1", titulo: "M1 · Mouse, teclado e janelas", perguntas: [{"p": "Você quer ver mais opções de um ícone. Qual ação do mouse usa?", "opcoes": ["Clique direito", "Duplo clique", "Rolar a rodinha"], "certo": 0}, {"p": "Qual tecla confirma ou pula para a linha de baixo?", "opcoes": ["Shift", "Enter", "Backspace"], "certo": 1}, {"p": "Qual botão faz a janela ocupar a tela toda?", "opcoes": ["➖ Minimizar", "❌ Fechar", "⬜ Maximizar"], "certo": 2}],
+    { tipo: "escolha", de: "m1", titulo: "M1 · Mouse, teclado e janelas", perguntas: [{"p": "Você quer ver mais opções de um ícone. Qual ação do mouse usa?", "opcoes": ["Clique direito", "Duplo clique", "Rolar a rodinha"], "certo": 0, "why": "O botão direito abre um menu com as opções daquele item."}, {"p": "Qual tecla confirma ou pula para a linha de baixo?", "opcoes": ["Shift", "Enter", "Backspace"], "certo": 1, "why": "O Enter confirma e, no texto, desce uma linha."}, {"p": "Qual botão faz a janela ocupar a tela toda?", "opcoes": ["➖ Minimizar", "❌ Fechar", "⬜ Maximizar"], "certo": 2, "why": "Maximizar deixa a janela no tamanho máximo."}],
       explicacao: "Você quer ver mais opções de um ícone. Qual ação do mouse usa? → <strong>Clique direito</strong> · Qual tecla confirma ou pula para a linha de baixo? → <strong>Enter</strong> · Qual botão faz a janela ocupar a tela toda? → <strong>⬜ Maximizar</strong>" },
     pega("m1"),
-    { tipo: "escolha", de: "m2", titulo: "M2 · Entrada, processamento e saída", perguntas: [{"p": "A câmera do celular é uma peça de:", "opcoes": ["Entrada", "Saída", "Armazenamento"], "certo": 0}, {"p": "A caixa de som é uma peça de:", "opcoes": ["Entrada", "Saída", "Processamento"], "certo": 1}, {"p": "O pen drive serve para:", "opcoes": ["Fazer as contas", "Mostrar a imagem", "Guardar os arquivos para depois"], "certo": 2}],
-      explicacao: "A câmera do celular é uma peça de: → <strong>Entrada</strong> · A caixa de som é uma peça de: → <strong>Saída</strong> · O pen drive serve para: → <strong>Guardar os arquivos para depois</strong>" },
+    { tipo: "escolha", de: "m2", titulo: "M2 · Entrada, processamento e saída", perguntas: [{"p": "A câmera do celular é uma peça de:", "opcoes": ["Entrada", "Saída", "Armazenamento"], "certo": 0, "why": "A imagem entra no celular por ela."}, {"p": "A caixa de som é uma peça de:", "opcoes": ["Entrada", "Saída", "Processamento"], "certo": 1, "why": "O som sai do computador por ela."}, {"p": "O pen drive serve para:", "opcoes": ["Fazer as contas", "Mostrar a imagem", "Guardar os arquivos"], "certo": 2, "why": "Ele guarda mesmo sem energia: é armazenamento."}],
+      explicacao: "A câmera do celular é uma peça de: → <strong>Entrada</strong> · A caixa de som é uma peça de: → <strong>Saída</strong> · O pen drive serve para: → <strong>Guardar os arquivos</strong>" },
     pega("m2"),
-    { tipo: "escolha", de: "m3", titulo: "M3 · Hardware e software", perguntas: [{"p": "O monitor é:", "opcoes": ["Hardware", "Software", "Sistema operacional"], "certo": 0}, {"p": "O jogo instalado no celular é:", "opcoes": ["Hardware", "Software", "Uma peça"], "certo": 1}, {"p": "Qual destes é um sistema operacional de celular?", "opcoes": ["Navegador", "Calculadora", "Android"], "certo": 2}],
+    { tipo: "escolha", de: "m3", titulo: "M3 · Hardware e software", perguntas: [{"p": "O monitor é:", "opcoes": ["Hardware", "Software", "Sistema operacional"], "certo": 0, "why": "Dá para tocar nele: é uma peça, então é hardware."}, {"p": "O jogo instalado no celular é:", "opcoes": ["Hardware", "Software", "Uma peça"], "certo": 1, "why": "Jogo é programa: não dá para pegar com a mão."}, {"p": "Qual destes é um sistema operacional de celular?", "opcoes": ["Navegador", "Calculadora", "Android"], "certo": 2, "why": "O Android comanda o celular; os outros dois são aplicativos."}],
       explicacao: "O monitor é: → <strong>Hardware</strong> · O jogo instalado no celular é: → <strong>Software</strong> · Qual destes é um sistema operacional de celular? → <strong>Android</strong>" },
     pega("m3"),
-    { tipo: "escolha", de: "m4", titulo: "M4 · Pastas e arquivos", perguntas: [{"p": "A extensão .mp4 é de:", "opcoes": ["Vídeo", "Foto", "Texto"], "certo": 0}, {"p": "Documentos › Escola › Informática › trabalho.docx. O trabalho está na pasta:", "opcoes": ["Documentos", "Informática", "Downloads"], "certo": 1}, {"p": "Qual é o melhor nome para um arquivo?", "opcoes": ["sem título 3", "IMG_0001", "redacao-meio-ambiente"], "certo": 2}],
+    { tipo: "escolha", de: "m4", titulo: "M4 · Pastas e arquivos", perguntas: [{"p": "A extensão .mp4 é de:", "opcoes": ["Vídeo", "Foto", "Texto"], "certo": 0, "why": ".mp4 é vídeo. Foto costuma ser .jpg, e texto, .docx ou .txt."}, {"p": "Documentos › Escola › Informática › trabalho.docx. O trabalho está na pasta:", "opcoes": ["Documentos", "Informática", "Downloads"], "certo": 1, "why": "É a última pasta antes do nome do arquivo."}, {"p": "Qual é o melhor nome para um arquivo?", "opcoes": ["sem título 3", "IMG_0001", "redacao-meio-ambiente"], "certo": 2, "why": "Pelo nome, você já sabe o assunto sem precisar abrir."}],
       explicacao: "A extensão .mp4 é de: → <strong>Vídeo</strong> · Documentos › Escola › Informática › trabalho.docx. O trabalho está na pasta: → <strong>Informática</strong> · Qual é o melhor nome para um arquivo? → <strong>redacao-meio-ambiente</strong>" },
     pega("m4"),
-    { tipo: "escolha", de: "m5", titulo: "M5 · Tipos de dados", perguntas: [{"p": "A data 10/05/2027 é um dado do tipo:", "opcoes": ["Data", "Imagem", "Lógico"], "certo": 0}, {"p": "O CEP é um dado do tipo:", "opcoes": ["Número para contas", "Texto", "Vídeo"], "certo": 1}, {"p": "O boletim (aluno, nota, faltas) é organizado como:", "opcoes": ["Uma lista só de nomes", "Uma imagem", "Uma tabela"], "certo": 2}],
+    { tipo: "escolha", de: "m5", titulo: "M5 · Tipos de dados", perguntas: [{"p": "A data 10/05/2027 é um dado do tipo:", "opcoes": ["Data", "Imagem", "Lógico"], "certo": 0, "why": "Dia, mês e ano formam uma data."}, {"p": "O CEP é um dado do tipo:", "opcoes": ["Número para contas", "Texto", "Vídeo"], "certo": 1, "why": "Ninguém soma CEP: ele tem números, mas é guardado como texto."}, {"p": "O boletim (aluno, nota, faltas) é organizado como:", "opcoes": ["Uma lista só de nomes", "Uma imagem", "Uma tabela"], "certo": 2, "why": "Várias informações de cada aluno pedem linhas e colunas."}],
       explicacao: "A data 10/05/2027 é um dado do tipo: → <strong>Data</strong> · O CEP é um dado do tipo: → <strong>Texto</strong> · O boletim (aluno, nota, faltas) é organizado como: → <strong>Uma tabela</strong>" },
     pega("m5"),
-    { tipo: "escolha", de: "m6", titulo: "M6 · Boa convivência na rede", perguntas: [{"p": "Antes de postar a foto de um amigo, eu:", "opcoes": ["Peço permissão a ele", "Posto sem perguntar", "Mando para desconhecidos"], "certo": 0}, {"p": "Viu um colega sendo ofendido no grupo. O que fazer?", "opcoes": ["Compartilhar para todos verem", "Não compartilhar, apoiar e contar a um adulto", "Rir junto"], "certo": 1}, {"p": "Qual destes é um dado pessoal?", "opcoes": ["A cor favorita", "O nome do time favorito", "O endereço de casa"], "certo": 2}],
+    { tipo: "escolha", de: "m6", titulo: "M6 · Boa convivência na rede", perguntas: [{"p": "Antes de postar a foto de um amigo, eu:", "opcoes": ["Peço permissão a ele", "Posto sem perguntar", "Mando para desconhecidos"], "certo": 0, "why": "A imagem é dele: quem decide é ele."}, {"p": "Viu um colega sendo ofendido no grupo. O que fazer?", "opcoes": ["Compartilhar para todos verem quem ofendeu", "Não compartilhar, apoiar e contar a um adulto", "Responder com outra ofensa, para defender"], "certo": 1, "why": "Compartilhar espalha a ofensa. O colega precisa de apoio e de um adulto."}, {"p": "Qual destes é um dado pessoal?", "opcoes": ["A cor favorita", "O nome do time favorito", "O endereço de casa"], "certo": 2, "why": "Com o endereço, um estranho pode chegar até você."}],
       explicacao: "Antes de postar a foto de um amigo, eu: → <strong>Peço permissão a ele</strong> · Viu um colega sendo ofendido no grupo. O que fazer? → <strong>Não compartilhar, apoiar e contar a um adulto</strong> · Qual destes é um dado pessoal? → <strong>O endereço de casa</strong>" },
     pega("m6"),
-    { tipo: "escolha", de: "m7", titulo: "M7 · Digitação sem medo", perguntas: [{"p": "Em que fileira os dedos descansam?", "opcoes": ["Na fileira base (A S D F … J K L Ç)", "Na fileira dos números", "Na barra de espaço"], "certo": 0}, {"p": "Para escrever “ã”, aperto primeiro:", "opcoes": ["A letra a", "A tecla do til ( ~ )", "A tecla Enter"], "certo": 1}, {"p": "Para várias letras maiúsculas seguidas, uso:", "opcoes": ["Backspace", "Enter", "Caps Lock"], "certo": 2}],
-      explicacao: "Em que fileira os dedos descansam? → <strong>Na fileira base (A S D F … J K L Ç)</strong> · Para escrever “ã”, aperto primeiro: → <strong>A tecla do til ( ~ )</strong> · Para várias letras maiúsculas seguidas, uso: → <strong>Caps Lock</strong>" },
+    { tipo: "escolha", de: "m7", titulo: "M7 · Digitação sem medo", perguntas: [{"p": "Em que fileira os dedos descansam?", "opcoes": ["Na fileira base (A S D F J K L Ç)", "Na fileira de cima (Q W E R T Y)", "Na fileira dos números (1 2 3 4)"], "certo": 0, "why": "Dali eles alcançam todas as outras teclas."}, {"p": "Para escrever “ã”, aperto primeiro:", "opcoes": ["A letra a", "A tecla do til ( ~ )", "A tecla Enter"], "certo": 1, "why": "No teclado brasileiro, o acento vem antes da letra."}, {"p": "Para várias letras maiúsculas seguidas, uso:", "opcoes": ["Backspace", "Enter", "Caps Lock"], "certo": 2, "why": "Ele trava as maiúsculas até você apertar de novo."}],
+      explicacao: "Em que fileira os dedos descansam? → <strong>Na fileira base (A S D F J K L Ç)</strong> · Para escrever “ã”, aperto primeiro: → <strong>A tecla do til ( ~ )</strong> · Para várias letras maiúsculas seguidas, uso: → <strong>Caps Lock</strong>" },
     pega("m7"),
-    { tipo: "escolha", de: "m8", titulo: "M8 · Atalhos do teclado e do mouse", perguntas: [{"p": "Qual atalho seleciona tudo?", "opcoes": ["Ctrl + A", "Ctrl + Z", "Ctrl + V"], "certo": 0}, {"p": "Qual atalho troca de janela?", "opcoes": ["Ctrl + S", "Alt + Tab", "Ctrl + C"], "certo": 1}, {"p": "Recortar um texto (Ctrl + X):", "opcoes": ["Deixa o original e faz uma cópia", "Salva o trabalho", "Tira do lugar para colar em outro"], "certo": 2}],
+    { tipo: "escolha", de: "m8", titulo: "M8 · Atalhos do teclado e do mouse", perguntas: [{"p": "Qual atalho seleciona tudo?", "opcoes": ["Ctrl + A", "Ctrl + Z", "Ctrl + V"], "certo": 0, "why": "A vem de “all”, que é “tudo” em inglês."}, {"p": "Qual atalho troca de janela?", "opcoes": ["Ctrl + S", "Alt + Tab", "Ctrl + C"], "certo": 1, "why": "Segure Alt e toque Tab: as janelas abertas aparecem para escolher."}, {"p": "Recortar um texto (Ctrl + X):", "opcoes": ["Deixa o original e faz uma cópia", "Salva o trabalho", "Tira do lugar para colar em outro"], "certo": 2, "why": "Quem deixa o original no lugar é copiar (Ctrl + C)."}],
       explicacao: "Qual atalho seleciona tudo? → <strong>Ctrl + A</strong> · Qual atalho troca de janela? → <strong>Alt + Tab</strong> · Recortar um texto (Ctrl + X): → <strong>Tira do lugar para colar em outro</strong>" },
     pega("m8")
   ].filter(Boolean) };
+})();
+
+/* ---------- ✨ Melhorias do 1º bimestre (27/12/2026, pedido do professor): ⭐ Bônus relâmpago em toda missão, tarefas do mesmo formato separadas
+   e Revisão com formatos variados. Tudo com correção automática e o porquê. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-6ano-2027-1bim"]; if (!A) return;
+  const ordem = (m, nivel, ...is) => { const l = A[m][nivel]; A[m][nivel] = is.map(i => l[i]); };            // mesma tarefa, outra ordem
+  const troca = (m, nivel, i, nova) => { const v = A[m][nivel][i]; A[m][nivel][i] = Object.assign(v.de ? { de: v.de } : {}, nova); };
+  const bonus = (m, b) => { A[m].bonus = [b]; };
+
+  ordem("m2", "desafio", 0, 2, 1, 3); ordem("m3", "basico", 0, 2, 1, 3); ordem("m4", "basico", 0, 1, 3, 2); ordem("m6", "desafio", 0, 2, 1, 3); ordem("m6", "turbo", 1, 0, 2, 4, 3);
+
+  bonus("m1", { tipo: "memoria", titulo: "⭐ Bônus: memória do mouse e da janela", enunciado: "<p>Vire duas cartas e ache os pares.</p>", porRodada: 3, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
+    { a: "➖ Minimizar", b: "Esconde a janela na barra de tarefas" }, { a: "⬜ Maximizar", b: "A janela ocupa a tela toda" }, { a: "❌ Fechar", b: "Encerra o programa" },
+    { a: "Duplo clique", b: "Abre a pasta" }, { a: "Clique direito", b: "Mostra o menu de opções" }, { a: "Rodinha", b: "Sobe e desce a página" }],
+    explicacao: "Minimizar só esconde; quem encerra é o Fechar. O duplo clique abre, o clique direito mostra opções e a rodinha rola a página." });
+  bonus("m2", { tipo: "caca", titulo: "⭐ Bônus: caça às peças", enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", tam: 11,
+    palavras: ["TECLADO", "MONITOR", "PROCESSADOR", "PENDRIVE", "MICROFONE"], pistas: ["Entrada: por ele entram as letras", "Saída: mostra a imagem", "Faz as contas", "Guarda arquivos e cabe no bolso (tudo junto)", "Entrada: por ele entra a voz"],
+    dicas: ["As palavras estão deitadas (→) ou em pé (↓)."], explicacao: "Teclado e microfone são entrada, o monitor é saída, o processador faz as contas e o pen drive guarda." });
+  bonus("m3", { tipo: "memoria", titulo: "⭐ Bônus: memória do hardware e do software", enunciado: "<p>Vire duas cartas e ache os pares.</p>", porRodada: 3, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
+    { a: "Windows", b: "Sistema operacional do computador" }, { a: "Android", b: "Sistema operacional do celular" }, { a: "Navegador", b: "Aplicativo que abre os sites" },
+    { a: "Tela trincada", b: "Problema de hardware" }, { a: "Jogo travado", b: "Problema de software" }, { a: "Calculadora", b: "Aplicativo que faz contas" }],
+    explicacao: "Hardware é a peça que dá para tocar (a tela). Software é o programa: sistema operacional e aplicativos." });
+  bonus("m4", { tipo: "memoria", titulo: "⭐ Bônus: memória das extensões", enunciado: "<p>Que tipo de arquivo é? Vire duas cartas e ache os pares.</p>", porRodada: 4, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
+    { a: ".jpg", b: "Foto" }, { a: ".mp3", b: "Música" }, { a: ".mp4", b: "Vídeo" }, { a: ".docx", b: "Texto do Word" }],
+    explicacao: "O final do nome diz o tipo: .jpg é foto, .mp3 é música, .mp4 é vídeo e .docx é texto." });
+  bonus("m5", { tipo: "caca", titulo: "⭐ Bônus: caça aos tipos de dados", enunciado: "<p>Leia cada pista e ache o tipo de dado no quadro.</p>", tam: 10,
+    palavras: ["TEXTO", "NUMERO", "DATA", "LOGICO", "LISTA", "TABELA"], pistas: ["O nome “Maria”", "A idade, 11 (sem acento)", "10/05/2027", "Só verdadeiro ou falso (sem acento)", "A playlist, um item embaixo do outro", "O boletim, com linhas e colunas"],
+    dicas: ["As palavras estão deitadas (→) ou em pé (↓)."], explicacao: "Nome é texto, idade é número, 10/05/2027 é data, verdadeiro ou falso é lógico. Playlist é lista e boletim é tabela." });
+  bonus("m6", { tipo: "caca", titulo: "⭐ Bônus: caça às palavras do bem", enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", tam: 10,
+    palavras: ["NETIQUETA", "RESPEITO", "SENHA", "PRINT", "ADULTO"], pistas: ["As boas maneiras na internet", "O que todo comentário precisa ter", "Só sua: nem o melhor amigo precisa saber", "A prova do que aconteceu", "A pessoa de confiança para quem você conta"],
+    dicas: ["As palavras estão deitadas (→) ou em pé (↓)."], explicacao: "Na rede: netiqueta, respeito, senha só sua, print como prova e um adulto de confiança." });
+  bonus("m7", { tipo: "teclado", modo: "copiar", titulo: "⭐ Bônus: trava-língua no teclado", enunciado: "<p>Fale em voz baixa e digite sem errar. Vá com calma!</p>", frases: ["O rato roeu a roupa do rei de Roma.", "Três pratos de trigo para três tigres tristes."],
+    dicas: ["O <b>ê</b> de Três: segure Shift, aperte o ^ e depois o e."], explicacao: "Trava-língua treina a atenção: cada letra no lugar certo." });
+  bonus("m8", { tipo: "memoria", titulo: "⭐ Bônus: memória dos atalhos", enunciado: "<p>Vire duas cartas e ache os pares.</p>", porRodada: 3, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
+    { a: "Ctrl + C", b: "Copiar" }, { a: "Ctrl + V", b: "Colar" }, { a: "Ctrl + X", b: "Recortar" }, { a: "Ctrl + Z", b: "Desfazer" }, { a: "Ctrl + S", b: "Salvar" }, { a: "Alt + Tab", b: "Trocar de janela" }],
+    explicacao: "C copia, X recorta, V cola, Z desfaz, S salva e Alt + Tab troca de janela." });
+
+  troca("rv", "desafio", 1, { tipo: "sinais", titulo: "Desafio M2: faltou luz!", enunciado: "<p>A luz acabou de repente. Marque o que <strong>não se perdeu</strong>.</p>", opcoes: [
+    { t: "A foto guardada no pen drive", certo: true }, { t: "O trabalho salvo no HD", certo: true }, { t: "A música no cartão de memória", certo: true }, { t: "O texto que ninguém salvou", certo: false, why: "Ele estava só na RAM, que apaga sem energia." }],
+    dicas: ["O que está guardado no armazenamento continua lá."], explicacao: "HD, pen drive e cartão de memória guardam sem energia. O que estava só na RAM se perde." });
+  troca("rv", "desafio", 5, { tipo: "sinais", titulo: "Desafio M6: ofenderam um colega", enunciado: "<p>Marque as atitudes que <strong>ajudam</strong>.</p>", opcoes: [
+    { t: "Não compartilhar a ofensa", certo: true }, { t: "Guardar o print", certo: true }, { t: "Contar a um adulto de confiança", certo: true }, { t: "Responder com outra ofensa", certo: false, why: "A briga aumenta, e o colega continua sofrendo." }],
+    dicas: ["Pense no colega: o que protege e o que piora?"], explicacao: "Não compartilhar, guardar a prova e chamar um adulto. Ofender de volta só piora." });
+  troca("rv", "turbo", 1, { tipo: "ligar", titulo: "Turbo M2", enunciado: "<p>Ligue cada peça ao que ela faz.</p>", pares: [{ a: "CPU", b: "Faz as contas" }, { a: "RAM", b: "Guarda só o que está aberto agora" }, { a: "HD ou SSD", b: "Guarda mesmo desligado" }, { a: "Tela de toque", b: "É entrada e saída" }],
+    explicacao: "CPU processa, RAM guarda por enquanto, HD e SSD guardam para depois, e a tela de toque mostra e sente o dedo." });
+  troca("rv", "turbo", 3, { tipo: "sinais", titulo: "Turbo M4", enunciado: "<p>Marque os arquivos com <strong>bom nome</strong>.</p>", opcoes: [
+    { t: "trabalho-historia.docx", certo: true }, { t: "cartaz-feira-ciencias.jpg", certo: true }, { t: "sem título 7.docx", certo: false, why: "Não diz o assunto." }, { t: "xxx.docx", certo: false, why: "Ninguém sabe o que há dentro." }],
+    dicas: ["Pelo nome, dá para saber o assunto?"], explicacao: "Bom nome diz o assunto sem precisar abrir o arquivo." });
+  troca("rv", "turbo", 5, { tipo: "mensagens", titulo: "Turbo M6", app: "💬 Pode ou não pode?", enunciado: "<p>Para cada atitude, escolha o botão.</p>", botoes: [{ id: "S", rot: "✅ Pode" }, { id: "N", rot: "🚫 Não pode" }], itens: [
+    { de: "", t: "Postar a foto de um amigo sem pedir", c: "N", why: "A imagem é dele: peça permissão antes." }, { de: "", t: "Guardar o print de uma ofensa para mostrar a um adulto", c: "S", why: "O print serve de prova." },
+    { de: "", t: "Passar a senha para o melhor amigo", c: "N", why: "Senha é só sua." }, { de: "", t: "Avisar o grupo com educação que uma piada magoou", c: "S", why: "Conversar com respeito é netiqueta." }],
+    explicacao: "Permissão antes da foto, senha só sua, print como prova e conversa com respeito." });
+  troca("rv", "turbo", 7, { tipo: "ligar", titulo: "Turbo M8", enunciado: "<p>Ligue cada atalho ao que ele faz.</p>", pares: [{ a: "Windows + E", b: "Abre o Explorador de Arquivos" }, { a: "Ctrl + A", b: "Seleciona tudo" }, { a: "Ctrl + Z", b: "Desfaz" }, { a: "Alt + Tab", b: "Troca de janela" }],
+    explicacao: "Windows + E abre o Explorador, Ctrl + A seleciona tudo, Ctrl + Z desfaz e Alt + Tab troca de janela." });
+
+  /* a resposta é aplicação de uma regra que está escrita (ferramentas/verificar_autonomia.js) */
+  Object.assign(A.m6.aplicar[1], { autonomia: { ok: ["Gato#Azul72lua"], onde: "💡 Para começar (🔐 Senha forte)" } });
+  Object.assign(A.m6.basico[2], { autonomia: { ok: ["Não compartilho, guardo o print e conto a um adulto", "Não passo: senha é só minha"], onde: "💡 Para começar (o que fazer quando ofendem um colega; a senha é só sua)" } });
+  Object.assign(A.m6.desafio[2], { autonomia: { ok: ["“Apaga: ele não deixou postar.”"], onde: "💡 Para começar (pedir permissão antes de postar foto)" } });
+  Object.assign(A.rv.basico.find(x => (x.titulo || "").startsWith("M3") && x.perguntas), { autonomia: { ok: ["Sistemas operacionais"], onde: "Missão 3, 📖 O que significa?" } });
+  Object.assign(A.rv.turbo[3], { autonomia: { ok: ["cartaz-feira-ciencias.jpg"], onde: "Missão 4 (bom nome diz o assunto)" } });
 })();

@@ -84,7 +84,7 @@
     ],
     vf: [
       { v: true, why: "Esquina = ponto = vértice." },
-      { v: false, corrigir: { trecho: "é sempre o mais curto", opcoes: ["é sempre o mais curto", "nem sempre é o mais curto"], certo: "nem sempre é o mais curto" }, why: "O mais curto é o de menor soma." },
+      { v: false, corrigir: { trecho: "é sempre o mais curto", opcoes: ["é sempre o mais curto", "nem sempre é o mais curto", "é sempre o mais longo"], certo: "nem sempre é o mais curto" }, why: "O mais curto é o de menor soma." },
       { v: true, why: "Peso fica na aresta." },
       { v: true, why: "Grau = arestas que saem." },
       { v: true, why: "Soma dos pesos." }
@@ -122,11 +122,11 @@
         explicacao: "A raiz é o topo; quem tem filhos e também tem pai está no meio; quem não tem filhos é folha." },
       { tipo: "escolha", titulo: "É árvore ou não?",
         perguntas: [
-          { p: "Um grafo em que dá para sair de A, passar por B e C e voltar a A:", opcoes: ["Não é árvore: tem ciclo", "É árvore", "É uma folha"], certo: 0, why: "Árvores não têm voltas." },
-          { p: "Numa árvore, entre dois vértices existe:", opcoes: ["Um único caminho", "Vários caminhos", "Nenhum caminho"], certo: 0 },
-          { p: "Por que as pastas do computador são uma árvore?", opcoes: ["Cada pasta está dentro de uma só pasta (o pai) e não há voltas", "Porque são verdes", "Porque têm ciclos"], certo: 0 },
+          { p: "Um grafo em que dá para sair de A, passar por B e C e voltar a A sem repetir nenhuma aresta:", opcoes: ["Não é árvore: tem ciclo", "É árvore", "É uma folha"], certo: 0, why: "Árvores não têm voltas." },
+          { p: "Numa árvore, entre dois vértices existe:", opcoes: ["Um único caminho", "Vários caminhos", "Nenhum caminho"], certo: 0, why: "Se houvesse dois caminhos, haveria uma volta, e árvore não tem voltas." },
+          { p: "Por que as pastas do computador são uma árvore?", opcoes: ["Cada pasta fica dentro de uma só", "Cada pasta tem uma cor diferente", "Cada pasta se liga a todas as outras"], certo: 0, why: "Cada pasta tem um pai só, e nenhum caminho dá a volta." },
           { p: "O mata-mata da Copa é uma árvore em que o campeão fica:", opcoes: ["Na raiz", "Nas folhas", "Fora da árvore"], certo: 0, why: "As folhas são os times do começo." }],
-        explicacao: "Árvore: sem ciclos, um único caminho entre dois vértices, cada vértice com um só pai." }
+        explicacao: "Árvore: sem ciclos, um único caminho entre dois vértices e, menos a raiz, cada vértice com um só pai." }
     ],
     desafio: [
       { tipo: "tabela", titulo: "O mata-mata como árvore", robo: {"paineis": ["🏆 Outro torneio: 4 times"], "passos": [{"fala": "As <b>folhas</b> são os times do começo:", "painel": 0, "linha": "Folhas: 4 times"}, {"fala": "Cada jogo junta 2 times, e o vencedor sobe um nível:", "painel": 0, "linha": "Semifinal: 2 jogos"}, {"fala": "", "painel": 0, "linha": "Final: 1 jogo", "espera": 900}, {"fala": "Somo todos os jogos:", "painel": 0, "linha": "Total: 2 + 1 = 3 jogos", "marca": true, "espera": 2600}], "fim": "Agora é a sua vez: faça com os 8 times das quartas de final! 💪"},
@@ -143,14 +143,14 @@
       { tipo: "escolha", titulo: "Árvores e ciclos",
         perguntas: [
           { p: "Uma árvore com 6 vértices tem quantas arestas?", opcoes: ["5", "6", "7"], certo: 0, why: "Cada vértice, menos a raiz, tem uma aresta ligando ao pai: 6 − 1 = 5." },
-          { p: "Se eu acrescentar mais uma aresta numa árvore, entre dois vértices que já existem:", opcoes: ["Aparece um ciclo e deixa de ser árvore", "Continua árvore", "Some um vértice"], certo: 0, why: "Passa a haver dois caminhos entre esses vértices." }],
+          { p: "Se eu acrescentar mais uma aresta numa árvore, entre dois vértices que já existem:", opcoes: ["Aparece um ciclo: não é mais árvore", "Aumenta um nível, mas ainda é árvore", "A raiz muda de lugar na árvore"], certo: 0, why: "Passa a haver dois caminhos entre esses vértices." }],
         explicacao: "Numa árvore, arestas = vértices − 1 (cada um liga ao seu pai). Uma aresta a mais cria um ciclo." }
     ],
     vf: [
       { v: true, why: "Desenhada de cabeça para baixo." },
-      { v: false, corrigir: { trecho: "o vértice que tem mais filhos", opcoes: ["o vértice que tem mais filhos", "o vértice que não tem filhos"], certo: "o vértice que não tem filhos" }, why: "Folha fica no fim do galho." },
+      { v: false, corrigir: { trecho: "o vértice que tem mais filhos", opcoes: ["o vértice que tem mais filhos", "o vértice que não tem filhos", "o vértice que fica no alto da árvore"], certo: "o vértice que não tem filhos" }, why: "Folha fica no fim do galho." },
       { v: true, why: "Pasta dentro de pasta." },
-      { v: false, corrigir: { trecho: "pode ter ciclos", opcoes: ["pode ter ciclos", "não pode ter ciclos"], certo: "não pode ter ciclos" }, why: "Árvore não tem voltas." },
+      { v: false, corrigir: { trecho: "pode ter ciclos", opcoes: ["pode ter ciclos", "não pode ter ciclos", "sempre tem um ciclo"], certo: "não pode ter ciclos" }, why: "Árvore não tem voltas." },
       { v: true, why: "Um único caminho." }
     ]
   },
@@ -205,7 +205,7 @@
     vf: [
       { v: true, why: "Folhas = decisões." },
       { v: true, why: "Sim ou não." },
-      { v: false, corrigir: { trecho: "é uma boa pergunta", opcoes: ["é uma boa pergunta", "é uma pergunta ruim"], certo: "é uma pergunta ruim" }, why: "Opinião não tem resposta clara." },
+      { v: false, corrigir: { trecho: "é uma boa pergunta", opcoes: ["é uma boa pergunta", "é uma pergunta ruim", "é a melhor primeira pergunta"], certo: "é uma pergunta ruim" }, why: "Opinião não tem resposta clara." },
       { v: true, why: "2 × 2 × 2 = 8." },
       { v: true, why: "Digite 1, digite 2…" }
     ]
@@ -239,9 +239,9 @@
         explicacao: "O grau é o tamanho da lista de vizinhos; o para cada percorre os vizinhos. É assim que a rede social conta e mostra os seus amigos." },
       { tipo: "escolha", titulo: "Representar no computador",
         perguntas: [
-          { p: "Na lista de vizinhos, guardamos para cada vértice:", opcoes: ["Os vértices ligados a ele", "Só o seu nome", "O caminho mais curto"], certo: 0 },
-          { p: "Uma árvore de decisão vira, no programa:", opcoes: ["Se dentro de se (se aninhado)", "Um grafo com pesos", "Uma pasta de arquivos"], certo: 0 },
-          { p: "Na árvore de decisão programada, as folhas viram:", opcoes: ["Os blocos mostrar com a decisão", "As perguntas", "As variáveis"], certo: 0 }],
+          { p: "Na lista de vizinhos, guardamos para cada vértice:", opcoes: ["Os vértices ligados a ele", "Só o seu nome", "O caminho mais curto"], certo: 0, why: "Vizinho é quem está ligado direto por uma aresta." },
+          { p: "Uma árvore de decisão vira, no programa:", opcoes: ["Se dentro de se (se aninhado)", "Um grafo com pesos", "Uma pasta de arquivos"], certo: 0, why: "Cada pergunta é um se; a próxima pergunta fica dentro dele." },
+          { p: "Na árvore de decisão programada, as folhas viram:", opcoes: ["Os blocos mostrar", "Os blocos se", "As variáveis"], certo: 0, why: "A folha é o fim do caminho: ali o programa mostra a decisão." }],
         explicacao: "Grafo = lista de vizinhos. Árvore de decisão = se aninhado; perguntas = condições; folhas = mostrar." }
     ],
     desafio: [
@@ -277,7 +277,7 @@
       { v: true, why: "Lista de adjacência." },
       { v: true, why: "Grau = quantos vizinhos." },
       { v: true, why: "Se aninhado." },
-      { v: false, corrigir: { trecho: "não têm nenhuma ligação", opcoes: ["não têm nenhuma ligação", "estão ligados por uma aresta"], certo: "estão ligados por uma aresta" }, why: "Vizinho = ligado diretamente." },
+      { v: false, corrigir: { trecho: "não têm nenhuma ligação", opcoes: ["não têm nenhuma ligação", "estão ligados por uma aresta", "têm o mesmo nome"], certo: "estão ligados por uma aresta" }, why: "Vizinho = ligado diretamente." },
       { v: true, why: "A lista de amigos." }
     ]
   },
@@ -344,7 +344,7 @@
     vf: [
       { v: true, why: "Sempre em um estado." },
       { v: true, why: "Transição = mudança." },
-      { v: false, corrigir: { trecho: "a faz girar", opcoes: ["a faz girar", "não a faz girar"], certo: "não a faz girar" }, why: "Travada continua travada." },
+      { v: false, corrigir: { trecho: "a faz girar", opcoes: ["a faz girar", "não a faz girar", "faz a catraca quebrar"], certo: "não a faz girar" }, why: "Travada continua travada." },
       { v: true, why: "Estado + entrada → próximo." },
       { v: true, why: "Verde → amarelo → vermelho." }
     ]
@@ -382,8 +382,8 @@
       { tipo: "escolha", titulo: "Eventos: confira",
         perguntas: [
           { p: "Quantas vezes roda o tratador de um botão apertado 5 vezes?", opcoes: ["5 vezes", "1 vez", "Nenhuma"], certo: 0, why: "Roda de novo toda vez que o evento acontece." },
-          { p: "O que é um sensor?", opcoes: ["Peça que percebe algo do mundo e gera um evento", "Um tipo de lista", "Um estado"], certo: 0 },
-          { p: "Programas por eventos ficam:", opcoes: ["Esperando algo acontecer para reagir", "Rodando de cima para baixo e terminando", "Desligados"], certo: 0 }],
+          { p: "O que é um sensor?", opcoes: ["Peça que percebe algo e gera um evento", "Peça que mostra o resultado na tela", "Bloco que guarda o estado do programa"], certo: 0, why: "O sensor da porta automática percebe a pessoa e avisa o programa." },
+          { p: "Programas por eventos ficam:", opcoes: ["Esperando algo acontecer para reagir", "Rodando de cima para baixo e terminando", "Desligados"], certo: 0, why: "Como a campainha: ela só toca quando alguém aperta." }],
         explicacao: "Programa por eventos espera e reage; o tratador roda a cada evento; sensores geram eventos." }
     ],
     desafio: [
@@ -409,7 +409,7 @@
     ],
     vf: [
       { v: true, why: "Espera e reage." },
-      { v: false, corrigir: { trecho: "roda uma vez só", opcoes: ["roda uma vez só", "roda toda vez que o evento acontece"], certo: "roda toda vez que o evento acontece" }, why: "Cada evento dispara o tratador de novo." },
+      { v: false, corrigir: { trecho: "roda uma vez só", opcoes: ["roda uma vez só", "roda toda vez que o evento acontece", "roda só quando o programa começa"], certo: "roda toda vez que o evento acontece" }, why: "Cada evento dispara o tratador de novo." },
       { v: true, why: "Toque = evento." },
       { v: true, why: "Sensor gera evento." },
       { v: true, why: "Variável de estado." }
@@ -460,7 +460,7 @@
     ],
     vf: [
       { v: true, why: "Três estados." },
-      { v: false, corrigir: { trecho: "vem o verde", opcoes: ["vem o verde", "vem o vermelho"], certo: "vem o vermelho" }, why: "Amarelo → vermelho." },
+      { v: false, corrigir: { trecho: "vem o verde", opcoes: ["vem o verde", "vem o vermelho", "continua o amarelo"], certo: "vem o vermelho" }, why: "Amarelo → vermelho." },
       { v: true, why: "Temporizador gera o tique." },
       { v: true, why: "Regra da missão." },
       { v: true, why: "Ciclo fixo." }
@@ -499,9 +499,9 @@
     vf: [
       { v: true, why: "Lugar = vértice; corredor = aresta." },
       { v: true, why: "Liga 4 lugares." },
-      { v: false, corrigir: { trecho: "leva 4 minutos", opcoes: ["leva 4 minutos", "leva 3 minutos"], certo: "leva 3 minutos" }, why: "1 + 2 = 3." },
+      { v: false, corrigir: { trecho: "leva 4 minutos", opcoes: ["leva 4 minutos", "leva 3 minutos", "leva 2 minutos"], certo: "leva 3 minutos" }, why: "1 + 2 = 3." },
       { v: true, why: "Tirou a aresta, procura de novo." },
-      { v: false, corrigir: { trecho: "o caminho mais longo", opcoes: ["o caminho mais longo", "o caminho mais curto e seguro"], certo: "o caminho mais curto e seguro" }, why: "Rota de fuga = mais curto até a saída." }
+      { v: false, corrigir: { trecho: "o caminho mais longo", opcoes: ["o caminho mais longo", "o caminho mais curto e seguro", "o caminho com mais portas"], certo: "o caminho mais curto e seguro" }, why: "Rota de fuga = mais curto até a saída." }
     ]
   },
 
@@ -513,11 +513,11 @@
         linhas: [["Caminho mais curto de A até D (soma)", { r: "4", tipo: "num", dica: "A → B → D = 2 + 2." }], ["Grau de A", { r: "3", tipo: "num" }]],
         explicacao: "A → B → D = 4; A → C → D = 6; A → D direto = 6. O mais curto soma 4. A tem 3 arestas: grau 3." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Árvores", perguntas: [{ p: "O vértice sem filhos é a:", opcoes: ["Folha", "Raiz", "Aresta"], certo: 0 }, { p: "Árvores têm ciclos?", opcoes: ["Não", "Sim", "Às vezes"], certo: 0 }], explicacao: "Folha = sem filhos; árvore não tem ciclos." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Árvores", perguntas: [{ p: "O vértice sem filhos é a:", opcoes: ["Folha", "Raiz", "Aresta"], certo: 0, why: "A folha fica no fim do galho." }, { p: "Árvores têm ciclos?", opcoes: ["Não", "Sim", "Às vezes"], certo: 0, why: "De um vértice a outro só existe um caminho." }], explicacao: "Folha = sem filhos; árvore não tem ciclos." },
       { tipo: "relembre", de: "m3" },
       { tipo: "arvore", de: "m3", titulo: "M3 · Árvore de decisão", modo: "decisao", raiz: objetos, perguntas: [{ p: "Eletrônico sim, tela sim: qual objeto?", r: ["Monitor"], tipo: "letras" }], explicacao: "Sim → tem tela? sim → Monitor." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Programar estruturas", perguntas: [{ p: "O grau de um vértice é o tamanho da:", opcoes: ["Lista de vizinhos", "Árvore inteira", "Tabela de transição"], certo: 0 }, { p: "Árvore de decisão no programa vira:", opcoes: ["Se aninhado", "Repita", "Contador"], certo: 0 }], explicacao: "Grau = tamanho da lista de vizinhos; árvore de decisão = se aninhado." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Programar estruturas", perguntas: [{ p: "O grau de um vértice é o tamanho da:", opcoes: ["Lista de vizinhos", "Árvore inteira", "Tabela de transição"], certo: 0, why: "Quantos vizinhos, tantas arestas: esse é o grau." }, { p: "Árvore de decisão no programa vira:", opcoes: ["Se aninhado", "Repita", "Contador"], certo: 0, why: "Cada pergunta é um se; a próxima fica dentro dele." }], explicacao: "Grau = tamanho da lista de vizinhos; árvore de decisão = se aninhado." },
       { tipo: "relembre", de: "m5" },
       { tipo: "tabela", de: "m5", titulo: "M5 · Catraca", robo: {"paineis": ["💡 Outro autômato: a lâmpada com interruptor"], "passos": [{"fala": "Um autômato tem <b>estados</b> e <b>entradas</b>. A lâmpada tem 2 estados: Apagada e Acesa. A entrada é “apertar”.", "painel": 0, "linha": "Apagada + apertar → Acesa", "marca": true}, {"fala": "", "painel": 0, "linha": "Acesa + apertar → Apagada", "marca": true, "espera": 1200}, {"fala": "Para seguir várias entradas, eu vou <b>uma de cada vez</b>, sempre a partir do estado de agora. Começando apagada:", "painel": 0, "linha": "apertar → Acesa · apertar → Apagada · apertar → Acesa", "espera": 2800}], "fim": "Agora é a sua vez: siga as regras do autômato da tarefa, uma entrada de cada vez! 💪"}, colunas: ["Estado + entrada", "Próximo estado"], linhas: [["Travada + cartão", { op: ["Travada", "Liberada"], r: "Liberada" }], ["Liberada + empurrar", { op: ["Travada", "Liberada"], r: "Travada" }]], explicacao: "Cartão libera; empurrar com liberada gira e trava." },
       { tipo: "relembre", de: "m6" },
@@ -526,29 +526,29 @@
         esperado: ["Recreio!", "Recreio!"], exige: ["evento"], solucao: [["quando", "sino", [["mostrar", "Recreio!"]]]],
         explicacao: "Um tratador para o evento sino, que roda a cada toque." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Semáforo", perguntas: [{ p: "Começando no verde, depois de 2 tiques:", opcoes: ["Vermelho", "Amarelo", "Verde"], certo: 0 }], explicacao: "Verde → amarelo → vermelho." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Semáforo", perguntas: [{ p: "Começando no verde, depois de 2 tiques:", opcoes: ["Vermelho", "Amarelo", "Verde"], certo: 0, why: "1º tique: amarelo. 2º tique: vermelho." }], explicacao: "Verde → amarelo → vermelho." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Grafo da escola", perguntas: [{ p: "Corredor em reforma (interditar) no grafo é:", opcoes: ["Tirar a aresta", "Tirar todos os vértices", "Somar 1 no peso"], certo: 0 }], explicacao: "Interditar = tirar a aresta; o caminho mais curto pode mudar." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Grafo da escola", perguntas: [{ p: "Corredor em reforma (interditar) no grafo é:", opcoes: ["Tirar a aresta", "Tirar todos os vértices", "Somar 1 no peso"], certo: 0, why: "O corredor é a aresta. Os lugares continuam lá." }], explicacao: "Interditar = tirar a aresta; o caminho mais curto pode mudar." }
     ],
     desafio: [
-      { tipo: "escolha", de: "m1", titulo: "Desafio M1", perguntas: [{ p: "O caminho mais curto é o de:", opcoes: ["Menor soma dos pesos", "Menos paradas", "Mais arestas"], certo: 0 }], explicacao: "Menor soma dos pesos." },
-      { tipo: "escolha", de: "m2", titulo: "Desafio M2", perguntas: [{ p: "Árvore com 10 vértices tem quantas arestas?", opcoes: ["9", "10", "11"], certo: 0 }], explicacao: "Arestas = vértices − 1." },
-      { tipo: "escolha", de: "m3", titulo: "Desafio M3", perguntas: [{ p: "Com 4 perguntas de sim ou não, separo até:", opcoes: ["16 opções", "8 opções", "4 opções"], certo: 0 }], explicacao: "2 × 2 × 2 × 2 = 16." },
-      { tipo: "escolha", de: "m4", titulo: "Desafio M4", perguntas: [{ p: "Vizinhos do Portão na escola:", opcoes: ["Pátio", "Pátio e Cantina", "Nenhum"], certo: 0 }], explicacao: "O Portão só se liga ao Pátio." },
-      { tipo: "escolha", de: "m5", titulo: "Desafio M5", perguntas: [{ p: "Travada + empurrar →", opcoes: ["Travada", "Liberada", "Quebrada"], certo: 0 }], explicacao: "Sem cartão, não gira." },
-      { tipo: "escolha", de: "m6", titulo: "Desafio M6", perguntas: [{ p: "Quem gera o evento da porta automática?", opcoes: ["O sensor de movimento", "A lista de vizinhos", "O contador"], certo: 0 }], explicacao: "O sensor percebe alguém e gera o evento." },
-      { tipo: "escolha", de: "m7", titulo: "Desafio M7", perguntas: [{ p: "Começando no verde, depois de 7 tiques:", opcoes: ["Amarelo", "Verde", "Vermelho"], certo: 0 }], explicacao: "6 tiques = verde; mais 1 = amarelo." },
-      { tipo: "escolha", de: "m8", titulo: "Desafio M8", perguntas: [{ p: "Onde pôr o bebedouro, pelo grafo?", opcoes: ["No vértice de maior grau (Pátio)", "No Portão", "Na Cantina"], certo: 0 }], explicacao: "Por onde mais gente passa." }
+      { tipo: "escolha", de: "m1", titulo: "Desafio M1", perguntas: [{ p: "O caminho mais curto é o de:", opcoes: ["Menor soma dos pesos", "Menos paradas", "Mais arestas"], certo: 0, why: "Some os pesos de cada caminho e compare." }], explicacao: "Menor soma dos pesos." },
+      { tipo: "escolha", de: "m2", titulo: "Desafio M2", perguntas: [{ p: "Árvore com 10 vértices tem quantas arestas?", opcoes: ["9", "10", "11"], certo: 0, why: "Cada vértice, menos a raiz, tem uma aresta até o pai: 10 − 1 = 9." }], explicacao: "Arestas = vértices − 1." },
+      { tipo: "escolha", de: "m3", titulo: "Desafio M3", perguntas: [{ p: "Com 4 perguntas de sim ou não, separo até:", opcoes: ["16 opções", "8 opções", "4 opções"], certo: 0, why: "A cada pergunta, dobra: 2, 4, 8, 16." }], explicacao: "2 × 2 × 2 × 2 = 16." },
+      { tipo: "escolha", de: "m4", titulo: "Desafio M4", perguntas: [{ p: "Vizinhos do Portão na escola:", opcoes: ["Pátio", "Pátio e Cantina", "Nenhum"], certo: 0, why: "Só o corredor do Pátio chega ao Portão." }], explicacao: "O Portão só se liga ao Pátio." },
+      { tipo: "escolha", de: "m5", titulo: "Desafio M5", perguntas: [{ p: "Travada + empurrar →", opcoes: ["Travada", "Liberada", "Quebrada"], certo: 0, why: "Sem o cartão, a catraca não gira." }], explicacao: "Sem cartão, não gira." },
+      { tipo: "escolha", de: "m6", titulo: "Desafio M6", perguntas: [{ p: "Quem gera o evento da porta automática?", opcoes: ["O sensor de movimento", "A lista de vizinhos", "O contador"], certo: 0, why: "Ele percebe a pessoa e avisa o programa." }], explicacao: "O sensor percebe alguém e gera o evento." },
+      { tipo: "escolha", de: "m7", titulo: "Desafio M7", perguntas: [{ p: "Começando no verde, depois de 7 tiques:", opcoes: ["Amarelo", "Verde", "Vermelho"], certo: 0, why: "A cada 3 tiques volta ao verde; o 7º leva ao amarelo." }], explicacao: "6 tiques = verde; mais 1 = amarelo." },
+      { tipo: "escolha", de: "m8", titulo: "Desafio M8", perguntas: [{ p: "Onde pôr o bebedouro, pelo grafo?", opcoes: ["No Pátio", "No Portão", "Na Cantina"], certo: 0, why: "O Pátio tem grau 4: é por onde passa mais gente." }], explicacao: "Por onde mais gente passa." }
     ],
     turbo: [
-      { tipo: "escolha", de: "m1", titulo: "Turbo · Simulado M1", perguntas: [{ p: "O número numa aresta é o:", opcoes: ["Peso", "Grau", "Vértice"], certo: 0 }], explicacao: "Peso." },
-      { tipo: "escolha", de: "m2", titulo: "Turbo · Simulado M2", perguntas: [{ p: "Nível da raiz:", opcoes: ["0", "1", "Depende"], certo: 0 }], explicacao: "A raiz é o nível 0." },
-      { tipo: "escolha", de: "m3", titulo: "Turbo · Simulado M3", perguntas: [{ p: "Máximo de perguntas da raiz até uma folha:", opcoes: ["Profundidade", "Grau", "Peso"], certo: 0 }], explicacao: "Profundidade." },
-      { tipo: "escolha", de: "m4", titulo: "Turbo · Simulado M4", perguntas: [{ p: "Lista de adjacência é o mesmo que:", opcoes: ["Lista de vizinhos", "Lista de compras", "Tabela de transição"], certo: 0 }], explicacao: "Adjacente = vizinho." },
-      { tipo: "escolha", de: "m5", titulo: "Turbo · Simulado M5", perguntas: [{ p: "A mudança de estado se chama:", opcoes: ["Transição", "Evento", "Folha"], certo: 0 }], explicacao: "Transição." },
-      { tipo: "escolha", de: "m6", titulo: "Turbo · Simulado M6", perguntas: [{ p: "O que roda quando o evento acontece:", opcoes: ["Tratador de evento", "Sensor", "Notificação"], certo: 0 }], explicacao: "Tratador." },
-      { tipo: "escolha", de: "m7", titulo: "Turbo · Simulado M7", perguntas: [{ p: "Quem gera o tique do semáforo:", opcoes: ["O temporizador", "O pedestre", "O GPS"], certo: 0 }], explicacao: "Temporizador." },
-      { tipo: "escolha", de: "m8", titulo: "Turbo · Simulado M8", perguntas: [{ p: "Rota de fuga é o caminho:", opcoes: ["Mais curto e seguro até a saída", "Mais longo", "Com mais portas"], certo: 0 }], explicacao: "Mais curto e seguro." }
+      { tipo: "escolha", de: "m1", titulo: "Turbo · Simulado M1", perguntas: [{ p: "O número numa aresta é o:", opcoes: ["Peso", "Grau", "Vértice"], certo: 0, why: "Pode ser minutos, metros ou preço." }], explicacao: "Peso." },
+      { tipo: "escolha", de: "m2", titulo: "Turbo · Simulado M2", perguntas: [{ p: "Nível da raiz:", opcoes: ["0", "1", "Depende"], certo: 0, why: "A raiz é o começo: os filhos dela estão no nível 1." }], explicacao: "A raiz é o nível 0." },
+      { tipo: "escolha", de: "m3", titulo: "Turbo · Simulado M3", perguntas: [{ p: "Máximo de perguntas da raiz até uma folha:", opcoes: ["Profundidade", "Grau", "Peso"], certo: 0, why: "É o tamanho do caminho mais comprido da árvore." }], explicacao: "Profundidade." },
+      { tipo: "escolha", de: "m4", titulo: "Turbo · Simulado M4", perguntas: [{ p: "Lista de adjacência é o mesmo que:", opcoes: ["Lista de vizinhos", "Lista de compras", "Tabela de transição"], certo: 0, why: "Adjacente quer dizer vizinho, que está ao lado." }], explicacao: "Adjacente = vizinho." },
+      { tipo: "escolha", de: "m5", titulo: "Turbo · Simulado M5", perguntas: [{ p: "A mudança de estado se chama:", opcoes: ["Transição", "Evento", "Folha"], certo: 0, why: "De travada para liberada: isso é uma transição." }], explicacao: "Transição." },
+      { tipo: "escolha", de: "m6", titulo: "Turbo · Simulado M6", perguntas: [{ p: "O que roda quando o evento acontece:", opcoes: ["Tratador de evento", "Sensor", "Notificação"], certo: 0, why: "Ele “trata” o evento, quer dizer, responde a ele." }], explicacao: "Tratador." },
+      { tipo: "escolha", de: "m7", titulo: "Turbo · Simulado M7", perguntas: [{ p: "Quem gera o tique do semáforo:", opcoes: ["O temporizador", "O pedestre", "O GPS"], certo: 0, why: "Ele conta o tempo e avisa quando acaba." }], explicacao: "Temporizador." },
+      { tipo: "escolha", de: "m8", titulo: "Turbo · Simulado M8", perguntas: [{ p: "Rota de fuga é o caminho:", opcoes: ["Mais curto e seguro até a saída", "Mais largo, mesmo que demore", "Com mais portas pelo caminho"], certo: 0, why: "Numa emergência, cada segundo conta." }], explicacao: "Mais curto e seguro." }
     ]
   }
   });
@@ -564,29 +564,29 @@
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   A.rc = { basico: [
-    { tipo: "escolha", de: "m1", titulo: "M1 · Grafos", perguntas: [{"p": "No grafo de ruas, a rua entre duas esquinas é uma:", "opcoes": ["Aresta", "Vértice", "Folha"], "certo": 0}, {"p": "Casa → Praça → Escola tem pesos 4 e 4. Qual é a soma?", "opcoes": ["4", "8", "9"], "certo": 1}, {"p": "O grau de um vértice é:", "opcoes": ["O maior peso", "O nome do lugar", "Quantas arestas saem dele"], "certo": 2}],
+    { tipo: "escolha", de: "m1", titulo: "M1 · Grafos", perguntas: [{"p": "No grafo de ruas, a rua entre duas esquinas é uma:", "opcoes": ["Aresta", "Vértice", "Folha"], "certo": 0, "why": "As esquinas são os vértices; as ruas ligam uma à outra."}, {"p": "Casa → Praça → Escola tem pesos 4 e 4. Qual é a soma?", "opcoes": ["4", "8", "9"], "certo": 1, "why": "4 + 4 = 8 minutos."}, {"p": "O grau de um vértice é:", "opcoes": ["O maior peso", "O nome do lugar", "Quantas arestas saem dele"], "certo": 2, "why": "Conte as arestas que chegam nele."}],
       explicacao: "No grafo de ruas, a rua entre duas esquinas é uma: → <strong>Aresta</strong> · Casa → Praça → Escola tem pesos 4 e 4. Qual é a soma? → <strong>8</strong> · O grau de um vértice é: → <strong>Quantas arestas saem dele</strong>" },
     pega("m1"),
-    { tipo: "escolha", de: "m2", titulo: "M2 · Árvores", perguntas: [{"p": "Na árvore de pastas, Documentos é a:", "opcoes": ["Raiz", "Folha", "Aresta"], "certo": 0}, {"p": "Os arquivos no fim dos galhos (como mapa.png) são as:", "opcoes": ["Raízes", "Folhas", "Arestas"], "certo": 1}, {"p": "Uma árvore pode ter ciclos (voltas)?", "opcoes": ["Sim, sempre", "Só se for grande", "Não"], "certo": 2}],
+    { tipo: "escolha", de: "m2", titulo: "M2 · Árvores", perguntas: [{"p": "Na árvore de pastas, Documentos é a:", "opcoes": ["Raiz", "Folha", "Aresta"], "certo": 0, "why": "Todas as outras pastas saem dela."}, {"p": "Os arquivos no fim dos galhos (como mapa.png) são as:", "opcoes": ["Raízes", "Folhas", "Arestas"], "certo": 1, "why": "Um arquivo não tem nada dentro: não tem filhos."}, {"p": "Uma árvore pode ter ciclos (voltas)?", "opcoes": ["Sim, sempre", "Só se for grande", "Não"], "certo": 2, "why": "De um vértice a outro só existe um caminho."}],
       explicacao: "Na árvore de pastas, Documentos é a: → <strong>Raiz</strong> · Os arquivos no fim dos galhos (como mapa.png) são as: → <strong>Folhas</strong> · Uma árvore pode ter ciclos (voltas)? → <strong>Não</strong>" },
     pega("m2"),
-    { tipo: "escolha", de: "m3", titulo: "M3 · Árvores de decisão", perguntas: [{"p": "É eletrônico? Não. Serve para escrever? Não. O objeto é:", "opcoes": ["🪑 Cadeira", "✏️ Lápis", "🖥️ Monitor"], "certo": 0}, {"p": "Com 3 perguntas de sim ou não, dá para separar até:", "opcoes": ["3 opções", "8 opções", "6 opções"], "certo": 1}, {"p": "Na árvore de decisão, cada galho é:", "opcoes": ["Uma decisão final", "Um peso", "Uma resposta (sim ou não)"], "certo": 2}],
+    { tipo: "escolha", de: "m3", titulo: "M3 · Árvores de decisão", perguntas: [{"p": "É eletrônico? Não. Serve para escrever? Não. O objeto é:", "opcoes": ["🪑 Cadeira", "✏️ Lápis", "🖥️ Monitor"], "certo": 0, "why": "O lápis escreve e o monitor é eletrônico: sobra a cadeira."}, {"p": "Com 3 perguntas de sim ou não, dá para separar até:", "opcoes": ["3 opções", "8 opções", "6 opções"], "certo": 1, "why": "A cada pergunta, dobra: 2, 4, 8."}, {"p": "Na árvore de decisão, cada galho é:", "opcoes": ["Uma decisão final", "Um peso", "Uma resposta (sim ou não)"], "certo": 2, "why": "A pergunta fica no vértice, e a resposta leva por um galho."}],
       explicacao: "É eletrônico? Não. Serve para escrever? Não. O objeto é: → <strong>🪑 Cadeira</strong> · Com 3 perguntas de sim ou não, dá para separar até: → <strong>8 opções</strong> · Na árvore de decisão, cada galho é: → <strong>Uma resposta (sim ou não)</strong>" },
     pega("m3"),
-    { tipo: "escolha", de: "m4", titulo: "M4 · Programar com grafos e árvores", perguntas: [{"p": "Vizinhos do Pátio: Portão, Cantina, Informática, Biblioteca. O grau do Pátio é:", "opcoes": ["4", "2", "1"], "certo": 0}, {"p": "Guardar, para cada vértice, os vértices ligados a ele é a:", "opcoes": ["Árvore de decisão", "Lista de vizinhos", "Tabela de transição"], "certo": 1}, {"p": "No programa, a árvore de decisão vira:", "opcoes": ["Repita dentro de repita", "Uma lista de frutas", "Se dentro de se"], "certo": 2}],
+    { tipo: "escolha", de: "m4", titulo: "M4 · Programar com grafos e árvores", perguntas: [{"p": "Vizinhos do Pátio: Portão, Cantina, Informática, Biblioteca. O grau do Pátio é:", "opcoes": ["4", "2", "1"], "certo": 0, "why": "São 4 vizinhos, então 4 arestas."}, {"p": "Guardar, para cada vértice, os vértices ligados a ele é a:", "opcoes": ["Árvore de decisão", "Lista de vizinhos", "Tabela de transição"], "certo": 1, "why": "Vizinho é quem está ligado direto por uma aresta."}, {"p": "No programa, a árvore de decisão vira:", "opcoes": ["Repita dentro de repita", "Uma lista de frutas", "Se dentro de se"], "certo": 2, "why": "Cada pergunta é um se; a próxima fica dentro dele."}],
       explicacao: "Vizinhos do Pátio: Portão, Cantina, Informática, Biblioteca. O grau do Pátio é: → <strong>4</strong> · Guardar, para cada vértice, os vértices ligados a ele é a: → <strong>Lista de vizinhos</strong> · No programa, a árvore de decisão vira: → <strong>Se dentro de se</strong>" },
     pega("m4"),
-    { tipo: "escolha", de: "m5", titulo: "M5 · Autômatos", perguntas: [{"p": "A catraca começa travada. Entradas: empurrar → cartão. Como ela fica?", "opcoes": ["Liberada", "Travada", "Quebrada"], "certo": 0}, {"p": "Qual tabela diz o próximo estado para cada estado e entrada?", "opcoes": ["Lista de vizinhos", "Tabela de transição", "Tabela do campeonato"], "certo": 1}, {"p": "Em que estado a catraca começa (estado inicial)?", "opcoes": ["Liberada", "Girando", "Travada"], "certo": 2}],
+    { tipo: "escolha", de: "m5", titulo: "M5 · Autômatos", perguntas: [{"p": "A catraca começa travada. Entradas: empurrar → cartão. Como ela fica?", "opcoes": ["Liberada", "Travada", "Quebrada"], "certo": 0, "why": "Empurrar não muda nada; o cartão libera."}, {"p": "Qual tabela diz o próximo estado para cada estado e entrada?", "opcoes": ["Lista de vizinhos", "Tabela de transição", "Tabela do campeonato"], "certo": 1, "why": "Cada linha junta um estado e uma entrada e diz o próximo estado."}, {"p": "Em que estado a catraca começa (estado inicial)?", "opcoes": ["Liberada", "Girando", "Travada"], "certo": 2, "why": "Ela só libera depois do cartão."}],
       explicacao: "A catraca começa travada. Entradas: empurrar → cartão. Como ela fica? → <strong>Liberada</strong> · Qual tabela diz o próximo estado para cada estado e entrada? → <strong>Tabela de transição</strong> · Em que estado a catraca começa (estado inicial)? → <strong>Travada</strong>" },
     pega("m5"),
-    { tipo: "escolha", de: "m6", titulo: "M6 · Programação por eventos", perguntas: [{"p": "O conjunto de blocos que roda quando o evento acontece é o:", "opcoes": ["Tratador", "Sensor", "Estado"], "certo": 0}, {"p": "O botão foi apertado 3 vezes. O tratador “alterar cliques por 1; mostrar cliques” mostra:", "opcoes": ["3", "1, 2, 3", "1, 1, 1"], "certo": 1}, {"p": "Chegar uma mensagem no celular é um:", "opcoes": ["Vértice", "Caso base", "Evento"], "certo": 2}],
+    { tipo: "escolha", de: "m6", titulo: "M6 · Programação por eventos", perguntas: [{"p": "O conjunto de blocos que roda quando o evento acontece é o:", "opcoes": ["Tratador", "Sensor", "Estado"], "certo": 0, "why": "Ele “trata” o evento, quer dizer, responde a ele."}, {"p": "O botão foi apertado 3 vezes. O tratador “alterar cliques por 1; mostrar cliques” mostra:", "opcoes": ["3", "1, 2, 3", "1, 1, 1"], "certo": 1, "why": "Ele roda a cada clique e mostra o valor daquela hora."}, {"p": "Chegar uma mensagem no celular é um:", "opcoes": ["Vértice", "Caso base", "Evento"], "certo": 2, "why": "Algo aconteceu e o celular reage: toca ou vibra."}],
       explicacao: "O conjunto de blocos que roda quando o evento acontece é o: → <strong>Tratador</strong> · O botão foi apertado 3 vezes. O tratador “alterar cliques por 1; mostrar cliques” mostra: → <strong>1, 2, 3</strong> · Chegar uma mensagem no celular é um: → <strong>Evento</strong>" },
     pega("m6"),
-    { tipo: "escolha", de: "m7", titulo: "M7 · O semáforo", perguntas: [{"p": "Está amarelo. Tique. Fica:", "opcoes": ["🔴 Vermelho", "🟢 Verde", "🟡 Amarelo"], "certo": 0}, {"p": "Está amarelo e o pedestre aperta o botão. Fica:", "opcoes": ["🟢 Verde", "🟡 Amarelo", "🔴 Vermelho"], "certo": 1}, {"p": "O que conta o tempo e avisa quando ele acaba?", "opcoes": ["O pedestre", "A aresta", "O temporizador"], "certo": 2}],
+    { tipo: "escolha", de: "m7", titulo: "M7 · O semáforo", perguntas: [{"p": "Está amarelo. Tique. Fica:", "opcoes": ["🔴 Vermelho", "🟢 Verde", "🟡 Amarelo"], "certo": 0, "why": "A ordem é verde, amarelo, vermelho."}, {"p": "Está amarelo e o pedestre aperta o botão. Fica:", "opcoes": ["🟢 Verde", "🟡 Amarelo", "🔴 Vermelho"], "certo": 1, "why": "No amarelo, o botão não muda nada: o vermelho já vem."}, {"p": "O que conta o tempo e avisa quando ele acaba?", "opcoes": ["O pedestre", "A aresta", "O temporizador"], "certo": 2, "why": "É ele que gera o tique do semáforo."}],
       explicacao: "Está amarelo. Tique. Fica: → <strong>🔴 Vermelho</strong> · Está amarelo e o pedestre aperta o botão. Fica: → <strong>🟡 Amarelo</strong> · O que conta o tempo e avisa quando ele acaba? → <strong>O temporizador</strong>" },
     pega("m7"),
-    { tipo: "escolha", de: "m8", titulo: "M8 · O mapa da escola", perguntas: [{"p": "O corredor Pátio–Informática está em reforma. O caminho mais curto do Portão à Informática leva:", "opcoes": ["4 minutos", "3 minutos", "2 minutos"], "certo": 0}, {"p": "Onde colocar o bebedouro, para mais gente passar?", "opcoes": ["No Portão", "No vértice de maior grau (Pátio)", "Na Cantina"], "certo": 1}, {"p": "Quando uma aresta some, o caminho mais curto:", "opcoes": ["Nunca muda", "Some também", "Pode mudar"], "certo": 2}],
-      explicacao: "O corredor Pátio–Informática está em reforma. O caminho mais curto do Portão à Informática leva: → <strong>4 minutos</strong> · Onde colocar o bebedouro, para mais gente passar? → <strong>No vértice de maior grau (Pátio)</strong> · Quando uma aresta some, o caminho mais curto: → <strong>Pode mudar</strong>" },
+    { tipo: "escolha", de: "m8", titulo: "M8 · O mapa da escola", perguntas: [{"p": "O corredor Pátio–Informática está em reforma. O caminho mais curto do Portão à Informática leva:", "opcoes": ["4 minutos", "3 minutos", "2 minutos"], "certo": 0, "why": "Pelo Pátio e pela Biblioteca: 1 + 2 + 1 = 4."}, {"p": "Onde colocar o bebedouro, para mais gente passar?", "opcoes": ["No Portão", "No Pátio", "Na Cantina"], "certo": 1, "why": "O Pátio tem grau 4: é o lugar mais conectado."}, {"p": "Quando uma aresta some, o caminho mais curto:", "opcoes": ["Nunca muda", "Some também", "Pode mudar"], "certo": 2, "why": "Se ele passava por ali, é preciso procurar outro."}],
+      explicacao: "O corredor Pátio–Informática está em reforma. O caminho mais curto do Portão à Informática leva: → <strong>4 minutos</strong> · Onde colocar o bebedouro, para mais gente passar? → <strong>No Pátio</strong> · Quando uma aresta some, o caminho mais curto: → <strong>Pode mudar</strong>" },
     pega("m8")
   ].filter(Boolean) };
 })();
@@ -660,7 +660,7 @@
     VIDA(
       ["No mata-mata da Copa visto como árvore, a <b>raiz</b> é…", ["O campeão", "Os times da primeira fase", "O estádio"], "As folhas são os times e a <b>raiz</b> é o campeão."],
       ["Na árvore de pastas, um <b>arquivo</b> (que não tem nada dentro) é…", ["Uma folha", "A raiz", "Um ciclo"], "Vértice sem filhos, no fim de um galho, é uma <b>folha</b>."],
-      ["Uma árvore pode ter <b>voltas</b> (ciclos)?", ["Não: de um vértice a outro existe um único caminho", "Sim, quantas quiser", "Só se for pequena"], "Árvore <b>não tem ciclos</b>: de um vértice a outro existe um único caminho."])
+      ["Uma árvore pode ter <b>voltas</b> (ciclos)?", ["Não, nunca", "Sim, mas só uma", "Só se for grande"], "Árvore <b>não tem ciclos</b>: de um vértice a outro existe um único caminho."])
   ];
   mais("m2", "desafio",
     { tipo: "arvore", titulo: "👵 A árvore genealógica", modo: "pastas",
@@ -743,7 +743,7 @@
       dicas: ["No para cada, a lista é o “campo Você da ficha rede”.", "Escreva o nome do campo igualzinho: Você, com acento.", "O total é o “tamanho de” do mesmo campo, dentro de um “criar texto com”."],
       explicacao: "Os amigos são a <b>lista de vizinhos</b> do vértice Você, e o número de amigos é o <b>grau</b>: o tamanho dessa lista." },
     VIDA(
-      ["A rede social guarda, para cada pessoa, a lista dos amigos dela. Isso é…", ["Uma lista de vizinhos (lista de adjacência)", "Uma árvore de decisão", "Um grafo sem vértices"], "Para cada vértice, a lista dos ligados a ele: é a <b>lista de vizinhos</b>."],
+      ["A rede social guarda, para cada pessoa, a lista dos amigos dela. Isso é…", ["Uma lista de vizinhos", "Uma árvore de decisão", "Uma pasta de arquivos"], "Para cada vértice, a lista dos ligados a ele: é a <b>lista de vizinhos</b>."],
       ["O <b>grau</b> de um vértice é igual ao…", ["Tamanho da lista de vizinhos dele", "Primeiro vizinho da lista", "Número de vértices do grafo"], "Grau = quantas arestas saem do vértice = <b>tamanho da lista de vizinhos</b>."],
       ["O atendimento automático “digite 1…, digite 2…” vira, no programa…", ["Se … senão dentro de se … senão", "Uma lista de vizinhos", "Um para cada"], "A árvore de decisão vira <b>se aninhado</b>: um se dentro do outro."])
   ];
@@ -818,7 +818,7 @@
       explicacao: "Cada gol é um <b>evento</b> e cada bloco “quando acontecer” é o <b>tratador</b> dele: roda toda vez que o botão é apertado." },
     VIDA(
       ["Você toca no ícone e o aplicativo abre. Nesse caso, o toque é o…", ["Evento", "Tratador", "Sensor"], "O que acontece (o toque) é o <b>evento</b>; abrir o aplicativo é o que o tratador faz."],
-      ["Os blocos dentro de “quando acontecer … faça” rodam…", ["Toda vez que aquele evento acontece", "Uma vez só, no começo", "Nunca"], "O tratador roda <b>de novo toda vez</b> que o evento acontece."],
+      ["Os blocos dentro de “quando acontecer … faça” rodam…", ["Toda vez que o evento acontece", "Uma vez só, quando o programa abre", "Só quando eu aperto ▶️ Rodar"], "O tratador roda <b>de novo toda vez</b> que o evento acontece."],
       ["A porta automática do mercado abre quando alguém chega perto. Ela reage ao…", ["Sensor de movimento", "Botão de pular", "Toque no ícone"], "A porta automática reage ao <b>sensor</b> de movimento."])
   ];
   mais("m6", "desafio",
@@ -907,4 +907,62 @@
     Object.assign({ tipo: "grafo", titulo: "🧭 Da Cantina à Sala de Informática, com o corredor em reforma", de: "Ca", para: "In", unidade: "minutos", descricao: "Grafo da escola sem o corredor Pátio–Informática (em reforma)" }, escolaReforma,
       { enunciado: "<p>Ainda com o corredor <b>Pátio–Sala de Informática</b> em reforma, a professora precisa ir da <b>Cantina</b> até a <b>Sala de Informática</b>. Trace o caminho mais curto.</p>",
         explicacao: "Cantina → Pátio → Biblioteca → Sala de Informática = 1 + 2 + 1 = 4 minutos. Sem a reforma, seria 1 + 2 = 3." }));
+})();
+
+/* ---------- ✨ Melhorias do 1º bimestre (27/12/2026, pedido do professor): ⭐ Bônus relâmpago em toda missão, tarefas do mesmo formato separadas
+   e Revisão com formatos variados. Tudo com correção automática e o porquê. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-1bim"]; if (!A) return;
+  const ordem = (m, nivel, ...is) => { const l = A[m][nivel]; A[m][nivel] = is.map(i => l[i]); };            // mesma tarefa, outra ordem
+  const troca = (m, nivel, i, nova) => { const v = A[m][nivel][i]; A[m][nivel][i] = Object.assign(v.de ? { de: v.de } : {}, nova); };
+  const bonus = (m, b) => { A[m].bonus = [b]; };
+
+  ordem("m5", "basico", 0, 2, 1);
+
+  { const b = A.m1.turbo.pop(); delete b.maisTempo; b.titulo = "⭐ Bônus: " + b.titulo; bonus("m1", b); }
+  bonus("m2", { tipo: "memoria", titulo: "⭐ Bônus: memória da árvore", enunciado: "<p>Vire duas cartas e ache os pares.</p>", porRodada: 3, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
+    { a: "Raiz", b: "O vértice de cima, onde tudo começa" }, { a: "Folha", b: "Não tem filhos" }, { a: "Pai", b: "Fica logo acima, ligado a ele" },
+    { a: "Nível", b: "Quantos passos desde a raiz" }, { a: "Ciclo", b: "A volta que a árvore não tem" }, { a: "Árvore com 10 vértices", b: "9 arestas" }],
+    explicacao: "A raiz fica em cima (nível 0), a folha não tem filhos, e a árvore nunca tem ciclos: por isso tem uma aresta a menos que os vértices." });
+  bonus("m3", { tipo: "caca", titulo: "⭐ Bônus: caça às palavras da decisão", enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", tam: 12,
+    palavras: ["PERGUNTA", "RESPOSTA", "DECISAO", "FOLHA", "PROFUNDIDADE"], pistas: ["Fica em cada vértice do meio", "Leva por um dos galhos", "O que está na folha (sem til e sem acento)", "O fim do caminho", "O maior número de perguntas até o fim"],
+    dicas: ["As palavras estão deitadas (→) ou em pé (↓)."], explicacao: "Cada pergunta tem respostas (os galhos); no fim, a folha dá a decisão. A profundidade é o caminho mais comprido." });
+  bonus("m4", { tipo: "ligar", titulo: "⭐ Bônus: de quem são estes vizinhos?", enunciado: "<p>Use o grafo da escola. Ligue cada lugar à sua lista de vizinhos.</p>", pares: [{ a: "Pátio", b: "Portão, Cantina, Informática e Biblioteca" }, { a: "Informática", b: "Pátio e Biblioteca" }, { a: "Biblioteca", b: "Pátio e Informática" }, { a: "Portão", b: "Só o Pátio" }],
+    dicas: ["Vizinho é quem está ligado por um corredor.", "A tabela de vizinhos está no 💡 Para começar desta missão."], explicacao: "O Pátio tem 4 vizinhos; a Informática e a Biblioteca têm 2 cada; o Portão tem 1." });
+  bonus("m5", { tipo: "ordenar", titulo: "⭐ Bônus: uma viagem de ônibus na catraca", enunciado: "<p>Coloque em ordem o que acontece com a catraca.</p>", itens: ["A catraca está travada", "O passageiro passa o cartão", "A catraca fica liberada", "O passageiro empurra e passa", "A catraca trava de novo"],
+    dicas: ["Ela começa no estado inicial."], explicacao: "Travada → cartão → liberada → empurrar → travada. O autômato volta ao estado inicial e espera o próximo." });
+  bonus("m6", { tipo: "memoria", titulo: "⭐ Bônus: memória dos eventos", enunciado: "<p>Vire duas cartas e ache os pares.</p>", porRodada: 3, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
+    { a: "Evento", b: "Algo que acontece" }, { a: "Tratador", b: "Os blocos que respondem" }, { a: "Sensor", b: "Peça que percebe algo do mundo" },
+    { a: "Campainha", b: "Toca quando alguém aperta" }, { a: "Porta automática", b: "Abre quando percebe alguém" }, { a: "Celular no silencioso", b: "Vibra quando chega mensagem" }],
+    explicacao: "O sensor ou a pessoa gera o evento, e o tratador responde." });
+  bonus("m7", { tipo: "caca", titulo: "⭐ Bônus: caça-palavras do trânsito", enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", tam: 11,
+    palavras: ["SEMAFORO", "PEDESTRE", "AMARELO", "ESTADO", "TIQUE"], pistas: ["O autômato da rua (sem acento)", "Aperta o botão para atravessar", "Vem depois do verde", "Verde, amarelo ou vermelho é um…", "O aviso de que o tempo acabou"],
+    dicas: ["As palavras estão deitadas (→) ou em pé (↓)."], explicacao: "O semáforo muda de estado a cada tique do temporizador; o pedestre pede para atravessar com o botão." });
+  bonus("m8", Object.assign({}, A.m8.basico.find(x => x.tipo === "grafo"), { titulo: "⭐ Bônus: atrasado para devolver o livro", de: "Po", para: "Bi", enunciado: "<p>Você acabou de chegar ao <strong>Portão</strong> e precisa devolver um livro na <strong>Biblioteca</strong>. Trace o caminho mais curto.</p>",
+    dicas: ["Do Portão só se vai para um lugar."], explicacao: "Portão → Pátio → Biblioteca = 1 + 2 = 3 minutos. Passando pela Informática seriam 1 + 2 + 1 = 4." }));
+
+  troca("rv", "desafio", 1, { tipo: "sinais", titulo: "Desafio M2: verdades da árvore", enunciado: "<p>Marque o que é <strong>verdade</strong> sobre toda árvore.</p>", opcoes: [
+    { t: "Tem uma raiz só", certo: true }, { t: "Com 10 vértices, tem 9 arestas", certo: true }, { t: "Entre dois vértices há um único caminho", certo: true }, { t: "Pode ter ciclos", certo: false, why: "Com uma volta, deixa de ser árvore." }],
+    dicas: ["Cada vértice, menos a raiz, tem um pai."], explicacao: "Uma raiz, um único caminho e uma aresta a menos que os vértices (10 − 1 = 9). Ciclo, nunca." });
+  troca("rv", "desafio", 3, { tipo: "ligar", titulo: "Desafio M4: vizinhos na escola", enunciado: "<p>Use o grafo da escola. Ligue cada lugar aos seus vizinhos.</p>", pares: [{ a: "Portão", b: "Só o Pátio" }, { a: "Biblioteca", b: "Pátio e Informática" }, { a: "Pátio", b: "Portão, Cantina, Informática e Biblioteca" }],
+    dicas: ["A tabela de vizinhos está no 💡 Para começar da Missão 4."], explicacao: "O Portão tem grau 1, a Biblioteca tem grau 2 e o Pátio tem grau 4." });
+  troca("rv", "desafio", 5, { tipo: "ligar", titulo: "Desafio M6: quem gera o evento?", enunciado: "<p>Ligue o que acontece a quem gera o evento.</p>", pares: [{ a: "A porta automática abre", b: "O sensor de movimento" }, { a: "O personagem pula", b: "O botão do controle" }, { a: "O celular vibra", b: "A mensagem que chegou" }],
+    explicacao: "Todo evento vem de algum lugar: um sensor, um botão ou uma mensagem. O tratador responde." });
+  troca("rv", "desafio", 7, { tipo: "sinais", titulo: "Desafio M8: o bebedouro no Pátio", enunciado: "<p>Pelo grafo, o melhor lugar do bebedouro é o <strong>Pátio</strong>. Marque os motivos certos.</p>", opcoes: [
+    { t: "Ele tem o maior grau", certo: true }, { t: "Ele se liga a 4 lugares", certo: true }, { t: "Quem sai do Portão passa por ele", certo: true }, { t: "Ele é o lugar mais longe de todos", certo: false, why: "É o contrário: ele está perto de todos." }],
+    dicas: ["Conte os corredores que chegam ao Pátio."], explicacao: "Grau 4: é o vértice mais conectado, por onde passa mais gente." });
+  troca("rv", "turbo", 1, { tipo: "ligar", titulo: "Turbo M2: os níveis", enunciado: "<p>Ligue cada vértice ao nível dele.</p>", pares: [{ a: "A raiz", b: "Nível 0" }, { a: "Um filho da raiz", b: "Nível 1" }, { a: "Um filho do filho da raiz", b: "Nível 2" }],
+    explicacao: "A contagem começa em 0, na raiz, e aumenta 1 a cada passo para baixo." });
+  troca("rv", "turbo", 3, { tipo: "classificar", titulo: "Turbo M4: qual representação?", enunciado: "<p>Coloque cada frase no lugar certo.</p>", categorias: [{ id: "V", rot: "Lista de vizinhos", ic: "🕸️", desc: "quem se liga a quem" }, { id: "D", rot: "Árvore de decisão", ic: "🌳", desc: "perguntas e respostas" }],
+    itens: [{ t: "Os amigos de cada pessoa na rede social", ic: "👥", c: "V" }, { t: "Um se dentro de outro se", ic: "🔀", c: "D" }, { t: "As ruas que saem de cada esquina", ic: "🛣️", c: "V" }, { t: "Perguntas de sim ou não até a resposta", ic: "❓", c: "D" }],
+    explicacao: "Lista de vizinhos (ou de adjacência) guarda ligações. Árvore de decisão guarda perguntas." });
+  troca("rv", "turbo", 5, { tipo: "ordenar", titulo: "Turbo M6: do evento à resposta", enunciado: "<p>Coloque em ordem.</p>", itens: ["O programa espera", "O botão é apertado: acontece o evento", "O tratador roda", "O resultado aparece na tela", "O programa volta a esperar"],
+    dicas: ["Programa por eventos passa a maior parte do tempo esperando."], explicacao: "Espera → evento → tratador → resultado → espera de novo." });
+  troca("rv", "turbo", 7, { tipo: "sinais", titulo: "Turbo M8: a boa rota de fuga", enunciado: "<p>Marque o que uma boa rota de fuga precisa ter.</p>", opcoes: [
+    { t: "Ser curta", certo: true }, { t: "Ser segura", certo: true }, { t: "Terminar na saída", certo: true }, { t: "Passar por todos os lugares", certo: false, why: "Isso só demora mais." }],
+    dicas: ["Pense numa emergência de verdade."], explicacao: "Rota de fuga é o caminho mais curto e seguro até a saída." });
+
+  /* a resposta é aplicação de uma regra que está escrita (ferramentas/verificar_autonomia.js) */
+  Object.assign(A.m2.aplicar[1], { autonomia: { ok: ["Não, nunca"], onde: "💡 Para começar (árvore não tem ciclos)" } });
+  Object.assign(A.rv.turbo[7], { autonomia: { ok: ["Ser curta", "Ser segura"], onde: "Missão 8 (rota de fuga: o caminho mais curto e seguro)" } });
 })();

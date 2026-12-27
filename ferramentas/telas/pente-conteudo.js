@@ -32,7 +32,7 @@ const EXTRA = () => {
     const ms = await p.evaluate(a => ((PORTAL.conteudo[a] || {}).missoes || []).map(m => m.id), ap).catch(() => []); if (!ms.length) { falha(ap, "-", "-", "-", "ERRO", "apostila não abriu"); continue; }
     for (const m of ms) { const pgs = await p.evaluate(([a, m]) => { try { return PORTAL.montarMissao(a, m).pages.map(x => ({ id: x.id, tipo: x.tipo })); } catch (e) { return "ERRO " + e.message; } }, [ap, m]);
       if (typeof pgs === "string") { falha(ap, m, "-", "-", "ERRO", pgs); continue; }
-      for (const pg of pgs) { p.erros.length = 0; CONTA.paginas++;
+      for (const pg of pgs) { if (process.env.SO_PG && !process.env.SO_PG.split(",").includes(pg.id) && !process.env.SO_PG.split(",").includes(m + "/" + pg.id)) continue; p.erros.length = 0; CONTA.paginas++;
         // tudo feito, menos a página que vai abrir: ela aparece como o aluno a encontra, ainda por fazer
         await p.evaluate(([a, m, id]) => { const P = PORTAL, { pages } = P.montarMissao(a, m), g = P.getProg(a); g.visitas = g.visitas || {}; pages.forEach(x => { if (x.tipo === "leitura") g.visitas[m + "/" + x.id] = Date.now(); (x.atividades || []).forEach(y => { if (x.id === id) delete g.atv[y.id]; else g.atv[y.id] = { status: "certo", quando: Date.now() }; }); }); P.setProg(a, g); }, [ap, m, pg.id]);
         await p.setViewportSize({ width: 1366, height: 641 }); await p.evaluate(h => { if (location.hash === h) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; }, `#/missao/${ap}/${m}/${pg.id}`);
@@ -46,6 +46,7 @@ const EXTRA = () => {
           for (const [q, v] of Object.entries(me.letra)) if (!/a\.atual|\.mn-rot/.test(q)) falha(ap, m, pg.id, k, "LETRA", `${v.k} ${v.px}px “${v.tx}” ${q}`);
           for (const [q, v] of Object.entries(me.coberto || {})) if (!/topbar|trilho|cx-|tb-|plb|rodape/.test(v)) falha(ap, m, pg.id, k, "COBERTO", q + " por " + v);
           if (R.slice(antes).some(x => !/LETRA/.test(x.tipo))) await p.screenshot({ path: `/tmp/conteudo-${ap}-${m}-${pg.id}-${k}.png` }).catch(() => {}); }
+        if (process.env.FOTOS) for (const [k, [w, h]] of Object.entries(TAM)) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(200); await (await p.$("main") || p).screenshot({ path: `${process.env.FOTOS}/${ap.replace("informatica-", "")}-${m}-${pg.id}-${k}.png` }).catch(() => {}); }   // SO_PG="bonus,rv/turbo" escolhe as páginas; FOTOS=/pasta guarda a foto inteira
         p.erros.forEach(x => falha(ap, m, pg.id, "-", "ERRO", x.slice(0, 200))); } }
     console.log(`— ${ap}: ${ms.length} missões vistas`); fs.writeFileSync(`/tmp/conteudo-${NOME}.json`, JSON.stringify({ CONTA, R })); }
   console.log("FIM", JSON.stringify(CONTA), R.length + " apontamentos"); await b.close();

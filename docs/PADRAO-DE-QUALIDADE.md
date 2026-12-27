@@ -115,6 +115,13 @@ Detalhes técnicos: `AGENTS.md` (checklist do bimestre), `docs/PADRAO-ATIVIDADES
 - **💾 Progresso:** ação demorada usa `P.progresso(botão)` com o andamento de verdade (nunca uma barra de mentira).
 - **🎛️ Chave e 🏅 medalha:** só se mexem quando algo muda, e param. Nada fica animando sozinho em missão ou prova.
 
+## 💡 REGRA: qualidade das perguntas (27/12/2026; feito no 1º bim. de 2027, segue um bimestre por vez)
+- Toda pergunta tem o **porquê** curto, também na Revisão, na Recuperação e na Trilha. O porquê explica; não repete a resposta.
+- A certa **não pode ser a mais comprida** de longe, e as erradas são **enganos que o aluno costuma ter** (nada de piada, nada de palavra que ele ainda não estudou).
+- Frase falsa do Fechamento: **3 opções** para corrigir. A situação do “Onde eu uso isso?” é **nova**, nunca a pergunta do Básico repetida.
+- No máximo **2 tarefas de marcar seguidas**. Toda missão da turma tem **⭐ Bônus** (memória, caça-palavras, trava-língua no teclado, simulador curto).
+- Verificador: `node ferramentas/auditoria/qualidade_perguntas.js 2027-1bim` tem de dar **0 avisos**. Depois: `aluno_robo.js`, `verificar_modelo.js` e uma releitura por quem não escreveu.
+
 ## 🔎 REGRA: decidido fica decidido, em todo tamanho de tela (27/12/2026, pedido do professor: "não quero… fazer as coisas e a coisa não pegar e ficar voltando para o anterior")
 - Peça nova substitui a antiga em **todas** as situações: tela baixa (641 px), tela cheia, celular, com aviso aberto, com 1 e com 2 telas. Se a antiga ainda pode aparecer em algum caso, o trabalho não terminou.
 - Toda decisão visual ganha um teste que falha se o jeito antigo voltar. Antes de publicar mudança de visual, rodar o `ferramentas/telas/pente-fino.js`.

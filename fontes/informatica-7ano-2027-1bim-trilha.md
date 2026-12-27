@@ -53,6 +53,7 @@ São três ideias:
 Uma **variável** é uma caixinha com nome que guarda um valor: **definir nota para 7** guarda 7 na caixinha “nota”.
 Para **mudar** o valor da caixinha, use **alterar … por**: **alterar vidas por -1** tira 1 (3 vira 2). É assim que os jogos contam as vidas.
 ### 📖 O que significa?
+- **Algoritmo**: lista de passos em ordem para resolver um problema, como uma receita.
 - **Programa**: passos escritos numa linguagem que o computador entende. Todo aplicativo e todo jogo é um programa.
 - **Bloco**: peça do editor que dá uma ordem ao computador. Os blocos se encaixam.
 - **Rodar** (ou **executar**): fazer o computador seguir os blocos, de cima para baixo.
@@ -160,6 +161,7 @@ Por que mudar uma coisa só? **Para saber o que resolveu** o erro.
 - **Bug**: em inglês, “inseto”: um erro no programa.
 - **Depurar**: achar e consertar os erros de um programa.
 - **Testar**: rodar o programa para ver se ele faz o que devia.
+- **Condição**: a pergunta que o **se** faz para escolher o caminho. Exemplo: nota é 5 ou mais?
 - **Resultado esperado**: o que o programa **devia** mostrar.
 ### 🌎 Onde eu uso isso?
 - Quando um **aplicativo atualiza** “com correções de erros”, alguém depurou o programa.

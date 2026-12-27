@@ -82,7 +82,8 @@
       const itens = at.itens.map((x, i) => typeof x === "string" ? { t: x, id: i } : Object.assign({ id: i }, x));
       if (!st.ordem || st.ordem.length !== itens.length) {
         let o = shuffle(itens.map(x => x.id)); let g = 0;
-        while (o.every((v, i) => v === i) && g++ < 10) o = shuffle(o);
+        const pronta = () => o.every((v, i) => v === i) || (at.alternativas || []).some(x => x.join() === o.join());   // 27/12/2026: às vezes já começava numa ordem aceita
+        while (pronta() && g++ < 20) o = shuffle(o);
         st.ordem = o;
       }
       let marcas = {};

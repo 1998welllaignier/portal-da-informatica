@@ -343,6 +343,7 @@ Se alguém for ofendido na rede, o que fazer: **não compartilhar** a ofensa, **
 🎣 **Golpe** na internet costuma chegar como mensagem com **prêmio fácil** (“você ganhou um celular!”), **pressa** (“só hoje!”) ou **pedido de senha ou código**. O que fazer: **não clicar no link, não responder e contar a um adulto de confiança**.
 ### 📖 O que significa?
 - **Netiqueta**: junção de *net* (rede, em inglês) com **etiqueta** (regras de boa educação): as boas maneiras na internet.
+- **Link**: palavra, botão ou imagem que, com um clique, abre outra página da internet.
 - **Postar**: publicar uma mensagem, foto ou vídeo numa rede social ou grupo.
 - **Dados pessoais**: informações que mostram quem você é ou onde encontrar você, como nome completo, endereço, telefone e escola.
 - **Senha**: palavra secreta que protege a sua conta, como a chave da sua casa.

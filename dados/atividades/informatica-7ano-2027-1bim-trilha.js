@@ -41,7 +41,7 @@
       { tipo: "escolha", titulo: "Passo 3 · Dentro ou fora?",
         enunciado: "<p>Programa: <em>repita 3 vezes: [mostrar “pulo”] · mostrar “fim”</em> (o “fim” está embaixo, fora do repita).</p>",
         perguntas: [
-          { p: "Quantas vezes aparece “fim”?", opcoes: ["1 vez", "3 vezes"], certo: 0 }],
+          { p: "Quantas vezes aparece “fim”?", opcoes: ["1 vez", "3 vezes"], certo: 0, why: "O “fim” está fora do repita: aparece uma vez só." }],
         explicacao: "Fora (embaixo) do repita, o bloco aparece <strong>1 vez</strong>. Dentro, apareceria 3 vezes." },
 
       { tipo: "classificar", titulo: "Passo 4 · Qual é a ideia?",
@@ -70,8 +70,8 @@
       { tipo: "escolha", titulo: "Passo 1 · Qual é o item?",
         enunciado: "<p>Lista <strong>frutas</strong>: 1 maçã · 2 uva · 3 caju · 4 açaí</p>",
         perguntas: [
-          { p: "Qual é o item da posição 3?", opcoes: ["caju", "uva", "açaí"], certo: 0 },
-          { p: "Qual é o tamanho da lista?", opcoes: ["4", "3", "1"], certo: 0 }],
+          { p: "Qual é o item da posição 3?", opcoes: ["caju", "uva", "açaí"], certo: 0, why: "Conte: 1 maçã, 2 uva, 3 caju." },
+          { p: "Qual é o tamanho da lista?", opcoes: ["4", "3", "1"], certo: 0, why: "O tamanho é quantos itens a lista tem: 4." }],
         explicacao: "Posição 3 é <strong>caju</strong>. São 4 itens: o tamanho é <strong>4</strong>." },
 
       { tipo: "blocos", titulo: "Passo 2 · Mude a posição",
@@ -92,7 +92,7 @@
 
       { tipo: "escolha", titulo: "Passo 4 · No dia a dia",
         perguntas: [
-          { p: "🎵 A playlist de músicas é:", opcoes: ["Uma lista", "Um bloco mostrar na tela"], certo: 0 }],
+          { p: "🎵 A playlist de músicas é:", opcoes: ["Uma lista", "Um bloco mostrar na tela"], certo: 0, why: "Uma música embaixo da outra, em ordem: é uma lista." }],
         explicacao: "A playlist guarda várias músicas em ordem: é uma <strong>lista</strong>." }
     ],
     vf: [{ v: true }, { v: false, why: "A posição 2 é <strong>uva</strong>. Maçã é a posição 1." }, { v: true }]
@@ -120,8 +120,8 @@
 
       { tipo: "escolha", titulo: "Passo 2 · Nome e valor",
         perguntas: [
-          { p: "No campo idade = 12, qual é o valor?", opcoes: ["12", "idade"], certo: 0 },
-          { p: "Num registro, acho a informação pelo:", opcoes: ["Nome do campo", "Número da posição"], certo: 0 }],
+          { p: "No campo idade = 12, qual é o valor?", opcoes: ["12", "idade"], certo: 0, why: "idade é o nome do campo; 12 é o valor." },
+          { p: "Num registro, acho a informação pelo:", opcoes: ["Nome do campo", "Número da posição"], certo: 0, why: "A posição é da lista. Na ficha, vale o nome do campo." }],
         explicacao: "“idade” é o nome do campo e <strong>12</strong> é o valor. No registro, achamos pelo <strong>nome do campo</strong>." },
 
       { tipo: "blocos", titulo: "Passo 3 · Mude o valor",
@@ -158,8 +158,8 @@
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · O que é bug?",
         perguntas: [
-          { p: "🐞 Bug é:", opcoes: ["Um erro no programa", "Um jogo novo"], certo: 0 },
-          { p: "🔧 Depurar é:", opcoes: ["Achar e consertar o erro", "Apagar o programa"], certo: 0 }],
+          { p: "🐞 Bug é:", opcoes: ["Um erro no programa", "Um jogo novo"], certo: 0, why: "É “inseto” em inglês e virou o nome dos erros." },
+          { p: "🔧 Depurar é:", opcoes: ["Achar e consertar o erro", "Apagar o programa"], certo: 0, why: "Achar o bug e tirar o bug." }],
         explicacao: "<strong>Bug</strong> é o erro; <strong>depurar</strong> é achar e consertar." },
 
       { tipo: "blocos", titulo: "Passo 2 · Conserte: número errado",
@@ -182,7 +182,7 @@
 
       { tipo: "escolha", titulo: "Passo 4 · Uma coisa só",
         perguntas: [
-          { p: "Por que mudar uma coisa de cada vez?", opcoes: ["Para saber o que resolveu", "Para terminar mais rápido"], certo: 0 }],
+          { p: "Por que mudar uma coisa de cada vez?", opcoes: ["Para saber o que resolveu", "Para terminar mais rápido"], certo: 0, why: "Se mudar tudo junto, você não sabe o que funcionou." }],
         explicacao: "Mudando uma coisa só, você sabe <strong>o que resolveu</strong> o erro." }
     ],
     vf: [{ v: true }, { v: false, why: "Mude <strong>uma coisa de cada vez</strong>, para saber o que resolveu." }, { v: true }]
@@ -220,12 +220,12 @@
 
       { tipo: "escolha", titulo: "Passo 3 · Chamar",
         perguntas: [
-          { p: "Chamar o bloco é:", opcoes: ["Usar o bloco no programa", "Apagar o bloco"], certo: 0 }],
+          { p: "Chamar o bloco é:", opcoes: ["Usar o bloco no programa", "Apagar o bloco"], certo: 0, why: "Criar é ensinar o bloco. Chamar é usar." }],
         explicacao: "<strong>Chamar</strong> é usar o bloco próprio no programa." },
 
       { tipo: "escolha", titulo: "Passo 4 · No dia a dia",
         perguntas: [
-          { p: "No trabalho em grupo, cada um faz uma parte. Isso é:", opcoes: ["Decompor", "Apagar"], certo: 0 }],
+          { p: "No trabalho em grupo, cada um faz uma parte. Isso é:", opcoes: ["Decompor", "Apagar"], certo: 0, why: "O trabalho grande virou partes menores." }],
         explicacao: "Dividir o trabalho em partes é <strong>decompor</strong>." }
     ],
     vf: [{ v: true }, { v: false, why: "O bloco próprio é escrito <strong>uma vez só</strong> e chamado quando precisar." }, { v: true }]
@@ -261,12 +261,12 @@
 
       { tipo: "escolha", titulo: "Passo 3 · Trocar de papel",
         perguntas: [
-          { p: "De quanto em quanto tempo a dupla troca de papel?", opcoes: ["A cada 10 minutos", "Nunca"], certo: 0 }],
+          { p: "De quanto em quanto tempo a dupla troca de papel?", opcoes: ["A cada 10 minutos", "Nunca"], certo: 0, why: "Assim os dois montam e os dois pensam." }],
         explicacao: "A cada <strong>10 minutos</strong>: assim os dois aprendem tudo." },
 
       { tipo: "escolha", titulo: "Passo 4 · Deu erro!",
         perguntas: [
-          { p: "O programa da dupla deu erro. De quem é o erro?", opcoes: ["Da dupla", "Só do piloto"], certo: 0 }],
+          { p: "O programa da dupla deu erro. De quem é o erro?", opcoes: ["Da dupla", "Só do piloto"], certo: 0, why: "Os dois pensaram juntos: o erro e o acerto são dos dois." }],
         explicacao: "O erro é <strong>da dupla</strong>: os dois consertam juntos." }
     ],
     vf: [{ v: true }, { v: false, why: "O navegador <strong>não pega o mouse</strong>: ele lê e confere." }, { v: true }]
@@ -302,12 +302,12 @@
 
       { tipo: "escolha", titulo: "Passo 3 · Hipótese",
         perguntas: [
-          { p: "Hipótese é:", opcoes: ["Um palpite sobre onde está o erro", "O nome de um bloco da gaveta"], certo: 0 }],
+          { p: "Hipótese é:", opcoes: ["Um palpite sobre onde está o erro", "O nome de um bloco da gaveta"], certo: 0, why: "O detetive levanta uma hipótese e depois testa." }],
         explicacao: "A <strong>hipótese</strong> é o palpite que você testa, mudando uma coisa." },
 
       { tipo: "escolha", titulo: "Passo 4 · O método",
         perguntas: [
-          { p: "O que fazer primeiro?", opcoes: ["Rodar e ver o que aparece", "Apagar tudo"], certo: 0 }],
+          { p: "O que fazer primeiro?", opcoes: ["Rodar o programa", "Apagar o programa"], certo: 0, why: "Rodando, você vê o que está errado." }],
         explicacao: "Primeiro <strong>rodar</strong>, depois comparar, achar e mudar uma coisa só." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, why: "Mude <strong>uma coisa de cada vez</strong>." }]
@@ -328,13 +328,13 @@
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · Gabarito",
         perguntas: [
-          { p: "O gabarito é:", opcoes: ["A lista das respostas certas", "A lista dos jogadores"], certo: 0 }],
+          { p: "O gabarito é:", opcoes: ["A lista das respostas certas", "A lista dos jogadores"], certo: 0, why: "É com ele que comparamos as respostas." }],
         explicacao: "O <strong>gabarito</strong> é a lista das respostas certas." },
 
       { tipo: "escolha", titulo: "Passo 2 · Contador",
         perguntas: [
-          { p: "O contador começa em:", opcoes: ["0", "10"], certo: 0 },
-          { p: "A cada acerto, o contador:", opcoes: ["Aumenta 1", "Volta para 0"], certo: 0 }],
+          { p: "O contador começa em:", opcoes: ["0", "10"], certo: 0, why: "Antes de contar, ainda não há nenhum." },
+          { p: "A cada acerto, o contador:", opcoes: ["Aumenta 1", "Volta para 0"], certo: 0, why: "Mais um acerto, mais 1 no contador." }],
         explicacao: "O <strong>contador</strong> começa em 0 e aumenta 1 a cada acerto." },
 
       { tipo: "blocos", titulo: "Passo 3 · Mostre o placar",
@@ -348,7 +348,7 @@
 
       { tipo: "escolha", titulo: "Passo 4 · No dia a dia",
         perguntas: [
-          { p: "👣 O contador de passos do celular:", opcoes: ["Soma 1 a cada passo", "Apaga os passos"], certo: 0 }],
+          { p: "👣 O contador de passos do celular:", opcoes: ["Soma 1 a cada passo", "Apaga os passos"], certo: 0, why: "Cada passo é mais 1 no contador." }],
         explicacao: "O contador de passos <strong>soma 1</strong> a cada passo, como o placar do quiz." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, why: "Para corrigir, o programa <strong>compara</strong> as duas listas, posição por posição." }]
@@ -358,21 +358,21 @@
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "escolha", de: "m1", titulo: "M1 · Responda", perguntas: [{ p: "O computador lê os blocos:", opcoes: ["De cima para baixo", "De baixo para cima"], certo: 0 }], explicacao: "O computador lê os blocos de cima para baixo." },
+      { tipo: "escolha", de: "m1", titulo: "M1 · Responda", perguntas: [{ p: "O computador lê os blocos:", opcoes: ["De cima para baixo", "De baixo para cima"], certo: 0, why: "Um de cada vez, começando pelo de cima." }], explicacao: "O computador lê os blocos de cima para baixo." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Responda", perguntas: [{ p: "Na lista maçã, uva, caju, a posição 1 é:", opcoes: ["maçã", "caju"], certo: 0 }], explicacao: "A posição 1 é o primeiro item: maçã." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Responda", perguntas: [{ p: "Na lista maçã, uva, caju, a posição 1 é:", opcoes: ["maçã", "caju"], certo: 0, why: "A posição 1 é a do primeiro item." }], explicacao: "A posição 1 é o primeiro item: maçã." },
       { tipo: "relembre", de: "m3" },
-      { tipo: "escolha", de: "m3", titulo: "M3 · Responda", perguntas: [{ p: "No registro, acho a informação pelo:", opcoes: ["Nome do campo", "Número da posição"], certo: 0 }], explicacao: "No registro, pelo nome do campo." },
+      { tipo: "escolha", de: "m3", titulo: "M3 · Responda", perguntas: [{ p: "No registro, acho a informação pelo:", opcoes: ["Nome do campo", "Número da posição"], certo: 0, why: "A posição é da lista. Na ficha, vale o nome do campo." }], explicacao: "No registro, pelo nome do campo." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Responda", perguntas: [{ p: "Bug é:", opcoes: ["Um erro no programa", "Um bloco novo"], certo: 0 }], explicacao: "Bug é um erro no programa." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Responda", perguntas: [{ p: "Bug é:", opcoes: ["Um erro no programa", "Um bloco novo"], certo: 0, why: "É “inseto” em inglês e virou o nome dos erros." }], explicacao: "Bug é um erro no programa." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · Responda", perguntas: [{ p: "Dividir um problema em partes é:", opcoes: ["Decompor", "Depurar"], certo: 0 }], explicacao: "Dividir em partes é decompor." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · Responda", perguntas: [{ p: "Dividir um problema em partes é:", opcoes: ["Decompor", "Depurar"], certo: 0, why: "Decompor é dividir. Depurar é consertar o erro." }], explicacao: "Dividir em partes é decompor." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Responda", perguntas: [{ p: "Quem fica com o mouse?", opcoes: ["O piloto", "O navegador"], certo: 0 }], explicacao: "O piloto fica com o mouse." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Responda", perguntas: [{ p: "Quem fica com o mouse?", opcoes: ["O piloto", "O navegador"], certo: 0, why: "O piloto monta. O navegador lê e confere." }], explicacao: "O piloto fica com o mouse." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Responda", perguntas: [{ p: "Apareceu o item errado da lista. O erro provável é:", opcoes: ["Posição errada", "Falta de luz"], certo: 0 }], explicacao: "Item errado = posição errada." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Responda", perguntas: [{ p: "Apareceu o item errado da lista. O erro provável é:", opcoes: ["Posição errada", "Falta de luz"], certo: 0, why: "O número da posição pedida está trocado." }], explicacao: "Item errado = posição errada." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Responda", perguntas: [{ p: "O contador começa em:", opcoes: ["0", "100"], certo: 0 }], explicacao: "O contador começa em 0." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Responda", perguntas: [{ p: "O contador começa em:", opcoes: ["0", "100"], certo: 0, why: "Antes de contar, ainda não há nenhum." }], explicacao: "O contador começa em 0." }
     ]
   }
   });
@@ -388,28 +388,28 @@
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   A.rc = { basico: [
-    { tipo: "escolha", de: "m1", titulo: "M1 · Programar com blocos", perguntas: [{"p": "O bloco repita serve para:", "opcoes": ["Fazer várias vezes", "Escolher um caminho"], "certo": 0}, {"p": "O computador lê os blocos:", "opcoes": ["De baixo para cima", "De cima para baixo"], "certo": 1}],
+    { tipo: "escolha", de: "m1", titulo: "M1 · Programar com blocos", perguntas: [{"p": "O bloco repita serve para:", "opcoes": ["Fazer várias vezes", "Escolher um caminho"], "certo": 0, "why": "Quem escolhe um caminho é o bloco se."}, {"p": "O computador lê os blocos:", "opcoes": ["De baixo para cima", "De cima para baixo"], "certo": 1, "why": "Um de cada vez, começando pelo de cima."}],
       explicacao: "O bloco repita serve para: → <strong>Fazer várias vezes</strong> · O computador lê os blocos: → <strong>De cima para baixo</strong>" },
     pega("m1"),
-    { tipo: "escolha", de: "m2", titulo: "M2 · Listas", perguntas: [{"p": "Lista maçã, uva, caju, açaí. O item da posição 3 é:", "opcoes": ["caju", "uva"], "certo": 0}, {"p": "O tamanho dessa lista é:", "opcoes": ["3", "4"], "certo": 1}],
+    { tipo: "escolha", de: "m2", titulo: "M2 · Listas", perguntas: [{"p": "Lista maçã, uva, caju, açaí. O item da posição 3 é:", "opcoes": ["caju", "uva"], "certo": 0, "why": "Conte: 1 maçã, 2 uva, 3 caju."}, {"p": "O tamanho dessa lista é:", "opcoes": ["3", "4"], "certo": 1, "why": "São 4 itens: maçã, uva, caju e açaí."}],
       explicacao: "Lista maçã, uva, caju, açaí. O item da posição 3 é: → <strong>caju</strong> · O tamanho dessa lista é: → <strong>4</strong>" },
     pega("m2"),
-    { tipo: "escolha", de: "m3", titulo: "M3 · Registros", perguntas: [{"p": "No campo idade = 12, o valor é:", "opcoes": ["12", "idade"], "certo": 0}, {"p": "O contato do celular é:", "opcoes": ["Um bloco repita", "Uma ficha (registro)"], "certo": 1}],
+    { tipo: "escolha", de: "m3", titulo: "M3 · Registros", perguntas: [{"p": "No campo idade = 12, o valor é:", "opcoes": ["12", "idade"], "certo": 0, "why": "idade é o nome do campo; 12 é o valor."}, {"p": "O contato do celular é:", "opcoes": ["Um bloco repita", "Uma ficha (registro)"], "certo": 1, "why": "Ele junta nome, número e foto da mesma pessoa."}],
       explicacao: "No campo idade = 12, o valor é: → <strong>12</strong> · O contato do celular é: → <strong>Uma ficha (registro)</strong>" },
     pega("m3"),
-    { tipo: "escolha", de: "m4", titulo: "M4 · Depurar", perguntas: [{"p": "Depurar é:", "opcoes": ["Achar e consertar o erro", "Apagar o programa"], "certo": 0}, {"p": "O método do detetive começa por:", "opcoes": ["Apagar tudo", "Rodar"], "certo": 1}],
+    { tipo: "escolha", de: "m4", titulo: "M4 · Depurar", perguntas: [{"p": "Depurar é:", "opcoes": ["Achar e consertar o erro", "Apagar o programa"], "certo": 0, "why": "Achar o bug e tirar o bug."}, {"p": "O método do detetive começa por:", "opcoes": ["Apagar tudo", "Rodar"], "certo": 1, "why": "Rodando, você vê o que está errado."}],
       explicacao: "Depurar é: → <strong>Achar e consertar o erro</strong> · O método do detetive começa por: → <strong>Rodar</strong>" },
     pega("m4"),
-    { tipo: "escolha", de: "m5", titulo: "M5 · Decompor e reaproveitar", perguntas: [{"p": "Dividir um problema em partes é:", "opcoes": ["Decompor", "Depurar"], "certo": 0}, {"p": "Usar o bloco próprio no programa é:", "opcoes": ["Apagar", "Chamar"], "certo": 1}],
+    { tipo: "escolha", de: "m5", titulo: "M5 · Decompor e reaproveitar", perguntas: [{"p": "Dividir um problema em partes é:", "opcoes": ["Decompor", "Depurar"], "certo": 0, "why": "Decompor é dividir. Depurar é consertar o erro."}, {"p": "Usar o bloco próprio no programa é:", "opcoes": ["Apagar", "Chamar"], "certo": 1, "why": "Criar é ensinar o bloco. Chamar é usar."}],
       explicacao: "Dividir um problema em partes é: → <strong>Decompor</strong> · Usar o bloco próprio no programa é: → <strong>Chamar</strong>" },
     pega("m5"),
-    { tipo: "escolha", de: "m6", titulo: "M6 · Programar em dupla", perguntas: [{"p": "Quem monta os blocos?", "opcoes": ["O piloto", "O navegador"], "certo": 0}, {"p": "O erro do programa é:", "opcoes": ["Só do piloto", "Da dupla"], "certo": 1}],
+    { tipo: "escolha", de: "m6", titulo: "M6 · Programar em dupla", perguntas: [{"p": "Quem monta os blocos?", "opcoes": ["O piloto", "O navegador"], "certo": 0, "why": "O piloto monta. O navegador lê e confere."}, {"p": "O erro do programa é:", "opcoes": ["Só do piloto", "Da dupla"], "certo": 1, "why": "Os dois pensaram juntos: o erro é dos dois."}],
       explicacao: "Quem monta os blocos? → <strong>O piloto</strong> · O erro do programa é: → <strong>Da dupla</strong>" },
     pega("m6"),
-    { tipo: "escolha", de: "m7", titulo: "M7 · Desafios de depuração", perguntas: [{"p": "Apareceu o item errado da lista. O erro provável é:", "opcoes": ["Posição errada", "Nome do campo"], "certo": 0}, {"p": "Apareceu “(sem idade)”. O erro provável é:", "opcoes": ["Posição errada", "Nome do campo diferente"], "certo": 1}],
+    { tipo: "escolha", de: "m7", titulo: "M7 · Desafios de depuração", perguntas: [{"p": "Apareceu o item errado da lista. O erro provável é:", "opcoes": ["Posição errada", "Nome do campo"], "certo": 0, "why": "O número da posição pedida está trocado."}, {"p": "Apareceu “(sem idade)”. O erro provável é:", "opcoes": ["Posição errada", "Nome do campo diferente"], "certo": 1, "why": "O programa procurou um campo que a ficha não tem."}],
       explicacao: "Apareceu o item errado da lista. O erro provável é: → <strong>Posição errada</strong> · Apareceu “(sem idade)”. O erro provável é: → <strong>Nome do campo diferente</strong>" },
     pega("m7"),
-    { tipo: "escolha", de: "m8", titulo: "M8 · O placar do quiz", perguntas: [{"p": "O gabarito é:", "opcoes": ["A lista das respostas certas", "A lista dos jogadores"], "certo": 0}, {"p": "O contador começa em:", "opcoes": ["10", "0"], "certo": 1}],
+    { tipo: "escolha", de: "m8", titulo: "M8 · O placar do quiz", perguntas: [{"p": "O gabarito é:", "opcoes": ["A lista das respostas certas", "A lista dos jogadores"], "certo": 0, "why": "É com ele que comparamos as respostas."}, {"p": "O contador começa em:", "opcoes": ["10", "0"], "certo": 1, "why": "Antes de contar, ainda não há nenhum."}],
       explicacao: "O gabarito é: → <strong>A lista das respostas certas</strong> · O contador começa em: → <strong>0</strong>" },
     pega("m8")
   ].filter(Boolean) };
@@ -431,7 +431,7 @@
   const VIDA = (...ps) => perg("🛠️ E na vida real?", ...ps);
 
   A.m1.lembra = [perg("🔍 O que você já sabe?",
-    ["Um <b>algoritmo</b> é…", ["Passos em ordem para resolver um problema", "Um tipo de computador"], "Algoritmo = <b>passos em ordem</b>."],
+    ["Um <b>algoritmo</b> é…", ["Passos em ordem", "Um erro no programa"], "Algoritmo = <b>passos em ordem</b>."],
     ["“Fazer 10 polichinelos” é um exemplo de…", ["🔁 Repetição", "🔀 Seleção"], "Fazer a mesma coisa várias vezes é <b>repetição</b>."])];
   A.m1.lembra[0].enunciado = "<p>Veja o que você já sabe. Se não souber, tudo bem: o portal mostra onde está a resposta. 😉</p>";
 
@@ -445,7 +445,7 @@
       dicas: ["Clique no número 2 do repita e digite 3."],
       explicacao: "A variável vidas guarda quanto falta, o repita tira 1 vida 3 vezes e o se mostra “Fim de jogo” quando chega a 0." },
     perg("🛠️ E na vida real?",
-      ["No jogo, a <b>vida</b> do personagem fica guardada numa…", ["Variável (caixinha com nome)", "Repetição"], "A vida é uma <b>variável</b>: uma caixinha com nome que guarda um valor."],
+      ["No jogo, a <b>vida</b> do personagem fica guardada numa…", ["Variável", "Repetição"], "A vida é uma <b>variável</b>: uma caixinha com nome que guarda um valor."],
       ["“Se chover, levar guarda-chuva” é um exemplo de…", ["🔀 Seleção", "🔁 Repetição"], "Escolher um caminho conforme a condição é <b>seleção</b>."])
   ];
   A.m2.aplicar = [
@@ -457,7 +457,7 @@
       solucao: [["definir", "musicas", L("forró", "samba", "funk")], ["paracada", "m", v("musicas"), [["mostrar", v("m")]]]],
       dicas: ["Clique no ??? (o 3º item da lista) e digite funk."],
       explicacao: "A playlist é uma lista com 3 itens; o para cada repete o mostrar uma vez para cada música." },
-    VIDA(["A playlist de músicas é…", ["Uma lista", "Um bloco mostrar na tela"], "A playlist é uma <b>lista</b>: vários itens em ordem."],
+    VIDA(["Lista da chamada: 1 Ana, 2 Bruno, 3 Carla. Quem é o <b>item 2</b>?", ["Bruno", "Carla"], "Conte: 1 Ana, 2 <b>Bruno</b>."],
       ["Na lista frutas (maçã, uva, caju, açaí), qual item está na <b>posição 3</b>?", ["caju", "uva"], "Contando a partir do 1: maçã (1), uva (2), <b>caju (3)</b>."])
   ];
   A.m3.aplicar = [
@@ -484,7 +484,7 @@
       explicacao: "Era uma condição trocada. Uma mudança só consertou o programa: isso é depurar." },
     perg("🛠️ E na vida real?",
       ["O aplicativo foi atualizado “com correções de erros”. Alguém…", ["Depurou o programa", "Apagou o aplicativo"], "Achar e consertar erros (bugs) é <b>depurar</b>."],
-      ["Por que mudar <b>uma coisa só</b> de cada vez?", ["Para saber o que resolveu", "Para o programa ficar maior"], "Mudando uma coisa por vez, você sabe <b>o que</b> resolveu."])
+      ["A lanterna não acende. O que fazer <b>primeiro</b>?", ["Trocar só a pilha", "Trocar tudo de uma vez"], "Mudando <b>uma coisa só</b>, você descobre o que resolveu."])
   ];
   A.m5.aplicar = [
     { tipo: "blocos", titulo: "🛠️ Na vida real: o aquecimento da Educação Física",
@@ -496,7 +496,7 @@
       dicas: ["O bloco “alongar” aparece na gaveta 🧩 Meus blocos. Encaixe embaixo do último bloco."],
       explicacao: "O alongamento foi escrito uma vez só e chamado duas vezes: isso é reaproveitar." },
     perg("🛠️ E na vida real?",
-      ["No trabalho em grupo, cada um faz uma parte. Isso é…", ["Decompor (dividir em partes)", "Depurar"], "Dividir um problema grande em partes menores é <b>decompor</b>."],
+      ["No trabalho em grupo, cada um faz uma parte. Isso é…", ["Decompor", "Depurar"], "Dividir um problema grande em partes menores é <b>decompor</b>."],
       ["O refrão da música está num bloco próprio. O refrão mudou. Onde você conserta?", ["Só no bloco refrão", "Em todos os lugares, um por um"], "Mudou no bloco, muda em todos os lugares onde ele é chamado."])
   ];
   A.m6.aplicar = [
@@ -537,7 +537,30 @@
       dicas: ["Clique no 2 do repita e digite 3."],
       explicacao: "Questão 1: V = V ✅; 2: F × V ❌; 3: V = V ✅. O contador terminou em 2." },
     perg("🛠️ E na vida real?",
-      ["Antes de contar, o contador começa em…", ["0", "10"], "O <b>contador</b> começa em <b>0</b> e soma 1 a cada acerto."],
+      ["O jogador acertou <b>2</b> perguntas. O contador mostra…", ["2", "0"], "Ele começa em 0 e soma 1 a cada acerto: 0, 1, <b>2</b>."],
       ["Gabarito <b>B, A</b> e respostas <b>B, C</b>. Quantos acertos?", ["1", "2"], "Só a posição 1 bate (B = B). É <b>1</b> acerto."])
   ];
+})();
+
+/* ---------- ✨ Melhorias do 1º bimestre (27/12/2026, pedido do professor): sem várias perguntas de marcar seguidas; formatos alternados, um passo por vez. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-7ano-2027-1bim-trilha"]; if (!A) return;
+  const troca = (m, i, nova) => { A[m].basico[i] = nova; };
+
+  { const b = A.m4.basico, t = b.map(x => x.titulo.replace(/^Passo \d+ · /, "")); A.m4.basico = [1, 0, 2, 3].map((k, i) => Object.assign(b[k], { titulo: `Passo ${i + 1} · ${t[k]}` })); }   // blocos separados por uma pergunta
+  troca("m5", 3, { tipo: "sinais", titulo: "Passo 4 · No dia a dia", enunciado: "<p>Marque o que é <strong>decompor</strong> (dividir em partes).</p>", opcoes: [
+    { t: "Na faxina, um varre e o outro lava", certo: true }, { t: "No trabalho em grupo, cada um faz uma parte", certo: true }, { t: "Na festa, separar comida, música e enfeites", certo: true }, { t: "Fazer tudo de uma vez, sem dividir", certo: false, why: "Decompor é dividir em partes menores." }],
+    dicas: ["Procure onde o trabalho foi dividido."], explicacao: "Dividir a tarefa grande em partes menores é decompor." });
+  troca("m6", 3, { tipo: "mensagens", titulo: "Passo 4 · Deu erro!", app: "👥 A fala ajuda a dupla?", enunciado: "<p>O programa deu erro. Cada fala <strong>ajuda</strong> ou <strong>atrapalha</strong>?</p>", botoes: [{ id: "S", rot: "👍 Ajuda" }, { id: "N", rot: "👎 Atrapalha" }], itens: [
+    { de: "", t: "Vamos achar o erro juntos!", c: "S", why: "O erro é da dupla: os dois procuram." }, { de: "", t: "A culpa é toda sua!", c: "N", why: "Culpar o colega não conserta o programa." }, { de: "", t: "Roda de novo para eu ver?", c: "S", why: "Rodar mostra onde está o erro." }],
+    explicacao: "O erro é da dupla. Os dois procuram juntos." });
+  troca("m7", 3, { tipo: "ordenar", titulo: "Passo 4 · O método do detetive", enunciado: "<p>Use as setas <strong>▲</strong> e <strong>▼</strong>.</p>", itens: ["▶️ Rodar", "🔎 Comparar", "🎯 Achar o erro", "🔧 Mudar uma coisa só"],
+    explicacao: "Rodar → comparar → achar → mudar uma coisa só." });
+  troca("m8", 0, { tipo: "ligar", titulo: "Passo 1 · As palavras do quiz", enunciado: "<p>Ligue cada palavra ao que ela é.</p>", pares: [{ a: "Quiz", b: "Jogo de perguntas" }, { a: "Gabarito", b: "As respostas certas" }, { a: "Contador", b: "Conta os acertos" }],
+    explicacao: "O programa compara as respostas com o gabarito, e o contador conta os acertos." });
+
+  /* a resposta é aplicação de uma regra que está escrita (ferramentas/verificar_autonomia.js) */
+  Object.assign(A.m2.aplicar[1], { autonomia: { ok: ["Bruno"], onde: "a lista está na própria pergunta" } });
+  Object.assign(A.m4.aplicar[1], { autonomia: { ok: ["Trocar só a pilha"], onde: "💡 Para começar (mudar uma coisa só)" } });
+  Object.assign(A.m5.basico[3], { autonomia: { ok: ["Na faxina, um varre e o outro lava", "Na festa, separar comida, música e enfeites"], onde: "💡 Para começar (decompor é dividir em partes)" } });
 })();

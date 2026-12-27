@@ -1019,6 +1019,11 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
      "def": "junção de <em>net</em> (rede, em inglês) com <strong>etiqueta</strong> (regras de boa educação): as boas maneiras na internet."
     },
     {
+     "termo": "Link",
+     "rotulo": "<strong>Link</strong>",
+     "def": "palavra, botão ou imagem que, com um clique, abre outra página da internet."
+    },
+    {
      "termo": "Postar",
      "rotulo": "<strong>Postar</strong>",
      "def": "publicar uma mensagem, foto ou vídeo numa rede social ou grupo."

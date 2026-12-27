@@ -22,8 +22,8 @@
       { tipo: "escolha", titulo: "Passo 1 · Qual é o item?",
         enunciado: "<p>CHAMADA: 1 Ana · 2 Bruno · 3 Carla · 4 Davi · 5 Elisa</p>",
         perguntas: [
-          { p: "CHAMADA[3] é:", opcoes: ["Carla", "Bruno", "Davi"], certo: 0 },
-          { p: "Em que posição está o Davi?", opcoes: ["4", "3", "5"], certo: 0 }],
+          { p: "CHAMADA[3] é:", opcoes: ["Carla", "Bruno", "Davi"], certo: 0, why: "Conte: 1 Ana, 2 Bruno, 3 Carla." },
+          { p: "Em que posição está o Davi?", opcoes: ["4", "3", "5"], certo: 0, why: "Conte: 1 Ana, 2 Bruno, 3 Carla, 4 Davi." }],
         explicacao: "CHAMADA[3] é o item da posição 3: <strong>Carla</strong>. Davi está na posição <strong>4</strong>." },
 
       { tipo: "ligar", titulo: "Passo 2 · Palavras da lista",
@@ -43,7 +43,7 @@
 
       { tipo: "escolha", titulo: "Passo 4 · Por que lista?",
         perguntas: [
-          { p: "Entrou um aluno novo. Com a lista, eu:", opcoes: ["Insiro na lista", "Crio outra variável"], certo: 0 }],
+          { p: "Entrou um aluno novo. Com a lista, eu:", opcoes: ["Insiro na lista", "Crio outra variável"], certo: 0, why: "A lista cresce: não precisa de outra variável." }],
         explicacao: "Com a lista, é só <strong>inserir</strong> o aluno novo." }
     ],
     vf: [{ v: true }, { v: false, why: "CHAMADA[2] é <strong>Bruno</strong>. Ana é a posição 1." }, { v: true }]
@@ -68,19 +68,19 @@
 
       { tipo: "escolha", titulo: "Passo 2 · O tamanho",
         perguntas: [
-          { p: "Inserir um item no fim faz o tamanho:", opcoes: ["Aumentar 1", "Diminuir 1"], certo: 0 },
-          { p: "Remover um item faz o tamanho:", opcoes: ["Diminuir 1", "Aumentar 1"], certo: 0 }],
+          { p: "Inserir um item no fim faz o tamanho:", opcoes: ["Aumentar 1", "Diminuir 1"], certo: 0, why: "Entrou um: tem um a mais." },
+          { p: "Remover um item faz o tamanho:", opcoes: ["Diminuir 1", "Aumentar 1"], certo: 0, why: "Saiu um: tem um a menos." }],
         explicacao: "Inserir <strong>aumenta</strong> 1; remover <strong>diminui</strong> 1." },
 
       { tipo: "escolha", titulo: "Passo 3 · Conte",
         enunciado: "<p>NOTAS: 8 · 4 · 6 · 3 · 9</p>",
         perguntas: [
-          { p: "Quantas notas são 5 ou mais?", opcoes: ["3", "2", "5"], certo: 0 }],
+          { p: "Quantas notas são 5 ou mais?", opcoes: ["3", "2", "5"], certo: 0, why: "Olhe uma por uma. A nota 5 também conta." }],
         explicacao: "8, 6 e 9 são 5 ou mais: o contador vai 0 → 1 → 2 → <strong>3</strong>." },
 
       { tipo: "escolha", titulo: "Passo 4 · O contador",
         perguntas: [
-          { p: "O contador começa em:", opcoes: ["0", "10"], certo: 0 }],
+          { p: "O contador começa em:", opcoes: ["0", "10"], certo: 0, why: "Antes de contar, ainda não há nenhum." }],
         explicacao: "O <strong>contador</strong> começa em 0 e soma 1 cada vez que acha o que procura." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, why: "Remover <strong>diminui</strong> o tamanho." }]
@@ -102,7 +102,7 @@
 
       { tipo: "escolha", titulo: "Passo 2 · Quantas comparações?",
         perguntas: [
-          { p: "Você achou o 7 na posição 3. Quantas comparações fez?", opcoes: ["3", "1", "5"], certo: 0 }],
+          { p: "Você achou o 7 na posição 3. Quantas comparações fez?", opcoes: ["3", "1", "5"], certo: 0, why: "Olhou a posição 1, a 2 e a 3." }],
         explicacao: "Cada carta virada é uma comparação: <strong>3</strong>." },
 
       { tipo: "ligar", titulo: "Passo 3 · Melhor e pior caso",
@@ -113,7 +113,7 @@
 
       { tipo: "escolha", titulo: "Passo 4 · Lista fora de ordem",
         perguntas: [
-          { p: "A busca sequencial funciona em lista fora de ordem?", opcoes: ["Sim, funciona em qualquer lista", "Não"], certo: 0 }],
+          { p: "A busca sequencial funciona em lista fora de ordem?", opcoes: ["Sim, em qualquer lista", "Não, só em lista em ordem"], certo: 0, why: "Ela olha um por um: a ordem não faz diferença." }],
         explicacao: "A busca sequencial funciona em <strong>qualquer lista</strong>." }
     ],
     vf: [{ v: true }, { v: false, why: "A busca sequencial funciona em <strong>qualquer</strong> lista, ordenada ou não." }, { v: true }]
@@ -134,17 +134,17 @@
 
       { tipo: "escolha", titulo: "Passo 2 · A regra de ouro",
         perguntas: [
-          { p: "A busca binária só funciona se a lista estiver:", opcoes: ["Ordenada", "Fora de ordem"], certo: 0 }],
+          { p: "A busca binária só funciona se a lista estiver:", opcoes: ["Ordenada", "Fora de ordem"], certo: 0, why: "Sem ordem, não dá para saber qual metade jogar fora." }],
         explicacao: "Sem ordem, não dá para saber de que lado jogar fora: precisa estar <strong>ordenada</strong>." },
 
       { tipo: "escolha", titulo: "Passo 3 · Por onde começa?",
         perguntas: [
-          { p: "No jogo de 1 a 100, qual é o primeiro chute esperto?", opcoes: ["50", "1", "100"], certo: 0 }],
+          { p: "No jogo de 1 a 100, qual é o primeiro chute esperto?", opcoes: ["50", "1", "100"], certo: 0, why: "O 50 fica no meio: metade dos números sai." }],
         explicacao: "O <strong>meio</strong>: 50. Assim joga fora metade de uma vez." },
 
       { tipo: "escolha", titulo: "Passo 4 · Quem é mais rápida?",
         perguntas: [
-          { p: "Numa lista de 1.000 itens ordenados, quem precisa de menos comparações?", opcoes: ["Busca binária (10)", "Busca sequencial (1.000)"], certo: 0 }],
+          { p: "Numa lista de 1.000 itens ordenados, quem precisa de menos comparações?", opcoes: ["Busca binária (10)", "Busca sequencial (1.000)"], certo: 0, why: "A binária joga metade fora de cada vez." }],
         explicacao: "A binária precisa de no máximo <strong>10</strong>; a sequencial, até 1.000." }
     ],
     vf: [{ v: false, why: "A busca binária só funciona em lista <strong>ordenada</strong>." }, { v: true }, { v: true }]
@@ -165,13 +165,13 @@
 
       { tipo: "escolha", titulo: "Passo 2 · Troca ou mantém?",
         perguntas: [
-          { p: "Vizinhos 7 e 2 (ordem crescente):", opcoes: ["Troca", "Mantém"], certo: 0 },
-          { p: "Vizinhos 1 e 5 (ordem crescente):", opcoes: ["Mantém", "Troca"], certo: 0 }],
+          { p: "Vizinhos 7 e 2 (ordem crescente):", opcoes: ["Troca", "Mantém"], certo: 0, why: "O maior (7) vai para a direita." },
+          { p: "Vizinhos 1 e 5 (ordem crescente):", opcoes: ["Mantém", "Troca"], certo: 0, why: "O menor já está à esquerda." }],
         explicacao: "7 é maior que 2: <strong>troca</strong>. 1 é menor que 5: <strong>mantém</strong>." },
 
       { tipo: "escolha", titulo: "Passo 3 · Depois da 1ª passada",
         perguntas: [
-          { p: "No fim da 1ª passada, onde fica o maior número?", opcoes: ["No final da lista", "No começo"], certo: 0 }],
+          { p: "No fim da 1ª passada, onde fica o maior número?", opcoes: ["No final da lista", "No começo"], certo: 0, why: "Ele vai subindo como uma bolha até o fim." }],
         explicacao: "O maior <strong>sobe para o final</strong>, como uma bolha." },
 
       { tipo: "classificar", titulo: "Passo 4 · Crescente ou não?",
@@ -205,17 +205,17 @@
 
       { tipo: "escolha", titulo: "Passo 2 · Na matrioska",
         perguntas: [
-          { p: "Na matrioska, o caso base é:", opcoes: ["A bonequinha que não abre", "A boneca maior"], certo: 0 }],
+          { p: "Na matrioska, o caso base é:", opcoes: ["A bonequinha que não abre", "A boneca maior"], certo: 0, why: "É nela que a brincadeira para." }],
         explicacao: "A última, que <strong>não abre</strong>: ali a recursão para." },
 
       { tipo: "escolha", titulo: "Passo 3 · Contagem regressiva",
         perguntas: [
-          { p: "Contar a partir de 3 mostra:", opcoes: ["3, 2, 1, Fogo!", "1, 2, 3", "3, 3, 3"], certo: 0 }],
+          { p: "Contar a partir de 3 mostra:", opcoes: ["3, 2, 1, Fogo!", "1, 2, 3", "3, 3, 3"], certo: 0, why: "Conta para trás e para no Fogo!" }],
         explicacao: "Mostra 3, depois conta a partir de 2, de 1… e no 0 (caso base) mostra “Fogo!”." },
 
       { tipo: "escolha", titulo: "Passo 4 · Sem caso base",
         perguntas: [
-          { p: "Sem caso base, a recursão:", opcoes: ["Nunca para", "Para sozinha"], certo: 0 }],
+          { p: "Sem caso base, a recursão:", opcoes: ["Nunca para", "Para sozinha"], certo: 0, why: "O caso base é o que manda parar." }],
         explicacao: "Sem o caso que faz parar, ela <strong>nunca para</strong>." }
     ],
     vf: [{ v: true }, { v: false, why: "O caso base é a <strong>bonequinha menor</strong>, que não abre." }, { v: true }]
@@ -234,23 +234,23 @@
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · O menor",
         perguntas: [
-          { p: "Lista 7, 2, 9, 4. Qual é o menor?", opcoes: ["2", "4", "7"], certo: 0 }],
+          { p: "Lista 7, 2, 9, 4. Qual é o menor?", opcoes: ["2", "4", "7"], certo: 0, why: "Compare todos: ninguém é menor que o 2." }],
         explicacao: "O menor (o <strong>mínimo</strong>) é 2." },
 
       { tipo: "escolha", titulo: "Passo 2 · Para onde vai?",
         perguntas: [
-          { p: "Na 1ª rodada, o menor vai para:", opcoes: ["A 1ª posição", "A última posição"], certo: 0 }],
+          { p: "Na 1ª rodada, o menor vai para:", opcoes: ["A 1ª posição", "A última posição"], certo: 0, why: "Na ordem crescente, o menor fica na frente." }],
         explicacao: "O menor é trocado com o item da <strong>1ª posição</strong>." },
 
       { tipo: "escolha", titulo: "Passo 3 · Depois da 1ª rodada",
         enunciado: "<p>7, 2, 9, 4 → troca 2 ↔ 7</p>",
         perguntas: [
-          { p: "Como fica a lista?", opcoes: ["2, 7, 9, 4", "7, 2, 4, 9"], certo: 0 }],
+          { p: "Como fica a lista?", opcoes: ["2, 7, 9, 4", "7, 2, 4, 9"], certo: 0, why: "O 2 e o 7 trocaram de lugar. O resto não mudou." }],
         explicacao: "O 2 e o 7 trocaram de lugar: <strong>2, 7, 9, 4</strong>. A 1ª posição está pronta." },
 
       { tipo: "escolha", titulo: "Passo 4 · No dia a dia",
         perguntas: [
-          { p: "Escolher os times no recreio (o melhor, depois o melhor do que sobrou) parece:", opcoes: ["A ordenação por seleção", "A busca binária"], certo: 0 }],
+          { p: "Escolher os times no recreio (o melhor, depois o melhor do que sobrou) parece:", opcoes: ["A ordenação por seleção", "A busca binária"], certo: 0, why: "A cada rodada, escolhe um do que sobrou." }],
         explicacao: "Escolher o melhor do que sobrou, rodada por rodada, é a <strong>seleção</strong>." }
     ],
     vf: [{ v: true }, { v: false, why: "O menor vai para a <strong>1ª posição</strong>." }, { v: true }]
@@ -270,23 +270,23 @@
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · O que é fractal?",
         perguntas: [
-          { p: "Fractal é uma figura em que:", opcoes: ["Cada parte se parece com o todo", "Tudo é redondo"], certo: 0 }],
+          { p: "Fractal é uma figura em que:", opcoes: ["Cada parte se parece com o todo", "Cada parte tem uma forma diferente"], certo: 0, why: "Um pedacinho mostra o desenho inteiro de novo." }],
         explicacao: "No <strong>fractal</strong>, cada parte parece a figura inteira." },
 
       { tipo: "escolha", titulo: "Passo 2 · O triângulo de Sierpinski",
         perguntas: [
-          { p: "No nível 1, quantos triângulos pintados?", opcoes: ["3", "1", "9"], certo: 0 },
-          { p: "No nível 2?", opcoes: ["9", "6", "3"], certo: 0 }],
+          { p: "No nível 1, quantos triângulos pintados?", opcoes: ["3", "1", "9"], certo: 0, why: "O triângulo grande virou 3 menores." },
+          { p: "No nível 2?", opcoes: ["9", "6", "3"], certo: 0, why: "Cada um dos 3 virou 3: 3 × 3 = 9." }],
         explicacao: "Cada triângulo vira 3: 1 → <strong>3</strong> → <strong>9</strong>." },
 
       { tipo: "escolha", titulo: "Passo 3 · A árvore",
         perguntas: [
-          { p: "Na árvore fractal, a cada nível o número de galhos:", opcoes: ["Dobra", "Fica igual"], certo: 0 }],
+          { p: "Na árvore fractal, a cada nível o número de galhos:", opcoes: ["Dobra", "Fica igual"], certo: 0, why: "Cada galho abre em 2." }],
         explicacao: "2, 4, 8, 16: <strong>dobra</strong> a cada nível." },
 
       { tipo: "escolha", titulo: "Passo 4 · Nível 3",
         perguntas: [
-          { p: "Na árvore fractal, quantos galhos novos no nível 3?", opcoes: ["8", "6", "4"], certo: 0 }],
+          { p: "Na árvore fractal, quantos galhos novos no nível 3?", opcoes: ["8", "6", "4"], certo: 0, why: "Vai dobrando: 2, 4, 8." }],
         explicacao: "Nível 1 = 2, nível 2 = 4, nível 3 = <strong>8</strong>." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, why: "Um pedaço da bola não parece a bola inteira: não é fractal." }]
@@ -296,21 +296,21 @@
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "escolha", de: "m1", titulo: "M1 · Responda", perguntas: [{ p: "O tamanho da lista é:", opcoes: ["Quantos itens ela tem", "O maior número"], certo: 0 }], explicacao: "Tamanho é quantos itens a lista tem." },
+      { tipo: "escolha", de: "m1", titulo: "M1 · Responda", perguntas: [{ p: "O tamanho da lista é:", opcoes: ["Quantos itens ela tem", "O maior número"], certo: 0, why: "Conte os itens: esse é o tamanho." }], explicacao: "Tamanho é quantos itens a lista tem." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Responda", perguntas: [{ p: "Remover um item faz o tamanho:", opcoes: ["Diminuir", "Aumentar"], certo: 0 }], explicacao: "Remover diminui o tamanho." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Responda", perguntas: [{ p: "Remover um item faz o tamanho:", opcoes: ["Diminuir", "Aumentar"], certo: 0, why: "Saiu um: tem um a menos." }], explicacao: "Remover diminui o tamanho." },
       { tipo: "relembre", de: "m3" },
-      { tipo: "escolha", de: "m3", titulo: "M3 · Responda", perguntas: [{ p: "A busca sequencial olha os itens:", opcoes: ["Um por um", "Sempre pelo meio"], certo: 0 }], explicacao: "A busca sequencial olha um por um." },
+      { tipo: "escolha", de: "m3", titulo: "M3 · Responda", perguntas: [{ p: "A busca sequencial olha os itens:", opcoes: ["Um por um", "Sempre pelo meio"], certo: 0, why: "Sequencial: um depois do outro." }], explicacao: "A busca sequencial olha um por um." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Responda", perguntas: [{ p: "A busca binária precisa de lista:", opcoes: ["Ordenada", "Fora de ordem"], certo: 0 }], explicacao: "A busca binária só funciona em lista ordenada." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Responda", perguntas: [{ p: "A busca binária precisa de lista:", opcoes: ["Ordenada", "Fora de ordem"], certo: 0, why: "Sem ordem, não dá para saber qual metade jogar fora." }], explicacao: "A busca binária só funciona em lista ordenada." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · Responda", perguntas: [{ p: "O método da bolha compara:", opcoes: ["Vizinhos", "O primeiro e o último"], certo: 0 }], explicacao: "O método da bolha compara vizinhos." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · Responda", perguntas: [{ p: "O método da bolha compara:", opcoes: ["Vizinhos", "O primeiro e o último"], certo: 0, why: "Sempre dois que estão um ao lado do outro." }], explicacao: "O método da bolha compara vizinhos." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Responda", perguntas: [{ p: "O que faz a recursão parar?", opcoes: ["O caso base", "O passo recursivo"], certo: 0 }], explicacao: "O caso base faz a recursão parar." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Responda", perguntas: [{ p: "O que faz a recursão parar?", opcoes: ["O caso base", "O passo recursivo"], certo: 0, why: "Na matrioska, é a bonequinha que não abre." }], explicacao: "O caso base faz a recursão parar." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Responda", perguntas: [{ p: "Na seleção, a cada rodada escolhemos:", opcoes: ["O menor do que sobrou", "Dois vizinhos"], certo: 0 }], explicacao: "A seleção escolhe o menor do que sobrou." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Responda", perguntas: [{ p: "Na seleção, a cada rodada escolhemos:", opcoes: ["O menor do que sobrou", "Dois vizinhos"], certo: 0, why: "Ele vai para o começo da parte que falta." }], explicacao: "A seleção escolhe o menor do que sobrou." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Responda", perguntas: [{ p: "Qual é um fractal?", opcoes: ["A samambaia", "A bola lisa"], certo: 0 }], explicacao: "Na samambaia, cada parte parece o todo." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Responda", perguntas: [{ p: "Qual é um fractal?", opcoes: ["A samambaia", "A bola lisa"], certo: 0, why: "Cada folhinha parece a folha inteira." }], explicacao: "Na samambaia, cada parte parece o todo." }
     ]
   }
   });
@@ -326,28 +326,28 @@
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   A.rc = { basico: [
-    { tipo: "escolha", de: "m1", titulo: "M1 · Listas", perguntas: [{"p": "CHAMADA = Ana, Bruno, Carla. CHAMADA[2] é:", "opcoes": ["Bruno", "Ana"], "certo": 0}, {"p": "O tamanho de Ana, Bruno, Carla é:", "opcoes": ["2", "3"], "certo": 1}],
+    { tipo: "escolha", de: "m1", titulo: "M1 · Listas", perguntas: [{"p": "CHAMADA = Ana, Bruno, Carla. CHAMADA[2] é:", "opcoes": ["Bruno", "Ana"], "certo": 0, "why": "Conte: 1 Ana, 2 Bruno."}, {"p": "O tamanho de Ana, Bruno, Carla é:", "opcoes": ["2", "3"], "certo": 1, "why": "São 3 nomes."}],
       explicacao: "CHAMADA = Ana, Bruno, Carla. CHAMADA[2] é: → <strong>Bruno</strong> · O tamanho de Ana, Bruno, Carla é: → <strong>3</strong>" },
     pega("m1"),
-    { tipo: "escolha", de: "m2", titulo: "M2 · Inserir e remover", perguntas: [{"p": "Inserir no fim faz o tamanho:", "opcoes": ["Aumentar 1", "Diminuir 1"], "certo": 0}, {"p": "Quando alguém sai, quem estava atrás:", "opcoes": ["Fica no mesmo lugar", "Anda uma posição para a frente"], "certo": 1}],
+    { tipo: "escolha", de: "m2", titulo: "M2 · Inserir e remover", perguntas: [{"p": "Inserir no fim faz o tamanho:", "opcoes": ["Aumentar 1", "Diminuir 1"], "certo": 0, "why": "Entrou um: tem um a mais."}, {"p": "Quando alguém sai, quem estava atrás:", "opcoes": ["Fica no mesmo lugar", "Anda uma posição para a frente"], "certo": 1, "why": "É igual à fila da merenda."}],
       explicacao: "Inserir no fim faz o tamanho: → <strong>Aumentar 1</strong> · Quando alguém sai, quem estava atrás: → <strong>Anda uma posição para a frente</strong>" },
     pega("m2"),
-    { tipo: "escolha", de: "m3", titulo: "M3 · Busca sequencial", perguntas: [{"p": "A busca sequencial olha os itens:", "opcoes": ["Um por um", "Sempre pelo meio"], "certo": 0}, {"p": "O melhor caso é quando o item é:", "opcoes": ["O último", "O primeiro"], "certo": 1}],
+    { tipo: "escolha", de: "m3", titulo: "M3 · Busca sequencial", perguntas: [{"p": "A busca sequencial olha os itens:", "opcoes": ["Um por um", "Sempre pelo meio"], "certo": 0, "why": "Sequencial: um depois do outro."}, {"p": "O melhor caso é quando o item é:", "opcoes": ["O último", "O primeiro"], "certo": 1, "why": "Achou logo na primeira olhada."}],
       explicacao: "A busca sequencial olha os itens: → <strong>Um por um</strong> · O melhor caso é quando o item é: → <strong>O primeiro</strong>" },
     pega("m3"),
-    { tipo: "escolha", de: "m4", titulo: "M4 · Busca binária", perguntas: [{"p": "No jogo de 1 a 100, o primeiro chute esperto é:", "opcoes": ["50", "1"], "certo": 0}, {"p": "A busca binária precisa de lista:", "opcoes": ["Fora de ordem", "Ordenada"], "certo": 1}],
+    { tipo: "escolha", de: "m4", titulo: "M4 · Busca binária", perguntas: [{"p": "No jogo de 1 a 100, o primeiro chute esperto é:", "opcoes": ["50", "1"], "certo": 0, "why": "O 50 fica no meio: metade dos números sai."}, {"p": "A busca binária precisa de lista:", "opcoes": ["Fora de ordem", "Ordenada"], "certo": 1, "why": "Sem ordem, não dá para saber qual metade jogar fora."}],
       explicacao: "No jogo de 1 a 100, o primeiro chute esperto é: → <strong>50</strong> · A busca binária precisa de lista: → <strong>Ordenada</strong>" },
     pega("m4"),
-    { tipo: "escolha", de: "m5", titulo: "M5 · Método da bolha", perguntas: [{"p": "Vizinhos 9 e 4 (crescente):", "opcoes": ["Trocam de lugar", "Ficam como estão"], "certo": 0}, {"p": "No fim da 1ª passada, o maior fica:", "opcoes": ["No começo", "No final"], "certo": 1}],
+    { tipo: "escolha", de: "m5", titulo: "M5 · Método da bolha", perguntas: [{"p": "Vizinhos 9 e 4 (crescente):", "opcoes": ["Trocam de lugar", "Ficam como estão"], "certo": 0, "why": "O maior (9) vai para a direita."}, {"p": "No fim da 1ª passada, o maior fica:", "opcoes": ["No começo", "No final"], "certo": 1, "why": "Ele vai subindo como uma bolha até o fim."}],
       explicacao: "Vizinhos 9 e 4 (crescente): → <strong>Trocam de lugar</strong> · No fim da 1ª passada, o maior fica: → <strong>No final</strong>" },
     pega("m5"),
-    { tipo: "escolha", de: "m6", titulo: "M6 · Recursão", perguntas: [{"p": "Na matrioska, a bonequinha que não abre é o:", "opcoes": ["Caso base", "Passo recursivo"], "certo": 0}, {"p": "Contar a partir de 2 mostra:", "opcoes": ["1, 2, 3", "2, 1, Fogo!"], "certo": 1}],
+    { tipo: "escolha", de: "m6", titulo: "M6 · Recursão", perguntas: [{"p": "Na matrioska, a bonequinha que não abre é o:", "opcoes": ["Caso base", "Passo recursivo"], "certo": 0, "why": "É nela que a brincadeira para."}, {"p": "Contar a partir de 2 mostra:", "opcoes": ["1, 2, 3", "2, 1, Fogo!"], "certo": 1, "why": "Conta para trás e para no Fogo!"}],
       explicacao: "Na matrioska, a bonequinha que não abre é o: → <strong>Caso base</strong> · Contar a partir de 2 mostra: → <strong>2, 1, Fogo!</strong>" },
     pega("m6"),
-    { tipo: "escolha", de: "m7", titulo: "M7 · Ordenação por seleção", perguntas: [{"p": "Lista 6, 3, 8. O menor é:", "opcoes": ["3", "8"], "certo": 0}, {"p": "Na 1ª rodada, o menor vai para:", "opcoes": ["A última posição", "A 1ª posição"], "certo": 1}],
+    { tipo: "escolha", de: "m7", titulo: "M7 · Ordenação por seleção", perguntas: [{"p": "Lista 6, 3, 8. O menor é:", "opcoes": ["3", "8"], "certo": 0, "why": "Compare todos: ninguém é menor que o 3."}, {"p": "Na 1ª rodada, o menor vai para:", "opcoes": ["A última posição", "A 1ª posição"], "certo": 1, "why": "Na ordem crescente, o menor fica na frente."}],
       explicacao: "Lista 6, 3, 8. O menor é: → <strong>3</strong> · Na 1ª rodada, o menor vai para: → <strong>A 1ª posição</strong>" },
     pega("m7"),
-    { tipo: "escolha", de: "m8", titulo: "M8 · Fractais", perguntas: [{"p": "Na samambaia, cada folhinha parece:", "opcoes": ["A samambaia inteira", "Uma bola"], "certo": 0}, {"p": "Na árvore fractal, a cada nível o número de galhos:", "opcoes": ["Fica igual", "Dobra"], "certo": 1}],
+    { tipo: "escolha", de: "m8", titulo: "M8 · Fractais", perguntas: [{"p": "Na samambaia, cada folhinha parece:", "opcoes": ["A samambaia inteira", "Uma bola"], "certo": 0, "why": "Por isso ela é um fractal."}, {"p": "Na árvore fractal, a cada nível o número de galhos:", "opcoes": ["Fica igual", "Dobra"], "certo": 1, "why": "Cada galho abre em 2."}],
       explicacao: "Na samambaia, cada folhinha parece: → <strong>A samambaia inteira</strong> · Na árvore fractal, a cada nível o número de galhos: → <strong>Dobra</strong>" },
     pega("m8")
   ].filter(Boolean) };
@@ -368,7 +368,7 @@
   const VIDA = (...ps) => perg("🛠️ E na vida real?", ...ps);
 
   A.m1.lembra = [perg("🔍 O que você já sabe?",
-    ["Uma <b>variável</b> guarda…", ["Um valor com um nome, que pode mudar", "Só fotos"], "A variável guarda um valor com nome, e ele pode mudar (como os pontos de um jogo)."],
+    ["Uma <b>variável</b> guarda…", ["Um valor com um nome", "Só fotos e vídeos"], "A variável guarda um valor com nome, e ele pode mudar (como os pontos de um jogo)."],
     ["“Repita 3 vezes: ande um passo” é…", ["Repetição", "Lista"], "Fazer o mesmo passo várias vezes é <b>repetição</b>."])];
   A.m1.lembra[0].enunciado = "<p>Veja o que você já sabe. Se não souber, tudo bem: o portal mostra onde está a resposta. 😉</p>";
 
@@ -380,7 +380,7 @@
         { tipo: "pergunta", instr: "Qual documento sai primeiro? (IMPRESSAO[1])", r: "prova" },
         { tipo: "pergunta", instr: "Qual é o tamanho da fila?", r: "3", num: true }],
       explicacao: "A prova está na posição 1 e a fila tem 3 itens (tamanho 3)." },
-    VIDA(["CHAMADA[3] quer dizer…", ["O item da posição 3 da lista CHAMADA", "Que a lista tem 3 itens"], "CHAMADA[3] é o item da <b>posição 3</b>."],
+    VIDA(["CHAMADA[3] quer dizer…", ["O item da posição 3 da lista", "A lista que tem 3 itens"], "CHAMADA[3] é o item da <b>posição 3</b>."],
       ["O <b>tamanho</b> de uma lista é…", ["Quantos itens ela tem", "O nome dela"], "Tamanho = número de itens."])
   ];
   A.m2.aplicar = [
@@ -416,7 +416,7 @@
       valores: [150, 138, 160, 145],
       explicacao: "Trocando vizinhos fora de ordem: 138, 145, 150, 160. É o método da bolha." },
     VIDA(["No método da bolha, você compara…", ["Dois vizinhos", "O primeiro e o último"], "A bolha compara <b>vizinhos</b> e troca se o da esquerda for maior."],
-      ["No fim de uma passada, o maior número…", ["Está no final", "Está no começo"], "A cada passada, o maior sobe para o <b>final</b>."])
+      ["Fila por altura, do menor para o maior. João é <b>mais alto</b> que o vizinho da direita. Os dois…", ["Trocam de lugar", "Ficam como estão"], "O <b>maior</b> vai para a direita."])
   ];
   A.m6.aplicar = [
     { tipo: "blocos", titulo: "🛠️ Na vida real: a matrioska",
@@ -428,7 +428,7 @@
       dicas: ["Clique no ??? (dentro do “faça” do se) e digite a bonequinha não abre."],
       explicacao: "A bonequinha que não abre é o caso base: é ali que a recursão para." },
     VIDA(["A parte que faz a recursão <b>parar</b> é o…", ["Caso base", "Passo recursivo"], "O <b>caso base</b> é o caso pequeno que se resolve direto."],
-      ["Sem caso base, a recursão…", ["Nunca para", "Para na hora"], "Sem caso base, ela <b>nunca para</b>."])
+      ["Abro uma caixa e dentro tem outra caixa, e outra… Quando acaba?", ["Na caixa sem outra dentro", "Na primeira caixa"], "A última caixa é o <b>caso base</b>."])
   ];
   A.m7.aplicar = [
     { tipo: "ordenar", titulo: "🛠️ Na vida real: os livros por seleção",
@@ -451,4 +451,36 @@
     VIDA(["Cada folhinha da samambaia parece uma samambaia inteira. Isso é…", ["Um fractal", "Uma lista"], "Uma parte parecida com o todo é um <b>fractal</b>."],
       ["No Sierpinski, a cada nível o número de triângulos…", ["Multiplica por 3", "Diminui"], "Cada triângulo vira 3: <b>multiplica por 3</b>."])
   ];
+})();
+
+/* ---------- ✨ Melhorias do 1º bimestre (27/12/2026, pedido do professor): sem várias perguntas de marcar seguidas; formatos alternados, um passo por vez. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-8ano-2027-1bim-trilha"]; if (!A) return;
+  const troca = (m, i, nova) => { A[m].basico[i] = nova; };
+
+  troca("m2", 2, { tipo: "sinais", titulo: "Passo 3 · Conte", enunciado: "<p>NOTAS: <strong>8 · 4 · 6 · 3 · 9</strong></p><p>Marque só as notas que são <strong>5 ou mais</strong>.</p>", opcoes: [
+    { t: "8", certo: true }, { t: "4", certo: false, why: "4 é menor que 5." }, { t: "6", certo: true }, { t: "3", certo: false, why: "3 é menor que 5." }, { t: "9", certo: true }],
+    dicas: ["Olhe uma nota de cada vez."], explicacao: "8, 6 e 9 são 5 ou mais. O contador chega a 3." });
+  troca("m4", 1, { tipo: "classificar", titulo: "Passo 2 · A regra de ouro", enunciado: "<p>A busca binária só funciona com a lista em ordem. Dá para usar?</p>", categorias: [{ id: "S", rot: "Dá", ic: "👍", desc: "está em ordem" }, { id: "N", rot: "Não dá", ic: "👎", desc: "fora de ordem" }],
+    itens: [{ t: "1, 4, 8, 15", ic: "🔢", c: "S" }, { t: "9, 2, 7, 1", ic: "🔢", c: "N" }, { t: "Ana, Bia, Caio", ic: "🔤", c: "S" }, { t: "Zeca, Ana, Léo", ic: "🔤", c: "N" }],
+    explicacao: "Lista em ordem (de números ou de nomes): dá. Fora de ordem: não dá." });
+  troca("m4", 2, { tipo: "ordenar", titulo: "Passo 3 · Quantos sobram?", enunciado: "<p>Jogo de 1 a 100, sempre chutando no meio. Quantos números sobram? Do maior para o menor. Use as setas <strong>▲</strong> e <strong>▼</strong>.</p>", itens: ["100 números", "50 números", "25 números", "12 números"],
+    explicacao: "O primeiro chute esperto é o 50: metade sai. Depois metade de novo, e de novo." });
+  troca("m5", 1, { tipo: "mensagens", titulo: "Passo 2 · Troca ou mantém?", app: "🫧 Ordem crescente", enunciado: "<p>O <strong>maior</strong> vai para a direita. Troca ou mantém?</p>", botoes: [{ id: "T", rot: "🔁 Troca" }, { id: "M", rot: "✋ Mantém" }], itens: [
+    { de: "", t: "7 e 2", c: "T", why: "7 é maior: vai para a direita." }, { de: "", t: "1 e 5", c: "M", why: "O maior já está à direita." }, { de: "", t: "9 e 3", c: "T", why: "9 é maior: vai para a direita." }],
+    explicacao: "Se o da esquerda é maior, troca. Se não é, mantém." });
+  troca("m6", 2, { tipo: "ordenar", titulo: "Passo 3 · Contagem regressiva", enunciado: "<p>Contar a partir de <strong>3</strong>. Coloque em ordem. Use as setas <strong>▲</strong> e <strong>▼</strong>.</p>", itens: ["3", "2", "1", "🚀 Fogo!"],
+    explicacao: "3, 2, 1, Fogo! O Fogo! é o caso base: ali para." });
+  troca("m7", 1, { tipo: "ordenar", titulo: "Passo 2 · Uma rodada da seleção", enunciado: "<p>Use as setas <strong>▲</strong> e <strong>▼</strong>.</p>", itens: ["👀 Olhar todos os números", "🎯 Achar o menor", "🔁 Trocar com o primeiro"],
+    explicacao: "Olhar todos, achar o menor e trocar com o primeiro: ele fica na 1ª posição." });
+  troca("m7", 3, { tipo: "sinais", titulo: "Passo 4 · No dia a dia", enunciado: "<p>Na seleção, escolho o melhor, depois o melhor do que sobrou. Marque o que <strong>parece</strong> com isso.</p>", opcoes: [
+    { t: "Escolher os times: um de cada vez", certo: true }, { t: "Pegar sempre a menor carta do monte", certo: true }, { t: "Abrir o dicionário no meio", certo: false, why: "Isso parece a busca binária." }],
+    dicas: ["Procure onde se escolhe um do que sobrou."], explicacao: "Escolher um, depois outro do que sobrou: é a ideia da seleção." });
+  troca("m8", 1, { tipo: "ligar", titulo: "Passo 2 · O triângulo de Sierpinski", enunciado: "<p>Ligue o nível ao número de triângulos pintados.</p>", pares: [{ a: "Nível 1", b: "3" }, { a: "Nível 2", b: "9" }, { a: "Nível 3", b: "27" }],
+    explicacao: "Vai multiplicando por 3: 3, 9, 27." });
+  troca("m8", 3, { tipo: "ordenar", titulo: "Passo 4 · Os galhos novos", enunciado: "<p>A árvore fractal dobra a cada nível. Coloque em ordem, do nível 1 ao 4. Use as setas <strong>▲</strong> e <strong>▼</strong>.</p>", itens: ["2 galhos", "4 galhos", "8 galhos", "16 galhos"],
+    explicacao: "Vai dobrando: 2, 4, 8, 16. No nível 3 são 8." });
+
+  /* a resposta é aplicação de uma regra que está escrita (ferramentas/verificar_autonomia.js) */
+  Object.assign(A.m7.basico[3], { autonomia: { ok: ["Pegar sempre a menor carta do monte"], onde: "💡 Para começar (achar o menor do que sobrou)" } });
 })();

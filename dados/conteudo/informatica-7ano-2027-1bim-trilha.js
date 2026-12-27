@@ -208,6 +208,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
    ],
    "termos": [
     {
+     "termo": "Algoritmo",
+     "rotulo": "<strong>Algoritmo</strong>",
+     "def": "lista de passos em ordem para resolver um problema, como uma receita."
+    },
+    {
      "termo": "Programa",
      "rotulo": "<strong>Programa</strong>",
      "def": "passos escritos numa linguagem que o computador entende. Todo aplicativo e todo jogo é um programa."
@@ -588,6 +593,11 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim-trilha", {
      "termo": "Testar",
      "rotulo": "<strong>Testar</strong>",
      "def": "rodar o programa para ver se ele faz o que devia."
+    },
+    {
+     "termo": "Condição",
+     "rotulo": "<strong>Condição</strong>",
+     "def": "a pergunta que o <strong>se</strong> faz para escolher o caminho. Exemplo: nota é 5 ou mais?"
     },
     {
      "termo": "Resultado esperado",

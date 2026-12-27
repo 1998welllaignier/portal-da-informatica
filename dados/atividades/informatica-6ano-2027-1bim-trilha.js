@@ -43,8 +43,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 2 · Qual tecla?",
         perguntas: [
-          { p: "⟵ Qual tecla apaga a letra antes do cursor?", opcoes: ["Backspace", "Enter", "Shift"], certo: 0 },
-          { p: "⇧ Segurando qual tecla a letra sai maiúscula?", opcoes: ["Enter", "Shift", "Barra de espaço"], certo: 1 }],
+          { p: "⟵ Qual tecla apaga a letra antes do cursor?", opcoes: ["Backspace", "Enter", "Shift"], certo: 0, why: "O Backspace apaga para trás." },
+          { p: "⇧ Segurando qual tecla a letra sai maiúscula?", opcoes: ["Enter", "Shift", "Barra de espaço"], certo: 1, why: "Segure Shift e aperte a letra." }],
         explicacao: "<strong>Backspace</strong> apaga a letra antes do cursor. Segurando <strong>Shift</strong>, a letra sai maiúscula." },
 
       { tipo: "ligar", titulo: "Passo 3 · Os botões da janela",
@@ -57,7 +57,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 4 · A janela sumiu!",
         perguntas: [
-          { p: "🔲 Você clicou em ➖ e a janela sumiu. Como ela volta?", opcoes: ["Clico no ícone dela na barra de tarefas", "Desligo o computador", "Aperto Backspace"], certo: 0 }],
+          { p: "🔲 Você clicou em ➖ e a janela sumiu. Como ela volta?", opcoes: ["Clico no ícone dela na barra", "Aperto o botão de desligar", "Aperto Backspace"], certo: 0, why: "A janela não fechou: ficou guardada na barra de tarefas." }],
         explicacao: "A janela minimizada <strong>não sumiu</strong>: está na <strong>barra de tarefas</strong>. Um clique no ícone dela e ela volta." }
     ],
     vf: [{ v: true }, { v: false, why: "O ❌ <strong>fecha</strong> o programa. Quem esconde na barra de tarefas é o ➖ (minimizar)." }, { v: true }]
@@ -90,8 +90,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 2 · Quem faz o quê?",
         perguntas: [
-          { p: "🧠 Qual peça faz as contas?", opcoes: ["O processador (CPU)", "A caixa de som", "O mouse"], certo: 0 },
-          { p: "💾 Qual peça guarda os arquivos para depois?", opcoes: ["O pen drive", "O microfone", "O monitor"], certo: 0 }],
+          { p: "🧠 Qual peça faz as contas?", opcoes: ["O processador (CPU)", "A caixa de som", "O mouse"], certo: 0, why: "O processador é o “cérebro” do computador." },
+          { p: "💾 Qual peça guarda os arquivos para depois?", opcoes: ["O pen drive", "O microfone", "O monitor"], certo: 0, why: "O pen drive guarda mesmo sem energia." }],
         explicacao: "O <strong>processador (CPU)</strong> faz as contas. O <strong>pen drive</strong> é armazenamento: guarda para depois." },
 
       { tipo: "ordenar", titulo: "Passo 3 · Arrume as etapas",
@@ -101,8 +101,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 4 · No caixa do mercado",
         perguntas: [
-          { p: "🛒 O leitor do código de barras é:", opcoes: ["Entrada", "Saída"], certo: 0 },
-          { p: "📱 A tela de toque do celular é:", opcoes: ["Só entrada", "Entrada e saída"], certo: 1 }],
+          { p: "🛒 O leitor do código de barras é:", opcoes: ["Entrada", "Saída"], certo: 0, why: "O código entra no computador por ele." },
+          { p: "📱 A tela de toque do celular é:", opcoes: ["Só entrada", "Entrada e saída"], certo: 1, why: "Ela mostra a imagem (saída) e sente o dedo (entrada)." }],
         explicacao: "O leitor <strong>manda</strong> o código para o computador: entrada. A tela de toque recebe o dedo e mostra a imagem: <strong>entrada e saída</strong>." }
     ],
     vf: [{ v: false, why: "O microfone <strong>manda</strong> a sua voz para o computador: é de entrada." }, { v: true }, { v: true }]
@@ -136,8 +136,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 2 · Quem manda em tudo?",
         perguntas: [
-          { p: "⚙️ Qual é um sistema operacional?", opcoes: ["Windows", "Calculadora", "Teclado"], certo: 0 },
-          { p: "📱 O Android é:", opcoes: ["Um sistema operacional de celular", "Uma peça do celular", "Um jogo"], certo: 0 }],
+          { p: "⚙️ Qual é um sistema operacional?", opcoes: ["Windows", "Calculadora", "Teclado"], certo: 0, why: "O Windows comanda o computador inteiro." },
+          { p: "📱 O Android é:", opcoes: ["Um sistema operacional", "Uma peça do celular", "Um jogo de celular"], certo: 0, why: "É ele que comanda o celular." }],
         explicacao: "<strong>Windows</strong> (computador) e <strong>Android</strong> (celular) são sistemas operacionais: comandam tudo." },
 
       { tipo: "ligar", titulo: "Passo 3 · Cada aplicativo e a sua tarefa",
@@ -149,7 +149,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 4 · Este portal",
         perguntas: [
-          { p: "🌐 Este portal abre dentro de qual aplicativo?", opcoes: ["No navegador", "Na calculadora", "No mouse"], certo: 0 }],
+          { p: "🌐 Este portal abre dentro de qual aplicativo?", opcoes: ["No navegador", "Na calculadora", "No mouse"], certo: 0, why: "O navegador é o programa que abre os sites." }],
         explicacao: "O <strong>navegador</strong> é o aplicativo que abre os sites, como este portal." }
     ],
     vf: [{ v: true }, { v: false, why: "O navegador é um programa: é <strong>software</strong>." }, { v: true }]
@@ -195,8 +195,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 3 · Onde está o arquivo?",
         perguntas: [
-          { p: "🗺️ Documentos › Escola › Informática › trabalho.docx. Em que pasta está o trabalho?", opcoes: ["Informática", "Fotos", "Músicas"], certo: 0 },
-          { p: "⌨️ Qual atalho salva o trabalho?", opcoes: ["Ctrl + S", "Ctrl + Z", "Enter"], certo: 0 }],
+          { p: "🗺️ Documentos › Escola › Informática › trabalho.docx. Em que pasta está o trabalho?", opcoes: ["Informática", "Fotos", "Músicas"], certo: 0, why: "É a última pasta antes do nome do arquivo." },
+          { p: "⌨️ Qual atalho salva o trabalho?", opcoes: ["Ctrl + S", "Shift", "Enter"], certo: 0, why: "S de salvar." }],
         explicacao: "O <strong>caminho</strong> mostra que o trabalho está em <strong>Informática</strong> (a última pasta antes do nome). <strong>Ctrl + S</strong> salva." },
 
       { tipo: "tabela", titulo: "Passo 4 · Digite aqui no portal", robo: {"digitar": "foto.jpg", "intro": "Olha como eu digito o nome de <b>outro</b> arquivo. O ponto separa o nome da extensão.", "paineis": [], "passos": []},
@@ -211,7 +211,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
   m5: {
     /* 🌀 modelo em espiral na Trilha (20/11/2026): gancho, "Onde eu uso" prático com 2 situações (copiados da apostila da turma) */
     gancho: {"html": "<p>📝 Na ficha de cadastro do clube de futebol, a Yara escreveu o <b>telefone</b> na caixinha de “idade” e a <b>idade</b> na caixinha de “telefone”.</p><p>🤔 Por que o computador <b>reclamou</b>? Telefone não é número?</p>"},
-    aplicar: [{"tipo": "sim_pc", "titulo": "🛠️ Na vida real: a ficha do clube de futebol", "enunciado": "<p>Lembra da ficha da Yara? Agora é você que vai preencher o cadastro do clube, colocando <b>cada dado no tipo certo</b> (pode inventar os dados, não use os seus de verdade).</p>", "abertas": ["web"], "inicioWeb": "clubedabola.app/cadastro", "web": {"clubedabola.app/cadastro": {"titulo": "Clube da Bola: cadastro", "html": "<p>⚽ <b>Cadastro do Clube da Bola</b></p><label class='campo'>Nome do jogador (texto)<input data-campo='nome' data-k='pg:nome' placeholder='Ex.: Leo Souza'></label><label class='campo'>Idade (número)<input data-campo='idade' data-k='pg:idade' placeholder='Ex.: 11'></label><label class='campo'>Telefone (texto feito de algarismos)<input data-campo='telefone' data-k='pg:telefone' placeholder='Ex.: (94) 99999-0000'></label><label><input type='checkbox' data-ev='regras' data-k='pg:regras'> Li e aceito as regras do clube (sim ou não)</label><button data-ev='enviar' data-k='pg:enviar' class='pri'>Enviar cadastro</button>"}}, "passos": [{"faca": "Em <b>Nome</b>, digite um nome inventado (é um dado do tipo <b>texto</b>).", "ok": {"estado": "campo", "nome": "nome", "regex": "[a-zà-ú]{2,}"}, "onde": "pg:nome", "demo": [["digitar", "pg:nome", "Leo Souza"]]}, {"faca": "Em <b>Idade</b>, digite só o <b>número</b> (ex.: 11). Idade é número: dá para fazer conta com ela.", "ok": {"estado": "campo", "nome": "idade", "regex": "^\\d{1,2}$"}, "onde": "pg:idade", "demo": [["digitar", "pg:idade", "11"]], "dica": "Só algarismos, sem letras: 11."}, {"faca": "Em <b>Telefone</b>, digite um telefone inventado. Telefone é <b>texto</b> feito de algarismos: ninguém faz conta com ele!", "ok": {"estado": "campo", "nome": "telefone", "regex": "^[\\d() -]{8,}$"}, "onde": "pg:telefone", "demo": [["digitar", "pg:telefone", "(94) 99999-0000"]], "dica": "Use algarismos, parênteses e traço: (94) 99999-0000."}, {"faca": "Marque a caixinha <b>Li e aceito as regras</b>. Ela só pode ser <b>sim ou não</b>: é um dado <b>lógico</b>.", "ok": {"estado": "marcado", "nome": "regras"}, "onde": "pg:regras"}, {"faca": "Clique em <b>Enviar cadastro</b>.", "ok": "pagina:enviar", "onde": "pg:enviar"}], "fimMsg": "Cadastro feito com cada dado no tipo certo: nome é texto, idade é número, telefone é texto de algarismos e o aceite é lógico (sim ou não)!", "explicacao": "Cada campo de um cadastro espera um tipo de dado: texto, número, data ou lógico (sim/não). Dado no lugar errado faz o computador reclamar."}, {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "No cadastro da loja, o campo “Aceita receber ofertas?” só pode ser sim ou não. Que tipo de dado é?", "opcoes": ["Lógico (verdadeiro ou falso)", "Texto", "Data"], "certo": 0, "why": "Sim ou não é o tipo <b>lógico</b> (verdadeiro ou falso)."}, {"p": "O CEP <b>68505-000</b> é feito de algarismos. Que tipo de dado ele é?", "opcoes": ["Texto", "Número", "Lógico"], "certo": 0, "why": "Ninguém faz contas com CEP: ele é um nome feito de algarismos, então é <b>texto</b>."}]}],
+    aplicar: [{"tipo": "sim_pc", "titulo": "🛠️ Na vida real: a ficha do clube de futebol", "enunciado": "<p>Lembra da ficha da Yara? Agora é você que vai preencher o cadastro do clube, colocando <b>cada dado no tipo certo</b> (pode inventar os dados, não use os seus de verdade).</p>", "abertas": ["web"], "inicioWeb": "clubedabola.app/cadastro", "web": {"clubedabola.app/cadastro": {"titulo": "Clube da Bola: cadastro", "html": "<p>⚽ <b>Cadastro do Clube da Bola</b></p><label class='campo'>Nome do jogador (texto)<input data-campo='nome' data-k='pg:nome' placeholder='Ex.: Leo Souza'></label><label class='campo'>Idade (número)<input data-campo='idade' data-k='pg:idade' placeholder='Ex.: 11'></label><label class='campo'>Telefone (texto feito de algarismos)<input data-campo='telefone' data-k='pg:telefone' placeholder='Ex.: (94) 99999-0000'></label><label><input type='checkbox' data-ev='regras' data-k='pg:regras'> Li e aceito as regras do clube (sim ou não)</label><button data-ev='enviar' data-k='pg:enviar' class='pri'>Enviar cadastro</button>"}}, "passos": [{"faca": "Em <b>Nome</b>, digite um nome inventado (é um dado do tipo <b>texto</b>).", "ok": {"estado": "campo", "nome": "nome", "regex": "[a-zà-ú]{2,}"}, "onde": "pg:nome", "demo": [["digitar", "pg:nome", "Leo Souza"]]}, {"faca": "Em <b>Idade</b>, digite só o <b>número</b> (ex.: 11). Idade é número: dá para fazer conta com ela.", "ok": {"estado": "campo", "nome": "idade", "regex": "^\\d{1,2}$"}, "onde": "pg:idade", "demo": [["digitar", "pg:idade", "11"]], "dica": "Só algarismos, sem letras: 11."}, {"faca": "Em <b>Telefone</b>, digite um telefone inventado. Telefone é <b>texto</b> feito de algarismos: ninguém faz conta com ele!", "ok": {"estado": "campo", "nome": "telefone", "regex": "^[\\d() -]{8,}$"}, "onde": "pg:telefone", "demo": [["digitar", "pg:telefone", "(94) 99999-0000"]], "dica": "Use algarismos, parênteses e traço: (94) 99999-0000."}, {"faca": "Marque a caixinha <b>Li e aceito as regras</b>. Ela só pode ser <b>sim ou não</b>: é um dado <b>lógico</b>.", "ok": {"estado": "marcado", "nome": "regras"}, "onde": "pg:regras"}, {"faca": "Clique em <b>Enviar cadastro</b>.", "ok": "pagina:enviar", "onde": "pg:enviar"}], "fimMsg": "Cadastro feito com cada dado no tipo certo: nome é texto, idade é número, telefone é texto de algarismos e o aceite é lógico (sim ou não)!", "explicacao": "Cada campo de um cadastro espera um tipo de dado: texto, número, data ou lógico (sim/não). Dado no lugar errado faz o computador reclamar."}, {"tipo": "escolha", "titulo": "🛠️ E na vida real, o que você faria?", "enunciado": "<p>Use o que você aprendeu hoje para resolver cada situação.</p>", "perguntas": [{"p": "No cadastro da loja, o campo “Aceita receber ofertas?” só pode ser sim ou não. Que tipo de dado é?", "opcoes": ["Lógico", "Texto", "Data"], "certo": 0, "why": "Sim ou não é o tipo <b>lógico</b> (verdadeiro ou falso)."}, {"p": "O CEP <b>68505-000</b> é feito de algarismos. Que tipo de dado ele é?", "opcoes": ["Texto", "Número", "Lógico"], "certo": 0, "why": "Ninguém faz contas com CEP: ele é um nome feito de algarismos, então é <b>texto</b>."}]}],
     pratica: [
       { tipo: "classificar", modo: "tabela", titulo: "O cadastro da loja", colunaItem: "Dado", colunaResp: "Tipo",
         enunciado: "<p>Escolha o tipo de cada dado do cadastro.</p>",
@@ -233,8 +233,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 2 · Sim ou não",
         perguntas: [
-          { p: "✅ Um dado que só pode ser verdadeiro ou falso é:", opcoes: ["Lógico", "Vídeo", "Data"], certo: 0 },
-          { p: "📞 O número do telefone é:", opcoes: ["Texto", "Número para contas"], certo: 0 }],
+          { p: "✅ Um dado que só pode ser verdadeiro ou falso é:", opcoes: ["Lógico", "Vídeo", "Data"], certo: 0, why: "Só duas respostas possíveis: é lógico." },
+          { p: "📞 O número do telefone é:", opcoes: ["Texto", "Número para contas"], certo: 0, why: "Ninguém soma telefones: é guardado como texto." }],
         explicacao: "Dado <strong>lógico</strong> é sim ou não. O telefone é <strong>texto</strong>: ninguém soma telefones." },
 
       { tipo: "ligar", titulo: "Passo 3 · Lista ou tabela?",
@@ -245,8 +245,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 4 · No dia a dia",
         perguntas: [
-          { p: "🎵 A playlist de músicas é:", opcoes: ["Uma lista", "Uma tabela"], certo: 0 },
-          { p: "🏆 A tabela do campeonato tem:", opcoes: ["Linhas e colunas", "Só uma palavra"], certo: 0 }],
+          { p: "🎵 A playlist de músicas é:", opcoes: ["Uma lista", "Uma tabela"], certo: 0, why: "Uma música embaixo da outra: é uma lista." },
+          { p: "🏆 A tabela do campeonato tem:", opcoes: ["Linhas e colunas", "Só uma palavra"], certo: 0, why: "Cada linha é um time; cada coluna é uma informação." }],
         explicacao: "A playlist é uma <strong>lista</strong>. A tabela do campeonato tem <strong>linhas</strong> (os times) e <strong>colunas</strong> (pontos, gols)." }
     ],
     vf: [{ v: true }, { v: false, why: "Ninguém soma telefones: o telefone é <strong>texto</strong>." }, { v: true }]
@@ -287,12 +287,12 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 3 · Perigo!",
         perguntas: [
-          { p: "⚠️ Um desconhecido pede a sua foto e diz para guardar segredo. O que eu faço?", opcoes: ["Paro a conversa e conto a um adulto de confiança", "Mando a foto", "Guardo segredo"], certo: 0 }],
+          { p: "⚠️ Um desconhecido pede a sua foto e diz para guardar segredo. O que eu faço?", opcoes: ["Paro a conversa e conto a um adulto", "Mando a foto, só desta vez", "Guardo o segredo dele"], certo: 0, why: "Quem pede segredo sabe que está errado. O adulto ajuda." }],
         explicacao: "Desconhecido pedindo foto ou segredo é <strong>perigo</strong>: pare e conte a um adulto de confiança." },
 
       { tipo: "escolha", titulo: "Passo 4 · Quem é adulto de confiança?",
         perguntas: [
-          { p: "🙋 Qual destes é um adulto de confiança?", opcoes: ["O professor", "Um desconhecido do jogo on-line", "Um perfil sem foto"], certo: 0 }],
+          { p: "🙋 Qual destes é um adulto de confiança?", opcoes: ["O professor", "Um desconhecido do jogo on-line", "Um perfil sem foto"], certo: 0, why: "Você conhece o professor de verdade." }],
         explicacao: "Pai, mãe, responsável e <strong>professor</strong> são adultos de confiança: cuidam de você." }
     ],
     vf: [{ v: true }, { v: false, why: "A senha é como a chave de casa: é <strong>só sua</strong>." }, { v: true }]
@@ -321,12 +321,12 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
     basico: [
       { tipo: "escolha", titulo: "Passo 1 · O risquinho",
         perguntas: [
-          { p: "🔎 Quais teclas têm o risquinho?", opcoes: ["F e J", "A e L", "Enter e Shift"], certo: 0 },
-          { p: "👍 Onde ficam os polegares?", opcoes: ["Na barra de espaço", "No Enter"], certo: 0 }],
+          { p: "🔎 Quais teclas têm o risquinho?", opcoes: ["F e J", "A e L", "Enter e Shift"], certo: 0, why: "Com o risquinho, o dedo acha a tecla sem olhar." },
+          { p: "👍 Onde ficam os polegares?", opcoes: ["Na barra de espaço", "No Enter"], certo: 0, why: "Os dois polegares cuidam do espaço entre as palavras." }],
         explicacao: "<strong>F</strong> e <strong>J</strong> têm o risquinho. Os polegares ficam na <strong>barra de espaço</strong>." },
 
       { tipo: "ordenar", titulo: "Passo 2 · Como escrever “é”",
-        itens: ["1º Aperto a tecla do acento ( ´ )", "2º Aperto a letra e"],
+        itens: ["Aperto a tecla do acento ( ´ )", "Aperto a letra e"],
         enunciado: "<p>Use as setas <strong>▲</strong> e <strong>▼</strong>. O acento vem antes ou depois?</p>",
         explicacao: "No teclado brasileiro, o <strong>acento vem antes</strong> da letra." },
 
@@ -381,17 +381,17 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
 
       { tipo: "escolha", titulo: "Passo 2 · Ops!",
         perguntas: [
-          { p: "😱 Apaguei uma frase sem querer. Qual atalho volta?", opcoes: ["Ctrl + Z", "Ctrl + C", "Ctrl + S"], certo: 0 }],
+          { p: "😱 Apaguei uma frase sem querer. Qual atalho volta?", opcoes: ["Ctrl + Z", "Ctrl + C", "Ctrl + S"], certo: 0, why: "Ctrl + Z desfaz a última coisa que você fez." }],
         explicacao: "<strong>Ctrl + Z</strong> desfaz o último passo." },
 
       { tipo: "escolha", titulo: "Passo 3 · Copiar ou recortar?",
         perguntas: [
-          { p: "📄 Qual deixa o original no lugar?", opcoes: ["Copiar", "Recortar"], certo: 0 }],
+          { p: "📄 Qual deixa o original no lugar?", opcoes: ["Copiar", "Recortar"], certo: 0, why: "Copiar faz outro igual. Recortar tira do lugar." }],
         explicacao: "<strong>Copiar</strong> deixa o original. <strong>Recortar</strong> (Ctrl + X) tira do lugar." },
 
       { tipo: "escolha", titulo: "Passo 4 · Código do PIX",
         perguntas: [
-          { p: "💸 Para não errar o código do PIX, o melhor é:", opcoes: ["Copiar e colar", "Digitar tudo de cabeça"], certo: 0 }],
+          { p: "💸 Para não errar o código do PIX, o melhor é:", opcoes: ["Copiar e colar", "Digitar tudo de cabeça"], certo: 0, why: "O código é enorme: copiando, não sobra nem falta nada." }],
         explicacao: "Copiar e colar evita erro de digitação." }
     ],
     vf: [{ v: true }, { v: true }, { v: false, why: "Recortar <strong>tira</strong> do lugar. Quem deixa o original é copiar." }]
@@ -401,21 +401,21 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" },
-      { tipo: "escolha", de: "m1", titulo: "M1 · Responda", perguntas: [{ p: "Para abrir uma pasta, eu dou:", opcoes: ["Duplo clique", "Clique direito"], certo: 0 }], explicacao: "Para abrir uma pasta, eu dou: duplo clique." },
+      { tipo: "escolha", de: "m1", titulo: "M1 · Responda", perguntas: [{ p: "Para abrir uma pasta, eu dou:", opcoes: ["Duplo clique", "Clique direito"], certo: 0, why: "Dois cliques rápidos abrem a pasta." }], explicacao: "Para abrir uma pasta, eu dou: duplo clique." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Responda", perguntas: [{ p: "O teclado é de:", opcoes: ["Entrada", "Saída"], certo: 0 }], explicacao: "O teclado manda informação: é de entrada." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Responda", perguntas: [{ p: "O teclado é de:", opcoes: ["Entrada", "Saída"], certo: 0, why: "As letras entram no computador por ele." }], explicacao: "O teclado manda informação: é de entrada." },
       { tipo: "relembre", de: "m3" },
-      { tipo: "escolha", de: "m3", titulo: "M3 · Responda", perguntas: [{ p: "O mouse é:", opcoes: ["Hardware", "Software"], certo: 0 }], explicacao: "O mouse é uma peça: hardware." },
+      { tipo: "escolha", de: "m3", titulo: "M3 · Responda", perguntas: [{ p: "O mouse é:", opcoes: ["Hardware", "Software"], certo: 0, why: "Dá para pegar com a mão: é hardware." }], explicacao: "O mouse é uma peça: hardware." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Responda", perguntas: [{ p: "A extensão .jpg é de:", opcoes: ["Foto", "Música"], certo: 0 }], explicacao: "A extensão .jpg é de foto." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Responda", perguntas: [{ p: "A extensão .jpg é de:", opcoes: ["Foto", "Música"], certo: 0, why: ".jpg é foto. Música é .mp3." }], explicacao: "A extensão .jpg é de foto." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · Responda", perguntas: [{ p: "A idade é um dado do tipo:", opcoes: ["Número", "Imagem"], certo: 0 }], explicacao: "A idade serve para contas: é número." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · Responda", perguntas: [{ p: "A idade é um dado do tipo:", opcoes: ["Número", "Imagem"], certo: 0, why: "Com a idade dá para fazer contas." }], explicacao: "A idade serve para contas: é número." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Responda", perguntas: [{ p: "A senha eu passo para:", opcoes: ["Ninguém", "O melhor amigo"], certo: 0 }], explicacao: "A senha é só sua: não passo para ninguém." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Responda", perguntas: [{ p: "A senha eu passo para:", opcoes: ["Ninguém", "O melhor amigo"], certo: 0, why: "A senha é só sua, nem o melhor amigo precisa dela." }], explicacao: "A senha é só sua: não passo para ninguém." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Responda", perguntas: [{ p: "Para a letra maiúscula, seguro:", opcoes: ["Shift", "Enter"], certo: 0 }], explicacao: "Shift + letra faz maiúscula." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Responda", perguntas: [{ p: "Para a letra maiúscula, seguro:", opcoes: ["Shift", "Enter"], certo: 0, why: "Segure Shift e aperte a letra." }], explicacao: "Shift + letra faz maiúscula." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Responda", perguntas: [{ p: "Ctrl + Z serve para:", opcoes: ["Desfazer", "Copiar"], certo: 0 }], explicacao: "Ctrl + Z desfaz o último passo." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Responda", perguntas: [{ p: "Ctrl + Z serve para:", opcoes: ["Desfazer", "Copiar"], certo: 0, why: "Ele volta a última coisa que você fez." }], explicacao: "Ctrl + Z desfaz o último passo." }
     ]
   }
 });
@@ -430,29 +430,42 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim-trilha", {
   const pega = mid => { const x = ((A[mid] || {}).basico || []).find(a => OK.includes(a.tipo));
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   A.rc = { basico: [
-    { tipo: "escolha", de: "m1", titulo: "M1 · Mouse, teclado e janelas", perguntas: [{"p": "Para abrir uma pasta, eu dou:", "opcoes": ["Duplo clique", "Clique direito"], "certo": 0}, {"p": "Qual botão fecha a janela?", "opcoes": ["➖ Minimizar", "❌ Fechar"], "certo": 1}],
+    { tipo: "escolha", de: "m1", titulo: "M1 · Mouse, teclado e janelas", perguntas: [{"p": "Para abrir uma pasta, eu dou:", "opcoes": ["Duplo clique", "Clique direito"], "certo": 0, "why": "Dois cliques rápidos abrem a pasta."}, {"p": "Qual botão fecha a janela?", "opcoes": ["➖ Minimizar", "❌ Fechar"], "certo": 1, "why": "O ➖ só esconde; o ❌ fecha."}],
       explicacao: "Para abrir uma pasta, eu dou: → <strong>Duplo clique</strong> · Qual botão fecha a janela? → <strong>❌ Fechar</strong>" },
     pega("m1"),
-    { tipo: "escolha", de: "m2", titulo: "M2 · Entrada e saída", perguntas: [{"p": "O mouse é de:", "opcoes": ["Entrada", "Saída"], "certo": 0}, {"p": "O monitor é de:", "opcoes": ["Entrada", "Saída"], "certo": 1}],
+    { tipo: "escolha", de: "m2", titulo: "M2 · Entrada e saída", perguntas: [{"p": "O mouse é de:", "opcoes": ["Entrada", "Saída"], "certo": 0, "why": "O movimento da sua mão entra no computador por ele."}, {"p": "O monitor é de:", "opcoes": ["Entrada", "Saída"], "certo": 1, "why": "A imagem sai do computador por ele."}],
       explicacao: "O mouse é de: → <strong>Entrada</strong> · O monitor é de: → <strong>Saída</strong>" },
     pega("m2"),
-    { tipo: "escolha", de: "m3", titulo: "M3 · Hardware e software", perguntas: [{"p": "O teclado é:", "opcoes": ["Hardware", "Software"], "certo": 0}, {"p": "A calculadora do celular é:", "opcoes": ["Hardware", "Software"], "certo": 1}],
+    { tipo: "escolha", de: "m3", titulo: "M3 · Hardware e software", perguntas: [{"p": "O teclado é:", "opcoes": ["Hardware", "Software"], "certo": 0, "why": "Dá para tocar nele: é uma peça."}, {"p": "A calculadora do celular é:", "opcoes": ["Hardware", "Software"], "certo": 1, "why": "É um programa: não dá para pegar com a mão."}],
       explicacao: "O teclado é: → <strong>Hardware</strong> · A calculadora do celular é: → <strong>Software</strong>" },
     pega("m3"),
-    { tipo: "escolha", de: "m4", titulo: "M4 · Pastas e arquivos", perguntas: [{"p": "A extensão .mp3 é de:", "opcoes": ["Música", "Foto"], "certo": 0}, {"p": "Qual atalho salva?", "opcoes": ["Ctrl + Z", "Ctrl + S"], "certo": 1}],
+    { tipo: "escolha", de: "m4", titulo: "M4 · Pastas e arquivos", perguntas: [{"p": "A extensão .mp3 é de:", "opcoes": ["Música", "Foto"], "certo": 0, "why": ".mp3 é música. Foto é .jpg."}, {"p": "Qual atalho salva?", "opcoes": ["Ctrl + Z", "Ctrl + S"], "certo": 1, "why": "S de salvar. O Ctrl + Z desfaz."}],
       explicacao: "A extensão .mp3 é de: → <strong>Música</strong> · Qual atalho salva? → <strong>Ctrl + S</strong>" },
     pega("m4"),
-    { tipo: "escolha", de: "m5", titulo: "M5 · Tipos de dados", perguntas: [{"p": "O nome “Maria” é:", "opcoes": ["Texto", "Número"], "certo": 0}, {"p": "A lista de compras é:", "opcoes": ["Um vídeo", "Uma lista"], "certo": 1}],
+    { tipo: "escolha", de: "m5", titulo: "M5 · Tipos de dados", perguntas: [{"p": "O nome “Maria” é:", "opcoes": ["Texto", "Número"], "certo": 0, "why": "Nome é feito de letras: é texto."}, {"p": "A lista de compras é:", "opcoes": ["Um vídeo", "Uma lista"], "certo": 1, "why": "Um item embaixo do outro."}],
       explicacao: "O nome “Maria” é: → <strong>Texto</strong> · A lista de compras é: → <strong>Uma lista</strong>" },
     pega("m5"),
-    { tipo: "escolha", de: "m6", titulo: "M6 · Boa convivência na rede", perguntas: [{"p": "Escrever TUDO EM MAIÚSCULAS parece:", "opcoes": ["Grito", "Elogio"], "certo": 0}, {"p": "A senha eu passo para:", "opcoes": ["O melhor amigo", "Ninguém"], "certo": 1}],
+    { tipo: "escolha", de: "m6", titulo: "M6 · Boa convivência na rede", perguntas: [{"p": "Escrever TUDO EM MAIÚSCULAS parece:", "opcoes": ["Grito", "Elogio"], "certo": 0, "why": "Na internet, letra grande é como gritar."}, {"p": "A senha eu passo para:", "opcoes": ["O melhor amigo", "Ninguém"], "certo": 1, "why": "A senha é só sua, nem o melhor amigo precisa dela."}],
       explicacao: "Escrever TUDO EM MAIÚSCULAS parece: → <strong>Grito</strong> · A senha eu passo para: → <strong>Ninguém</strong>" },
     pega("m6"),
-    { tipo: "escolha", de: "m7", titulo: "M7 · Digitação", perguntas: [{"p": "Quais teclas têm o risquinho?", "opcoes": ["F e J", "A e L"], "certo": 0}, {"p": "Para a letra maiúscula, seguro:", "opcoes": ["Enter", "Shift"], "certo": 1}],
+    { tipo: "escolha", de: "m7", titulo: "M7 · Digitação", perguntas: [{"p": "Quais teclas têm o risquinho?", "opcoes": ["F e J", "A e L"], "certo": 0, "why": "Com o risquinho, o dedo acha a tecla sem olhar."}, {"p": "Para a letra maiúscula, seguro:", "opcoes": ["Enter", "Shift"], "certo": 1, "why": "Segure Shift e aperte a letra."}],
       explicacao: "Quais teclas têm o risquinho? → <strong>F e J</strong> · Para a letra maiúscula, seguro: → <strong>Shift</strong>" },
     pega("m7"),
-    { tipo: "escolha", de: "m8", titulo: "M8 · Atalhos", perguntas: [{"p": "Ctrl + C serve para:", "opcoes": ["Copiar", "Colar"], "certo": 0}, {"p": "Ctrl + V serve para:", "opcoes": ["Desfazer", "Colar"], "certo": 1}],
+    { tipo: "escolha", de: "m8", titulo: "M8 · Atalhos", perguntas: [{"p": "Ctrl + C serve para:", "opcoes": ["Copiar", "Colar"], "certo": 0, "why": "C de copiar. Para colar é o V."}, {"p": "Ctrl + V serve para:", "opcoes": ["Desfazer", "Colar"], "certo": 1, "why": "Primeiro copie com Ctrl + C, depois cole com Ctrl + V."}],
       explicacao: "Ctrl + C serve para: → <strong>Copiar</strong> · Ctrl + V serve para: → <strong>Colar</strong>" },
     pega("m8")
   ].filter(Boolean) };
+})();
+
+/* ---------- ✨ Melhorias do 1º bimestre (27/12/2026, pedido do professor): sem várias perguntas de marcar seguidas; formatos alternados, um passo por vez. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-6ano-2027-1bim-trilha"]; if (!A) return;
+  const troca = (m, i, nova) => { A[m].basico[i] = nova; };
+
+  troca("m6", 3, { tipo: "sinais", titulo: "Passo 4 · Quem é adulto de confiança?", enunciado: "<p>Marque <strong>em quem</strong> você pode confiar para contar.</p>", opcoes: [
+    { t: "O professor", certo: true }, { t: "A mãe, o pai ou quem cuida de mim", certo: true }, { t: "Um desconhecido do jogo on-line", certo: false, why: "Você não sabe quem ele é de verdade." }, { t: "Um perfil sem foto", certo: false, why: "Pode ser qualquer pessoa." }],
+    dicas: ["Você conhece essa pessoa de verdade?"], explicacao: "Adulto de confiança é quem você conhece de verdade e cuida de você." });
+  troca("m8", 2, { tipo: "classificar", titulo: "Passo 3 · Copiar ou recortar?", enunciado: "<p>Coloque cada frase no lugar certo.</p>", categorias: [{ id: "C", rot: "Copiar", ic: "📄", desc: "Ctrl + C" }, { id: "R", rot: "Recortar", ic: "✂️", desc: "Ctrl + X" }],
+    itens: [{ t: "O texto fica no lugar", ic: "📌", c: "C" }, { t: "O texto sai do lugar", ic: "🚚", c: "R" }, { t: "Quero dois iguais", ic: "👯", c: "C" }, { t: "Quero mudar de lugar", ic: "➡️", c: "R" }],
+    explicacao: "Copiar deixa o original e faz outro igual. Recortar tira do lugar." });
 })();
