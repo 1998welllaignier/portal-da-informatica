@@ -66,8 +66,8 @@
   const ABAS = [["calc", "🧮", "Calculadora"], ["conv", "📏", "Conversor"], ["dic", "📖", "Dicionário"], ["rasc", "📝", "Rascunho"]];
   function trilho() {
     const bt = document.querySelector(".cx-bt"), t0 = document.querySelector(".trilho");
-    // a barrinha só existe onde a 🧰 existe; com o aviso do dia preso à aba laranja, a aba fica até o aviso fechar
-    if (!bt || document.querySelector(".cx-balao")) { if (t0) t0.remove(); document.body.classList.remove("vn-trilho"); const b0 = document.querySelector(".tr-balao"); if (b0) b0.remove(); return; }
+    // a barrinha só existe onde a 🧰 existe (27/12/2026: também com o aviso do dia aberto, que agora fica preso a ela)
+    if (!bt) { if (t0) t0.remove(); document.body.classList.remove("vn-trilho"); const b0 = document.querySelector(".tr-balao"); if (b0) b0.remove(); return; }
     const naProva = /^#\/prova/.test(location.hash || "");
     if (t0) { t0.querySelectorAll('[data-k="dic"]').forEach(x => { x.hidden = naProva; }); return; }
     const t = document.createElement("nav"); t.className = "trilho"; t.setAttribute("aria-label", "Ferramentas");

@@ -12,7 +12,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   R.bento = await al.evaluate(() => { const b = document.querySelector(".bento"); return b ? { hoje: !!b.querySelector(".bt-hoje .anel"), tit: (b.querySelector(".bt-hoje b") || {}).textContent || "", feitas: (b.querySelector(".bt-feitas .num") || {}).textContent || "",
     aneis: document.querySelectorAll(".card-missao .anel-p").length, cards: document.querySelectorAll(".card-missao").length, jogos: !b.querySelector(".bt-jogos") && (() => { const j = document.querySelector("#cta-jogos"); return !j || j.getClientRects().length > 0; })() } : null; });
   await al.goto(T.BASE + "/#/missao/informatica-9ano-4bim/m3/comecar"); await al.waitForTimeout(3500);
-  R.esperaAviso = await al.locator(".cx-balao").count() ? (await al.locator(".trilho").count()) === 0 && (await al.locator(".cx-bt").isVisible()) : true;   // com o aviso do dia, a aba laranja fica
+  R.esperaAviso = await al.locator(".cx-balao").count() ? await al.locator(".trilho .tr-cab").isVisible() && !(await al.locator(".cx-bt").isVisible()) : true;   // 27/12/2026: com o aviso do dia aberto, continua a barrinha nova
   await al.locator(".cx-bl-ok").click().catch(() => {}); await al.waitForTimeout(600);
   R.pilula = await al.locator(".mis-nav > .pilula").count(); R.trilho = await al.locator(".trilho .tr-it").count(); R.cxVisivel = !(await al.locator(".cx-bt").isVisible()) && await al.locator(".trilho .tr-cab").isVisible();   // 🧰 21/12: a barrinha de vidro substitui a aba laranja
   await al.locator('.trilho .tr-it[data-k="calc"]').click().catch(() => {}); await al.waitForTimeout(800);

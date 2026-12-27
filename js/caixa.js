@@ -185,5 +185,7 @@
   addEventListener("resize", () => { if (cx) posicionar(cx.offsetLeft, cx.offsetTop); });
   document.addEventListener("DOMContentLoaded", () => setTimeout(atualizar, 300));
   setTimeout(atualizar, 800); setInterval(atualizar, 3000);   // entrou ou saiu do portal sem trocar de página
+  // 27/12/2026: a barrinha de vidro (js/visual-pecas.js) também fecha o aviso do dia, como a aba
+  document.addEventListener("click", e => { if (balao && e.target.closest && e.target.closest(".trilho .tr-cab, .trilho .tr-it")) { marcaHoje("aviso"); tiraBalao(); } }, true);
   P.caixa = { atualizar, abrir, fechar, calcular };
 })();

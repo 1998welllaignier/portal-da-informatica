@@ -1,0 +1,12 @@
+/* 🧪 Roteiro (27/12/2026): 🧰 a caixa de ferramentas nova em todo tamanho de tela, com e sem o aviso do dia (o professor viu a aba laranja antiga). */
+const { chromium } = require("playwright"); const T = require("./turma.js");
+let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
+(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" }); await T.semear({ "config/geral": { modoAula: false, salaEspera: false }, "config/hoje_9A": null, "config/tema": { modo: "nenhum" } });
+  const a = await T.aluno(b, 0), vai = async h => { await a.evaluate(h => { location.hash = h; }, h); await a.waitForTimeout(1800); await T.fecharJanelas(a); }; await vai("#/missao/informatica-9ano-4bim/m1/comecar"); await vai("#/missao/informatica-9ano-4bim/m1/pratica"); await a.waitForSelector(".cx-balao", { timeout: 9000 });
+  const TAM = [[1366, 768], [1366, 641], [1024, 520], [1920, 1080], [390, 844], [360, 640]];
+  const ve = () => a.evaluate(() => { const v = e => { if (!e) return null; const r = e.getBoundingClientRect(), c = getComputedStyle(e); return c.display !== "none" && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }; return { nova: v(document.querySelector(".trilho .tr-cab")), velha: v(document.querySelector(".cx-bt")), balao: v(document.querySelector(".cx-balao")) }; });
+  for (const [w, h] of TAM) { await a.setViewportSize({ width: w, height: h }); await a.waitForTimeout(500); const x = await ve(); conf(x.nova && !x.velha && x.balao, `${w}×${h} com o aviso do dia: caixa nova, aviso inteiro na tela ${JSON.stringify(x)}`); if (h === 641 || h === 844) await a.screenshot({ path: `/tmp/cxt-${h}.png` }); }
+  await a.setViewportSize({ width: 1366, height: 641 }); await a.locator(".cx-bl-ok").first().click(); await a.waitForTimeout(500);
+  for (const [w, h] of TAM) { await a.setViewportSize({ width: w, height: h }); await a.waitForTimeout(500); const x = await ve(); conf(x.nova && !x.velha && x.balao === null, `${w}×${h} sem o aviso: caixa nova ${JSON.stringify(x)}`); }
+  await a.locator(".trilho .tr-cab").click(); await a.waitForTimeout(600); conf(await a.locator(".cx-caixa").isVisible(), "no celular, o botão abre a caixa"); await a.screenshot({ path: "/tmp/cxt-cel.png" });
+  conf(!a.erros.length, "sem erros de JavaScript " + a.erros); console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); await b.close(); process.exit(falhas ? 1 : 0); })().catch(e => { console.log("❌ " + e.stack); process.exit(1); });
