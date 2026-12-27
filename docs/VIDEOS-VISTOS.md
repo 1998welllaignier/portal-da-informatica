@@ -70,3 +70,5 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 35 | 7º 2º bim M1 · Grafos: a constelação do bairro | 4:33 |
 | 40 | 8º 2º bim M2 · DNS: a agenda da internet | 4:28 |
 | 41 | 7º 2º bim M3 · Grafos de amizades: o Festival das Fitas | 4:19 |
+| 42 | 8º 2º bim M3 · Cabos submarinos e data centers | 4:22 |
+| 43 | 9º 2º bim M1 · Malwares: o castelo e as cinco sombras | 4:38 |
