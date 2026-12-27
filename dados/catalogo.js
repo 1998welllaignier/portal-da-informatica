@@ -243,7 +243,7 @@ PORTAL.catalogo = {
   /* Orientações curtas que aparecem na área do professor */
   orientacoes: {
     duracao: "Uma missão por aula (cerca de 1h15). Leitura guiada: 15 a 20 min · Básico: 30 a 40 min · Desafio, Turbo e revisão: o tempo restante.",
-    recursos: "Computadores com Chrome ou Edge, a apostila impressa (para o carimbo) e o Veyon para acompanhar as telas.",
+    recursos: "Computadores com Chrome ou Edge e o Veyon para acompanhar as telas. A apostila impressa é opcional: tudo pode ser feito no portal.",
     avaliacao: "O visto é automático: o portal marca quem concluiu o Básico, o Desafio e o Turbo. A nota do bimestre soma as missões (até 5,0) e a prova, feita no próprio portal (até 5,0). Se a prova virar trabalho ou aula avaliativa, o portal usa essa nota no lugar."
   }
 };

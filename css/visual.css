@@ -812,3 +812,4 @@ html .pp-status.mini .pp-st-sinais .pp-st-s.grande { box-shadow: none !important
 /* 🎵 no painel, em tela menor: embaixo dos outros botões que flutuam, à direita, e não em cima dos comandos */
 @media (max-width: 1299px) { body:has(.painel-prof) .mus-ui { left: auto; right: 14px; bottom: 22px; } body:has(.painel-prof) .mus-ui > :not(.mus-bt) { left: auto; right: 0; } }
 html .pp-status.mini:not(.pp-st-palco) { min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; } html .pp-status.mini:not(.pp-st-palco) .pp-st-sinais { margin-top: 0; }
+select { max-width: 100%; }   /* celular: lista com nome comprido não empurra a página para o lado */
