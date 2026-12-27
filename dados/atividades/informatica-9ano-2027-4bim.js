@@ -34,8 +34,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Foto: Maria Souza · Banco de Imagens Livres · CC BY." },
       { tipo: "escolha", titulo: "Direito autoral",
         perguntas: [
-          { p: "Uma obra estar na internet quer dizer que é livre?", opcoes: ["Não", "Sim, sempre"], certo: 0 },
-          { p: "No Brasil, a obra entra em domínio público:", opcoes: ["70 anos depois da morte do autor", "Quando vai para a internet", "Depois de 1 ano"], certo: 0 }],
+          { p: "Uma obra estar na internet quer dizer que é livre?", opcoes: ["Não", "Sim, sempre"], certo: 0, why: "Ela continua tendo autor." },
+          { p: "No Brasil, a obra entra em domínio público:", opcoes: ["70 anos depois da morte do autor", "Quando vai para a internet", "Depois de 1 ano"], certo: 0, why: "Como as obras de Machado de Assis, que morreu em 1908." }],
         explicacao: "Na internet não é sinônimo de livre; domínio público: 70 anos depois da morte do autor." }
     ],
     desafio: [
@@ -56,11 +56,11 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Autor, autorização, público, crédito e plágio." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "pode ser usado sem dar crédito", opcoes: ["pode ser usado sem dar crédito", "nem sempre pode ser usado"], certo: "nem sempre pode ser usado" }, why: "Na internet não é sinônimo de livre." },
+      { v: false, corrigir: { trecho: "pode ser usado sem dar crédito", opcoes: ["pode ser usado sem dar crédito", "nem sempre pode ser usado", "pode ser vendido por qualquer um"], certo: "nem sempre pode ser usado" }, why: "Na internet não é sinônimo de livre." },
       { v: true, why: "Crédito ao autor." },
       { v: true, why: "Mais de 70 anos da morte do autor." },
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "quer dizer que a obra é livre", opcoes: ["quer dizer que a obra é livre", "quer dizer que precisa de autorização"], certo: "quer dizer que precisa de autorização" }, why: "© = tem dono." }
+      { v: false, corrigir: { trecho: "quer dizer que a obra é livre", opcoes: ["quer dizer que a obra é livre", "quer dizer que precisa de autorização", "quer dizer que a obra é gratuita"], certo: "quer dizer que precisa de autorização" }, why: "© = tem dono." }
     ]
   },
 
@@ -85,16 +85,16 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Direito de imagem, autorização, expor e denunciar." },
       { tipo: "escolha", titulo: "Autorização",
         perguntas: [
-          { p: "Para publicar a foto de um aluno de 14 anos, a autorização é:", opcoes: ["Dos pais ou responsáveis", "De ninguém", "Do fotógrafo"], certo: 0 },
-          { p: "O colega disse “não posta”. Você:", opcoes: ["Não posta ou tira o colega da foto", "Posta mesmo assim", "Posta com filtro"], certo: 0 }],
+          { p: "Para publicar a foto de um aluno de 14 anos, a autorização é:", opcoes: ["Dos pais ou responsáveis", "De ninguém", "Do fotógrafo"], certo: 0, why: "Ele é menor de idade." },
+          { p: "O colega disse “não posta”. Você:", opcoes: ["Não posta", "Posta com filtro", "Posta só por um dia"], certo: 0, why: "A imagem é dele, e o não vale." }],
         explicacao: "Menor de idade: responsáveis. Se a pessoa disser não, não poste ou corte." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 As fotos da formatura",
         perguntas: [
-          { p: "Você tirou uma foto linda da turma toda. Antes de postar:", opcoes: ["Pergunto se todos concordam", "Posto logo", "Posto só no grupo da família, sem perguntar"], certo: 0 },
-          { p: "Um colega aparece de olhos fechados e pede para não postar. Você:", opcoes: ["Escolhe outra foto ou tira o colega", "Posta porque ficou engraçado", "Posta e marca ele"], certo: 0 },
-          { p: "Alguém postou um vídeo seu dançando, sem pedir. O primeiro passo:", opcoes: ["Guardar o print e o link, sem apagar as provas", "Responder com ofensa", "Apagar a sua conta"], certo: 0 }],
+          { p: "Você tirou uma foto linda da turma toda. Antes de postar:", opcoes: ["Pergunto se todos concordam", "Posto logo", "Posto só no grupo da família, sem perguntar"], certo: 0, why: "Cada um decide sobre a própria imagem." },
+          { p: "Um colega aparece de olhos fechados e pede para não postar. Você:", opcoes: ["Escolhe outra foto ou tira o colega", "Posta porque ficou engraçado", "Posta e marca ele"], certo: 0, why: "Respeitar o não é respeitar o colega." },
+          { p: "Alguém postou um vídeo seu dançando, sem pedir. O primeiro passo:", opcoes: ["Guardar o print e o link", "Responder com ofensa", "Apagar a sua conta"], certo: 0, why: "Se apagarem, você ainda tem como provar." }],
         explicacao: "Perguntar antes, respeitar o não e, se for exposto, guardar as provas primeiro." }
     ],
     turbo: [
@@ -104,9 +104,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Direito de imagem, print, menor de idade e denunciar." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "sem autorização se ela estiver bonita", opcoes: ["sem autorização se ela estiver bonita", "só com autorização"], certo: "só com autorização" }, why: "Bonita ou não, precisa de autorização." },
+      { v: false, corrigir: { trecho: "sem autorização se ela estiver bonita", opcoes: ["sem autorização se ela estiver bonita", "só com autorização", "se eu avisar depois"], certo: "só com autorização" }, why: "Bonita ou não, precisa de autorização." },
       { v: true, why: "Responsáveis autorizam." },
-      { v: false, corrigir: { trecho: "o primeiro passo é apagar as provas", opcoes: ["o primeiro passo é apagar as provas", "o primeiro passo é guardar as provas"], certo: "o primeiro passo é guardar as provas" }, why: "As provas ajudam a resolver." },
+      { v: false, corrigir: { trecho: "o primeiro passo é apagar as provas", opcoes: ["o primeiro passo é apagar as provas", "o primeiro passo é guardar as provas", "o primeiro passo é responder com ofensa"], certo: "o primeiro passo é guardar as provas" }, why: "As provas ajudam a resolver." },
       { v: true, why: "Não é seu para publicar." },
       { v: true, why: "Respeita a pessoa." }
     ]
@@ -132,8 +132,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Leitura lateral, fonte original e desinformação." },
       { tipo: "escolha", titulo: "Verdade ou fake?",
         perguntas: [
-          { p: "Na leitura lateral, você:", opcoes: ["Sai do site suspeito e pesquisa em outras fontes", "Fica lendo só o site suspeito", "Compartilha para perguntar"], certo: 0 },
-          { p: "A sátira vira desinformação quando:", opcoes: ["É compartilhada como se fosse verdade", "Faz rir", "Tem imagem"], certo: 0 }],
+          { p: "Na leitura lateral, você:", opcoes: ["Pesquisa em outras fontes", "Lê o site até o fim", "Pergunta nos comentários"], certo: 0, why: "Os outros sites contam se dá para confiar." },
+          { p: "A sátira vira desinformação quando:", opcoes: ["Alguém repassa como verdade", "Alguém acha graça e ri", "Alguém põe uma imagem"], certo: 0, why: "A piada deixa de ser piada para quem acredita." }],
         explicacao: "Leitura lateral = outras fontes; sátira compartilhada como verdade = desinformação." },
       { tipo: "classificar", modo: "tabela", titulo: "Para que essa mensagem foi espalhada?",
         robo: BIT("🔎 O propósito", [["Tem fonte e data? Informar. Título exagerado? Dinheiro com cliques.", "informar · ganhar dinheiro"], ["Só um lado, com raiva ou medo? Convencer. Pede dados ou dinheiro? Golpe. Humor? Fazer rir.", "convencer · golpe · fazer rir", true]]),
@@ -156,9 +156,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         enunciado: "<p>Você recebe: “<strong>Cientistas confirmam: celular carregando na tomada explode se usado</strong>”, de um site chamado “noticiasbombasticas.xyz”. Você abre outras abas e pesquisa.</p>",
         dicas: ["Use a tabela das técnicas e a pausa dos 3 passos."],
         perguntas: [
-          { p: "Nenhum jornal conhecido nem órgão oficial publica isso. O que isso sugere?", opcoes: ["Que a notícia pode ser falsa", "Que é verdade, porque é bombástica", "Nada"], certo: 0 },
-          { p: "A notícia não diz quais cientistas nem onde está a pesquisa. Falta a:", opcoes: ["Fonte original", "Imagem", "Música"], certo: 0 },
-          { p: "O que fazer?", opcoes: ["Não compartilhar", "Compartilhar para avisar todo mundo", "Compartilhar com “será?”"], certo: 0 }],
+          { p: "Nenhum jornal conhecido nem órgão oficial publica isso. O que isso sugere?", opcoes: ["Que a notícia pode ser falsa", "Que é verdade, porque é bombástica", "Nada"], certo: 0, why: "Notícia importante sai em vários lugares." },
+          { p: "A notícia não diz quais cientistas nem onde está a pesquisa. Falta a:", opcoes: ["Fonte original", "Imagem", "Música"], certo: 0, why: "Sem saber quem disse, não dá para conferir." },
+          { p: "O que fazer?", opcoes: ["Não compartilhar", "Compartilhar com “será?”", "Compartilhar para avisar todos"], certo: 0, why: "Repassar com “será?” também espalha." }],
         explicacao: "Sem confirmação e sem fonte original: pare e não compartilhe." }
     ],
     turbo: [
@@ -171,9 +171,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     vf: [
       { v: true, why: "Outras abas, outras fontes." },
       { v: true, why: "Verdadeira, mas de outro tempo." },
-      { v: false, corrigir: { trecho: "é sempre uma notícia verdadeira", opcoes: ["é sempre uma notícia verdadeira", "é humor que imita notícia"], certo: "é humor que imita notícia" }, why: "Sátira é humor." },
+      { v: false, corrigir: { trecho: "é sempre uma notícia verdadeira", opcoes: ["é sempre uma notícia verdadeira", "é humor que imita notícia", "é uma notícia de esporte"], certo: "é humor que imita notícia" }, why: "Sátira é humor." },
       { v: true, why: "Quem disse primeiro." },
-      { v: false, corrigir: { trecho: "é compartilhar", opcoes: ["é compartilhar", "é parar"], certo: "é parar" }, why: "Pare, pesquise, decida." }
+      { v: false, corrigir: { trecho: "é compartilhar", opcoes: ["é compartilhar", "é parar", "é comentar"], certo: "é parar" }, why: "Pare, pesquise, decida." }
     ]
   },
 
@@ -198,16 +198,16 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Avisar que usou IA pode; deepfake de pessoa real para enganar ou zombar, não." },
       { tipo: "escolha", titulo: "Se for vítima",
         perguntas: [
-          { p: "Fizeram um deepfake seu. O primeiro passo:", opcoes: ["Não apagar as provas", "Apagar tudo correndo", "Fazer um deepfake de volta"], certo: 0 },
-          { p: "Um deepfake pode não ter nenhum sinal visível?", opcoes: ["Pode: por isso checo a fonte", "Não, sempre tem", "Só se for curto"], certo: 0 }],
+          { p: "Fizeram um deepfake seu. O primeiro passo:", opcoes: ["Não apagar as provas", "Apagar tudo correndo", "Fazer um deepfake de volta"], certo: 0, why: "As provas ajudam a tirar do ar e a achar quem fez." },
+          { p: "Um deepfake pode não ter nenhum sinal visível?", opcoes: ["Pode", "Não pode", "Só se for curto"], certo: 0, why: "A tecnologia melhora a cada dia." }],
         explicacao: "Guardar as provas; e checar a fonte, porque nem sempre há sinais." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 O vídeo do jogador famoso",
         perguntas: [
-          { p: "O vídeo do jogador “dando celulares” é provavelmente:", opcoes: ["Um deepfake usado em golpe", "Uma promoção verdadeira", "Um vídeo de treino"], certo: 0 },
-          { p: "Quem espalhou o vídeo queria:", opcoes: ["Dinheiro (golpe)", "Fazer rir", "Ajudar os fãs"], certo: 0 },
-          { p: "O que você faz?", opcoes: ["Não clica, não compartilha e avisa quem mandou", "Clica para ver", "Compartilha com os amigos"], certo: 0 }],
+          { p: "O vídeo do jogador “dando celulares” é provavelmente:", opcoes: ["Um deepfake usado em golpe", "Uma promoção verdadeira", "Um vídeo de treino"], certo: 0, why: "Imita o famoso para as pessoas confiarem." },
+          { p: "Quem espalhou o vídeo queria:", opcoes: ["Dinheiro (golpe)", "Fazer rir", "Ajudar os fãs"], certo: 0, why: "Quem clica acaba pagando ou dando os dados." },
+          { p: "O que você faz?", opcoes: ["Não clica e avisa quem mandou", "Clica só para ver o que é", "Compartilha com os amigos"], certo: 0, why: "Avisar quem mandou protege a pessoa também." }],
         explicacao: "Deepfake em golpe, por dinheiro: não clique, não compartilhe, avise." }
     ],
     turbo: [
@@ -219,7 +219,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "É um dos sinais." },
-      { v: false, corrigir: { trecho: "sempre tem sinais fáceis de ver", opcoes: ["sempre tem sinais fáceis de ver", "pode não ter sinais visíveis"], certo: "pode não ter sinais visíveis" }, why: "Por isso se checa a fonte." },
+      { v: false, corrigir: { trecho: "sempre tem sinais fáceis de ver", opcoes: ["sempre tem sinais fáceis de ver", "pode não ter sinais visíveis", "só existe em inglês"], certo: "pode não ter sinais visíveis" }, why: "Por isso se checa a fonte." },
       { v: true, why: "Humilha e expõe." },
       { v: true, why: "Confirmação ajuda." }
     ]
@@ -244,8 +244,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Tema e público → tarefas e cronograma → produzir → apresentar." },
       { tipo: "escolha", titulo: "Decompor",
         perguntas: [
-          { p: "Dividir o projeto em tarefas pequenas, cada uma com um responsável, é:", opcoes: ["Decompor", "Plagiar", "Expor"], certo: 0 },
-          { p: "O público do guia são:", opcoes: ["Os alunos do 6º ano", "Os professores da universidade", "Ninguém"], certo: 0 }],
+          { p: "Dividir o projeto em tarefas pequenas, cada uma com um responsável, é:", opcoes: ["Decompor", "Plagiar", "Expor"], certo: 0, why: "Parte pequena fica fácil de resolver." },
+          { p: "O público do guia são:", opcoes: ["Os alunos do 6º ano", "Os professores da universidade", "Ninguém"], certo: 0, why: "Tudo no guia é pensado para eles." }],
         explicacao: "Decompor; o público é o 6º ano." }
     ],
     desafio: [
@@ -268,9 +268,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     vf: [
       { v: true, why: "O guia é para o 6º ano." },
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "posso usar fotos de colegas sem autorização", opcoes: ["posso usar fotos de colegas sem autorização", "não posso usar fotos de colegas sem autorização"], certo: "não posso usar fotos de colegas sem autorização" }, why: "Direito de imagem." },
+      { v: false, corrigir: { trecho: "posso usar fotos de colegas sem autorização", opcoes: ["posso usar fotos de colegas sem autorização", "não posso usar fotos de colegas sem autorização", "uso fotos de colegas e aviso depois"], certo: "não posso usar fotos de colegas sem autorização" }, why: "Direito de imagem." },
       { v: true, why: "Decompor ajuda." },
-      { v: false, corrigir: { trecho: "Qualquer imagem da internet pode ser usada sem crédito", opcoes: ["Qualquer imagem da internet pode ser usada sem crédito", "Imagem da internet precisa de crédito ou autorização"], certo: "Imagem da internet precisa de crédito ou autorização" }, why: "Direito autoral." }
+      { v: false, corrigir: { trecho: "Qualquer imagem da internet pode ser usada sem crédito", opcoes: ["Qualquer imagem da internet pode ser usada sem crédito", "Imagem da internet precisa de crédito ou autorização", "Imagem pequena pode ser usada sem crédito"], certo: "Imagem da internet precisa de crédito ou autorização" }, why: "Direito autoral." }
     ]
   },
 
@@ -290,8 +290,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Conteúdo, clareza, criatividade, créditos e equipe." },
       { tipo: "escolha", titulo: "O melhor feedback",
         perguntas: [
-          { p: "Qual é o melhor feedback para a equipe?", opcoes: ["“Gostei dos desenhos! Uma sugestão: aumentar a letra do slide 2.”", "“Ficou ruim.”", "“Nem prestei atenção.”"], certo: 0 },
-          { p: "Rubrica é:", opcoes: ["A lista do que vai ser avaliado", "O nome do slide", "Uma imagem"], certo: 0 }],
+          { p: "Qual é o melhor feedback para a equipe?", opcoes: ["“Bons desenhos! Sugiro uma letra maior.”", "“Bons desenhos! Está tudo perfeito.”", "“A letra ficou pequena. Não gostei.”"], certo: 0, why: "Começa por algo bom e sugere uma melhoria." },
+          { p: "Rubrica é:", opcoes: ["A lista do que se avalia", "A capa da apresentação", "O último slide"], certo: 0, why: "Cada linha é um critério." }],
         explicacao: "Feedback: algo bom + sugestão. Rubrica: os critérios." },
       { tipo: "sinais", titulo: "O que mostrar no último slide?",
         enunciado: "<p>Marque <strong>só</strong> o que combina com o último slide.</p>",
@@ -312,11 +312,11 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Equipe e tema → guia → créditos → perguntas e feedback." }
     ],
     vf: [
-      { v: false, corrigir: { trecho: "ajuda o público", opcoes: ["ajuda o público", "atrapalha o público"], certo: "atrapalha o público" }, why: "Pouco texto e letra grande." },
+      { v: false, corrigir: { trecho: "ajuda o público", opcoes: ["ajuda o público", "atrapalha o público", "deixa a letra mais bonita"], certo: "atrapalha o público" }, why: "Pouco texto e letra grande." },
       { v: true, why: "Os critérios." },
       { v: true, why: "Algo bom + sugestão." },
       { v: true, why: "Créditos." },
-      { v: false, corrigir: { trecho: "o melhor é ler tudo de costas para a turma", opcoes: ["o melhor é ler tudo de costas para a turma", "o melhor é falar olhando para a turma"], certo: "o melhor é falar olhando para a turma" }, why: "Prende a atenção." }
+      { v: false, corrigir: { trecho: "o melhor é ler tudo de costas para a turma", opcoes: ["o melhor é ler tudo de costas para a turma", "o melhor é falar olhando para a turma", "o melhor é falar bem depressa"], certo: "o melhor é falar olhando para a turma" }, why: "Prende a atenção." }
     ]
   },
 
@@ -337,8 +337,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Caça-cliques, economia da atenção, perfil falso e motivo." },
       { tipo: "escolha", titulo: "A pergunta de ouro",
         perguntas: [
-          { p: "A pergunta de ouro é:", opcoes: ["Quem ganha se eu acreditar e compartilhar?", "Quantas curtidas tem?", "De que cor é o site?"], certo: 0 },
-          { p: "Por que títulos chocantes rendem dinheiro?", opcoes: ["Porque prendem a atenção e geram propaganda", "Porque são verdadeiros", "Porque são curtos"], certo: 0 }],
+          { p: "A pergunta de ouro é:", opcoes: ["Quem ganha se eu acreditar?", "Quantas curtidas já tem?", "Quem mais já compartilhou?"], certo: 0, why: "Quem espalha quase sempre quer alguma coisa." },
+          { p: "Por que títulos chocantes rendem dinheiro?", opcoes: ["Prendem a atenção", "São sempre verdadeiros", "São fáceis de escrever"], certo: 0, why: "Cada visita mostra propaganda." }],
         explicacao: "Quem ganha? Atenção vira propaganda." },
       { tipo: "sinais", titulo: "Quais são sinais de caça-cliques?",
         enunciado: "<p>Marque <strong>só</strong> os sinais de caça-cliques.</p>",
@@ -349,9 +349,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       { tipo: "escolha", titulo: "🟡 Siga o dinheiro",
         enunciado: "<p>Um vídeo “URGENTE” sobre uma cura milagrosa leva a um site que vende um chá por R$ 199 e está cheio de anúncios.</p>",
         perguntas: [
-          { p: "Quem ganha com o clique?", opcoes: ["O site, com a venda e os anúncios", "Quem clicou", "Ninguém"], certo: 0 },
-          { p: "O motivo principal é:", opcoes: ["Dinheiro", "Humor", "Engano"], certo: 0 },
-          { p: "O que fazer?", opcoes: ["Não comprar, não compartilhar e conversar com um adulto", "Comprar logo", "Compartilhar no grupo da família"], certo: 0 }],
+          { p: "Quem ganha com o clique?", opcoes: ["O site, com os anúncios", "Quem clicou, com o chá", "O jornal da cidade"], certo: 0, why: "Ele lucra com a venda e com a propaganda." },
+          { p: "O motivo principal é:", opcoes: ["Dinheiro", "Humor", "Engano"], certo: 0, why: "Há um produto caro e muitos anúncios." },
+          { p: "O que fazer?", opcoes: ["Não compartilhar", "Compartilhar com “será?”", "Compartilhar para avisar todos"], certo: 0, why: "Repassar com “será?” também espalha." }],
         explicacao: "Siga o dinheiro: o site lucra. Não compre nem compartilhe." }
     ],
     turbo: [
@@ -364,7 +364,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       { v: true, why: "Sempre há um motivo." },
       { v: true, why: "É a definição." },
       { v: true, why: "Economia da atenção." },
-      { v: false, corrigir: { trecho: "sempre ganha dinheiro", opcoes: ["sempre ganha dinheiro", "não ganha nada"], certo: "não ganha nada" }, why: "No engano, ninguém ganha." },
+      { v: false, corrigir: { trecho: "sempre ganha dinheiro", opcoes: ["sempre ganha dinheiro", "não ganha nada", "ganha votos"], certo: "não ganha nada" }, why: "No engano, ninguém ganha." },
       { v: true, why: "É a pergunta de ouro." }
     ]
   },
@@ -385,8 +385,8 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         explicacao: "Trabalhos sim; dados pessoais não." },
       { tipo: "escolha", titulo: "O nome do arquivo",
         perguntas: [
-          { p: "Qual é o melhor nome de arquivo?", opcoes: ["2027-projeto-senhas", "arquivo1", "aaaaa"], certo: 0 },
-          { p: "Quem é o autor dos seus trabalhos?", opcoes: ["Você", "O computador", "A escola"], certo: 0 }],
+          { p: "Qual é o melhor nome de arquivo?", opcoes: ["2027-projeto-senhas", "arquivo1", "aaaaa"], certo: 0, why: "Diz o ano e o assunto." },
+          { p: "Quem é o autor dos seus trabalhos?", opcoes: ["Você", "O computador", "A escola"], certo: 0, why: "Quem cria é o autor, em qualquer idade." }],
         explicacao: "Nome claro; você é o autor." },
       { tipo: "ligar", titulo: "Cada termo e o seu significado",
         pares: [{ a: "Portfólio", b: "Coleção dos melhores trabalhos" }, { a: "Descrição", b: "Texto curto que explica o trabalho" }, { a: "Dado pessoal", b: "Informação que identifica você" }],
@@ -395,9 +395,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     desafio: [
       { tipo: "escolha", titulo: "🟡 A descrição do trabalho",
         perguntas: [
-          { p: "Qual é a melhor descrição para o guia de senhas?", opcoes: ["“Guia sobre senhas fortes para o 6º ano, feito em equipe em 2027. Aprendi a criar frases-senha.”", "“trabalho”", "“Não lembro o que é.”"], certo: 0 },
-          { p: "Uma boa descrição diz:", opcoes: ["O que é, quando fez e o que aprendeu", "Só a cor", "O telefone do autor"], certo: 0 }],
-        explicacao: "O que é, quando fez e o que aprendeu." }
+          { p: "Qual é a melhor descrição para o guia de senhas?", opcoes: ["“Guia de senhas, 2027. Aprendi a criar frases-senha.”", "“Guia de senhas. Ficou muito bonito e colorido.”", "“Trabalho de 2027. Ganhei uma nota boa nele.”"], certo: 0, why: "Diz o que é, quando fez e o que aprendeu." },
+          { p: "Uma boa descrição diz:", opcoes: ["O que é, quando fez, o que aprendeu", "O que é, a nota e o nome da escola", "A cor, o tamanho e o tipo de letra"], certo: 0, why: "Quem lê entende o trabalho sem abrir o arquivo." }],
+        explicacao: "O que é, quando fez, o que aprendeu." }
     ],
     turbo: [
       { tipo: "caca", titulo: "🔴 Caça-palavras do portfólio",
@@ -408,10 +408,10 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "posso colocar o meu endereço e o telefone", opcoes: ["posso colocar o meu endereço e o telefone", "não coloco o endereço nem o telefone"], certo: "não coloco o endereço nem o telefone" }, why: "Dados pessoais protegidos." },
+      { v: false, corrigir: { trecho: "posso colocar o meu endereço e o telefone", opcoes: ["posso colocar o meu endereço e o telefone", "não coloco o endereço nem o telefone", "coloco só o telefone, bem pequeno"], certo: "não coloco o endereço nem o telefone" }, why: "Dados pessoais protegidos." },
       { v: true, why: "Organiza." },
       { v: true, why: "Você é o autor." },
-      { v: false, corrigir: { trecho: "não precisam de crédito", opcoes: ["não precisam de crédito", "precisam de crédito"], certo: "precisam de crédito" }, why: "Direito autoral." }
+      { v: false, corrigir: { trecho: "não precisam de crédito", opcoes: ["não precisam de crédito", "precisam de crédito", "precisam de senha"], certo: "precisam de crédito" }, why: "Direito autoral." }
     ]
   },
 
@@ -420,19 +420,19 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       { tipo: "relembre", de: "m1" },
       { tipo: "classificar", de: "m1", titulo: "M1 · Posso usar?", categorias: [{ id: "L", rot: "Livre" }, { id: "C", rot: "Com crédito" }, { id: "A", rot: "Só com autorização" }], itens: [{ t: "Domínio público", c: "L" }, { t: "CC BY", c: "C" }, { t: "Todos os direitos reservados", c: "A" }], explicacao: "Livre, com crédito, com autorização." },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Imagem", perguntas: [{ p: "Para publicar a foto de alguém, preciso de:", opcoes: ["Autorização", "Filtro"], certo: 0 }], explicacao: "Autorização." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Imagem", perguntas: [{ p: "Para publicar a foto de alguém, preciso de:", opcoes: ["Autorização", "Filtro"], certo: 0, why: "É o direito de imagem." }], explicacao: "Autorização." },
       { tipo: "relembre", de: "m3" },
       { tipo: "ordenar", de: "m3", titulo: "M3 · A pausa", itens: ["Pare", "Pesquise", "Decida"], explicacao: "Pare, pesquise, decida." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Deepfake", perguntas: [{ p: "Deepfake é feito com:", opcoes: ["IA", "Lápis"], certo: 0 }], explicacao: "IA." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Deepfake", perguntas: [{ p: "Deepfake é feito com:", opcoes: ["IA", "Lápis"], certo: 0, why: "A IA imita o rosto ou a voz." }], explicacao: "IA." },
       { tipo: "relembre", de: "m5" },
       { tipo: "ligar", de: "m5", titulo: "M5 · O plano", pares: [{ a: "Público", b: "Para quem é?" }, { a: "Cronograma", b: "Quando fica pronto?" }], explicacao: "Público e cronograma." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Rubrica", perguntas: [{ p: "Rubrica é:", opcoes: ["A lista do que vai ser avaliado", "Um slide"], certo: 0 }], explicacao: "Os critérios." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Rubrica", perguntas: [{ p: "Rubrica é:", opcoes: ["A lista do que se avalia", "A capa da apresentação", "O último slide"], certo: 0, why: "Cada linha é um critério." }], explicacao: "Os critérios." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Motivo", perguntas: [{ p: "Site cheio de anúncios: o motivo é", opcoes: ["Dinheiro", "Humor"], certo: 0 }], explicacao: "Dinheiro." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Motivo", perguntas: [{ p: "Site cheio de anúncios: o motivo é", opcoes: ["Dinheiro", "Humor"], certo: 0, why: "Cada visita rende propaganda." }], explicacao: "Dinheiro." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Portfólio", perguntas: [{ p: "No portfólio, dados pessoais:", opcoes: ["Não entram", "Entram"], certo: 0 }], explicacao: "Não entram." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Portfólio", perguntas: [{ p: "No portfólio, dados pessoais:", opcoes: ["Não entram", "Entram"], certo: 0, why: "Só o primeiro nome pode aparecer." }], explicacao: "Não entram." }
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Simulado: respeita ou desrespeita?",
@@ -461,14 +461,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Direito autoral", [{ p: "Apresentar o trabalho de outra pessoa como seu é:", opcoes: ["Plágio", "Crédito", "Licença"], certo: 0 }, { p: "A licença CC BY permite usar a obra:", opcoes: ["Dando o crédito ao autor", "Sem dizer nada", "Vendendo a obra"], certo: 0 }]), pega("m1"),
-    Q("m2", "Direito de imagem", [{ p: "Para publicar a foto de um aluno de 14 anos, a autorização é:", opcoes: ["Dos pais ou responsáveis", "De ninguém", "Do fotógrafo"], certo: 0 }, { p: "Se a sua imagem for exposta, o primeiro passo é:", opcoes: ["Guardar as provas", "Apagar as provas", "Responder com ofensa"], certo: 0 }]), pega("m2"),
-    Q("m3", "Verdade ou fake", [{ p: "Abrir outras abas para pesquisar sobre a notícia é a:", opcoes: ["Leitura lateral", "Sátira", "Rubrica"], certo: 0 }, { p: "Foto verdadeira de outro ano postada como de hoje é:", opcoes: ["Fora de contexto", "Sátira", "Plágio"], certo: 0 }]), pega("m3"),
-    Q("m4", "Deepfakes", [{ p: "Deepfake é:", opcoes: ["Vídeo, foto ou áudio falso feito com IA", "Um tipo de senha", "Uma licença"], certo: 0 }, { p: "Um sinal de deepfake é:", opcoes: ["Boca fora de sincronia com a fala", "Vídeo colorido", "Ter som"], certo: 0 }]), pega("m4"),
-    Q("m5", "Projeto: planejar", [{ p: "O plano do que fica pronto em cada data é o:", opcoes: ["Cronograma", "Público", "Formato"], certo: 0 }, { p: "Dividir o projeto em tarefas é:", opcoes: ["Decompor", "Plagiar", "Expor"], certo: 0 }]), pega("m5"),
-    Q("m6", "Projeto: apresentar", [{ p: "A lista do que vai ser avaliado é a:", opcoes: ["Rubrica", "Fonte", "Pasta"], certo: 0 }, { p: "Um bom feedback:", opcoes: ["Começa por algo bom e sugere uma melhoria", "Só critica", "Não diz nada"], certo: 0 }]), pega("m6"),
-    Q("m7", "Quem ganha", [{ p: "Título chocante feito para ganhar cliques é:", opcoes: ["Caça-cliques", "Rubrica", "Portfólio"], certo: 0 }, { p: "Quem repassa por engano:", opcoes: ["Não ganha nada", "Ganha dinheiro", "Ganha votos"], certo: 0 }]), pega("m7"),
-    Q("m8", "Portfólio", [{ p: "Portfólio é:", opcoes: ["Coleção dos melhores trabalhos", "Uma senha", "Um vírus"], certo: 0 }, { p: "No portfólio, o telefone e o endereço:", opcoes: ["Não entram", "Entram", "Entram em destaque"], certo: 0 }]), pega("m8")
+    Q("m1", "Direito autoral", [{ p: "Apresentar o trabalho de outra pessoa como seu é:", opcoes: ["Plágio", "Crédito", "Licença"], certo: 0, why: "O contrário é dar o crédito." }, { p: "A licença CC BY permite usar a obra:", opcoes: ["Dando o crédito ao autor", "Sem dizer nada", "Vendendo a obra"], certo: 0, why: "BY quer dizer “por”: diga por quem foi feita." }]), pega("m1"),
+    Q("m2", "Direito de imagem", [{ p: "Para publicar a foto de um aluno de 14 anos, a autorização é:", opcoes: ["Dos pais ou responsáveis", "De ninguém", "Do fotógrafo"], certo: 0, why: "Ele é menor de idade." }, { p: "Se a sua imagem for exposta, o primeiro passo é:", opcoes: ["Guardar as provas", "Apagar as provas", "Responder com ofensa"], certo: 0, why: "Prints e links mostram o que aconteceu." }]), pega("m2"),
+    Q("m3", "Verdade ou fake", [{ p: "Abrir outras abas para pesquisar sobre a notícia é a:", opcoes: ["Leitura lateral", "Sátira", "Rubrica"], certo: 0, why: "Você sai para os lados, e não fica preso ao site." }, { p: "Foto verdadeira de outro ano postada como de hoje é:", opcoes: ["Fora de contexto", "Sátira", "Plágio"], certo: 0, why: "A foto é real; o que se diz dela, não." }]), pega("m3"),
+    Q("m4", "Deepfakes", [{ p: "Deepfake é:", opcoes: ["Falsificação feita com IA", "Senha criada com IA", "Licença para usar IA"], certo: 0, why: "Imita uma pessoa real." }, { p: "Um sinal de deepfake é:", opcoes: ["Boca fora de sincronia", "Vídeo muito colorido", "Vídeo com legenda"], certo: 0, why: "A fala e a boca não combinam." }]), pega("m4"),
+    Q("m5", "Projeto: planejar", [{ p: "O plano do que fica pronto em cada data é o:", opcoes: ["Cronograma", "Público", "Formato"], certo: 0, why: "Crono vem de tempo." }, { p: "Dividir o projeto em tarefas é:", opcoes: ["Decompor", "Plagiar", "Expor"], certo: 0, why: "Partes menores, mais fáceis." }]), pega("m5"),
+    Q("m6", "Projeto: apresentar", [{ p: "A lista do que vai ser avaliado é a:", opcoes: ["Rubrica", "Fonte", "Pasta"], certo: 0, why: "Com ela, a equipe sabe o que melhorar." }, { p: "Um bom feedback:", opcoes: ["Elogia e sugere", "Só critica", "Só elogia"], certo: 0, why: "Mostra o caminho sem desanimar." }]), pega("m6"),
+    Q("m7", "Quem ganha", [{ p: "Título chocante feito para ganhar cliques é:", opcoes: ["Caça-cliques", "Rubrica", "Portfólio"], certo: 0, why: "Ele esconde o fato para você clicar." }, { p: "Quem repassa por engano:", opcoes: ["Não ganha nada", "Ganha dinheiro", "Ganha votos"], certo: 0, why: "A pessoa só acreditou e quis ajudar." }]), pega("m7"),
+    Q("m8", "Portfólio", [{ p: "Portfólio é:", opcoes: ["Coleção de trabalhos", "Coleção de senhas", "Lista de contatos"], certo: 0, why: "De 3 a 5, os que mais mostram o que você sabe." }, { p: "No portfólio, o telefone e o endereço:", opcoes: ["Não entram", "Entram", "Entram em destaque"], certo: 0, why: "São dados pessoais." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -502,7 +502,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         ["Foto com licença CC BY", "C", "Sim, dando o crédito."], ["Um desenho que você mesmo fez", "S", "Você é o autor."], ["Imagem achada na internet com ©", "N", "Estar na internet não significa ser livre."]],
       "Usou as obras certas! 🎵", "©: só com autorização; domínio público: livre; CC BY: com crédito."),
     VIDA(
-      ["Como dar o crédito de uma foto CC BY?", ["Foto: nome do autor · site onde estava · licença", "Não precisa", "Só escrever “internet”"], "<b>Autor · site · licença</b>."],
+      ["Como dar o crédito de uma foto CC BY?", ["Nome do autor · site · licença", "Escrever “tirada da internet”", "Pôr o nome de quem usou a foto"], "<b>Autor · site · licença</b>."],
       ["Você quer usar num vídeo uma música de um compositor que morreu há 20 anos. Pode usar à vontade?", ["Não: ainda faltam 50 anos; é preciso pedir autorização", "Pode: ele já morreu", "Pode, se a música estiver na internet"], "No Brasil, são <b>70 anos</b> depois da morte do autor. 70 − 20 = 50."],
       ["Estar na internet significa que a obra é livre?", ["Não", "Sim, sempre", "Só de manhã"], "<b>Não</b>: o autor decide (Lei nº 9.610/1998)."])
   ];
@@ -524,9 +524,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         ["O vídeo da apresentação, com a autorização das famílias", "S", "Autorizado."], ["O áudio de um colega, sem ele saber", "N", "A voz também tem direito de imagem."]],
       "Respeito à imagem! 📸", "Ninguém pode publicar a sua foto, o seu vídeo ou a sua voz sem a sua autorização."),
     VIDA(
-      ["A foto do Caio já foi postada. Qual é o primeiro passo?", ["Guardar as provas (prints e links)", "Apagar tudo correndo", "Postar outra foto"], "Primeiro, <b>guarde as provas</b>."],
-      ["Depois de guardar as provas, ele…", ["Conta para um adulto, pede para retirar e denuncia na plataforma", "Responde com ofensas", "Fica quieto para sempre"], "<b>Contar para um adulto, pedir para retirar e denunciar</b>."],
-      ["Um colega da foto da turma disse “não posta”. Você…", ["Escolhe outra foto ou tira o colega da imagem", "Posta assim mesmo", "Posta e marca ele"], "Escolha <b>outra foto</b> ou corte."])
+      ["O grupo vai pôr a foto da feira no <b>site da escola</b>. Quem autoriza a imagem dos alunos?", ["Os pais ou responsáveis", "O professor que tirou a foto", "O colega que organizou o grupo"], "Publicação <b>oficial</b> com menor de idade: quem autoriza são os responsáveis."],
+      ["Depois de guardar as provas, ele…", ["Conta para um adulto", "Responde com ofensas", "Espera todos esquecerem"], "<b>Contar para um adulto, pedir para retirar e denunciar</b>."],
+      ["Um colega da foto da turma disse “não posta”. Você…", ["Escolhe outra foto", "Posta e não marca ele", "Posta só para os amigos"], "Escolha <b>outra foto</b> ou corte."])
   ];
   mais("m2", "desafio",
     rota("🛡️ Minha imagem foi exposta", "Coloque <b>na ordem</b> o que fazer se a sua imagem for exposta.",
@@ -549,7 +549,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     VIDA(
       ["Em vez de ficar só no site suspeito, abrir outras abas e pesquisar sobre ele é a…", ["Leitura lateral", "Sátira", "Fonte falsa"], "É a <b>leitura lateral</b>."],
       ["Procurar o documento, a pesquisa ou a entrevista completa é ir atrás da…", ["Fonte original", "Sátira", "Montagem"], "É a <b>fonte original</b>."],
-      ["No grupo da família, alguém manda uma piada de um site de humor como se fosse notícia. O que você faz?", ["Avisa com jeito que é sátira e mostra de onde veio", "Repassa para mais grupos", "Briga com quem mandou"], "Quando é <b>compartilhada como verdade</b>, a sátira vira desinformação."])
+      ["No grupo da família, alguém manda uma piada de um site de humor como se fosse notícia. O que você faz?", ["Explica com jeito que é sátira", "Repassa e deixa que descubram", "Briga com quem mandou"], "Quando é <b>compartilhada como verdade</b>, a sátira vira desinformação."])
   ];
   mais("m3", "desafio",
     rota("⏸️ A pausa dos 3 passos", "Coloque a pausa dos 3 passos <b>na ordem</b>.",
@@ -569,9 +569,9 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
         ["A mão tem 6 dedos", "M", "Mãos e dedos deformados."], ["A voz parece de máquina, sem emoção", "V", "Voz robótica."]],
       "Olho de detetive! 🎥", "Mas atenção: um deepfake pode não ter nenhum sinal. O mais importante é checar a fonte."),
     VIDA(
-      ["Recebeu o vídeo do famoso “dando” celular. Você…", ["Não clica, não compartilha e avisa quem mandou", "Clica rápido", "Compartilha com todo mundo"], "<b>Não clica, não compartilha e avisa quem mandou</b>."],
-      ["O vídeo não tem nenhum sinal estranho. Então é verdadeiro?", ["Não dá para saber: cheque a fonte", "Sim, com certeza", "Só se tiver música"], "Um deepfake pode não ter sinais: <b>cheque a fonte</b>."],
-      ["Fazer um deepfake de um colega “de brincadeira”…", ["Desrespeita o direito de imagem, é cyberbullying e pode ser crime", "É permitido", "É só uma piada sem problema"], "<b>Desrespeita o direito de imagem</b>, é cyberbullying e pode ser crime."])
+      ["Um vídeo mostra o prefeito dizendo algo absurdo. A imagem é perfeita. O que você faz primeiro?", ["Procura em sites de notícias", "Confia, porque é perfeita", "Comenta que é um absurdo"], "Um deepfake pode não ter sinal: <b>cheque a fonte</b>."],
+      ["O vídeo não tem nenhum sinal estranho. Então é verdadeiro?", ["Não dá para saber: cheque", "Sim: não tem erro nenhum", "Sim: se tiver boa imagem"], "Um deepfake pode não ter sinais: <b>cheque a fonte</b>."],
+      ["Fazer um deepfake de um colega “de brincadeira”…", ["É cyberbullying e pode ser crime", "É permitido entre amigos", "É proibido só nas eleições"], "<b>Desrespeita o direito de imagem</b>, é cyberbullying e pode ser crime."])
   ];
   mais("m4", "desafio",
     sin("🚨 Sinais de deepfake", "Marque só os <b>sinais de alerta</b> de um deepfake.",
@@ -616,7 +616,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       "Apresentação nota 10! 🎤", "Olhar o público, pouco texto, uma ideia por slide, tempo e créditos."),
     VIDA(
       ["A lista do que vai ser avaliado é a…", ["Rubrica", "Licença", "Sátira"], "É a <b>rubrica</b>."],
-      ["Um bom feedback começa…", ["Por algo bom, depois uma sugestão", "Por uma crítica dura", "Com risada"], "<b>Algo bom + uma sugestão</b>."],
+      ["O colega travou no meio da apresentação. O que a plateia faz?", ["Espera em silêncio, com calma", "Conta uma piada para ajudar", "Pede para ele sentar"], "Plateia que <b>respeita</b> ajuda quem está nervoso."],
       ["O critério “Clareza” pergunta…", ["O 6º ano entenderia?", "Tem muitas cores?", "Durou bastante?"], "<b>O 6º ano entenderia?</b>"])
   ];
   mais("m6", "desafio",
@@ -641,7 +641,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
     VIDA(
       ["Um vídeo diz: “Este remédio cura tudo, compre pelo link!”. Qual pergunta ajuda mais?", ["Quem ganha se eu acreditar nisso?", "Quantas curtidas o vídeo tem?", "A música do vídeo é boa?"], "<b>Quem ganha</b> se eu acreditar e compartilhar? Aqui, quem vende pelo link."],
       ["Títulos como “O número 7 vai te chocar!” são…", ["Caça-cliques", "Fontes originais", "Créditos"], "São <b>caça-cliques</b>."],
-      ["É um golpe para vender um produto falso. Você…", ["Não compra, não compartilha e conversa com um adulto", "Compra para testar", "Compra e compartilha com os amigos"], "<b>Não comprar, não compartilhar e conversar com um adulto</b>."])
+      ["O título diz: “O que este menino fez vai te surpreender!”. O que ele esconde?", ["O fato que aconteceu", "O nome do site", "O preço do clique"], "O <b>caça-cliques</b> esconde o fato para você clicar e descobrir."])
   ];
   mais("m7", "desafio",
     sin("🎣 Caça-cliques", "Marque só os títulos que são <b>caça-cliques</b>.",
@@ -677,4 +677,111 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim", {
       ["Os 3 a 5 melhores trabalhos", "Uma descrição de cada um", "O crédito das imagens e fontes"],
       [["O seu telefone e o seu endereço", "Dados pessoais não entram."], ["Todos os trabalhos, até os rascunhos", "Só os melhores."]],
       "Os melhores trabalhos, descritos, com crédito e sem dados pessoais."));
+})();
+
+/* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, "Autorizo"): Desafio e Turbo com mais tarefas (a aula tem 35 min de missão), ⭐ Bônus
+   em toda missão, Turbo que junta missões passadas, Revisão com formatos variados e enunciado em toda tarefa. O Básico não cresceu. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-4bim"]; if (!A) return;
+  const poe = (m, nivel, i, ...novas) => A[m][nivel].splice(i, 0, ...novas);                                 // entra na posição i
+  const tira = (m, nivel, i) => A[m][nivel].splice(i, 1)[0];
+  const bonus = (m, b) => { b.titulo = "⭐ Bônus: " + b.titulo.replace(/^\S+\s(?=[A-ZÁÉÍÓÚ])/u, x => /[a-zà-ú]/i.test(x) ? x : ""); b.titulo = b.titulo.replace(/: (.)/u, (x, c) => ": " + c.toUpperCase()); delete b.maisTempo; A[m].bonus = [b]; };
+  const M = (titulo, app, botoes, texto, itens, explicacao) => ({ tipo: "mensagens", titulo, app, enunciado: "<p>" + texto + "</p>", botoes: botoes.map(([id, rot]) => ({ id, rot })), itens: itens.map(([t, c, why]) => ({ de: "", t, c, why })), explicacao });
+  const C = (titulo, texto, cats, itens, explicacao) => ({ tipo: "classificar", titulo, enunciado: "<p>" + texto + "</p>", categorias: cats.map(([id, rot, ic, desc]) => ({ id, rot, ic, desc })), itens: itens.map(([t, ic, c]) => ({ t, ic, c })), explicacao });
+  const L = (titulo, texto, pares, explicacao) => ({ tipo: "ligar", titulo, enunciado: "<p>" + texto + "</p>", pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const O = (titulo, texto, itens, dica, explicacao) => ({ tipo: "ordenar", titulo, enunciado: "<p>" + texto + "</p>", itens, dicas: [dica], explicacao });
+  const S = (titulo, texto, ops, dica, explicacao) => ({ tipo: "sinais", titulo, enunciado: "<p>" + texto + "</p>", opcoes: ops.map(([t, x]) => x === true ? { t, certo: true } : { t, certo: false, why: x }), dicas: [dica], explicacao });
+  const T = (titulo, texto, colunas, linhas, dica, explicacao) => ({ tipo: "tabela", titulo, enunciado: "<p>" + texto + "</p>", colunas, linhas: linhas.map(([t, op, r]) => [t, op ? { op, r } : { r }]), dicas: [dica], explicacao });
+  const CA = (titulo, tam, pares, explicacao) => ({ tipo: "caca", titulo, tam, palavras: pares.map(x => x[0]), pistas: pares.map(x => x[1]), explicacao });
+  const ME = (titulo, pares, explicacao) => ({ tipo: "memoria", titulo, porRodada: 3, pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const de = (m, x) => Object.assign(x, { de: m });
+  /* M1 · direitos autorais */
+  bonus("m1", tira("m1", "turbo", 1)); { const comp = tira("m1", "turbo", 0); tira("m1", "desafio", 1); A.m1.desafio.push(comp,   // o crédito em ordem já está no Básico
+    T("O que falta neste crédito?", "Um crédito completo tem <strong>autor · site · licença</strong>. Descubra o que falta.", ["Crédito", "Falta"], [["Foto: Maria Souza · CC BY", ["o autor", "o site", "a licença", "nada"], "o site"], ["Foto: Banco de Imagens Livres · CC BY", ["o autor", "o site", "a licença", "nada"], "o autor"], ["Foto: João Reis · Banco de Imagens Livres · CC BY", ["o autor", "o site", "a licença", "nada"], "nada"], ["Foto: Lia Prado · Banco de Imagens Livres", ["o autor", "o site", "a licença", "nada"], "a licença"]], "Procure as três partes, uma por uma.", "Autor, site e licença: com as três partes, qualquer pessoa encontra a obra e sabe como pode usar.")); }
+  A.m1.turbo.push(T("🔢 Já é domínio público?", "No Brasil, a obra fica livre <strong>70 anos depois da morte</strong> do autor. <strong>Some</strong> 70 ao ano da morte (autores inventados). Estamos em 2027.", ["Autor", "Resposta"], [["Morreu em 1940: em que ano completa 70 anos?", null, "2010"], ["Morreu em 1940: a obra já é livre em 2027?", ["sim", "não"], "sim"], ["Morreu em 1980: em que ano completa 70 anos?", null, "2050"], ["Está vivo: a obra é livre?", ["sim", "não"], "não"]], "1940 + 70. Depois, compare com 2027.", "1940 + 70 = 2010: já passou, é livre · 1980 + 70 = 2050: ainda não · autor vivo: só com autorização ou licença."),
+  M("Plágio, citação ou inspiração?", "📚 Trabalhos da turma", [["P", "🚫 Plágio"], ["C", "✅ Citou certo"], ["I", "💡 Criou o seu"]], "Observe o que cada um fez com o trabalho de outra pessoa.", [["Copiou três frases e trocou só duas palavras, sem dizer de onde tirou.", "P", "Trocar palavras não muda o autor."], ["Escreveu uma frase entre aspas, com o nome do autor e o site.", "C", "Mostrou de quem é."], ["Leu vários textos e explicou do seu jeito, com as fontes no fim.", "C", "Palavras próprias e fontes."], ["Viu um cartaz bonito e fez outro, com desenho e frase novos.", "I", "A ideia inspirou; a obra é nova."], ["Pediu um texto pronto à IA e entregou como se fosse seu.", "P", "Não foi você quem escreveu."]], "Copiar escondido é plágio. Mostrar a fonte é citar. Criar algo novo é inspiração."),
+  S("O tema da feira (com a Tecnologia e sociedade do 3º bimestre 🔁)", "A equipe usa IA e imagens num cartaz. Marque as atitudes <strong>honestas</strong>.", [["Escrever “imagem criada com IA” embaixo da figura", true], ["Conferir numa fonte o que o chatbot respondeu", true], ["Pôr o crédito da foto CC BY", true], ["Dizer que a equipe desenhou o que a IA fez", "É dizer que é seu algo que não é."], ["Usar a foto com © porque é só para a escola", "Obra com © precisa de autorização."]], "Quem fez? De onde veio? Foi avisado?", "Crédito, conferência e aviso: assim o trabalho é honesto."));
+
+  /* M2 · direito de imagem */
+  bonus("m2", tira("m2", "turbo", 0)); { const pedir = tira("m2", "turbo", 0); tira("m2", "desafio", 1); A.m2.desafio.push(pedir,   // a ordem do que fazer já está no Básico
+    M("Entre amigos ou oficial?", "📸 Quem precisa autorizar?", [["C", "🙋 O próprio colega"], ["R", "👨‍👩‍👧 Pais ou responsáveis"]], "Todos têm 14 anos. Quem autoriza em cada caso?", [["Foto no grupo de amigos, só com os quatro da foto", "C", "Entre colegas, pergunte a cada um."], ["Foto na página oficial da escola", "R", "Publicação oficial com menor de idade."], ["Vídeo inscrito num concurso da cidade", "R", "Concurso é público e oficial."], ["Foto do time na propaganda de uma loja", "R", "Propaganda: só com os responsáveis."], ["Mandar para a colega a foto em que só ela aparece", "C", "A imagem é dela: mandar para ela não expõe."]], "Quanto mais gente vai ver, mais formal é a autorização.")); }
+  A.m2.turbo.push(T("🔢 Todos autorizaram?", "A foto da turma tem <strong>28 alunos</strong>. Para o site da escola, <strong>21</strong> famílias autorizaram, <strong>4</strong> disseram não e as outras não responderam. <strong>Some</strong> e <strong>subtraia</strong>.", ["Pergunta", "Resposta"], [["Quantas não responderam?", null, "3"], ["Quantos alunos ainda NÃO podem aparecer?", null, "7"], ["A escola pode publicar a foto com os 28?", ["sim", "não"], "não"], ["Se as que faltam disserem sim, quantos podem aparecer?", null, "24"]], "Silêncio não é autorização.", "28 − 21 − 4 = 3 · 4 + 3 = 7 · não pode · 21 + 3 = 24. Quem não autorizou fica fora da imagem."),
+  O("O print que se espalhou", "A conversa da Duda foi publicada em outro grupo. Coloque em ordem o que ela faz.", ["Guardar o print e anotar quem postou", "Contar para a mãe ou para a coordenação", "Pedir para apagarem a publicação", "Denunciar na plataforma, se não apagarem"], "A prova primeiro: a publicação pode sumir.", "Guardar → contar → pedir → denunciar. Funciona para foto, vídeo, áudio e conversa."),
+  M("De quem é o direito? (com a Missão 1 🔁)", "⚖️ Autor ou pessoa da foto?", [["A", "©️ Direito autoral"], ["I", "📸 Direito de imagem"], ["D", "🔁 Os dois"]], "O autor é quem <strong>fez</strong> a foto; a imagem é de quem <strong>aparece</strong> nela.", [["Usar o desenho de um artista sem dar o crédito", "A", "Faltou respeitar quem criou."], ["Postar o vídeo de um colega sem ele saber", "I", "Faltou respeitar quem aparece."], ["Pegar no site de um fotógrafo o retrato de uma menina e pôr num cartaz", "D", "O fotógrafo criou, e a menina aparece."], ["Copiar a letra de uma música e dizer que é sua", "A", "É plágio."], ["Publicar o áudio de uma colega", "I", "A voz também é imagem."]], "Quem fez e quem aparece podem ser pessoas diferentes: respeite as duas."));
+
+  /* M3 · verdade ou fake */
+  bonus("m3", tira("m3", "turbo", 1)); A.m3.turbo = []; tira("m3", "desafio", 1);   // os 3 passos já estão no Básico
+  A.m3.desafio.push(T("🔎 O que a leitura lateral mostrou?", "Você abriu outras abas. O que cada achado quer dizer?", ["O que você achou", "Então…"], [["A mesma foto num site de 2016", ["está fora de contexto", "é verdade", "é sátira"], "está fora de contexto"], ["O site se apresenta como “o jornal mais engraçado do Pará”", ["está fora de contexto", "é verdade", "é sátira"], "é sátira"], ["O órgão oficial e três jornais confirmam, com a mesma data", ["está fora de contexto", "é verdade", "foi editado"], "é verdade"], ["O vídeo inteiro mostra que a pessoa disse o contrário", ["é sátira", "é verdade", "foi editado"], "foi editado"]], "Volte à tabela dos tipos de conteúdo enganoso.", "Outra data: fora de contexto. Site de humor: sátira. Várias fontes: verdade. Vídeo inteiro diferente: editado."),
+  M("Verdade, confiança ou importância?", "🧭 Três perguntas do checador", [["V", "✅ Veracidade"], ["C", "🤝 Credibilidade"], ["R", "📌 Relevância"]], "Que coisa cada pergunta avalia?", [["“Isso aconteceu mesmo?”", "V", "É verdade?"], ["“Quem publicou costuma acertar?”", "C", "Dá para confiar?"], ["“Isso ajuda no meu trabalho sobre água?”", "R", "Importa para o que eu preciso?"], ["“O autor é um médico ou alguém sem nome?”", "C", "Fala de quem publicou."], ["“O texto é verdadeiro, mas fala de outro país. Serve?”", "R", "Verdade, mas talvez não sirva."]], "Uma notícia pode ser verdadeira e, mesmo assim, não servir para o seu trabalho."));
+  A.m3.turbo.push(T("🔢 A velocidade do boato", "Numa turma de <strong>30 alunos</strong>, um boato dobra a cada <strong>10 minutos</strong>: 1, 2, 4, 8… <strong>Multiplique</strong> por 2.", ["Pergunta", "Resposta"], [["Quantos sabem depois de 30 minutos?", null, "8"], ["E depois de 40 minutos?", null, "16"], ["Em quantos minutos todos os 30 podem saber?", null, "50"], ["Se os 2 primeiros não repassarem, quantos ficam sabendo?", null, "2"]], "A cada 10 minutos, o dobro: aos 10 são 2, aos 20 são 4.", "0 min: 1 · 10: 2 · 20: 4 · 30: 8 · 40: 16 · 50: 32, já é a turma toda. A sua pausa, no começo, vale por todos."),
+  O("Investigação completa", "Chegou uma foto com a frase “Isto aconteceu hoje na nossa cidade”. Coloque em ordem.", ["Parar e não repassar", "Fazer a busca reversa da foto", "Ver em que data e lugar ela apareceu primeiro", "Procurar a notícia em jornais e no site oficial", "Decidir e avisar quem mandou"], "A foto primeiro; depois, a notícia sobre ela.", "Parar → foto → origem → outras fontes → decidir. São os 3 passos, com a busca reversa no meio."),
+  S("Checar com respeito (com as Missões 1 e 2 🔁)", "Marque o que é <strong>verdade</strong>.", [["Quem fez uma foto verdadeira continua sendo o autor dela", true], ["Uma foto fora de contexto pode expor quem aparece", true], ["Citar a fonte original ajuda os outros a conferir", true], ["Posso repassar um boato sobre um colega se escrever “será?”", "Espalha e expõe do mesmo jeito."], ["Print de site é sempre prova de que é verdade", "O print pode ter sido editado."]], "Junte autor, imagem e fonte.", "Mentira também machuca pessoas de verdade: checar é uma forma de respeito."));
+
+  /* M4 · deepfakes */
+  bonus("m4", ME("memória da IA", [["Deepfake", "Falso, feito com IA, que imita alguém"], ["IA generativa", "Cria texto, imagem, voz e vídeo"], ["Sincronia", "Boca e fala juntas"], ["Vítima", "Quem sofre o dano"], ["TSE", "Proíbe deepfake na propaganda eleitoral"], ["Checar a fonte", "Vale mais que procurar sinais"]], "O sinal pode não aparecer: a fonte é que decide."));
+  { const comp = tira("m4", "turbo", 0); tira("m4", "turbo", 0); tira("m4", "desafio", 1); A.m4.desafio.push(comp,   // os sinais já estão na Mão na massa
+    M("Uso certo da IA?", "🤖 O que cada um criou", [["C", "✅ Pode"], ["A", "✋ Pode, se avisar"], ["N", "🚫 Não pode"]], "Pense: imita uma pessoa real? Avisou que é IA?", [["Uma paisagem com o aviso “criada com IA”", "C", "Inventada e avisada."], ["Um dragão para a capa, sem dizer que é IA", "A", "Falta só o aviso."], ["A voz da diretora dizendo que não tem aula", "N", "Imita uma pessoa real para enganar."], ["O rosto de um colega num vídeo de dança", "N", "É deepfake: desrespeita a imagem dele."], ["Um logotipo da equipe, com a legenda “feito com IA”", "C", "Honesto com quem vê."]], "Inventar pode, avisando. Imitar alguém para enganar ou zombar, nunca.")); }
+  A.m4.turbo.push(T("🕵️ Real, falso ou não dá para saber?", "Só os sinais não bastam. Junte o que se vê com o que a <strong>fonte</strong> diz.", ["O caso", "Conclusão"], [["Boca fora de sincronia, e a pessoa famosa disse que é falso", ["é falso", "é real", "ainda não sei"], "é falso"], ["Nenhum sinal estranho, e nenhum site fala do assunto", ["é falso", "é real", "ainda não sei"], "ainda não sei"], ["O canal oficial publicou, e os jornais mostram o mesmo vídeo", ["é falso", "é real", "ainda não sei"], "é real"], ["Imagem perfeita, mas a agência de checagem provou a montagem", ["é falso", "é real", "ainda não sei"], "é falso"]], "Sinal ajuda; fonte decide.", "Sem fonte, a resposta certa é “ainda não sei”. E quem não sabe não repassa."),
+  T("🔢 O golpe do famoso", "Um vídeo falso chega a <strong>20.000 pessoas</strong>. <strong>1 em cada 100</strong> clica, e <strong>metade</strong> de quem clica paga <strong>10 reais</strong> de “frete”.", ["Pergunta", "Resposta"], [["Quantas pessoas clicam?", null, "200"], ["Quantas pagam?", null, "100"], ["Quantos reais o golpista ganha?", null, "1000"]], "20.000 ÷ 100, depois ÷ 2, depois × 10.", "20.000 ÷ 100 = 200 · 200 ÷ 2 = 100 · 100 × 10 = 1000 reais, com um vídeo só. É por isso que há tantos."),
+  S("Um deepfake na turma (com as Missões 2 e 3 🔁)", "Circula um vídeo falso de um colega. Marque o que <strong>ajuda</strong>.", [["Guardar o link e o print", true], ["Mandar uma mensagem de apoio a ele", true], ["Avisar a coordenação", true], ["Denunciar na plataforma", true], ["Repassar dizendo “olha que falso”", "Mais gente vê, e ele sofre mais."], ["Fazer outro deepfake de quem criou", "Dois erros, duas vítimas."]], "Provas, apoio, adulto e denúncia.", "Quem vê também decide: parar em você ajuda o colega."));
+
+  /* M5 · planejar */
+  bonus("m5", CA("caça-palavras do plano", 11, [["TEMA", "Sobre o que é o guia"], ["PUBLICO", "Para quem é (sem acento)"], ["TAREFA", "Parte pequena, com um responsável"], ["CRONOGRAMA", "O que fica pronto em cada data"], ["DECOMPOR", "Dividir o grande em partes menores"]], "Tema, público, tarefa, cronograma e decompor."));
+  tira("m5", "turbo", 0); { const regras = tira("m5", "turbo", 0); tira("m5", "desafio", 1); A.m5.desafio.push(regras,   // o cronograma aparecia duas vezes
+    C("Decomponha o guia de senhas", "Separe as tarefas pequenas pelo responsável.", [["P", "Ana pesquisa", "🔎", "informação"], ["E", "Leo escreve", "✍️", "texto"], ["D", "Bia desenha", "🎨", "visual"], ["A", "Caio apresenta", "🎤", "fala"]], [["Achar no site oficial o que é senha forte", "🌐", "P"], ["Fazer frases curtas para o 6º ano", "📝", "E"], ["Criar o desenho do cadeado", "🔒", "D"], ["Treinar a fala com o relógio", "⏱️", "A"], ["Anotar de onde veio cada informação", "📚", "P"], ["Escolher cores e tamanho da letra", "🖍️", "D"]], "Um guia inteiro assusta; seis tarefas pequenas, não. Isso é decompor.")); }
+  A.m5.turbo.push(T("🔢 Cabe no tempo?", "São <strong>2 aulas de 50 minutos</strong>. Tarefas: plano <strong>15</strong> · pesquisa <strong>20</strong> · texto <strong>20</strong> · desenhos <strong>25</strong> · ensaio <strong>10</strong> · apresentação <strong>10</strong>.", ["Pergunta", "Minutos"], [["Quanto tempo a equipe tem?", null, "100"], ["Quanto as tarefas somam?", null, "100"], ["Texto e desenhos ao mesmo tempo levam 25. Quanto sobra?", null, "20"], ["A pesquisa atrasou 15 minutos. Ainda sobra quanto?", null, "5"]], "Fazer duas tarefas juntas: conta só a mais demorada.", "2 × 50 = 100 · a soma dá 100 · 20 + 25 viram 25, e sobram 20 · 20 − 15 = 5. Dividir bem cria uma folga para o imprevisto."),
+  O("O que depende do quê?", "Uma tarefa só começa quando a de antes termina. Coloque em ordem.", ["Escolher o tema e o público", "Pesquisar nas fontes", "Escrever os textos curtos", "Montar os slides com imagens e créditos", "Ensaiar a apresentação"], "Dá para ensaiar sem slide? E escrever sem pesquisar?", "Tema → pesquisa → texto → slides → ensaio. Saber o que depende do quê evita gente parada."),
+  M("Pode entrar no guia? (com as Missões 1, 2 e 3 🔁)", "📋 Revisão do guia para o 6º ano", [["S", "✅ Entra"], ["C", "🔧 Entra, com conserto"], ["N", "🚫 Fica fora"]], "Use o que você estudou no bimestre.", [["Foto CC BY sem o nome do autor", "C", "Falta o crédito: ponha e pronto."], ["Print da conversa particular de uma colega", "N", "Ninguém autorizou."], ["Dica tirada do site oficial, com a fonte escrita", "S", "Fonte original e citada."], ["“Dizem que senha com nome é ótima”", "N", "Sem fonte, e está errado."], ["Desenho da Bia, que é da equipe", "S", "Obra própria."]], "Crédito, autorização e fonte: o guia ensina também pelo exemplo."));
+
+  /* M6 · apresentar */
+  bonus("m6", ME("memória da apresentação", [["Rubrica", "Lista do que se avalia"], ["Critério", "O que é observado"], ["Slide", "Cada página da apresentação"], ["Feedback", "Algo bom e uma sugestão"], ["Clareza", "O 6º ano entenderia?"], ["Créditos", "De onde vieram as imagens"]], "Quem conhece a rubrica sabe o que melhorar antes de apresentar."));
+  tira("m6", "desafio", 1); { const ordem = tira("m6", "turbo", 0), fb = tira("m6", "turbo", 0); A.m6.desafio.push(ordem, fb); }   // os critérios já estão no Básico
+  A.m6.turbo.push(T("✂️ Enxugue o slide", "O slide do 6º ano precisa de pouco texto. Escolha a melhor versão.", ["Texto grande demais", "No slide"], [["“É muito importante que as pessoas usem senhas que sejam compridas, porque são difíceis de adivinhar.”", ["“Senha comprida protege mais.”", "“Senhas são muito importantes para as pessoas.”"], "“Senha comprida protege mais.”"], ["“Nunca, em nenhuma situação, devemos informar a alguém o código que chega.”", ["“O código chega ao celular.”", "“Código: só seu, sempre.”"], "“Código: só seu, sempre.”"], ["“Quando terminamos de usar o computador da escola, é preciso sair da conta.”", ["“Terminou? Saia da conta.”", "“Use o computador da escola.”"], "“Terminou? Saia da conta.”"]], "A frase curta ainda diz o que fazer?", "Cortar palavras, e não a ideia. O resto você explica falando."),
+  T("🔢 A nota da rubrica", "Cada critério vale de 0 a 2. A equipe tirou: <strong>conteúdo 2 · clareza 1 · criatividade 2 · créditos 0 · equipe 2</strong>. <strong>Some</strong>.", ["Pergunta", "Resposta"], [["Total de pontos", null, "7"], ["Com 5 critérios, qual é o máximo?", null, "10"], ["Pondo todos os créditos, o total vai para…", null, "9"], ["Que critério ainda dá para melhorar depois disso?", ["conteúdo", "clareza", "equipe"], "clareza"]], "5 × 2 é o máximo.", "2 + 1 + 2 + 0 + 2 = 7 · 5 × 2 = 10 · 7 + 2 = 9 · falta 1 em clareza. Escrever os créditos leva um minuto e vale 2 pontos."),
+  S("As perguntas da plateia (com as Missões 3, 4 e 5 🔁)", "O 6º ano perguntou. Marque as respostas <strong>certas</strong>.", [["“Para saber se é verdade, pesquise em outros sites.”", true], ["“Um vídeo perfeito também pode ser falso.”", true], ["“Não sei, mas vou procurar e te conto.”", true], ["“Se o famoso está no vídeo, pode clicar.”", "Pode ser deepfake usado em golpe."], ["“Todo mundo sabe disso, próxima!”", "Desrespeita quem perguntou."]], "Resposta honesta vale mais que resposta inventada.", "Dizer “não sei, vou procurar” também é responder bem."));
+
+  /* M7 · quem ganha com a mentira */
+  bonus("m7", tira("m7", "turbo", 1)); A.m7.turbo = []; tira("m7", "desafio", 1);   // os títulos já estão no Básico
+  A.m7.desafio.push(T("📰 Conserte o título", "Troque o caça-cliques por um título que <strong>conta o fato</strong>.", ["Caça-cliques", "Título honesto"], [["“Você não vai acreditar no que abriu na praça!”", ["“Biblioteca nova abre na praça sábado”", "“A novidade da praça que todos comentam”"], "“Biblioteca nova abre na praça sábado”"], ["“Este alimento está acabando com a sua saúde!”", ["“O perigo que mora na sua cozinha”", "“Refrigerante todo dia faz mal, diz estudo”"], "“Refrigerante todo dia faz mal, diz estudo”"], ["“O que o time fez no fim vai te chocar”", ["“Time vira o jogo no fim e ganha por 3 a 2”", "“Um final que ninguém esperava”"], "“Time vira o jogo no fim e ganha por 3 a 2”"]], "Depois de ler o título, você já sabe o que aconteceu?", "O título honesto conta; o caça-cliques esconde."),
+  M("Que emoção ele aperta?", "🎯 Por que dá vontade de repassar?", [["R", "😡 Raiva"], ["M", "😨 Medo"], ["C", "😲 Curiosidade"]], "Quem quer espalhar escolhe uma emoção.", [["“Olhem o absurdo que fizeram com os animais!”", "R", "Quer que você se irrite."], ["“Cuidado! O seu celular vai ser bloqueado amanhã!”", "M", "Assusta, e muitas vezes é falso."], ["“O segredo que ninguém te conta…”", "C", "Esconde para você clicar."], ["“Vão proibir tudo de que você gosta!”", "M", "Medo de perder algo."], ["“Adivinhe quem apareceu na festa!”", "C", "Quer o seu clique."]], "Sentiu forte? Pare. É a hora da pergunta de ouro."));
+  A.m7.turbo.push(T("🔢 Quanto vale a sua atenção?", "Um site inventado ganha <strong>2 reais a cada 1.000 cliques</strong>. <strong>Divida</strong> e <strong>multiplique</strong>.", ["Pergunta", "Reais"], [["Uma mentira teve 50.000 cliques. Quanto o site ganhou?", null, "100"], ["A correção teve 5.000 cliques. Quanto rendeu?", null, "10"], ["Quantos reais a mentira rendeu a mais?", null, "90"], ["10 mentiras de 50.000 cliques rendem…", null, "1000"]], "50.000 ÷ 1.000 = 50, e depois × 2.", "50 × 2 = 100 · 5 × 2 = 10 · 100 − 10 = 90 · 10 × 100 = 1000. A mentira chama mais cliques; sem clique, ela não rende nada."),
+  L("Quem ganha e quem perde?", "Ligue a história a quem <strong>perde</strong> com ela.", [["Perfil falso com apelidos ofensivos", "O colega humilhado"], ["Chá “milagroso” no lugar do remédio", "Quem está doente"], ["Montagem na véspera da eleição", "Os eleitores enganados"], ["Boato de que a loja vende produto estragado", "O dono e os empregados da loja"]], "Quase sempre alguém ganha, e alguém paga a conta."),
+  M("Siga o motivo (com as Missões 3 e 4 🔁)", "🔎 Casos da semana", [["D", "💰 Dinheiro"], ["P", "🗳️ Política"], ["O", "😠 Ódio"], ["E", "🤷 Engano"]], "Descubra o motivo mais provável.", [["Deepfake de um cantor vendendo um remédio por link", "D", "Quer vender um produto falso."], ["Vídeo cortado para um candidato parecer dizer o contrário", "P", "Quer mudar o voto."], ["Foto de 2016, repassada pelo avô como se fosse de hoje", "E", "Ele acreditou: explique com carinho."], ["Montagem que zomba da religião de um grupo", "O", "Quer humilhar."], ["“Clique antes que apaguem”, num site cheio de propaganda", "D", "Cada clique rende."]], "O tipo diz <strong>como</strong> enganaram; o motivo diz <strong>por quê</strong>."));
+
+  /* M8 · portfólio */
+  bonus("m8", tira("m8", "turbo", 0)); { const entra = tira("m8", "turbo", 0); tira("m8", "desafio", 1); A.m8.desafio.push(entra,   // a boa descrição já está na 1ª tarefa
+    T("📁 Um nome que se acha", "Nome bom: <strong>ano · tipo · assunto</strong>. Escolha o melhor para cada trabalho.", ["Trabalho", "Nome do arquivo"], [["Guia de senhas, feito em 2027", ["2027-guia-senhas", "guia novo final", "2027"], "2027-guia-senhas"], ["Vídeo sobre reciclagem, do 7º ano, em 2025", ["video7", "2025-video-reciclagem", "meu video legal"], "2025-video-reciclagem"], ["Programa do grafo da escola, de 2027", ["programa(3)", "grafo", "2027-programa-grafo-escola"], "2027-programa-grafo-escola"]], "Daqui a 3 anos, você saberia o que é só pelo nome?", "Com o ano no começo, os arquivos ficam em ordem sozinhos.")); }
+  A.m8.turbo.push({ id: "m8-sim-portfolio", tipo: "sim_pc", titulo: "🗂️ Simulador: monte a pasta do portfólio", enunciado: "<p>No <strong>computador de mentira</strong>, crie a pasta do portfólio, guarde os bons trabalhos e deixe de fora o que tem dado pessoal. O <strong>Bit</strong> confere cada passo.</p>",
+    abertas: ["exp"], inicioPasta: "Documentos", pastas: { "Documentos": [{ nome: "2027-guia-senhas", ext: "pptx", kb: 4200 }, { nome: "trabalho", ext: "docx", kb: 900 }, { nome: "2025-video-reciclagem", ext: "mp4", kb: 58000 }, { nome: "foto-da-identidade", ext: "jpg", kb: 2100, figura: "🪪" }] },
+    passos: [{ faca: "Clique com o <b>botão direito</b> na parte branca e escolha <b>Novo › Pasta</b>.", ok: "criar:pasta:Documentos", dica: "Botão direito embaixo dos arquivos, onde está vazio." },
+      { faca: "Dê o nome <b>portfolio</b> e aperte <b>Enter</b>.", ok: "/^renomear:pasta:.*>portfolio$/", dica: "Nome não está selecionado? Botão direito na Nova pasta › Renomear." },
+      { faca: "<b>Arraste</b> o <b>2027-guia-senhas</b> para a pasta <b>portfolio</b>.", ok: "mover:arq:2027-guia-senhas*>portfolio", onde: "arq:2027-guia-senhas", erros: { "mover:arq:foto-da-identidade*": "Documento tem dado pessoal: não entra no portfólio." } },
+      { faca: "Arraste também o <b>2025-video-reciclagem</b>.", ok: "mover:arq:2025-video-reciclagem*>portfolio", onde: "arq:2025-video-reciclagem", erros: { "mover:arq:foto-da-identidade*": "Documento tem dado pessoal: não entra no portfólio." } },
+      { faca: "Este <b>trabalho</b> é o programa do grafo, mas o nome não diz nada. <b>Botão direito</b> › <b>Renomear</b> e escreva <b>2027-grafo-escola</b>.", ok: "/^renomear:arq:.*>2027-grafo-escola(\\.docx)?$/", onde: "arq:trabalho", demo: [["renomear", "arq:trabalho", "2027-grafo-escola"]], dica: "Escreva com os tracinhos, sem espaços." }],
+    fimMsg: "Portfólio organizado! A foto do documento ficou fora: dado pessoal não entra.", explicacao: "Pasta própria, nomes com ano e assunto, só os bons trabalhos e nada de dado pessoal." },
+  T("✏️ Conte o que aprendeu", "A descrição diz o que é, quando fez e o que <strong>aprendeu</strong>. Que frase completa melhor?", ["Trabalho", "Aprendi a…"], [["Programa do grafo da escola", ["“usar vértices e arestas para achar o caminho mais curto.”", "“fazer um trabalho muito bonito.”"], "“usar vértices e arestas para achar o caminho mais curto.”"], ["Podcast sobre equidade digital", ["“ganhar nota boa em Informática.”", "“explicar por que o acesso não é igual para todos.”"], "“explicar por que o acesso não é igual para todos.”"], ["Checagem de uma notícia falsa", ["“abrir outras abas antes de acreditar.”", "“que a internet é grande.”"], "“abrir outras abas antes de acreditar.”"]], "Procure a frase que mostra uma habilidade.", "Nota e “ficou bonito” não mostram o que você sabe fazer. A habilidade, sim."),
+  S("O portfólio honesto (com as Missões 1, 2 e 6 🔁)", "Marque o que está <strong>certo</strong>.", [["Escrever quem fez parte da equipe, só com o primeiro nome", true], ["Dizer que uma imagem foi criada com IA", true], ["Pôr a licença CC BY nos seus desenhos", true], ["Colocar como seu um slide que o colega fez", "É plágio, mesmo dentro da equipe."], ["Pôr a foto da turma sem perguntar", "Cada um decide sobre a própria imagem."]], "Autor, imagem e equipe.", "O portfólio mostra o que você sabe e como você trabalha com os outros."));
+
+  /* Revisão */
+  A.rv.desafio.push(de("m1", T("Desafio M1: posso usar?", "Escolha.", ["Obra", "Posso usar?"], [["Foto CC BY", ["livremente", "com crédito", "só com autorização"], "com crédito"], ["Desenho com ©", ["livremente", "com crédito", "só com autorização"], "só com autorização"], ["Livro em domínio público", ["livremente", "com crédito", "só com autorização"], "livremente"]], "Símbolo ©, licença ou domínio público?", "CC BY: com crédito. ©: com autorização. Domínio público: livre.")),
+    de("m3", L("Desafio M3: que tipo é?", "Ligue o caso ao tipo de conteúdo enganoso.", [["Foto antiga postada como de hoje", "Fora de contexto"], ["Vídeo cortado no meio da frase", "Editado"], ["Notícia inventada, sem fonte", "Falso"], ["Piada repassada como verdade", "Sátira"]], "Contexto, corte, invenção ou humor.")),
+    de("m5", C("Desafio M5: que parte do plano?", "Separe as decisões da equipe.", [["P", "Público", "👥", "para quem"], ["F", "Formato", "🖼️", "como vai ser"], ["C", "Cronograma", "📅", "quando"]], [["Alunos do 6º ano", "🧒", "P"], ["Cinco slides com desenhos", "📊", "F"], ["Aula 1: plano. Aula 2: apresentação", "🗓️", "C"]], "Para quem, como e quando.")));
+  poe("rv", "turbo", 0, de("m2", O("Turbo M2: a imagem foi exposta", "Coloque em ordem.", ["Guardar prints e links", "Contar para um adulto", "Pedir para retirar", "Denunciar na plataforma"], "As provas vêm primeiro.", "Guardar → contar → pedir → denunciar.")),
+    de("m4", S("Turbo M4: deepfake", "Marque o que é <strong>verdade</strong>.", [["Pode não ter nenhum sinal", true], ["Deepfake de colega é cyberbullying", true], ["Se a imagem é boa, é real", "Só a fonte confirma."], ["É permitido na propaganda eleitoral", "O TSE proíbe."]], "Sinal ajuda, fonte decide.", "Cheque a fonte e respeite a imagem dos outros.")),
+    de("m6", M("Turbo M6: que critério é?", "📏 Rubrica do guia", [["C", "✅ Conteúdo"], ["L", "💬 Clareza"], ["K", "📚 Créditos"]], "Escolha o critério.", [["“O 6º ano não entendeu a palavra.”", "L", "Precisa ser simples."], ["“Uma informação estava errada.”", "C", "As informações precisam estar certas."], ["“De quem é esta foto?”", "K", "Faltou o crédito."]], "Conteúdo, clareza e créditos.")),
+    de("m7", M("Turbo M7: qual é o motivo?", "💰 Quem ganha?", [["D", "💰 Dinheiro"], ["H", "😂 Humor"], ["E", "🤷 Engano"]], "Descubra.", [["Site cheio de propaganda, com título chocante", "D", "Cada clique rende."], ["Página de piadas sobre futebol", "H", "Quer fazer rir."], ["A vizinha repassou, achando que ajudava", "E", "Ninguém ganhou."]], "Quem ganha se eu acreditar?")),
+    de("m8", S("Turbo M8: entra no portfólio?", "Marque o que entra.", [["O guia de senhas, com descrição", true], ["Os créditos das imagens", true], ["O número do meu documento", "É dado pessoal."], ["Todos os rascunhos", "Só os melhores trabalhos."]], "Melhores trabalhos, com crédito.", "De 3 a 5 trabalhos, descritos, com crédito e sem dado pessoal.")));
+
+  /* Onde eu uso isso?: situações novas no lugar das que repetiam a Mão na massa */
+  A.m2.aplicar[0] = M("🛠️ Na vida real: pode publicar?", "📸 Depois da festa junina", [["S", "✅ Pode"], ["P", "🙋 Pergunte antes"], ["N", "❌ Não pode"]], "O que fazer com cada arquivo do seu celular?", [["A foto da fogueira, sem ninguém", "S", "Não aparece nenhuma pessoa."], ["A foto da quadrilha, com seis colegas", "P", "Cada um decide sobre a sua imagem."], ["O vídeo do tombo da Lia, que pediu para apagar", "N", "Ela já disse não."], ["A sua selfie com o chapéu de palha", "S", "A imagem é sua. Confira o que aparece no fundo."], ["O áudio do amigo contando um segredo", "N", "A voz é dele, e era particular."]], "Ninguém aparece ou só você: pode. Tem gente: pergunte. Disse não: não.");
+  A.m3.aplicar[0] = M("🛠️ Na vida real: que tipo de conteúdo enganoso?", "📲 O grupo do bairro", [["F", "❌ Falso"], ["C", "🕰️ Fora de contexto"], ["E", "✂️ Editado"], ["S", "😂 Sátira"]], "Descubra o que cada mensagem é.", [["Foto de uma ponte caída em outro estado, com a frase “foi aqui, ontem”", "C", "A foto é real; o lugar e a data, não."], ["“Beber água quente cura todas as doenças”, sem nenhuma fonte", "F", "Inventado, e pode fazer mal."], ["Print do site de piadas: “Cidade troca os ônibus por canoas”", "S", "Humor repassado como verdade."], ["Fala do prefeito cortada antes do “não”", "E", "O corte mudou o sentido."]], "Pergunte: é invenção, é antigo, foi cortado ou é piada?");
+  A.m7.aplicar[0] = M("🛠️ Na vida real: qual é o motivo?", "📩 As mensagens da semana", [["D", "💰 Dinheiro"], ["P", "🗳️ Política"], ["O", "😠 Ódio"], ["H", "😂 Humor"], ["E", "🤷 Engano"]], "Quem ganha com cada uma?", [["“Pílula que emagrece dormindo: só 89 reais!”", "D", "Vende um produto falso."], ["Áudio falso contra um candidato, na semana do voto", "P", "Quer mudar a eleição."], ["Página criada só para xingar quem torce para outro time", "O", "Quer ofender um grupo."], ["“Gato é eleito síndico do prédio”, num site de piadas", "H", "Quer fazer rir."], ["O padrinho repassa um aviso antigo de falta de água", "E", "Achou que ajudava."]], "Dinheiro, voto, ofensa, riso ou engano: descobrir o motivo ajuda a não cair.");
+  A.m8.aplicar[0] = T("🛠️ Na vida real: o portfólio da Júlia", "A Júlia vai mostrar o portfólio numa seleção de um curso. O que ela faz com cada item?", ["Item", "O que fazer"], [["O melhor vídeo, sem descrição", ["escrever a descrição", "tirar do portfólio", "deixar como está"], "escrever a descrição"], ["Um rascunho pela metade", ["escrever a descrição", "tirar do portfólio", "deixar como está"], "tirar do portfólio"], ["O guia de senhas, com descrição e créditos", ["escrever a descrição", "tirar do portfólio", "deixar como está"], "deixar como está"], ["A capa com o telefone dela", ["apagar o telefone", "aumentar o telefone", "deixar como está"], "apagar o telefone"]], "Bom, descrito, com crédito e sem dado pessoal.", "Falta descrição: escreva. Rascunho: tire. Pronto: deixe. Dado pessoal: apague.");
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. Todas as palavras estão no 🧠 Resumo da Aula.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

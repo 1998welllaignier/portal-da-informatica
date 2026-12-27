@@ -80,7 +80,7 @@ Uma foto, um texto ou uma música guardados no computador são **arquivos**. Qua
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada etiqueta do pacote à sua função, coloque os pacotes em ordem e responda o que acontece com um pacote perdido.
 🟡 **Desafio** — no portal: remonte a mensagem que chegou fora de ordem.
-🔴 **Turbo** — no portal: jogo da memória dos pacotes.
+🔴 **Turbo** — no portal: ache o pacote que se perdeu e o que ainda falta chegar.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -124,7 +124,7 @@ Do seu celular até o site, cada pacote passa por várias paradas:
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque as paradas em ordem, ligue cada termo ao seu significado e responda sobre o caminho de cada pacote.
 🟡 **Desafio** — no portal: a estrada quebrou! Por onde o pacote vai?
-🔴 **Turbo** — no portal: complete o texto do caminho.
+🔴 **Turbo** — no portal: descubra o caminho mais rápido e siga um vídeo de Portugal até o seu celular.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O roteador escolhe o caminho dos pacotes.
@@ -224,7 +224,7 @@ Além do conteúdo, todo arquivo guarda **informações sobre ele mesmo**: os **
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada metadado ao seu exemplo, separe a organização boa da ruim e coloque as pastas e o arquivo em ordem, do mais de fora para o mais de dentro.
 🟡 **Desafio** — no portal: arrume a Área de Trabalho bagunçada da Lia.
-🔴 **Turbo** — no portal: caça-palavras da organização.
+🔴 **Turbo** — no portal: seja o detetive dos metadados.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Metadados são informações sobre o arquivo.
@@ -285,7 +285,7 @@ Cada aparelho trocado antes da hora faz **todo esse caminho de novo**: mais mina
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada tipo de obsolescência ao seu exemplo, separe necessidade e desejo e marque os cuidados que fazem o aparelho durar mais.
 🟡 **Desafio** — no portal: o Davi quer trocar de celular. Ajude a decidir.
-🔴 **Turbo** — no portal: complete o texto do consumo consciente.
+🔴 **Turbo** — no portal: quantos celulares cada família usa em 12 anos?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Obsolescência é quando um aparelho fica ultrapassado antes da hora.
@@ -330,7 +330,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que é lixo eletrônico, ligue cada R ao que fazer e decida o destino certo de cada aparelho.
 🟡 **Desafio** — no portal: a campanha de coleta da escola.
-🔴 **Turbo** — no portal: coloque os 5 Rs em ordem.
+🔴 **Turbo** — no portal: coloque os 5 Rs em ordem e escolha o melhor R para cada caso.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Pilha é lixo eletrônico.
@@ -371,7 +371,7 @@ Foto de colega no grupo: só pedindo antes. Ofender, expor ou atrapalhar desresp
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada combinado ao seu motivo, separe as mensagens que respeitam e as que desrespeitam e responda o que fazer se alguém for ofendido.
 🟡 **Desafio** — no portal: o grupo da turma do 6º B.
-🔴 **Turbo** — no portal: jogo da memória dos combinados.
+🔴 **Turbo** — no portal: o que quem é ético faz quando alguém é ofendido no grupo.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) No grupo, escrevo como se a pessoa estivesse na minha frente.
@@ -410,7 +410,7 @@ Como fazer o backup: escolher os arquivos importantes, **copiar** para outro lug
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada lugar à sua vantagem, coloque em ordem os passos do backup e responda sobre a regra 3-2-1.
 🟡 **Desafio** — no portal: quem perdeu e quem não perdeu os arquivos?
-🔴 **Turbo** — no portal: caça-palavras do backup.
+🔴 **Turbo** — no portal: a regra 3-2-1 na prática e as contas do pen drive.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Backup é uma cópia de segurança dos arquivos.

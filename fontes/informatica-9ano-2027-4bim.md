@@ -80,7 +80,7 @@ Quem cria uma música, foto, texto, desenho ou vídeo é o **autor** e tem o **d
 ### 🎯 Missão
 🟢 **Básico** — no portal: decida se pode ou não pode usar cada obra, ligue cada termo ao seu significado e monte o crédito certo.
 🟡 **Desafio** — no portal: o trabalho de Ciências: o que está certo e o que é plágio?
-🔴 **Turbo** — no portal: complete o texto do direito autoral.
+🔴 **Turbo** — no portal: descubra se a obra já é domínio público e separe plágio de citação.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -120,7 +120,7 @@ O **direito de imagem** garante que **ninguém** pode publicar a sua foto, o seu
 ### 🎯 Missão
 🟢 **Básico** — no portal: decida se pode publicar cada imagem, coloque em ordem o que fazer se a sua imagem for exposta e responda sobre a autorização.
 🟡 **Desafio** — no portal: as fotos da formatura: o que fazer em cada caso?
-🔴 **Turbo** — no portal: jogo da memória do direito de imagem.
+🔴 **Turbo** — no portal: todos autorizaram? Faça as contas da foto da turma.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Posso publicar a foto de alguém sem autorização se ela estiver bonita.
@@ -185,7 +185,7 @@ Assim, você avalia três coisas: a **veracidade** (é verdade?), a **credibilid
 ### 🎯 Missão
 🟢 **Básico** — no portal: descubra o tipo de cada conteúdo enganoso, coloque em ordem a pausa dos 3 passos e ligue cada técnica ao que ela faz.
 🟡 **Desafio** — no portal: investigue a notícia com a leitura lateral.
-🔴 **Turbo** — no portal: caça-palavras da verdade.
+🔴 **Turbo** — no portal: a velocidade do boato e uma investigação completa.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Leitura lateral é pesquisar em outras fontes, em outras abas.
@@ -230,7 +230,7 @@ A **inteligência artificial generativa** cria textos, imagens, vozes e vídeos 
 ### 🎯 Missão
 🟢 **Básico** — no portal: marque os sinais de deepfake, ligue cada termo ao seu significado e responda o que fazer se for vítima.
 🟡 **Desafio** — no portal: o vídeo do jogador famoso: verdade ou deepfake?
-🔴 **Turbo** — no portal: complete o texto do deepfake.
+🔴 **Turbo** — no portal: real, falso ou ainda não dá para saber?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Deepfake é um vídeo, foto ou áudio falso feito com IA.
@@ -272,7 +272,7 @@ O seu **projeto de conclusão** do Ensino Fundamental: um **guia digital para o 
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada parte do plano à sua pergunta, coloque o projeto em ordem e separe o que pode e o que não pode no projeto.
 🟡 **Desafio** — no portal: monte o plano da equipe.
-🔴 **Turbo** — no portal: o cronograma do projeto.
+🔴 **Turbo** — no portal: o plano cabe no tempo? Faça as contas do cronograma.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O público do guia são os alunos do 6º ano.
@@ -319,7 +319,7 @@ O plano do projeto tem **tema**, **público**, **formato**, **tarefas**, **crono
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que ajuda e o que atrapalha a apresentação, ligue cada critério à sua pergunta e escolha o melhor feedback.
 🟡 **Desafio** — no portal: avalie o slide com a rubrica.
-🔴 **Turbo** — no portal: coloque em ordem a apresentação da equipe.
+🔴 **Turbo** — no portal: enxugue o texto dos slides e some a nota da rubrica.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Slide com muito texto e letra pequena ajuda o público.
@@ -358,7 +358,7 @@ Toda informação falsa tem um **motivo**. Descobrir **quem ganha** ajuda a desc
 ### 🎯 Missão
 🟢 **Básico** — no portal: descubra o motivo de cada mensagem, ligue cada termo ao seu significado e responda a pergunta de ouro.
 🟡 **Desafio** — no portal: siga o dinheiro: quem ganha com o clique?
-🔴 **Turbo** — no portal: jogo da memória dos motivos.
+🔴 **Turbo** — no portal: quanto vale a sua atenção? Siga o dinheiro dos cliques.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Toda informação falsa tem um motivo.
@@ -396,7 +396,7 @@ Motivos da desinformação: **dinheiro**, **política**, **ódio**, **humor** e 
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque os passos em ordem, separe o que pode e o que não pode no portfólio e escolha o melhor nome de arquivo.
 🟡 **Desafio** — no portal: a descrição do trabalho.
-🔴 **Turbo** — no portal: caça-palavras do portfólio.
+🔴 **Turbo** — no portal: monte a pasta do portfólio no simulador do computador.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Portfólio é uma coleção dos melhores trabalhos.

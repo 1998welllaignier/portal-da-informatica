@@ -82,7 +82,7 @@ Bem-vindo ao 4º bimestre! O tema é **Privacidade**: o que são os seus dados, 
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe o que é dado pessoal, marque o que pode identificar alguém e responda às três perguntas antes de informar um dado.
 🟡 **Desafio** — no portal: o cadastro da promoção: o que ele precisa mesmo?
-🔴 **Turbo** — no portal: jogo da memória dos dados pessoais.
+🔴 **Turbo** — no portal: quantas pistas bastam para achar um aluno?
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -132,7 +132,7 @@ Quem fiscaliza a LGPD é a **ANPD** (Agência Nacional de Proteção de Dados). 
 ### 🎯 Missão
 🟢 **Básico** — no portal: separe dados pessoais comuns e sensíveis, ligue cada direito da LGPD ao que ele permite e responda sobre a ANPD.
 🟡 **Desafio** — no portal: o aplicativo de jogos pediu dados de saúde: e agora?
-🔴 **Turbo** — no portal: complete o texto da LGPD.
+🔴 **Turbo** — no portal: escreva o pedido certo para cada direito da LGPD.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Dados de saúde são dados sensíveis.
@@ -172,7 +172,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada hábito ao seu motivo, marque o que protege a conta e coloque em ordem o que fazer depois de um alerta.
 🟡 **Desafio** — no portal: os alertas da semana: fui eu ou é invasão?
-🔴 **Turbo** — no portal: caça-palavras da segurança.
+🔴 **Turbo** — no portal: descubra o estrago de uma senha repetida.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Usar a mesma senha em tudo é seguro.
@@ -213,7 +213,7 @@ Quase todo aplicativo tem um menu de **privacidade** (em **Configurações**). L
 ### 🎯 Missão
 🟢 **Básico** — no portal: escolha a opção mais protegida de cada configuração, ligue cada termo ao seu significado e responda: bloquear ou silenciar?
 🟡 **Desafio** — no portal: configure a conta da Júlia.
-🔴 **Turbo** — no portal: coloque em ordem a revisão da privacidade.
+🔴 **Turbo** — no portal: a revisão da privacidade, em ordem.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na conta privada, só quem você aceita vê os posts.
@@ -253,7 +253,7 @@ O projeto do bimestre: um **guia de privacidade** com dicas para um **público**
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada parte do plano à sua pergunta, separe o que pode e o que não pode no guia e escolha a linguagem para cada público.
 🟡 **Desafio** — no portal: monte o plano do guia para os avós.
-🔴 **Turbo** — no portal: coloque as etapas do projeto em ordem.
+🔴 **Turbo** — no portal: coloque as etapas do projeto em ordem e faça o calendário da equipe.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O público é para quem o guia é feito.
@@ -297,7 +297,7 @@ O plano do guia: **tema**, **público**, **formato**, **tarefas** e **fontes**. 
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada critério à sua pergunta, separe o que ajuda e o que atrapalha e escolha o melhor feedback.
 🟡 **Desafio** — no portal: avalie o cartaz com a rubrica.
-🔴 **Turbo** — no portal: jogo da memória da apresentação.
+🔴 **Turbo** — no portal: some os pontos da rubrica e cuide do tempo da apresentação.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Uma dica por slide fica mais fácil de lembrar.
@@ -338,7 +338,7 @@ O celular sabe onde você está pelo **GPS**, pelo **Wi-Fi** e pelas **antenas**
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada lugar onde a localização aparece ao seu risco, marque o que protege e responda sobre os metadados.
 🟡 **Desafio** — no portal: o passeio da Bia: postar agora ou depois?
-🔴 **Turbo** — no portal: complete o texto da localização.
+🔴 **Turbo** — no portal: o que um post entrega a um desconhecido?
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) A foto pode guardar nos metadados o lugar onde foi tirada.
@@ -377,7 +377,7 @@ O celular sabe onde você está (**GPS**, Wi-Fi, antenas). A localização apare
 ### 🎯 Missão
 🟢 **Básico** — no portal: descubra o golpe de cada mensagem, coloque em ordem o que fazer depois de um vazamento e responda à pergunta da regra de ouro.
 🟡 **Desafio** — no portal: a ligação que sabia tudo.
-🔴 **Turbo** — no portal: caça-palavras do vazamento.
+🔴 **Turbo** — no portal: por dentro do golpe: descubra onde quebrar a corrente.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Vazamento é quando dados de muitas pessoas escapam.

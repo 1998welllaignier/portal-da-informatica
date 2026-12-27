@@ -4,7 +4,7 @@
    Professor Welington Laignier · Portal da Informática
    ============================================================ */
 (function () {
-  const E = (titulo, p, opcoes, explicacao) => ({ tipo: "escolha", titulo, perguntas: [{ p, opcoes, certo: 0 }], explicacao });
+  const E = (titulo, p, opcoes, explicacao, why) => ({ tipo: "escolha", titulo, perguntas: [{ p, opcoes, certo: 0, why }], explicacao });
   const SIGNIF = "<p>Veja o <strong>📖 O que significa?</strong>.</p>";
 PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
   m1: {
@@ -13,56 +13,56 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
       itens: [{ t: "Foto CC BY", c: "L" }, { t: "Música “todos os direitos reservados”", c: "A" }, { t: "Obra em domínio público", c: "L" }], explicacao: "CC BY e domínio público: livres; ©: só com autorização." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Autor", b: "Quem criou" }, { a: "Crédito", b: "Escrever o nome do autor" }, { a: "Plágio", b: "Copiar e dizer que é seu" }], explicacao: "Autor, crédito e plágio." },
-      E("Passo 2 · CC BY", "Com CC BY, eu posso usar:", ["Dando o crédito", "Sem dizer nada"], "Dando o crédito."),
-      E("Passo 3 · Plágio", "Copiar o trabalho do colega e dizer que é meu é:", ["Plágio", "Crédito"], "Plágio.")],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Plágio é dar crédito", opcoes: ["Plágio é dar crédito", "Plágio é copiar e dizer que é seu"], certo: "Plágio é copiar e dizer que é seu" } }]
+      E("Passo 2 · CC BY", "Com CC BY, eu posso usar:", ["Dando o crédito", "Sem dizer nada"], "Dando o crédito.", "Escrevo o nome do autor."),
+      E("Passo 3 · Plágio", "Copiar o trabalho do colega e dizer que é meu é:", ["Plágio", "Crédito"], "Plágio.", "O trabalho é dele.")],
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Plágio é dar crédito", opcoes: ["Plágio é dar crédito", "Plágio é copiar e dizer que é seu", "Plágio é pedir ajuda"], certo: "Plágio é copiar e dizer que é seu" } }]
   },
   m2: {
     pratica: [{ tipo: "classificar", titulo: "Pode publicar?", enunciado: "<p>Veja a tabela <strong>Situação · Pode publicar?</strong>.</p>",
       categorias: [{ id: "S", rot: "✅ Pode" }, { id: "N", rot: "❌ Não pode" }],
       itens: [{ t: "Todos disseram “pode postar”", c: "S" }, { t: "Foto do colega dormindo", c: "N" }], explicacao: "Com autorização pode; sem, não." }],
     basico: [
-      E("Passo 1 · Antes de postar", "Antes de postar a foto de alguém, eu:", ["Pergunto", "Posto logo"], "Pergunto."),
+      E("Passo 1 · Antes de postar", "Antes de postar a foto de alguém, eu:", ["Pergunto", "Posto logo"], "Pergunto.", "A imagem é da pessoa."),
       { tipo: "ordenar", titulo: "Passo 2 · Minha foto foi exposta", itens: ["Guardar as provas", "Contar para um adulto"], explicacao: "Provas primeiro, depois um adulto." },
       { tipo: "ligar", titulo: "Passo 3 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Direito de imagem", b: "Precisa de autorização para publicar" }, { a: "Autorização", b: "A pessoa deixar" }], explicacao: "Direito de imagem e autorização." }],
-    vf: [{ v: true }, { v: false, corrigir: { trecho: "pode ser postada", opcoes: ["pode ser postada", "não pode ser postada"], certo: "não pode ser postada" } }, { v: true }]
+    vf: [{ v: true }, { v: false, corrigir: { trecho: "pode ser postada", opcoes: ["pode ser postada", "não pode ser postada", "pode ser postada com filtro"], certo: "não pode ser postada" } }, { v: true }]
   },
   m3: {
     pratica: [{ tipo: "ordenar", titulo: "A pausa", enunciado: "<p>Veja a tabela <strong>Técnica · Como fazer</strong>.</p>", itens: ["Pare", "Pesquise", "Decida"], explicacao: "Pare → pesquise → decida." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Leitura lateral", b: "Pesquisar em outros sites" }, { a: "Sátira", b: "Notícia de humor" }], explicacao: "Leitura lateral e sátira." },
-      E("Passo 2 · Leitura lateral", "Na leitura lateral, eu pesquiso:", ["Em outras abas", "Só no site suspeito"], "Em outras abas."),
-      E("Passo 3 · Sátira", "Sátira é:", ["Notícia de humor", "Sempre verdade"], "Notícia de humor."),
+      E("Passo 2 · Leitura lateral", "Na leitura lateral, eu pesquiso:", ["Em outras abas", "Só no site suspeito"], "Em outras abas.", "Outros sites ajudam a conferir."),
+      E("Passo 3 · Sátira", "Sátira é:", ["Notícia de humor", "Sempre verdade"], "Notícia de humor.", "É para rir."),
       { tipo: "classificar", titulo: "Passo 4 · Para que foi espalhada?", enunciado: "<p>Veja a tabela <strong>Propósito · A pista</strong>.</p>", categorias: [{ id: "I", rot: "📰 Informar" }, { id: "D", rot: "💰 Dinheiro" }, { id: "G", rot: "🎣 Golpe" }, { id: "R", rot: "😂 Rir" }], itens: [{ t: "Aviso da escola com data e site oficial", c: "I" }, { t: "“VOCÊ NÃO VAI ACREDITAR!!!” (clique aqui)", c: "D" }, { t: "“Ganhou um prêmio! Mande seus dados”", c: "G" }, { t: "Perfil de humor inventa recreio de 3 horas", c: "R" }], explicacao: "Informar tem fonte; dinheiro vem do clique; golpe pede dados; humor é para rir." }
     ],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Sátira é sempre verdade", opcoes: ["Sátira é sempre verdade", "Sátira é humor"], certo: "Sátira é humor" } }]
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Sátira é sempre verdade", opcoes: ["Sátira é sempre verdade", "Sátira é humor", "Sátira é uma senha"], certo: "Sátira é humor" } }]
   },
   m4: {
     pratica: [{ tipo: "sinais", titulo: "Sinais de deepfake", enunciado: "<p>Veja a tabela <strong>Sinal · O que observar</strong>. Marque <strong>só</strong> os sinais.</p>",
       opcoes: [{ t: "Boca não acompanha a fala", certo: true }, { t: "Voz de robô", certo: true }, { t: "Presente fácil por link", certo: true }, { t: "Vídeo com som", certo: false }], explicacao: "Boca, voz e promessa fácil." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Deepfake", b: "Vídeo, foto ou áudio falso feito com IA" }, { a: "IA", b: "Inteligência artificial" }], explicacao: "Deepfake e IA." },
-      E("Passo 2 · Deepfake de colega", "Fazer deepfake de um colega é:", ["Cyberbullying", "Brincadeira sem problema"], "Cyberbullying."),
-      E("Passo 3 · O link", "Vídeo de famoso dando presente por link. Eu:", ["Não clico", "Clico logo"], "Não clique.")],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é brincadeira sem problema", opcoes: ["é brincadeira sem problema", "é cyberbullying"], certo: "é cyberbullying" } }]
+      E("Passo 2 · Deepfake de colega", "Fazer deepfake de um colega é:", ["Cyberbullying", "Brincadeira sem problema"], "Cyberbullying.", "Machuca e pode ser crime."),
+      E("Passo 3 · O link", "Vídeo de famoso dando presente por link. Eu:", ["Não clico", "Clico logo"], "Não clique.", "Pode ser golpe.")],
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "é brincadeira sem problema", opcoes: ["é brincadeira sem problema", "é cyberbullying", "é um presente"], certo: "é cyberbullying" } }]
   },
   m5: {
     pratica: [{ tipo: "ligar", titulo: "Cada parte do plano", enunciado: "<p>Veja a tabela <strong>Parte · Pergunta · Exemplo</strong>.</p>",
       pares: [{ a: "🎯 Tema", b: "Sobre o que é?" }, { a: "👥 Público", b: "Para quem é?" }, { a: "🧩 Tarefas", b: "Quem faz o quê?" }], explicacao: "Tema, público e tarefas." }],
     basico: [
-      E("Passo 1 · O público", "O público do guia é:", ["O 6º ano", "Ninguém"], "O 6º ano."),
+      E("Passo 1 · O público", "O público do guia é:", ["O 6º ano", "Ninguém"], "O 6º ano.", "O guia é para eles."),
       { tipo: "classificar", titulo: "Passo 2 · Pode no projeto?", categorias: [{ id: "S", rot: "✅ Pode" }, { id: "N", rot: "🚫 Não pode" }], itens: [{ t: "Desenho da própria equipe", c: "S" }, { t: "Foto de colega sem pedir", c: "N" }], explicacao: "Desenho próprio pode; foto sem pedir, não." },
-      E("Passo 3 · Tarefas", "Na equipe:", ["Cada um faz uma tarefa", "Uma pessoa faz tudo"], "Cada um faz uma tarefa.")],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Posso usar fotos de colegas sem pedir", opcoes: ["Posso usar fotos de colegas sem pedir", "Não posso usar fotos de colegas sem pedir"], certo: "Não posso usar fotos de colegas sem pedir" } }]
+      E("Passo 3 · Tarefas", "Na equipe:", ["Cada um faz uma tarefa", "Uma pessoa faz tudo"], "Cada um faz uma tarefa.", "Todos ajudam.")],
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Posso usar fotos de colegas sem pedir", opcoes: ["Posso usar fotos de colegas sem pedir", "Não posso usar fotos de colegas sem pedir", "Uso as fotos e aviso depois"], certo: "Não posso usar fotos de colegas sem pedir" } }]
   },
   m6: {
     pratica: [{ tipo: "ligar", titulo: "Cada critério e a pergunta", enunciado: "<p>Veja a tabela <strong>Critério · Pergunta</strong>.</p>",
       pares: [{ a: "✅ Conteúdo", b: "Está certo?" }, { a: "💬 Clareza", b: "O 6º ano entende?" }, { a: "📚 Créditos", b: "Tem as fontes?" }], explicacao: "Conteúdo, clareza e créditos." }],
     basico: [
-      E("Passo 1 · Feedback", "O melhor feedback é:", ["“Gostei! Sugestão: aumentar a letra.”", "“Ficou ruim.”"], "Algo bom + sugestão."),
+      E("Passo 1 · Feedback", "O melhor feedback é:", ["“Gostei! Letra maior.”", "“Ficou muito ruim.”"], "Algo bom + sugestão.", "Tem algo bom e uma ideia."),
       { tipo: "classificar", titulo: "Passo 2 · Ajuda ou atrapalha?", categorias: [{ id: "A", rot: "👍 Ajuda" }, { id: "T", rot: "👎 Atrapalha" }], itens: [{ t: "Letra grande", c: "A" }, { t: "Muito texto no slide", c: "T" }], explicacao: "Letra grande ajuda; muito texto atrapalha." },
-      E("Passo 3 · No fim", "No fim da apresentação, eu mostro:", ["As fontes", "O meu telefone"], "As fontes.")],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Slide com letra pequena é melhor", opcoes: ["Slide com letra pequena é melhor", "Slide com letra grande é melhor"], certo: "Slide com letra grande é melhor" } }]
+      E("Passo 3 · No fim", "No fim da apresentação, eu mostro:", ["As fontes", "O meu telefone"], "As fontes.", "É respeitar quem criou.")],
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Slide com letra pequena é melhor", opcoes: ["Slide com letra pequena é melhor", "Slide com letra grande é melhor", "Slide sem letra é melhor"], certo: "Slide com letra grande é melhor" } }]
   },
   m7: {
     pratica: [{ tipo: "classificar", titulo: "Qual é o motivo?", enunciado: "<p>Veja a tabela <strong>Motivo · Como ganha · Exemplo</strong>.</p>",
@@ -70,28 +70,28 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
       itens: [{ t: "“Você não vai acreditar!” com anúncios", c: "D" }, { t: "Site de humor", c: "H" }, { t: "Repassou sem checar", c: "E" }], explicacao: "Anúncios = dinheiro; piada = humor; sem checar = engano." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Motivo", b: "A razão de fazer algo" }, { a: "Caça-cliques", b: "Título chocante" }], explicacao: "Motivo e caça-cliques." },
-      E("Passo 2 · A pergunta de ouro", "A pergunta de ouro é:", ["Quem ganha se eu acreditar?", "Quantas curtidas tem?"], "Quem ganha?"),
-      E("Passo 3 · Engano", "Quem repassa por engano:", ["Não ganha nada", "Ganha dinheiro"], "Não ganha nada.")],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "ganha dinheiro", opcoes: ["ganha dinheiro", "não ganha nada"], certo: "não ganha nada" } }]
+      E("Passo 2 · A pergunta de ouro", "A pergunta de ouro é:", ["Quem ganha se eu acreditar?", "Quantas curtidas tem?"], "Quem ganha?", "Quem mente quer alguma coisa."),
+      E("Passo 3 · Engano", "Quem repassa por engano:", ["Não ganha nada", "Ganha dinheiro"], "Não ganha nada.", "Só acreditou e repassou.")],
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "ganha dinheiro", opcoes: ["ganha dinheiro", "não ganha nada", "ganha votos"], certo: "não ganha nada" } }]
   },
   m8: {
     pratica: [{ tipo: "ordenar", titulo: "Monte o portfólio", enunciado: "<p>Veja a tabela <strong>Passo · O que fazer</strong>.</p>", itens: ["Escolher os melhores trabalhos", "Guardar numa pasta", "Não colocar endereço nem telefone"], explicacao: "Escolher → pasta → proteger." }],
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Portfólio", b: "Os melhores trabalhos" }, { a: "Pasta", b: "Onde se guardam arquivos" }], explicacao: "Portfólio e pasta." },
       { tipo: "classificar", titulo: "Passo 2 · Entra ou não?", categorias: [{ id: "S", rot: "✅ Entra" }, { id: "N", rot: "🚫 Não entra" }], itens: [{ t: "O projeto da equipe", c: "S" }, { t: "O meu telefone", c: "N" }], explicacao: "Trabalhos entram; telefone não." },
-      E("Passo 3 · Onde guardar", "Os trabalhos ficam:", ["Numa pasta", "Espalhados"], "Numa pasta.")],
-    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Coloco o meu telefone no portfólio", opcoes: ["Coloco o meu telefone no portfólio", "Não coloco o meu telefone no portfólio"], certo: "Não coloco o meu telefone no portfólio" } }]
+      E("Passo 3 · Onde guardar", "Os trabalhos ficam:", ["Numa pasta", "Espalhados"], "Numa pasta.", "Fica fácil de achar.")],
+    vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Coloco o meu telefone no portfólio", opcoes: ["Coloco o meu telefone no portfólio", "Não coloco o meu telefone no portfólio", "Coloco o meu endereço no portfólio"], certo: "Não coloco o meu telefone no portfólio" } }]
   },
   rv: {
     basico: [
-      { tipo: "relembre", de: "m1" }, Object.assign(E("M1 · Autoria", "Com CC BY, eu:", ["Dou o crédito", "Não digo nada"], "Dou o crédito."), { de: "m1" }),
-      { tipo: "relembre", de: "m2" }, Object.assign(E("M2 · Imagem", "Antes de postar a foto de alguém:", ["Pergunto", "Posto logo"], "Pergunto."), { de: "m2" }),
-      { tipo: "relembre", de: "m3" }, Object.assign(E("M3 · Pausa", "O primeiro passo é:", ["Pare", "Compartilhe"], "Pare."), { de: "m3" }),
-      { tipo: "relembre", de: "m4" }, Object.assign(E("M4 · Deepfake", "Deepfake é feito com:", ["IA", "Lápis"], "IA."), { de: "m4" }),
-      { tipo: "relembre", de: "m5" }, Object.assign(E("M5 · Projeto", "O público do guia é:", ["O 6º ano", "Ninguém"], "O 6º ano."), { de: "m5" }),
-      { tipo: "relembre", de: "m6" }, Object.assign(E("M6 · Feedback", "Feedback é:", ["Algo bom + sugestão", "Só crítica"], "Algo bom + sugestão."), { de: "m6" }),
-      { tipo: "relembre", de: "m7" }, Object.assign(E("M7 · Motivo", "Anúncios demais: o motivo é", ["Dinheiro", "Humor"], "Dinheiro."), { de: "m7" }),
-      { tipo: "relembre", de: "m8" }, Object.assign(E("M8 · Portfólio", "No portfólio, o telefone:", ["Não entra", "Entra"], "Não entra."), { de: "m8" })
+      { tipo: "relembre", de: "m1" }, Object.assign(E("M1 · Autoria", "Com CC BY, eu:", ["Dou o crédito", "Não digo nada"], "Dou o crédito.", "Digo quem é o autor."), { de: "m1" }),
+      { tipo: "relembre", de: "m2" }, Object.assign(E("M2 · Imagem", "Antes de postar a foto de alguém:", ["Pergunto", "Posto logo"], "Pergunto.", "A pessoa decide."), { de: "m2" }),
+      { tipo: "relembre", de: "m3" }, Object.assign(E("M3 · Pausa", "O primeiro passo é:", ["Pare", "Compartilhe"], "Pare.", "Depois, pesquise."), { de: "m3" }),
+      { tipo: "relembre", de: "m4" }, Object.assign(E("M4 · Deepfake", "Deepfake é feito com:", ["IA", "Lápis"], "IA.", "A IA imita o rosto e a voz."), { de: "m4" }),
+      { tipo: "relembre", de: "m5" }, Object.assign(E("M5 · Projeto", "O público do guia é:", ["O 6º ano", "Ninguém"], "O 6º ano.", "O guia é para eles."), { de: "m5" }),
+      { tipo: "relembre", de: "m6" }, Object.assign(E("M6 · Feedback", "Feedback é:", ["Algo bom + sugestão", "Só crítica"], "Algo bom + sugestão.", "Ajuda a melhorar."), { de: "m6" }),
+      { tipo: "relembre", de: "m7" }, Object.assign(E("M7 · Motivo", "Anúncios demais: o motivo é", ["Dinheiro", "Humor"], "Dinheiro.", "Cada clique rende."), { de: "m7" }),
+      { tipo: "relembre", de: "m8" }, Object.assign(E("M8 · Portfólio", "No portfólio, o telefone:", ["Não entra", "Entra"], "Não entra.", "É dado pessoal."), { de: "m8" })
     ]
   }
 });
@@ -104,14 +104,14 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "").replace(/^Passo \d+ · /, "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Autoria", [{ p: "Quem cria a obra é o:", opcoes: ["Autor", "Plágio"], certo: 0 }, { p: "Copiar e dizer que é seu é:", opcoes: ["Crédito", "Plágio"], certo: 1 }]), pega("m1"),
-    Q("m2", "Imagem", [{ p: "Antes de postar a foto de alguém:", opcoes: ["Pergunto", "Posto logo"], certo: 0 }, { p: "Foto exposta: primeiro eu", opcoes: ["Apago tudo", "Guardo as provas"], certo: 1 }]), pega("m2"),
-    Q("m3", "Verdade", [{ p: "O primeiro passo da pausa é:", opcoes: ["Pare", "Compartilhe"], certo: 0 }, { p: "Sátira é:", opcoes: ["Verdade", "Humor"], certo: 1 }]), pega("m3"),
-    Q("m4", "Deepfake", [{ p: "Deepfake é feito com:", opcoes: ["IA", "Lápis"], certo: 0 }, { p: "Deepfake de colega é:", opcoes: ["Brincadeira", "Cyberbullying"], certo: 1 }]), pega("m4"),
-    Q("m5", "Projeto", [{ p: "O público do guia é:", opcoes: ["O 6º ano", "Ninguém"], certo: 0 }, { p: "Na equipe:", opcoes: ["Um faz tudo", "Cada um faz uma tarefa"], certo: 1 }]), pega("m5"),
-    Q("m6", "Apresentar", [{ p: "Feedback é:", opcoes: ["Algo bom + sugestão", "Só crítica"], certo: 0 }, { p: "Slide bom tem letra:", opcoes: ["Pequena", "Grande"], certo: 1 }]), pega("m6"),
-    Q("m7", "Motivo", [{ p: "Anúncios demais: o motivo é", opcoes: ["Dinheiro", "Humor"], certo: 0 }, { p: "Quem repassa por engano:", opcoes: ["Ganha dinheiro", "Não ganha nada"], certo: 1 }]), pega("m7"),
-    Q("m8", "Portfólio", [{ p: "Portfólio são:", opcoes: ["Os melhores trabalhos", "As senhas"], certo: 0 }, { p: "O telefone no portfólio:", opcoes: ["Entra", "Não entra"], certo: 1 }]), pega("m8")
+    Q("m1", "Autoria", [{ p: "Quem cria a obra é o:", opcoes: ["Autor", "Plágio"], certo: 0, why: "O autor decide como ela é usada." }, { p: "Copiar e dizer que é seu é:", opcoes: ["Crédito", "Plágio"], certo: 1, why: "Crédito é dizer de quem é." }]), pega("m1"),
+    Q("m2", "Imagem", [{ p: "Antes de postar a foto de alguém:", opcoes: ["Pergunto", "Posto logo"], certo: 0, why: "A pessoa decide." }, { p: "Foto exposta: primeiro eu", opcoes: ["Apago tudo", "Guardo as provas"], certo: 1, why: "Elas mostram o que aconteceu." }]), pega("m2"),
+    Q("m3", "Verdade", [{ p: "O primeiro passo da pausa é:", opcoes: ["Pare", "Compartilhe"], certo: 0, why: "Pare, pesquise, decida." }, { p: "Sátira é:", opcoes: ["Verdade", "Humor"], certo: 1, why: "É para rir." }]), pega("m3"),
+    Q("m4", "Deepfake", [{ p: "Deepfake é feito com:", opcoes: ["IA", "Lápis"], certo: 0, why: "A IA imita o rosto e a voz." }, { p: "Deepfake de colega é:", opcoes: ["Brincadeira", "Cyberbullying"], certo: 1, why: "Machuca de verdade." }]), pega("m4"),
+    Q("m5", "Projeto", [{ p: "O público do guia é:", opcoes: ["O 6º ano", "Ninguém"], certo: 0, why: "O guia é para eles." }, { p: "Na equipe:", opcoes: ["Um faz tudo", "Cada um faz uma tarefa"], certo: 1, why: "Todos ajudam." }]), pega("m5"),
+    Q("m6", "Apresentar", [{ p: "Feedback é:", opcoes: ["Algo bom + sugestão", "Só crítica"], certo: 0, why: "Ajuda a melhorar." }, { p: "Slide bom tem letra:", opcoes: ["Pequena", "Grande"], certo: 1, why: "A turma lê de longe." }]), pega("m6"),
+    Q("m7", "Motivo", [{ p: "Anúncios demais: o motivo é", opcoes: ["Dinheiro", "Humor"], certo: 0, why: "Cada clique rende." }, { p: "Quem repassa por engano:", opcoes: ["Ganha dinheiro", "Não ganha nada"], certo: 1, why: "Só acreditou e repassou." }]), pega("m7"),
+    Q("m8", "Portfólio", [{ p: "Portfólio são:", opcoes: ["Os melhores trabalhos", "As senhas"], certo: 0, why: "Senha não se mostra." }, { p: "O telefone no portfólio:", opcoes: ["Entra", "Não entra"], certo: 1, why: "É dado pessoal." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -143,7 +143,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
     msg("🛠️ Na vida real: pode postar?", "📸 Antes de postar", [["S", "✅ Pode"], ["N", "❌ Não pode"]], "Use a tabela do 💡 Para começar.",
       [["Todos disseram “pode postar”", "S", "Todos autorizaram."], ["Foto do colega dormindo", "N", "Ele não autorizou."], ["O colega disse “não posta”", "N", "Se disser não, não poste."]],
       "Respeito à imagem! 📸", "Antes de postar, pergunte."),
-    VIDA(["A sua foto foi exposta. Você…", ["Guarda as provas e conta para um adulto", "Apaga tudo e fica quieto"], "<b>Guarde as provas</b> e conte para um adulto."], ["Antes de postar a foto de alguém, você…", ["Pergunta sempre", "Posta e pronto"], "<b>Pergunte sempre</b>."])
+    VIDA(["A sua foto foi exposta. Você…", ["Conta para um adulto", "Fica quieto e espera"], "<b>Guarde as provas</b> e conte para um adulto."], ["Antes de postar a foto de alguém, você…", ["Pergunta sempre", "Posta e pronto"], "<b>Pergunte sempre</b>."])
   ];
   A.m3.aplicar = [
     rota("🛠️ Na vida real: a pausa", "Coloque a pausa <b>na ordem</b>.",
@@ -173,7 +173,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
     msg("🛠️ Na vida real: qual motivo?", "🤔 Quem ganha?", [["D", "💰 Dinheiro"], ["H", "😂 Humor"], ["E", "🤷 Engano"]], "Use a tabela dos motivos.",
       [["“Você não vai acreditar!” cheio de anúncios", "D", "Cliques e anúncios."], ["Notícia de site de humor", "H", "Piada."], ["A tia repassou sem checar", "E", "Ninguém ganha."]],
       "Mandou bem! 🤔", "Toda mentira tem um motivo."),
-    VIDA(["A pergunta de ouro é…", ["Quem ganha se eu acreditar?", "Qual é a cor?"], "<b>Quem ganha se eu acreditar?</b>"], ["“Você não vai acreditar!” é um…", ["Caça-cliques", "Crédito"], "É um <b>caça-cliques</b>."])
+    VIDA(["A pergunta de ouro é…", ["Quem ganha se eu acreditar?", "Quem mais já viu isso?"], "<b>Quem ganha se eu acreditar?</b>"], ["“Você não vai acreditar!” é um…", ["Caça-cliques", "Crédito"], "É um <b>caça-cliques</b>."])
   ];
   A.m8.aplicar = [
     rota("🛠️ Na vida real: o portfólio", "Coloque os passos <b>na ordem</b>.",
@@ -181,4 +181,31 @@ PORTAL.registrarAtividades("informatica-9ano-2027-4bim-trilha", {
       "Portfólio pronto! 🎓", "Escolher, guardar numa pasta e não colocar dados pessoais."),
     VIDA(["No portfólio, o seu telefone…", ["Não entra", "Entra"], "Dado pessoal <b>não entra</b>."], ["Os trabalhos do portfólio ficam numa…", ["Pasta", "Mochila"], "Numa <b>pasta</b>."])
   ];
+})();
+
+/* 💡 O porquê de cada frase do Fechamento (✔/✘). */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-4bim-trilha"]; if (!A) return;
+  const PORQUE = {
+    m1: ["Quem faz é o dono da ideia.", "BY: diga por quem foi feita.", "Crédito é o contrário de plágio."],
+    m2: ["A imagem é da pessoa.", "Ele nem sabe que foi fotografado.", "O adulto ajuda a resolver."],
+    m3: ["Outros sites ajudam a conferir.", "Depois, pesquise e decida.", "É para fazer rir."],
+    m4: ["A IA imita o rosto ou a voz.", "Mas às vezes não há sinal: veja a fonte.", "Machuca, e pode ser crime."],
+    m5: ["Tudo é pensado para eles.", "Assim ninguém fica parado.", "Cada um decide sobre a sua imagem."],
+    m6: ["Elogia e ajuda a melhorar.", "Respeita quem criou.", "A turma lê de longe."],
+    m7: ["Quem mente quer alguma coisa.", "Ele esconde o fato para você clicar.", "Só acreditou e repassou."],
+    m8: ["Mostram o que você sabe fazer.", "Fica fácil de achar.", "Telefone é dado pessoal."] };
+  Object.keys(PORQUE).forEach(m => A[m].vf.forEach((q, i) => { if (!q.why && PORQUE[m][i]) q.why = PORQUE[m][i]; }));
+})();
+
+/* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, aprovadas pelo professor): enunciado e dica em toda tarefa da Trilha. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-9ano-2027-4bim-trilha"]; if (!A) return;
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. As palavras estão no 💡 Para começar.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();

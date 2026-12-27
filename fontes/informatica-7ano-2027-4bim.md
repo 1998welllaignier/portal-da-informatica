@@ -80,7 +80,7 @@ Celular, carregador, pilha ou fone jogados no lixo comum viram **lixo eletrônic
 ### 🎯 Missão
 🟢 **Básico** — no portal: decida o destino de cada aparelho, ligue cada termo ao seu significado e coloque em ordem o que fazer antes de descartar.
 🟡 **Desafio** — no portal: a gaveta de eletrônicos da família.
-🔴 **Turbo** — no portal: complete o texto do descarte.
+🔴 **Turbo** — no portal: a conta do lixo eletrônico e o caminho de volta do celular.
 ⚠️ Os computadores são usados por todos: **nunca apague nem mexa nos arquivos dos colegas**.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
@@ -123,7 +123,7 @@ Um celular parece pequeno, mas guarda materiais que vêm de **minas** do mundo i
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada parte do celular ao seu material, marque o que é seguro fazer com a bateria e responda sobre a mineração urbana.
 🟡 **Desafio** — no portal: a bateria estufada do Pedro.
-🔴 **Turbo** — no portal: jogo da memória dos materiais.
+🔴 **Turbo** — no portal: a mineração urbana em números.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) A bateria do celular usa lítio.
@@ -163,7 +163,7 @@ Todo produto começa por um **roteiro**: o plano do que vai aparecer e do que va
 ### 🎯 Missão
 🟢 **Básico** — no portal: coloque as cenas do roteiro em ordem, ligue cada termo ao seu significado e escolha a função de cada membro da equipe.
 🟡 **Desafio** — no portal: conserte o roteiro da equipe Verde.
-🔴 **Turbo** — no portal: some o tempo das cenas.
+🔴 **Turbo** — no portal: some o tempo das cenas e faça o vídeo caber em 1 minuto.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) O roteiro diz o que aparece e o que se fala em cada cena.
@@ -209,7 +209,7 @@ O **produto digital** (vídeo ou **podcast**) começa pelo **roteiro**: o que ap
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada dica ao seu motivo, coloque em ordem os passos do editor e escolha o melhor nome de arquivo.
 🟡 **Desafio** — no portal: o que deu errado na gravação?
-🔴 **Turbo** — no portal: caça-palavras do editor.
+🔴 **Turbo** — no portal: arrume os arquivos do vídeo no simulador do computador.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Gravar com o celular deitado ocupa a tela toda do computador.
@@ -254,7 +254,7 @@ Grave com o celular **deitado**, **luz** de frente, lugar **silencioso** e cada 
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada parte da ficha técnica ao seu exemplo, decida o que pode ser publicado e responda sobre a licença.
 🟡 **Desafio** — no portal: o vídeo da equipe Azul está pronto para publicar?
-🔴 **Turbo** — no portal: monte a ficha técnica em ordem.
+🔴 **Turbo** — no portal: monte a ficha técnica em ordem e descubra o que a licença CC BY permite.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Documentar é registrar como o trabalho foi feito.
@@ -297,7 +297,7 @@ Hoje é a **mostra**: cada equipe apresenta o seu produto para a turma.
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada critério à sua pergunta, separe as atitudes de uma plateia respeitosa e escolha o melhor feedback.
 🟡 **Desafio** — no portal: avalie o vídeo da equipe Amarela com a rubrica.
-🔴 **Turbo** — no portal: jogo da memória da mostra.
+🔴 **Turbo** — no portal: some os pontos da rubrica e transforme críticas em feedback bom.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Na mostra, cada equipe apresenta o seu produto.
@@ -337,7 +337,7 @@ Na **mostra**: título e tema → mostrar o produto → uma coisa que aprenderam
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada cor aos seus números RGB, ligue cada termo ao seu significado e responda sobre a resolução.
 🟡 **Desafio** — no portal: qual arquivo é maior?
-🔴 **Turbo** — no portal: complete o texto dos dados.
+🔴 **Turbo** — no portal: misture as cores com números e conte os pixels.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) A imagem digital é feita de pixels.
@@ -375,7 +375,7 @@ Toda página da internet é escrita em **HTML**. O HTML usa **etiquetas** (as **
 ### 🎯 Missão
 🟢 **Básico** — no portal: ligue cada tag ao que ela faz, coloque as linhas da página em ordem e responda sobre abrir e fechar tags.
 🟡 **Desafio** — no portal: ache os erros no HTML.
-🔴 **Turbo** — no portal: caça-palavras do HTML.
+🔴 **Turbo** — no portal: escreva a sua primeira página em HTML no simulador.
 ### ✅ Perguntas rápidas
 Escreva **V** para verdadeiro ou **F** para falso:
 1. ( ) Páginas da internet são escritas em HTML.

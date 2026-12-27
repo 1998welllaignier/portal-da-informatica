@@ -31,8 +31,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "Dividir → viajar → chegar → remontar." },
       { tipo: "escolha", titulo: "Pacotes",
         perguntas: [
-          { p: "Um pacote se perdeu na viagem. O que acontece?", opcoes: ["É reenviado só aquele pedaço", "A foto inteira é apagada", "A internet desliga"], certo: 0 },
-          { p: "Por que dividir em pedaços pequenos?", opcoes: ["Os pedaços dividem a estrada com os de outras pessoas e um erro reenvia só um pedaço", "Para a foto ficar menor para sempre", "Para esconder a foto"], certo: 0 }],
+          { p: "Um pacote se perdeu na viagem. O que acontece?", opcoes: ["É reenviado só aquele pedaço", "A foto inteira é apagada", "A internet desliga"], certo: 0, why: "Os outros pacotes já chegaram: falta só um." },
+          { p: "Por que dividir em pedaços pequenos?", opcoes: ["Cada um divide a estrada, e um erro reenvia só um pedaço", "A foto fica menor para sempre, e ninguém consegue ver", "A foto fica escondida, e só o servidor consegue abrir"], certo: 0, why: "Se um pedaço der erro, só ele é mandado de novo." }],
         explicacao: "Pacote perdido é reenviado; pedaços pequenos dividem a estrada e facilitam corrigir erros." }
     ],
     desafio: [
@@ -50,7 +50,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     vf: [
       { v: true, why: "Ela é dividida em pacotes." },
       { v: true, why: "Para saber para onde ir." },
-      { v: false, corrigir: { trecho: "sempre chegam na ordem certa", opcoes: ["sempre chegam na ordem certa", "podem chegar fora de ordem"], certo: "podem chegar fora de ordem" }, why: "O número de ordem ajuda a remontar." },
+      { v: false, corrigir: { trecho: "sempre chegam na ordem certa", opcoes: ["sempre chegam na ordem certa", "podem chegar fora de ordem", "nunca chegam ao destino"], certo: "podem chegar fora de ordem" }, why: "O número de ordem ajuda a remontar." },
       { v: true, why: "Só o pedaço perdido." },
       { v: true, why: "Mostra a posição." }
     ]
@@ -75,18 +75,18 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "Roteador, servidor, endereço IP e fibra óptica." },
       { tipo: "escolha", titulo: "O caminho",
         perguntas: [
-          { p: "Todos os pacotes da mesma foto vão pelo mesmo caminho?", opcoes: ["Não: cada pacote pode ir por um caminho diferente", "Sim, sempre", "Só se chover"], certo: 0 },
-          { p: "Como os continentes se ligam pela internet?", opcoes: ["Por cabos de fibra óptica no fundo do mar", "Só por satélites", "Por fios de telefone no céu"], certo: 0 },
-          { p: "O cabo EllaLink liga Fortaleza a:", opcoes: ["Portugal", "Japão", "Austrália"], certo: 0 }],
+          { p: "Todos os pacotes da mesma foto vão pelo mesmo caminho?", opcoes: ["Não: cada um pode ir por um caminho", "Sim: todos seguem o primeiro", "Só quando a foto é pequena"], certo: 0, why: "O roteador escolhe o melhor caminho para cada um." },
+          { p: "Como os continentes se ligam pela internet?", opcoes: ["Por cabos no fundo do mar", "Só por satélites no espaço", "Por fios presos em postes"], certo: 0, why: "A maior parte dos dados passa pelo fundo do oceano." },
+          { p: "O cabo EllaLink liga Fortaleza a:", opcoes: ["Portugal", "Japão", "Austrália"], certo: 0, why: "Desde 2021, o cabo atravessa o oceano Atlântico até lá." }],
         explicacao: "Cada pacote pode ir por um caminho; os continentes se ligam por cabos submarinos; o EllaLink liga Fortaleza a Portugal." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 A estrada quebrou! Por onde o pacote vai?",
         enunciado: "<p>O pacote está no roteador A e quer chegar ao servidor. Caminhos: <strong>A → B → servidor</strong> e <strong>A → C → D → servidor</strong>.</p>", dicas: ["Se uma estrada estiver quebrada, o roteador manda o pacote por outra."],
         perguntas: [
-          { p: "A estrada entre B e o servidor quebrou. Por onde o pacote vai?", opcoes: ["A → C → D → servidor", "Fica parado para sempre", "Volta para o celular e desiste"], certo: 0 },
-          { p: "Quem decide desviar o pacote?", opcoes: ["O roteador", "O servidor", "O pacote sozinho"], certo: 0 },
-          { p: "No destino, os pacotes que vieram por caminhos diferentes:", opcoes: ["São remontados pelo número de ordem", "Viram outra foto", "São jogados fora"], certo: 0 }],
+          { p: "A estrada entre B e o servidor quebrou. Por onde o pacote vai?", opcoes: ["A → C → D → servidor", "Fica parado para sempre", "Volta para o celular e desiste"], certo: 0, why: "Por C e D, a estrada está livre." },
+          { p: "Quem decide desviar o pacote?", opcoes: ["O roteador", "O servidor", "O pacote sozinho"], certo: 0, why: "É ele que escolhe o caminho a cada parada." },
+          { p: "No destino, os pacotes que vieram por caminhos diferentes:", opcoes: ["São remontados pelo número", "Viram outra foto, misturada", "Ficam na ordem em que chegaram"], certo: 0, why: "O número diz a posição de cada pedaço." }],
         explicacao: "O roteador desvia pelo outro caminho e, no destino, os pacotes são remontados." }
     ],
     turbo: [
@@ -97,10 +97,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     ],
     vf: [
       { v: true, why: "É a função dele." },
-      { v: false, corrigir: { trecho: "precisam ir pelo mesmo caminho", opcoes: ["precisam ir pelo mesmo caminho", "podem ir por caminhos diferentes"], certo: "podem ir por caminhos diferentes" }, why: "O roteador escolhe o melhor caminho para cada um." },
+      { v: false, corrigir: { trecho: "precisam ir pelo mesmo caminho", opcoes: ["precisam ir pelo mesmo caminho", "podem ir por caminhos diferentes", "precisam parar na escola"], certo: "podem ir por caminhos diferentes" }, why: "O roteador escolhe o melhor caminho para cada um." },
       { v: true, why: "O servidor responde aos pedidos." },
       { v: true, why: "Pelo fundo do mar." },
-      { v: false, corrigir: { trecho: "é o cabo que deixa a internet lenta", opcoes: ["é o cabo que deixa a internet lenta", "é a empresa que liga a sua casa à internet"], certo: "é a empresa que liga a sua casa à internet" }, why: "O provedor é a empresa que liga a casa à internet." }
+      { v: false, corrigir: { trecho: "é o cabo que deixa a internet lenta", opcoes: ["é o cabo que deixa a internet lenta", "é a empresa que liga a sua casa à internet", "é o fio do mouse"], certo: "é a empresa que liga a sua casa à internet" }, why: "O provedor é a empresa que liga a casa à internet." }
     ]
   },
 
@@ -175,8 +175,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "1 byte = 8 bits. 1 GB ≈ 1000 MB. 1000 ÷ 5 = 200 fotos. O vídeo de 200 MB é o maior." },
       { id: "m3-basico-4", tipo: "escolha", titulo: "Compactar e descompactar",
         perguntas: [
-          { p: "O que acontece quando eu compacto 10 arquivos de texto?", opcoes: ["Viram um arquivo .zip só, menor que os 10 juntos", "Os arquivos são apagados", "Os arquivos ficam maiores"], certo: 0, why: "Compactar junta tudo em um .zip e diminui o tamanho." },
-          { p: "Recebi um arquivo .zip. O que faço para usar os arquivos de dentro?", opcoes: ["Descompacto (extraio) o .zip", "Apago o .zip", "Mudo o nome para .jpg"], certo: 0 },
+          { p: "O que acontece quando eu compacto 10 arquivos de texto?", opcoes: ["Viram um .zip só, menor que os 10 juntos", "Viram um .zip só, maior que os 10 juntos", "Ficam 10 arquivos .zip separados"], certo: 0, why: "Compactar junta tudo em um .zip e diminui o tamanho." },
+          { p: "Recebi um arquivo .zip. O que faço para usar os arquivos de dentro?", opcoes: ["Descompacto (extraio) o .zip", "Apago o .zip", "Mudo o nome para .jpg"], certo: 0, why: "Extrair é tirar os arquivos de dentro do .zip." },
           { p: "Por que compactar fotos quase não diminui o tamanho?", opcoes: ["Porque as fotos já vêm compactadas", "Porque foto não pode ir para .zip", "Porque o .zip só aceita texto"], certo: 0, why: "Fotos (.jpg) e vídeos (.mp4) já são compactados quando são criados." }],
         explicacao: "Compactar junta e diminui; para usar, descompactamos (extraímos). Texto diminui bastante; foto e vídeo, quase nada, porque já vêm compactados." }
     ],
@@ -190,10 +190,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "A extensão, depois do ponto, mostra o tipo: .jpg e .png = imagem · .mp4 = vídeo · .txt = texto · .zip = compactado." },
       { tipo: "escolha", titulo: "Ajude o colega a achar e organizar",
         perguntas: [
-          { p: "O colega salvou o trabalho ontem e não lembra onde. Qual é o jeito mais rápido de achar?", opcoes: ["Digitar parte do nome na busca 🔍", "Abrir todas as pastas, uma por uma", "Desligar e ligar o computador"], certo: 0 },
-          { p: "Ele quer ver primeiro os arquivos mais novos. Como ordenar?", opcoes: ["Por data, do mais recente para o mais antigo", "Por nome, de A a Z", "Pela cor da pasta"], certo: 0 },
+          { p: "O colega salvou o trabalho ontem e não lembra onde. Qual é o jeito mais rápido de achar?", opcoes: ["Digitar parte do nome na busca 🔍", "Abrir todas as pastas, uma por uma", "Desligar e ligar o computador"], certo: 0, why: "A lupa procura em todas as pastas de uma vez." },
+          { p: "Ele quer ver primeiro os arquivos mais novos. Como ordenar?", opcoes: ["Por data, do mais recente ao mais antigo", "Por data, do mais antigo ao mais recente", "Por nome, de A a Z"], certo: 0, why: "Os mais novos aparecem no alto da lista." },
           { p: "Qual nome é melhor para achar depois?", opcoes: ["trabalho-ciencias-6A.docx", "documento1.docx", "aaaaa.docx"], certo: 0, why: "Um nome que diz o que é, a matéria e a turma se acha fácil na busca." },
-          { p: "O pen drive está cheio. O que libera MAIS espaço?", opcoes: ["Apagar 1 vídeo de 500 MB que já está salvo em outro lugar", "Apagar 1 texto de 2 KB", "Mudar o nome dos arquivos"], certo: 0 }],
+          { p: "O pen drive está cheio. O que libera MAIS espaço?", opcoes: ["Apagar 1 vídeo de 500 MB, já salvo em outro lugar", "Apagar 1 texto de 2 KB, já salvo em outro lugar", "Mudar o nome de todos os arquivos"], certo: 0, why: "500 MB são cerca de 250 mil vezes maiores que 2 KB." }],
         explicacao: "Busca 🔍 pelo nome; ordenar por data para ver os mais novos; nomes que dizem o que o arquivo é; e, para liberar espaço, apagar o que é grande (vídeo), depois de guardar uma cópia." }
     ],
     turbo: [
@@ -208,7 +208,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     vf: [
       { v: true, why: "Como uma lâmpada apagada ou acesa." },
       { v: true, why: "8 bits = 1 byte." },
-      { v: false, corrigir: { trecho: "menor", opcoes: ["menor", "maior"], certo: "maior" }, why: "GB é cerca de um milhão de KB: muito maior." },
+      { v: false, corrigir: { trecho: "menor", opcoes: ["menor", "maior", "do mesmo tamanho"], certo: "maior" }, why: "GB é cerca de um milhão de KB: muito maior." },
       { v: true, why: "É o .zip." },
       { v: false, corrigir: { trecho: "um texto", opcoes: ["um texto", "um vídeo", "uma foto"], certo: "um vídeo" }, why: ".mp4 é vídeo." }
     ]
@@ -257,7 +257,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { v: true, why: "Dados sobre os dados." },
       { v: true, why: "É a definição." },
       { v: true, why: "Como gaveta dentro de gaveta." },
-      { v: false, corrigir: { trecho: "é um ótimo nome de arquivo", opcoes: ["é um ótimo nome de arquivo", "é um nome que se perde"], certo: "é um nome que se perde" }, why: "O nome deve dizer o que é." },
+      { v: false, corrigir: { trecho: "é um ótimo nome de arquivo", opcoes: ["é um ótimo nome de arquivo", "é um nome que se perde", "é o nome de uma pasta"], certo: "é um nome que se perde" }, why: "O nome deve dizer o que é." },
       { v: true, why: "Botão direito › Propriedades." }
     ]
   },
@@ -291,16 +291,16 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { tipo: "escolha", titulo: "De onde vem e para onde vai",
         perguntas: [
           { p: "O <b>cobre</b> dos fios e circuitos sai de minas como a do Sossego. Onde ela fica?", opcoes: ["Em Canaã dos Carajás, aqui perto", "Na Lua", "Dentro da loja de celulares"], certo: 0, why: "A mina do Sossego fica em Canaã dos Carajás, no Pará." },
-          { p: "De onde vem a maior parte do <b>cobalto</b> da bateria?", opcoes: ["Da República Democrática do Congo, na África", "Do carregador", "Da película"], certo: 0, why: "A maior parte do cobalto do mundo sai do Congo." },
-          { p: "Por que fazer o celular durar mais ajuda o planeta?", opcoes: ["Porque cada troca repete todo o caminho: mina, fábrica e transporte", "Porque o celular velho vira um novo sozinho", "Não ajuda em nada"], certo: 0, why: "Durar mais é sustentabilidade: menos extração, menos fábrica, menos transporte." }],
+          { p: "De onde vem a maior parte do <b>cobalto</b> da bateria?", opcoes: ["Do Congo, na África", "De Fortaleza, no Ceará", "De Portugal, na Europa"], certo: 0, why: "A maior parte do cobalto do mundo sai do Congo." },
+          { p: "Por que fazer o celular durar mais ajuda o planeta?", opcoes: ["Cada troca repete o caminho: mina, fábrica e transporte", "O celular velho gasta menos internet do que o novo", "A bateria velha se recicla sozinha com o tempo"], certo: 0, why: "Durar mais é sustentabilidade: menos extração, menos fábrica, menos transporte." }],
         explicacao: "O caminho da produção começa na mina; fazer durar é sustentabilidade." }
     ],
     desafio: [
       { tipo: "escolha", titulo: "🟡 O Davi quer trocar de celular",
         perguntas: [
-          { p: "O celular do Davi funciona bem, mas saiu um modelo novo. Isso é:", opcoes: ["Desejo, pela moda", "Necessidade", "Atualização"], certo: 0 },
-          { p: "A tela trincou num canto, mas tudo funciona. O melhor é:", opcoes: ["Ver se dá para consertar e usar película", "Jogar fora", "Comprar dois novos"], certo: 0 },
-          { p: "O Davi deixa o celular no painel do carro, no sol. O que acontece?", opcoes: ["O calor estraga a bateria", "A bateria dura mais", "Nada"], certo: 0 }],
+          { p: "O celular do Davi funciona bem, mas saiu um modelo novo. Isso é:", opcoes: ["Desejo, pela moda", "Necessidade", "Atualização"], certo: 0, why: "Ele quer, mas não precisa: o dele funciona." },
+          { p: "A tela trincou num canto, mas tudo funciona. O melhor é:", opcoes: ["Ver se dá para consertar", "Jogar no lixo comum", "Comprar logo outro celular"], certo: 0, why: "Consertar custa menos e evita lixo." },
+          { p: "O Davi deixa o celular no painel do carro, no sol. O que acontece?", opcoes: ["O calor estraga a bateria", "A bateria dura mais", "Nada"], certo: 0, why: "Bateria não combina com calor." }],
         explicacao: "Moda é desejo; consertar e proteger fazem durar; o calor estraga a bateria." }
     ],
     turbo: [
@@ -312,9 +312,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     vf: [
       { v: true, why: "É a definição." },
       { v: true, why: "É a perceptiva." },
-      { v: false, corrigir: { trecho: "ajuda a bateria a durar mais", opcoes: ["ajuda a bateria a durar mais", "estraga a bateria"], certo: "estraga a bateria" }, why: "O calor estraga a bateria." },
+      { v: false, corrigir: { trecho: "ajuda a bateria a durar mais", opcoes: ["ajuda a bateria a durar mais", "estraga a bateria", "não muda nada na bateria"], certo: "estraga a bateria" }, why: "O calor estraga a bateria." },
       { v: true, why: "Funciona? Dá para consertar?" },
-      { v: false, corrigir: { trecho: "é comprar tudo o que aparece na propaganda", opcoes: ["é comprar tudo o que aparece na propaganda", "é comprar pensando no que é necessário e no planeta"], certo: "é comprar pensando no que é necessário e no planeta" }, why: "Pensar antes de comprar." }
+      { v: false, corrigir: { trecho: "é comprar tudo o que aparece na propaganda", opcoes: ["é comprar tudo o que aparece na propaganda", "é comprar pensando no que é necessário e no planeta", "é nunca comprar nada"], certo: "é comprar pensando no que é necessário e no planeta" }, why: "Pensar antes de comprar." }
     ]
   },
 
@@ -338,8 +338,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "Os 5 Rs." },
       { tipo: "escolha", titulo: "O destino certo",
         perguntas: [
-          { p: "As pilhas do controle acabaram. Onde jogar?", opcoes: ["Na caixa de coleta de pilhas", "No lixo do banheiro", "No rio"], certo: 0 },
-          { p: "O que o ponto de coleta faz?", opcoes: ["Manda os aparelhos para a reciclagem", "Queima os aparelhos", "Joga no lixão"], certo: 0 }],
+          { p: "As pilhas do controle acabaram. Onde jogar?", opcoes: ["Na caixa de coleta de pilhas", "No lixo do banheiro", "No rio"], certo: 0, why: "Pilha tem metais que contaminam." },
+          { p: "O que o ponto de coleta faz?", opcoes: ["Manda para a reciclagem", "Queima os aparelhos", "Joga tudo no lixão"], certo: 0, why: "Lá, os materiais são separados e voltam a ser usados." }],
         explicacao: "Pilhas na caixa de coleta; o ponto de coleta manda para a reciclagem." }
     ],
     desafio: [
@@ -359,10 +359,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     ],
     vf: [
       { v: true, why: "Pilha é eletrônico." },
-      { v: false, corrigir: { trecho: "pode ir no lixo comum", opcoes: ["pode ir no lixo comum", "vai para o ponto de coleta"], certo: "vai para o ponto de coleta" }, why: "Pilha contamina." },
+      { v: false, corrigir: { trecho: "pode ir no lixo comum", opcoes: ["pode ir no lixo comum", "vai para o ponto de coleta", "pode ir para o rio"], certo: "vai para o ponto de coleta" }, why: "Pilha contamina." },
       { v: true, why: "É a função dele." },
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "é seguro", opcoes: ["é seguro", "solta fumaça tóxica"], certo: "solta fumaça tóxica" }, why: "Faz mal à saúde." }
+      { v: false, corrigir: { trecho: "é seguro", opcoes: ["é seguro", "solta fumaça tóxica", "é o jeito mais rápido de reciclar"], certo: "solta fumaça tóxica" }, why: "Faz mal à saúde." }
     ]
   },
 
@@ -386,8 +386,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "Avisos e agradecimentos respeitam; áudios demais e apelidos que ofendem, não." },
       { tipo: "escolha", titulo: "Alguém foi ofendido no grupo",
         perguntas: [
-          { p: "Um colega foi ofendido no grupo. O que você faz?", opcoes: ["Não ri, não repassa, apoia o colega e conta a um adulto", "Ri e repassa", "Ofende também"], certo: 0 },
-          { p: "Ética é:", opcoes: ["Agir com respeito e de forma justa com os outros", "Mandar muitas figurinhas", "Sair de todos os grupos"], certo: 0 }],
+          { p: "Um colega foi ofendido no grupo. O que você faz?", opcoes: ["Apoio o colega e conto a um adulto", "Repasso para mais gente ver", "Ofendo de volta quem começou"], certo: 0, why: "Quem ri ou repassa aumenta a ofensa." },
+          { p: "Ética é:", opcoes: ["Agir com respeito e justiça", "Mandar muitas figurinhas", "Sair de todos os grupos"], certo: 0, why: "É pensar em como o outro vai se sentir." }],
         explicacao: "Apoiar e contar a um adulto; ética é respeito e justiça." }
     ],
     desafio: [
@@ -409,10 +409,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     ],
     vf: [
       { v: true, why: "Evita ofensas." },
-      { v: false, corrigir: { trecho: "Posso postar foto de colega sem pedir", opcoes: ["Posso postar foto de colega sem pedir", "Peço antes de postar foto de colega"], certo: "Peço antes de postar foto de colega" }, why: "Respeite a imagem do colega." },
+      { v: false, corrigir: { trecho: "Posso postar foto de colega sem pedir", opcoes: ["Posso postar foto de colega sem pedir", "Peço antes de postar foto de colega", "Posto e aviso depois"], certo: "Peço antes de postar foto de colega" }, why: "Respeite a imagem do colega." },
       { v: true, why: "Evita espalhar mentira." },
       { v: true, why: "Um adulto ajuda." },
-      { v: false, corrigir: { trecho: "respeita o horário de todos", opcoes: ["respeita o horário de todos", "atrapalha o descanso de todos"], certo: "atrapalha o descanso de todos" }, why: "Nada de madrugada." }
+      { v: false, corrigir: { trecho: "respeita o horário de todos", opcoes: ["respeita o horário de todos", "atrapalha o descanso de todos", "é bom, porque todos acordam"], certo: "atrapalha o descanso de todos" }, why: "Nada de madrugada." }
     ]
   },
 
@@ -433,8 +433,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         explicacao: "Escolher → copiar → conferir → repetir." },
       { tipo: "escolha", titulo: "A regra 3-2-1",
         perguntas: [
-          { p: "Na regra 3-2-1, quantas cópias dos arquivos importantes?", opcoes: ["3", "1", "10"], certo: 0 },
-          { p: "E uma cópia fica:", opcoes: ["Longe de casa (por exemplo, na nuvem)", "No mesmo pen drive", "Em lugar nenhum"], certo: 0 }],
+          { p: "Na regra 3-2-1, quantas cópias dos arquivos importantes?", opcoes: ["3", "1", "10"], certo: 0, why: "É o 3 da regra 3-2-1." },
+          { p: "E uma cópia fica:", opcoes: ["Longe de casa", "No mesmo pen drive", "Na mesma pasta"], certo: 0, why: "Se acontecer algo em casa, essa cópia se salva." }],
         explicacao: "3 cópias, 2 tipos de lugar, 1 longe de casa." }
     ],
     desafio: [
@@ -457,10 +457,10 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     ],
     vf: [
       { v: true, why: "É a definição." },
-      { v: false, corrigir: { trecho: "deve ficar no mesmo pen drive do original", opcoes: ["deve ficar no mesmo pen drive do original", "deve ficar em outro lugar"], certo: "deve ficar em outro lugar" }, why: "Se o pen drive estragar, perde os dois." },
+      { v: false, corrigir: { trecho: "deve ficar no mesmo pen drive do original", opcoes: ["deve ficar no mesmo pen drive do original", "deve ficar em outro lugar", "deve ser apagada no mesmo dia"], certo: "deve ficar em outro lugar" }, why: "Se o pen drive estragar, perde os dois." },
       { v: true, why: "É a definição." },
       { v: true, why: "É o 1 da regra." },
-      { v: false, corrigir: { trecho: "perde tudo", opcoes: ["perde tudo", "não perde os arquivos"], certo: "não perde os arquivos" }, why: "A cópia está em outro lugar." }
+      { v: false, corrigir: { trecho: "perde tudo", opcoes: ["perde tudo", "não perde os arquivos", "perde só as fotos"], certo: "não perde os arquivos" }, why: "A cópia está em outro lugar." }
     ]
   },
 
@@ -469,19 +469,19 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       { tipo: "relembre", de: "m1" },
       { tipo: "ordenar", de: "m1", titulo: "M1 · Remonte", itens: ["[1] Bom", "[2] dia,", "[3] turma!"], explicacao: "Bom dia, turma!" },
       { tipo: "relembre", de: "m2" },
-      { tipo: "escolha", de: "m2", titulo: "M2 · Roteador", perguntas: [{ p: "Quem escolhe o caminho dos pacotes?", opcoes: ["O roteador", "O mouse"], certo: 0 }], explicacao: "O roteador." },
+      { tipo: "escolha", de: "m2", titulo: "M2 · Roteador", perguntas: [{ p: "Quem escolhe o caminho dos pacotes?", opcoes: ["O roteador", "O servidor"], certo: 0, why: "A cada parada, ele decide por onde seguir." }], explicacao: "O roteador." },
       { tipo: "relembre", de: "m3" },
       { tipo: "ordenar", de: "m3", titulo: "M3 · Medidas", itens: ["bit", "byte", "KB", "MB", "GB"], explicacao: "bit → byte → KB → MB → GB." },
       { tipo: "relembre", de: "m4" },
-      { tipo: "escolha", de: "m4", titulo: "M4 · Metadados", perguntas: [{ p: "Data, tamanho e tipo do arquivo são:", opcoes: ["Metadados", "Pacotes"], certo: 0 }], explicacao: "Metadados." },
+      { tipo: "escolha", de: "m4", titulo: "M4 · Metadados", perguntas: [{ p: "Data, tamanho e tipo do arquivo são:", opcoes: ["Metadados", "Pacotes"], certo: 0, why: "São dados sobre o arquivo." }], explicacao: "Metadados." },
       { tipo: "relembre", de: "m5" },
-      { tipo: "escolha", de: "m5", titulo: "M5 · Obsolescência", perguntas: [{ p: "Trocar o celular só porque saiu outro é:", opcoes: ["Obsolescência pela moda", "Backup"], certo: 0 }], explicacao: "Pela moda." },
+      { tipo: "escolha", de: "m5", titulo: "M5 · Obsolescência", perguntas: [{ p: "Trocar o celular só porque saiu outro é:", opcoes: ["Obsolescência", "Sustentabilidade"], certo: 0, why: "O aparelho ainda funciona: é só a moda." }], explicacao: "Pela moda." },
       { tipo: "relembre", de: "m6" },
-      { tipo: "escolha", de: "m6", titulo: "M6 · Lixo eletrônico", perguntas: [{ p: "Pilha gasta vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0 }], explicacao: "Ponto de coleta." },
+      { tipo: "escolha", de: "m6", titulo: "M6 · Lixo eletrônico", perguntas: [{ p: "Pilha gasta vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0, why: "De lá, ela segue para a reciclagem." }], explicacao: "Ponto de coleta." },
       { tipo: "relembre", de: "m7" },
-      { tipo: "escolha", de: "m7", titulo: "M7 · Grupo", perguntas: [{ p: "Foto de colega no grupo:", opcoes: ["Só pedindo antes", "Sem pedir"], certo: 0 }], explicacao: "Pedindo antes." },
+      { tipo: "escolha", de: "m7", titulo: "M7 · Grupo", perguntas: [{ p: "Foto de colega no grupo:", opcoes: ["Só pedindo antes", "Sem pedir"], certo: 0, why: "A imagem é dele." }], explicacao: "Pedindo antes." },
       { tipo: "relembre", de: "m8" },
-      { tipo: "escolha", de: "m8", titulo: "M8 · Backup", perguntas: [{ p: "Backup é:", opcoes: ["Cópia de segurança", "Um jogo"], certo: 0 }], explicacao: "Cópia de segurança." }
+      { tipo: "escolha", de: "m8", titulo: "M8 · Backup", perguntas: [{ p: "Backup é:", opcoes: ["Cópia de segurança", "Um jogo"], certo: 0, why: "Se o original se perder, a cópia salva." }], explicacao: "Cópia de segurança." }
     ],
     desafio: [
       { tipo: "mensagens", titulo: "🟡 Simulado: certo ou errado?",
@@ -510,14 +510,14 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     return x ? Object.assign({}, x, { de: mid, titulo: mid.toUpperCase() + " · " + String(x.titulo || "") }) : null; };
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
-    Q("m1", "Pacotes", [{ p: "Na internet, a informação viaja em:", opcoes: ["Pacotes", "Caixas de papelão", "Um pedaço só"], certo: 0 }, { p: "O que ajuda a remontar a informação?", opcoes: ["O número de ordem", "A cor do pacote", "O tamanho da tela"], certo: 0 }]), pega("m1"),
-    Q("m2", "O caminho", [{ p: "O computador onde o site fica guardado é o:", opcoes: ["Servidor", "Roteador", "Provedor"], certo: 0 }, { p: "Os continentes se ligam pela internet por:", opcoes: ["Cabos submarinos", "Cartas", "Rádio de pilha"], certo: 0 }]), pega("m2"),
-    Q("m3", "Bits e bytes", [{ p: "Um byte tem:", opcoes: ["8 bits", "2 bits", "1000 bits"], certo: 0 }, { p: "Juntar vários arquivos num .zip menor é:", opcoes: ["Compactar", "Excluir", "Imprimir"], certo: 0 }]), pega("m3"),
-    Q("m4", "Metadados", [{ p: "Informações sobre o arquivo (data, tamanho, tipo) são os:", opcoes: ["Metadados", "Pacotes", "Bits"], certo: 0 }, { p: "Uma pasta dentro de outra é uma:", opcoes: ["Subpasta", "Extensão", "Película"], certo: 0 }]), pega("m4"),
-    Q("m5", "Consumo consciente", [{ p: "Trocar um aparelho que ainda funciona, só porque ficou velho, é:", opcoes: ["Obsolescência", "Backup", "Reciclagem"], certo: 0 }, { p: "O que o calor faz com a bateria?", opcoes: ["Estraga", "Melhora", "Nada"], certo: 0 }]), pega("m5"),
-    Q("m6", "Lixo eletrônico", [{ p: "O lugar certo para pilhas gastas é:", opcoes: ["O ponto de coleta", "O lixo comum", "O fogo"], certo: 0 }, { p: "Usar de novo é:", opcoes: ["Reutilizar", "Recusar", "Repensar"], certo: 0 }]), pega("m6"),
-    Q("m7", "Ética no grupo", [{ p: "A foto da tela é o:", opcoes: ["Print", "Backup", "Pacote"], certo: 0 }, { p: "Se alguém for ofendido no grupo:", opcoes: ["Apoio e conto a um adulto", "Rio e repasso", "Ofendo também"], certo: 0 }]), pega("m7"),
-    Q("m8", "Backup", [{ p: "A cópia de segurança dos arquivos é o:", opcoes: ["Backup", "Print", "Provedor"], certo: 0 }, { p: "Na regra 3-2-1, uma cópia fica:", opcoes: ["Longe de casa", "No mesmo pen drive", "Em lugar nenhum"], certo: 0 }]), pega("m8")
+    Q("m1", "Pacotes", [{ p: "Na internet, a informação viaja em:", opcoes: ["Pacotes", "Caixas de papelão", "Um pedaço só"], certo: 0, why: "Pedaços pequenos, cada um com a sua etiqueta." }, { p: "O que ajuda a remontar a informação?", opcoes: ["O número de ordem", "A cor do pacote", "O tamanho da tela"], certo: 0, why: "Ele diz a posição: 1, 2, 3…" }]), pega("m1"),
+    Q("m2", "O caminho", [{ p: "O computador onde o site fica guardado é o:", opcoes: ["Servidor", "Roteador", "Provedor"], certo: 0, why: "Ele guarda o site e responde aos pedidos." }, { p: "Os continentes se ligam pela internet por:", opcoes: ["Cabos submarinos", "Cartas", "Rádio de pilha"], certo: 0, why: "São fibras ópticas no fundo do oceano." }]), pega("m2"),
+    Q("m3", "Bits e bytes", [{ p: "Um byte tem:", opcoes: ["8 bits", "2 bits", "1000 bits"], certo: 0, why: "8 bits guardam mais ou menos uma letra." }, { p: "Juntar vários arquivos num .zip menor é:", opcoes: ["Compactar", "Excluir", "Imprimir"], certo: 0, why: "Para usar depois, é só descompactar." }]), pega("m3"),
+    Q("m4", "Metadados", [{ p: "Informações sobre o arquivo (data, tamanho, tipo) são os:", opcoes: ["Metadados", "Pacotes", "Bits"], certo: 0, why: "Metadados: dados sobre os dados." }, { p: "Uma pasta dentro de outra é uma:", opcoes: ["Subpasta", "Extensão", "Película"], certo: 0, why: "Como uma caixinha dentro da gaveta." }]), pega("m4"),
+    Q("m5", "Consumo consciente", [{ p: "Trocar um aparelho que ainda funciona, só porque ficou velho, é:", opcoes: ["Obsolescência", "Backup", "Reciclagem"], certo: 0, why: "Ele ficou “velho” antes da hora." }, { p: "O que o calor faz com a bateria?", opcoes: ["Estraga", "Melhora", "Nada"], certo: 0, why: "Nada de sol nem de carro fechado." }]), pega("m5"),
+    Q("m6", "Lixo eletrônico", [{ p: "O lugar certo para pilhas gastas é:", opcoes: ["O ponto de coleta", "O lixo comum", "O fogo"], certo: 0, why: "No lixo comum, elas contaminam." }, { p: "Usar de novo é:", opcoes: ["Reutilizar", "Recusar", "Repensar"], certo: 0, why: "Doar e consertar também são reutilizar." }]), pega("m6"),
+    Q("m7", "Ética no grupo", [{ p: "A foto da tela é o:", opcoes: ["Print", "Backup", "Pacote"], certo: 0, why: "Print é a imagem do que está na tela." }, { p: "Se alguém for ofendido no grupo:", opcoes: ["Apoio e conto a um adulto", "Rio e repasso para outros", "Ofendo quem começou"], certo: 0, why: "Quem apoia ajuda a parar a ofensa." }]), pega("m7"),
+    Q("m8", "Backup", [{ p: "A cópia de segurança dos arquivos é o:", opcoes: ["Backup", "Print", "Provedor"], certo: 0, why: "Cópia em outro lugar: nada se perde." }, { p: "Na regra 3-2-1, uma cópia fica:", opcoes: ["Longe de casa", "No mesmo pen drive", "Em lugar nenhum"], certo: 0, why: "Longe do original, ela se salva junto com os arquivos." }]), pega("m8")
   ].filter(Boolean) };
 })();
 })();
@@ -553,7 +553,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     VIDA(
       ["Os pacotes da foto chegaram fora de ordem. O que ajuda a montar de novo?", ["O número de ordem de cada pacote", "A cor do pacote", "Nada: a foto se perde"], "O <b>número de ordem</b>."],
       ["A foto que você mandou travou um pouquinho e depois chegou inteira. O que aconteceu?", ["Um pacote se perdeu e só ele foi pedido de novo", "A foto foi desenhada outra vez pelo celular", "O colega mandou uma foto parecida"], "Só o pedaço perdido é <b>reenviado</b>: por isso a foto chega completa."],
-      ["Por que a foto vai em pedaços pequenos?", ["Os pedaços dividem a estrada com os pacotes de outras pessoas", "Para a foto ficar feia", "Porque o celular é pequeno"], "Pedaços pequenos <b>dividem a estrada</b>; um erro reenvia só um pedaço."])
+      ["O vídeo da aula começa a tocar antes de baixar inteiro. Por quê?", ["Os primeiros pacotes já chegaram", "O vídeo já estava no celular", "O provedor grava a aula antes"], "Com os <b>primeiros pacotes</b>, já dá para começar; os outros vão chegando."])
   ];
   mais("m1", "desafio",
     rota("🧩 Remonte a mensagem", "Os pacotes chegaram fora de ordem. Coloque <b>na ordem do número</b> para remontar a mensagem.",
@@ -572,9 +572,9 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         ["🔀", "Os roteadores da internet escolhem o caminho"], ["🌊", "Os cabos submarinos atravessam o oceano"], ["🖥️", "O servidor, onde o site fica guardado"]],
       "Viagem completa! 🌍", "Aparelho, roteador de casa, provedor, roteadores da internet, cabos submarinos e servidor."),
     VIDA(
-      ["Um caminho da internet ficou congestionado. O que o roteador faz?", ["Manda o pacote por outra estrada", "Joga o pacote fora", "Desliga a internet"], "Manda por <b>outro caminho</b>."],
+      ["Um caminho da internet ficou congestionado. O que o roteador faz?", ["Manda o pacote por outra estrada", "Espera o caminho ficar livre", "Devolve o pacote ao celular"], "Manda por <b>outro caminho</b>."],
       ["Os pacotes sabem para onde ir pelo…", ["Endereço IP", "Nome do bairro", "Número do sapato"], "Pelo <b>endereço IP</b>."],
-      ["Entre os continentes, a maior parte da internet passa…", ["Por cabos de fibra óptica no fundo do oceano", "Por pombos-correio", "Por um fio de varal"], "Por <b>cabos submarinos</b> de fibra óptica."])
+      ["Um navio rompeu um cabo submarino. O que os roteadores fazem?", ["Mandam os pacotes por outros cabos", "Param a internet do mundo todo", "Esperam o navio voltar ao porto"], "Há vários <b>cabos</b>: os roteadores desviam por outro caminho."])
   ];
   mais("m2", "desafio",
     msg("🔀 Quem faz isso?", "🌐 Caminho dos pacotes", [["R", "📶 Roteador de casa"], ["P", "🏢 Provedor"], ["C", "🌊 Cabo submarino"], ["S", "🖥️ Servidor"]],
@@ -598,7 +598,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
     VIDA(
       ["O celular da Lia está cheio. O que libera mais espaço?", ["Apagar vídeos que ela não usa", "Apagar uma mensagem curta", "Mudar o papel de parede"], "Vídeos ocupam <b>muito mais</b> que fotos e mensagens."],
       ["Ela quer mandar 10 fotos de uma vez por e-mail. Pode…", ["Juntar tudo num arquivo .zip", "Imprimir as fotos", "Desenhar as fotos"], "Compacte num <b>.zip</b>."],
-      ["Ela recebeu um .zip com os trabalhos. Para usar os arquivos, ela…", ["Descompacta (extrai) o .zip", "Apaga o .zip", "Renomeia para .mp4"], "<b>Descompacta</b> (extrai)."])
+      ["Ela quer achar a foto que tirou hoje, entre mil fotos. O melhor é…", ["Ordenar por data", "Ordenar por nome", "Abrir uma por uma"], "Por <b>data</b>, a mais recente aparece primeiro."])
   ];
   mais("m3", "desafio",
     msg("🗂️ Que tipo de arquivo é?", "📁 Pasta", [["I", "🖼️ Foto ou imagem"], ["V", "🎬 Vídeo"], ["T", "📄 Texto"], ["Z", "🗜️ Compactado"]],
@@ -620,7 +620,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         ["sem nome", "R", "Não diz nada."], ["foto123", "R", "Não diz o que é."]],
       "Organizador nota 10! 📁", "Começar o nome com o ano deixa os arquivos em ordem sozinhos."),
     VIDA(
-      ["Para descobrir quando uma foto foi tirada, você…", ["Clica com o botão direito e abre Propriedades", "Apaga a foto", "Pergunta ao mouse"], "Abra as <b>Propriedades</b>."],
+      ["Para descobrir quando uma foto foi tirada, você…", ["Abre as Propriedades com o botão direito", "Muda o nome da foto para a data de hoje", "Olha a pasta em que ela está guardada"], "Abra as <b>Propriedades</b>."],
       ["Uma pasta dentro de outra pasta é uma…", ["Subpasta", "Extensão", "Janela"], "É uma <b>subpasta</b>."],
       ["A foto pode guardar o local onde foi tirada se…", ["A localização estava ligada", "A foto for colorida", "O celular for novo"], "Só se a <b>localização estava ligada</b>."])
   ];
@@ -644,8 +644,8 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       "Mandou bem! 📱", "Obsolescência: o aparelho fica “velho” antes da hora."),
     VIDA(
       ["Antes de trocar o celular, a 1ª pergunta é…", ["Ele ainda funciona?", "Qual é a cor nova?", "Quem tem o mais caro?"], "1) <b>Ainda funciona?</b> 2) Dá para consertar? 3) Preciso ou só quero?"],
-      ["Deixar o celular no carro fechado, no sol…", ["Estraga a bateria", "Faz o celular durar mais", "Não faz nada"], "O <b>calor estraga a bateria</b>."],
-      ["Consumo consciente é comprar pensando…", ["No bolso, no planeta e no que é necessário", "Só na propaganda", "No que os colegas têm"], "No <b>bolso</b>, no <b>planeta</b> e na <b>necessidade</b>."])
+      ["A caixinha de som parou de ligar. Antes de comprar outra, você…", ["Vê se dá para consertar", "Compra logo uma maior", "Joga no lixo comum"], "A 2ª pergunta: <b>dá para consertar?</b> Às vezes é só a bateria."],
+      ["Consumo consciente é comprar pensando…", ["No bolso, no planeta e no necessário", "Na propaganda, na cor e na marca", "No que os colegas têm e mostram"], "No <b>bolso</b>, no <b>planeta</b> e na <b>necessidade</b>."])
   ];
   mais("m5", "desafio",
     rota("🤔 Antes de trocar", "Coloque <b>na ordem</b> as 3 perguntas do 💡 Para começar.",
@@ -666,7 +666,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         ["Dizer não ao brinde de plástico que você não vai usar", "C", "Recusar."], ["Fazer o carregador durar mais, usando com cuidado", "D", "Reduzir."]],
       "Os 5 Rs na prática! ♻️", "Repensar, recusar, reduzir, reutilizar e reciclar."),
     VIDA(
-      ["Pilhas e baterias gastas vão para…", ["O ponto de coleta (muitas lojas têm caixas)", "O lixo comum", "O fogo"], "<b>Ponto de coleta</b>: nunca no lixo comum."],
+      ["O mercado tem uma caixa com o desenho de uma pilha. Para que serve?", ["Mandar pilhas à reciclagem", "Vender pilhas usadas", "Guardar as pilhas novas"], "É um <b>ponto de coleta</b>: de lá, as pilhas vão para a reciclagem."],
       ["Queimar lixo eletrônico…", ["Solta fumaça tóxica", "É o jeito certo", "Faz o lixo virar celular novo"], "Solta <b>fumaça tóxica</b>."],
       ["No lixo comum, os metais e as pilhas podem…", ["Contaminar o solo e a água", "Virar adubo", "Sumir sozinhos"], "Podem <b>contaminar</b> o solo e a água."])
   ];
@@ -689,7 +689,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
         ["Conferir a notícia antes de repassar", "S", "Evita espalhar mentira."], ["Mandar 100 figurinhas seguidas", "N", "Com moderação."]],
       "Grupo em paz! 💬", "Escreva como se a pessoa estivesse na frente, fale do assunto, respeite o horário e peça antes de postar foto."),
     VIDA(
-      ["Alguém foi ofendido no grupo. Quem é ético…", ["Não ri, não repassa, apoia o colega e conta a um adulto", "Ri junto", "Repassa para outro grupo"], "<b>Apoio e conto a um adulto.</b>"],
+      ["Mandaram no grupo a foto da prova de um colega, com nota baixa. Você…", ["Não repassa e pede para apagar", "Repassa para quem faltou", "Comenta a nota com um emoji"], "A nota é <b>do colega</b>: não repassar e pedir para apagar é ser ético."],
       ["Escrever no grupo como se a pessoa estivesse na sua frente…", ["Evita ofensas", "Deixa a mensagem mais grossa", "Não muda nada"], "<b>Evita ofensas</b>."],
       ["Áudios e figurinhas no grupo:", ["Com moderação", "Quanto mais, melhor", "Só de madrugada"], "<b>Com moderação</b>."])
   ];
@@ -713,17 +713,118 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       "Cópia segura! 💾", "Backup é uma cópia guardada em outro lugar, nunca no mesmo pen drive do original."),
     VIDA(
       ["A Carol fez uma viagem com muitas fotos. Quando fazer o backup?", ["Logo depois da viagem", "Só quando o celular quebrar", "Nunca"], "Sempre que tiver <b>arquivos novos importantes</b>."],
-      ["Ela copiou as fotos para outra pasta do mesmo pen drive. É backup?", ["Não: a cópia deve ficar em outro lugar", "Sim, perfeito", "Só se for de manhã"], "A cópia fica em <b>outro lugar</b>."],
-      ["Para usar a nuvem, é preciso…", ["Internet e uma senha forte", "Um mouse novo", "Um pen drive"], "<b>Internet</b> e <b>senha forte</b>."])
+      ["O celular da Carol sumiu, mas as fotos estavam na nuvem. E agora?", ["Ela entra na conta em outro aparelho", "Ela perdeu todas as fotos", "Ela precisa do mesmo celular"], "A <b>nuvem</b> abre em qualquer aparelho, com a conta e a senha."],
+      ["Para usar a nuvem, é preciso…", ["Internet e uma senha forte", "Um pen drive e um cabo", "Uma impressora ligada"], "<b>Internet</b> e <b>senha forte</b>."])
   ];
   mais("m8", "desafio",
     perg("3️⃣2️⃣1️⃣ A regra 3-2-1", "Use o 💡 Para começar.",
       ["As fotos da família estão só no celular. Pela regra 3-2-1, o que você faz?", ["Guarda mais duas cópias, uma delas fora de casa ou na nuvem", "Tira um print de cada foto no mesmo celular", "Deixa como está: o celular é novo"], "<b>3</b> cópias, em <b>2</b> lugares diferentes, e <b>1</b> fora de casa."],
       ["Em quantos tipos de lugar diferentes?", ["2", "1", "5"], "Em <b>2</b> tipos de lugar."],
-      ["Quantas cópias longe de casa?", ["1 (por exemplo, na nuvem)", "Nenhuma", "Todas"], "<b>1</b> longe de casa."]));
+      ["Quantas cópias longe de casa?", ["1, como na nuvem", "Nenhuma delas", "Todas as 3"], "<b>1</b> longe de casa."]));
   mais("m8", "turbo",
     sin("💾 Backup bem feito", "Marque só o que é um <b>backup bem feito</b>.",
       ["Copiar as fotos para a nuvem", "Copiar o trabalho para um HD externo", "Guardar uma cópia em outro computador"],
       [["Copiar para outra pasta do mesmo pen drive", "Se o pen drive se perder, perde tudo."], ["Deixar tudo só no celular", "Se o celular quebrar, perde tudo."]],
       "Backup: cópia em outro lugar."));
+})();
+
+/* ---------- ✨ Melhorias do 4º bimestre (27/12/2026, "Autorizo"): Desafio e Turbo com mais tarefas (a aula tem 35 min de missão), ⭐ Bônus
+   em toda missão, Turbo que junta missões passadas, Revisão com formatos variados e enunciado em toda tarefa. O Básico não cresceu. ---------- */
+(function () {
+  const A = PORTAL.atividades["informatica-6ano-2027-4bim"]; if (!A) return;
+  const poe = (m, nivel, i, ...novas) => A[m][nivel].splice(i, 0, ...novas);                                 // entra na posição i
+  const tira = (m, nivel, i) => A[m][nivel].splice(i, 1)[0];
+  const bonus = (m, b) => { b.titulo = "⭐ Bônus: " + b.titulo.replace(/^\S+\s(?=[A-ZÁÉÍÓÚ])/u, x => /[a-zà-ú]/i.test(x) ? x : ""); b.titulo = b.titulo.replace(/: (.)/u, (x, c) => ": " + c.toUpperCase()); delete b.maisTempo; A[m].bonus = [b]; };
+  const M = (titulo, app, botoes, texto, itens, explicacao) => ({ tipo: "mensagens", titulo, app, enunciado: "<p>" + texto + "</p>", botoes: botoes.map(([id, rot]) => ({ id, rot })), itens: itens.map(([t, c, why]) => ({ de: "", t, c, why })), explicacao });
+  const C = (titulo, texto, cats, itens, explicacao) => ({ tipo: "classificar", titulo, enunciado: "<p>" + texto + "</p>", categorias: cats.map(([id, rot, ic, desc]) => ({ id, rot, ic, desc })), itens: itens.map(([t, ic, c]) => ({ t, ic, c })), explicacao });
+  const L = (titulo, texto, pares, explicacao) => ({ tipo: "ligar", titulo, enunciado: "<p>" + texto + "</p>", pares: pares.map(([a, b]) => ({ a, b })), explicacao });
+  const O = (titulo, texto, itens, dica, explicacao) => ({ tipo: "ordenar", titulo, enunciado: "<p>" + texto + "</p>", itens, dicas: [dica], explicacao });
+  const S = (titulo, texto, ops, dica, explicacao) => ({ tipo: "sinais", titulo, enunciado: "<p>" + texto + "</p>", opcoes: ops.map(([t, x]) => x === true ? { t, certo: true } : { t, certo: false, why: x }), dicas: [dica], explicacao });
+  const T = (titulo, texto, colunas, linhas, dica, explicacao) => ({ tipo: "tabela", titulo, enunciado: "<p>" + texto + "</p>", colunas, linhas: linhas.map(([t, op, r]) => [t, op ? { op, r } : { r }]), dicas: [dica], explicacao });
+  const de = (m, x) => Object.assign(x, { de: m });
+  /* M1 · pacotes */
+  bonus("m1", tira("m1", "turbo", 1)); A.m1.turbo = []; tira("m1", "desafio", 1);   // as duas memórias eram quase iguais, e a 2ª mensagem repetia a Mão na massa
+  A.m1.desafio.push(M("Que etiqueta está com defeito?", "📦 Pacotes com problema", [["D", "📬 Destino"], ["O", "📮 Origem"], ["N", "🔢 Número de ordem"]], "Descubra qual etiqueta faltou ou está errada.", [["O pacote não sabe para onde ir.", "D", "Sem destino, ele não chega."], ["A mensagem chegou assim: “festa? à vai Você”.", "N", "Sem o número, ninguém sabe a posição."], ["O site quer responder, mas não sabe para quem.", "O", "A origem diz para onde a resposta volta."], ["A foto da Lia foi parar no celular de outra pessoa.", "D", "O endereço de destino estava errado."], ["O começo do áudio tocou no fim.", "N", "Os pedaços ficaram fora de ordem."]], "Destino leva, origem traz a resposta, número arruma. Cada etiqueta tem o seu trabalho."),
+  T("🔢 Quantos pacotes?", "Num jogo inventado, cada pacote leva <strong>10 letras</strong>. Divida o número de letras por 10.", ["Mensagem", "Pacotes"], [["Um recado de 30 letras", null, "3"], ["Um bilhete de 50 letras", null, "5"], ["Uma carta de 120 letras", null, "12"], ["Perdeu-se 1 dos 12 pacotes. Quantos são reenviados?", null, "1"]], "30 ÷ 10: quantos grupos de 10 cabem em 30?", "30 ÷ 10 = 3 · 50 ÷ 10 = 5 · 120 ÷ 10 = 12. Só o pacote perdido volta: 1."));
+  A.m1.turbo.push(O("O pacote que se perdeu", "A foto tem 4 pacotes, e o número 3 sumiu. Coloque em ordem.", ["A foto é dividida em 4 pacotes", "Chegam os pacotes 1, 2 e 4", "O aparelho percebe que falta o número 3", "O pacote 3 é pedido outra vez", "O pacote 3 chega, e a foto é remontada"], "Como o aparelho descobre qual sumiu? Pelo número.", "O número de ordem faz duas coisas: arruma os pedaços e mostra qual está faltando."),
+  T("O que já chegou?", "A foto tem <strong>6 pacotes</strong>. Olhe os números que chegaram. Qual falta?", ["Chegaram", "Falta o número"], [["1, 2, 3, 5, 6", null, "4"], ["6, 1, 3, 2, 4", null, "5"], ["5, 3, 6, 4, 2", null, "1"], ["2, 4, 1, 5, 3", null, "6"]], "Conte de 1 a 6 e risque os que chegaram.", "A ordem de chegada não importa: o que vale é achar o número que falta."),
+  L("O programa que divide a foto (com os blocos do 3º bimestre 🔁)", "Mandar pacotes também é um algoritmo. Ligue cada parte ao bloco que ajuda.", [["Mandar um pacote por vez, até o último", "repita"], ["Se o pacote se perder, mandar de novo; senão, seguir", "se… senão"], ["Guardar quantos pacotes já foram", "variável"], ["Começar quando a pessoa aperta Enviar", "⚡ quando (evento)"]], "Repetição, seleção, variável e evento: por trás da internet também há programas."));
+
+  /* M2 · caminho */
+  bonus("m2", tira("m2", "turbo", 1)); { const comp = tira("m2", "turbo", 0); tira("m2", "desafio", 1); A.m2.desafio.push(comp,   // quem faz o quê já está na Mão na massa
+    M("🩺 Onde está o problema?", "🆘 A internet parou", [["C", "📶 No roteador de casa"], ["P", "🏢 No provedor"], ["S", "🖥️ No servidor do site"]], "Descubra em que parada a viagem parou.", [["O roteador está desligado da tomada.", "C", "Sem ele, o celular não chega à internet."], ["Só um site não abre; os outros abrem.", "S", "O caminho funciona: o problema é aquele servidor."], ["O bairro todo, que usa a mesma empresa, ficou sem internet.", "P", "A empresa liga as casas à internet."], ["O celular da mãe funciona no Wi-Fi do vizinho, mas em casa não: a luz do aparelho com antenas está apagada.", "C", "O aparelho com antenas é o roteador."], ["O site do jogo avisou que o computador dele está em conserto.", "S", "É o servidor do jogo."]], "Pergunte: é só na minha casa, no bairro todo ou só naquele site?")); }
+  A.m2.turbo.push(T("🔢 Qual caminho é mais rápido?", "Cada trecho tem um tempo, em milésimos de segundo: <strong>celular–A 5 · A–B 10 · B–servidor 20 · A–C 5 · C–servidor 15</strong>. <strong>Some</strong> os trechos.", ["Caminho", "Resposta"], [["celular → A → B → servidor", null, "35"], ["celular → A → C → servidor", null, "25"], ["Qual o roteador A deve escolher?", ["por B", "por C"], "por C"], ["O trecho A–C quebrou. Quanto tempo vai levar agora?", null, "35"]], "Um número para cada seta.", "5 + 10 + 20 = 35 · 5 + 5 + 15 = 25. O roteador escolhe por C. Se C quebra, ele desvia por B: 35."),
+  O("Um vídeo de Portugal", "Você abre um vídeo guardado num servidor em Portugal. Por onde os pacotes do vídeo passam até você?", ["🖥️ Servidor em Portugal", "🌊 Cabo submarino", "🔀 Roteadores da internet, no Brasil", "🏢 Provedor", "📶 Roteador de casa", "📱 Seu celular"], "Agora a viagem é ao contrário: do site para você.", "O pedido vai, e o vídeo volta pelo mesmo tipo de estrada, de trás para a frente."),
+  S("Destino e caminho (com a Missão 1 🔁)", "Marque só o que é <strong>verdade</strong>.", [["O endereço de destino do pacote é um endereço IP", true], ["Pacotes que foram por caminhos diferentes podem chegar fora de ordem", true], ["O número de ordem ajuda, mesmo quando os caminhos são diferentes", true], ["Se um caminho quebra, a foto inteira some", "O roteador desvia, e só o pacote perdido é pedido de novo."], ["O roteador abre o pacote para ver a foto", "Ele olha o endereço para escolher o caminho."]], "Junte as etiquetas da Missão 1 com as paradas de hoje.", "O IP diz para onde ir, o roteador escolhe por onde, e o número arruma a chegada."));
+
+  /* M3 · bits e bytes */
+  tira("m3", "desafio", 2); tira("m3", "turbo", 1);   // repetiam a 1ª tarefa do Desafio e as contas do Básico
+  A.m3.turbo.push(T("💡 Leia as lâmpadas (com 0 e 1)", "Regra inventada: cada letra tem <strong>3 lâmpadas</strong>. Acesa 💡 vale 1 e apagada ⚫ vale 0. <strong>A = 001 · B = 010 · O = 100 · L = 101</strong>. Que letra é?", ["Lâmpadas", "Letra"], [["⚫💡⚫", ["A", "B", "O", "L"], "B"], ["💡⚫⚫", ["A", "B", "O", "L"], "O"], ["💡⚫💡", ["A", "B", "O", "L"], "L"], ["⚫⚫💡", ["A", "B", "O", "L"], "A"]], "Escreva 0 ou 1 embaixo de cada lâmpada e procure na regra.", "010 = B, 100 = O, 101 = L, 001 = A. Você leu <strong>BOLA</strong> em binário!"),
+  T("🔢 Pacotes de arquivos grandes (com a Missão 1 🔁)", "Num jogo inventado, cada pacote leva <strong>1 MB</strong>. Lembre: 1 GB é cerca de 1000 MB.", ["Arquivo", "Pacotes"], [["Uma foto de 3 MB", null, "3"], ["Dois áudios de 4 MB cada", null, "8"], ["Um filme de 2 GB", null, "2000"], ["O filme perdeu 5 pacotes. Quantos são reenviados?", null, "5"]], "2 GB: troque por MB antes de contar.", "3 · 4 + 4 = 8 · 2 × 1000 = 2000 · só os 5 perdidos. Arquivo grande, muito mais pacotes: por isso o filme demora."));
+
+  /* M4 · metadados e pastas */
+  bonus("m4", tira("m4", "turbo", 0)); A.m4.turbo = [];   // o caminho das pastas já está no Básico
+  A.m4.desafio.push({ id: "m4-sim-pastas", tipo: "sim_pc", titulo: "🗂️ Simulador: veja os metadados e arrume a pasta", enunciado: "<p>No <strong>computador de mentira</strong>, olhe as Propriedades de uma foto, crie uma pasta e guarde as fotos nela. O <strong>Bit</strong> confere cada passo.</p>",
+    abertas: ["exp"], inicioPasta: "Imagens", pastas: { "Imagens": [{ nome: "cachoeira", ext: "jpg", kb: 3072, figura: "🏞️" }, { nome: "onibus", ext: "jpg", kb: 2048, figura: "🚌" }, { nome: "gatinho", ext: "png", kb: 900, figura: "🐱" }] },
+    passos: [{ faca: "Veja os <b>metadados</b> da foto <b>cachoeira</b>: clique nela com o <b>botão direito</b> e escolha <b>Propriedades</b>.", ok: "prop:arq:cachoeira*", onde: "arq:cachoeira", demo: [["direito", "arq:cachoeira"], ["menu", "Propriedades"]], dica: "Propriedades é a última opção do menu." },
+      { faca: "Ache o <b>Tamanho</b> e a data em <b>Criado em</b>. Depois, clique em <b>OK</b>.", ok: "fechar:propriedades", dica: "O botão OK fica embaixo da janela." },
+      { faca: "Clique com o <b>botão direito</b> na parte branca e escolha <b>Novo › Pasta</b>.", ok: "criar:pasta:Imagens", dica: "Botão direito embaixo dos arquivos, onde está vazio." },
+      { faca: "Dê o nome <b>2027-passeio</b> e aperte <b>Enter</b>.", ok: "/^renomear:pasta:.*>2027-passeio$/", dica: "Nome não está selecionado? Botão direito na Nova pasta › Renomear." },
+      { faca: "<b>Arraste</b> a <b>cachoeira</b> para dentro da pasta <b>2027-passeio</b>.", ok: "mover:arq:cachoeira*>2027-passeio", onde: "arq:cachoeira" },
+      { faca: "Arraste também o <b>onibus</b>. O gatinho não é do passeio: ele fica.", ok: "mover:arq:onibus*>2027-passeio", onde: "arq:onibus" }],
+    fimMsg: "Você leu os metadados e organizou as fotos numa pasta com nome que diz tudo!", explicacao: "Botão direito › Propriedades mostra os metadados. A pasta com o ano e o assunto no nome se acha depressa." });
+  A.m4.turbo.push(T("🕵️ Detetive dos metadados", "Três arquivos: <strong>redacao.docx</strong> (criado 02/09, modificado 10/09, 20 KB) · <strong>praia.jpg</strong> (criado 05/09, modificado 05/09, 4 MB) · <strong>festa.mp4</strong> (criado 08/09, modificado 09/09, 300 MB).", ["Pergunta", "Resposta"], [["Qual foi mudado por último?", ["redacao.docx", "praia.jpg", "festa.mp4"], "redacao.docx"], ["Qual nunca foi mudado depois de criado?", ["redacao.docx", "praia.jpg", "festa.mp4"], "praia.jpg"], ["Qual ocupa mais espaço?", ["redacao.docx", "praia.jpg", "festa.mp4"], "festa.mp4"], ["Qual foi criado primeiro?", ["redacao.docx", "praia.jpg", "festa.mp4"], "redacao.docx"]], "Criado é uma data; modificado é outra. Leia com calma.", "Modificado em 10/09: a redação. Datas iguais: a praia não mudou. 300 MB: a festa. Criada em 02/09: a redação."),
+  O("Com o ano no começo", "O computador põe os nomes em ordem sozinho: primeiro os números menores. Em que ordem estas pastas aparecem?", ["2025-ferias", "2026-formatura", "2027-ciencias", "2027-passeio"], "Compare o ano. Se for igual, olhe a primeira letra depois do traço.", "2025, 2026, 2027. Nas duas de 2027, o c vem antes do p. Com o ano no começo, a pasta se arruma sozinha."),
+  M("Conto ou não conto? (com a Missão 3 🔁)", "📷 Antes de mandar o arquivo", [["S", "✅ Certo"], ["N", "❌ Errado"]], "Pense nos metadados e nos tamanhos.", [["Uma foto pode contar onde foi tirada, se a localização estava ligada.", "S", "O local vai nos metadados."], ["Um arquivo de 300 MB é menor que um de 4 MB.", "N", "300 é maior que 4, na mesma medida."], ["A extensão .jpg avisa que é uma imagem.", "S", "A extensão mostra o tipo."], ["Mudar o nome da foto apaga a data em que ela foi criada.", "N", "O nome muda; a data de criação fica."], ["Várias fotos do passeio podem ir juntas num .zip.", "S", "Compactar junta tudo num arquivo só."]], "Nome, tamanho, data, tipo e local: o arquivo conta muito sobre ele mesmo."));
+
+  /* M5 · consumo consciente */
+  bonus("m5", tira("m5", "turbo", 0)); A.m5.turbo = []; tira("m5", "desafio", 1);   // as perguntas e os cuidados já estão no Básico
+  A.m5.desafio.push(T("🔢 Consertar ou comprar?", "Preços inventados: celular novo <strong>900 reais</strong> · tela nova <strong>200 reais</strong> · bateria nova <strong>100 reais</strong>. <strong>Some</strong> ou <strong>subtraia</strong>.", ["Pergunta", "Reais"], [["Trocar a tela e a bateria custa…", null, "300"], ["Quanto a família economiza se consertar, em vez de comprar?", null, "600"], ["Consertar só a tela economiza…", null, "700"]], "Primeiro some o conserto; depois, tire do preço do novo.", "200 + 100 = 300 · 900 − 300 = 600 · 900 − 200 = 700. O conserto protege o bolso e o planeta."),
+  M("O que a propaganda quer?", "📺 Anúncios da loja", [["M", "📉 Usa a moda"], ["P", "⏰ Dá pressa"], ["I", "ℹ️ Só informa"]], "Cada anúncio usa um jeito de vender. Descubra.", [["“Só hoje! Últimas peças!”", "P", "A pressa não deixa pensar."], ["“Todo mundo já tem. E você?”", "M", "Faz você se sentir de fora."], ["“Bateria de 5 horas. Garantia de 1 ano.”", "I", "São dados para comparar."], ["“O seu ficou velho: o novo é azul!”", "M", "Só a cor mudou."], ["“Corra, a oferta acaba em 10 minutos!”", "P", "Pressa de novo."]], "Sentiu pressa ou vontade de ser igual? Pare e faça as 3 perguntas."));
+  A.m5.turbo.push(T("🔢 Quantos aparelhos em 12 anos?", "Duas famílias, em <strong>12 anos</strong>. <strong>Divida</strong> 12 pelos anos que cada celular dura.", ["Família", "Celulares"], [["Troca a cada 2 anos", null, "6"], ["Troca a cada 4 anos", null, "3"], ["Quantos a segunda família deixa de comprar?", null, "3"]], "Quantos grupos de 2 cabem em 12?", "12 ÷ 2 = 6 · 12 ÷ 4 = 3 · 6 − 3 = 3. São 3 viagens a menos: da mina, da fábrica e do navio."),
+  C("Em que etapa acontece?", "Separe cada cena na etapa certa do caminho da produção.", [["E", "Extração", "⛏️", "tirar da natureza"], ["F", "Fabricação", "🏭", "montar"], ["T", "Transporte", "🚢", "levar"], ["U", "Uso", "📱", "na sua mão"]], [["O cobre sai da mina", "🪨", "E"], ["O navio cruza o oceano", "🌊", "T"], ["As peças são montadas", "🔩", "F"], ["Você põe a capa e a película", "🛡️", "U"], ["O caminhão entrega na loja", "🚚", "T"], ["O cobalto é tirado do chão", "⚒️", "E"]], "Trocar antes da hora repete tudo isso. Cuidar bem é ficar mais tempo na etapa do uso."),
+  S("Antes de trocar o celular cheio (com as Missões 3 e 4 🔁)", "O celular da Ana está lento e sem espaço, mas funciona. O que fazer <strong>antes</strong> de pensar num novo?", [["Apagar vídeos repetidos, que ocupam muitos MB", true], ["Ver em Propriedades ou Detalhes o que é maior", true], ["Tirar os aplicativos que ela não usa", true], ["Comprar um da cor da moda", "É desejo: o dela ainda funciona."], ["Apagar 1 mensagem de texto", "Texto ocupa poucos KB: quase nada muda."]], "Lembre: vídeo ocupa muito mais espaço que texto.", "Liberar espaço deixa o aparelho mais rápido e adia a troca."));
+
+  /* M6 · lixo eletrônico */
+  bonus("m6", tira("m6", "turbo", 1)); tira("m6", "desafio", 1);   // repetia a 1ª tarefa e o Básico
+  A.m6.desafio.push(T("🔢 A campanha em números", "Pilhas que cada turma trouxe: <strong>6º A 40 · 6º B 25 · 6º C 35</strong>. <strong>Some</strong> e compare.", ["Pergunta", "Resposta"], [["Quantas pilhas ao todo?", null, "100"], ["Quem trouxe mais?", ["6º A", "6º B", "6º C"], "6º A"], ["Quantas o 6º A trouxe a mais que o 6º B?", null, "15"], ["A caixa cheia tem 120. Quantas faltam?", null, "20"]], "40 + 35 = 75, e mais 25.", "40 + 25 + 35 = 100 · 40 − 25 = 15 · 120 − 100 = 20. São 100 pilhas a menos contaminando a terra."),
+  L("O que acontece depois?", "Ligue a atitude à consequência.", [["Jogar a pilha no lixo comum", "O metal pode chegar à água do rio"], ["Queimar o fio para tirar o cobre", "Fumaça tóxica no ar"], ["Levar ao ponto de coleta", "O material volta para a fábrica"], ["Doar o que ainda funciona", "Outra pessoa usa por mais tempo"]], "O mesmo aparelho pode virar problema ou virar material novo. Depende de quem joga fora."));
+  A.m6.turbo.push(M("Que R vem primeiro?", "🧠 Escolha o melhor R para cada caso", [["C", "🙅 Recusar"], ["U", "🔁 Reutilizar"], ["R", "♻️ Reciclar"]], "Quando dá para fazer um R de antes, ele é melhor que reciclar.", [["Um tablet antigo que ainda liga", "U", "Alguém pode usar: doe."], ["Um carregador queimado, sem conserto", "R", "Não serve mais: ponto de coleta."], ["A loja oferece um fone de brinde, e você já tem dois", "C", "Não precisa: diga não."], ["Uma tela quebrada que a loja não conserta", "R", "Vai para o ponto de coleta."], ["Um teclado que só precisa de limpeza", "U", "Limpou, usou de novo."]], "Primeiro não criar o lixo; depois usar de novo; por último, reciclar."),
+  S("A viagem da pilha (com a Missão 5 🔁)", "Pense no caminho da produção. Reciclar ajuda porque…", [["Os metais voltam a ser usados", true], ["É preciso tirar menos metal das minas", true], ["A terra e a água ficam limpas", true], ["A pilha gasta volta a ter carga sozinha", "Ela vira material para outras coisas."], ["Assim posso comprar sem pensar", "O primeiro R é repensar."]], "Olhe a primeira etapa do caminho: a extração.", "Reciclar encurta o caminho: o metal sai do ponto de coleta, e não da mina."));
+
+  /* M7 · ética no grupo */
+  bonus("m7", tira("m7", "turbo", 1)); A.m7.turbo = [];
+  A.m7.desafio.push(T("✏️ Reescreva o recado", "A ideia é a mesma, mas o jeito muda tudo. Escolha a versão que respeita o combinado.", ["Mensagem", "Melhor versão"], [["“ALGUÉM SABE A TAREFA???”, às 23h50", ["“Boa tarde! Qual é a tarefa?”, no dia seguinte", "“Acordem! Qual é a tarefa?”"], "“Boa tarde! Qual é a tarefa?”, no dia seguinte"], ["“Olhem a cara do Beto nesta foto kkk”", ["“Beto, posso postar a nossa foto?”", "“Beto, já postei, tá?”"], "“Beto, posso postar a nossa foto?”"], ["“A escola vai fechar!!! Repassem!”", ["“Dizem que a escola vai fechar.”", "“Vou perguntar na secretaria e conto aqui.”"], "“Vou perguntar na secretaria e conto aqui.”"]], "Horário, foto e notícia: qual combinado vale em cada linha?", "Horário bom, foto só com permissão e notícia conferida."));
+  A.m7.turbo.push(O("Quando alguém é ofendido", "Coloque em ordem o que quem é ético faz.", ["Vê a ofensa e não ri", "Não repassa para ninguém", "Manda uma mensagem de apoio ao colega", "Conta a um adulto de confiança"], "Primeiro, não piorar. Depois, ajudar.", "Parar a ofensa em você, apoiar e pedir ajuda: é assim que o grupo volta a ser bom."),
+  L("Que combinado resolve?", "Ligue o problema do grupo ao combinado que faltou.", [["Ninguém acha o recado da prova no meio de 100 figurinhas", "Moderação"], ["O celular tocou às 2h da manhã", "Respeitar o horário"], ["Um boato assustou a turma", "Conferir antes de repassar"], ["A conversa de dois amigos apareceu em outro grupo", "Não repassar print"]], "Quase toda confusão no grupo é um combinado esquecido."),
+  S("O vídeo de 500 MB (com as Missões 1 e 3 🔁)", "O Caio quer mandar um vídeo de 500 MB no grupo. O que é <strong>verdade</strong>?", [["O vídeo gasta a internet de todos que baixarem", true], ["Ele ocupa espaço no celular de cada colega", true], ["Vale perguntar antes se o grupo quer receber", true], ["Um vídeo ocupa menos espaço que um texto", "É o contrário: vídeo tem muitos MB."], ["Depois de mandar, só ele consegue ver", "Todos do grupo veem e podem repassar."]], "Um arquivo grande vira muitos pacotes.", "Ética também é pensar no espaço e na internet dos outros."));
+
+  /* M8 · backup */
+  bonus("m8", tira("m8", "turbo", 0)); A.m8.turbo = [];
+  A.m8.desafio.push({ id: "m8-sim-backup", tipo: "sim_pc", titulo: "💾 Simulador: faça um backup no pen drive", enunciado: "<p>No <strong>computador de mentira</strong>, a pasta <strong>Pen drive</strong> faz o papel do pen drive ligado na porta USB. Copie o trabalho para lá. O <strong>Bit</strong> confere cada passo.</p>",
+    abertas: ["exp"], inicioPasta: "Documentos", pastas: { "Documentos": [{ nome: "Pen drive", tipo: "pasta" }, { nome: "2027-ciencias-planetas", ext: "pptx", kb: 5200 }, { nome: "lista-de-compras", ext: "txt", kb: 1, texto: "- arroz\n- feijão" }], "Pen drive": [{ nome: "musica-antiga", ext: "mp3", kb: 4100 }] },
+    passos: [{ faca: "Escolha o arquivo importante: clique com o <b>botão direito</b> em <b>2027-ciencias-planetas</b> e escolha <b>Copiar</b>.", ok: "copiar:arq:2027-ciencias-planetas*", onde: "arq:2027-ciencias-planetas", demo: [["direito", "arq:2027-ciencias-planetas"], ["menu", "Copiar"]], erros: { "recortar:arq:*": "Recortar tira o arquivo daqui, e aí não há duas cópias. Escolha <b>Copiar</b>." } },
+      { faca: "Abra a pasta <b>Pen drive</b> com um <b>duplo clique</b>.", ok: "abrir:pasta:Pen drive", onde: "arq:Pen drive" },
+      { faca: "Clique com o <b>botão direito</b> na parte branca e escolha <b>Colar</b>.", ok: "colar:arq:2027-ciencias-planetas*>Pen drive", demo: [["direito", "fundoexp"], ["menu", "Colar"]], dica: "Botão direito embaixo dos arquivos, onde está vazio." },
+      { faca: "Confira se a cópia abre: dê um <b>duplo clique</b> no arquivo que está no Pen drive.", ok: "abrir:arq:2027-ciencias-planetas*", onde: "arq:2027-ciencias-planetas" }],
+    fimMsg: "Backup feito e conferido! O original ficou em Documentos, e a cópia está no Pen drive.", explicacao: "Escolher, copiar, colar em outro lugar e conferir se abre. Copiar deixa o original onde está; recortar tira." });
+  A.m8.turbo.push(M("🛟 A regra 3-2-1 na prática", "👨‍👩‍👧 Como cada família guarda as fotos", [["S", "✅ Segue a 3-2-1"], ["N", "⚠️ Falta alguma coisa"]], "Confira: 3 cópias, 2 tipos de lugar, 1 longe de casa.", [["No celular, num pen drive e na nuvem", "S", "3 cópias, e a nuvem fica longe."], ["Só no celular", "N", "É uma cópia só."], ["No computador, no pen drive e num HD, os três na mesma gaveta", "N", "Nenhuma está longe de casa."], ["No computador, num HD e no computador da casa da avó", "S", "3 cópias, e uma está longe."], ["Três pastas no mesmo pen drive", "N", "Se ele estragar, perde tudo."]], "Roubo, chuva ou curto-circuito: a cópia que está longe é a que salva."),
+  T("🔢 Cabe no pen drive? (com a Missão 3 🔁)", "O pen drive da Bia tem <strong>16 GB</strong>, e 1 GB é cerca de 1000 MB. Faça as contas.", ["Pergunta", "Resposta"], [["Ela copiou 4 GB de fotos. Quantos GB sobraram?", null, "12"], ["12 GB são quantos MB?", null, "12000"], ["Um vídeo tem 2 GB. Quantos vídeos iguais cabem em 12 GB?", null, "6"], ["Um backup de 20 GB cabe num pen drive vazio de 16 GB?", ["sim", "não"], "não"]], "Deixe tudo na mesma medida antes de dividir.", "16 − 4 = 12 · 12 × 1000 = 12000 · 12 ÷ 2 = 6 · 20 é maior que 16: não cabe."),
+  O("O plano da família", "A família vai fazer o backup todo mês. Coloque em ordem.", ["Escolher as fotos e os trabalhos do mês", "Dar nome à pasta: 2027-09-fotos", "Copiar a pasta para o HD externo", "Mandar a mesma pasta para a nuvem", "Abrir uma foto de cada cópia, para conferir"], "Só dá para conferir depois de copiar para os dois lugares.", "Escolher → nomear → copiar → nuvem → conferir. Backup que ninguém conferiu pode falhar na hora."));
+
+  /* Revisão */
+  A.rv.desafio.push(de("m1", T("Desafio M1: qual pacote falta?", "Cada mensagem tem <strong>5 pacotes</strong>. Que número não chegou?", ["Chegaram", "Falta"], [["1, 2, 4, 5", null, "3"], ["5, 1, 3, 2", null, "4"]], "Conte de 1 a 5.", "Falta o 3 na primeira e o 4 na segunda.")),
+    de("m2", L("Desafio M2: cada parada", "Ligue a parada ao que ela faz.", [["Roteador", "Escolhe o caminho"], ["Provedor", "Liga a casa à internet"], ["Servidor", "Guarda o site"], ["Cabo submarino", "Leva os dados pelo fundo do mar"]], "Cada parada tem um trabalho na viagem.")),
+    de("m7", M("Desafio M7: respeita o grupo?", "💬 Grupo da turma", [["R", "👍 Respeita"], ["D", "🚩 Desrespeita"]], "Decida.", [["“Posso postar a foto da feira em que você aparece?”", "R", "Pediu antes."], ["Um print da conversa da outra turma", "D", "A conversa era só daquele grupo."], ["“A prova é na quinta, confirmei com a professora.”", "R", "Recado conferido."]], "Pedir, conferir e guardar o que é dos outros.")));
+  poe("rv", "turbo", 0, de("m3", T("Turbo M3: quanto cabe?", "Lembre: 1 GB é cerca de 1000 MB. <strong>Divida</strong> o espaço pelo tamanho de um arquivo.", ["Pergunta", "Resposta"], [["Quantos vídeos de 100 MB cabem em 1 GB?", null, "10"], ["Quantas fotos de 5 MB cabem em 100 MB?", null, "20"]], "Divida o espaço pelo tamanho de um arquivo.", "1000 ÷ 100 = 10 · 100 ÷ 5 = 20.")),
+    de("m4", O("Turbo M4: de fora para dentro", "Coloque do mais de fora para o mais de dentro.", ["📁 Documentos", "📁 2027", "📁 Ciências", "📄 planetas.pptx"], "O arquivo é sempre o último.", "Documentos › 2027 › Ciências › planetas.pptx.")),
+    de("m5", S("Turbo M5: consumo consciente", "Marque as atitudes conscientes.", [["Ver se dá para consertar", true], ["Usar capa e película", true], ["Trocar porque saiu outra cor", "É só moda."], ["Deixar o celular no sol", "O calor estraga a bateria."]], "Bolso, planeta e necessidade.", "Consertar e proteger fazem o aparelho durar.")),
+    de("m8", M("Turbo M8: salvou ou perdeu?", "💾 O celular caiu no rio", [["S", "😌 Salvou"], ["P", "😢 Perdeu"]], "Onde estava a cópia?", [["As fotos estavam também na nuvem.", "S", "A nuvem fica longe do celular."], ["A cópia estava em outra pasta do mesmo celular.", "P", "Foi para o rio junto."], ["Havia uma cópia no computador da tia.", "S", "Outro aparelho, outra casa."]], "Cópia boa é cópia em outro lugar.")));
+
+  /* toda tarefa diz o que fazer, e jogo da memória, caça-palavras e completar têm dica */
+  const FAZER = { memoria: "Vire duas cartas e ache os pares que combinam.", caca: "Leia cada pista e ache a palavra no quadro.", completar: "Complete cada espaço com a palavra certa.", sinais: "Marque todas as opções certas.", ligar: "Ligue cada item ao par que combina com ele.", ordenar: "Coloque os passos na ordem certa.", classificar: "Coloque cada item no lugar certo.", tabela: "Complete a tabela linha por linha.", pintura: "Siga a regra e pinte só o que ela manda.", expedicao: "Observe e responda." };
+  const DICA = { permissoes: "Pergunte: sem essa permissão, o aplicativo ainda faz o que promete?", memoria: "Guarde onde cada carta está: a que não serviu agora serve depois.", caca: "As palavras estão deitadas (→) ou em pé (↓).", completar: "Leia a frase inteira antes de preencher. Todas as palavras estão no 🧠 Resumo da Aula.", tabela: "Faça uma linha de cada vez. O exemplo está no 💡 Para começar." };
+  Object.keys(A).forEach(m => ["pratica", "basico", "desafio", "turbo", "aplicar", "bonus"].forEach(n => (A[m][n] || []).forEach(x => { if (FAZER[x.tipo] && !x.enunciado) x.enunciado = "<p>" + FAZER[x.tipo] + "</p>"; if (DICA[x.tipo] && !(x.dicas || []).length && !x.robo) x.dicas = [x.tipo === "tabela" && m[0] === "r" ? "Faça uma linha de cada vez." : DICA[x.tipo]]; })));
+  /* 🟡 / 🔴 só no título da primeira tarefa do nível */
+  Object.keys(A).filter(m => /^m\d/.test(m)).forEach(m => [["desafio", "🟡 "], ["turbo", "🔴 "]].forEach(([n, ic]) => (A[m][n] || []).forEach((x, i) => { x.titulo = (i ? "" : ic) + String(x.titulo).replace(/^(🟡|🔴)\s*/u, ""); })));
 })();
