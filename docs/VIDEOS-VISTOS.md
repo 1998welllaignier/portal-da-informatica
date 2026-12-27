@@ -27,7 +27,7 @@
 | 36 | 6º 2º bim M2 · Sequência: o circo dos passos trocados | recebeu para assistir em 26/12 à noite e respondeu: "Circo aprovado 👏👏" |
 | 37 | 6º 2º bim M3 · Repetição: o cachecol que não acabava mais | viu inteiro em 26/12: "Esse eu assisti do começo ao final. O do cachecol! Perfeito! Os detalhes. Parabéns." |
 | 38 | 7º 2º bim M2 · O caminho mais curto: a expedição dos rios | 26/12: "foi esse que eu assisti e aprovei. Da expedição na Amazônia." |
-| 39 | 8º 2º bim M1 · Como a internet funciona: o caminho dos pacotes | viu em 26/12 à noite: "Assisti o formigueiro" (falta ele dizer se aprovou) |
+| 39 | 8º 2º bim M1 · Como a internet funciona: o caminho dos pacotes | viu em 26/12 à noite: "Assisti o formigueiro" e "Formigueiro aprovado 👏👏" |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
