@@ -98,6 +98,8 @@
     const sinc = auto && H.sinc && H.sinc[mid];
     if (sinc) cenas = cenas.map((c, k) => Object.assign({}, c, { _s: sinc[k] }));
     document.body.classList.add("modo-apresentacao");
+    // 27/12/2026: sair pelo ← do navegador também devolve a barra do portal (antes a página ficava sem barra e sem rolar)
+    window.addEventListener("hashchange", function x() { if (/^#\/(apresentar|historia)\//.test(location.hash)) return; document.body.classList.remove("modo-apresentacao"); clearTimeout(timer); window.removeEventListener("hashchange", x); });
     const raiz = mount(`<section class="hs ${auto ? "auto" : ""}" style="--hs-cor:${serie ? serie.cor : "#7a4fd8"}" tabindex="0">
       <div class="hs-palco" id="hs-palco">
         <div class="hs-fundo" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>

@@ -1042,7 +1042,7 @@ body.modo-trilha { font-size: 21px; line-height: 1.65; }
    🎬 MODO APRESENTAÇÃO (slides animados para projetar)
    ============================================================ */
 body.modo-apresentacao { overflow: hidden; }
-body.modo-apresentacao .topbar, body.modo-apresentacao .rodape, body.modo-apresentacao .pwa-inst, body.modo-apresentacao .pular { display: none !important; }
+body.modo-apresentacao .tm-el, body.modo-apresentacao .cx-balao, body.modo-apresentacao .trilho, body.modo-apresentacao .topbar, body.modo-apresentacao .rodape, body.modo-apresentacao .pwa-inst, body.modo-apresentacao .pular { display: none !important; }
 .ax { position: fixed; inset: 0; z-index: 50; overflow: hidden; color: #fff; outline: none;
   background: radial-gradient(120% 90% at 15% 10%, color-mix(in srgb, var(--ax-cor) 70%, #fff 0%) 0%, color-mix(in srgb, var(--ax-cor) 55%, #0b1020) 45%, #0b1020 100%);
   font-size: clamp(16px, 2.1vw, 34px); }
@@ -1102,10 +1102,12 @@ body.modo-apresentacao .topbar, body.modo-apresentacao .rodape, body.modo-aprese
 .ax-flip { perspective: 1000px; min-height: 6.5em; }
 .ax-flip-in { position: relative; width: 100%; height: 100%; min-height: 6.5em; transition: transform .8s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
 .ax-flip.virada .ax-flip-in { transform: rotateY(180deg); }
-.ax-f { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; padding: .7em .9em; display: grid; place-items: center; text-align: center; line-height: 1.3; box-shadow: 0 16px 36px rgba(0,0,0,.3); }
+.ax-flip-in { display: grid; } .ax-f { position: relative; grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; border-radius: 20px; padding: .7em .9em; display: grid; place-items: center; text-align: center; line-height: 1.3; box-shadow: 0 16px 36px rgba(0,0,0,.3); }
 .ax-frente { background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08)); border: 1px solid rgba(255,255,255,.35); font-size: 1.05em; backdrop-filter: blur(8px); }
 .ax-verso { transform: rotateY(180deg); background: #fff; color: #0f172a; font-size: .8em; align-content: center; gap: .3em; }
 .ax-verso strong { color: var(--ax-cor); font-size: 1.15em; }
+.ax .ax-verso em { color: #9a3412; }   /* 27/12/2026: era azul-claro no branco */
+.ax-slide.medindo, .ax-slide.medindo * { transition: none !important; animation: none !important; } .ax-slide.medindo .frag, .ax-slide.medindo .ax-flip-in, .ax-slide.medindo .ax-f { transform: none !important; }
 /* onde eu uso */
 .ax-onde { list-style: none; margin: 0; padding: 0; display: grid; gap: .6em; }
 .ax-onde li { display: flex; gap: .7em; align-items: center; background: rgba(255,255,255,.12); border-radius: 20px; padding: .6em .9em; line-height: 1.35; }

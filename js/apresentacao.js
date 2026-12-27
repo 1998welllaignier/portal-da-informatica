@@ -72,7 +72,8 @@
     // 🌎 Onde eu uso isso?
     if (m.ondeUso && m.ondeUso.itens && m.ondeUso.itens.length) {
       const ics = ["📱", "🏠", "🛒", "🎮", "🚌", "🏫", "💬", "🗺️"];
-      S.push({ tipo: "onde", sec: "🌎 Onde eu uso isso?", html: `<ul class="ax-onde">${m.ondeUso.itens.map((t, k) => `<li class="frag"><span class="ax-onde-ic">${ics[k % ics.length]}</span><span>${t}</span></li>`).join("")}</ul>` });
+      const its = m.ondeUso.itens, por = its.length > 6 ? Math.ceil(its.length / Math.ceil(its.length / 5)) : its.length;   // 27/12/2026: lista comprida em mais de um slide (com 10 itens a letra ficava minúscula)
+      for (let z = 0; z < its.length; z += por) S.push({ tipo: "onde", sec: "🌎 Onde eu uso isso?", html: `<ul class="ax-onde">${its.slice(z, z + por).map((t, k) => `<li class="frag"><span class="ax-onde-ic">${ics[(z + k) % ics.length]}</span><span>${t}</span></li>`).join("")}</ul>` });
     }
 
     // 🧠 Resumo
@@ -128,8 +129,10 @@
       });
       palco.appendChild(div);
       // cabe na tela: se o conteúdo passar da altura, diminui a letra até caber
-      let fs = 100; div.style.fontSize = "";
-      while (div.scrollHeight > div.clientHeight + 2 && fs > 50) { fs -= 5; div.style.fontSize = fs + "%"; }
+      // 27/12/2026: mede com tudo no lugar (.medindo); as peças que ainda vão entrar ficam deslocadas e faziam o texto cair para a metade do tamanho
+      let fs = 100; div.style.fontSize = ""; div.classList.add("medindo");
+      while (div.scrollHeight > div.clientHeight + 2 && fs > 40) { fs -= 5; div.style.fontSize = fs + "%"; }
+      div.classList.remove("medindo");
       frags = [...div.querySelectorAll(".frag")];
       f = dir === "tras" ? frags.length : 0;
       frags.forEach((x, k) => x.classList.toggle("on", k < f));
@@ -181,7 +184,7 @@
     palco.addEventListener("click", e => { if (e.target.closest("a")) return; (e.clientX < window.innerWidth * 0.25 ? ant : prox)(); });
     el.querySelector("#ax-prox").onclick = prox; el.querySelector("#ax-ant").onclick = ant;
     el.querySelector("#ax-tela").onclick = tela; el.querySelector("#ax-sair").onclick = sair;
-    window.addEventListener("hashchange", function x() { document.body.classList.remove("modo-apresentacao"); document.removeEventListener("keydown", tecla); window.removeEventListener("hashchange", x); });
+    window.addEventListener("hashchange", function x() { if (!/^#\/(apresentar|historia)\//.test(location.hash)) document.body.classList.remove("modo-apresentacao"); document.removeEventListener("keydown", tecla); window.removeEventListener("hashchange", x); });
     setTimeout(() => { const d = el.querySelector("#ax-dica"); if (d) d.classList.add("some"); }, 6000);
     el.focus();
     mostrar(0, "frente");

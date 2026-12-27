@@ -1,0 +1,11 @@
+/* 🧪 Roteiro (27/12/2026): 📽️ apresentação e 🎬 história. A letra dos slides caía para a metade (media as peças ainda fora do lugar);
+   as cartas não esticavam; lista de 10 itens num slide só; sair pelo ← do navegador deixava a página sem barra e sem rolar. */
+const { chromium } = require("playwright"); const T = require("./turma.js");
+(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" }), C = {}, R = {}; await T.semear(); const p = await T.professor(b, "#/painel", { width: 1366, height: 641 });
+  const slide = async (a, m, n) => { await p.goto(T.BASE + "/#/apresentar/informatica-" + a + "/" + m); await p.waitForSelector("#ax-num"); await p.waitForTimeout(400);
+    await p.evaluate(n => { for (let i = 0; i < 900 && !document.querySelector("#ax-num").textContent.startsWith(n + " "); i++) document.querySelector("#ax-prox").click(); }, n); await p.waitForTimeout(900);
+    return p.evaluate(() => { const d = [...document.querySelectorAll(".ax-slide")].pop(); d.querySelectorAll(".frag").forEach(x => x.classList.add("on")); return { fs: parseInt(d.style.fontSize || "100"), passa: d.scrollHeight - d.clientHeight, itens: d.querySelectorAll(".ax-onde li").length, barra: getComputedStyle(document.querySelector(".topbar")).display }; }); };
+  R.lista = await slide("7ano-4bim", "m3", 2); C.letraGrande = R.lista.fs >= 60 && R.lista.passa <= 4; R.cartas = await slide("7ano-4bim", "m2", 8); C.cartas = R.cartas.fs >= 70 && R.cartas.passa <= 4; C.semBarraAtras = R.cartas.barra === "none";
+  R.onde = await slide("9ano-ia", "ae", 10); C.listaDividida = R.onde.itens <= 6 && R.onde.fs >= 60; await p.screenshot({ path: "/tmp/apresentacao.png" });
+  await p.goto(T.BASE + "/#/historia/informatica-9ano-4bim/m1"); await p.waitForSelector("#hs-num"); await p.waitForTimeout(500); await p.evaluate(() => { location.hash = "#/"; }); await p.waitForTimeout(900); C.barraVolta = await p.evaluate(() => !document.body.classList.contains("modo-apresentacao") && getComputedStyle(document.querySelector(".topbar")).display !== "none");
+  console.log(R); console.log("CONFERE", C); console.log("erros", p.erros); await b.close(); if (Object.values(C).some(x => !x) || p.erros.length) process.exit(1); })().catch(e => { console.error(e); process.exit(1); });
