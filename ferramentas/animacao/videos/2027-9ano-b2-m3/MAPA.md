@@ -69,3 +69,6 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 3 i
 - **Efeitos:** pullback 1/2 (cena 4; na 13 a câmera só afasta de leve) · match cut 2/2 (bilhete → rolo; chaveiro → relógio) · track matte 1/1 · glitch 0/2 · split text em “LUA → O X D”.
 - **3D:** nenhuma peça (os objetos mudam de forma ou de letra).
 - **Legenda (trocas):** as da lista do mapa, conferidas uma por uma na tela.
+
+### Depois do júri (27/12/2026)
+Na volta (10), o contador também conta 1, 2, 3, com o 3 verde na chegada · “É UM CÍRCULO!” fica até “Depois do Z” e longe da placa · o cavalo sai de cena antes de o inimigo aparecer (3) · a Júlia aponta para o quadro (13) · papéis de bombom abertos e amassados, mais altos · painel das tentativas mais largo · na 4, soldados por cima das casas, soldado A e casa C em amarelo com “A → C”, e “CHAVE” uma vez só, na placa · o 26 legível, com o X no canto (11) · a outra equipe comemora no acerto; o susto fica com a dupla (12) · câmera da cintura para cima no fim da 1 e da 9.
