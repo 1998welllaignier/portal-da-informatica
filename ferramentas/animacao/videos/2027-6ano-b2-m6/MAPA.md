@@ -38,3 +38,27 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 6 i
 1. O 7º ano tem um vídeo do mesmo assunto (a caixa-montanha da festa). O mundo aqui é outro, e o exemplo da festa ficou de fora.
 2. Os quatro passos para decompor (cena 11) são ditos na ordem da apostila, e há uma atividade de colocar os mesmos passos em ordem. Entraram porque são o coração da missão.
 3. O vaso esquecido (cena 10) não está na apostila: é só para mostrar que conferir serve para alguma coisa.
+
+## O que mudou na montagem (27/12/2026)
+- **Uma casa só, desenhada por uma função:** a casa de verdade, o desenho do papel e as peças saem do mesmo desenho (`casa()`). Na cena 10, as quatro peças pousam em cima da casa pronta e coincidem linha por linha.
+- **Cores que ligam pessoa e peça:** avô vermelho = telhado; Lara roxo = escada; Bruno azul = pintura; primos verde = limpeza (etiquetas, lista da vistoria e placa final).
+- **Andaime do avô (cenas 8 e 9, novo):** se a escada é a última peça, a turma precisava de um jeito seguro de subir antes. O andaime tem escadinha e corrimão e some quando a escada nova fica pronta.
+- **Segurança:** o avô trabalha atrás da cumeeira, com capacete e corda presa ao tronco; o piso tem grade; a escada é montada deitada na grama, com todos ajoelhados; quando o Bruno sobe, o avô firma a escada embaixo e a Lara e a prima já estão em cima.
+- **Cena 2:** o balde cai na palavra "balde"; antes, dois adesivos 3D mostram "tinta no martelo" e "prego na vassoura".
+- **Cena 4:** a Lara fica ao lado do papel com as etiquetas desenhar → cortar → em pedaços. Na definição, o desenho se junta em "problema grande" e se separa de novo em "partes menores".
+- **Cena 6:** o quebra-cabeça fica num cavalete, já completo (quatro peças apagadas): por isso a peça FILME não tem onde entrar e pula fora duas vezes.
+- **Cena 7:** o quebra-cabeça se abre em quatro peças com "?" e cada uma pousa em cima de quem ficou com ela, com a ferramenta na mão.
+- **Cena 8:** o painel acende na ordem limpeza → pintura → telhado, no segundo em que cada parte termina de verdade no cenário.
+- **Cena 10:** no lugar de subir degrau por degrau com a câmera, uma lupa passa por telhado, parede e piso, na ordem da fala; o Bruno sobe a escada em "Escada: firme". O vaso já está na porta desde a cena 8 (dá para descobrir ao rever).
+- **Cena 12:** as quatro partes do jogo são camadas (cenário, personagem, pontos e sons), que entram uma por uma na mesma tela até o jogo rodar. A heroína é a galinha do sítio.
+- **Cena 13:** o lençol fica na varanda, ao lado da porta; a turma se junta em volta do Bruno quando ele tira a peça do bolso.
+- **Cena 15:** a placa "MISSÃO 6" é um quebra-cabeça nas quatro cores e fica pendurada no piso da casa (na porta ela ficaria pequena e taparia a casa).
+- **Peças 3D:** `marteloTinta` e `vassouraPrego` (novas); `lupa`, `livro` e `pipoca` já existiam. O balde e o pincel ficaram em 2D, porque o balde veste a cabeça do Bruno e o pincel pinta na mão dele.
+- **Personagem em cena:** Lara ou Bruno em 13 das 16 (não aparecem na 0, na 11 nem na 12).
+
+## Depois do júri (27/12/2026, nota 8,0)
+- **Três marcações pegavam a palavra errada** (o `wt()` compara pelo começo da palavra): na 11, "parte" caía em "partes" (o cartão 3 já nascia aceso); na 14, "um" caía em "uma" (a semana se enchia antes da voz); na 8, "Cada parte pequena" caía em "cada vez" (a etiqueta "sem balde na cabeça!" nunca aparecia). Todas as marcações com mais de uma palavra possível foram conferidas uma a uma.
+- **A imagem prova a fala:** a perna do Bruno vai e volta com a vassoura (2); ele sobe com as mãos nas laterais da escada (10); as quatro peças do passo 3 acendem uma por vez (11); a galinha pula o bloco, pega a estrela e só então soma 10 (12); os dias acendem um a um a partir de "um assunto" (14).
+- **Rostos livres:** Lara com a peça FILME (6), avô e etiqueta "telhado" (7), prima varrendo para a esquerda, longe do Bruno (8), turma no filme e na comemoração, em que só as pontas levantam o braço de fora (13), confete atrás das pessoas (9, 14 e 15), goleiro de luvas com a bola ao lado do corpo (14).
+- **Textos:** "em pedaços", "em partes menores", "uma pessoa", "AINDA NÃO!", "TRABALHO EM GRUPO" e "PROBLEMA GRANDE RESOLVIDO!" sem encostar em nada; cartões com pulo de no máximo 4% (`cartaoCalmo`).
+- **Acabamento:** manchas de tinta na camisa até o fim da cena 3; piscadas desencontradas; peças entregues meio apagadas na 7 (acesa = pronta); "fácil!" só na palavra; quadro da 9 cresce longe da Lara; varal de luzes no beiral, acima das cabeças; a lista da 10 entra depois que a turma sai do quadro; a 13 termina com a casa 25% maior.

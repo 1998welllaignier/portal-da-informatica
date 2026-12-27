@@ -41,3 +41,22 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 6 i
 2. “Livromóvel” é palavra inventada. Se a voz tropeçar, trocar por “Carro dos Livros”.
 3. A apostila define versão como “cada etapa do projeto, melhorada em relação à anterior”, e a voz repete. A primeira versão não tem uma anterior; a plaquinha VERSÃO 1 na cena 2 resolve isso na tela.
 4. “Prego quarenta” e “dez minutos” são exagero de humor.
+
+## O que mudou na montagem (27/12/2026)
+- **Tamanhos fixos:** o carrinho, a dupla e as crianças têm sempre a mesma proporção. Por isso a prateleira alta fica mesmo fora do alcance da menina e dentro do alcance do Caio (cenas 5 e 6), e a baixa fica ao alcance dela (cena 12).
+- **Lado fixo:** a ladeira desce sempre para a direita; o puxador e a alavanca vermelha ficam sempre à esquerda do carrinho. A plaquinha VERSÃO fica pendurada entre as rodas, no mesmo lugar nas três versões.
+- **Etiquetas das cenas:** PRIMEIRO, TERCEIRO e QUARTO PASSO (é o que a voz diz ao abrir a cena); o nome do passo só aparece na palavra.
+- **Cena 0:** o “SEM FREIO!” entrou no título, na palavra; o carrinho passa e as letras de CARRINHO aparecem atrás dele.
+- **Cena 1:** a câmera afasta, mostra a ladeira inteira e um caminho tracejado que sobe e para no ✗ (“quase nunca sobem”). O plano aberto pela dupla já é o desenho da versão 1.
+- **Cena 3:** a dupla chega correndo ao pátio e a folha pousa na cabeça do Caio. As crianças ficam depois do monte de folhas, atrás da mureta.
+- **Cena 4:** entrou a prancheta “O TESTE” (anda? ✓ · para? ✗), que prova o “funciona do jeito certo”. A Duda risca e pinta o chão com o giz e o pincel na ponta de uma vara comprida.
+- **Cenas 5 e 7:** a roda vem para a frente, grande, só quando a voz fala dela; no resto do tempo fica pequena, no canto, embaixo da etiqueta.
+- **Cena 6:** as duas placas viraram dois cartões com desenho: o teste mostra **falta freio**; a opinião mostra **prateleira alta**.
+- **Cena 7:** a versão 1 aparece numa foto (“a anterior”) ao lado da versão 2 de verdade.
+- **Cena 8:** a roda fica parada à esquerda e a ação acontece numa janela à direita (ladeira, pátio, oficina). As três versões aparecem coloridas, em degraus, e não em sombra: assim dá para ver o que mudou. A alavanca aparece puxada quando o carrinho está parado.
+- **Cena 9:** o grafo do cartão é inventado (porta, árvore, bola e paleta; 3 + 4 = 7 minutos contra 5 + 6 = 11): não é o da atividade. A passagem da cena 8 para a 9 é a própria roda, que anda para o meio, sem corte (sem usar a peça `matchCut`).
+- **Cena 10:** o Caio segura o microfone e um prego por vez, longe do rosto; o placar conta até 40 enquanto o sol atravessa o céu.
+- **Cena 12:** um cavalete mostra o desenho da parte que o Caio está contando; quem puxa o freio e escolhe o livro é a menina do laço, a mesma da cena 5. O pullback 2/2 ficou na passagem para “o que aprendemos”, e a câmera abre de novo nas palmas.
+- **Cena 13:** “depois de ouvir os usuários” virou uma seta: o pedido (“Quero tela escura!”) aponta para a passagem da versão 1 para a 2.
+- **Cena 14:** duas crianças trazem o carrinho a pé e puxam o freio (ninguém em cima); ele para com a placa TCHAU!.
+- **Efeitos de verdade:** pullback 2/2 · match cut 0/2 · track matte 1/1 · glitch 0/2. Nenhuma peça 3D: o objeto principal é o carrinho, desenhado em código para mudar de versão.

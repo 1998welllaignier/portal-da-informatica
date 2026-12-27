@@ -39,3 +39,21 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 5 i
 2. A apostila escreve os papéis no masculino. Na voz, a Duda é “organizadora” e a Marina, “construtora”; na tela, os crachás seguem a apostila com a outra forma ao lado: ORGANIZADOR(A), CONSTRUTOR(A).
 3. O Turbo pergunta o que fazer quando dois querem o mesmo papel e quando alguém falta. A resposta está na apostila e virou história nas cenas 9 e 11.
 4. O guia do vídeo usa lugares e minutos inventados, diferentes dos da Missão 6 (nada de Portão–Pátio 1, Pátio–Cantina 1 etc.). Na cena 5, usar Quadra, Horta, Refeitório e Biblioteca.
+
+## O que mudou na montagem (27/12/2026)
+- **Uma sala só, comprida.** A redação é a mesma em todas as cenas; o que muda é a câmera: varal, mesa do telefone, página do plano e máquina. A ordem das coisas na parede nunca muda.
+- **A página do plano é uma função só** (`plano`): ela lê a hora em que a voz diz cada nome, por isso está igual em toda cena. O nome entra na palavra (PROBLEMA, IDEIA, DADOS, TAREFAS, PRAZO) e o desenhinho logo depois. Os quatro crachás do espaço TAREFAS só se preenchem na cena 8, um por pessoa.
+- **Crachás:** as duas formas nos quatro papéis (ORGANIZADOR(A), PESQUISADOR(A), CONSTRUTOR(A), TESTADOR(A)), e não só em dois, para ficarem iguais. Nascem em branco na cena 7 e são preenchidos na 8.
+- **Cena 1:** no lugar do corte, a câmera entra na foto do jornal e a foto vira a cena. O match cut não foi usado (0/2); na 13, o caminho inverso: a cena encolhe e vira a foto da nova manchete.
+- **Cena 2:** a capa **não** gruda no rosto do Caio (objeto tapando rosto). As três capas iguais se enfileiram na parede, contadas 1, 2 e 3, e o lugar do guia fica vazio, com ✗. Quem para a máquina é a Duda, pela alavanca LIGA/PARA, que fica do lado de fora; os rolos têm grade.
+- **Cena 3:** sem mesa: os quatro em pé, para caberem os três cartões. **Cena 4:** a equipe inteira anda até a parede e a Duda prega a página.
+- **Cena 5:** Quadra–Horta 4, Horta–Biblioteca 5, Quadra–Refeitório 2, Refeitório–Biblioteca 4. Só há dois caminhos, e a conta dos dois aparece: 4 + 5 = 9 e 2 + 4 = 6 (acende o de 6). Os mesmos números voltam no caderno do Beto e no grafo que a Marina monta e o Caio confere (cena 8).
+- **Cena 6:** a barba do Caio cresce num balão de imaginação; o Beto risca o “1.000 minutos” e sai para medir.
+- **Cena 7:** o chapéu de jornal sai voando com um tapinha da Duda, sem passar na frente do rosto de ninguém.
+- **Cena 8:** quatro retratos grandes, com a câmera andando de um para o outro.
+- **Cena 10:** embaixo de cada folha do varal fica quem cuida da tarefa: medir (Beto), montar (Marina), testar (Caio) e imprimir (Duda, que é quem liga a máquina).
+- **Cena 11:** a cadeira virou um banquinho com o crachá CONSTRUTOR(A), embaixo da folha “qua”. A Marina não aparece; só a voz dela, no balão do telefone (“Atchim! É a Marina…”). Na 12, ela aparece só no porta-retrato, de lenço no pescoço; na 13 (sexta), já está de volta.
+- **Cena 13:** a equipe inteira comemora dos dois lados do jornal.
+- **Final:** a página do plano se enche de 1 a 5 em “montem o plano”; depois do clique, a máquina solta a folha “MISSÃO 5: PLANO PRONTO!” e a dupla bate as mãos à esquerda.
+- **Efeitos:** pullback 1/2 (cena 12) · match cut 0/2 · letra-janela 1 (MÁQUINAS!) · glitch 0. **Peças 3D:** nenhuma; tudo em 2D no mesmo traço.
+- **Personagem em cena:** 1 a 4, 6 a 15.

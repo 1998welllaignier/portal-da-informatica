@@ -44,3 +44,30 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 4 i
 2. O Básico pergunta como guardar a ordem de chegada dos alunos à aula. A cena 6 usa a ordem de chegada dos brinquedos: o aluno chega com a ideia pronta, mas não com a mesma pergunta. Se quiser mais mistério, dá para trocar o caso na atividade.
 3. Robô: num circuito de verdade, a corrente vai e volta. O grafo mostra só quem está ligado a quem, que é o assunto. Desenhar **um cabo com plugue** entre a bateria e o botão, sem polos nem corrente.
 4. Os brinquedos são “pacientes” de mentirinha: nada de agulha, sangue ou cara de dor.
+
+## O que mudou na montagem (27/12/2026)
+- **Continuidade dos pacientes** (escrita no topo do `cenas.js`): o urso fica sem o olho da direita até “olho” (139,7 s) e de patins de 16,6 s até “Adeus, rodinhas!”; o carrinho fica sem a roda da frente e com o botão no vidro até a mesma hora; a boneca só ganha o braço na cena 12. O botão que sai do carrinho **é** o que volta para o urso, e uma roda chega para o carrinho. Os patins vão embora rolando na 8 e voltam rolando na 12.
+- **Cena 1:** entrou um patinho de borracha que ganha curativo (“consertam tudo”). A luz da porta acende durante a “cirurgia” e apaga em “saiu”.
+- **Cena 2:** ao lado da lista, cada palavra traz a sua figura solta; na leitura errada, a roda vai para o urso, e o olho, para o carrinho. As setas saem na pergunta, e os ✗ caem em “A lista não dizia”.
+- **Cena 3:** um computador com “programa novo” e “?” ilustra “antes de programar”. Os três desenhos continuam sem nome.
+- **Cena 5:** a sala lota com os **três** pacientes que vão para a lista (placa “LOTADA!”); com mais gente, a lista de três nomes ficaria errada.
+- **Cenas 6 e 8:** a própria prancheta (e a própria tabela) encolhe e encaixa na vaga do quadro. O ✓ do problema 3 cai no começo da cena 11, porque a 10 termina junto com “acenderam”.
+- **Cena 7:** as etiquetas mostram só o nome dos campos; os valores ficam para a tabela. “Emperra” = elas transbordam da lista, que treme.
+- **Cena 8:** a tabela segue a ordem da voz: primeiro as linhas, depois as colunas. Em “registro”, acende a linha inteira do urso; em “cada informação da ficha”, uma casa por vez; em “campo”, a coluna peça.
+- **Cena 9:** o ninho de fios cai na cabeça do Caio como peruca, sem tapar o rosto. A lista ganhou “motor” (a quarta peça do grafo) logo depois da última palavra falada, para a lista das peças ficar certa.
+- **Cena 10:** o match cut virou transformação contínua (a câmera entra no peito, as peças viram pontos, e os fios esticam). O cabo tem plugue nas duas pontas, sem polos, corrente nem faísca, e sobe por trás da cabeça do Caio.
+- **Cena 13:** disco girando com o número da música que toca; telefones (00) 00000-0001, 0002 e 0003.
+- **Final:** o urso para com a placa “ALTA!” no meio; a dupla comemora à esquerda, e os outros pacientes acenam no chalé.
+- **Efeitos:** pullback 2/2 (4 e 12), match cut 0/2, letra-janela 1, glitch 0. **Peças 3D:** nenhuma. **Personagens:** a Duda e o Caio aparecem nas 15 cenas (na 8, só no fim).
+- **Braços:** a troca de pose passa sempre por fora do rosto (`bracosCalmos` e o limite de 126 em `ator()`).
+
+### Depois do júri (27/12/2026, nota 8,3)
+- **Cena 3:** os três desenhos agora dizem a verdade. Lista: boneca, pião, dinossauro. Tabela: nome | peça, com urso | olho e carrinho | roda. Grafo: botão ligado à lâmpada e ao motor (saiu o cubinho “fio”, que é aresta, e a bateria não aparece). Os ✓ ficam no canto de baixo e somem antes de “mal”; “escolher mal” entra em “urso”.
+- **Cena 5:** a pata do dinossauro levanta de verdade, com poeirinha a cada batida (e a plaquinha dele subiu para não tapar a pata).
+- **Cena 6:** a prancheta voa por trás da faixa, da dupla e do título, e chega antes de “lista”. Os banquinhos sobem do chão, um por vez. A boneca pula por cima de todos; quando um senta, os de trás escorregam 130 px, e cada um só senta na própria palavra. A placa SALA DE ESPERA ficou menor, longe da borda e das faixas.
+- **Cena 7:** etiquetas sem se sobrepor; elas vão para a lista uma de cada vez, num arco por cima da cabeça do Caio.
+- **Cena 8:** o título CAMPO sai em 137,4 s (com “a coluna” embaixo), e a linha do registro só acende em “urso”. A plaquinha verde “campo” fica na coluna. O confete saiu de cima do quadro.
+- **Cena 9:** o ninho de fios cai pelo lado, sem passar no rosto.
+- **Cena 10:** a câmera mergulha menos (a lâmpada não fica atrás do selo), e os fios saem do peito já com o mesmo desenho, sem pulo. A faixa não encosta no fio.
+- **Cena 12:** a boneca, com o braço novo, abraça o pião (fecha “não abraça”). As bolinhas do pensamento ficam fora da tela GRAFO, e os patins chegam pela direita, longe dos outros brinquedos.
+- **Cenas 1 e 12, câmera:** nenhum braço solto na borda. **Cena 13:** ícones, título e celular entram mais cedo, e a dupla sai andando pelos lados quando a tela desliza.

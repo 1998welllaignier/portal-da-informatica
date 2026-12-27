@@ -48,3 +48,23 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 8 i
 3. A apostila é cuidadosa com o retângulo (“nos desenhos desta missão, 2 lados compridos e 2 curtos”), mas o comentário da Pergunta rápida 4, no portal, diz “É a definição de retângulo”. Não é: a definição é ter quatro cantos retos, e todo quadrado também é um retângulo. A voz diz “este tem”, para não ensinar errado. Não corrigi o portal.
 4. A tartaruga do Logo nasceu também como um robô de chão, ligado ao computador. A apostila só fala da tela, e a voz também.
 5. O resgate é faz de conta: os dois aparecem de colete salva-vidas no barquinho.
+
+## O que mudou na montagem (27/12/2026)
+- **A tartaruga anda pelas linhas do quadriculado** (não pelo meio dos quadradinhos): cada toque risca exatamente um lado de casa, e as bolinhas do rastro deixam contar. O quadrado cerca 4 × 4 casas, e a pista, 8 × 2.
+- **O casco não gira.** Quem vira nos cantos é o corpo (cabeça e patas); as quatro setas ficam sempre apontando para o mesmo lado, para "direita" ser sempre a mesma direita.
+- **Painel do casco (cenas 4 e 7):** as setas ampliadas ao lado de quem toca, ligadas à tartaruga por uma linha pontilhada. Assim se vê a mão apertando a seta certa a cada toque.
+- **Colete salva-vidas o vídeo inteiro**, não só no barquinho.
+- **Cena 1:** o balão mostra primeiro o avião no céu e, depois, a pista: duas linhas retas que saem do quadro (a palavra "retângulo" só aparece na cena 10).
+- **Cenas 2 e 13:** a subida até a vista de cima e a decolagem atravessam as nuvens (transição do próprio mundo).
+- **Cena 4:** o rastro vira um castelinho (não é figura de nenhuma atividade). A tartaruga vira lápis, termina o desenho, e uma onda limpa a areia antes da linha reta de 5 toques.
+- **Cena 5:** o "?" anda pela tela riscando uma estrela e vira a tartaruga em "Uma tartaruga!". Os nomes são só os que a voz diz (Seymour Papert, "e a equipe"). A legenda escreve "1960".
+- **Cena 7:** o contador para em 9 (4 para a direita e 5 para baixo). As medidas 4 e 5 aparecem com cotas, e o risco a mais fica vermelho.
+- **Cena 8:** o Bruno alisa a areia com uma folha de coqueiro, no começo da cena, enquanto a Lara pensa.
+- **Cena 9:** TOQUES fica em 16 (o que seria preciso tocar) e BLOCOS sobe de 1 a 4, conforme cada bloco encaixa; em "viraram", o 16 é riscado. O bloco acende só enquanto a tartaruga executa a parte dele.
+- **Cena 11 (plano assinatura):** enquanto a voz dita, os quatro blocos encaixam e o plano aparece tracejado, com 8, 2, 8 e 2. Em "A tartaruga correu", a câmera desce até o chão, corre atrás dela pelos quatro lados e sobe de volta ao mapa, sem corte (perspectiva calculada no código).
+- **Cena 12:** o primeiro degrau é só uma demonstração com setas; o rastro nasce depois, pelo "repita 5 vezes", para dar exatamente 5 degraus.
+- **Cena 13:** ninguém está na pista no pouso (a dupla fica na escada, e a tartaruga sai do canto). A ilha é vista de dentro do avião, com todos de cinto; o final mostra os três nas janelas.
+- **Cena 14:** em "vá até este ponto", a lâmina e o bico andam até o ponto marcado.
+- **Cena 15:** depois do clique, a onda limpa a areia, e a tartaruga contorna "MISSÃO 8" com um retângulo de rastro.
+- **Peças 3D:** nenhuma nova. Usadas: `lapis` (4) e `controleJogo` (14). Coqueiro, rádio e graveto ficaram em 2D, porque balançam, chiam e riscam durante a cena.
+- **Personagem em cena:** 13 de 16 (fora: 0, 5 e 14).

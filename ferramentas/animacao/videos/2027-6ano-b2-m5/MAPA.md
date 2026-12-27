@@ -38,3 +38,35 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 5 i
 2. Os exemplos da tabela da apostila (média das notas, áudio, nome na lista) não entram na voz, porque são as respostas das atividades.
 3. Este assunto encosta na Missão 2 do bimestre anterior (o “dois mais três” na placa-mãe). Aqui, tudo é explicado do zero, com outro mundo e sem citar o outro vídeo.
 4. Na tela, os formatos dos buracos (quadrado, comprido, redondo) são só da máquina: não escrever que “número é quadrado”.
+
+## O que mudou na montagem (27/12/2026)
+- **Cores fixas no vídeo todo:** entradas = verde-água, processamento = laranja, saída = roxo (na máquina, nas placas, nos cartões e no "Onde eu uso isso?").
+- **Máquina:** a massinha entra pelo funil, e as três fichas entram por um **painel de três buracos** (nome, quantas patas, tem asas?), ligado ao funil por um cano. A tampa do painel só abre na cena 7, quando a voz fala dos buracos.
+- **Massinha cor-de-rosa:** o "pinta" é o passo que a deixa verde; por isso o Pipoca só é verde depois de pintado.
+- **Cena 0:** a letra-janela ficou em SAÍDAS, com monstrinhos espiando na parte de baixo das letras. Os monstrinhos da portinha são outros, para não mostrar o Pipoca antes da hora.
+- **Cenas 4, 5 e 6:** até a Lara desenhar, o monstrinho é só uma silhueta tracejada com "?".
+- **Cena 3:** "Algoritmo" ganhou um quadro próprio (lista de passos → problema resolvido). O cartão "quantas patas" mostra "pata × ?", sem o número.
+- **Cena 6:** a câmera vê o papel de perto, com a mão da Lara desenhando; depois o papel volta para a mão dela e voa para a máquina.
+- **Cena 8:** o exemplo de "fazer conta" é 2 patas + 2 patas = 4 patas.
+- **Cena 9:** o barrigão aparece **vazio** quando a máquina para (falta a massinha). O bolo é um quadro à parte, com a caixa de ovos vazia.
+- **Cena 10:** a comparação virou uma conferência por itens (asas ✓, nome ✓, patas ✗). Uma das quatro patas dobra e coça a cabeça de vez em quando. O pullback desta cena saiu (ficou 1 de 2 no vídeo).
+- **Cena 11:** os três passos são "amassar a massinha", "colar as patas em cima" e "pintar o monstrinho"; só a palavra "em cima" é trocada. Quem aperta o botão é a Lara.
+- **Cena 12:** R$ 30 + R$ 20 = R$ 50. No segundo exemplo, o brinquedo é o urso, e a resposta é "sim".
+- **Cena 13:** a festa é na própria loja, enfeitada: assim a máquina aparece de verdade ao fundo, com as três placas.
+- **Cena 14:** em vez de três adesivos juntos, um quadro por vez: ENTRADAS → aparelho → SAÍDA. Na calculadora, 8 + 6 = 14 (a conta da atividade é outra).
+- **Cena 15:** a máquina fica à esquerda, os monstrinhos saem em fila para a direita, e a dupla comemora ao lado.
+- **Peças 3D:** nenhuma nova. Usadas: `maqRefri`, `lata` e `moeda` (cena 14). O presente, a sirene, a calculadora, o celular e o pote de massinha ficaram em 2D, porque mudam durante a cena.
+- **Placas da máquina:** quando a câmera leva uma placa para baixo do selo, da etapa ou da legenda, ela some com suavidade e volta depois. O nome no desenho pequeno, colado na máquina, é só traço de lápis.
+- **Personagem em cena:** 12 de 16 (fora: 0, 3, 8 e 14).
+
+### Depois do júri (8,0), 27/12/2026
+- **Cena 1:** no "não saiu nada", a câmera mostra o Bruno inteiro e a portinha vazia juntos; o título ficou menor e o letreiro, longe do selo. **Cena 2:** a Lara gesticula sem encostar no Bruno.
+- **Cena 4:** o monstrinho do "pinta" é roxo de asas verde-água: o verde só aparece quando a Lara inventa o Pipoca (cena 6).
+- **Pote de massinha:** reto e baixo, com a tampa ao lado e um bloco com marcas de dedo (parecia sorvete). Na cena 5, as entradas saem da mão do Bruno.
+- **Cena 7:** as fichas cuspidas giram pouco, sempre legíveis. **Cena 8:** as molduras só aparecem quando as fichas se separam; o "talvez" vem por baixo, bate no cartão LÓGICO e cai com o ✗ grudado nele.
+- **Cena 10:** atrás do vapor, a máquina amassa, monta (cola as asas) e pinta de verde, sem mostrar as patas. As quatro patas na cabeça ficam retas, fáceis de contar; a coçada é só de vez em quando. Câmera mais aberta, com a dupla inteira.
+- **Cena 11:** o Pipoca errado pula de volta no funil e vira a massinha da nova rodada; o barrigão fica apagado até o botão. "O erro está aqui!" só entra depois que "ENTRADAS CERTAS!" sai.
+- **Cena 12:** o papel cresce só para a direita e para baixo; cartões mais altos e dupla mais baixa no caixa; os preços ficam apagadinhos junto dos brinquedos.
+- **Cena 13:** a prima começa curiosa e sorrindo; o Pipoca pula no colo por baixo, sem tapar o rosto dela; o Bruno saiu da frente do botão verde.
+- **Cena 14:** o título entra logo no começo da cena. **Cena 15:** a Lara aponta para o botão da Missão, e o Bruno fica animado.
+- **Placas e fichas da máquina:** perto do selo, da etapa ou da legenda, some a placa inteira (antes ficava a placa em branco). A portinha aberta é sempre escura por dentro.

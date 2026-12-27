@@ -48,3 +48,43 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 7 i
 3. “Calçar o sapato antes da meia” é o exemplo da apostila; o Desafio tem um item parecido (tênis e meia).
 4. Quem colou a mariposa foi a equipe. A voz diz “a equipe em que trabalhava a cientista”, como a apostila, e não que foi ela quem achou.
 5. O número errado é dez, e não treze, de propósito: “treze” e “três” soam parecidos demais.
+
+## O que mudou na montagem (27/12/2026)
+- **O cuco é visto de lado.** A casinha tem uma janela aberta na frente, e a portinha fica na parede da direita, no começo de um trilho: assim dá para ver o cuco lá dentro, lá fora e batendo o bico na porta fechada, sem confusão.
+- **Cena 2:** antes de entrar pelo mostrador, a dupla sobe a escada da torre (a voz diz "subiram na torre"). As plaquinhas chegam de costas e viram uma a uma, na palavra da voz.
+- **Cena 4:** a dupla aparece no fim (81,9 s), olhando o caderno emoldurado; o "1947" fica num cartão de foto antiga.
+- **Cena 6:** como o Bruno mudou *todos* os passos, uma das plaquinhas virou "abrir e fechar sem parar". É ela que está acesa enquanto a portinha bate; a 2 ("repita 10 vezes: cantar") está acesa enquanto o cuco canta trancado. Assim o cuco continua fazendo só o que a plaquinha manda. No "desfez tudo", volta a lista do começo.
+- **Cenas 7 a 9:** as quatro etapas ficam numa faixa fixa no alto (vagas tracejadas 1 a 4, que acendem na palavra). TESTAR e COMPARAR são explicados numa lousa.
+- **Cena 10:** a pergunta passa pelas plaquinhas 1, 2, 3 ("sim!") e para na 4 ("NÃO!"), como no plano.
+- **Cena 11:** o novo teste roda acelerado (195,0 a 196,4 s), porque a voz só deixa esse tempo; o show completo, passo a passo, é o da cena 13.
+- **Cena 13:** sem o match cut previsto; no lugar, uma fila com os cinco desenhos das plaquinhas acende na ordem do show. A "Missão cumprida" e o cartão final acontecem no terraço da torre, com guarda-corpo.
+- **Cena 14:** a receita é "Bolo de milho", com "pôr 10 colheres de sal" circulado (número errado). Não é item das atividades.
+- **Cena 15:** a despedida repete a lição: a portinha abre, o cuco sai com a faixa "MISSÃO 7", canta, entra e só então ela fecha.
+- **Peças 3D:** nenhuma nova; só `lupa` e `lanterna`. Engrenagens, sapato e meia ficaram em 2D.
+- **Som:** o canto usa o som `cuco` da biblioteca (criado depois do júri).
+
+## Depois do júri (27/12/2026, nota 8,0)
+**Obrigatórios**
+1. 45,0: o cartão "até os melhores programadores erram" foi para o céu, à direita, em duas linhas; não tapa mais o cuco nem encosta em "show às 3 h".
+2. 70 s: Grace Hopper com cabelo curto e ondulado, sem presilha, casaco e saia; a placa subiu e ficou longe da cabeça dela.
+3. Mãos no rosto: na troca de emoção o antebraço agora abre por fora (vale para o vídeo inteiro); a alavanca ficou mais baixa, à altura do peito.
+4. Da 7 à 10, os dois ficam no mesmo lugar (Bruno à esquerda da alavanca, Lara à direita), com o mesmo enquadramento na passagem 8 → 9 → 10. Saiu a transição da cena 9.
+5. 161,9: quem puxa a alavanca é o Bruno.
+6. 170,4: câmera mais aberta e mais alta; rostos e mãos acima da legenda.
+7. "sim!" dentro da plaquinha, à direita (o texto encolhe um pouco só nessa hora).
+8. "NÃO!" mais baixo e menor, longe da caixa.
+9. A meia fica enganchada no sapato: o bico e a sola aparecem; os dois números em vermelho.
+10. Teste da cena 11: começa em 195,0, com contador 1-2-3 e o selo "⏩ teste rápido"; "FUNCIONOU!" só depois da portinha fechar (196,4).
+11. "3 HORAS!" menor e mais à esquerda.
+12. Bruno da receita mais para dentro do cartão.
+
+**Opcionais**
+- A joaninha passeia pelas cinco plaquinhas e continua na lista; "tirar o inseto" é mostrado num computador à parte.
+- 178,7: "⏪ voltando à plaquinha 4": a portinha reabre e o cuco volta ao lugar antes da pergunta "Fechar a portinha?". Por isso, no fim da cena 10 ele está do lado de fora com a portinha aberta (não bate mais na madeira).
+- Lupa menor, sobre o desenho de cada plaquinha.
+- Cuquinhos da lousa fora da linha tracejada; "?" maiores; caixote mais claro e em cena desde o começo.
+- Na cena 11, a Lara segura a plaquinha "fechar" na mão, o título do quadro aparece, e é ela quem puxa a alavanca.
+- "TOC!" perto do bico; bugs do aplicativo logo no começo do cartão; balão de pensamento mais baixo.
+- O cuco continua tonto do lado de fora nas cenas 2, 3 e 5; no começo da 6 a portinha abre, ele entra e ela fecha.
+- O relógio da torre anda sem salto da cena 2 até as 3 horas.
+- Som: os cantos usam `cuco`; nos cantos acelerados, um a cada três (ensaio e cena 6) ou o primeiro e o último (lousa e cena 11).

@@ -38,3 +38,39 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 4 i
 2. “Que horas são?” é o exemplo da apostila e da Pergunta rápida 2, e também aparece como opção no Turbo. Entrou porque a missão cobra; o vídeo mostra o porquê.
 3. “Quase virou picolé” e o caminhão que dirige sozinho são exageros de humor.
 4. A placa escrita à mão pelo Bruno muda na cena 9: desenhar “já passou do meio-dia?” como pergunta, para ficar igual ao formato da condição.
+
+---
+
+## O que mudou na montagem (27/12/2026)
+- **Regra do jogo fixada:** na tela, o lado **esquerdo é sempre SIM · verdadeiro · ENTÃO (verde)** e o **direito é sempre NÃO · falso · SENÃO (laranja)**. A pergunta fica na placa do meio, com a palavra SE em roxo. Acende só o caminho escolhido, o outro escurece, e as duas estradas se juntam de novo antes do horizonte (cenas 3, 4, 7, 8, 9, 15; nas cenas 10 e 13, as mesmas três placas ficam atrás do caminhão).
+- **Cena 0:** a serra gelada fica à esquerda e a praia à direita; o caminhão desce de uma para a outra. Subtítulo como a voz diz: “O CAMINHÃO DE SORVETE / QUE NÃO SABIA ESCOLHER!”.
+- **Cena 1:** entrou um termômetro (34 °C → −2 °C) que cai enquanto a estrada sobe; a senhora fica “quase” um picolé (bloco de gelo com palito).
+- **Cena 2:** a telinha virou uma tela grande dentro do caminhão, para a lista ser lida de longe; embaixo do passo único aparece “mais nada…”.
+- **Cena 3:** a dupla desce do caminhão parado e fica na grama, longe da estrada, um de cada lado.
+- **Cena 4:** Lara escreve com um pincelão (a tinta voa até a placa). O “vento gelado” é outra parada, com a mesma placa na neve; o gelo derrete quando a caneca chega.
+- **Cena 5:** a seleção aparece dentro da lista do caminhão (passo 2 de 3); entrou um dado com ✗ em “não é no chute”; a moldura cai em “estiver calor”.
+- **Cena 6:** os cartões começam como dois botões, SIM e NÃO, e só crescem quando a voz fala de cada resposta.
+- **Cena 9:** a placa escreve “SE já passou do meio-dia”, igual à voz e ao formato das outras. O relógio de 11h20 destaca o 12 e pinta o pedaço que falta até lá. O “ronco” virou um medidor: motor × barriga.
+- **Cena 10:** as placas somem quando a câmera chega perto do toldo.
+- **Cena 11:** a lista mostra também o ENTÃO antes de “coloque uma cereja” (a voz não diz a palavra, mas é a regra do jogo).
+- **Cena 12:** bandeja de frente, e não vista de cima: de cima, as casquinhas não se reconhecem.
+- **Cena 13:** a primeira da fila começa como sombra com “?” e só se revela em “A senhora”; o cachecol vira a fita do chapéu.
+- **Cena 14:** a bateria mostra o limite: com 20% ainda não avisa, com 19% avisa. No boletim, a régua acende do 5 (contando o 5) até o 10.
+- **Cena 15:** a despedida é a placa “MISSÃO 4” na estrada; o caminhão pega o caminho verde e some no horizonte com “bi-bi!”; a dupla comemora na grama, ao lado.
+- **Efeitos usados:** pullback 2 (cenas 3 e 13) · match cut 0 · letra-janela 1 · glitch 1 (cena 8, “travou”) · holofote 1 (cena 8).
+- **Peças 3D novas** (em `pecas3d/`): `casquinha`, `casquinhaCereja`, `casquinhaGranulado`, `canecaChoc`; reaproveitada: `moeda`.
+
+## Depois do júri (27/12/2026, nota 8,0 → consertos)
+Onde esta lista difere da de cima, vale esta.
+- **Cena 9 (147 s):** a câmera não fecha mais (nada embaixo do selo); relógio maior e, embaixo dele, a etiqueta “11h20 · ainda não é meio-dia”, até o caminhão sumir. A etiqueta ficou embaixo, e não ao lado, para não tapar a estrada do NÃO.
+- **Cena 10:** câmera aberta o tempo todo; as placas, com VERDADEIRO e FALSO, ficam até o toldo acabar de abrir e de fechar. VERDADEIRO apaga em “passou”.
+- **Cenas 11 e 13:** toldo recolhido, porque faz sol (regra da cena 10).
+- **Cena 11:** as vagas só recebem a marca: 3ª e 6ª em vermelho (cereja), as outras em laranja (granulado). Nenhuma casquinha sai antes da hora. “várias vezes” fica até 179 s e o bloco “repita” entra por cima, sem tela vazia.
+- **Cena 12:** a bandeja começa vazia e inteira no quadro; cada casquinha chega já com a cobertura certa, na palavra.
+- **Letreiro SORVETES:** pintado de verdade na lataria, não apaga mais. Por ser pintura, fica fora da lista de textos que o verificador confere; na cena 3 a câmera foi ajustada para ele caber inteiro acima da legenda.
+- **Estrada em Y:** a dupla ficou um pouco menor e mais embaixo (não encosta em VERDADEIRO/FALSO); placas inteiras no quadro; em “dois caminhos” os dois acendem juntos.
+- **Entregas (cenas 1 e 13):** sorvete na altura do peito, rosto livre. O gelo do “quase picolé” para nos ombros.
+- **Cenas 3 e 13:** a dupla sai de trás do caminhão no mesmo instante em que some da janela.
+- **Cena 8:** o efeito de “travou” é só no caminhão; o rosto do Bruno vem depois.
+- **Cena 5:** a seta encosta na moldura. **Cena 6:** “?” grande. **Cena 13:** o chapéu chega só na palavra. **Cena 14:** a Lara sai andando antes do celular; o menino entra no mercado e passa para trás da parede.
+- **Mãos:** na troca de emoção, o antebraço dá a volta por fora e não passa na frente do olho.
