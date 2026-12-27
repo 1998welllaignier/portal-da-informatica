@@ -1,0 +1,47 @@
+# 🗺️ Mapa do vídeo · 9º ano · Missão 7 · Extra: Ransomware e backup
+
+**Mundo (uma frase):** o computador do Rafa é uma **loja de brinquedos à noite**, em que cada brinquedo é um arquivo; um **ladrão de pantufas** (o ransomware) não leva nada, só tranca os brinquedos em caixas, um por um, e cobra resgate, até ser vencido pelos **brinquedos gêmeos** que dormiam numa nuvem, longe da loja.
+
+Personagens fixos da série (9º): **Rafa** (cabelo curto; dono do computador; arco: tranquilo → desesperado, com o cofrinho na mão → orgulhoso (“isso eu tenho!”) → derrubado → esperançoso → apressado → aliviado) e **Júlia** (cabelo longo; salva o porquinho, lembra da nuvem, segura a pressa). Coadjuvantes: o **robô** (o trabalho de ciências), o **ursinho** (as fotos), o **trenzinho de papel** (os documentos), o **porquinho** e o **ladrão de pantufas**.
+Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 7 inteira) em 27/12/2026, e com as atividades (`dados/atividades/informatica-9ano-2027-2bim.js`, m7).
+**Regra do jogo:** na cena 2, no alto da vitrine, aparecem **três caminhas numeradas com o desenho do robô** (LOJA · MALA · NUVEM), só como contorno. A 1 acende e ganha ✗ na cena 2; a 2 acende na 6 e ganha ✗ na 7; a 3 acende e ganha ✓ na 8. Na 11, as três viram a regra 3-2-1: o aluno percebe que já tinha visto a regra acontecer.
+
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Abertura de Oscar | Rua à noite; vitrine iluminada em forma de monitor; brinquedos dormem; um par de pantufas passa na ponta do pé; **BACKUP** com a vitrine dentro das letras; subtítulo amarelo “O CASO DOS BRINQUEDOS TRANCADOS”; faixa “Prof. Welington Laignier” | parallax · track matte em BACKUP |
+| 1 | Véspera da feira… Pague! | T2 Problema | Personagem atuando + tela | Quarto do Rafa; três ícones, três cliques, três caixas trancadas; o aviso toma a tela; Rafa vai escorregando da cadeira | glitch no aviso (1/2) · aproximar no rosto |
+| 2 | Imagine uma loja… fica com a chave | T3 Mergulho → T4 Lugar | Mergulho → cenário em camadas | **Plano assinatura:** a câmera atravessa a tela, que vira a vitrine, e percorre a prateleira enquanto as caixas se fecham no ritmo: clac, clac, clac; a porta da loja aberta para a rua; as três caminhas aparecem no alto | match cut tela → vitrine (1/2) · motion blur no mergulho |
+| 3 | Esse ladrão é o ransomware… programa | T5 Conceito + T6 | Placa do termo | *ransom* (resgate) + *software* (programa) batem e viram **RANSOMWARE** na sacola do ladrão; ao lado, uma folha do trabalho se embaralha linha por linha | mask reveal em RANSOMWARE |
+| 4 | Na parede, um bilhete… não devolver nada | T2 + T12 Alerta | Personagem atuando | Bilhete de letras recortadas; Rafa levanta o martelinho; Júlia abraça o porquinho; no balão “e se”, o ladrão pega a moeda e continua com a chave | aproximar no porquinho · mask reveal em RESGATE |
+| 5 | Os especialistas… Isso eu tenho! | T5 Conceito | Adesivo → personagem | O robô ganha um gêmeo idêntico: **BACKUP = CÓPIA DE SEGURANÇA**; Rafa corre até a gaveta | mask reveal em BACKUP · split text |
+| 6 | Era o HD externo… dispositivo de memória | T5 com objetos | Adesivo com peças | Computador e HD externo ligados pelo cabo; H = *hard*, D = *disk*; a entrada USB em close, com teclado e pen drive chegando na fala; caminha 2 acende | holofote na entrada · glow no aparelho falado |
+| 7 | Na loja, o HD é uma mala… Desligue o HD! | T2 Virada → T12 | Personagem atuando | Dois segundos de esperança: a mala abre e todos os gêmeos estão em caixas; o cabo vira uma ponte entre a prateleira e a mala, com pegadas de pantufa; placa: TERMINOU? DESLIGUE | glitch curto na mala (2/2) · holofote nas pegadas |
+| 8 | Acabou?… dormiam tranquilos | T5 Conceito | Cenário (céu da loja) | O teto da loja tem uma claraboia; a câmera sobe até uma nuvem com um prédio de computadores e as caminhas dos terceiros gêmeos: ursinho, trenzinho e o robô, que ronca de gorro; caminha 3 ✓ | pullback (1/2) · mask reveal em NUVEM |
+| 9 | O Rafa quis descer o robô… o professor | T12 Regra | Personagem atuando + lista | Rafa já puxa a escada; Júlia o segura pela gola; ela fecha a porta que dá para as lojas vizinhas; no quarto, o cabo de rede sai e o Wi-Fi apaga; lista com 5 linhas: 1 e 2 ✓ | glow no passo falado |
+| 10 | Terceiro, apague… abriu os braços! | T8 Processo | Linha de montagem | Vassourada gigante leva as caixas, os cadeados e o ladrão; loja vazia e limpa; os gêmeos descem de escorregador; prancheta confere um por um; 3, 4 e 5 ✓ | wipe na vassoura · motion blur |
+| 11 | Para não depender da sorte… na nuvem | T11 Número | Adesivo (três cartões grandes) | 3 = três robôs; 2 = computador e HD externo; 1 = nuvem do lado de fora da casa; as três caminhas do alto descem e se encaixam nos cartões | split text em 3 · 2 · 1 · mask reveal em REGRA 3-2-1 |
+| 12 | O trabalho chegou à feira… Missão cumprida! | T14 Vitória (ecoa a 1 e a 4) | Personagem feliz | Mesa da feira de ciências; o porquinho usa crachá; do lado de fora, o ladrão vira o bolso do avesso; confete | pullback (2/2) |
+| 13 | Onde eu uso isso?… é um backup! | T15 Onde eu uso | Adesivos do dia a dia | Três adesivos: hospital e prefeitura com telas apagadas; celular novo recebendo fotos da nuvem; trabalho indo para o pen drive | wipe na entrada |
+| 14 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 7”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** os três robôs gêmeos acenam da vitrine e a plaquinha vira para FECHADO; “Prof. Welington Laignier” em destaque | — |
+
+**Contagem:** 15 cenas · 542 palavras. **Efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 2/2. **Câmera:** aproximar (1, 4), mergulhar e percorrer a prateleira (2, plano assinatura), fechar na entrada USB (6), subir pela claraboia (8), afastar (8, 12).
+**Personagem em cena:** 1, 2 (pequeno, espiando pela vitrine), 4, 5, 7, 8 (pequeno, olhando para cima), 9, 10, 12, 14 (10 de 15).
+**Termos e onde são explicados:** ransomware, *ransom*, *software*, malware, cifrar (3) · resgate (4) · backup (5) · HD externo, *hard disk*, USB, pen drive (6) · nuvem (8) · regra 3-2-1 (11).
+**Perguntas rápidas:** 1 → cenas 3 e 4 · 2 → cena 4 · 3 → cena 11 · 4 → cena 7 · 5 → cena 12.
+**Legenda (trocas sugeridas):** `11: [["três, dois, um", "3-2-1"]]`.
+
+**Testes da metáfora:**
+- O ladrão não leva os brinquedos: o ransomware deixa os arquivos no lugar, cifrados. O que falta é a chave.
+- A cópia de arquivo é idêntica ao original, por isso “gêmeo”, e não “parecido”.
+- O cabo é o caminho até a mala: o HD só foi atingido porque ficou ligado.
+- A ordem importa: recuperar antes de limpar daria um brinquedo novo para o ladrão trancar. Por isso a cena 9 segura o Rafa.
+- “Varrer o ladrão” é apagar o sistema infectado: na vida real, o responsável faz isso, não o aluno sozinho (cena 9: “avise o responsável”).
+
+**Cuidados de montagem:** nenhuma arma; ladrão de pantufas, atrapalhado e sem cara de pessoa real · o aviso da tela é genérico, sem valor, sem moeda, sem contato · a mensagem da cena 1 nunca parece um aviso de um programa verdadeiro · na 6, os aparelhos sem marca · o céu da cena 8 é só o de cima da loja, com uma nuvem (nada de balões nem de estrelas em destaque, que são de outros vídeos).
+
+**O que eu não tenho certeza (para o professor):**
+1. **A nuvem também pode ser atingida** se a pasta estiver em sincronia automática com o computador: o arquivo cifrado sobe por cima do bom. Muitos serviços guardam versões antigas, o que ajuda. A apostila não fala disso; a voz conta que “uma cópia de tudo também estava na nuvem”, sem prometer que a nuvem é à prova de tudo.
+2. A lista do Desafio (ordem de agir) está na apostila com as mesmas cinco etapas, e a voz explica todas, com o porquê de cada uma. O caso do Desafio é outro (a sala de informática).
+3. A apostila cita o mouse entre os aparelhos USB. A voz diz só teclado e pen drive, porque “mouse” já saiu errado na voz; o mouse pode aparecer desenhado na cena 6.
+4. Em “Universal Serial Bus”, a tradução (“barramento serial universal”) ficou de fora, como na apostila, porque não ajuda o aluno.
+5. O vídeo não conta **como** o ransomware entrou, porque a missão não explica isso.

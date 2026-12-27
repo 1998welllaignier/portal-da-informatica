@@ -1,0 +1,31 @@
+Projeto: escolher a estrutura certa!
+
+A Bia e o Léo estão criando um aplicativo para a escola: um programa do celular ou do computador. A Bia estava com pressa: jogou todos os dados numa caixa só e apertou o botão. Resultado: o ônibus tirou nota oito, e a impressora levou falta!
+
+O que aconteceu? Eles espiaram dentro da caixa. Dados são informações, e, neste aplicativo, cada dado é um monstrinho! Estavam todos amontoados, gritando, um mordendo a orelha do outro.
+
+Cada grupo de monstrinhos precisa da casa certa. Na computação, esse jeito de organizar os dados, para usar depois, se chama estrutura de dados. Há quatro casas vazias esperando. Com a estrutura certa, o programa fica simples e rápido!
+
+Mas calma: isto é um projeto, um trabalho com começo, meio e fim para resolver um problema. O Léo abriu o plano, com cinco etapas. Etapa um: entender o problema. A escola quer achar cada informação sem bagunça.
+
+Etapa dois: listar os dados. Os monstrinhos saíram em quatro grupos. Os nomes da chamada e os pedidos de impressão. Os boletins e as rotas dos ônibus. Etapa três: escolher a estrutura de cada um!
+
+Os monstrinhos da chamada só querem ficar em ordem. Para eles, um poleiro comprido: a lista. São itens em ordem, um depois do outro. E a lista inteira tem um nome só: chamada.
+
+Os pedidos de impressão chegaram empurrando: eu primeiro, eu primeiro! Para eles, um túnel, com entrada de um lado e saída do outro: a fila. O primeiro que entra é o primeiro que sai. Acabou a briga!
+
+Ficou na dúvida entre lista e fila? Pergunte: vou atender por ordem de chegada? Se sim, é fila. Se eu só quero guardar os itens em ordem, é lista.
+
+Os monstrinhos do boletim vieram carregados: nome, turma, nota… Cada aluno tem várias informações! Para eles, uma estante com divisórias: a tabela, que guarda tudo em linhas e colunas.
+
+Cada linha, deitada, é um registro: tudo sobre um aluno. Cada coluna, em pé, é um campo: a mesma informação de todos, como a nota. Linha é registro. Coluna é campo.
+
+Sobraram os das rotas. No poleiro, ficaram tristes. Na estante, também. É que eles só querem dar as mãos! O que importa são as ligações. A casa deles é o grafo: pontos, os vértices, ligados por linhas, as arestas. Cada parada é um ponto, e cada rua é uma linha.
+
+Etapa quatro: testar com um exemplo. A chamada abriu. A nota apareceu. O pedido saiu da impressora na vez certa. Mas o ônibus parou no meio do caminho: faltava uma ligação no grafo! A Bia ligou os dois pontos. É para isso que a gente testa!
+
+Etapa cinco: apresentar! A escola inteira viu o aplicativo funcionar. O ônibus chegou, a impressora imprimiu, e ninguém mordeu a orelha de ninguém. Missão cumprida!
+
+Onde eu uso isso? O aplicativo de mapas usa grafos para achar o caminho. A planilha de notas do professor é uma tabela. A sua seleção de músicas, a playlist, é uma lista. E o atendimento do posto de saúde é uma fila.
+
+Agora é com vocês: abram a Missão 6 no portal e achem a casa certa para cada monstrinho!

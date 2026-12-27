@@ -669,7 +669,7 @@ Depois do vídeo, abra a Missão 2 no Portal da Informática!
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 2º bimestre 2027
 
-👀 professor AINDA NÃO ASSISTIU · 39 · 39-8o-ano-2o-bim-M1-O-caminho-dos-pacotes.mp4
+✅ professor ASSISTIU E APROVOU em 26/12 · 39 · 39-8o-ano-2o-bim-M1-O-caminho-dos-pacotes.mp4
 TÍTULO: 8º ano · 2º bim. 2027 · Missão 1: Como a internet funciona: o caminho dos pacotes! | Prof. Welington Laignier
 DESCRIÇÃO:
 O Léo tirou uma foto hilária do cachorro de óculos escuros e mandou para a Bia, mas a foto ficou rodando, rodando… Vamos encolher e entrar no caminho dela! Lá dentro, formigas entregadoras cortam a foto em pedaços, passam pelo roteador e pelo provedor, e uma delas se perde no caminho.
@@ -688,3 +688,45 @@ Depois do vídeo, abra a Missão 1 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 40 · 40-8o-ano-2o-bim-M2-DNS-a-agenda-da-internet.mp4
+TÍTULO: 8º ano · 2º bim. 2027 · Missão 2: DNS: a agenda da internet! | Prof. Welington Laignier
+DESCRIÇÃO:
+O Léo digitou o nome de um site e… nada! Será que a internet do mundo acabou? Ele e a Bia mergulham na tela e vão parar num hotel na neve, com chalés sem fim, onde cada chalé é um servidor. Só que a recepção, que sabe o número de todos, está apagada debaixo da neve!
+
+Neste vídeo:
+• servidor e navegador
+• endereço IP: o número de cada aparelho ligado à internet
+• domínio: o nome de um site
+• DNS, Domain Name System: traduz o nome no número
+• os cinco passos até a página abrir
+• como ler um endereço, da direita para a esquerda
+• Registro.br e os nomes com final .br
+• cuidado com o golpe: confira o nome letra por letra
+• onde eu uso isso: digitar um site, clicar num link e fugir de golpes
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 41 · 41-7o-ano-2o-bim-M3-Grafos-de-amizades.mp4
+TÍTULO: 7º ano · 2º bim. 2027 · Missão 3: Grafos de amizades: o Festival das Fitas! | Prof. Welington Laignier
+DESCRIÇÃO:
+No Festival das Fitas da escola, cada amizade vira uma fita. Aí, a Caixa das Sugestões cospe uma fichinha para a Duda: talvez você conheça a Marina. Mas a Duda nunca falou com ela! Como a caixa escolheu esse nome? A resposta está nas fitas.
+
+Neste vídeo:
+• grafo de amizades: pessoas são vértices e amizades são arestas
+• grafo sem peso
+• grau: o número de amizades
+• amigo em comum
+• distância: o número de arestas do caminho mais curto
+• como nasce uma sugestão de amizade
+• rede social e a idade mínima
+• segurança: sugestão não quer dizer confiança
+• onde eu uso isso: redes sociais, grupo da turma e pesquisa de saúde
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 2º bimestre 2027

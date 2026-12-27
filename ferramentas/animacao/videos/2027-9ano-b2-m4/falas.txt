@@ -1,0 +1,31 @@
+Criptografia hoje: chaves e HTTPS!
+
+O Rafa queria um controle novo da Loja do Gato. Clicou num link antigo e já ia digitar a senha. A Júlia gritou: para tudo! O endereço começava com HTTP, sem o S no fim. Uma letrinha só. Que diferença faz?
+
+Imagine a internet como um mar. Cada site é uma ilha, e as mensagens viajam de barco. Só que há piratas loucos para interceptar: pegar uma mensagem no meio do caminho. O desafio é fazer a senha chegar à ilha sem nenhum pirata ler.
+
+Primeiro barco: o HTTP, HyperText Transfer Protocol, protocolo de transferência de hipertexto. Protocolo é um conjunto de regras de comunicação. Hipertexto é texto com links. É o jeito antigo de os sites conversarem com o navegador, o programa que abre os sites.
+
+O Rafa fez um teste, com um bilhete sem segredo: oi, loja! O bilhete viajou aberto, e o pirata leu tudo. Ainda respondeu: oi, Rafa! É que o HTTP não tem criptografia: a técnica de embaralhar a mensagem para só quem tem a chave ler.
+
+Então, o Rafa trancou o bilhete num baú, com um cadeado dele. A loja recebeu e não conseguiu abrir. A chave ficou com o Rafa! E se ela for junto, no barco? Aí o pirata abre também!
+
+A Júlia achou a solução. O gato da loja distribui cadeados abertos, de graça, para todo mundo! Cada cadeado aberto é a chave pública: a que todos podem ter e serve para fechar. Fechar é cifrar: embaralhar a mensagem.
+
+O Rafa pôs um desses no baú e, clac, fechou! Tentou abrir de novo. Nada! Nem ele consegue. Qualquer pessoa pode fechar esse cadeado. Mas abrir, só o dono.
+
+Lá vai o baú! O pirata interceptou, sacudiu, espiou pela fechadura e só viu uma bagunça de letras. Tentou abrir com um cadeado igual, que ele também ganhou. Coitado: cadeado não abre cadeado!
+
+Na ilha, o gato tirou da coleira a chave privada: secreta, só do dono. Ela serve para abrir. Abrir é decifrar: a mensagem volta ao normal. A pública fecha. A privada abre. E ela nunca sai da ilha!
+
+Essa é a ideia do HTTPS. O S vem de secure, seguro em inglês: é o jeito seguro de o site e o navegador conversarem, com os dados cifrados. Procure o HTTPS no começo do endereço e o cadeado. Só tem HTTP? Não digite a senha!
+
+O Rafa viu uma ilha com um cadeadão na porta e remou para lá. A Júlia leu a placa: Loja do Rato! Era um rato, com orelhas de gato. O cadeado diz que a conversa é cifrada, mas não garante que o site é honesto. Confira sempre o nome!
+
+Nas conversas entre amigos, existe a criptografia de ponta a ponta: só quem manda e quem recebe conseguem ler. Nem a empresa do aplicativo, dona do navio, abre o baú.
+
+O Rafa conferiu: HTTPS, cadeado e o nome certo, Loja do Gato. A senha viajou trancada, o pirata ficou a ver navios, e o controle chegou! Missão cumprida!
+
+Onde eu uso isso? No site do banco e nas lojas on-line: confira o HTTPS e o cadeado. Nos aplicativos de mensagens com criptografia de ponta a ponta. E no portal da escola, que também começa com HTTPS.
+
+Agora é com vocês: abram a Missão 4 no portal e protejam essa mensagem!

@@ -1,0 +1,31 @@
+Senhas e armazenamento seguro!
+
+O celular do Rafa apitou: o site do jogo sofreu um vazamento de dados. É quando dados de um site são roubados e espalhados. O Rafa gelou: os ladrões estão com a minha senha! E era a mesma senha em todos os sites.
+
+A Júlia nem piscou. Um site sério não guarda a sua senha escrita. Ué, então guarda o quê? Para descobrir, é preciso descer ao porão do site.
+
+Raios! Fumaça! É um laboratório, com uma máquina enorme no meio. A senha entra por cima e, embaixo, sai um monstrinho! A mesma senha dá sempre o mesmo monstrinho. Mas troque uma letra só, e sai outro, completamente diferente.
+
+O monstrinho é o hash. Em português, resumo, ou picadinho. É o resultado de uma conta que embaralha a senha e não pode ser desfeita. O Rafa tentou empurrar o bicho de volta para a máquina, para ver a senha. Não voltou. E ainda levou uma mordida!
+
+Um site sério guarda só o monstrinho, numa gaiola com o nome da conta. A senha escrita não fica guardada em lugar nenhum. Nem o site sabe qual é!
+
+Então, como ele reconhece você? Você digita a senha. A máquina faz a mesma conta e solta um monstrinho. O site compara com o que está na gaiola. São iguaizinhos? Pode entrar!
+
+Quer dizer que os ladrões só levaram monstrinhos! Eles não conseguem ler as senhas diretamente. O Rafa até dançou. A Júlia, não: depende da senha.
+
+É que senha fraca dá para adivinhar. Os ladrões testam as mais comuns, até sair um monstrinho igual ao roubado. E a do Rafa era o nome dele, com o ano em que nasceu. Ele parou de dançar.
+
+Senha fraca é curta, só de números ou só de letras, ou tem nome, apelido e data de nascimento. Senha forte é comprida: doze caracteres ou mais, contando letras, números e símbolos. Não tem nada pessoal. E mistura tudo: maiúsculas, minúsculas, números e símbolos.
+
+E quem decora isso? Use uma frase-senha: várias palavras misturadas, longa e fácil de lembrar. Por exemplo: Gato, exclamação, Azul, sete, Pula. Dá até para ver o gato pulando! Mas esse é só o exemplo. Invente a sua!
+
+O Rafa trocou a senha do jogo e a de todos os lugares onde ela se repetia. Agora, é uma diferente para cada conta importante: um vazamento não abre as outras. Para guardar todas, ele usa um gerenciador de senhas: um programa que guarda as senhas com segurança. Ele só decora uma!
+
+Faltava a segunda porta: a verificação em duas etapas. Além da senha, a conta pede um código, enviado ao celular. Naquela noite, um ladrão testou a senha velha. Barrado! E, mesmo que descubra a nova, ele não tem o código.
+
+No recreio, a Júlia pediu, com cara de anjo: me conta a senha nova? O Rafa riu: senha é pessoal, nem para a melhor amiga! Era um teste, e ele passou. Missão cumprida!
+
+Onde eu uso isso? Ao criar a conta de um jogo ou de uma rede social. Quando um site avisa sobre um vazamento: troque a senha! E no código que chega por SMS, Short Message Service, a mensagem de texto do celular: é a verificação em duas etapas.
+
+Agora é com vocês: abram a Missão 5 no portal e criem senhas de dar medo em ladrão!

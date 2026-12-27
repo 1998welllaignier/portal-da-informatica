@@ -1,0 +1,41 @@
+# 🗺️ Mapa do vídeo · 8º ano · 2º bim. · Missão 6 · Projeto: escolher a estrutura certa
+
+**Mundo (uma frase):** dentro do aplicativo da escola, cada dado é um **monstrinho**, e a dupla precisa achar a casa certa para cada grupo: o **poleiro** (lista), o **túnel** de entrada e saída (fila), a **estante com divisórias** (tabela) e a **rede de mãos dadas** (grafo).
+
+Personagens fixos da série (8º): **Bia** (cabelo longo; desta vez é ela quem tem pressa e joga tudo na mesma caixa) e **Léo** (cabelo curto; abre o plano do projeto). Arco da Bia: apressada → chocada → curiosa → cuidadosa → com pena (monstrinhos das rotas) → esperta (liga os pontos) → orgulhosa.
+Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 6 inteira) e com as atividades (m6). A missão não tem blocos de programação.
+**Regra do jogo:** duas marcas fixas. Na cena 3, **quatro casas vazias**, com “?” na placa, que ganham nome e moradores (6, 7, 9 e 11). Na cena 4, a faixa do **plano com cinco etapas**, que ganha ✓: entender (4), listar (5), escolher (11), testar (12) e apresentar (13).
+
+**Os quatro grupos:** chamada = passarinhos redondos com crachá · pedidos de impressão = quadradinhos de papel, afobados · boletim = mochileiros com três ou mais plaquinhas · rotas = bolinhas de braços compridos.
+
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Abertura de Oscar | Uma caixa sacode no escuro; olhinhos espiam pelas frestas; **PROJETO** com monstrinhos dentro das letras; subtítulo amarelo “QUAL É A CASA CERTA?”; faixa “Prof. Welington Laignier” | parallax · track matte em PROJETO |
+| 1 | A Bia e o Léo estão criando… levou falta! | T2 Problema | Personagem atuando + tela viva | Bia vira quatro gavetas numa caixa só e aperta TESTAR; na tela: “ÔNIBUS: nota 8”, “IMPRESSORA: 1 falta”; susto dos dois | glitch (1/2) na tela · aproximar no rosto |
+| 2 | O que aconteceu?… orelha do outro | T3 Mergulho | Mergulho → cenário | A câmera entra na caixa: montanha de monstrinhos, um mordendo a orelha do outro | motion blur no mergulho |
+| 3 | Cada grupo… simples e rápido! | T4 Lugar | Cenário em camadas | Ruazinha com quatro casas vazias, cada uma com um “?” na placa; título ESTRUTURA DE DADOS | pullback (1/2) · mask reveal em ESTRUTURA DE DADOS |
+| 4 | Mas calma… sem bagunça | T5 Etapas | Adesivo | Léo desenrola o plano com 5 vagas; etapa 1 ganha ✓ | mask reveal em PROJETO |
+| 5 | Etapa dois… de cada um! | T5 Classificação | Personagem + cenário | Bia abre a caixa e os monstrinhos saem em quatro grupos, dois de cada vez, na ordem da fala; etapa 2 ✓; a 3 pisca | glow no grupo falado |
+| 6 | Os monstrinhos da chamada… chamada | T5 Conceito | Cenário | Poleiro comprido; eles pousam um depois do outro, com números 1, 2, 3; uma placa só em cima de todos: CHAMADA | mask reveal em LISTA |
+| 7 | Os pedidos de impressão… a briga! | T5 Conceito | Corte do túnel | Empurra-empurra na porta; túnel transparente com ENTRADA à esquerda e SAÍDA à direita; o primeiro que entrou sai primeiro e vira folha impressa | mask reveal em FILA |
+| 8 | Ficou na dúvida… é lista | T5 Comparação | Adesivo (duas portas) | Placa ATENDER POR ORDEM DE CHEGADA?; SIM leva ao túnel; NÃO, SÓ GUARDAR EM ORDEM leva ao poleiro | glow na porta falada |
+| 9 | Os monstrinhos do boletim… e colunas | T5 Conceito | Cenário | No poleiro, eles derrubam as plaquinhas; na estante, cada plaquinha acha a sua divisória | mask reveal em TABELA |
+| 10 | Cada linha, deitada… é campo | T5 Conceito | Adesivo (tabela grande) | Bia deita ao lado de uma linha inteira: REGISTRO; Léo fica em pé ao lado da coluna NOTA: CAMPO; na repetição, cada um acende de novo | holofote na linha e depois na coluna |
+| 11 | Sobraram os das rotas… é uma linha | T2 → T5 Conceito (**plano assinatura**) | Personagem → vista de cima | Tristes no poleiro e na estante; dois se dão as mãos e sorriem; todos se ligam; a câmera sobe e a roda de mãos vira o mapa das paradas; etiquetas VÉRTICE e ARESTA; etapa 3 ✓ | pullback (2/2) · match cut (1/2): mãos dadas → ruas do mapa · mask reveal em GRAFO |
+| 12 | Etapa quatro… a gente testa! | T7 Como fazer | Tela viva | Três ✓ seguidos; o ônibus anda e freia num vão entre dois pontos; Bia puxa a linha que faltava e ele segue; etapa 4 ✓ | glitch (2/2) na freada · holofote no vão |
+| 13 | Etapa cinco… Missão cumprida! | T14 Vitória (ecoa a 1) | Personagem feliz | Auditório da escola; a mesma tela da cena 1, agora certa; os monstrinhos agradecem no palco; um quase morde uma orelha e disfarça; etapa 5 ✓; confete | parallax |
+| 14 | Onde eu uso isso?… é uma fila | T15 Onde eu uso | Adesivos do dia a dia | Quatro adesivos, cada um com o monstrinho da casa: mapa, planilha, músicas, posto de saúde | wipe na entrada |
+| 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão ▶ Missão 6; a dupla bate as mãos; **despedida do mundo:** as luzes das quatro casas se apagam, e os monstrinhos dizem “BOA NOITE!” nas janelas | — |
+
+**Contagem:** 16 cenas · 533 palavras. **Efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 2/2. **Câmera:** aproximar (1), mergulhar na caixa (2), deslizar pela rua das casas (3), correr dentro do túnel (7), subir para a vista de cima (11, plano assinatura), seguir o ônibus (12).
+**Personagem em cena:** 1, 3, 4, 5, 6 (pequeno), 8 (pequeno), 9 (pequeno), 10, 11, 12, 13, 15 (12 de 16).
+**Termos e onde são explicados:** aplicativo (1) · dados (2) · estrutura de dados (3) · projeto (4) · lista (6) · fila (7) · tabela (9) · registro, campo (10) · grafo, vértice, aresta (11) · playlist (14).
+**Perguntas rápidas:** 1 → cena 7 · 2 → cenas 11 e 14 · 3 → cena 10 · 4 → cena 3 · 5 → cena 12.
+**Legenda (trocas):** nenhuma. **PRONÚNCIA:** a missão não tem termo de risco, por isso a seção não existe no roteiro.
+**Testes da metáfora:** no poleiro ninguém precisa sair (lista guarda); no túnel todos saem, na ordem em que entraram (fila atende). Na estante, uma linha inteira pertence a **um** aluno e uma coluna guarda **a mesma informação** de todos. Nas rotas, tirar uma ligação quebra o caminho, mesmo com todos os pontos no lugar (cena 12).
+**Atenção na tela:** “linha” aparece com dois sentidos (linha da tabela e linha do grafo). Na 10, a linha é deitada e tem a etiqueta REGISTRO; na 11, a etiqueta é ARESTA. Alunos da tabela: nomes inventados e engraçados (Zé Bolacha, Ana Banana), nunca de verdade.
+
+**Dúvidas (para o professor):**
+1. O Turbo pede os campos do boletim. A voz só diz “nome, turma, nota…”, com reticências: as faltas ficam para o aluno achar no texto. (A falta da impressora, na cena 1, é piada.)
+2. A Mão na massa pergunta a estrutura de cada parte do aplicativo, que é o exemplo central da apostila e, por isso, do vídeo. O aluno chega sabendo; o Desafio e o Básico têm casos novos.
+3. A voz diz “escola”, sem o nome dela.

@@ -1,0 +1,29 @@
+A estrutura certa: o Hospital dos Brinquedos!
+
+No Hospital dos Brinquedos, a Duda e o Caio consertam tudo. Hoje, chegaram um urso sem olho e um carrinho sem roda. Só que, da sala de cirurgia, saiu… um urso com rodas! E o carrinho ganhou um olho de botão! Quem deu essa ordem maluca?
+
+Foi o programa do hospital, e quem fez o programa foi o Caio. Ele guardou tudo numa lista só, uma palavra embaixo da outra: urso, carrinho, roda, olho. Mas quem precisa de quê? A lista não dizia!
+
+A Duda explicou: antes de programar, a gente decide como guardar os dados, as informações do programa. Esse jeito de organizar se chama estrutura de dados. Escolher bem deixa o programa simples. Escolher mal… dá urso com rodas!
+
+Ela abriu a maleta. Lá dentro, três estruturas: a lista, a tabela e o grafo. E, no quadro do hospital, três problemas esperando. A regra é uma só: cada problema pede a sua estrutura. Vamos ao primeiro!
+
+Problema um: a sala de espera lotou, e todos juram que chegaram primeiro! O pião roda de nervoso. O dinossauro bate o pé. O que o hospital precisa guardar? Só o nome de cada um, na ordem de chegada.
+
+Então é lista: itens guardados um depois do outro, em ordem. Primeiro, a boneca. Segundo, o pião. Terceiro, o dinossauro, que detesta esperar. A ordem importa, e cada item tem só uma informação. Lista resolve!
+
+Problema dois: na hora da cirurgia, só o nome não basta. De cada paciente, o hospital precisa saber três coisas: o nome, o defeito e a peça que falta. Agora, cada item tem várias informações.
+
+Aí, a melhor é a tabela: dados em linhas e colunas. Cada linha é um registro: a ficha de um paciente. E cada informação da ficha é um campo. No registro do urso, o campo peça diz: olho. Adeus, rodinhas!
+
+Problema três: o robô de lata não liga. A Duda abriu a tampa, e pulou um ninho de fios! O Caio fez uma lista das peças: bateria, botão, lâmpada. Não adiantou. Ele sabia quais eram as peças, mas não quem estava ligado a quem.
+
+Para mostrar ligações, existe o grafo: pontos ligados por linhas. Cada ponto é um vértice: aqui, uma peça. Cada linha é uma aresta: aqui, um fio. E olha só a bateria: sozinha, sem nenhuma aresta! O Caio encaixou o fio, e os olhos do robô acenderam!
+
+Então, para escolher, faça três perguntas. A ordem importa, e cada item tem só uma informação? Lista. Cada item tem várias informações? Tabela. O importante é quem está ligado a quem? Grafo.
+
+O Caio refez o programa com as três estruturas, uma para cada problema. A sala de espera ficou em ordem, as fichas pararam de se misturar, e o robô saiu dançando. Aí, a porta abriu. Era o urso, outra vez: ele queria as rodinhas de volta! Missão cumprida!
+
+Onde eu uso isso? A playlist, que é a sua seleção de músicas, é uma lista: uma depois da outra. A agenda de contatos do celular é uma tabela: cada contato tem nome, telefone e foto. E o aplicativo de mapa, o programa que mostra os caminhos, guarda as ruas num grafo.
+
+Agora é com vocês: abram a Missão 4 no portal e escolham a estrutura certa!
