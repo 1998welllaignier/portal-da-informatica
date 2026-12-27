@@ -50,7 +50,7 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 2 i
 - **Cena 4 (plano assinatura):** a fachada é projetada de verdade no giro. Atrás dela há um balde “SENHAS” com a chave do Rafa.
 - **Cena 5:** o Bom de Papo pesca por cima da fachada; MENSAGEM e SITE FALSO ficam pendurados na linha. O carimbo PHISHING aparece no cartaz grande da cena 13 (no pequeno ficaria ilegível).
 - **Cena 6:** os erros de português da mensagem (“Clike”, “nao”) são de propósito e só são sublinhados em “erros”.
-- **Cena 8:** o mostrador conta em ordem até “acertar”, e aí o cofre abre.
+- **Cena 8:** o mostrador conta em ordem até “acertar”: aí o cofre abre com luz vermelha, “SENHA DESCOBERTA!” e “!”, e a dupla se assusta (dentro há dados da conta, não ouro).
 - **Cena 9:** são 10.000 chaves desenhadas de verdade (100 fileiras de 100).
 - **Cena 11:** a vista do alto virou a rua inteira, com a boiada vindo dos dois lados e do fundo; a boa leitura da porta entupida pedia isso.
 - **Cena 12:** 8 computadores grandes e uma multidão de pequenos, todos ligados ao site.
@@ -59,3 +59,6 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 2 i
 - **Efeitos:** pullback 2/2 · match cut 2/2 (cofre → programa; bois → computadores) · track matte 1/1 · glitch 1/2.
 - **3D:** monitor e telefone de mesa (já existiam; nenhuma peça nova).
 - **Legenda (trocas):** “0000” e “0001” na cena 8, “10.000” na cena 9, conferidas na tela.
+
+### Depois do júri (27/12/2026)
+Celular da avó com “Número novo” e a foto copiada da Júlia · Rafa corre de verdade (corpo inclinado, braços e pernas) · o balão cai em “nunca” e bate na cabeça em “cairia” · placas MENSAGEM e SITE FALSO longe da Júlia · “não o número da mensagem!” no cartão do telefone · bois avançam e empurram o banco na cena 12 · “negação de serviço distribuída” em placa branca · “ENGENHARIA” menor e ✓ dentro do cartaz · cena 14: celular maior, “Preciso de DINHEIRO!” num balão só, e os cartões encolhem e crescem no lugar, sem encostar na dupla · coisas grandes saem de cena sem o pulo, para não invadir o placar.
