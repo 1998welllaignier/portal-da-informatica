@@ -827,3 +827,6 @@ html body.modo-placar .rol-aluno.telao :is(.rol-sup, .rol-por) { color: #334155 
 /* 🧰 o aviso da caixa espera: não cobre a vez da Helena, a roleta, a aula ao vivo nem uma janela aberta */
 body:has(.hz-carta, .rol-aluno, .rl-cobre, .pc-aluno, .av-fundo, dialog[open]) .cx-balao { display: none !important; }
 html .es-pc-lin > .seg { width: auto; max-width: 100%; flex-wrap: wrap; }   /* opções compridas quebram a linha em vez de alargar a página do painel */
+/* 🎮 27/12/2026: escolhas em que várias ficam ligadas ao mesmo tempo (Salas abertas, jogos que já estrearam): mesma cor das outras escolhas do painel */
+html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op { border: 2px solid #cbd5e1; border-radius: 12px; padding: 6px 12px; background: #fff; color: #24304a; }
+html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op.on { background: linear-gradient(180deg, #0f766e, #115e59); border-color: #115e59; color: #fff; }
