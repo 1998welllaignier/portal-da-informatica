@@ -7,7 +7,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
 const espera = ms => new Promise(r => setTimeout(r, ms)), DIR = process.env.PRINTS || "/tmp";
 const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (e) {} await espera(150); } return false; };
-(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const O = require("./olho.js"); (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 45, liga: true, tutorial: "botao", crConta: 20, crQuiz: "curto", crTempo: 15, crForca: "1" } } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2000);
   const al = [await T.aluno(b, 0), await T.aluno(b, 1, { width: 360, height: 740 }), await T.aluno(b, 2), await T.aluno(b, 3), await T.aluno(b, 4)]; await espera(3500);
@@ -24,7 +24,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   await al[3].locator('.pr-mesa[data-c="quizt"]').click(); conf(await ate(async () => await al[3].locator(".cr-conta").count() === 1 && /Começa em/.test(await al[3].locator(".cr-conta").innerText()), 6000), "com 2 ou mais, aparece a contagem para quem ainda não entrou");
   await espera(400); await al[3].screenshot({ path: DIR + "/coreto-sala.png" });
   conf(await ate(async () => /sala do Quiz da turma está aberta/i.test(await proj.locator(".pr-proj-mesas").innerText()), 8000), "📽️ o projetor chama a turma: “A sala do Quiz da turma está aberta!”");
-  await proj.screenshot({ path: DIR + "/coreto-projetor-sala.png" });
+  conf(!(await O.legivel(proj, ".cr-proj")).length, "👁️ o chamado do projetor dá para ler"); await proj.screenshot({ path: DIR + "/coreto-projetor-sala.png" });
   await al[3].locator(".gm-sentar").click(); await al[4].locator('.pr-mesa[data-c="quizt"]').click(); await espera(200); await al[4].locator(".gm-sentar").click();
   await ate(async () => (await doc()).praca.gsala.quizt.length === 5); await al[0].locator(".gm-comeca").click();
   conf(await ate(async () => { const g = await jogo("quizt"); return g && !g.fim && g.js.length === 5; }), "▶️ Começar agora: o quiz começa com os 5");
@@ -32,6 +32,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   conf(g.n === 5 && typeof (sg.certa || [])[0] === "number" && g.cert === -1 && !("certa" in g), "5 perguntas (painel); a resposta certa fica só no segredo do professor");
   await ate(async () => (await Promise.all(al.map(p => p.locator(".cr-op").count()))).every(n => n === 4));
   const perg = await Promise.all(al.map(p => p.locator(".cr-perg").innerText())); conf(perg.every(t => t === perg[0]), "a mesma pergunta aparece em todas as telas");
+  await espera(600); conf(await O.cabe(proj, ".cr-proj .cr-op") && !(await O.legivel(proj, ".cr-proj")).length, "👁️ 📽️ a pergunta e as 4 alternativas cabem inteiras no projetor, e tudo dá para ler");
   await al[0].screenshot({ path: DIR + "/coreto-quiz.png" });
   let rodadas = 0, viuRevela = false;
   for (let q = 0; q < 12; q++) { g = await jogo("quizt"); if (g.fim) break; if (g.fase !== "perg") { await ate(async () => { const y = await jogo("quizt"); return y.fim || y.fase === "perg"; }, 10000); continue; }
@@ -71,6 +72,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   /* ---------- painel ---------- */
   await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
   conf(await prof.locator('[data-pj="quizt"]').count() === 1 && await prof.locator('[data-pj="forca"]').count() === 1 && await prof.locator('[data-pc="crConta"]').count() === 3 && await prof.locator('[data-pc="crQuiz"]').count() === 3 && await prof.locator('[data-pc="crTempo"]').count() === 3 && await prof.locator('[data-pc="crForca"]').count() === 3 && await prof.locator('[data-pc="crVoto"]').count() === 3, "painel: os 2 jogos ligam e desligam; contagem, perguntas, tempo, palavras e votação");
+  { const l = await O.legivel(prof, ".es-pc-varias"); conf(!l.length, "👁️ painel: as salas abertas dão para ler, todas " + l.join(" · ")); }
   await prof.locator('[data-pj="quizt"]').click(); conf(await ate(async () => (await doc()).praca.cfg.jogos.quizt === false), "painel: desligar o quiz vale na hora");
   if (await al[4].locator(".pr-outra").count()) await al[4].locator(".pr-outra").click();
   conf(await ate(async () => await al[4].locator('.pr-mesa[data-c="quizt"]').count() === 0, 6000), "o quiz some da tela do aluno");

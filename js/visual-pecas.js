@@ -87,7 +87,7 @@
   const antes = {};
   document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest(".seg .es-pc-op"); if (!b) return; const s = b.closest(".seg"), g = s.querySelector(".seg-polegar"), l = s.closest(".es-pc-lin");
     if (l) antes[l.getAttribute("aria-label") || ""] = g ? [g.style.transform, g.style.width] : null; }, true);
-  function segs() { document.querySelectorAll(".es-pc-lin:not([data-seg]):not(.aj-jogos)").forEach(l => { const bs = [...l.querySelectorAll(":scope > .es-pc-op")]; if (bs.length < 2) return; l.dataset.seg = "1";
+  function segs() { document.querySelectorAll(".es-pc-lin:not([data-seg]):not(.aj-jogos):not(.es-pc-varias)").forEach(l => { const bs = [...l.querySelectorAll(":scope > .es-pc-op")]; if (bs.length < 2) return; l.dataset.seg = "1";
     const s = document.createElement("span"); s.className = "seg"; l.insertBefore(s, bs[0]); bs.forEach(b => s.appendChild(b)); const g = document.createElement("i"); g.className = "seg-polegar"; g.setAttribute("aria-hidden", "true"); s.prepend(g);
     const on = s.querySelector(".es-pc-op.on"); if (!on) { g.style.opacity = 0; return; } if (on.offsetHeight) { g.style.top = on.offsetTop + "px"; g.style.bottom = "auto"; g.style.height = on.offsetHeight + "px"; }   // opção na 2ª linha: a marca vai junto
     const fim = [`translateX(${on.offsetLeft}px)`, on.offsetWidth + "px"];

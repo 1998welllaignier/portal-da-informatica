@@ -6,7 +6,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
 const espera = ms => new Promise(r => setTimeout(r, ms)), DIR = process.env.PRINTS || "/tmp";
 const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (e) {} await espera(150); } return false; };
-(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const O = require("./olho.js"); (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 45, liga: true, tutorial: "botao" } } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2000);
   const a0 = await T.aluno(b, 0), a1 = await T.aluno(b, 1, { width: 360, height: 740 }), a2 = await T.aluno(b, 2), al = [a0, a1, a2]; await espera(3500);
@@ -16,6 +16,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   const pgDe = id => al[T.ALUNOS.findIndex(a => a.id === id)];
   for (const p of al) { await p.locator('.pr-aba[data-aba="grande"]').click(); await espera(300); }
   conf(await a0.locator('.pr-mesa[data-g="domino"]').count() === 1 && await a0.locator('.pr-mesa[data-g="ludo"]').count() === 1, "🪑🪑 a Mesa grande mostra o Dominó e o Ludo (10/12)");
+  conf(await O.cabe(a1, ".gm-sentar, .gm-cad"), "👁️ 📱 no celular, os 4 lugares e o botão Entrar aparecem inteiros");
   await a0.locator(".gm-sentar").click(); await a1.locator(".gm-sentar").click();
   conf(await ate(async () => ((await doc()).praca.gsala || {}).domino.length === 2), "dois sentados esperando a mesa");
   await ate(async () => await a2.locator(".gm-cad.ocupada").count() === 2); conf(!(await a0.locator(".gm-comeca").isDisabled()), "com 2 sentados, ▶️ Começar agora fica liberado");
@@ -42,6 +43,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   conf(await a1.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "📱 o dominó cabe em 360 px");
   g = await grupo(); conf(!!g.fim && g.mesa.every((t, i) => !i || t.split("-")[0] === g.mesa[i - 1].split("-")[1]), `a partida vai até o fim (${g.fim && g.fim.mot}) e todas as peças da mesa encaixam (${jogadas} jogadas, ${compras} compras, ${lados} escolhas de lado)`);
   conf(await ate(async () => (await Promise.all(al.map(p => p.locator(".pr-fim").count()))).every(n => n === 1)), "os 3 veem o fim da partida");
+  conf(await O.cabe(a1, ".pr-fim, .pr-fim-bts .btn") && !(await O.legivel(a1, ".pr-fim")).length, "👁️ 📱 o cartão do fim aparece inteiro no celular, com os botões à vista");
   const ven = g.fim.ven; conf(ven.length >= 1 && ven.every(id => g.fim.pts[id] === (ven.length > 1 ? 3 : 5)) && g.js.filter(id => !ven.includes(id)).every(id => g.fim.pts[id] === 2), "pontos: quem vence +5 (empate na frente +3 cada), quem jogou até o fim +2");
   await pgDe(ven[0]).screenshot({ path: DIR + "/grupo-fim.png" }); await espera(1500); await proj.screenshot({ path: DIR + "/grupo-projetor-fim.png" });
   conf(/Dominó/.test(await proj.locator(".pr-feed").innerText()), "📽️ o mural do projetor conta quem venceu");

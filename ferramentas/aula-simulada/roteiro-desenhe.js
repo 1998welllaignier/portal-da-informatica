@@ -7,7 +7,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
 const espera = ms => new Promise(r => setTimeout(r, ms)), DIR = process.env.PRINTS || "/tmp";
 const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (e) {} await espera(150); } return false; };
-(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const O = require("./olho.js"); (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 45, liga: true, tutorial: "botao", crConta: 20, crDesR: "3", crDesT: 45 } } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2000);
   const al = [await T.aluno(b, 0), await T.aluno(b, 1, { width: 360, height: 740 }), await T.aluno(b, 2), await T.aluno(b, 3)]; await espera(3500);
@@ -42,7 +42,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   conf(await ate(async () => (await jogo()).qd.replace(/-/g, "").length === 6), "o quadro chega ao painel (1 pacote por segundo, não a cada toque)");
   conf(await ate(async () => await G1.locator(".dz-casa.cheia").count() === 3 && await al[1].locator(".dz-casa.cheia").count() === (ids.indexOf(d1) === 1 ? 3 : 3)), "👀 os colegas (e o celular) veem o mesmo quadro ao vivo");
   conf(await ate(async () => await proj.locator(".dz-quadro.grande .dz-casa.cheia").count() === 3), "📽️ o projetor mostra o quadro grande");
-  await D1.screenshot({ path: DIR + "/desenhe-desenhista.png" }); await G1.screenshot({ path: DIR + "/desenhe-adivinha.png" }); await al[1].screenshot({ path: DIR + "/desenhe-cel.png" }); await proj.screenshot({ path: DIR + "/desenhe-projetor.png" });
+  await D1.screenshot({ path: DIR + "/desenhe-desenhista.png" }); await G1.screenshot({ path: DIR + "/desenhe-adivinha.png" }); await al[1].screenshot({ path: DIR + "/desenhe-cel.png" }); conf(await O.cabe(proj, ".cr-proj, .cr-proj .dz-op"), "👁️ 📽️ o desenho e as palavras cabem no projetor"); await proj.screenshot({ path: DIR + "/desenhe-projetor.png" });
   // o desenhista continua montando enquanto um colega tenta: o quadro dele não se perde
   const certo = g.ops.indexOf(palavra), errado = (certo + 1) % 6;
   await G1.locator(`.dz-op[data-g="${certo}"]`).click(); await D1.locator(".dz-fig").nth(1).click(); await D1.locator('.dz-casa[data-c="9"]').click();

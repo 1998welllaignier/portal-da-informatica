@@ -6,7 +6,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
 const espera = ms => new Promise(r => setTimeout(r, ms)), DIR = process.env.PRINTS || "/tmp";
 const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (e) {} await espera(150); } return false; };
-(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const O = require("./olho.js"); (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 45, liga: true, tutorial: "botao", crConta: 20, crStopR: 1, crStopT: 90, crStopC: 45 } } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2000);
   const al = [await T.aluno(b, 0), await T.aluno(b, 1, { width: 360, height: 740 }), await T.aluno(b, 2), await T.aluno(b, 3)]; await espera(3500);
@@ -42,7 +42,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   conf(await ate(async () => (await jogo()).fase === "conf", 8000), "vem a conferência");
   g = await jogo(); const t = g.cf;
   conf(t[cats[0]].find(x => x.id === T.ALUNOS[2].id).a === "letra" && t[cats[1]].find(x => x.id === T.ALUNOS[2].id).t === "🙊" && t[cats[0]].find(x => x.id === T.ALUNOS[1].id).t === L + "rubo", "conferência: outra letra vale 0, palavrão vira 🙊, e o que o celular escreveu chegou");
-  await ate(async () => await al[1].locator("[data-x]").count() > 0); await al[0].screenshot({ path: DIR + "/stop-conferencia.png" }); await proj.screenshot({ path: DIR + "/stop-projetor-conf.png" });
+  await ate(async () => await al[1].locator("[data-x]").count() > 0); await al[0].screenshot({ path: DIR + "/stop-conferencia.png" }); conf(await O.cabe(proj, ".cr-proj, .cr-proj .st-cat"), "👁️ 📽️ a conferência do Stop cabe no projetor"); await proj.screenshot({ path: DIR + "/stop-projetor-conf.png" });
   // a turma anula a resposta da Carla na 3ª categoria
   const k = `${cats[2]}|${T.ALUNOS[2].id}`; for (const p of [al[0], al[1]]) await p.locator(`[data-x="${k}"]`).click();
   conf(await ate(async () => Object.keys(((await jogo()).ruim || {})[k] || {}).length === 2), "👎 dois colegas anulam uma resposta");

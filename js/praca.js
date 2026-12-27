@@ -146,7 +146,7 @@
     }
     function mostrarFimG(g) {
       fimVistoG[g.id] = 1; const f = g.fim, G = GRP[g.jogo], nome = id => g.ns[g.js.indexOf(id)] || "", meus = (f.pts || {})[eu] || 0, ven = f.ven || [], nomes = ven.map(nome).map(esc).reduce((t, n, k, l) => !k ? n : t + (k === l.length - 1 ? " e " : ", ") + n, ""), coopG = G.coop && !["encerrada", "largada"].includes(f.mot) && !(g.fora || {})[eu];
-      const tit = f.mot === "encerrada" ? ["⏹", "O professor encerrou esta sala."] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : (g.fora || {})[eu] ? ["🏳️", "Você saiu da partida"]
+      const tit = f.mot === "encerrada" ? ["⏹️", "O professor encerrou esta sala."] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : (g.fora || {})[eu] ? ["🏳️", "Você saiu da partida"]
         : coopG ? (G.titulos || [["💪", "DESTA VEZ NÃO DEU, MAS VOCÊS JOGARAM ATÉ O FIM!"], ["👍", "MISSÃO CUMPRIDA EM PARTE!"], ["🏆", "MISSÃO CUMPRIDA, TURMA!"]])[g.nivel || 0]
         : ven.includes(eu) ? (ven.length > 1 ? ["🤝", "EMPATE NA FRENTE!"] : ["🏆", "VOCÊ VENCEU!"]) : ["💪", `Desta vez, ${nomes} ${ven.length > 1 ? "venceram" : "venceu"}!`];
       const sub = G.subFim && G.subFim(g, nome, eu, esc) || (f.mot === "saiu" || f.mot === "ausente" || f.mot === "desistiu" ? "Os outros colegas saíram da sala." : "");
@@ -302,7 +302,7 @@
       const titC = !cfim ? null : f.fica ? (f.fica === eu ? ["💪", "A partida acabou antes da hora"] : ["🏳️", "Você saiu da partida"]) : f.nivel === 2 ? ["🏆", "MISSÃO CUMPRIDA, DUPLA!"] : f.nivel === 1 ? ["👍", "BOA, DUPLA! Chegaram à metade!"] : ["💪", "Valeu o esforço, dupla!"];
       const subC = !cfim ? null : f.fica ? (f.mot === "ausente" ? (f.fica === eu ? `${esc(nOutro)} perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da sala.` : `Você perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da sala.`) : f.mot === "desistiu" ? (f.fica === eu ? `${esc(nOutro)} desistiu da partida.` : "Você desistiu da partida.") : (f.fica === eu ? `${esc(nOutro)} saiu do servidor.` : "Você saiu do servidor no meio da partida."))
         : G.sub(m, eu) + (f.nivel === 2 ? "" : ` A missão: <b>${G.meta}</b>.`);
-      const tit = titC ? titC : f.mot === "encerrada" ? ["⏹", "O professor encerrou esta sala."] : f.mot === "atraso" && !f.venc ? ["⏱️", "O tempo acabou!"] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : !f.venc ? ["🤝", "EMPATE!"] : ganhei ? ["🏆", "VOCÊ VENCEU!"] : ["💪", `Desta vez, ${esc(nOutro)} venceu!`];
+      const tit = titC ? titC : f.mot === "encerrada" ? ["⏹️", "O professor encerrou esta sala."] : f.mot === "atraso" && !f.venc ? ["⏱️", "O tempo acabou!"] : f.mot === "largada" ? ["🏁", "A aula vai começar!"] : !f.venc ? ["🤝", "EMPATE!"] : ganhei ? ["🏆", "VOCÊ VENCEU!"] : ["💪", `Desta vez, ${esc(nOutro)} venceu!`];
       const sub = subC ? subC : MJ[m.jogo] && !["encerrada", "largada", "ausente", "desistiu", "saiu"].includes(f.mot) ? MJ[m.jogo].sub(m, eu, ganhei) : f.mot === "linha" ? (ganhei ? (m.jogo === "lig4" ? "4 em linha!" : "3 em linha!") : "Na próxima, fique de olho nas linhas dele 😉") : f.mot === "placar" ? `Placar: ${(m.placar || {})[eu] || 0} × ${(m.placar || {})[eA ? m.b : m.a] || 0}`
         : f.mot === "ausente" ? (ganhei ? `${esc(nOutro)} perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da sala.` : `Você perdeu a vez ${J.limPraca(cfg()).aus} vezes seguidas e saiu da sala.`) : f.mot === "desistiu" ? (ganhei ? `${esc(nOutro)} desistiu da partida.` : "Você desistiu da partida.")
         : f.mot === "saiu" ? (ganhei ? `${esc(nOutro)} saiu do servidor.` : "Você saiu do servidor no meio da partida.") : f.mot === "empate" ? "O tabuleiro encheu e ninguém fez linha." : "";
@@ -421,7 +421,10 @@
     const tab = m => MJ[m.jogo] ? MJ[m.jogo].mini(m) : m.jogo === "velha" ? `<div class="pr-mini-v">${m.tab.map(v => `<i class="${v ? "v" + v : ""}">${v === 1 ? "X" : v === 2 ? "O" : ""}</i>`).join("")}</div>`
       : m.jogo === "lig4" ? `<div class="pr-mini-l">${m.tab.map(v => `<i class="${v ? "f" + v : ""}"></i>`).join("")}</div>`
       : `<div class="pr-mini-p">❔ × ❔<small>${(m.placar || {})[m.a] || 0} × ${(m.placar || {})[m.b] || 0}</small></div>`;
-    let feito = new Set();
+    /* 📐 o evento da turma cabe inteiro no projetor (27/12/2026: em tela baixa, as alternativas C e D ficavam fora da tela, e ali ninguém rola) */
+    const caber = () => { const e = box.querySelector(".cr-proj"), m = box.querySelector(".pr-mural"); if (m) m.hidden = !!e && !e.classList.contains("sala"); if (!e) return; e.style.zoom = "";
+      for (let z = 1, i = 0; i < 6; i++) { const r = e.getBoundingClientRect(), livre = innerHeight - r.top - 16, lado = e.clientWidth / e.scrollWidth; if ((r.height <= livre + 1 && lado > .995) || z <= .5) break; z = Math.max(.5, z * Math.max(.8, Math.min(1, lado, Math.sqrt(livre / r.height))) - .01); e.style.zoom = z.toFixed(3); } };
+    addEventListener("resize", caber);
     // ⚔️ Copa das turmas (10/12/2026): embaixo das vitórias de hoje; relê a cada 2 min
     const copa = () => { if (!box.isConnected || !P.copa) return; P.copa.ler(turma).then(l => { const cb = box.querySelector(".pr-proj-copa"), h = P.copa.html(l, turma, true); if (cb) { cb.innerHTML = h; cb.hidden = !h; } }).catch(() => {}); setTimeout(copa, 125000); }; copa();
     const un = db.collection("config").doc("juntos_" + turma).onSnapshot(sn => { if (!box.isConnected) return un();
@@ -456,10 +459,10 @@
         if (dd.coop) return `${dd.nivel === 2 ? "🏆" : "🤝"} <b>${esc(e.nome)}</b> e <b>${esc(dd.nb || "")}</b> ${esc(dd.res)}${dd.nivel === 2 ? "!" : ""}`;
         return (e.dados || {}).venc ? `🏆 <b>${esc(e.nome)}</b> venceu ${esc(md.no || "")}!` : `🤝 <b>${esc(e.nome)}</b> e <b>${esc((e.dados || {}).nb || "")}</b> empataram ${esc(md.no || "")}`; });
       box.querySelector(".pr-feed").innerHTML = ls.length ? ls.map(l => `<p>${l}</p>`).join("") : `<p class="pr-vazio">As vitórias aparecem aqui.</p>`;
-      void feito;
+      caber();
     }, () => {});
     const ivP = setInterval(() => { if (!box.isConnected) return clearInterval(ivP); box.querySelectorAll("[data-ate]").forEach(el => { const r = Math.max(0, Math.ceil((+el.dataset.ate - P.relogio.agora()) / 1000)); el.textContent = el.classList.contains("cr-proj-conta") ? r + " s" : "⏱️ " + r + " s"; }); }, 500);   // ⏱️ relógio do coreto no projetor
-    return () => { try { un(); } catch (e) {} clearInterval(ivP); };
+    return () => { try { un(); } catch (e) {} clearInterval(ivP); removeEventListener("resize", caber); };
   }
 
   P.praca = { abrir, projetor, MESAS, GRUPOS, GRANDE, CORETO };

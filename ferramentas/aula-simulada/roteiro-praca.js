@@ -6,7 +6,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
 let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") + msg); if (!ok) falhas++; };
 const pts = pg => pg.locator(".es-pts").innerText().then(Number).catch(() => -1);
 const espera = ms => new Promise(r => setTimeout(r, ms));
-(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const O = require("./olho.js"); (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 15, liga: true } } });
   const prof = await T.professor(b, "#/painel/aula/9A"); await prof.waitForTimeout(2500);
   const al = []; for (let i = 0; i < 3; i++) al.push(await T.aluno(b, i)); await espera(4000);
@@ -29,7 +29,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   await a0.locator('.pr-mesa[data-m="velha"]').click(); await espera(400);
   conf(await a0.locator(".pr-tut").count() === 1, "1ª vez na mesa: o tutorial abre sozinho"); await a0.screenshot({ path: "/tmp/praca-tut.png" }); await a0.locator(".pr-tut-pula").click();
   await a0.locator(".pr-cl", { hasText: nome(1) }).click(); await a0.locator(".pr-chamar").click(); await espera(4500);
-  conf(await a1.locator(".pr-convite").count() === 1, "o colega recebe o chamado para a mesa");
+  conf(await a1.locator(".pr-convite").count() === 1, "o colega recebe o chamado para a mesa"); { const l = await O.legivel(a1, ".pr-convite"); conf(!l.length && await O.cabe(a1, ".pr-convite [data-r]"), "👁️ o chamado dá para ler, e os botões aparecem " + l.join(" · ")); }
   await a1.screenshot({ path: "/tmp/praca-convite.png" });
   await a1.locator('.pr-convite [data-r="sim"]').click(); await espera(4500);
   conf(await a0.locator(".pr-velha").count() === 1 && await a1.locator(".pr-velha").count() === 1, "os dois sentam na mesa do Jogo da velha");

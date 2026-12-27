@@ -1,0 +1,10 @@
+/* 👁️ Os olhos dos roteiros (27/12/2026): "dá para ler?" e "cabe na tela?". Nasceu porque os testes conferiam o TEXTO certo e ele estava branco no branco.
+   legivel(pg, sel): lista o que não dá para ler dentro de sel (vazia = tudo bem; caixa que não existe também é erro).  cabe(pg, sel): true se todos os sel aparecem inteiros, sem nada por cima. */
+exports.legivel = (pg, sel, min = 3) => pg.evaluate(([sel, min]) => {
+  const n = c => (c.match(/[\d.]+/g) || []).map(Number), lum = v => { const f = v.slice(0, 3).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; }, ruins = [], cx = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length);
+  if (!cx.length) return ["não achei " + sel];
+  cx.forEach(c => { const it = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let t; while (t = it.nextNode()) { const e = t.parentElement; if (!/[A-Za-zÀ-ú0-9]/.test(t.nodeValue) || !e.getClientRects().length || e.closest("svg,[disabled]")) continue;
+    let b = e, f = null; while (b && !f) { const s = getComputedStyle(b), k = n(s.backgroundColor); if (s.backgroundImage !== "none") { f = (s.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(n).filter(v => v[3] == null || v[3] > .85).pop() || null; if (!f) break; } else if (k[3] == null || k[3] > .85) f = k; b = b.parentElement; }
+    if (!f) continue; const a = lum(n(getComputedStyle(e).color)), d = lum(f), r = (Math.max(a, d) + .05) / (Math.min(a, d) + .05); if (r < min) ruins.push(t.nodeValue.trim().slice(0, 40) + " (" + r.toFixed(1) + ")"); } });
+  return ruins; }, [sel, min]);
+exports.cabe = (pg, sel) => pg.evaluate(sel => { const l = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length); return l.length > 0 && l.every(e => { const r = e.getBoundingClientRect(), q = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e.scrollWidth <= e.clientWidth + 2 && r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 && !!q && (e.contains(q) || q.contains(e)); }); }, sel);

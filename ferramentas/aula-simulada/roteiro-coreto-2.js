@@ -9,7 +9,7 @@ let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") +
 const espera = ms => new Promise(r => setTimeout(r, ms)), DIR = process.env.PRINTS || "/tmp";
 const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (e) {} await espera(150); } return false; };
 const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-(async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const O = require("./olho.js"); (async () => { const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
   await T.semear({ "config/geral": { modoAula: true, salaEspera: true, praca: { tempo: 45, liga: true, tutorial: "botao", crConta: 20, crChefe: "curto", crTempo: 15, crMural: "4" } },
     "config/historico_9A": { porDia: {}, copa: { "2026-12-01": { m: 40, n: 5 }, "2026-12-08": { m: 50, n: 4 } } }, "config/historico_9B": { porDia: {}, copa: { "2026-12-02": { m: 60, n: 3 } } },
     "config/historico_9T": { porDia: {}, copa: { "2026-12-02": { m: 999, n: 1 } } } });
@@ -37,7 +37,7 @@ const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String
   while (!(await ch()).fim && q++ < 12) { await ate(async () => (await ch()).fase === "perg", 12000); const g = await ch(); if (g.fim) break; const certa = ((((await segredo()).esc || {})[g.id] || {}).certa || [])[g.i];
     await Promise.all(al.map(async (p, k) => { const op = g.i === 0 ? (k === 0 ? certa : (certa + 1) % 4) : certa; await ate(async () => await p.locator(`.cr-op[data-a="${op}"]:not([disabled])`).count() === 1, 9000); await p.locator(`.cr-op[data-a="${op}"]`).click().catch(() => {}); }));   // os 4 respondem juntos, como na sala (um por vez, num computador lento, o tempo da pergunta acabava)
     await ate(async () => (await ch()).fase === "ver" || !!(await ch()).fim, 8000); const v = await ch();
-    if (g.i === 0) { viuAtaque = v.ataque && v.cor === 2 && v.vida === v.vmax - 1; await espera(700); await al[0].screenshot({ path: DIR + "/chefao-ataque.png" }); await proj.screenshot({ path: DIR + "/chefao-projetor.png" }); }
+    if (g.i === 0) { viuAtaque = v.ataque && v.cor === 2 && v.vida === v.vmax - 1; await espera(700); await al[0].screenshot({ path: DIR + "/chefao-ataque.png" }); conf(await O.cabe(proj, ".cr-proj .cr-op") && !(await O.legivel(proj, ".cr-proj .cr-proj-t")).length, "👁️ 📽️ o Chefão e as 4 alternativas cabem no projetor"); await proj.screenshot({ path: DIR + "/chefao-projetor.png" }); }
     await ate(async () => (await ch()).fase === "perg" || !!(await ch()).fim, 9000); }
   conf(viuAtaque, "1ª pergunta: só 1 de 4 acertou = 1 golpe, e o chefão atacou (a turma perdeu um ❤️)");
   let g = await ch(); conf(!!g.fim && g.vida === 0 && g.nivel === 2 && g.fim.ven.length === 4 && g.js.every(id => g.fim.pts[id] === 5), "todos acertaram as outras: o Rei Vírus caiu = missão cumprida, +5 para todos");
@@ -58,7 +58,7 @@ const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String
   const n0 = await pintarMeu(al[0]); await espera(2500);
   conf(await ate(async () => (await mu()).ok >= n0) && /Sua parte está pronta/.test(await al[0].locator(".mu-meu").innerText()), "pintou a parte dele certinho: aparece “Sua parte está pronta! Agora ajude”");
   conf(await ate(async () => await al[0].locator(".mu-c.ajuda").count() > 0), "agora ele pode pintar (borda verde) o que falta no pedaço dos colegas");
-  await pintarMeu(al[1]); await pintarMeu(al[2]); await espera(1500); await proj.screenshot({ path: DIR + "/mural-projetor.png" });
+  await pintarMeu(al[1]); await pintarMeu(al[2]); await espera(1500); conf(await O.cabe(proj, ".cr-proj"), "👁️ 📽️ o mural de pixels cabe no projetor"); await proj.screenshot({ path: DIR + "/mural-projetor.png" });
   await pintarMeu(al[0], ".mu-c.ajuda");   // a Ana ajuda a terminar o pedaço do Davi
   conf(await ate(async () => !!(await mu()).fim, 12000), "o mural ficou igual ao modelo antes do tempo");
   g = await mu(); conf(g.nivel === 2 && g.pct === 100 && g.js.every(id => g.fim.pts[id] === 5) && g.pl[ids[0]] > g.pl[ids[1]], "missão cumprida para todos (+5); a Ana, que ajudou, acertou mais quadradinhos");

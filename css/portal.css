@@ -3941,7 +3941,7 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .gm-cad .pr-av{display:flex;justify-content:center;align-items:center;height:56px;font-size:2rem}.gm-cad small{display:block;font-weight:700;font-size:.78rem;overflow-wrap:anywhere}
 .gm-jogs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
 .gm-jog{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid #1d1d3a;border-radius:30px;padding:2px 12px 2px 3px}.gm-jog b{font-size:.9rem}.gm-jog small{font-size:.78rem;color:#475569}
-.gm-jog.vez{background:#fde68a;box-shadow:0 0 0 4px #facc15}.gm-jog.fora{opacity:.45;text-decoration:line-through}
+.gm-jog.vez{background:#fde68a;box-shadow:0 0 0 4px #facc15}.gm-jog.fora{opacity:.7;text-decoration:line-through}
 .pr-grupo .pr-tab-mesa{min-width:0;max-width:100%;padding:12px}
 .gm-dom{max-width:900px;color:#1d1d3a}
 .gm-mesa{display:flex;align-items:center;gap:8px;background:#166534;border:4px solid #1d1d3a;border-radius:16px;padding:10px;min-height:86px}
@@ -4019,7 +4019,7 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .cr-op.l0{background:#fecaca}.cr-op.l1{background:#bfdbfe}.cr-op.l2{background:#fef08a}.cr-op.l3{background:#bbf7d0}
 .cr-op:not([disabled]):hover,.cr-op:focus-visible{transform:translateY(-2px);outline:4px solid #facc15}
 .cr-op[disabled]{cursor:default}.cr-op.marcada{outline:5px solid #1d1d3a;transform:translateY(3px);box-shadow:0 2px 0 #1d1d3a}
-.cr-op.certa{background:#22c55e;color:#fff}.cr-op.certa .cr-op-l{background:#fff;color:#166534}.cr-op.errada{background:#f87171}.cr-op.apagada{opacity:.45}
+.cr-op.certa{background:#15803d;color:#fff}.cr-op.certa .cr-op-l{background:#fff;color:#166534}.cr-op.errada{background:#f87171}.cr-op.apagada{opacity:.62}
 .cr-op-l{flex:none;width:34px;height:34px;border-radius:50%;background:#1d1d3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
 .cr-op-t{flex:1;position:relative;z-index:1}.cr-op-n{flex:none;font-size:1.3rem;font-weight:900;position:relative;z-index:1}
 .cr-barra{position:absolute;inset:auto 0 0 0;height:8px;background:rgba(0,0,0,.12)}.cr-barra i{display:block;height:100%;background:#1d1d3a}
@@ -4039,7 +4039,7 @@ body:has(.painel-prof) .mus-bt { padding: 6px 10px; }
 .fc-teclas{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:10px 0 0}
 .fc-t{position:relative;font:inherit;font-weight:900;font-size:1.15rem;padding:8px 0;border:3px solid #1d1d3a;border-radius:10px;background:#fff;box-shadow:0 4px 0 #1d1d3a;cursor:pointer;color:#1d1d3a}
 .fc-t:not([disabled]):hover,.fc-t:focus-visible{background:#fde68a;outline:none}
-.fc-t[disabled]{cursor:default}.fc-t.certa{background:#22c55e;color:#fff;box-shadow:none;opacity:.8}.fc-t.errada{background:#e2e8f0;color:#94a3b8;box-shadow:none;text-decoration:line-through}
+.fc-t[disabled]{cursor:default}.fc-t.certa{background:#15803d;color:#fff;box-shadow:none}.fc-t.errada{background:#e2e8f0;color:#94a3b8;box-shadow:none;text-decoration:line-through}
 .fc-t.voto{background:#facc15;outline:4px solid #1d1d3a}
 .fc-t small{position:absolute;top:-8px;right:-6px;background:#1d1d3a;color:#fff;border-radius:10px;font-size:.7rem;padding:0 5px}
 .fc-tent b{display:inline-block;padding:0 4px;border-radius:4px}.fc-tent b.ok{background:#bbf7d0}.fc-tent b.nao{background:#fecaca;text-decoration:line-through}
@@ -4080,7 +4080,7 @@ button.st-chip{cursor:pointer;box-shadow:0 3px 0 #1d1d3a}button.st-chip:hover{ba
 .dz-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}
 .dz-op{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;text-align:center;font:inherit;font-weight:800;font-size:1.02rem;color:#1d1d3a;background:#e0f2fe;border:3px solid #1d1d3a;border-radius:12px;padding:6px 8px;box-shadow:0 4px 0 #1d1d3a}
 button.dz-op{cursor:pointer}button.dz-op:not([disabled]):hover,button.dz-op:focus-visible{background:#fde68a;outline:none;transform:translateY(-2px)}button.dz-op[disabled]{cursor:default}
-.dz-op.marcada{background:#facc15;outline:4px solid #1d1d3a;transform:translateY(3px);box-shadow:0 1px 0 #1d1d3a}.dz-op.certa{background:#22c55e;color:#fff}.dz-op.errada{background:#f87171}.dz-op.apagada{opacity:.45}
+.dz-op.marcada{background:#facc15;outline:4px solid #1d1d3a;transform:translateY(3px);box-shadow:0 1px 0 #1d1d3a}.dz-op.certa{background:#15803d;color:#fff}.dz-op.errada{background:#f87171}.dz-op.apagada{opacity:.62}
 .dz-op small{position:relative;z-index:1;background:#1d1d3a;color:#fff;border-radius:10px;padding:0 6px;font-size:.8rem}
 .dz-secreta{margin:0 0 6px;font-size:1.1rem;background:#fef9c3;border:3px dashed #1d1d3a;border-radius:12px;padding:6px 12px;text-align:center}.dz-secreta b{font-size:1.25rem}
 .dz-mesa{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
@@ -4285,6 +4285,19 @@ html.vn .ij-fase[data-k="★"] { order: 9; }
 .pr-tela .pr-faixa,.pr-tela .pr-nm,.pr-tela .pr-fim,.pr-tela .pr-sabia,.pr-tela .pr-tut,.pr-tela .pr-guia-fala,.pr-tela .gm-jog,.pr-proj ol li{color:#0f172a}
 .pr-tela .pr-fim h2{color:#0c2a4a}.pr-tela .pr-fim .pr-pts{color:#92400e}
 
+/* 🩹 27/12/2026 (conferência dos jogos em grupo, foto por foto): o mesmo defeito no convite, no aviso de quem perdeu a vez e no evento do projetor */
+.pr-tela .pr-convite,.pr-tela .pr-convite :is(p,b,small),.pr-proj .cr-proj{color:#0f172a}
+.pr-tela .pr-pulou{color:#fde68a}
+.pr-proj .cr-proj .pr-tempo.pouco{color:#b91c1c}.pr-proj .cr-proj-dica,.pr-proj .pr-proj-vit .pr-vazio,.pr-proj .pr-mural .pr-vazio{color:#475569}
+/* fim da partida e "Como joga": presos à tela, mesmo com o jogo mais alto que ela (celular e tela baixa cortavam o cartão), com os botões sempre à vista */
+.pr-tela :is(.pr-veu,.pr-fim,.pr-tut,.pr-convite){position:fixed}.pr-tela .pr-veu{z-index:320}.pr-tela :is(.pr-fim,.pr-tut){z-index:321}.pr-tela .pr-convite{z-index:322}
+.pr-tela :is(.pr-fim-bts,.pr-tut-bts){position:sticky;bottom:-18px;background:#fff;padding:10px 0 14px;margin-bottom:-14px}
+/* projetor: faixa livre à direita para os botões da lousa, e o mural longe da árvore */
+.cr-proj .st-conf{grid-template-columns:1fr 1fr;align-items:start}
+.pr-proj{padding-right:84px}.pr-proj .pr-mural{padding-left:84px}.pr-proj .pr-mural[hidden]{display:none}
+body:has(.pr-proj .cr-proj) :is(.tm-arvore,.tm-canto){display:none}
+body:has(.pr-proj) .mus-ui{left:auto!important;right:300px!important;top:22px;bottom:auto!important}body:has(.pr-proj) .mus-ui .mus-pn{top:52px;bottom:auto;left:auto;right:0}
+
 /* ⏸️ 23/12/2026: aviso dentro da partida quando o servidor (painel do professor) para de responder */
 .pr-off{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:30;max-width:min(92%,620px);background:#fef3c7;color:#78350f;border:3px solid #f59e0b;border-radius:16px;padding:12px 18px;font-size:1.05rem;text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
 
@@ -4312,7 +4325,7 @@ html.vn .pr-sheet>.pr-mic{width:84px!important;height:84px!important;margin:0!im
 .pr-sheet .pr-dica{font-size:.8rem;color:#475569;margin:0;text-align:center;max-width:240px}
 .pr-sheet .cr-conta{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100px;height:100px;flex:0 0 auto;border-radius:50%;border:8px solid #14b8a6;background:#fff;padding:0;margin:0;line-height:1;color:#0c2a4a}
 .pr-sheet .cr-conta .cr-conta-n{font-size:2.2rem}.pr-sheet .ps-cn{font-size:.7rem;font-weight:700}
-@media (max-width:700px){.pr-mesinhas{padding-bottom:300px}.pr-sheet{flex-wrap:wrap;gap:8px;padding:12px 14px;max-height:50vh}html.vn .pr-sheet>.pr-mic,.pr-sheet>.pr-mic,.pr-sheet .pr-regras,.pr-sheet .pr-mais,.pr-sheet .pr-dica,.pr-sheet .pr-como{display:none!important}.pr-sheet .pr-bts .btn-ok{font-size:1.1rem;padding:10px 16px}.pr-sheet .ps-tx{flex-basis:100%}.pr-sheet h3{font-size:1.2rem}.pr-sheet .pr-bts{min-width:0;flex:1 1 100%}.ps-l{width:70px;height:78px}.pr-sheet .cr-conta{width:76px;height:76px;border-width:6px}}
+@media (max-width:700px){.pr-mesinhas{padding-bottom:300px}.pr-sheet{flex-wrap:wrap;gap:8px;padding:12px 14px;max-height:50vh}html.vn .pr-sheet>.pr-mic,.pr-sheet>.pr-mic,.pr-sheet .pr-regras,.pr-sheet .pr-mais,.pr-sheet .pr-dica,.pr-sheet .pr-como{display:none!important}.pr-sheet .pr-bts .btn-ok{font-size:1.1rem;padding:10px 16px}.pr-sheet .ps-tx{flex-basis:100%}.pr-sheet h3{font-size:1.2rem}.pr-sheet .pr-bts{min-width:0;flex:1 1 100%}.ps-l{width:70px;height:78px}.pr-sheet .gm-cadeiras{flex-wrap:nowrap;gap:6px;flex:1 1 100%;max-width:none}.pr-sheet .gm-cad{flex:1 1 0;width:auto;min-width:0;padding:4px 2px}.pr-sheet .gm-cad .pr-av{height:44px;font-size:1.6rem}.pr-sheet .pr-bts{position:sticky;bottom:-12px;background:#fff;padding:4px 0 8px}.pr-sheet .cr-conta{width:76px;height:76px;border-width:6px}}
 
 /* 🎛️ MESA DA AULA (24/12/2026, desenho aprovado pelo professor: chaves estilo iPhone, verde = ligado) */
 .pp-mesa { margin: 12px 0; background: linear-gradient(160deg, #0f3b52, #134e5e); border-radius: 22px; padding: 14px 16px 16px; box-shadow: 0 8px 24px #0003; color: #0f2a3d; }
