@@ -874,3 +874,23 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 49 · 49-6o-ano-2o-bim-M7-Caca-ao-erro.mp4
+TÍTULO: 6º ano · 2º bim. 2027 · Missão 7: Caça ao erro: o cuco que ficou maluco! | Prof. Welington Laignier
+DESCRIÇÃO:
+Era para o cuco do relógio cantar três vezes, mas ele cantou dez e deu de cara na portinha fechada! Falta uma hora para o show, e a Lara e o Bruno sobem na torre para caçar os erros da lista de passos.
+
+Neste vídeo:
+• bug: um erro no algoritmo ou no programa
+• a mariposa de 1947 e a equipe de Grace Hopper
+• depurar (debug): achar e corrigir o erro
+• por que não mudar tudo de uma vez
+• as quatro etapas: testar, comparar, achar e corrigir
+• passo fora de ordem: a pergunta que resolve
+• os erros mais comuns
+• onde eu uso isso: atualização de aplicativos, receitas e jogos
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 2º bimestre 2027
