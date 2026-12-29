@@ -54,3 +54,19 @@ A **ilha** da cena 8 é o arbusto cercado pelos corredores A–B, B–C e C–A:
 2. A apostila apresenta as estratégias na ordem mão na parede, tentar e voltar, marcar o caminho. No vídeo, marcar vem antes de tentar e voltar, porque a vitória usa as duas juntas.
 3. Entrada e saída também podem ter um corredor só. A voz não diz que todo vértice de grau um é beco; no desenho, elas ficam com a placa COMEÇO e FIM, para não confundir.
 4. A pipoca comida pelos passarinhos lembra a história de João e Maria: é uma brincadeira conhecida, sem citar o nome.
+
+## O que mudou na montagem (29/12/2026)
+- **O labirinto é uma tabela só** (`V` = 9 vértices, `AR` = 9 arestas), e dela saem o jardim visto de cima, o grafo e o mini grafo. Graus conferidos por programa: entrada 1, elefante 3, canteiro 3, coelho 3, fonte 4, pavão 1, gato 1, girafa 1, saída 1.
+- **Elefante, coelho e canteiro nascem nos cantos da própria ilha.** Assim, quem anda com a mão nela (cena 7) passa por coelho, flores e elefante, na ordem do mapa, e a vista de cima (cena 8) mostra por quê. Vista do chão = olhar para o alto do mapa: esquerda é esquerda.
+- **Cena 6:** no fundo do beco há um arbusto comum; na palavra “gato”, ele ganha orelhas, bigodes e “Z”: é o gato, dormindo. O gato dorme em todas as cenas (na risada, sorri sem acordar).
+- **Cena 7:** a mão faz cócegas no coelho, que ri. Quando dá no elefante, sai a plaquinha “4ª vez”, continuando a contagem da cena 2.
+- **Cena 8:** o labirinto pequeno tem 7 × 5 casas; o caminho da mão é calculado (mão na parede da esquerda), com um beco no meio, e chega à saída. A cor corre de parede em parede para provar que estão todas ligadas, e um arquinho de folhas liga os dois lados da entrada e da saída (dúvida 1).
+- **Cena 9:** o Caio joga a pipoca com a mão livre. A Duda **troca** mesmo: entrega as pedrinhas e fica com o saquinho vazio. O primeiro passarinho bica a pedrinha, fica tonto e desiste.
+- **Cena 10:** o pontinho de luz sai do elefante, bate no pavão, volta ao canteiro (o último cruzamento) e pega o outro corredor. O gato e a girafa ficam para a cena 12, para não adiantar a resposta.
+- **Cena 11:** a plaquinha 3 desce e fica em cima de RETROCESSO: é a mesma ideia com outro nome. Três monitores mostram o computador tentando e voltando; cada um vira labirinto, quebra-cabeça (a peça que não encaixa volta) e jogo (jogo da velha) na palavra.
+- **Cena 13:** começa no último corredor, com a luz vindo da direita. No fim, o gato dorme em cima da placa SAÍDA.
+- **Cena 14:** os inimigos são bolotas de chifrinho, desenho nosso, sem lembrar jogo conhecido.
+- **Contador de risadas:** saiu; as plaquinhas “1ª vez… 4ª vez” já contam, e o alto da tela é das três estratégias.
+- **As três plaquinhas** ficam no alto da cena 3 à 13 e só viram na delas (7, 9 e 10).
+- **Efeitos:** pullback 2/2 (cenas 4 e 13) · match cut 0/2 (na 4, cada corredor se estica e vira linha, uma transformação contínua) · letra-janela 1 · glitch 0. **Peças 3D:** nenhuma; tudo em 2D, no mesmo traço.
+- **Personagem em cena:** 1 a 3, 6, 7, 9 a 15, e em pino no mapa na 4, 5 e 8.
