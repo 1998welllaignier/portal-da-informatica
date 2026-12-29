@@ -57,3 +57,13 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 5 i
 - **Final:** a página do plano se enche de 1 a 5 em “montem o plano”; depois do clique, a máquina solta a folha “MISSÃO 5: PLANO PRONTO!” e a dupla bate as mãos à esquerda.
 - **Efeitos:** pullback 1/2 (cena 12) · match cut 0/2 · letra-janela 1 (MÁQUINAS!) · glitch 0. **Peças 3D:** nenhuma; tudo em 2D no mesmo traço.
 - **Personagem em cena:** 1 a 4, 6 a 15.
+
+### Depois do júri (29/12/2026, nota 8,6)
+- **Cena 1 (12,1 s):** o jornal ficou maior, e as mãos da Duda e do Caio seguram as bordas de fora, sem tapar a foto do aluno.
+- **Cena 2 (33 s):** a Duda puxa a alavanca com um braço só; o outro fica baixo, longe do Beto. A câmera abre um pouco mais, e os pés saem de trás da legenda.
+- **Cena 5 (o caminho mais curto):** as duas contas entram em “leva” (85,6 s) e ficam até 89,2 s, já por cima do começo da cena 6. O aluno anda **em cima** da linha verde, por trás das etiquetas de minutos, e para junto da Biblioteca. O grafo traz a etiqueta “minutos de exemplo”, porque a equipe só mede depois. Nomes e minutos maiores (aqui e na cena 8). O mini-grafo da página só entra na palavra “grafo”.
+- **Cena 11 (“Página cheia!”):** a máquina fica verde em “Página”, com a mesma seta da cena 4, agora verde, e a faixa “página cheia!”. A cortina só vem em “quarta”. Os braços sobem retos na comemoração.
+- **Cena 9:** o cronômetro está sempre em alguma mão do Beto: na mão do lado do Caio desde o começo e, depois da briga, passa de uma mão para a outra.
+- **Cena 10:** “CRONOGRAMA” menor e sem traço, com folga das folhas e dos cabelos.
+- **Cena 15:** o botão subiu 28 px e a dupla ficou um pouco menor.
+- **Também:** lista da Duda com quadradinhos vazios · a Duda tira o fone do gancho quando a Marina fala, e o holofote sai antes do “Atchim!” · portão de um lado e biblioteca do outro no balão do Caio · a mão da Duda chega à aba do chapéu, subindo junto do próprio ombro · o Caio segura o lápis, e cada lugar conferido ganha um ✓ · barracas com as crianças desde o começo; o nome e o desenho só na palavra · a entrada na biblioteca virou um mergulho pela porta, com clarão · títulos da cena 12 e “MISSÃO CUMPRIDA!” com folga · fitas da página inteiras na tela.
