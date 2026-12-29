@@ -60,3 +60,22 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-2bim.md`, Missão 6 i
 - **Cena 13:** “depois de ouvir os usuários” virou uma seta: o pedido (“Quero tela escura!”) aponta para a passagem da versão 1 para a 2.
 - **Cena 14:** duas crianças trazem o carrinho a pé e puxam o freio (ninguém em cima); ele para com a placa TCHAU!.
 - **Efeitos de verdade:** pullback 2/2 · match cut 0/2 · track matte 1/1 · glitch 0/2. Nenhuma peça 3D: o objeto principal é o carrinho, desenhado em código para mudar de versão.
+
+## Depois do júri (29/12/2026; nota 7,5, 7 obrigatórios e 12 opcionais)
+**Obrigatórios**
+1. **Cabelo:** o alto do cabelo do Caio (cachos) e da Duda agora aparece atrás e acima dos óculos, e é o mesmo com os óculos na testa ou nos olhos; os óculos desceram um pouco na testa. O Caio visto de costas (cena 6) também ganhou os cachos.
+2. **Cena 1:** a etiqueta “ladeira” fica presa à ladeira, à direita do Caio, e anda com ela.
+3. **Cena 5:** enquadramento com o carrinho inteiro, da placa às rodas; os calcanhares da menina levantam em “ponta”; ela foi 60 px para a direita e soltou o “1” da plaquinha. A cena 6 acompanha.
+4. **Cena 8, “Testar”:** a câmera fica parada e o carrinho desce de verdade; em “freio” a alavanca sobe; em “segurou” ele para com um tranquinho, solta faíscas e entra o ✓.
+5. **Cena 9:** a roda fica menor e inteira ao lado de cada cartão, só com a fatia falada acesa; o cartão já falado sai de cena e todos voltam na vista geral.
+6. **Cena 10:** prego fino, de cabeça chata, com a ponta para baixo; na plateia dormindo, o Caio fica fora do quadro.
+7. **Cena 11:** a placa “poucos minutos” subiu e o relógio ganhou espaço.
+
+**Opcionais**
+- Cena 3: o carrinho começa a rolar em “e…”; o puxador virou uma barra de empurrar, de madeira clara (em todas as cenas).
+- Cena 4: os livros saíram de baixo do Caio; “faltam 2!” subiu.
+- Cenas 5 a 7: a roda pequena do canto encolheu e subiu.
+- Cena 8: as três versões entram mais cedo; a versão 3 fica quase 2 s inteira.
+- Cena 9: a conta “7 min ✓ · 11 min” fica de “caminhos” até “ouvir”.
+- Cena 10: câmera mais aberta, com o guarda-sol fora do selo e o letreiro do prego longe da cabeça.
+- Cena 13: a tela só escurece depois da seta do pedido; a dupla sai andando de lado; os visitantes ficam longe da borda.
