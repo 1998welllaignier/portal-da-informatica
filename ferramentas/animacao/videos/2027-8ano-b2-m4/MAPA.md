@@ -39,3 +39,20 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 4 i
 1. A apostila e o Básico citam Google Drive, OneDrive e iCloud como exemplos de nuvem. A voz não diz marcas (regra da ficha). A pergunta do Básico se resolve pelo texto da missão; se quiser os nomes na voz, cabem no “Onde eu uso isso?”.
 2. A apostila não avisa que, com a sincronização, **apagar num aparelho costuma apagar nos outros**. O vídeo também não diz. Vale pensar numa frase na apostila.
 3. O caso do link no grupo errado é o da apostila e aparece também no Desafio (3ª pergunta): o aluno chega lá sabendo a resposta, como já chega lendo o texto.
+
+## O que mudou na montagem (29/12/2026)
+- **Uma fonte só para cada coisa que se repete.** Os cadeados abrem e fecham por uma função (`fecha`): 1º em “Tchau, bigode!”, 2º em “Ufa!” e 3º só no “Clique!”. A sala, o guarda-volumes e o mundo inteiro (escola, caule, curva, outra cidade) também são uma função cada, por isso estão iguais em todas as cenas.
+- **A curva:** o caule da cena 3 aparece com as duas pontas escondidas no algodão. Na 4, é o mesmo pedaço, e se vê que ele **desce**: a câmera recua, uma luz sai da escola, passa pela palavra CURVA e entra no prédio, ao lado da placa OUTRA CIDADE.
+- **O rasgo é seguro e engraçado:** embaixo do algodão, a um palmo, está a calçada. Ninguém cai de lugar alto.
+- **O céu de papelão** racha a partir do chão, mostra a borda marrom, dobra como sanfona e fica em pé, dobrado, no canto. Depois da cena 4, o guarda-volumes aparece sempre **dentro do prédio**, com os servidores atrás do vidro.
+- **Cópia × original (cena 4):** o que sai da gaveta traz a tarja “cópia”; a gaveta continua cheia, com a etiqueta “original”.
+- **Cena 5:** a nuvem de papelão, pendurada por barbantes, ganha um ✗ em “céu” e vira a etiqueta NUVEM do prédio. O único objeto em 3D é o servidor, que já existia.
+- **Cena 6:** os dois celulares somem do mesmo jeito; só muda o que sobra.
+- **Cena 8:** o trabalho troca de título, de TRABALHO DE CIÊNCIAS para O CICLO DA ÁGUA, e fica com o novo até o fim (combina com a chuva da 13). A mudança passa por uma janelinha “servidor” antes de chegar ao celular. Depois, três aparelhos com “=” e a mesma conta no meio.
+- **Cena 9:** o backup é um cofre à parte, sem linhas nem “=”, para não parecer sincronizar. O aparelho só quebra e some num balão de pensamento.
+- **Cena 10:** a senha e o código passam por um quadro “1 senha + 2 código”. No “Nunca passe esse código”, o impostor volta com outro disfarce (barba ruiva).
+- **Cena 11:** no lugar das mãos puxando a gaveta, rostos de gente que recebeu o link, porque a voz diz “pode ver”. O link é uma corrente, que se parte no botão TIRAR O COMPARTILHAMENTO.
+- **Cena 12:** corte para a sala (o aluno puxa a cadeira) e para o corredor. O que o próximo aluno veria aparece só em pensamento.
+- **Cena 13:** as duas fichas da cena 1 voltam cheias e com ✓.
+- **Efeitos:** pullback 2/2 (4 e 13) · match cut 0/2 (o cursor que vira broto e o broto que volta a cursor são transformação contínua) · letra-janela 1 · glitch 1/2 · holofote 1.
+- **Personagem em cena:** Léo ou Bia nas 16 cenas.
