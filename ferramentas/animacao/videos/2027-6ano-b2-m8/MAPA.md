@@ -67,4 +67,17 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-2bim.md`, Missão 8 i
 - **Cena 14:** em "vá até este ponto", a lâmina e o bico andam até o ponto marcado.
 - **Cena 15:** depois do clique, a onda limpa a areia, e a tartaruga contorna "MISSÃO 8" com um retângulo de rastro.
 - **Peças 3D:** nenhuma nova. Usadas: `lapis` (4) e `controleJogo` (14). Coqueiro, rádio e graveto ficaram em 2D, porque balançam, chiam e riscam durante a cena.
-- **Personagem em cena:** 13 de 16 (fora: 0, 5 e 14).
+- **Personagem em cena:** 12 de 16 (fora: 0, 5, 11 e 14).
+
+### Depois do júri (8,0), 29/12/2026
+- **Cena 1:** "muita areia" foi para a areia vazia, à direita. **Cena 2:** a Lara se afastou, com o braço de dentro abaixado. **Cena 3:** no close das setas, a câmera deixa a dupla inteira fora do quadro; o "=" da placa são dois traços soltos.
+- **Cena 4:** o lápis cresce a partir da ponta (sem o quadrado amarelo); a onda ficou mais rápida; o título RASTRO saiu de perto do lápis.
+- **Cena 5:** tela ligada e cursor piscando desde o começo; Papert de cabelo e barba escuros; a moça da equipe de coque, para não parecer a Lara.
+- **Cena 6:** etiquetas menores, com respiro. **Cena 7:** o desenho subiu 40 px (a cabeça da tartaruga não encosta mais na legenda), e a mão do Bruno fica no "baixo" até "Um lado".
+- **Cena 8:** a areia só é alisada em "achou"; antes, a Lara olha o desenho errado inteiro. A tartaruga sai do caminho e fica quieta num canto; os quatro cartões ficaram menores, longe da ponta da seta.
+- **Cena 9:** as 16 setas da lista aparecem no canto e, fileira por fileira, entram nos blocos. O contador é mais estreito e diz "seriam 16" até "Dezesseis toques".
+- **Cena 10:** o avião freia, levanta poeira, passa da borda do quadrado, e só então vem o ✗; ele vai embora para cima. A tartaruga espera fora do caminho.
+- **Cena 11:** câmera do mapa mais aberta (quadrado inteiro, longe do selo), lista de blocos 100 px mais alta, plano tracejado embaixo da tartaruga. A dupla saiu desta cena: qualquer lugar da areia ficava na frente da câmera na curva.
+- **Cena 12:** câmera mais aberta, com o macarrão inteiro acima da legenda; DEGRAU e ESCADA entre a escada e o quadrado.
+- **Cena 13:** nuvens da janela só sobre o mar; avião do final mais baixo, longe do título.
+- **Cena 14:** a tartaruga risca embaixo de "ONDE EU USO ISSO?"; etiquetas do robô aspirador fora do cartão. **Cena 15:** o botão some antes de a Lara correr.
