@@ -78,3 +78,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 47 | 6º 2º bim M6 · Decompor: a casa na árvore que ninguém conseguia arrumar | 4:30 |
 | 48 | 6º 2º bim M4 · Seleção: o caminhão de sorvete que não sabia escolher | 4:22 |
 | 49 | 6º 2º bim M7 · Caça ao erro: o cuco que ficou maluco | 4:29 |
+| 50 | 7º 2º bim M4 · A estrutura certa: o Hospital dos Brinquedos | 4:22 |

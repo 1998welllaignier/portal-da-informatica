@@ -894,3 +894,22 @@ Depois do vídeo, abra a Missão 7 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 50 · 50-7o-ano-2o-bim-M4-A-estrutura-certa.mp4
+TÍTULO: 7º ano · 2º bim. 2027 · Missão 4: A estrutura certa: o Hospital dos Brinquedos! | Prof. Welington Laignier
+DESCRIÇÃO:
+No Hospital dos Brinquedos, o urso sem olho saiu da cirurgia com rodas, e o carrinho ganhou um olho de botão! A Duda e o Caio abrem a maleta das três estruturas para descobrir qual serve para cada problema.
+
+Neste vídeo:
+• estrutura de dados: o jeito de organizar as informações
+• lista: itens em ordem, um depois do outro
+• tabela: dados em linhas e colunas
+• registro (a linha) e campo (a informação)
+• grafo: vértices ligados por arestas
+• as três perguntas para escolher a estrutura certa
+• onde eu uso isso: playlist, agenda de contatos e aplicativo de mapa
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 2º bimestre 2027
