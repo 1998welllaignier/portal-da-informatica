@@ -854,3 +854,23 @@ Depois do vídeo, abra a Missão 6 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 48 · 48-6o-ano-2o-bim-M4-Selecao.mp4
+TÍTULO: 6º ano · 2º bim. 2027 · Missão 4: Seleção: o caminhão de sorvete que não sabia escolher! | Prof. Welington Laignier
+DESCRIÇÃO:
+O caminhão de sorvete mais moderno do mundo serve sorvete até no gelo, e a senhora do cachecol quase virou picolé! A Lara e o Bruno ensinam o computador a escolher, com uma placa na estrada: uma pergunta, dois caminhos.
+
+Neste vídeo:
+• seleção (ou decisão): a parte do algoritmo que escolhe o que fazer
+• condição: uma pergunta de sim ou não
+• condição verdadeira e condição falsa
+• as três palavrinhas: se, então, senão
+• por que “que horas são?” não é uma boa condição
+• seleção junto com repetição
+• padrão: algo que se repete sempre do mesmo jeito
+• onde eu uso isso: bateria do celular, porta automática, jogos e boletim
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 2º bimestre 2027
