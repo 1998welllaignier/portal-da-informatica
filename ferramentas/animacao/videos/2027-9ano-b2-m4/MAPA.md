@@ -61,11 +61,22 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 4 i
 - **Cena 9:** a chave fica no cadeado aberto; volta para a coleira em “nunca sai”, e um cordão dourado cerca a ilha.
 - **Cena 10:** o corte de forma saiu (0/2): o S cai no espaço vazio em “HTTPS”, e o cadeado só aparece na barra em “cadeado”. No segundo navegador, um ícone genérico de duas barrinhas. O aviso “NÃO DIGITE A SENHA!” cobre o campo.
 - **Cena 11:** uma folha de palmeira tapa o fim da placa até a voz dizer “Rato!”. As etiquetas de cena não entregam a resposta (“OUTRA ILHA”, “O RAFA TESTA”).
-- **Cena 12:** primeiro a conversa chega (só a Júlia e o Rafa leem “JOGAMOS?”); depois entra o navio da empresa com outro baú, e o comandante não consegue abrir. O baú para o Rafa usa o cadeado **do Rafa** (vermelho).
-- **Cena 13:** o pirata fica parado, com a mão no queixo, enquanto cinco barcos passam no horizonte.
+- **Cena 12:** refeita depois do júri (ver abaixo).
+- **Cena 13:** o pirata fica parado, com a mão no queixo, enquanto cinco barcos passam no horizonte. O resto mudou depois do júri.
 - **Cena 14:** os cartões crescem e encolhem no lugar, sem passar pela dupla.
 - **Despedida:** o pirata ganha um cadeado **fechado**, tenta abrir, desiste e vai embora acenando, rumo ao pôr do sol.
 - **Efeitos:** pullback 2/2 (2 e 13) · match cut 0/2 · letra-janela 1 · glitch 1/2 (11) · holofote 1 (1) · mergulho na barra do endereço (2). 3D: só o controle (peça que já existia).
 - **Personagem em cena:** Rafa ou Júlia em todas, menos a capa.
 - **Cada quadro começa com o pincel zerado:** 26 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
 - **Legenda (trocas):** nenhuma.
+
+### Depois do júri (30/12/2026, nota 8,3)
+- **Cena 10:** a etiqueta é “A LETRA QUE FALTAVA”. A antiga (“SITE SEGURO”) ficava sobre o `http://`, contradizia a cena do rato e adiantava a palavra “seguro”.
+- **Cena 12, com um baú só:** o Rafa entrega à Júlia o cadeado dele **aberto** (etiqueta “cadeado do Rafa”) e fica com a chave. Ela tranca “JOGAMOS?”; o navio vem do horizonte para o meio, sem nome, e o guindaste leva o baú. “JOGAMOS?” aparece no balão de quem manda e, com a chave, no pensamento de quem recebe. Só depois entram a placa EMPRESA DO APLICATIVO, os dois puxões do comandante e o ✗. O Rafa **não** abre o baú em cena: a voz fala dos dois antes da empresa, e não sobra tempo no fim.
+- **Cena 13:** o Rafa confere com uma lupa. O baú da senha chega à praia, e o gato o abre com a chave dourada em “chegou!” (dentro, só bolinhas). A caixa nasce na mão do gato, passa por cima da bandeira e cai na mão erguida do Rafa, onde fica o controle.
+- **Cena 5:** a mão segura o bilhete pelo canto. O gato dá dois puxões. A câmera chega perto do pirata, e a chave vermelha fica no cadeado aberto.
+- **Cena 9:** tudo mais baixo, longe do título; no fim, o cadeado aberto fica na areia, sem encostar no bilhete.
+- **Cena 11:** ✓ e ✗ no alto das placas, longe das cabeças. O cadeadão fica inteiro acima da legenda.
+- **Outros:** um cadeado só no quadro em que ele vai ao baú (7) · CHAVE PÚBLICA mais baixa, e o baú cresce no lugar (6) · “pegar no meio do caminho” longe da bandeira (2) · “o programa que abre os sites” com seta para “navegador” (3) · o cartão de CRIPTOGRAFIA entra em cortina, sem nascer sobre o pirata (4) · chapéu inteiro no pulo (7).
+- **Sem lembrar aplicativo real:** o balãozinho verde virou um envelope, e o celular da 14 é laranja.
+- **Nenhum emoji do sistema:** portal (14) e ilhas (2 e 6) com ícones desenhados no nosso traço.
