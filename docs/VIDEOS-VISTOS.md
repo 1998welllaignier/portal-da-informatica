@@ -81,3 +81,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 50 | 7º 2º bim M4 · A estrutura certa: o Hospital dos Brinquedos | 4:22 |
 | 51 | 6º 2º bim M8 · Desenho com a tartaruga: o resgate na ilha | 4:29 |
 | 52 | 7º 2º bim M5 · Planejar em equipe: parem as máquinas | 4:26 |
+| 53 | 7º 2º bim M6 · Construir e apresentar: o carrinho sem freio | 4:19 |
