@@ -614,7 +614,7 @@
         ["🎉 Evento (a turma toda)", ["crConta", "crQuiz", "crTempo", "crForca", "crVoto", "crStopR", "crStopT", "crStopC", "crDesR", "crDesT", "crTorM", "crTorT", "crChefe", "crChefeF", "crMural"]], ["🤖 Tutorial", ["tutGuia"]]];
       const fora = AV.flatMap(x => x[1]).filter(k => c[k] !== pd[k]).length;
       return gav("praca", "🎮 Servidor da turma", c.liga ? `ligada · ${({ ambos: "sala de espera + quem terminou o Básico", espera: "só a sala de espera", jogos: "só quem terminou o Básico" })[c.onde]} · ${c.tempo} s · pontos ${({ "532": "5·3·2", "1053": "10·5·3", "0": "só diversão" })[c.pts]}` : "desligada",
-          // 🧭 PROPOSTA 30/12/2026: 8 escolhas à vista; o ajuste fino de cada jogo fica em ⚙️ Avançado, separado por tipo de sala (mesmos controles e mesmos dados)
+          // 🧭 30/12/2026 (aprovado pelo professor): 8 escolhas à vista; o ajuste fino de cada jogo fica em ⚙️ Avançado, separado por tipo de sala (mesmos controles e mesmos dados)
           `${["liga", "onde", "tempo", "pts", "dupla", "calma", "proj", "tutorial"].map(q).join("")}`
           + gav("pc-salas", "🎮 Salas abertas", `<b>${TODOS.filter(x => c.jogos[x.id]).length} de ${TODOS.length}</b> · escolher quais jogos aparecem`, `<div class="es-pc-lin es-pc-varias"><span>🎮 Salas abertas</span>${M.concat(P.praca.GRUPOS || []).map(x => `<button type="button" class="es-pc-op${c.jogos[x.id] ? " on" : ""}" aria-pressed="${!!c.jogos[x.id]}" data-pj="${x.id}">${c.jogos[x.id] ? "✔ " : ""}${x.ic} ${esc(x.nome)}</button>`).join("")}</div>`)
           + gav("pc-mais", "⚙️ Avançado", `ajuste fino de cada jogo · ${fora ? `<b>${fora} fora do padrão ⭐</b>` : "tudo no padrão ⭐"}`, AV.map(([t, ks]) => `<h4 class="es-pc-grupo">${t}</h4>${ks.map(q).join("")}`).join(""))

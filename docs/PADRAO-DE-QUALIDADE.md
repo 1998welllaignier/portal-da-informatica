@@ -1206,3 +1206,12 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - Tudo do visual novo fica em `css/visual.css`, sempre com `html.vn` na frente (o `js/visual.js` põe a classe antes de a página aparecer). Desligado (⚙️ Configurar › 🎨 Tema › ✨), o portal fica exatamente como era: **nunca mude o `portal.css` para o visual novo**.
 - Regras do 🅳+: fundo claro com as 3 cores (verde-água #0d9488, coral #e8553f, lilás #7c5cf0), letra quase preta (#0f1b33; secundária nunca mais clara que #3d4a66), cartões brancos lisos com sombra, cada missão com a sua cor, **vidro (blur) só no topo e no título da sala de espera** (PCs da escola com G210), animações somem com prefers-reduced-motion.
 - O que presta fica: página inicial 8 bits, cores dos botões do painel (Finalizar vermelho, Remarcar amarelo…), tema 🎮 Byte (o visual novo se desliga nele). Cada etapa: fotos antes × depois e regressão completa com o visual ligado.
+
+## ♿ Acessibilidade (30/12/2026, aprovada pelo professor: "pode autorizar as três, depois dos testes")
+- **🔊 Ouvir a leitura** (`js/ouvir.js`): só no 💡 Para começar, com a voz do navegador. Chave `ouvir` em 🎛️ Ajustes da aula › ♿ Acessibilidade: `nao` ⭐ · `trilha` · `todos`. Sem voz em português, o botão não aparece. Teste: `roteiro-ouvir.js` (voz de mentira).
+- **Teclado:** todo elemento que recebe o Tab precisa mostrar o foco. Nunca `outline: 0` sem pôr outra marca no lugar. O que está coberto por um aviso fica `inert`, para o Tab não entrar.
+- **Cores:** letra comum com contraste de 4,5 ou mais; letra grande, 3 ou mais. Medir: `ferramentas/acessibilidade/auditoria.js` (contraste pela foto da tela, foco, botões sem nome, o que só funciona com o mouse). O que aparece com "opacidade 0.55" é tarefa esperando o OK do aluno e não conta.
+
+## 🎮 Painel do Servidor com menos escolhas (30/12/2026, aprovado)
+- À vista: quem joga, tempo, pontos, mesma dupla, anti-bagunça, projetor e tutorial. O resto fica em 🎮 Salas abertas, ⚙️ Avançado e ❓ Como funciona. **Ajuste novo de um jogo entra na lista `AV`** (`js/espera.js`), no grupo certo; se ficar fora dela, não aparece no painel.
+- Nos roteiros, `T.servidorTudo(prof)` abre as gavetas de dentro.
