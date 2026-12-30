@@ -45,3 +45,25 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 7 i
 3. A apostila cita o mouse entre os aparelhos USB. A voz diz só teclado e pen drive, porque “mouse” já saiu errado na voz; o mouse pode aparecer desenhado na cena 6.
 4. Em “Universal Serial Bus”, a tradução (“barramento serial universal”) ficou de fora, como na apostila, porque não ajuda o aluno.
 5. O vídeo não conta **como** o ransomware entrou, porque a missão não explica isso.
+
+## O que mudou na montagem (30/12/2026)
+- **Brinquedos:** uma função só (`brinq(i)`) desenha o original e os gêmeos, então são idênticos. O sinal de cada arquivo está no corpo: frasco no robô (trabalho de ciências), foto no ursinho (fotos), folha pautada no trenzinho (documentos). A ordem é sempre robô, ursinho, trenzinho: na loja, na mala e na nuvem. O robô da nuvem ronca **sem gorro**: com gorro, já não seria idêntico.
+- **Ladrão:** boneco lilás, de touca de dormir, pijama listrado e pantufas de coelho. Na sacola, só cadeados (há um cadeado estampado nela). A chave é uma só, e fica sempre com ele.
+- **As três caminhas:** antes da voz, a 2 e a 3 mostram só o número e o contorno. A 1 acende em “a loja” (2) e ganha ✗ em “fica com a chave” (2); a 2 acende em “HD” (6), ganha o nome MALA em “mala” e ✗ em “trancados” (7); a 3 acende em “nuvem” e ganha ✓ em “dormiam” (8). Somem quando o robô acorda (10), para o ✗ da loja não contradizer o robô de volta, e voltam na 11, onde as três descem para o cartão 3.
+- **Cena 0:** o ladrão inteiro passa na ponta do pé, e não só as pantufas.
+- **Cena 1:** o cartaz na parede diz que a feira é amanhã. O aviso só tem “Quer os seus arquivos de volta? PAGUE!”. O gaveteiro do HD já está no quarto.
+- **Cena 2:** o corte de forma virou mergulho: a câmera entra na tela, e a loja aparece dentro dela. As caixas fecham em “tranca”, “caixas” e “um” (o robô por último).
+- **Cena 3:** três arquivos cifrados, um por um: texto, foto (em faixas trocadas) e lista. Os sinais não formam palavra.
+- **Cena 4:** NÃO PAGUE! é um carimbo sobre o bilhete. O martelinho é de brinquedo, nunca encosta no porquinho e fica abaixado depois.
+- **Cena 5:** dois especialistas com escudo na camisa. Quando a cópia repõe o original, ela **continua** no lugar dela: recuperar não gasta o backup.
+- **Cena 6:** entrada USB de perto, com três encaixes: HD, teclado e pen drive. O mouse ficou de fora.
+- **Cena 7:** o cabo sai do balcão até a mala desde o começo, e as pegadas aparecem nele em “ladrão”. É o Rafa quem puxa o plugue em “desligue”.
+- **Cena 9:** a escada tem três degraus e ninguém sobe; a Júlia põe a mão no ombro do Rafa, em vez de puxar pela gola. O cabo de rede tem travinha, sem pinos de tomada. A porta fecha em “não passar”.
+- **Cena 10:** quem varre é um **adulto** (a mãe da cena 9), porque na vida real é o responsável quem apaga o sistema. As caixas viram quadradinhos. O primeiro gêmeo só desce em “recuperar”; o robô chega dormindo e acorda em “acordou”.
+- **Cena 11:** o Rafa segura um trevo em “sorte”. As três caminhas cabem no cartão 3 (original + mais duas); o cartão 2 mostra computador e HD externo; no 1, a cópia sai da casa e vai para a nuvem.
+- **Cena 12:** o trabalho da dupla é sobre o arco-íris (o mesmo texto da folha da cena 3).
+- **Despedida (14):** acenam o robô, o ursinho e o trenzinho, e não três robôs: a loja tem um de cada. A plaquinha vira para FECHADO, a luz baixa e eles dormem.
+- **Efeitos:** pullback 2/2 (8 e 12) · match cut 0/2 · letra-janela 1 · glitch 2/2 (1 e 7, curtos e com pouca força) · holofote 1 (7). Nenhuma peça 3D.
+- **Personagem em cena:** Rafa ou Júlia em todas, menos na 0 e na 3.
+- **Cada quadro começa com o pincel zerado:** 40 tempos pedidos em ordem inversa e 8 em página nova saíram idênticos.
+- **Legenda (trocas):** 11: “três, dois, um” → “3-2-1”.
