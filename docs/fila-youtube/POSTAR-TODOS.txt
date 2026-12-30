@@ -1138,3 +1138,24 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 62 · 62-9o-ano-2o-bim-M6-Projeto-programa-por-eventos.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 6: Programa por eventos: o ninja contra o alarme | Prof. Welington Laignier
+DESCRIÇÃO:
+A turma precisa criar o alarme da sala de informática. A Júlia programou, o Rafa se vestiu de ninja para testar... e a sirene disparou antes de ele sair do lugar! O que faltou? A resposta está na casa do ninja, onde o piso canta quando alguém pisa.
+
+Neste vídeo:
+• evento: algo que acontece e que o programa percebe
+• ação: o que o programa faz quando o evento acontece
+• primeiro o evento, depois a ação
+• sensor: movimento, luz e temperatura
+• os cinco passos do projeto: listar, decidir, escrever, testar e apresentar
+• regra: quando acontecer isso, faça aquilo
+• variável: a caixinha que conta os erros
+• o bloco se e a condição verdadeira
+• onde eu uso isso: jogos, celular e portão eletrônico
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
