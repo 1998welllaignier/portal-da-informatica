@@ -60,7 +60,7 @@ A **ilha** da cena 8 é o arbusto cercado pelos corredores A–B, B–C e C–A:
 - **Elefante, coelho e canteiro nascem nos cantos da própria ilha.** Assim, quem anda com a mão nela (cena 7) passa por coelho, flores e elefante, na ordem do mapa, e a vista de cima (cena 8) mostra por quê. Vista do chão = olhar para o alto do mapa: esquerda é esquerda.
 - **Cena 6:** no fundo do beco há um arbusto comum; na palavra “gato”, ele ganha orelhas, bigodes e “Z”: é o gato, dormindo. O gato dorme em todas as cenas (na risada, sorri sem acordar).
 - **Cena 7:** a mão faz cócegas no coelho, que ri. Quando dá no elefante, sai a plaquinha “4ª vez”, continuando a contagem da cena 2.
-- **Cena 8:** o labirinto pequeno tem 7 × 5 casas; o caminho da mão é calculado (mão na parede da esquerda), com um beco no meio, e chega à saída. A cor corre de parede em parede para provar que estão todas ligadas, e um arquinho de folhas liga os dois lados da entrada e da saída (dúvida 1).
+- **Cena 8:** o labirinto pequeno tem 7 × 5 casas; o caminho da mão é calculado (mão na parede da esquerda), com um beco no meio, e chega à saída. A cor corre de parede em parede para provar que estão todas ligadas; a entrada e a saída são vãos abertos (ver a dúvida 1).
 - **Cena 9:** o Caio joga a pipoca com a mão livre. A Duda **troca** mesmo: entrega as pedrinhas e fica com o saquinho vazio. O primeiro passarinho bica a pedrinha, fica tonto e desiste.
 - **Cena 10:** o pontinho de luz sai do elefante, bate no pavão, volta ao canteiro (o último cruzamento) e pega o outro corredor. O gato e a girafa ficam para a cena 12, para não adiantar a resposta.
 - **Cena 11:** a plaquinha 3 desce e fica em cima de RETROCESSO: é a mesma ideia com outro nome. Três monitores mostram o computador tentando e voltando; cada um vira labirinto, quebra-cabeça (a peça que não encaixa volta) e jogo (jogo da velha) na palavra.
@@ -70,3 +70,11 @@ A **ilha** da cena 8 é o arbusto cercado pelos corredores A–B, B–C e C–A:
 - **As três plaquinhas** ficam no alto da cena 3 à 13 e só viram na delas (7, 9 e 10).
 - **Efeitos:** pullback 2/2 (cenas 4 e 13) · match cut 0/2 (na 4, cada corredor se estica e vira linha, uma transformação contínua) · letra-janela 1 · glitch 0. **Peças 3D:** nenhuma; tudo em 2D, no mesmo traço.
 - **Personagem em cena:** 1 a 3, 6, 7, 9 a 15, e em pino no mapa na 4, 5 e 8.
+
+### Depois do júri (30/12/2026, nota 8,2)
+- **Labirinto pequeno (cenas 8, 11 e 14):** sem a barra na entrada e na saída; são vãos abertos de verdade.
+- **Cena 12:** o Caio entra no corredor encolhendo, chega ao bicho e volta crescendo, na esquerda e no meio. O gato é um arbusto comum até a palavra “gato”. As pedrinhas do meio têm o mesmo espaço das da esquerda. No mini grafo, a carinha do gato, da girafa e o arco da saída entram na hora de cada um.
+- **Etiquetas de cena que adiantavam a resposta:** cena 8 “O QUE HOUVE?”, cena 11 “PROGRAMAÇÃO” (“NA PROGRAMAÇÃO” encostaria na plaquinha 1) e cena 13 “QUASE LÁ!” até a palavra “saída”.
+- **Plaquinhas:** ao virar, ficam mais altas e um pouco menores (1 e 2); a 3 vira no gramado vazio da direita, sem tapar nenhum bicho. Descem primeiro e depois andam, para não passar em cima das vizinhas. Na cena 3, a Duda puxa o maço de dentro da mochila.
+- **Cena 0:** título mais longe da borda, linhas mais juntas e coelho mais baixo. **Cena 2:** duas varridas a menos e o balão em cima do Caio. **Cena 5:** os corredores já voltam cor de areia, e CRUZAMENTO entra quando a câmera chegou.
+- **Cena 7:** a mão do Caio termina na orelha do elefante. **Cena 11:** o monitor usa outro labirinto, com um beco comprido: o ponto bate, volta e acha a saída. **Cena 13:** o saquinho de pedrinhas segue com ele até o fim, e a Duda acena longe do coelho. **Cena 14:** o herói anda e pega moedas em “labirinto” e “aventura”.
