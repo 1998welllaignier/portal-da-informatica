@@ -137,7 +137,7 @@
     // as teclas digitadas na caixa ficam na caixa (não vão para a tarefa nem para os atalhos da página)
     // tocou na caixa (fora de um campo): o teclado passa a digitar na calculadora
     cx.addEventListener("pointerdown", e => { if (!e.target.closest("input, textarea, select")) setTimeout(() => { if (cx && !cx.contains(document.activeElement) || document.activeElement === document.body) cx && cx.focus({ preventScroll: true }); }, 0); });
-    cx.addEventListener("keydown", e => { e.stopPropagation(); if (aba === "calc" && corpo.tecla && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) corpo.tecla(e); });
+    cx.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape" && aba !== "calc") { fechar(); return; } if (aba === "calc" && corpo.tecla && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) corpo.tecla(e); });
     // arrastar pela barra de cima (mouse, caneta ou dedo)
     const cab = cx.querySelector(".cx-cab"); let ini = null;
     cab.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; ini = { x: e.clientX, y: e.clientY, l: cx.offsetLeft, t: cx.offsetTop }; cab.setPointerCapture(e.pointerId); cx.classList.add("arrastando"); e.preventDefault(); });

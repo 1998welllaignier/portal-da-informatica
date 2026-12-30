@@ -830,3 +830,17 @@ html .es-pc-lin > .seg { width: auto; max-width: 100%; flex-wrap: wrap; }   /* o
 /* 🎮 27/12/2026: escolhas em que várias ficam ligadas ao mesmo tempo (Salas abertas, jogos que já estrearam): mesma cor das outras escolhas do painel */
 html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op { border: 2px solid #cbd5e1; border-radius: 12px; padding: 6px 12px; background: #fff; color: #24304a; }
 html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op.on { background: linear-gradient(180deg, #0f766e, #115e59); border-color: #115e59; color: #fff; }
+/* ♿ 30/12/2026 · ACESSIBILIDADE: foco do teclado sempre à vista (o visual novo tinha apagado o do menu da missão) e cores que passam na medida (4,5; letra grande: 3) */
+html.vn :is(.mis-nav, .mn-trilha) a:focus-visible, html.vn .mis-nav .mn-trilha a.atual:focus-visible { outline: 3px solid #facc15 !important; outline-offset: -1px; }
+html.vn .termo-link:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; border-radius: 4px; }
+html.vn .atv > .atv-cab .atv-nivel { background: rgba(10,18,40,.38) !important; }
+html.vn .ij-bloco { background: rgba(10,18,40,.16); }
+html.vn .ij-fase[data-k="★"] { --c: #cf3f27; }
+html.vn .vc-para { color: #1d5fb8; }
+html.vn .grid-cards .card-apostila:nth-child(2) .ca-un, html.vn .grid-cards .card-apostila:nth-child(3) .ca-un { background: linear-gradient(110deg, #b45309, #c73d28); }
+html.vn .jogos5-cta { background: linear-gradient(100deg, #c73d28, #c24a06) !important; }
+/* 🔊 ouvir a leitura (js/ouvir.js) */
+.ouv { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; padding: 12px 14px; background: #fff; border: 2px solid #99f6e4; border-radius: 16px; } .ouv[hidden] { display: none; }
+.ouv small { flex: 1 1 220px; color: #24304a; font-size: .95rem; } .ouv .ouv-dev.on { background: #0f766e !important; color: #fff !important; }
+.ouv-agora { background: #fef08a !important; color: #1c1f22 !important; border-radius: 8px; box-shadow: 0 0 0 6px #fef08a; } .ouv-agora :is(strong, em, b, a, .termo-link) { color: #1c1f22 !important; }
+@media print { .ouv { display: none; } }

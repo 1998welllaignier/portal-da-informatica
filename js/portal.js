@@ -1977,6 +1977,8 @@
     // ❓ gancho (modelo em espiral): um probleminha antes do texto, para o aluno ler com um motivo
     if (pg.id === "comecar" && pg.gancho) corpo.appendChild(h(`<div class="gancho" role="note"><p class="gancho-sup">❓ Pense nisso antes de ler</p>${pg.gancho.html || ""}<p class="gancho-pe">👇 A resposta está no texto abaixo. Leia procurando por ela!</p></div>`));
     if (pg.id === "comecar") corpo.appendChild(h(`<div class="leitura">${blocos(m.comecar, true)}</div>`));
+    // 🔊 ouvir a leitura (30/12/2026): só com a chave do professor ligada e se o navegador tiver voz em português
+    if (pg.id === "comecar" && P.ouvir && P.ouvir.ligado(a.trilha)) { const cx = [...corpo.querySelectorAll(".gancho, .leitura")], b = P.ouvir.barra(cx); if (b) cx[0].before(b); }
     if (pg.id === "termos" && pg.tipo === "consulta") corpo.appendChild(albumFigurinhas(aid, mid));
     if (pg.id === "termos") corpo.appendChild(h(`<div class="glossario">${m.termos.map(t => `<details class="termo"><summary>${t.rotulo}</summary><p>${t.def}</p></details>`).join("")}</div>`));
     if (pg.id === "onde") corpo.appendChild(h(`<ul class="onde-uso">${m.ondeUso.itens.map(i => `<li>${i}</li>`).join("")}</ul>`));
@@ -2223,7 +2225,10 @@
     el.classList.add("atv-lendo");
     const tag = h(`<div class="atv-ler" role="status">📖 Leia o pedido com calma e toque em <b>OK</b></div>`); el.querySelector(".atv-cab").after(tag);
     const corpo = el.querySelector(".atv-corpo"), meio = corpo ? h(`<div class="atv-ler-meio"><div><span>📖</span><b>Primeiro, leia o pedido com calma</b><small>Leu? Então toque em OK para começar.</small><button type="button" class="btn atv-ler-ok">👌 OK, li o pedido</button></div></div>`) : null;
-    const libera = () => { if (!el.classList.contains("atv-lendo")) return; el.classList.remove("atv-lendo"); tag.remove(); if (meio) meio.remove(); pronto && pronto(); };
+    // ♿ 30/12/2026: enquanto o aviso cobre a tarefa, o teclado (Tab) também não entra nela; depois do OK pelo teclado, o foco vai para a tarefa
+    const presos = [corpo, el.querySelector(".atv-acoes")].filter(Boolean); presos.forEach(x => { x.inert = true; });
+    const libera = ev => { if (!el.classList.contains("atv-lendo")) return; el.classList.remove("atv-lendo"); presos.forEach(x => { x.inert = false; }); tag.remove(); if (meio) meio.remove(); pronto && pronto();
+      if (ev && ev.detail === 0) { const f = el.querySelector(".atv-corpo :is(input, button, select, textarea, a[href], [tabindex='0']):not([disabled])"); if (f) f.focus(); } };
     if (meio) { el.appendChild(meio); const pos = () => { meio.style.top = corpo.offsetTop + "px"; meio.style.height = corpo.offsetHeight + "px"; }; pos(); requestAnimationFrame(pos); setTimeout(pos, 400); meio.querySelector(".atv-ler-ok").onclick = libera; }
     else { const b = h(`<button type="button" class="btn atv-ler-ok">👌 OK</button>`); b.onclick = libera; tag.appendChild(b); }
   }
@@ -2233,7 +2238,8 @@
     const seg = 5 /* 23/12/2026 (professor): era 8 s */, ov = h(`<div class="atv-pausa" role="alert"><div><p class="atv-pausa-t">🤔 Parece que você está chutando…</p>
       <p>${blocos ? "Você rodou várias vezes bem rápido. Rodar sem pensar conta como chute, e o professor fica sabendo. Leia a mensagem do erro, mude um bloco de cada vez e tente de novo 😉" : "Leia de novo com calma 😉 Chutar não dá pontos: só vale ponto inteiro quem acerta de primeira."}</p>
       <p><a class="btn btn-sec" href="#/missao/${aid}/${mid}/comecar">📖 Reler a explicação da missão</a></p><p class="atv-pausa-s">Volte a responder em <b>${seg}</b>s</p></div></div>`);
-    el.appendChild(ov); let r = seg; const iv = setInterval(() => { r--; const b = ov.querySelector("b"); if (b) b.textContent = r; if (r <= 0 || !el.isConnected) { clearInterval(iv); ov.remove(); } }, 1000);
+    const presos = [...el.children].filter(x => !x.inert); presos.forEach(x => { x.inert = true; });   // ♿ na pausa, nem o mouse nem o teclado respondem
+    el.appendChild(ov); let r = seg; const iv = setInterval(() => { r--; const b = ov.querySelector("b"); if (b) b.textContent = r; if (r <= 0 || !el.isConnected) { clearInterval(iv); ov.remove(); presos.forEach(x => { x.inert = false; }); } }, 1000);
   }
   function cartaoAtividade(aid, mid, at, i, onChange) {
     const T = P.tipos[at.tipo];
