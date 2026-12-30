@@ -845,3 +845,5 @@ html.vn .jogos5-cta { background: linear-gradient(100deg, #c73d28, #c24a06) !imp
 .ouv small { flex: 1 1 220px; color: #24304a; font-size: .95rem; } .ouv .ouv-dev.on { background: #0f766e !important; color: #fff !important; }
 .ouv-agora { background: #fef08a !important; color: #1c1f22 !important; border-radius: 8px; box-shadow: 0 0 0 6px #fef08a; } .ouv-agora :is(strong, em, b, a, .termo-link) { color: #1c1f22 !important; }
 @media print { .ouv { display: none; } }
+/* 🧭 PROPOSTA 30/12/2026: painel do Servidor com menos escolhas à vista */
+html.vn .es-gav-in > .es-gav { margin: 10px 0 0; } .es-pc-grupo { margin: 22px 0 8px; padding: 6px 12px; font-size: 1.05rem; background: #e6f4f1; color: #0b5a54; border-left: 5px solid #0f766e; border-radius: 8px; } .es-pc-grupo:first-child { margin-top: 0; }

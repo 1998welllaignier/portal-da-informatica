@@ -78,7 +78,7 @@ const O = require("./olho.js"); (async () => { const b = await chromium.launch({
   conf(await ate(async () => { const m = (await doc()).partidas[m1.id]; return m && m.fim && !m.fim.sur; }), "encerrada pelo professor: sem o +1 extra (só vale jogando até o fim)");
   for (const p of [al[0], al[quem]]) await p.locator(".pr-outra").click().catch(() => {});
   /* ---------- controles ---------- */
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator('[data-pj="chefao"]').count() === 1 && await prof.locator('[data-pj="mural"]').count() === 1 && await prof.locator('[data-pc="crChefe"]').count() === 3 && await prof.locator('[data-pc="crChefeF"]').count() === 3 && await prof.locator('[data-pc="crMural"]').count() === 3 && await prof.locator('[data-pc="surpresa"]').count() === 2, "painel: chefão e mural ligam e desligam; perguntas, vida, tempo do mural e o parceiro surpresa");
   conf(await al[1].evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "📱 tudo cabe em 360 px");
   const erros = [prof, proj, ...al].flatMap(p => p.erros || []); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));

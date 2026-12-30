@@ -45,7 +45,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   conf(vis === 1 && larg, `📱 no celular (360 px), só o passo da vez aparece e nada passa da largura (${vis} visível)`);
   await espera(500); await a1.screenshot({ path: DIR + "/guia-celular.png" }); await a1.locator(".pr-tut-pula").click();
   // 🎛️ painel: 🤖 Guia do tutorial
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(500);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(500); await T.servidorTudo(prof);
   conf(/um passo por vez ⭐/.test(await prof.locator('[data-pc="tutGuia"][data-v=\'"passo"\']').innerText()) && await prof.locator('.es-pc-op.on[data-pc="tutGuia"]').count() === 1, "painel: gaveta 🎲 tem o 🤖 Guia do tutorial com ⭐ em “um passo por vez”");
   await prof.locator('[data-pc="tutGuia"][data-v=\'"juntos"\']').click();
   conf(await ate(async () => ((((await T.loja())["config/geral"] || {}).praca) || {}).tutGuia === "juntos"), "a escolha fica salva (config/geral.praca.tutGuia)");

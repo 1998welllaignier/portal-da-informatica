@@ -70,7 +70,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   conf(await ate(async () => /VOCÊ VENCEU/.test(await al[0].locator(".pr-fim").innerText())), "🏳️ um sai no meio: o que ficou vence");
   g = await grupo(); conf(g.fim.pts[T.ALUNOS[1].id] === 0 && g.fim.pts[T.ALUNOS[0].id] === 5, "quem saiu fica sem pontos");
   // painel
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator('[data-pj="ludo"]').count() === 1 && await prof.locator('[data-pc="ludoPeoes"]').count() === 3 && await prof.locator('[data-pc="ludoSai"]').count() === 2 && await prof.locator('[data-pc="ludoTempo"]').count() === 4, "painel: o Ludo liga e desliga, e tem peões (⭐ 2), saída (⭐ 1 ou 6) e tempo da partida (⭐ 8 min)");
   await prof.locator('[data-pc="ludoSai"][data-v=\'"6"\']').click(); conf(await ate(async () => (await doc()).praca.cfg.ludoSai === "6"), "painel: “só o 6” vale na hora");
   await prof.locator('[data-pj="ludo"]').click(); conf(await ate(async () => (await doc()).praca.cfg.jogos.ludo === false), "painel: desligar o Ludo tira a mesa");

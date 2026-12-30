@@ -55,7 +55,7 @@ const O = require("./olho.js"); (async () => { const b = await chromium.launch({
   conf(await ate(async () => /VOCÊ VENCEU/.test(await a0.locator(".pr-fim").innerText())), "🏳️ um sai no meio: o que ficou vence");
   g = await grupo(); conf(g.fim.pts[T.ALUNOS[1].id] === 0 && g.fim.pts[T.ALUNOS[0].id] === 5, "quem saiu fica sem pontos");
   // painel
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator('[data-pj="domino"]').count() === 1 && await prof.locator('[data-pc="domCompra"]').count() === 2 && await prof.locator('[data-pc="gAuto"]').count() === 3, "painel: o Dominó liga e desliga, e tem compra do monte e começo automático (⭐ 45 s)");
   await prof.locator('[data-pc="domCompra"][data-v=\'"sem"\']').click(); conf(await ate(async () => (await doc()).praca.cfg.domCompra === "sem"), "painel: “sem compra” vale na hora");
   await prof.locator('.es-gav[data-g="praca"]').screenshot({ path: DIR + "/grupo-painel.png" });
