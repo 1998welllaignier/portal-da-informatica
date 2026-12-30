@@ -45,3 +45,28 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 6 i
 2. A tabela geral da apostila tem quatro exemplos de evento e ação; a voz usa um (botão Entrar → conferir a senha), e os outros três ficam para o aluno ligar na Mão na massa.
 3. No editor do portal, a ação aparece como texto (“mostrar na tela”), porque não há sirene nem celular de verdade ligados. A tela da cena 8 mostra isso.
 4. Os nomes dos eventos na setinha mudam de atividade para atividade: conferir no portal antes de desenhar a lista da cena 8.
+
+## O que mudou na montagem (30/12/2026)
+- **Cores fixas:** QUANDO / evento = azul; FAÇA / ação = laranja, em placas, painel, etiquetas e cartões.
+- **Pergaminho:** fica no alto da tela, igual da cena 6 à 13. Antes da voz, cada passo mostra só o número; o nome entra na palavra (listar, decidir, escrever, testar, apresentar) e o ✓ quando o passo termina. “Testar” só ganha ✓ na 12, quando a terceira regra passa. ✓ das regras: duas na 9, a terceira na 12.
+- **Sala única:** a mesma sala (janela, painel, porta de correr com a sirene em cima, relógio, teclado, mesa do professor) serve às cenas 1, 2, 6 a 13. O painel das três regras, grande nas cenas 6 e 7, fica pequeno na parede depois.
+- **Cena 0:** o ninja pula de pedra em pedra no jardim, no chão, e não no telhado (altura). As duas lanternas acendem depois que ele passa.
+- **Cena 1:** sirene com a porta fechada; um contorno tracejado vazio mostra “ninguém”.
+- **Cena 2:** a porta azul vira porta de papel e corre para o lado, no mesmo retângulo (sem usar a peça de corte de forma: 0/2). Ele começa num tapete de palha: ali o chão não canta. Só a madeira pisada canta, sempre um instante depois do pé.
+- **Cena 3:** o pé pousa em “pisou”, e um símbolo de pausa segura a cena enquanto a voz explica o evento; o canto só sai em “cantou”. A seta ao contrário saiu, para não ensinar a ordem errada.
+- **Cena 4:** entrou o computador que dorme, acorda com o evento e devolve a ação. A senha é só bolinhas.
+- **Cena 5:** o ninja sai de trás de uma moita em “mexeu”; a onda chega à lente, e só então os olhos acendem. A lente fica tampada até “sensor”.
+- **Cenas 6 e 7:** a maquete é a sala numa moldura, com um boneco cinza (“alguém”). O relógio passa das 18h antes de a porta abrir. Na 7, cada ação acontece na maquete depois do evento, e a ficha voa para o encaixe.
+- **Cena 8:** nomes do `js/blocos.js` (gavetas Mostrar, Se, Comparar, Variáveis, Eventos; “quando acontecer … / faça”, “mostrar na tela”). Lista da setinha: código certo, código errado, a porta abre depois das 18h. No fim a porta abre duas vezes, e o bloco roda duas vezes.
+- **Cena 9:** o ninja espera atrás da porta e aparece pelo vidro. A prancheta da Júlia tem 4 linhas (tarde, noite, código certo e uma vazia: a terceira regra).
+- **Cena 11:** a caixinha vai de 0 a 1, como a voz (“soma mais um”). Aparece também “definir erros para 0”.
+- **Cena 12:** o portãozinho virou a pergunta da condição: “1 = 3? não”, “2 = 3? não”, “3 = 3? SIM!”. O ▶ Rodar volta a caixinha a 0 antes do novo teste.
+- **Cena 13:** **sem corda** (uma criança poderia imitar). O disfarce do ninja é um vaso de bambu. As três regras funcionam de novo, uma por vez. Relógio em 19:30: a regra 1 só vale depois das 18h.
+- **Cena 14:** três cartões lado a lado, cada um com QUANDO e FAÇA.
+- **Despedida:** o sapo pisca um olho, pula na passarela, e a tábua canta.
+- **Professor** na sala em todas as cenas da brincadeira. Nenhuma arma, nenhuma altura.
+- **Sirene:** a luz vai e volta 0,8 vez por segundo, sem piscar.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (5) · rastro na ficha que voa (7). Nenhuma peça 3D e nenhum emoji do sistema.
+- **Personagem em cena:** Rafa ou Júlia em todas.
+- **Cada quadro começa com o pincel zerado:** 40 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
+- **Legenda (trocas):** 18h, 3 vezes, 3 erros, “Alterar erros por 1”, “mais 1”, “igual a 3”.
