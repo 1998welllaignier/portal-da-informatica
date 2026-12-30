@@ -80,3 +80,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 49 | 6º 2º bim M7 · Caça ao erro: o cuco que ficou maluco | 4:29 |
 | 50 | 7º 2º bim M4 · A estrutura certa: o Hospital dos Brinquedos | 4:22 |
 | 51 | 6º 2º bim M8 · Desenho com a tartaruga: o resgate na ilha | 4:29 |
+| 52 | 7º 2º bim M5 · Planejar em equipe: parem as máquinas | 4:26 |
