@@ -1055,3 +1055,23 @@ Depois do vídeo, abra a Missão 6 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 58 · 58-8o-ano-2o-bim-M7-Sistemas-distribuidos.mp4
+TÍTULO: 8º ano · 2º bim. 2027 · Missão 7: Sistemas distribuídos: um herói ou milhares? | Prof. Welington Laignier
+DESCRIÇÃO:
+O Léo fez uma pergunta no buscador, e a resposta chegou em menos de um segundo. Só pode ser um super-herói! Dentro da história em quadrinhos, ele descobre que o herói não está sozinho. E o vilão Doutor Pane faz uma aposta: se eu quebrar um, todos param!
+
+Neste vídeo:
+• servidor e data center
+• sistema distribuído: vários computadores que parecem um só
+• dividir o trabalho para responder rápido
+• cópia, ou réplica: o mesmo dado em mais de um computador
+• por que ficar perto de você deixa tudo mais rápido
+• tolerância a falhas: continuar funcionando quando uma parte quebra
+• o risco de um servidor só, sem reserva e sem cópia
+• onde eu uso isso: buscador, jogos on-line e aplicativos de banco
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 2º bimestre 2027
