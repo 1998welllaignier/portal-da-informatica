@@ -57,7 +57,21 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 7 i
 - **Cena 10:** Lisboa (prédio vazio, com a etiqueta) e Tóquio, com o mapa no meio. Uma nuvem apaga o fogo.
 - **Cena 11:** o letreiro do site e o celular ficam lado a lado, com "mesmo risco".
 - **Cena 12:** o corte de forma saiu (transição comum). As três telas são desenhadas a partir do mesmo estado do jogo (`posJ`).
-- **Cena 13:** em vez de assinar, o vilão levanta a bandeira branca. Ele ainda tenta derrubar um herói, que se levanta na hora.
+- **Cena 13:** em vez de assinar, o vilão solta o controle em "desistiu", ainda tenta derrubar um herói, que se levanta na hora, e só então ergue a bandeira branca.
 - **Efeitos:** pullback 1 pela função e o recuo da cena 3 à parte (2/2) · match cut 0/2 · letra-janela 1 · glitch 2/2 · dois clarões suaves (74 s e 125 s) · holofote 1. 3D só no servidor.
 - **Personagem em cena:** Léo ou Bia em todas, menos a capa.
 
+### Depois do júri (30/12/2026, nota 8,0)
+- **Gravação em vários processos:** o contorno dos continentes agora é montado numa função que não desenha nada (`terra()`), e cada quadro começa com o pincel zerado (o tipo de ponta e de canto da linha passava de um quadro para o outro). Prova: 53 tempos pedidos sozinhos, em página nova, saíram iguais, sem nenhum pixel diferente, aos mesmos tempos pedidos depois de outros quadros.
+- **Cenas 1 e 2:** o Léo levanta da cadeira num pulinho, com o caderno e a caneta na mão. O balão da pergunta fica entre os dois, sem tocar no cabelo, no rosto nem na touca.
+- **Cena 3:** a etapa é "ATRÁS DELE". A touca não corta mais no pulo, e a mão não encosta no "=".
+- **Cena 4:** a linha do título não encosta no herói de Vancouver.
+- **Cena 6:** o braço da lupa não cruza o rosto; a Bia fica ao lado do herói de Nova York.
+- **Cena 7:** os títulos entram por dentro do quadro. Os heróis continuam com a cópia do site quando a Bia pede o vídeo, e a cópia fica no lugar quando o herói sai. O filme vai na mão de trás e só passa à frente na entrega. Sydney vem mais por baixo, longe de "Nairóbi".
+- **Cena 8:** cada herói fica cortado na moldura da sua cidade, com espaço entre eles. O cabo que o herói liga tem conector de rede, sem pinos; plugue de tomada, só o do vilão.
+- **Cena 9:** o servidor quebrado fica na tela até "futebol", com ✓ nos outros dois. No jogo: a bola vai para fora, o goleiro senta em "machuca", a maca vem depois e o reserva entra andando pela lateral.
+- **Cena 10:** o braço do herói não cobre "Tóquio", o cabo não sobra na borda, e os dados e o confete ficam longe da touca.
+- **Cena 11:** "reserva" e "cópia" ficam inteiras do começo ao fim (sem aproximar a câmera). O Léo sai andando antes de o quadro do site chegar.
+- **Cena 12:** a peça do Léo é branca, e cada jogador fica no seu pedaço do mapa (o vilão, na ponte), então nenhuma peça cobre outra. As setas dos movimentos seguem o fio, para cima. Controles amarelo, azul e roxo. As miniaturas não cobrem o placar.
+- **Cena 13:** o caderno cheio fica na mão do Léo em "Missão cumprida!".
+- **Cena 14:** três quadrinhos com "?" enquanto o título não vem; as letras não passam pela pergunta; três servidores ligados nos jogos on-line.
