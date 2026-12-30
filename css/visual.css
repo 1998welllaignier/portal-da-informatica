@@ -830,3 +830,5 @@ html .es-pc-lin > .seg { width: auto; max-width: 100%; flex-wrap: wrap; }   /* o
 /* 🎮 27/12/2026: escolhas em que várias ficam ligadas ao mesmo tempo (Salas abertas, jogos que já estrearam): mesma cor das outras escolhas do painel */
 html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op { border: 2px solid #cbd5e1; border-radius: 12px; padding: 6px 12px; background: #fff; color: #24304a; }
 html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op.on { background: linear-gradient(180deg, #0f766e, #115e59); border-color: #115e59; color: #fff; }
+/* 🧭 PROPOSTA 30/12/2026: painel do Servidor com menos escolhas à vista */
+html.vn .es-gav-in > .es-gav { margin: 10px 0 0; } .es-pc-grupo { margin: 22px 0 8px; padding: 6px 12px; font-size: 1.05rem; background: #e6f4f1; color: #0b5a54; border-left: 5px solid #0f766e; border-radius: 8px; } .es-pc-grupo:first-child { margin-top: 0; }
