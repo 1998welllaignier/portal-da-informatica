@@ -66,11 +66,21 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 8 i
 - **Cena 8:** a lenda é colorida (não em silhueta), para o rosto do mensageiro atuar. O recado inventado é “VENHA JÁ!”, para a piada do recado urgente funcionar. O cabelo sai num rodopio, sem lâmina; quem escreve usa um pincel. O sol e a lua dão duas voltas. Uma lente, e não um balão, mostra o recado embaixo do cabelo. “Contam que…” fica na tela quase o tempo todo.
 - **Cena 9:** os quadradinhos são a própria foto em pixels (328 × 208). O número de cada um é a cor de verdade: cada amarelo é rgb(255, N, 40). O do meio é 230.
 - **Cena 10:** a fila usa a conta da letra J deste mapa; só o quinto número muda (240 → 241). Os dois amarelos são rgb(255, 230, 40) e rgb(255, 231, 40). **Os números 230 e 231 só aparecem na 11**, em “o computador lê os números”: na 10, quem olha não tem como saber, que é o que a voz diz.
-- **Cena 11:** as 15 letras saem de números de verdade (8 por letra, ímpar = 1, par = 0). Conferido por script: os 120 números voltam a dar FEITA POR JÚLIA; a letra J usa a conta do mapa. A fila fica mais clara quando corre depressa, para não piscar. Quem se vira para o Conde aqui são o Rafa e a Júlia; os visitantes cercam o Conde na 12.
+- **Cena 11:** as 15 letras saem de números de verdade (8 por letra, ímpar = 1, par = 0). Conferido por script: os 120 números voltam a dar FEITA POR JÚLIA; a letra J usa a conta do mapa. (A fila mudou depois do júri: ver abaixo.) Quem se vira para o Conde aqui são o Rafa e a Júlia; os visitantes cercam o Conde na 12.
 - **Cena 12:** a cópia entra na mesma janela, “programa da Júlia”, ao lado da original; o mesmo leitor passa nas duas e sai a mesma mensagem. O chapéu dobra em “murchou”.
-- **Cena 13:** o bilhete do Conde está na moldura do bilhete da cena 6. As três linhas ficam paradas uns 3 s antes de F, I, M acenderem.
-- **Cena 14:** filme inventado (“DO ESTÚDIO ZIG”); a pista no texto é “azul” e “estante” (não é acróstico); o poema LUA é sobre uma gatinha chamada Lua, para ser “o nome de alguém”: Lambe a patinha devagar, / Um novelo quer caçar, / Adora dormir e ronronar.
+- **Cena 13:** o bilhete do Conde está na moldura do bilhete da cena 6. As três linhas ficam paradas uns 3 s antes de F, I, M acenderem (em “Fim!”).
+- **Cena 14:** filme inventado (“DO ESTÚDIO ZIG”); a pista no texto é “azul” e “estante”, no meio das linhas; o poema LUA é sobre uma gatinha chamada Lua, para ser “o nome de alguém”: Lambe a patinha devagar, / Um novelo quer caçar, / Adora dormir e ronronar.
 - **Efeitos:** pullback 2/2 (5 e 13) · match cut 1/2 (8) · letra-janela 1 · glitch 0 · holofote 2 (7 e 10). Sem peças 3D: a estátua e as obras são do mesmo traço da galeria.
 - **Personagem em cena:** Rafa ou Júlia em todas, menos a capa.
 - **Cada quadro começa com o pincel zerado:** 35 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
 - **Legenda (trocas):** 7: “ésse, ó, éle” → “S, O, L”, “Sol!” → “SOL!”; 13: “Fim!” → “FIM!”.
+
+### Depois do júri (30/12/2026, nota 8,2)
+- **Cena 11, sem piscar:** a faixa dos números tem sempre a mesma cor. Os números chegam em fila, um depois do outro, da esquerda para a direita, e cada casa troca uma vez só por letra. De “feita” até o fim de JÚLIA a faixa fica lisa e parada; no fim, mostra os 8 números da última letra. Medido quadro a quadro (30 por segundo), em blocos de 40 × 40: nenhum bloco da faixa passa de 2 trocas de brilho por segundo.
+- **O bilhete lido não volta a ser rabisco:** depois da 7, as três frases ficam no papel, com S, O e L amarelos, até o Conde trocar o bilhete (cenas 8, 11 e 12).
+- **Rabiscos:** na 6 ficam até a voz ler cada linha; na 13, o bilhete do Conde já está rabiscado enquanto ele sai, e cada rabisco vira frase com a voz.
+- **Cena 14:** a pista agora é “O caderno **azul** ficou / perto da **estante** da sala.”, com as palavras no meio da linha: não lembra a última letra do Desafio. Primeiras letras O, P; últimas U, A (nada). Enquanto as imagens não chegam, uma lupa passa pelas vagas.
+- **Final:** botão mais alto, setinha pela esquerda (`botaoM8`), dupla um pouco menor, e o vaso saiu do lado da Júlia.
+- **Cena 13:** F, I, M acendem em “Fim!”, voam a partir de 216,6 s, e só depois a câmera recua. MISSÃO CUMPRIDA! nasce ao lado do bilhete e cresce com a câmera. A guirlanda fica mais alta nesta cena, longe do título.
+- **Cena 8:** na passagem da estátua para o mensageiro, um cabelo vira o outro em 0,2 s. O rodopio começa em “raspavam”. “Pode passar!” longe do penacho; a placa RECADO URGENTE longe da coluna.
+- **Outros:** “SOL” mais alto, longe da Júlia (7) · um nariz só no vidro, e o pufe na sala desde que a galeria aparece (2) · braço da Júlia baixo e rabinho do balão longe da mão do Conde (1) · mais folga nos cartões (3 e 4) · o ícone da estátua é um bustinho.
