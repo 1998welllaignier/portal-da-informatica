@@ -43,3 +43,23 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 8 i
 3. “O megabyte é oito vezes maior” segue a apostila (1 byte = 8 bits).
 4. A apostila também cita KB e GB, sem explicar; a voz não cita.
 5. A cena 13 diz “um servidor com ping menor”. Na tela, a trilha encurta (servidor mais perto): isso costuma baixar o ping, mas não é a única causa.
+
+## O que mudou na montagem (30/12/2026)
+- **Lados fixos:** a casa fica à esquerda e a internet à direita. Download anda para a esquerda, upload para a direita, e o cachorro sai para a direita e volta.
+- **Quanto vale um carneirinho:** lã com 0 ou 1 = 1 bit (cenas 2 a 4); cachecol azul = 1 megabit (da 6 em diante). A troca acontece uma vez só, na palavra “megabit” (89 s), junto com a chave no canto (“= 1 bit” → “= 1 megabit”). Na cena 5, que não diz quanto cada um vale, não há chave.
+- **Mesma velocidade:** o salto, o passo e o intervalo entre as fileiras são os mesmos na porteira larga e na estreita, na entrada e na saída. O cachorro também corre sempre igual: só a distância muda.
+- **Cena 1:** a televisão mostra NOITE DO PIJAMA!, depois a loja do jogo e os dois cartões. A barra é honesta: em 4 segundos, anda 4 de 30; em 10, um terço.
+- **Cena 2:** no lugar do corte de forma, uma nuvem de sonho abre a partir da televisão; as camas continuam no mesmo lugar, agora no campo. O 0 e o 1 só aparecem nas palavras “zero” e “um”.
+- **Cena 3:** dois currais, porque a voz diz “de oito em oito”; no arquivo, quatro.
+- **Cena 4:** as duas palavras MEGA ganham “bit” e “byte” **sem** dizer qual é a do jogo e qual é a da internet: a voz só conta isso na 5. A prova do “oito vezes” são 8 bloquinhos contra 1.
+- **Cena 5:** antes de alargar, as faixas de fora esperam bocejando; a porteira passa de 2 para 8 lado a lado.
+- **Cena 6:** as cerquinhas só sobem em volta de cada grupo de oito quando a voz diz “dividido por oito”, e os números 1 a 4, em “quatro”: antes disso, nada entrega a resposta.
+- **Cena 7:** o plano aparece como um mostrador, com MÁXIMO e o ponteiro um pouco abaixo.
+- **Cenas 10, 12 e 13:** duas marcas na tela do jogo, “apertou” e “pulou”, mostram o atraso. O personagem do jogo é um robozinho laranja, e o fundo do buraco é de almofadas.
+- **Cenas 11 a 13:** a placa QUANTO DEMORA A IDA E A VOLTA? fica na beira da trilha. A placa INTERNET sai destas cenas, para não competir com o servidor.
+- **Cena 12:** a grade do “1 segundo = 1.000 milissegundos” tem mil pontinhos de verdade (100 × 10).
+- **Cena 13:** o cronômetro ganha um risco vermelho no tempo da cena 12. Com a porteira mais larga, o ponteiro para no mesmo risco; com o servidor perto, para bem antes. Enquanto o cachorro corre, o jogo fica em câmera lenta: “apertou” e “pulou” ficam perto, antes da beirada. Oito carneirinhos dormem no tapete.
+- **Cena 14:** os planos são comparados por barras, sem número, e o ping aparece por sinal (sem ms).
+- **Legenda:** “A sigla é M, B, P, S” vira “A sigla é Mbps” (a frase inteira, na frente da troca “a sigla é MB”, que casaria antes).
+- **Efeitos:** pullback 2/2 (5 e 13) · match cut 0/2 · letra-janela 1 · glitch 1/2 (10) · holofote 1 (5). Sem peças 3D.
+- **Personagem em cena:** Bia ou Léo nas 16 cenas, sempre de pijama de manga comprida.
