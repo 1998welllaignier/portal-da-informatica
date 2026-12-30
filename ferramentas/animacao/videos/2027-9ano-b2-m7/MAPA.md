@@ -13,7 +13,7 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 7 i
 | 2 | Imagine uma loja… fica com a chave | T3 Mergulho → T4 Lugar | Mergulho → cenário em camadas | **Plano assinatura:** a câmera atravessa a tela, que vira a vitrine, e percorre a prateleira enquanto as caixas se fecham no ritmo: clac, clac, clac; a porta da loja aberta para a rua; as três caminhas aparecem no alto | match cut tela → vitrine (1/2) · motion blur no mergulho |
 | 3 | Esse ladrão é o ransomware… programa | T5 Conceito + T6 | Placa do termo | *ransom* (resgate) + *software* (programa) batem e viram **RANSOMWARE** na sacola do ladrão; ao lado, uma folha do trabalho se embaralha linha por linha | mask reveal em RANSOMWARE |
 | 4 | Na parede, um bilhete… não devolver nada | T2 + T12 Alerta | Personagem atuando | Bilhete de letras recortadas; Rafa levanta o martelinho; Júlia abraça o porquinho; no balão “e se”, o ladrão pega a moeda e continua com a chave | aproximar no porquinho · mask reveal em RESGATE |
-| 5 | Os especialistas… Isso eu tenho! | T5 Conceito | Adesivo → personagem | O robô ganha um gêmeo idêntico: **BACKUP = CÓPIA DE SEGURANÇA**; Rafa corre até a gaveta | mask reveal em BACKUP · split text |
+| 5 | Os especialistas… Isso eu tenho! | T5 Conceito | Adesivo → personagem | O robô ganha um gêmeo idêntico: **BACKUP = CÓPIA DE SEGURANÇA**; Rafa aponta para o HD, que está na mesa, ligado ao computador | mask reveal em BACKUP · split text |
 | 6 | Era o HD externo… dispositivo de memória | T5 com objetos | Adesivo com peças | Computador e HD externo ligados pelo cabo; H = *hard*, D = *disk*; a entrada USB em close, com teclado e pen drive chegando na fala; caminha 2 acende | holofote na entrada · glow no aparelho falado |
 | 7 | Na loja, o HD é uma mala… Desligue o HD! | T2 Virada → T12 | Personagem atuando | Dois segundos de esperança: a mala abre e todos os gêmeos estão em caixas; o cabo vira uma ponte entre a prateleira e a mala, com pegadas de pantufa; placa: TERMINOU? DESLIGUE | glitch curto na mala (2/2) · holofote nas pegadas |
 | 8 | Acabou?… dormiam tranquilos | T5 Conceito | Cenário (céu da loja) | O teto da loja tem uma claraboia; a câmera sobe até uma nuvem com um prédio de computadores e as caminhas dos terceiros gêmeos: ursinho, trenzinho e o robô, que ronca de gorro; caminha 3 ✓ | pullback (1/2) · mask reveal em NUVEM |
@@ -51,19 +51,32 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 7 i
 - **Ladrão:** boneco lilás, de touca de dormir, pijama listrado e pantufas de coelho. Na sacola, só cadeados (há um cadeado estampado nela). A chave é uma só, e fica sempre com ele.
 - **As três caminhas:** antes da voz, a 2 e a 3 mostram só o número e o contorno. A 1 acende em “a loja” (2) e ganha ✗ em “fica com a chave” (2); a 2 acende em “HD” (6), ganha o nome MALA em “mala” e ✗ em “trancados” (7); a 3 acende em “nuvem” e ganha ✓ em “dormiam” (8). Somem quando o robô acorda (10), para o ✗ da loja não contradizer o robô de volta, e voltam na 11, onde as três descem para o cartão 3.
 - **Cena 0:** o ladrão inteiro passa na ponta do pé, e não só as pantufas.
-- **Cena 1:** o cartaz na parede diz que a feira é amanhã. O aviso só tem “Quer os seus arquivos de volta? PAGUE!”. O gaveteiro do HD já está no quarto.
+- **Cena 1:** o cartaz na parede diz que a feira é amanhã. O aviso só tem “Quer os seus arquivos de volta? PAGUE!”. O HD externo do Rafa já aparece na mesa, **ligado ao computador pelo cabo**.
 - **Cena 2:** o corte de forma virou mergulho: a câmera entra na tela, e a loja aparece dentro dela. As caixas fecham em “tranca”, “caixas” e “um” (o robô por último).
 - **Cena 3:** três arquivos cifrados, um por um: texto, foto (em faixas trocadas) e lista. Os sinais não formam palavra.
 - **Cena 4:** NÃO PAGUE! é um carimbo sobre o bilhete. O martelinho é de brinquedo, nunca encosta no porquinho e fica abaixado depois.
 - **Cena 5:** dois especialistas com escudo na camisa. Quando a cópia repõe o original, ela **continua** no lugar dela: recuperar não gasta o backup.
-- **Cena 6:** entrada USB de perto, com três encaixes: HD, teclado e pen drive. O mouse ficou de fora.
+- **Cena 6:** a etapa é “O HD DO RAFA”. O HD já entra ligado ao computador (com os brinquedos trancados na tela), e o cabo acende em “cabo USB”. Depois, a entrada USB de perto, com três encaixes: HD, teclado e pen drive. O mouse ficou de fora.
 - **Cena 7:** o cabo sai do balcão até a mala desde o começo, e as pegadas aparecem nele em “ladrão”. É o Rafa quem puxa o plugue em “desligue”.
 - **Cena 9:** a escada tem três degraus e ninguém sobe; a Júlia põe a mão no ombro do Rafa, em vez de puxar pela gola. O cabo de rede tem travinha, sem pinos de tomada. A porta fecha em “não passar”.
 - **Cena 10:** quem varre é um **adulto** (a mãe da cena 9), porque na vida real é o responsável quem apaga o sistema. As caixas viram quadradinhos. O primeiro gêmeo só desce em “recuperar”; o robô chega dormindo e acorda em “acordou”.
 - **Cena 11:** o Rafa segura um trevo em “sorte”. As três caminhas cabem no cartão 3 (original + mais duas); o cartão 2 mostra computador e HD externo; no 1, a cópia sai da casa e vai para a nuvem.
 - **Cena 12:** o trabalho da dupla é sobre o arco-íris (o mesmo texto da folha da cena 3).
 - **Despedida (14):** acenam o robô, o ursinho e o trenzinho, e não três robôs: a loja tem um de cada. A plaquinha vira para FECHADO, a luz baixa e eles dormem.
-- **Efeitos:** pullback 2/2 (8 e 12) · match cut 0/2 · letra-janela 1 · glitch 2/2 (1 e 7, curtos e com pouca força) · holofote 1 (7). Nenhuma peça 3D.
+- **Efeitos:** pullback 2/2 (8 e 12) · match cut 0/2 · letra-janela 1 · glitch 2/2 (1 e 7, curtos e com pouca força) · holofote 1 (7) · split text em REGRA 3-2-1 (11). Nenhuma peça 3D.
 - **Personagem em cena:** Rafa ou Júlia em todas, menos na 0 e na 3.
 - **Cada quadro começa com o pincel zerado:** 40 tempos pedidos em ordem inversa e 8 em página nova saíram idênticos.
-- **Legenda (trocas):** 11: “três, dois, um” → “3-2-1”.
+- **Legenda (trocas):** 11: “três, dois, um” → “3-2-1” · 6 e 13: “pen drive” com espaço que não quebra, para ficar sempre na mesma linha.
+
+### Depois do júri (30/12/2026, nota 8,0)
+- **O HD nunca esteve na gaveta** (contradizia “tinha deixado o HD ligado ao computador”): fica na mesa, com o cabo preso, em todas as cenas do quarto (1, 2 e 5). Na 5, o Rafa vai até ele e aponta.
+- **Barra das caminhas:** ganhou o rótulo “onde está o robô?”, igual em todas as cenas.
+- **Cena 1:** a câmera aproxima menos; o cartaz da feira aparece inteiro ou fica fora do quadro.
+- **Cena 3:** “= resgate” e “= programa” continuam embaixo de RANSOMWARE até a troca de cena. Vagas tracejadas esperam as duas palavras.
+- **Cena 4:** o Rafa fica aflito, já em cena, com o martelinho longe do porquinho; o banquinho não some.
+- **Cena 7:** a câmera não corta mais os nomes do balcão. Três pegadas grandes no cabo. Em “terminou”, o ladrão sai da mala e volta para a loja por trás do balcão. Em “desligue”, o plugue fica na mão do Rafa, na frente do corpo; na 9 e na 10, o cabo está caído no chão.
+- **Rua:** um computador sorrindo na porta de cada casinha. Na 9, o letreiro é “não passa para outros computadores”.
+- **Cena 9:** cada quadro entra na sua palavra; “um adulto” e “o professor” vão no título, e o professor aparece inteiro, com o crachá direito.
+- **Cena 10:** a vassoura passa primeiro pela mala, que fica limpa, e depois pelo balcão. O ✓ do passo 3 e as estrelas só vêm em “junto”, com a loja vazia. O escorregador termina acima do ursinho, e o trenzinho não passa pelo rosto dele. Na hora em que o robô acorda, os nomes do balcão continuam visíveis.
+- **Cena 11:** no cartão 1, um robô fica na tela da casa, e o gêmeo vai para a nuvem.
+- **Cena 12:** a janela do ladrão tem câmera própria (cortina na ida e na volta), sem cortar a faixa da feira. Os dois bolsos saem, grandes e brancos.
