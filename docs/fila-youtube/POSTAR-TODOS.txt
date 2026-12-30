@@ -994,3 +994,23 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 55 · 55-7o-ano-2o-bim-M8-Labirintos.mp4
+TÍTULO: 7º ano · 2º bim. 2027 · Missão 8: Labirintos: o jardim que dá risada! | Prof. Welington Laignier
+DESCRIÇÃO:
+Na fazenda, abriu um labirinto de plantas com arbustos em forma de bicho. O Caio garantiu que sairia dali em cinco minutos, mas encontrou o mesmo elefante três vezes, e o arbusto deu uma risadinha! Para sair, ele e a Duda vão precisar de uma estratégia.
+
+Neste vídeo:
+• estratégia: um plano para resolver um problema
+• todo labirinto é um grafo escondido: vértices e arestas
+• cruzamento: vértice de grau três ou mais
+• beco sem saída: vértice de grau um
+• mão na parede: quando funciona e quando não funciona
+• marcar o caminho por onde já passou
+• tentar e voltar: o retrocesso, ou backtracking
+• onde eu uso isso: jogos, robô aspirador e labirintos de plantas
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 2º bimestre 2027
