@@ -53,3 +53,24 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 8 i
 2. A marca d'água escondida nos pixels pode se perder quando a foto é diminuída ou mandada por aplicativos que comprimem a imagem. No vídeo, a cópia é igual ao original, então ela continua lá.
 3. O Conde Cópia e a história da foto são inventados.
 4. O Turbo da missão é um jogo da memória com termos de várias missões (phishing, hash, backup); o vídeo cobre só a Missão 8.
+
+## O que mudou na montagem (30/12/2026)
+- **O salão:** um lugar só do começo ao fim, na ordem das molduras: bilhete, estátua, foto. Parede branca, piso verde-água, claraboia, guirlanda, vasos de flores e seis visitantes. Nada de noite, lanterna, detetive ou vitrine. Os outros quadros são uma pera, um cacto, uma coruja e um bule, com olhos (nenhum lembra obra famosa).
+- **Molduras do alto:** vazias na 5 (uma por palavra: “cada”, “do seu”, “jeito”). ✓ no bilhete depois de “Sol!” (7), na estátua em “penteado!” (8) e na foto quando a última letra aparece (11). Iguais da 5 à 13.
+- **Cena 1:** a plaquinha está coberta por um paninho, como numa inauguração. O Conde puxa o pano em “Conde”, e aparece CONDE CÓPIA na foto da Júlia. Antes disso, a etiqueta “foto da Júlia” já entrou com a voz.
+- **Cena 2:** o nariz no vidro é visto pelo lado de dentro da foto. “De cabeça para baixo” é o Rafa deitado num pufe, com a cabeça para fora (nada de plantar bananeira). Ele recua até longe, sem sumir.
+- **Cenas 3 e 4:** a mensagem do exemplo é “FESTA!” (embaralhada: Z K W Q H X, letras soltas, fora de ordem). O cartão 2 fica com o nome tracejado até “esteganografia”. Na diferença, o quadro do segundo cartão fica vazio até a voz chegar nele.
+- **Cena 5:** é nela que a estátua abre os olhos, e o bilhete e a estátua dizem “psiu…”.
+- **Cena 6:** antes de a voz ler, o papel tem só rabiscos; cada linha é escrita enquanto a voz a lê.
+- **Cena 7:** a seta ao lado mostra só o caminho “de cima para baixo”. As letras acendem em “S”, “O”, “L”, e só depois voam e formam SOL.
+- **Cena 8:** a lenda é colorida (não em silhueta), para o rosto do mensageiro atuar. O recado inventado é “VENHA JÁ!”, para a piada do recado urgente funcionar. O cabelo sai num rodopio, sem lâmina; quem escreve usa um pincel. O sol e a lua dão duas voltas. Uma lente, e não um balão, mostra o recado embaixo do cabelo. “Contam que…” fica na tela quase o tempo todo.
+- **Cena 9:** os quadradinhos são a própria foto em pixels (328 × 208). O número de cada um é a cor de verdade: cada amarelo é rgb(255, N, 40). O do meio é 230.
+- **Cena 10:** a fila usa a conta da letra J deste mapa; só o quinto número muda (240 → 241). Os dois amarelos são rgb(255, 230, 40) e rgb(255, 231, 40). **Os números 230 e 231 só aparecem na 11**, em “o computador lê os números”: na 10, quem olha não tem como saber, que é o que a voz diz.
+- **Cena 11:** as 15 letras saem de números de verdade (8 por letra, ímpar = 1, par = 0). Conferido por script: os 120 números voltam a dar FEITA POR JÚLIA; a letra J usa a conta do mapa. A fila fica mais clara quando corre depressa, para não piscar. Quem se vira para o Conde aqui são o Rafa e a Júlia; os visitantes cercam o Conde na 12.
+- **Cena 12:** a cópia entra na mesma janela, “programa da Júlia”, ao lado da original; o mesmo leitor passa nas duas e sai a mesma mensagem. O chapéu dobra em “murchou”.
+- **Cena 13:** o bilhete do Conde está na moldura do bilhete da cena 6. As três linhas ficam paradas uns 3 s antes de F, I, M acenderem.
+- **Cena 14:** filme inventado (“DO ESTÚDIO ZIG”); a pista no texto é “azul” e “estante” (não é acróstico); o poema LUA é sobre uma gatinha chamada Lua, para ser “o nome de alguém”: Lambe a patinha devagar, / Um novelo quer caçar, / Adora dormir e ronronar.
+- **Efeitos:** pullback 2/2 (5 e 13) · match cut 1/2 (8) · letra-janela 1 · glitch 0 · holofote 2 (7 e 10). Sem peças 3D: a estátua e as obras são do mesmo traço da galeria.
+- **Personagem em cena:** Rafa ou Júlia em todas, menos a capa.
+- **Cada quadro começa com o pincel zerado:** 35 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
+- **Legenda (trocas):** 7: “ésse, ó, éle” → “S, O, L”, “Sol!” → “SOL!”; 13: “Fim!” → “FIM!”.
