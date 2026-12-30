@@ -51,8 +51,21 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 6 i
 - **Cena 9:** as plaquinhas caem na calçada, na frente da casa 3 (e não no poleiro), porque a voz não fala do poleiro aqui. Campos: NOME, TURMA (Sol, Lua) e NOTA. Faltas não aparecem.
 - **Cena 10:** a linha acesa é a de baixo, e a Bia deita num colchonete, no chão, logo abaixo dela; o Léo fica em pé, encostado na coluna NOTA.
 - **Cena 11:** “No poleiro” e “Na estante” são dois quadrinhos, para a câmera não correr a rua toda em meio segundo. As mãos dadas viram ruas por transformação contínua, sem match cut. **A rua Mercado–Parque já falta aqui:** os dois ficam com a mão livre, sem ninguém comentar.
-- **Cena 12:** é o mesmo mapa. O ônibus sai da Praça e para no Mercado, antes do vão; não há outro caminho até a Escola. A Bia desenha a rua com um lápis gigante, e ele segue até o fim.
+- **Cena 12:** é o mesmo mapa. O ônibus sai da Padaria e para no Mercado, antes do vão; não há outro caminho até a Escola. A Bia desenha a rua com um lápis gigante, e ele segue até o fim.
 - **Cena 13:** a tela é a mesma função da cena 1. Na quase mordida, o papel abre a boca, lembra e disfarça assobiando.
 - **Cena 15:** anoitece, cada casa diz “BOA NOITE!”, fecha a frente, e a luz das janelas se apaga, uma por vez.
 - **Efeitos:** pullback 1/2 (3) · match cut 0/2 · letra-janela 1 · glitch 2/2 (1 e 12) · holofote 1 (12). Sem peças 3D.
 - **Personagem em cena:** Bia ou Léo da 1 à 15.
+
+### Depois do júri (30/12/2026, nota 7,5)
+- **Quantidades fixas em todas as cenas:** 5 passarinhos, 4 papéis, 3 mochileiros e 6 bolinhas (na montanha da 2, contando a dupla da mordida; na 5; nas casas; nos quadrinhos da 11; no palco da 13). Na caixa das cenas 3 e 4 espia um de cada tipo.
+- **Cena 1:** “celular” e “computador” ficam em cima dos aparelhos, longe da caixa. Texto que passa por baixo do selo ou da legenda **com a câmera correndo** não se apaga mais (`PASSA`). A placa DADOS aparece inteira no plano do telão. As fichas continuam na boca da caixa até o mergulho da 2.
+- **Cenas 3 e 8:** Bia e Léo sempre na calçada, nunca no asfalto.
+- **Placas “?”:** centralizadas; a câmera (`HZ`) nunca corta a placa no alto.
+- **Cena 5:** os lugares foram embaralhados (boletins, rotas, chamada, pedidos): nenhum grupo para na frente da casa que vai ser a dele. A ordem de aparecer é a da fala. A etiqueta do canto vira ETAPA 3 em “três”.
+- **Cena 7:** Bia ao lado do Léo, à direita; a fila de papéis fica livre à esquerda, um atrás do outro.
+- **Cena 10:** a Bia deita sem afundar, e o Léo não muda de tamanho.
+- **Cena 11:** a dupla da 2ª casa fica para trás quando a câmera anda, e as bolinhas não passam na frente de ninguém. O brilho acompanha os braços. VÉRTICE aponta para dentro da bolinha, e ARESTA, para o meio da linha.
+- **Cena 12:** o ônibus agora sai da **Padaria** e anda mais alto, sem cobrir placa nem os olhos do Mercado. As placas PRAÇA e LAGO subiram, e a Bia passa por baixo delas.
+- **Cena 13:** telão menor, título com folga, monstrinhos em duas fileiras com crachás e números. A quase mordida: o papel 2 pula, abre a boca ao lado da orelha, sem encostar, e disfarça.
+- **Cena 14:** o título entra 0,6 s antes, e os quatro monstrinhos aparecem embaixo dele.
