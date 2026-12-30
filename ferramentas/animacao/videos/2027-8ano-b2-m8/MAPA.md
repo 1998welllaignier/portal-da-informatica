@@ -58,8 +58,24 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 8 i
 - **Cenas 10, 12 e 13:** duas marcas na tela do jogo, “apertou” e “pulou”, mostram o atraso. O personagem do jogo é um robozinho laranja, e o fundo do buraco é de almofadas.
 - **Cenas 11 a 13:** a placa QUANTO DEMORA A IDA E A VOLTA? fica na beira da trilha. A placa INTERNET sai destas cenas, para não competir com o servidor.
 - **Cena 12:** a grade do “1 segundo = 1.000 milissegundos” tem mil pontinhos de verdade (100 × 10).
-- **Cena 13:** o cronômetro ganha um risco vermelho no tempo da cena 12. Com a porteira mais larga, o ponteiro para no mesmo risco; com o servidor perto, para bem antes. Enquanto o cachorro corre, o jogo fica em câmera lenta: “apertou” e “pulou” ficam perto, antes da beirada. Oito carneirinhos dormem no tapete.
-- **Cena 14:** os planos são comparados por barras, sem número, e o ping aparece por sinal (sem ms).
+- **Cena 13:** o cronômetro ganha um risco vermelho no tempo da cena 12. Com a porteira mais larga, o ponteiro para no mesmo risco; com o servidor perto, para bem antes. Oito carneirinhos dormem no tapete.
+- **Cena 14:** os planos são comparados por barras, sem número, e o ping aparece no canto do jogo.
 - **Legenda:** “A sigla é M, B, P, S” vira “A sigla é Mbps” (a frase inteira, na frente da troca “a sigla é MB”, que casaria antes).
 - **Efeitos:** pullback 2/2 (5 e 13) · match cut 0/2 · letra-janela 1 · glitch 1/2 (10) · holofote 1 (5). Sem peças 3D.
 - **Personagem em cena:** Bia ou Léo nas 16 cenas, sempre de pijama de manga comprida.
+
+### Depois do júri (30/12/2026, nota 8,0)
+- **Cena 13, "pulou na hora":** a TV sai de cena no "cachorro": primeiro ele faz a ida e a volta no caminho curto (pacotes IDA e VOLTA); só depois a TV volta, e "apertou" e "pulou" ficam a 0,24 s um do outro (208,06 → 208,30). Nas cenas do atraso, são 1,7 s (10 e 12) e 0,85 s (a 2ª tentativa da 10). Não há mais câmera lenta.
+- **O atraso (10 e 12):** o robozinho chega andando até a beirada, e o pulo sai tarde, já no vazio: a mesma curva sobe um pouco e termina no buraco. Ninguém fica parado no ar.
+- **Cena 14:** o ping do canto do jogo mostra um número, "PING 20 ms". É a **única exceção** à regra de não mostrar valor (a voz diz "o número do ping"), e 20 não está no Turbo (35, 140 e 210). As barrinhas saíram.
+- **Duas portas na casa:** quem chega entra pela porta grande, em fila de dois; quem sai usa a portinha do puxadinho, mais abaixo. O puxadinho está em todas as cenas em que a casa aparece.
+- **Cena 12:** "1 segundo = 1.000 milissegundos" se recolhe numa faixa e fica até o ping alto. A etiqueta "pulou" ficou mais alta que "apertou".
+- **Etiquetas do canto que entregavam a resposta:** cena 2 = QUE SONO…; cena 12 = QUANTO DEMORA?; cena 13 = E AGORA?
+- **Câmera e bordas:** nenhum pedaço de mão ou cama solto na borda (5, 10 e 13); a cerca da cena 6 termina antes do selo; na 9, a placa INTERNET se apaga antes de a câmera chegar perto; os cartões da 14 desceram 20 px; a placa da trilha se apaga antes do zoom.
+- **Cena 6:** o carneirinho grande entra pelo lado de cá da cerca.
+- **Cena 4:** "1 milhão ×" na frente do carneirinho e "cerca de 1 milhão ×" na frente do curral.
+- **Cena 11:** começa perto da dupla e abre em "a ida"; o cachorro chega na palavra.
+- **Cena 13:** a porteira alarga de 3 para quase 10 em "larga"; MISSÃO CUMPRIDA! aparece dentro da televisão; os oito carneirinhos só entram com a câmera aberta.
+- **Final:** o último carneirinho pula mais baixo, e a plaquinha BOA NOITE! não passa pela faixa do professor nem atrás do mourão.
+- **Cada quadro começa com o pincel zerado:** 26 tempos em processo novo e depois de outros quadros, nenhum pixel diferente.
+- **Legenda:** as trocas agora são "M, B, P, S" → "Mbps" e "M, B. Já" → "MB. Já", para cada sigla acender na sua letra.
