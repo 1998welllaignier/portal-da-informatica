@@ -8,7 +8,8 @@ window.VIDEO = {
   serie: "Informática · 9º ano",
   grao: .04,
   final: 4.4,
-  trocas: { 10: [["Gato, exclamação, Azul, sete, Pula", "Gato!Azul7Pula"]] } };
+  /* o \u200b (invisível) depois de "Raios!" junta as duas palavras numa linha só */
+  trocas: { 3: [["Raios! Fumaça!", "Raios!\u200b Fumaça!"]], 10: [["Gato, exclamação, Azul, sete, Pula", "Gato!Azul7Pula"]] } };
 </script>
 <script src="../../nucleo.js"></script>
 <script src="../../personagem.js"></script>

@@ -63,5 +63,20 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 5 i
 - **Medidor:** faixa fixa no alto, igual nas cenas 1, 10, 11, 12 e 13. Antes da hora, cada cadeadinho aberto mostra só “?”.
 - **Efeitos:** pullback 2/2 (3 e 7) · match cut 1/2 (11) · letra-janela 1 · glitch 2/2 (1 e 8) · holofote 1 (5). Sem 3D.
 - **Personagem em cena:** Rafa ou Júlia em todas, menos a 0 e a 9.
-- **Legenda:** a troca funciona no `nucleo.js`: aparece “Gato!Azul7Pula.” (o ponto final é da frase). Na voz são 3 s, então a legenda mostra a senha inteira de uma vez, enquanto o desenho monta parte por parte.
+- **Legenda:** a troca funciona no `nucleo.js`. Aparece “Gato!Azul7Pula” inteira de uma vez (3 s na voz), enquanto o desenho monta parte por parte. O ponto final é tirado no fim do `cenas.js`, sem mexer na biblioteca.
 - **Cada quadro começa com o pincel zerado:** 30 tempos em página nova saíram idênticos aos da sequência.
+
+### Depois do júri (30/12/2026, nota 8,2)
+- **Quantidade de bolinhas:** a senha velha do Rafa tem 8 em todas as cenas (4, 6, 8, caderno da 2, papel da 5). Toda senha nova ou forte tem 14 (11 e 14). O código do celular continua com 6.
+- **Cena 3:** a legenda junta “Raios! Fumaça!” numa linha só (um caractere invisível depois de “Raios!”, na troca do `index.html`).
+- **Cena 4:** a mordida puxa a manga esticada, desenhada inteira do ombro até a boca, por baixo dos olhos do monstrinho. A etiqueta fica livre.
+- **Cena 5:** a câmera começa aberta, com o armário inteiro. A traça voa para a parede vazia, à direita.
+- **Cena 6:** o Rafa passa na frente do teclado, e o controle some da porta quando ele chega.
+- **Cena 7:** “originais no site” fica até a troca de lugar, ao lado de “Z5R1W8 → senha ?”. O ladrão ficou mais à esquerda, e os quatro monstrinhos já pousaram quando o quadro entra.
+- **Ladrão:** touca justa de listras cinza e lilás, sem pompom, com um remendo.
+- **Cena 9:** FRACA e FORTE ficam inteiros lado a lado desde que o FORTE entra.
+- **Cena 11:** num quadrinho no canto, a senha nova (14 bolinhas) entra na máquina e nasce o monstrinho menta.
+- **Medidor:** ganhou a aba “proteção da conta”, igual nas cenas 1, 10, 11, 12 e 13. Os títulos das cenas 11, 12 e 13 desceram.
+- **Cena 12:** o Rafa fica mais baixo, longe de “casa do Rafa”; “barrado!” subiu.
+- **Cena 13:** rabichos dos balões param ao lado da cabeça (também na 2 e na 7); a prancheta TESTE fica longe do cabelo; a escola desceu, e “MISSÃO CUMPRIDA!” ficou livre do telhado e do medidor; os monstrinhos cabem com as bandeirinhas.
+- **Cena 14:** “senha nova ✓” fica até “código”. O celular do SMS começa no centro e vai para o lado quando a sigla entra.
