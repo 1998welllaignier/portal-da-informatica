@@ -39,3 +39,20 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 6 i
 1. O Turbo pede os campos do boletim. A voz só diz “nome, turma, nota…”, com reticências: as faltas ficam para o aluno achar no texto. (A falta da impressora, na cena 1, é piada.)
 2. A Mão na massa pergunta a estrutura de cada parte do aplicativo, que é o exemplo central da apostila e, por isso, do vídeo. O aluno chega sabendo; o Desafio e o Básico têm casos novos.
 3. A voz diz “escola”, sem o nome dela.
+
+## O que mudou na montagem (30/12/2026)
+- **A rua é um lugar só, do começo ao fim.** As quatro casas são de boneca: a frente abre em duas folhas e mostra o que há dentro. Por isso o poleiro, o túnel, a estante e o mapa ficam cada um na sua casa, na mesma ordem e com a mesma cara, e a câmera só desliza de uma para a outra (6 a 11). A placa “?” só vira nome na palavra da voz (`T_NOME`).
+- **O plano:** o rolo grande aparece só na 4; depois vira uma tira de cinco etapas (5, 11, 12 e 13). O nome de cada etapa só entra quando a voz diz; antes, há um risco cinza. O número vira ✓, sem cobrir texto.
+- **Os monstrinhos:** passarinho amarelo com crachá; papel com o número da vez; mochileiro verde-água de um olho só, com orelhas (é dele a orelha mordida); bolinha roxo-rosada de antenas. São diferentes dos do 6º M5 (que têm asas e dois olhos num corpo quadrado).
+- **Cena 2:** cada dado aparece primeiro como ficha (“Ana”, “pedido 2”, “nota 7”, “rua 5”) e vira monstrinho em “cada dado é um monstrinho”. Bia e Léo espiam pela boca da caixa.
+- **Cena 6:** os cinco pousam em ordem, de 1 a 5, e ninguém sai mais; uma chave liga todos à placa CHAMADA.
+- **Cena 7:** o número é dado na ENTRADA. Entram 1, 2, 3, 4 e sai o 1: “1º que entra = 1º que sai”. **A fila continua andando:** o 2 sai na cena 8 (em “é fila”) e o 3 sai na 12 (“na vez certa”).
+- **Cena 8:** no lugar das duas portas, as próprias casas 1 e 2, abertas, lado a lado; SIM desce para a FILA, e “NÃO, só guardar em ordem”, para a LISTA.
+- **Cena 9:** as plaquinhas caem na calçada, na frente da casa 3 (e não no poleiro), porque a voz não fala do poleiro aqui. Campos: NOME, TURMA (Sol, Lua) e NOTA. Faltas não aparecem.
+- **Cena 10:** a linha acesa é a de baixo, e a Bia deita num colchonete, no chão, logo abaixo dela; o Léo fica em pé, encostado na coluna NOTA.
+- **Cena 11:** “No poleiro” e “Na estante” são dois quadrinhos, para a câmera não correr a rua toda em meio segundo. As mãos dadas viram ruas por transformação contínua, sem match cut. **A rua Mercado–Parque já falta aqui:** os dois ficam com a mão livre, sem ninguém comentar.
+- **Cena 12:** é o mesmo mapa. O ônibus sai da Praça e para no Mercado, antes do vão; não há outro caminho até a Escola. A Bia desenha a rua com um lápis gigante, e ele segue até o fim.
+- **Cena 13:** a tela é a mesma função da cena 1. Na quase mordida, o papel abre a boca, lembra e disfarça assobiando.
+- **Cena 15:** anoitece, cada casa diz “BOA NOITE!”, fecha a frente, e a luz das janelas se apaga, uma por vez.
+- **Efeitos:** pullback 1/2 (3) · match cut 0/2 · letra-janela 1 · glitch 2/2 (1 e 12) · holofote 1 (12). Sem peças 3D.
+- **Personagem em cena:** Bia ou Léo da 1 à 15.
