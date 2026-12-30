@@ -85,3 +85,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 54 | 8º 2º bim M4 · Nuvem: seus arquivos em outro computador | 4:22 |
 | 55 | 7º 2º bim M8 · Labirintos: o jardim que dá risada | 4:17 |
 | 56 | 8º 2º bim M5 · Paralelismo e concorrência: tudo ao mesmo tempo | 4:26 |
+| 57 | 8º 2º bim M6 · Projeto: escolher a estrutura certa | 4:16 |

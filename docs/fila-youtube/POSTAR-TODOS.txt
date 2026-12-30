@@ -1034,3 +1034,24 @@ Depois do vídeo, abra a Missão 5 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 57 · 57-8o-ano-2o-bim-M6-Escolher-a-estrutura-certa.mp4
+TÍTULO: 8º ano · 2º bim. 2027 · Missão 6: Projeto: escolher a estrutura certa! | Prof. Welington Laignier
+DESCRIÇÃO:
+A Bia estava com pressa e jogou todos os dados do aplicativo numa caixa só. Resultado: o ônibus tirou nota oito, e a impressora levou falta! Dentro da caixa, cada dado é um monstrinho, e cada grupo precisa da casa certa.
+
+Neste vídeo:
+• dados e estrutura de dados
+• as cinco etapas do projeto: entender, listar, escolher, testar e apresentar
+• lista: itens em ordem, um depois do outro
+• fila: o primeiro que entra é o primeiro que sai
+• lista ou fila? A pergunta que resolve
+• tabela: registro (linha) e campo (coluna)
+• grafo: vértices ligados por arestas
+• por que testar com um exemplo
+• onde eu uso isso: mapas, planilha de notas, playlist e posto de saúde
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 2º bimestre 2027
