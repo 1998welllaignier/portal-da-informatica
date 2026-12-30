@@ -46,3 +46,26 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 4 i
 2. No HTTPS de verdade, as chaves pública e privada servem para começar a conversa e combinar uma chave rápida, que cifra o resto. A apostila simplifica (a mensagem vai direto no cadeado do site), e a voz diz “essa é a **ideia** do HTTPS”.
 3. A Loja do Gato, a Loja do Rato e a história do link antigo são inventadas. A voz não diz endereço nenhum.
 4. A pergunta 1 do Desafio usa um site com cadeado e nome estranho. O vídeo ensina o conceito com outro exemplo (o rato), sem citar o da atividade.
+
+## O que mudou na montagem (30/12/2026)
+- **Vagas do mapa:** seguem a tabela e a fala. 1 ✗ em “oi, Rafa!” (cena 4) · 2 ✗ em “também!” (5) · 3 ✓ em “volta ao normal” (9) · 4 ✓ em “chegou!” (13). Antes da tentativa, cada vaga mostra só o número; o desenho entra quando a voz o diz. O mapa some nas cenas 10, 11 e 12, que não são da travessia.
+- **Cores e desenhos, além da cor:** o cadeado azul tem uma patinha, o vermelho tem um R, a chave dourada tem orelhinhas de gato. Na definição de criptografia (4), antes de existir chave pública ou privada, a chave é **prateada**. O cadeadão do rato é **cinza**: é dele, e está fechado de verdade.
+- **Texto embaralhado:** letras soltas, tortas e fora de ordem (Z X M W V Q K H; para a senha e a conversa, B P V T K R G N). Não formam palavra nem são letras andadas um número fixo de casas.
+- **Visor “dentro do baú”** (7, 12 e 13): mostra a mensagem embaralhar no “clac”, sem abrir o baú.
+- **Cena 1:** a página some enquanto a câmera está no endereço, para sobrar só `http` e o espaço vazio. A senha nunca começa a ser digitada: o campo fica vazio. A mão do Rafa só chega ao teclado.
+- **Cena 2:** sem personagem a mais no mar: três piratas (um perto e dois longe). O pirata pesca o envelope, olha e devolve: a mensagem segue viagem.
+- **Cena 3:** a vela do barco é a tela. H e T = HyperText, T = Transfer, P = Protocol; a tradução entra embaixo, na ordem da voz. Protocolo = “1. pede, 2. responde”.
+- **Cena 5:** o gato puxa o cadeado e desiste (sem morder). Na segunda tentativa, a chave vermelha vai amarrada ao baú.
+- **Cena 6:** quem ganha cadeado em cena: Rafa, Júlia e o pirata (é o mesmo que ele usa na 8). Os outros descem no mar.
+- **Cena 7:** no lugar de mãos soltas, cinco pessoas inteiras fecham cinco cadeados, cada uma numa palavra. Em “só o dono”, a chave dourada brilha na coleira; o nome dela só vem na 9. Ninguém cai: o Rafa só puxa, sentado.
+- **Cena 9:** a chave fica no cadeado aberto; volta para a coleira em “nunca sai”, e um cordão dourado cerca a ilha.
+- **Cena 10:** o corte de forma saiu (0/2): o S cai no espaço vazio em “HTTPS”, e o cadeado só aparece na barra em “cadeado”. No segundo navegador, um ícone genérico de duas barrinhas. O aviso “NÃO DIGITE A SENHA!” cobre o campo.
+- **Cena 11:** uma folha de palmeira tapa o fim da placa até a voz dizer “Rato!”. As etiquetas de cena não entregam a resposta (“OUTRA ILHA”, “O RAFA TESTA”).
+- **Cena 12:** primeiro a conversa chega (só a Júlia e o Rafa leem “JOGAMOS?”); depois entra o navio da empresa com outro baú, e o comandante não consegue abrir. O baú para o Rafa usa o cadeado **do Rafa** (vermelho).
+- **Cena 13:** o pirata fica parado, com a mão no queixo, enquanto cinco barcos passam no horizonte.
+- **Cena 14:** os cartões crescem e encolhem no lugar, sem passar pela dupla.
+- **Despedida:** o pirata ganha um cadeado **fechado**, tenta abrir, desiste e vai embora acenando, rumo ao pôr do sol.
+- **Efeitos:** pullback 2/2 (2 e 13) · match cut 0/2 · letra-janela 1 · glitch 1/2 (11) · holofote 1 (1) · mergulho na barra do endereço (2). 3D: só o controle (peça que já existia).
+- **Personagem em cena:** Rafa ou Júlia em todas, menos a capa.
+- **Cada quadro começa com o pincel zerado:** 26 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
+- **Legenda (trocas):** nenhuma.
