@@ -1180,3 +1180,23 @@ Depois do vídeo, abra a Missão 7 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 64 · 64-9o-ano-2o-bim-M8-Esteganografia.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 8: Esteganografia: o segredo está na sua frente | Prof. Welington Laignier
+DESCRIÇÃO:
+Dia de festa na galeria de arte! A foto mais bonita é um ipê amarelo, da Júlia, mas quem posa na frente dela é o Conde Cópia: fui eu que fiz! A Júlia só sorriu, porque a foto dela guarda um segredo que ninguém nem percebe que existe.
+
+Neste vídeo:
+• criptografia esconde o que a mensagem diz
+• esteganografia esconde que a mensagem existe
+• acróstico: as primeiras letras das linhas formam uma palavra
+• a lenda do mensageiro da Grécia antiga
+• pixel: cada pontinho da foto é guardado em números
+• como guardar letras dentro de uma foto
+• marca d'água invisível: mostra quem é o dono
+• onde eu uso isso: fotos, filmes, jogos de enigma e poemas
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
