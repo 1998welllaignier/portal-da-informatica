@@ -40,3 +40,24 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 7 i
 2. A apostila cita Google e Bing como buscadores; a voz diz só “buscador”.
 3. “Uma pane, e o site saiu do ar” prepara a 2ª pergunta do Desafio; é a mesma ideia do Para começar.
 4. No Turbo, a dica diz que todas as palavras do caça-palavras estão no “O que significa?”. “Rede” só aparece ali dentro da explicação de sistema distribuído (“ligados em rede”), sem significado próprio. Funciona, mas o termo não é explicado na missão.
+
+## O que mudou na montagem (30/12/2026)
+- **O herói e a liga:** traje azul-turquesa, capa e touca roxas, balão com ✓ no peito (a resposta) e três luzinhas na touca, as mesmas do servidor. Quando a máquina dele para, as luzinhas apagam. O Doutor Pane tem cabelo arrepiado de choque, óculos na testa, jaleco com uma tomada tristonha, capa laranja torta com remendo e o cabo desligado na mão.
+- **Oito lugares fixos no mapa:** São Paulo, Nova York, Lisboa, Nairóbi, Mumbai, Tóquio, Sydney e Vancouver. Vêm de uma lista só (`LUG`), e cada um tem o seu cenário (`cidade(i)`). São lugares da história; o vídeo não diz que alguma empresa tem data center ali. O contorno dos continentes está em `mapa-mundi.js` (Natural Earth, domínio público).
+- **A regra do jogo:** `aceso(i, t)` é a única fonte do escudo. DIVIDIR acende em "dividir" (6), FICAR PERTO em "ficar" (7) e NÃO PARAR em "continuar funcionando" (9). A energia do vilão tem três barras (não quatro): cai em "continuou" (8), em "Perdeu, doutor" (10) e em "perdeu a partida" (13).
+- **Cena 1:** em vez de cair, a cadeira de rodinhas desliza para trás (nada para imitar). A pergunta digitada, "Por que o céu é azul?", é a mesma das cenas 6 e 14. A resposta aparece só como desenho e linhas.
+- **Cena 2:** o corte de forma virou mergulho: a câmera entra no monitor, e o quadro do gibi abre dentro dele. O herói surge da própria sombra em "capa".
+- **Cena 3:** o vizinho abre espaço na página a cada "outro"; em "Milhares", a câmera recua até mais de mil quadros. A frase "cada herói é um servidor" ganhou um quadro próprio (herói = servidor em 3D).
+- **Cena 4:** "por dentro" é a capa do herói aberta, com a liga em fileiras.
+- **Cena 5:** a palavra pane é explicada com um ventilador que para. A ideia do vilão ("quebro um, e todos param") fica num balão de pensamento.
+- **Cena 6:** o segundo quadro abre já no mesmo ponto da busca (o avanço é um número só), para provar "ao mesmo tempo". Cada um traz meia folha, e as metades se encaixam.
+- **Cena 7:** oito heróis com o mesmo site. Linhas mostram a distância de cada um até a Bia. São Paulo e Sydney saem juntos, na mesma velocidade: um chega, o outro ainda está no caminho.
+- **Cena 8:** o vídeo toca o que já tinha chegado, para em 0:11 e volta de 0:11 quando o herói de Nova York liga o cabo. O relógio do vídeo é o mesmo nas cenas 7, 8 e 9. O raio acerta a máquina, não o herói.
+- **Cena 9:** antes do futebol, três servidores ligados na mesma tela: um quebra, e o vídeo segue.
+- **Cena 10:** Lisboa (prédio vazio, com a etiqueta) e Tóquio, com o mapa no meio. Uma nuvem apaga o fogo.
+- **Cena 11:** o letreiro do site e o celular ficam lado a lado, com "mesmo risco".
+- **Cena 12:** o corte de forma saiu (transição comum). As três telas são desenhadas a partir do mesmo estado do jogo (`posJ`).
+- **Cena 13:** em vez de assinar, o vilão levanta a bandeira branca. Ele ainda tenta derrubar um herói, que se levanta na hora.
+- **Efeitos:** pullback 1 pela função e o recuo da cena 3 à parte (2/2) · match cut 0/2 · letra-janela 1 · glitch 2/2 · dois clarões suaves (74 s e 125 s) · holofote 1. 3D só no servidor.
+- **Personagem em cena:** Léo ou Bia em todas, menos a capa.
+
