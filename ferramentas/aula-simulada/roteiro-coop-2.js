@@ -68,7 +68,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   await voltar();
 
   // 🎛️ painel: 10 mesas e o nível de cada cooperativo (⭐ normal)
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator("[data-pj]").count() === await prof.evaluate(() => PORTAL.praca.MESAS.length + PORTAL.praca.GRUPOS.length) && await prof.locator("[data-pj]").count() >= 14, "painel: todas as mesas (10 de dupla + mesa grande + coreto) aparecem em 🎲 Mesas abertas (ligar e desligar cada uma)");
   conf(["coopCifra", "coopQuiz", "coopRev", "coopPix"].every(k => true) && await prof.locator('[data-pc="coopRev"]').count() === 3 && /⭐/.test(await prof.locator('[data-pc="coopRev"].on').innerText()), "painel: cada cooperativo tem o seu nível, com o normal ⭐ escolhido");
   await prof.locator('.es-gav[data-g="praca"]').screenshot({ path: DIR + "/coop-painel.png" });

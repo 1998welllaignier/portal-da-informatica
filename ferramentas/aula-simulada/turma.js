@@ -68,4 +68,6 @@ async function aluno(browser, i, vp) {
 async function comAvisos(pg) { await pg.evaluate(() => { localStorage.setItem("portal:avisosTeste", "1"); localStorage.removeItem("portal:avisosLidos"); }); }
 // 👆 26/12/2026: botões que só valem segurando até encher (js/efeitos.js)
 async function segurar(loc, ms) { await loc.scrollIntoViewIfNeeded(); await loc.click({ delay: ms || 1500 }); }
-module.exports = { segurar, comAvisos, desvio, fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };
+// 🧭 30/12/2026: no painel do Servidor, as salas e o ajuste fino ficam em duas gavetas de dentro: abre clicando, como o professor
+async function servidorTudo(pg) { for (const g of ["pc-salas", "pc-mais"]) { const d = pg.locator(`.es-gav[data-g="${g}"]`); if (!await d.evaluate(x => x.open)) await d.locator("> summary").click(); await pg.waitForTimeout(200); } }
+module.exports = { servidorTudo, segurar, comAvisos, desvio, fecharJanelas, BASE, ALUNOS, semear, semente, loja, pagina, professor, aluno, hoje };

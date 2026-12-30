@@ -56,7 +56,7 @@ const O = require("./olho.js"); (async () => { const b = await chromium.launch({
   conf(await ate(async () => (await Promise.all(al.map(p => p.locator(".pr-fim").count()))).every(n => n === 1)), "os 4 veem o fim");
   await al[0].screenshot({ path: DIR + "/stop-fim.png" });
   conf(await al[1].evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "📱 o Stop cabe em 360 px");
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator('[data-pj="stop"]').count() === 1 && await prof.locator('[data-pc="crStopR"]').count() === 3 && await prof.locator('[data-pc="crStopT"]').count() === 3 && await prof.locator('[data-pc="crStopC"]').count() === 3, "painel: o Stop liga e desliga; rodadas, tempo de escrever e de conferir");
   const erros = [prof, proj, ...al].flatMap(p => p.erros || []); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));
   console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); await b.close(); process.exit(falhas ? 1 : 0); })().catch(e => { console.log("❌ quebrou", e.message.slice(0, 600)); process.exit(1); });

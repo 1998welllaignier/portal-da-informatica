@@ -70,7 +70,7 @@ const O = require("./olho.js"); (async () => { const b = await chromium.launch({
   await al[0].screenshot({ path: DIR + "/coreto-forca-fim.png" });
   conf(await al[1].evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "📱 o coreto cabe em 360 px");
   /* ---------- painel ---------- */
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator('[data-pj="quizt"]').count() === 1 && await prof.locator('[data-pj="forca"]').count() === 1 && await prof.locator('[data-pc="crConta"]').count() === 3 && await prof.locator('[data-pc="crQuiz"]').count() === 3 && await prof.locator('[data-pc="crTempo"]').count() === 3 && await prof.locator('[data-pc="crForca"]').count() === 3 && await prof.locator('[data-pc="crVoto"]').count() === 3, "painel: os 2 jogos ligam e desligam; contagem, perguntas, tempo, palavras e votação");
   { const l = await O.legivel(prof, ".es-pc-varias"); conf(!l.length, "👁️ painel: as salas abertas dão para ler, todas " + l.join(" · ")); }
   await prof.locator('[data-pj="quizt"]').click(); conf(await ate(async () => (await doc()).praca.cfg.jogos.quizt === false), "painel: desligar o quiz vale na hora");

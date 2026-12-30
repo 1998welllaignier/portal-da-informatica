@@ -49,7 +49,7 @@ const ate = async (f, ms = 9000) => { const t = Date.now(); while (Date.now() - 
   const camp = pag(g.fim.ven[0]); conf(/VOCÊ VENCEU/.test(await camp.locator(".pr-fim").innerText()) && /chegou até/.test(await B.locator(".pr-fim").innerText()), "o campeão vê “VOCÊ VENCEU”; os outros, até onde chegaram");
   await camp.screenshot({ path: DIR + "/torneio-fim.png" }); await espera(800); await proj.screenshot({ path: DIR + "/torneio-projetor-fim.png" });
   conf(await al[1].evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "📱 o torneio cabe em 360 px");
-  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400);
+  await prof.locator('.es-gav[data-g="praca"] > summary').click(); await espera(400); await T.servidorTudo(prof);
   conf(await prof.locator('[data-pj="torneio"]').count() === 1 && await prof.locator('[data-pc="crTorM"]').count() === 2 && await prof.locator('[data-pc="crTorT"]').count() === 3, "painel: o Torneio liga e desliga; melhor de 3 ou 1 jogada; tempo para escolher");
   const erros = [prof, proj, ...al].flatMap(p => p.erros || []); conf(!erros.length, "sem erros de JavaScript " + JSON.stringify(erros).slice(0, 300));
   console.log(falhas ? "❌ " + falhas + " falha(s)" : "✅ Tudo certo"); await b.close(); process.exit(falhas ? 1 : 0); })().catch(e => { console.log("❌ quebrou", e.message.slice(0, 600)); process.exit(1); });
