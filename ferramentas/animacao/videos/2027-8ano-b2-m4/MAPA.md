@@ -56,3 +56,18 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 4 i
 - **Cena 13:** as duas fichas da cena 1 voltam cheias e com ✓.
 - **Efeitos:** pullback 2/2 (4 e 13) · match cut 0/2 (o cursor que vira broto e o broto que volta a cursor são transformação contínua) · letra-janela 1 · glitch 1/2 · holofote 1.
 - **Personagem em cena:** Léo ou Bia nas 16 cenas.
+
+### Depois do júri (30/12/2026, nota 8,3)
+- **Cena 2:** entra com transição (antes era corte seco), e a mochila continua no chão. O nó da corda do Léo fica sempre no caule que aparece, nunca na nuvem.
+- **Cena 3:** a câmera chega à placa 0,5 s mais tarde. A etiqueta AVISO passou a fazer parte da parede: está em todas as cenas em que a placa aparece ali. No “boa tarde”, o gigante acena com o braço do lado das gavetas.
+- **Cena 4:** OUTRA CIDADE com folga na placa verde; a tarja “cópia” subiu e a mão do Léo não a tampa.
+- **Cena 5:** o caule chega pela esquerda, rente ao chão, e faz uma curva até o prédio: os arquivos não descem mais do céu.
+- **Cena 7:** a Bia fica preocupada em “sem ela”.
+- **Cena 8:** a tampa da lancheira fica atrás do celular; a Bia puxa o celular para fora, e o sanduíche fica. A etiqueta “servidor” entra com a saída do vaga-lume e fica até ele chegar ao celular. No quadro dos três aparelhos, só o tablet troca de título, em “igual”.
+- **Cena 9:** BACKUP centralizado na porta do cofre, acima da maçaneta.
+- **Cena 10:** o gigante recebe o impostor desconfiado. O holofote mostra primeiro o impostor com o bilhete e depois o celular do Léo. No “Nunca passe esse código”, a placa dos cadeados aparece inteira, com o 1º fechado, e o ✗ fica na ponta de fora do balão.
+- **Cena 11:** a câmera deixa ver “Grupo do bairro” no erro; o letreiro agora diz “quem receber pode ver”; a placa se afastou da gaveta.
+- **Cena 12:** o Léo corre com o tronco para a frente e as pernas mais abertas. O cartão do 3º cadeado entra só com o cadeado, longe do outro aluno; “sair da conta” acende em “sair”. O balão abre em “próximo”, já com o aluno e a conta aberta.
+- **Cena 13:** depois de sair, os campos ficam vazios e sem a foto do Léo. O outro aluno vai embora andando, e a Bia entra andando. A placa se recolhe, e só então os dois andam até a janela, sem salto. MISSÃO CUMPRIDA! menor, longe do ✓ e da janela.
+- **Cena 14:** o lugar do celular novo aparece tracejado desde o começo.
+- **Cena 15 e capa:** a faixa do professor fica na frente do brilho do botão; a nuvem da capa desceu e não encosta no selo.
