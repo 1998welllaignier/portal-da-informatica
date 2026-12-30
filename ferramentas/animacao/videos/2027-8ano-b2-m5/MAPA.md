@@ -48,7 +48,7 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 5 i
 - **Cena 2:** o quadrinho ao lado do cronômetro enche uma barra depois da outra; na 4 e na 13, as quatro enchem juntas.
 - **Cena 4:** um quadro na mesma escala compara "1 mecânica" (quatro casas em fila, 40 s) e "4 mecânicos" (quatro casas empilhadas, 10 s). Em "Dividir o trabalho", as casas descem de uma linha para a outra.
 - **Cena 5:** a câmera entra pela tela do computador da oficina (mergulho com clarão). O corte de forma "roda → processador" saiu: a roda não ajudava a entender a peça. A frase "unidade central de processamento" nasce na ordem da voz, com cada palavra na cor da sua letra.
-- **Cena 7:** 8 pneus numerados nos dois carrinhos; depois, no quadro, os mesmos oito saem da fila e viram dois por mecânico.
+- **Cena 7:** 8 pneus numerados nos dois carrinhos; depois, no quadro, a fila de um mecânico (80) se apaga e a mesma conta recomeça com dois pneus para cada um dos quatro (20).
 - **Cena 8:** 10 × 10 na arquibancada; quatro descem para as rodas e os lugares ficam vazios (96 olham, alguns com pipoca). O "✗" aparece quando tentam pôr o pneu novo por cima do velho.
 - **Cena 9:** os mecânicos saem da frente antes de o carrinho andar; as rodas se soltam quando ele já está quase parado, e ele senta no chão devagar.
 - **Cena 10:** quem leva o banho segura a ponta da mangueira e olha para dentro dela.
@@ -56,6 +56,19 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 5 i
 - **Cena 12:** 19 alunos (10 + 9) e 19 pedidos; o corte de forma saiu, com transição comum. No arquivo, em vez do semáforo, a mesma ideia da fila: 1º escreve, 2º espera.
 - **Cena 13:** a foto da chegada mostra a torneira além da linha e o nariz da tartaruga antes dela.
 - **Cena 14, downloads:** um cano de grossura fixa; sozinho, um arquivo usa o cano todo (três setas); juntos, cada um fica com um terço (uma seta, "mais devagar"). Sem fila.
-- **Números na tela além dos falados:** a contagem dos segundos entre um valor e outro, os números dos pneus (1 a 8), a ordem da fila (1º a 4º) e as duas contas da cena 5.
+- **Números na tela além dos falados:** a contagem dos segundos entre um valor e outro, os números dos pneus (1 a 8), "4 trabalham", a ordem da fila (1º a 4º) e as duas contas da cena 5.
 - **Efeitos:** pullback 2/2 (6 e 13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (a mangueira única).
 - **Personagem em cena:** Léo ou Bia em todas as cenas. 3D só no processador (peça que já existia).
+
+### Depois do júri (30/12/2026, nota 7,5)
+- **Rosto da Bia:** o avental de ferramentas deixava o traço cinza para o contorno do rosto. Todo desenho extra no corpo agora passa por `semVazar`, e nenhum acessório muda o traço do que vem depois.
+- **Entrada no boxe (1, 4 e 13):** o carrinho aparece já na vaga e roda só o último pedacinho (`chegaBx`), sem passar por cima de pneu nem cobrir a equipe.
+- **Pneus velhos outra vez (4, 7, 8 e 13):** etiqueta "DE NOVO!" com a seta que gira; na 4, o cronômetro e as barras voltam de 40 a 0. Antes do "pá!", os pneus do Léo são novos.
+- **Cena 3:** um "?" em cada linha do painel na palavra "três". As respostas verdes do painel ficaram maiores em todas as cenas.
+- **Cena 7:** um processador só, com quatro núcleos dentro (os mecânicos da cena 6). No quadro de baixo está escrito "4 mecânicos". No jogo (14), um processador com dois núcleos acesos e a etiqueta "ao mesmo tempo".
+- **Cena 8:** com cem mecânicos, os quatro trabalham de verdade e o cronômetro chega aos mesmos 10. O "pneu novo por cima do velho" acontece em outro carrinho, o sapato.
+- **Cena 9:** o Léo passa de triste a ter a ideia, com a lâmpada em "primeiro".
+- **Cena 10:** o holofote mostra só a mangueira e "uma só"; os pilotos entram andando depois de "só". O jato vai na testa. Depois do banho, a mangueira cai no chão com o bico na ponta.
+- **Cenas 12 e 13:** a placa "1º" fica à esquerda do poste, ao lado da cabeça do primeiro. Na 13, aparece a vez do Léo na mangueira antes de ele voltar à pista. A frase do arquivo termina em "brilhante".
+- **Chegada:** sem o poste da frente e com a tartaruga atrás, a torneira do Léo cruza primeiro. "MISSÃO CUMPRIDA!" só entra com a câmera aberta.
+- **Final:** a tartaruga passa pela pista do fundo, para, e a bandeira se abre na área livre. As barras ficam paradas junto com o cronômetro.
