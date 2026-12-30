@@ -36,7 +36,7 @@ def lista(k,tit,sub):
     return h+'</div>'
 leg=lambda k,t:f'<span class=l><i style="background:{C[k]}"></i>{t}</span>'
 fal=''.join(f'<tr><td><b>{n}</b></td><td>{t}</td><td>{s}º ano, {b}º bim., Missão {m}</td><td>{d}</td></tr>' for n,s,b,m,t,d,_ in F)
-falta=f'<h2 style="background:{C["fa"]}">Falta me enviar <span>{len(F)} vídeos</span></h2><p class=s>O Claude Code já terminou estes, mas eles ainda não chegaram aqui.</p><table class=f>{fal}</table>' if F else ''
+falta=f'<h2 style="background:{C["fa"]}">Falta me enviar <span>{len(F)} {"vídeo" if len(F)==1 else "vídeos"}</span></h2><p class=s>O Claude Code já terminou estes, mas eles ainda não chegaram aqui.</p><table class=f>{fal}</table>' if F else ''
 prox=f' O próximo é o <b>{F[0][0]}</b>.' if F else ''
 o=[f'{n} ({s}º ano, {b}º bimestre, Missão {m})' for n,s,b,m,*_ in R+F if b not in '12']
 outros='Fora dos dois mapas: '+', '.join(o)+'. ' if o else ''
@@ -58,7 +58,7 @@ table.f{{width:100%;border-collapse:collapse;font-size:10.5pt}}.f td{{padding:5p
 <h3>Mapa do 2º bimestre de 2027</h3>{grade('2',range(1,9))}
 <p class=s style="margin-top:6px">{outros}Quadrado cinza: não recebi vídeo do modelo novo.</p>
 <p style="margin:6px 0">{leg('ar','No ar')}{leg('ap','Aprovado, na fila')}{leg('as','Para você assistir')}{leg('fa','Falta me enviar')}</p>
-<div class=a><b>Antes de me enviar um vídeo</b><ol><li>Olhe o número no começo do nome do arquivo.</li><li>Se ele está verde, azul ou laranja no mapa, eu já tenho.{prox}</li><li>Só reenvie um número antigo se o vídeo foi refeito, e me avise que é versão nova.</li><li>Mande um arquivo em cada mensagem.</li></ol></div>
+<div class=a><b>Antes de me enviar um vídeo</b><ol><li>Olhe o número no começo do nome do arquivo.</li><li>Se ele está verde, azul ou laranja no mapa, eu já tenho.{prox}</li><li>Só reenvie um número antigo se o vídeo foi refeito, e me avise que é versão nova.</li><li>Pode mandar vários juntos: eu confiro se chegaram todos.</li></ol></div>
 <div style="break-before:page"></div>
 {falta}
 {lista('ap','Aprovados, esperando subir','Pasta "2 - VIDEOS PARA ENVIAR AO YOUTUBE". Sobem juntos com 10, ou quando você disser "posta a fila".')}
