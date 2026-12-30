@@ -1014,3 +1014,23 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 7º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 56 · 56-8o-ano-2o-bim-M5-Paralelismo-e-concorrencia.mp4
+TÍTULO: 8º ano · 2º bim. 2027 · Missão 5: Paralelismo e concorrência: tudo ao mesmo tempo! | Prof. Welington Laignier
+DESCRIÇÃO:
+Na grande corrida de carrinhos malucos, os quatro pneus do Léo furaram, e a Bia está sozinha no boxe. Quarenta segundos depois, passou até a tartaruga! Para virar o jogo, eles precisam responder às três perguntas da parede.
+
+Neste vídeo:
+• paralelismo: dividir o trabalho e fazer as partes ao mesmo tempo
+• processador, ou CPU (Central Processing Unit)
+• núcleos: cada um cuida de uma tarefa
+• por que cem mecânicos não ajudam mais do que quatro
+• dependência: quando uma tarefa precisa esperar outra
+• concorrência: várias tarefas disputando o mesmo recurso
+• fila: o primeiro que chega é o primeiro a ser atendido
+• onde eu uso isso: jogos, impressora da escola e downloads
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 8º ano · 2º bimestre 2027
