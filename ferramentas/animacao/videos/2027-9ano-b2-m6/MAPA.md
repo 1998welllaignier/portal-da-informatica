@@ -66,7 +66,23 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-2bim.md`, Missão 6 i
 - **Despedida:** o sapo pisca um olho, pula na passarela, e a tábua canta.
 - **Professor** na sala em todas as cenas da brincadeira. Nenhuma arma, nenhuma altura.
 - **Sirene:** a luz vai e volta 0,8 vez por segundo, sem piscar.
-- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (5) · rastro na ficha que voa (7). Nenhuma peça 3D e nenhum emoji do sistema.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 2 (5 e 10) · rastro na ficha que voa (7). Nenhuma peça 3D e nenhum emoji do sistema.
 - **Personagem em cena:** Rafa ou Júlia em todas.
 - **Cada quadro começa com o pincel zerado:** 40 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
 - **Legenda (trocas):** 18h, 3 vezes, 3 erros, “Alterar erros por 1”, “mais 1”, “igual a 3”.
+
+### Depois do júri (30/12/2026, nota 8,0)
+- **Condição (12):** o cartão ficou neutro, sem ✓: “se for verdadeira → faz a ação”, “se for falsa → não faz”. O ✓ só aparece no teste, em “3 = 3? SIM!”.
+- **Um ✗ por erro:** no teclado, o erro é só o visor vermelho; os ✗ ficam no placar da parede (3 nas cenas 6, 7, 12 e 13; 6 na cena 10). O celular mostra AVISO, sem ✗.
+- **Regra antes do erro (11):** em “Errou o código?”, só o bloco acende, e o teclado está vazio. Depois que “alterar erros por 1” encaixa, o Rafa digita, erra, o bloco acende e vem o +1.
+- **Mostrar na tela = tocar a sirene (8):** a sirene da maquete acende junto com cada “SIRENE!” da telinha, nas duas vezes.
+- **Lista da setinha (8):** abre em “evento” e fica até “coloque”, cerca de 1,5 s. O bloco laranja vem por baixo, sem cobrir “quando acontecer”; o raio encolhe ao chegar.
+- **Cena 1:** em “disparou”, a sirene está inteira na tela, com a dupla mais afastada; só depois a câmera fecha nos rostos. A Júlia aparece inteira ao lado do monitor. O quadro verde MISSÃO fica na parede nas cenas 1 e 2.
+- **Celular quietinho (10):** plano mais aberto, com o Rafa inteiro, foco de luz no celular e no professor, e o placar fora do plano. A prancheta segue na mão da Júlia nas cenas 10 e 11.
+- **Caixinha (11):** um contorno tracejado com “?” ocupa o lugar até a voz dizer “caixinha”.
+- **Lua (2 e 3):** numa janela só.
+- **Cena 3:** uma seta azul liga EVENTO à tábua pisada, e a pausa fica ao lado da tábua.
+- **Cena 6:** o pergaminho e a dupla se ajeitam antes; o painel e a maquete entram depois.
+- **Painel e relógio** mais baixos, longe do pergaminho; “Apresentar” longe do rolo; o ícone da porta diz “18h”.
+- **Cena 13:** a Júlia não cobre mais a terceira regra; o celular segue apitando até “rendeu”.
+- **Outros:** título da 14 já na entrada · ninja inteiro na tela do jogo · dupla do final um pouco menor, longe do botão · mão da Júlia dentro do quadro na 4.
