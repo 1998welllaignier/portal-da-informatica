@@ -1117,3 +1117,24 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 61 · 61-9o-ano-2o-bim-M5-Senhas-e-armazenamento-seguro.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 5: Senhas: quem guarda a sua? | Prof. Welington Laignier
+DESCRIÇÃO:
+O celular do Rafa apitou: o site do jogo sofreu um vazamento de dados, e ele usava a mesma senha em todos os lugares! A Júlia nem piscou: um site sério não guarda a senha escrita. Para descobrir o que ele guarda, os dois descem ao porão do site e encontram um laboratório cheio de monstrinhos.
+
+Neste vídeo:
+• vazamento de dados: quando dados de um site são roubados e espalhados
+• hash: o resumo da senha, que não pode ser desfeito
+• a mesma senha dá sempre o mesmo hash; uma letra diferente muda tudo
+• por que senha fraca dá para adivinhar
+• senha forte: 12 caracteres ou mais, nada pessoal e tudo misturado
+• frase-senha: longa e fácil de lembrar
+• uma senha para cada conta e o gerenciador de senhas
+• verificação em duas etapas
+• onde eu uso isso: contas de jogos, redes sociais, avisos de vazamento e SMS
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
