@@ -40,3 +40,22 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-2bim.md`, Missão 5 i
 2. A apostila usa minutos. A voz usa segundos no boxe e repete a conta em minutos (“quatro tarefas de dez minutos… levam dez minutos”), que é o que a pergunta 2 cobra.
 3. O bolo (Para começar e Básico) não entra: seria a resposta pronta do Básico. A dependência é ensinada com as rodas.
 4. A apostila define **concorrência** como disputa pelo mesmo recurso. Na computação, o termo é mais amplo (várias tarefas em andamento no mesmo período, até num núcleo só, que se reveza entre elas); a disputa é o problema que nasce daí. A voz segue a apostila, que basta para a idade.
+
+## O que mudou na montagem (30/12/2026)
+- **Os carrinhos têm nome e função:** o Léo corre numa **banheira** (a torneira da frente é o "nariz" que vence a chegada), os rivais num **sapato** e num **caixote**, e a tartaruga no próprio **casco**. Todos têm as quatro rodas à vista (vista em ângulo), para as contas serem contadas na imagem.
+- **Uma função só para cada coisa que se repete:** a parede das três perguntas (`painel` + `acesa`), a troca de uma roda (`trocaR`: tira → coloca → aperta), o cronômetro com as quatro barras (`crono`), o boxe, a pista e o posto da água.
+- **A parede:** cada pergunta tem uma linha tracejada que, ao ficar verde, vira a resposta: AS RODAS: PARALELISMO (4) · TIRA, COLOCA, APERTA: DEPENDÊNCIA (9) · A MANGUEIRA: FILA (12).
+- **Cena 2:** o quadrinho ao lado do cronômetro enche uma barra depois da outra; na 4 e na 13, as quatro enchem juntas.
+- **Cena 4:** um quadro na mesma escala compara "1 mecânica" (quatro casas em fila, 40 s) e "4 mecânicos" (quatro casas empilhadas, 10 s). Em "Dividir o trabalho", as casas descem de uma linha para a outra.
+- **Cena 5:** a câmera entra pela tela do computador da oficina (mergulho com clarão). O corte de forma "roda → processador" saiu: a roda não ajudava a entender a peça. A frase "unidade central de processamento" nasce na ordem da voz, com cada palavra na cor da sua letra.
+- **Cena 7:** 8 pneus numerados nos dois carrinhos; depois, no quadro, os mesmos oito saem da fila e viram dois por mecânico.
+- **Cena 8:** 10 × 10 na arquibancada; quatro descem para as rodas e os lugares ficam vazios (96 olham, alguns com pipoca). O "✗" aparece quando tentam pôr o pneu novo por cima do velho.
+- **Cena 9:** os mecânicos saem da frente antes de o carrinho andar; as rodas se soltam quando ele já está quase parado, e ele senta no chão devagar.
+- **Cena 10:** quem leva o banho segura a ponta da mangueira e olha para dentro dela.
+- **Cena 11:** impressora, memória e arquivo ficam lado a lado (um por palavra), porque um no lugar do outro ficaria menos de 1 s na tela.
+- **Cena 12:** 19 alunos (10 + 9) e 19 pedidos; o corte de forma saiu, com transição comum. No arquivo, em vez do semáforo, a mesma ideia da fila: 1º escreve, 2º espera.
+- **Cena 13:** a foto da chegada mostra a torneira além da linha e o nariz da tartaruga antes dela.
+- **Cena 14, downloads:** um cano de grossura fixa; sozinho, um arquivo usa o cano todo (três setas); juntos, cada um fica com um terço (uma seta, "mais devagar"). Sem fila.
+- **Números na tela além dos falados:** a contagem dos segundos entre um valor e outro, os números dos pneus (1 a 8), a ordem da fila (1º a 4º) e as duas contas da cena 5.
+- **Efeitos:** pullback 2/2 (6 e 13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (a mangueira única).
+- **Personagem em cena:** Léo ou Bia em todas as cenas. 3D só no processador (peça que já existia).
