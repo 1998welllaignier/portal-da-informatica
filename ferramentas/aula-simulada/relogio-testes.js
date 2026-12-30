@@ -2,7 +2,7 @@
    Para continuarem valendo em 2027, a partir de 28/12/2026 o testar-tudo.sh faz cada roteiro rodar na mesma hora e no mesmo dia da semana, mas dentro da última
    semana de aula simulada de dezembro de 2026 (o relógio volta um número inteiro de semanas, no node e nas páginas). Quem precisa de 2027 usa p.clock.install
    (roteiro-virada-*.js, roteiro-relatorio-turma.js), que manda no relógio da página. Para experimentar: FORCA_SEMANAS=1 bash testar-tudo.sh */
-const SEM = 7 * 864e5, n = process.env.FORCA_SEMANAS ? +process.env.FORCA_SEMANAS : Math.max(0, Math.ceil((Date.now() - Date.parse("2026-12-28T03:00:00Z")) / SEM));
+const { SEM, n } = require("./semanas.js");
 if (n) {
   const dz = -n * SEM, troca = dz => { const D0 = Date, real = D0.now.bind(D0); globalThis.Date = class Date extends D0 { constructor(...a) { if (a.length) super(...a); else super(real() + dz); } static now() { return real() + dz; } }; };
   troca(dz);

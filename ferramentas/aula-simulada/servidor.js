@@ -11,7 +11,10 @@ let store = {}; const clientes = new Set();
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
 const corpo = req => new Promise(r => { let b = ""; req.on("data", c => b += c); req.on("end", () => r(b ? JSON.parse(b) : {})); });
 function avisar(msg) { const linha = "data: " + JSON.stringify(msg) + "\n\n"; clientes.forEach(c => c.write(linha)); }
+// ⏰ 30/12/2026: o portal acerta o relógio pela hora que o servidor informa (js/trava.js). Se as páginas de teste voltam semanas, o servidor volta junto.
+const { SEM, n: SEMANAS } = require("./semanas.js");
 http.createServer(async (req, res) => {
+  if (SEMANAS) res.setHeader("Date", new Date(Date.now() - SEMANAS * SEM).toUTCString());
   const u = new URL(req.url, "http://x");
   if (u.pathname === "/fb/tudo") { res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" }); return res.end(JSON.stringify(store)); }
   if (u.pathname === "/fb/gravar" && req.method === "POST") { const m = await corpo(req);
