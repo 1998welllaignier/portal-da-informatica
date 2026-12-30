@@ -55,8 +55,8 @@ if [ ${#VIN[@]} = 3 ]; then
   if [ "$VINHETA_OFICIAL" = pixel ]; then python3 "$AQUI/../video2d/vinheta/gerar_vinheta.py" "${VIN[0]}" "${VIN[1]}" "${VIN[2]}" "$TMP/vin.mp4" >/dev/null
   else VOK=0; for n in 1 2 3; do if bash "$AQUI/vinhetas/gerar.sh" "$VINHETA_OFICIAL" "${VIN[0]}" "${VIN[1]}" "${VIN[2]}" "$TMP/vin.mp4" > "$TMP/vin.log" 2>&1; then VOK=1; fi; grep -v MaxListeners "$TMP/vin.log" | tail -1; [ $VOK = 1 ] && break; echo "🔁 vinheta com defeito: gravando de novo ($n)"; done
     [ $VOK = 1 ] || { echo "⛔ a vinheta não saiu boa em 3 tentativas"; exit 1; }; fi
-  ffmpeg -loglevel error -y -i "$TMP/vin.mp4" -i "$TMP/final.mp4" -filter_complex "[0:v]scale=1920:1080:flags=neighbor,fps=30,setsar=1[v0];[1:v]fps=30,setsar=1[v1];[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][ac];[ac]aresample=192000,alimiter=limit=0.80:attack=2:release=60:level=false,aresample=44100[a]" \
-    -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$TMP/com_vinheta.mp4"
+  ffmpeg -loglevel error -y -i "$TMP/vin.mp4" -i "$TMP/final.mp4" -filter_complex "[0:v]scale=1920:1080:flags=neighbor,fps=30,setsar=1[v0];[1:v]fps=30,setsar=1[v1];[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][ac];[ac]aresample=192000,alimiter=limit=0.76:attack=1:release=60:level=false,aresample=44100[a]" \
+    -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart "$TMP/com_vinheta.mp4"
   mv "$TMP/com_vinheta.mp4" "$TMP/final.mp4"; fi
 mv "$TMP/final.mp4" "$SAIDA"
 # 5) conferências do arquivo final

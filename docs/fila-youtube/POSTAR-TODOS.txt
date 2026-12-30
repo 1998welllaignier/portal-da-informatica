@@ -1096,3 +1096,24 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 8º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 60 · 60-9o-ano-2o-bim-M4-Criptografia-chaves-e-HTTPS.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 4: Criptografia hoje: quem está espiando a sua senha? | Prof. Welington Laignier
+DESCRIÇÃO:
+O Rafa já ia digitar a senha na Loja do Gato, mas a Júlia gritou: para tudo! O endereço tinha HTTP, sem o S no fim. Num mar cheio de piratas curiosos, os dois descobrem por que uma letrinha faz tanta diferença, com a ajuda de um gato que distribui cadeados abertos.
+
+Neste vídeo:
+• interceptar: pegar uma mensagem no meio do caminho
+• HTTP, protocolo e hipertexto
+• criptografia: embaralhar a mensagem para só quem tem a chave ler
+• chave pública: todos podem ter e serve para fechar (cifrar)
+• chave privada: secreta, só do dono, e serve para abrir (decifrar)
+• HTTPS: o S de seguro
+• o cadeado não garante que o site é honesto: confira o nome
+• criptografia de ponta a ponta
+• onde eu uso isso: banco, lojas on-line, mensagens e o portal
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
