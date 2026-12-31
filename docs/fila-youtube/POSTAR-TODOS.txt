@@ -1241,3 +1241,23 @@ Depois do vídeo, abra a Missão 3 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 67 · 67-6o-ano-3o-bim-M4-Um-bloco-para-muitos-casos.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 4: Um bloco para muitos casos: a pastelaria dos vinte sabores | Prof. Welington Laignier
+DESCRIÇÃO:
+Dia de feira! A máquina da avó da Lara faz pastel sozinha, mas só com um programa. São vinte sabores para programar, a fila já está enorme e, no fim dela, um cachorrinho espera. E se um bloco só servisse para todos os sabores?
+
+Neste vídeo:
+• quando muitos blocos são quase iguais
+• meu bloco, ou função: um bloco criado por você
+• criar não basta: é preciso chamar
+• a variável dentro do bloco
+• parâmetro: o valor que muda a cada uso
+• definir e chamar
+• mudar num lugar só e reaproveitar
+• onde eu uso isso: o botão curtir e a chamada da escola
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
