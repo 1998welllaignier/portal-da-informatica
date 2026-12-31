@@ -71,3 +71,27 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 4. Polvo goleiro, siri e partida são inventados.
 
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (31/12/2026)
+- **Mundo único:** uma praia só do começo ao fim, da esquerda para a direita: computador do time embaixo do guarda-sol, varal, gol com o polvo e a torcida. O mar fica ao fundo, atrás das dunas. A corda passa acima da cabeça das crianças, com as luvas ao alcance da mão.
+- **Polvo:** laranja, bigodinho, faixa do time (verde e amarela) na testa. O número fica numa munhequeira branca em cada braço, na ordem do leque: 1 em cima à esquerda … 8 em cima à direita. No nó, cada luva está num braço errado (nenhuma cai no certo por acaso), e o desenho é sempre o mesmo da cena 2 à 7.
+- **Luvas:** penduradas pela ponta dos dedos. Assim, quando a oitava entra no braço, o siri fica mesmo na ponta. 1 vermelha e branca, 2 xadrez azul, 3 roxa e peluda, 4 verde com flores, 5 azul com remendos, 6 dourada, 7 azul-escura com estrelas, 8 turquesa de bolinhas.
+- **Bloco “na lista … obter nº …”:** o editor de verdade escreve **“na lista varal obter nº 3”** (conferido no Blockly do portal, `lib/blockly/pt-br.js`), e não “em lista”. O vídeo mostra o nome real, que é também o que a voz diz. Os outros nomes e as cores saíram da mesma conferência.
+- **Cena 1:** o gol começa vazio; o polvo cai na areia em “polvo”. Depois, uma linha pontilhada liga cada luva ao braço do mesmo número. O placar entra em “serve”.
+- **Cena 3:** três valores (5, “polvo”, verdadeiro) com a etiqueta “tipo: ?”: os nomes dos tipos só aparecem nas cenas 4 e 5.
+- **Cena 4:** entrou “gol” + “aço” = “golaço” em “juntar e mostrar”. Nome, palavra e frase: “Bruno”, “gol”, “Vai, polvo!”.
+- **Cena 5:** a chave fica no meio, sem cor, entre uma resposta e outra. Bruno aperta a luva da ponta do nó: “nem uma gota!”.
+- **Cena 6:** Bruno pega a “peluda” com uma redinha de praia (ele não alcançaria a palavra); a palavra vem inteira. No fim ela ganha as aspas do bloco de texto: um texto só. Duas medidas mostram que ela é mais comprida que o polvo.
+- **Cena 7:** a caixinha já traz o nome “varal”. A etiqueta “tipo: texto” é riscada em “tipo” e vira em “outro”.
+- **Cena 8:** à direita, o varal desliza e a luva da vez para no meio; o polvo aponta com o braço do mesmo número.
+- **Cena 10 (plano assinatura):** o editor fica dentro da tela do computador. A câmera sai dela, segue uma luz pela corda (1, 2, 3) e acompanha a luva até o braço 3, sem corte. No pregador 3 fica a silhueta com a palavra “peluda”.
+- **Cena 11:** um contador soma os oito pregadores (o 3 conta, com a silhueta) antes de o programa rodar.
+- **Cena 12:** “uma por uma” são oito blocos iguais. Depois, a luzinha para nos oito pregadores, e um quadrinho mostra o valor de item em cada parada. Nada aparece na Tela do programa antes do clique em Rodar, na 13.
+- **Cena 13:** no varal ficam as silhuetas (a lista não muda). A bola contorna as luvas de 1 a 7, na ordem. O siri fura a bola, e ela cai murcha na areia, na frente da linha; só então a linha acende com o nome.
+- **Cena 14:** lista: arroz, sabonete, escova, leite. Playlist: Onda Boa (Trio Coqueiro), Gol de Areia (Banda Chinelo), Samba do Siri (DJ Maré), tudo inventado.
+- **Despedida:** o siri, de medalha, anda pela corda até o lugar 8, fecha as garras, vira pregador e pisca.
+- **Efeitos:** pullback 2/2 (6 e 13) · match cut 1/2 (7) · letra-janela 1 · glitch 0 · holofote 1 (o siri, na 13) · rastro nas luvas que voam (2, 7, 10 e 13). Sem peça 3D: luva, pregador e bola dobram, enrolam e murcham durante a cena.
+- **Personagem em cena:** Lara ou Bruno em 12 das 16 (fora: 0, 4, 9 e 14).
+- **Som:** apito antes de “Último minuto”; os efeitos fortes ficam ao lado da palavra, não em cima.
+- **Legenda (trocas):** 4: “Superpolvo” entre aspas · 10: “obter nº” e “o nº 3”.
+- **Cada quadro começa com o pincel zerado:** 50 tempos em ordem inversa e 17 em página nova saíram idênticos.
