@@ -55,3 +55,24 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 6 i
 3. **Canais de ajuda:** a apostila só fala em “adulto de confiança” e em denunciar à plataforma; não traz telefone nem site. O vídeo diz exatamente isso. Vale pensar em pôr um canal oficial na apostila.
 4. “Brincadeira diverte todo mundo”, o sentido de cyber e de bullying em inglês e “o alvo nunca tem culpa” não estão no texto da Missão 6 (a ideia da culpa está nas explicações das atividades).
 5. A apostila diz que excluir “toda vez” é cyberbullying, mas nos exemplos da montagem e do perfil falso ela não repete o “várias vezes”. A definição (cena 4) cobre isso. Não mudei nada.
+
+## O que mudou na montagem (31/12/2026)
+- **Uma vila só** (`fundoVila()`): a praça, com o muro e o banco de pedra (o "degrau") onde o Pingo fica, e o cantinho do Guarda-Sol, à direita. A câmera anda de um para o outro sem corte (8 e 12).
+- **Elenco contado:** a vila são sempre os mesmos seis: Sombrinha, Galocha, vermelho, verde, laranja e roxo. A Sombrinha e a Galocha da cena 7 são duas das seis. Quem ri na lembrança da 11 são o vermelho, o laranja e o roxo; quem não ri e ajuda é o verde.
+- **Tamanho da nuvem:** uma conta só (`NUV(t)`) para o vídeo inteiro, com os valores da tabela. Na 11: 1,4 → 1,15 ("já ajuda") → 1,0 ("apoie o colega") → 0,9 ("avise um adulto") → 0,6 ("Flap, flap!"). Na 5, a nuvem que diminui está dentro do pensamento da Duda: é a ideia dela, e a nuvem de verdade continua com 2.
+- **Tempo de cada palavra:** acertado pela onda da voz e pelo Whisper em janela curta: "como agir" (0), "O celular do Pingo tocou", "E de novo", "Aqui" e "repete" (3), "Guarde prints" e "tela" (9), "Flap, flap" (11), e, na 12, "autor", "quem pratica", "o Xadrez", de "Desde" a "Brasil" e "ECA". O texto não mudou.
+- **Abertura:** subtítulo amarelo "A NUVEM QUE NÃO CHOVIA!" (é o subtítulo do vídeo; "DE ONDE VEM ESSA NUVEM?" saiu).
+- **Cena 1:** "feliz" e "triste" aparecem escritos em cima do verde, que se abre, e do vermelho, que perde o balão e se fecha.
+- **Cena 2:** o vento passa só na altura da nuvem. Os dois chapéus são de dois vizinhos da vila. O boné do Caio voa e só volta na 13.
+- **Cena 3:** três rabiscos, um por dia, com a folhinha virando sem data. Nas cenas 3, 9 e 11 a tela é a mesma: "Grupo da vila", com avatares sem rosto.
+- **Cena 4:** os três verbos entram um por vez e ficam na tela, com um guarda-chuva cinza que não é ninguém da vila.
+- **Cena 5:** a setinha de enviar fica apagada o tempo todo; o rabisco some da caixa. O quadro desce grande e vai para o alto da tela, onde fica até a 13.
+- **Cena 8:** "O ALVO NUNCA TEM CULPA" fica sozinha na tela por 3 s (quadro e personagens saem); a Duda se senta logo em seguida, em "ao lado do Pingo".
+- **Cena 9:** o Pingo estende a mão para o botão "responder" e recua; some uma das três mensagens, e a foto na pasta PROVAS continua com as três. Por isso, na 13, o Xadrez apaga as duas que sobraram.
+- **Cena 12:** o livro segue a ordem da voz: 2024 → CYBERBULLYING ou intimidação sistemática virtual → É CRIME NO BRASIL (o mapa punha o crime antes). No fim, a dupla debaixo do Guarda-Sol mostra a lei que protege e orienta.
+- **Cena 13:** o Xadrez pede desculpas a uns três passos do Pingo, com um vizinho no meio, sem encostar. O Caio pisa nas galochas do laranja e da Galocha, dançando atrás da fila, para não cobrir ninguém.
+- **Final:** o Pingo dança aberto, e a nuvenzinha branca solta a chuvinha boa em cima dele.
+- **Etiquetas neutras:** A VILA, A NUVEM, O CELULAR, O NOME, A RAIVA, AS CARAS, OUTRA COISA, O CUIDADO, A PROVA, OS BOTÕES, NA VILA, CONVERSA SÉRIA, DE VOLTA, NO DIA A DIA.
+- **Efeitos:** pullback 1/2 (13) · match cut 0 (o risquinho voa sem corte até a boca da nuvem) · letra-janela 1 · glitch 0 · holofote 1 (3, fraco) · rastro nos chapéus, no boné e nos rabiscos. **3D:** nenhum; tudo no mesmo traço.
+- **Som:** só efeitos curtos e baixos em cima da fala; "ding", festa e chegada nas pausas.
+- **Quadros iguais:** 34 tempos em ordem inversa e 6 em página nova saíram idênticos.
