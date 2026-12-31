@@ -101,8 +101,10 @@
   /* 🧍 31/12/2026: o desenho mora em js/boneco.js (gira, e é o mesmo na sala de espera, no pódio e nos jogos); a tela de montar, em js/avatar-tela.js.
      Aqui ficam as opções e as regras. O que o aluno já tinha guardado continua valendo, campo por campo. */
   function svg(a0, px, busto) {
-    const w = px || 120, alto = busto && a0 && /^(cartola|chef|peruca|pirata)$/.test(a0.chapeu);
-    return P.boneco.svg(norm(a0), { tema: P.temaEnfeite ? P.temaEnfeite() : "", pose: a0 && a0.acena ? "tchau" : "parado" }, busto ? (alto ? [-170, -480, 340, 340] : [-150, -430, 300, 300]) : [-240, -500, 480, 680], w, busto ? w : Math.round(w * 170 / 120), "Avatar", "avatar-svg" + (busto ? " busto" : ""));
+    const w = px || 120, x = norm(a0), tema = P.temaEnfeite ? P.temaEnfeite() : "", livre = x.chapeu === "nenhum" && x.bone === "nenhum", tchau = !!(a0 && a0.acena);
+    /* o quadro só abre espaço em cima para quem precisa dele; assim o boneco aparece o maior possível */
+    const topo = tema === "festa" && livre && !x.semEnfeite ? -512 : /^(cartola|chef)$/.test(x.chapeu) || (x.cabelo === "black" && /^(fone|astronauta|mergulho|coroa)$/.test(x.chapeu)) ? -482 : livre && /^(black|coque|moicano|espetado)$/.test(x.cabelo) ? -456 : /^(peruca|pirata|coroa|boina|mergulho)$/.test(x.chapeu) ? -444 : -428, alt = 176 - topo, larg = alt * 120 / 170, lado = -142 - topo;
+    return P.boneco.svg(x, { tema, pose: tchau ? "tchau" : "parado" }, busto ? [-lado / 2, topo, lado, lado] : [-larg / 2 + (x.objeto === "vara" ? 18 : 0), topo, larg, alt], w, busto ? w : Math.round(w * 170 / 120), "Avatar", "avatar-svg" + (busto ? " busto" : ""));
   }
   const editor = (mount, op) => P.avatarTela.editor(mount, op, { PELE, COR, CAB, OPC, IDEIAS, PROF, ESCOLA, LIMPA, PADRAO, norm, sortear });
 
@@ -269,7 +271,7 @@
   const MED = ["🥇", "🥈", "🥉"];
   function linhaPlacar(e, i) {
     return `<div class="pl-lin ${e.pontos && e.pos <= 3 ? "top top" + e.pos : ""}" data-k="${esc(e.ids.join("+"))}" style="top:${i * 4.6}rem">
-      <span class="pl-pos">${!e.pontos ? "–" : e.pos <= 3 ? MED[e.pos - 1] : e.pos + "º"}</span><span class="pl-av${e.rei ? " rei" : ""}">${e.rei ? coroa(38) : ""}${e.avatares.map(a => svg(a, 38)).join("")}</span>
+      <span class="pl-pos">${!e.pontos ? "–" : e.pos <= 3 ? MED[e.pos - 1] : e.pos + "º"}</span><span class="pl-av${e.rei ? " rei" : ""}">${e.rei ? coroa(38) : ""}${e.avatares.map(a => svg(a, 54, true)).join("")}</span>
       <span class="pl-nome">${e.nomes.map(esc).join(" & ")}${e.trilha ? " 👣" : ""}${e.rei ? ` <small class="pl-rei">👑 ${tituloRei(e.avatares)}</small>` : ""}${e.okB ? ` <small class="pl-ok">✔ Básico</small>` : ""}${e.bonusOk ? ` <small class="pl-ok pl-bonus" title="Fez o Bônus relâmpago">⭐ Bônus</small>` : ""}</span>
       <span class="pl-pts">${e.pontos}<small> pts</small></span></div>`;
   }
@@ -278,7 +280,7 @@
       return `<div class="pd-col l${lug}" style="--d:${[1.4, 2.8, 0][k]}s"><div class="pd-av">${e.avatares.map(a => svg(a, lug === 1 ? 120 : 96)).join("")}</div>
         <div class="pd-nome">${e.nomes.map(esc).join(" & ")}</div><div class="pd-pts">${e.pontos} pts</div><div class="pd-bloco">${MED[lug - 1]}<b>${lug}º</b></div></div>`; }).join("");
     const resto = rk.slice(3);
-    return `<div class="pd-palco">${top}</div>${resto.length ? `<div class="pd-resto">${resto.map(e => `<span class="pd-r"><b>${e.pos}º</b> ${e.avatares.map(a => svg(a, 26)).join("")} ${e.nomes.map(esc).join(" & ")} · ${e.pontos}</span>`).join("")}</div>` : ""}`;
+    return `<div class="pd-palco">${top}</div>${resto.length ? `<div class="pd-resto">${resto.map(e => `<span class="pd-r"><b>${e.pos}º</b> ${e.avatares.map(a => svg(a, 34, true)).join("")} ${e.nomes.map(esc).join(" & ")} · ${e.pontos}</span>`).join("")}</div>` : ""}`;
   }
   // atraso = segundos até começar (no pódio do projetor espera o 1º lugar aparecer)
   function confete(raiz, atraso) {

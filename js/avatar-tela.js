@@ -22,7 +22,7 @@
   function palco(cv, zona, ver, o) {
     const S = { th: 0, alvo: null, vel: 0, auto: !!o.auto && !calmo(), t0: performance.now(), rea: null, arrasta: null, vivo: true, fps: 0, lag: 0, ate: 0, det: 1, lento: 0, nit: 1, rapido: 0 };
     const g = cv.getContext("2d"), brilhos = [], base = {}; let W = 0, H = 0, dpr = 1, raf = 0, ult = 0, qs = [], esp = 0;
-    const mede = () => { const r = cv.getBoundingClientRect(); dpr = min(devicePixelRatio || 1, 1.5) * S.nit; W = r.width; H = r.height; const w = round(W * dpr), h = round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } };
+    const mede = () => { const r = cv.getBoundingClientRect(); dpr = min(devicePixelRatio || 1, 1.5) * (S.par ? 1 : S.nit); W = r.width; H = r.height; const w = round(W * dpr), h = round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } };
     const lado = () => ["de frente", "virando", "de perfil", "quase de costas", "de costas", "quase de costas", "de perfil", "virando"][round((((S.th % (2 * PI)) + 2 * PI) % (2 * PI)) / (PI / 4)) % 8];
     function quadro(agora) { raf = 0; if (!cv.isConnected) { S.vivo = false; document.removeEventListener("visibilitychange", acorda); return; }
       const dt = min(.05, (agora - (ult || agora)) / 1000); ult = agora; const t = (agora - S.t0) / 1000, manso = calmo(); let mexe = false;
@@ -33,6 +33,7 @@
       S.lag += (min(1.1, max(-1.1, -S.vel * .22)) - S.lag) * min(1, dt * 7);
       const p = { det: S.det, th: S.th, t, lag: S.lag, pedestal: 1, semBase: 1, pose: "parado", ox: S.arrasta ? min(1, max(-1, S.vel * .3)) : manso ? 0 : .5 * sin(t * .7), dy: 0, sx: 1, sy: manso ? 1 : 1 + .007 * sin(t * 2.6), feliz: 0, incl: manso ? 0 : .025 * sin(t * 1.3) }, ph = t % 3.7; p.olho = !manso && ph < .16 ? abs(ph - .08) / .08 : 1;
       if (S.rea) { const u = (agora - S.rea.t0) / 1000; if (u > 1.25) S.rea = null; else { mexe = true; p.feliz = 1; if (!manso) { if (u < .12) { p.sy *= 1 - .9 * u; p.sx = 1 + .6 * u; } else if (u < .62) { const k = (u - .12) / .5; p.dy = -64 * sin(k * PI); p.sy *= 1 + .07 * sin(k * PI); } else if (u < .9) { const k = (u - .62) / .28; p.sy *= 1 - .09 * sin(k * PI); p.sx = 1 + .06 * sin(k * PI); } if (S.rea.pose && u > .1) p.pose = S.rea.pose; } } }
+      if (S.par !== !mexe) { S.par = !mexe; if (S.nit < 1) mede(); }   // parado, a imagem volta à nitidez inteira
       const e = min(H / 745, W / 400) * dpr, x = ver(); p.tema = x.tema; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
       { const k = e.toFixed(3) + "x" + cv.width + "x" + cv.height; if (base.k !== k) { base.k = k; const c2 = base.c = document.createElement("canvas"); c2.width = max(1, cv.width); c2.height = max(1, cv.height); const g2 = c2.getContext("2d"); g2.setTransform(e, 0, 0, e, W * dpr / 2, H * dpr - 246 * e); B.pinta(g2, x.a, { pedestal: 1, soBase: 1 }); } g.drawImage(base.c, 0, 0); }   // o pedestal não muda no giro: fica pronto uma vez
       g.setTransform(e, 0, 0, e, W * dpr / 2, H * dpr - 246 * e); B.pinta(g, x.a, p);
