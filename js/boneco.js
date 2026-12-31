@@ -7,7 +7,8 @@
    - det = 1 só no boneco grande (fios, cachos, dobras, dedos); os pequenos usam o traço simples.
    - Lê as MESMAS escolhas que já estavam guardadas (js/podio.js › OPC). Nenhuma opção pode sumir daqui.
    ============================================================ */
-const BONECO = (() => {
+window.PORTAL = window.PORTAL || {};
+const BONECO = window.PORTAL.boneco = (() => {
   const { sin, cos, PI, hypot, max, min, abs } = Math, RAD = PI / 180;
   const NAVY = "#14213d", HY = -292, R = 92;
   const PELE = ["#fde3cf", "#f6cfa8", "#e3a878", "#c98a58", "#93592b", "#5e3a1f"];
@@ -183,7 +184,7 @@ const BONECO = (() => {
     const lag = o.lag || 0;
     const lencol = (frente, y1) => { const L = []; let q = null; for (let l = 74; l <= 286; l += 4) { const v = l * RAD + f, x = 104 * sin(v), z = 92 * cos(v); if (frente ? z > 0 : z <= 0) { if (!q) L.push(q = [x, x]); q[0] = min(q[0], x); q[1] = max(q[1], x); } else q = null; } return L.filter(q => q[1] - q[0] > (frente ? 12 : 8)).map(([x0, x1]) => mecha(x0, x1, y1)); };
     const mecha = (x0, x1, y1) => { const m = (x0 + x1) / 2, h = (x1 - x0) / 2, b = lag * 30, e = x => m + (x - m) * 1.08 + b; return `M${n1(x0)} ${HY - 6}C${n1(x0 - 4)} -230 ${n1(e(x0))} -190 ${n1(e(x0))} ${y1 - 8}Q${n1(e(m - h * .5))} ${y1 + 16} ${n1(e(m))} ${y1 - 2}Q${n1(e(m + h * .5))} ${y1 + 16} ${n1(e(x1))} ${y1 - 8}C${n1(e(x1))} -190 ${n1(x1 + 4)} -230 ${n1(x1)} ${HY - 6}Z`; };
-    const cabelo = { atras: [], frente: [], linha: null, r: 97, sob: 0 }, H = K === "peruca" ? "careca" : a.cabelo;
+    const daData = TM && (K === TM || carnaval), enf = fn => { if (!daData) return fn(); O.push({ g: "av-enf" }); fn(); O.push({ fim: 1 }); }, cabelo = { atras: [], frente: [], linha: null, r: 97, sob: 0 }, H = K === "peruca" ? "careca" : a.cabelo;
     const cachos = [], trc = []; const poe = L => L.forEach(q => { (q.z < -4 ? cabelo.atras : cabelo.frente).push(q.c ? { b: 1, d: q.d, g: el(q.c[0], q.c[1], q.c[2] + 5, q.c[2] + 5) } : q.d); if (DT && q.c && q.z >= -4 && H !== "moicano") cachos.push(q.c); });
     if (H !== "careca" && H !== "moicano") { cabelo.linha = H === "longo" ? LINHA.longo : H === "topete" ? LINHA.alto : H === "coque" || H === "trancas" ? LINHA.preso : LINHA.curto; if (H === "topete") cabelo.sob = 16; }
     if (!chapeu) {
@@ -215,7 +216,7 @@ const BONECO = (() => {
       juntos(cabelo.atras, tom(cc, -.18)); };
     const cabeca = () => gira(0, -205, (o.incl || 0), 1, 1, () => {
       p(`M-20 -216H20V-180Q0 -170 -20 -180Z`, tom(pele, -.16)); if (/^(bombeiro|farda|astronauta|batina)$/.test(a.roupa)) golaAlta();
-      abas(false);
+      enf(() => abas(false));
       orelhas(false);
       const nz = cab(0, -12, 96), narizF = nz[3] > -.2 && abs(sin(f)) > .45; if (narizF) p(el(nz[0], nz[1], 13, 11), pele, NAVY, 5);
       const cr = el(0, HY, R, R); p(cr, pele, NAVY, 5); if (narizF) p(el(nz[0] - 2 * Math.sign(nz[0]), nz[1], 11, 8.5), pele);
@@ -227,7 +228,7 @@ const BONECO = (() => {
       if (L.length && !chapeu && H !== "moicano") { if (!(DT && /cacheado|black/.test(H))) p(lin([-62, -50, -38, -26].map(v => [84 * cos(56 * RAD) * sin(v * RAD) * 1.5, HY - (84 + cabelo.sob) * sin(56 * RAD) - 3 * cos(v * RAD)])), null, "#fff", 9, a.corCabelo === 4 ? .7 : .3); if (H === "topete") [-.5, 0, .5].forEach(k => p(`M${n1(k * 70 + 30 * sin(f))} ${n1(HY - 60)}Q${n1(k * 60)} ${n1(HY - 90)} ${n1(k * 50 - 36 * sin(f))} ${n1(HY - 98)}`, null, tom(cc, .25), 4, .7)); }
       if (DT) fios(); if (H === "trancas") [1, -1].forEach(l => { const q = cabelo["lac" + l]; if (q[2] > -4 || C > 0) p(el(q[0], q[1], 11, 9), c2, NAVY, 4.5); });
       if (H !== "longo" && !(H === "black") && !(H === "cacheado")) orelhas(true);
-      barbaBigode(); if (a.rosto === "mascara") mascara(); if (carnaval) mascaraFesta(); if (a.rosto === "tapaolho") tapaOlho(); oculos(); if (a.rosto === "nariz") { const q = cab(0, -13, 104); if (q[2] > -34) { p(el(q[0], q[1], 17, 17), "#ef4444", NAVY, 4.5); p(el(q[0] - 5, q[1] - 6, 4.5, 4), "#fff", null, 0, .8); } } topo(); abas(true);
+      barbaBigode(); if (a.rosto === "mascara") mascara(); if (carnaval) enf(mascaraFesta); if (a.rosto === "tapaolho") tapaOlho(); oculos(); if (a.rosto === "nariz") { const q = cab(0, -13, 104); if (q[2] > -34) { p(el(q[0], q[1], 17, 17), "#ef4444", NAVY, 4.5); p(el(q[0] - 5, q[1] - 6, 4.5, 4), "#fff", null, 0, .8); } } enf(() => { topo(); abas(true); });
     });
     const rosto = () => {
       const ox = clamp((o.ox || 0) * 8, -8, 8), oy = clamp((o.oy || 0) * 6, -6, 6), pis = o.olho == null ? 1 : o.olho;
@@ -295,17 +296,19 @@ const BONECO = (() => {
       p(rs, null, "#c9c0f7", 5); p(el(10, y - 2, 58 + W * .5 + (o.dy || 0) * .25, 15), "#1b1147", null, 0, .38); }
     return O;
   }
-  const esc = s => String(s).replace(/[&<>]/g, "");
-  let nid = 0;
-  /** imagem parada. vb = recorte [x, y, largura, altura] */
-  function svg(a, o, vb, w, h, rot) { let s = "", pilha = [];
-    desenho(a, Object.assign({ t: 1 }, o)).forEach(q => { if (q.clip) { const id = "bc" + (++nid); s += `<clipPath id="${id}"><path d="${q.clip}"/></clipPath><g clip-path="url(#${id})">`; } else if (q.tr) s += `<g transform="translate(${n1(q.tr[0])} ${n1(q.tr[1])}) rotate(${n1(q.tr[2] * 57.3)}) scale(${q.tr[3]} ${q.tr[4]})${q.tr[0] === 0 && q.tr[1] === -205 ? " translate(0 205)" : ""}">`; else if (q.fim) s += "</g>";
-      else if (q.tx) s += `<text transform="translate(${q.x} ${q.y}) scale(${n1(q.sx * 10) / 10} 1)" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${q.tam}" fill="${q.cor || "#fff"}" stroke="${NAVY}" stroke-width="${q.cor === "#111827" || q.cor === "#1e3a8a" ? 0 : 9}" paint-order="stroke">${esc(q.tx)}</text>`;
-      else s += `<path d="${q.d}" fill="${q.f || "none"}"${q.s ? ` stroke="${q.s}" stroke-width="${n1(q.w)}" stroke-linecap="${q.c || "round"}" stroke-linejoin="round"` : ""}${q.a != null ? ` opacity="${q.a}"` : ""}${q.eo ? ` fill-rule="evenodd"` : ""}/>`; });
-    vb = vb || [-190, -450, 380, 640]; return `<svg viewBox="${vb.join(" ")}"${w ? ` width="${w}"` : ""}${h ? ` height="${h}"` : ""} role="img" aria-label="${esc(rot || "Avatar")}">${s}</svg>`; }
+  const esc = s => String(s).replace(/[&<>"]/g, "");
+  let nid = 0; const pronto = new Map();   // imagens paradas já feitas: a mesma turma aparece muitas vezes no placar e na sala de espera
+  /** imagem parada (texto SVG). vb = recorte [x, y, largura, altura]; cls = classe do <svg> */
+  function svg(a, o, vb, w, h, rot, cls) { vb = vb || [-190, -450, 380, 640]; const ch = JSON.stringify([a, o, vb]); let m = pronto.get(ch);
+    if (m == null) { let s = "", n = 0;
+      desenho(a, Object.assign({ t: 1 }, o)).forEach(q => { if (q.clip) { n++; s += `<clipPath id="§${n}"><path d="${q.clip}"/></clipPath><g clip-path="url(#§${n})">`; } else if (q.g) s += `<g class="${q.g}">`; else if (q.tr) s += `<g transform="translate(${n1(q.tr[0])} ${n1(q.tr[1])}) rotate(${n1(q.tr[2] * 57.3)}) scale(${q.tr[3]} ${q.tr[4]})${q.tr[0] === 0 && q.tr[1] === -205 ? " translate(0 205)" : ""}">`; else if (q.fim) s += "</g>";
+        else if (q.tx) s += `<text transform="translate(${q.x} ${q.y}) scale(${n1(q.sx * 10) / 10} 1)" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${q.tam}" fill="${q.cor || "#fff"}" stroke="${NAVY}" stroke-width="${q.cor === "#111827" || q.cor === "#1e3a8a" ? 0 : 9}" paint-order="stroke">${esc(q.tx)}</text>`;
+        else s += `<path d="${q.d}" fill="${q.f || "none"}"${q.s ? ` stroke="${q.s}" stroke-width="${n1(q.w)}" stroke-linecap="${q.c || "round"}" stroke-linejoin="round"` : ""}${q.a != null ? ` opacity="${q.a}"` : ""}${q.eo ? ` fill-rule="evenodd"` : ""}/>`; });
+      m = s; if (pronto.size > 120) pronto.delete(pronto.keys().next().value); pronto.set(ch, m); }
+    const id = "bc" + (++nid) + "-"; return `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}"${w ? ` width="${w}"` : ""}${h ? ` height="${h}"` : ""} role="img" aria-label="${esc(rot || "Avatar")}">${m.replace(/§/g, id)}</svg>`; }
   /** desenha num canvas já posicionado (g = contexto 2d) */
   function pinta(g, a, o) { g.lineCap = "round"; g.lineJoin = "round";
-    for (const q of desenho(a, o)) { if (q.clip) { g.save(); g.clip(new Path2D(q.clip)); } else if (q.tr) { g.save(); g.translate(q.tr[0], q.tr[1]); g.rotate(q.tr[2]); g.scale(q.tr[3], q.tr[4]); if (q.tr[1] === -205) g.translate(0, 205); } else if (q.fim) g.restore();
+    for (const q of desenho(a, o)) { if (q.clip) { g.save(); g.clip(new Path2D(q.clip)); } else if (q.g) g.save(); else if (q.tr) { g.save(); g.translate(q.tr[0], q.tr[1]); g.rotate(q.tr[2]); g.scale(q.tr[3], q.tr[4]); if (q.tr[1] === -205) g.translate(0, 205); } else if (q.fim) g.restore();
       else if (q.tx) { g.save(); g.translate(q.x, q.y); g.scale(q.sx, 1); g.font = `900 ${q.tam}px "Arial Black",Arial,sans-serif`; g.textAlign = "center"; g.lineWidth = 9; g.strokeStyle = NAVY; if (q.cor !== "#111827" && q.cor !== "#1e3a8a") g.strokeText(q.tx, 0, 0); g.fillStyle = q.cor || "#fff"; g.fillText(q.tx, 0, 0); g.restore(); }
       else { const d = new Path2D(q.d); if (q.a != null) g.globalAlpha = q.a; if (q.f) { g.fillStyle = q.f; g.fill(d, q.eo ? "evenodd" : "nonzero"); } if (q.s) { g.strokeStyle = q.s; g.lineWidth = q.w; if (q.c) g.lineCap = q.c; g.stroke(d); if (q.c) g.lineCap = "round"; } if (q.a != null) g.globalAlpha = 1; } } }
   return { desenho, svg, pinta, norm, ROUPA, OBJ, PELE, COR, CAB, BOCHECHA, LABIO, PADRAO, POSES };

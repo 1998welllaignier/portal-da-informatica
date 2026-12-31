@@ -4,7 +4,7 @@ const { chromium } = require("playwright"); const T = require("./turma.js");
   await T.semear({ "config/tema": { modo: "natal" } });
   const pg = await T.pagina(b, "aluno"); await pg.goto(T.BASE + "/?tema=natal"); await pg.waitForTimeout(2500);
   const r = await pg.evaluate(async () => { const P = window.PORTAL; P.tema = "natal";
-    const com = P.enfeiteAvatar({ tipo: "m" }).length > 0, sem = P.enfeiteAvatar({ tipo: "m", semEnfeite: true }) === "";
+    const tem = x => /av-enf/.test(P.avatar.svg(x, 100)), com = tem({ tipo: "m" }), sem = !tem({ tipo: "m", semEnfeite: true }) && !tem({ tipo: "m", chapeu: "coroa" }) && !tem({ tipo: "m", bone: "frente" });
     const box = document.createElement("div"); document.body.appendChild(box);
     P.avatar.editor(html => { box.innerHTML = html; return box.firstElementChild; }, { nome: "Ana", segundos: 60 });
     await new Promise(r => setTimeout(r, 800)); const bt = document.querySelector("#av-enf"); const t1 = bt && bt.textContent; bt && bt.click(); const t2 = bt && bt.textContent;
