@@ -58,6 +58,7 @@ Medidas do mundo: X para a direita, Z para o fundo, Y para cima. A conta é `PR(
 ```
  Z 1700+  árvores · morros · nuvens (Y 1300 para cima; camada atravessada na 11: Y 1600 a 1800)
  Z 1400   muro baixo com bandeirinhas pintadas ───────────────────── paredão: AS REGRAS DA QUADRA (X 3770)
+ Z 1250   varal de bandeirinhas (postes em X −250, 560, 1370 e 2180)
  Z 1180            banco com a lata (X 1330)
  Z 1150         placar TOQUES (X 960, em dois postes)
  Z  980   ┌─────────────── linha do fundo ───────────────┐
@@ -66,29 +67,53 @@ Medidas do mundo: X para a direita, Z para o fundo, Y para cima. A conta é `PR(
  Z  200   │                    │ baixa│                  │
  Z  120   └─────────────── linha da frente ──────────────┘
           X 100                                       X 1820
+
+ no caminho até o paredão: amarelinha (X 2130 a 2720, Z 330 a 560) · arquibancada baixa com garrafinhas e mochila (X 2060 a 2560, Z 850 a 1100)
+                           árvore perto (X 2690, Z 720) · bebedouro (X 2790, Z 1060) · outra árvore perto, à esquerda (X −330, Z 620)
 ```
+- **Câmera das conversas:** fica uns 200 à direita do meio (X 1160 a 1185), para a rede aparecer como rede. Na cena 10, ela desliza para o lado de quem fala.
 - **Quadro das regras** (em quadrado, sem número): em cima, DAR UM MOTIVO e ACEITAR DISCORDAR; embaixo, OUVIR ATÉ O FIM e ESPERAR A VEZ. Essa leitura não é a ordem das atividades nem a da história.
 - **Na festa (1 e 13), a toalha é a quadra:** ela desce da mesa, cresce e vira o chão; no fim, encolhe e volta para a mesa. Nesse tempo, a lata pula para o banco e volta; rede e placar sobem e descem.
 - **Na 11 e na 12**, a mesinha do dicionário fica na frente da rede.
 
 ## O que mudou na montagem (31/12/2026)
 - **Sem corte na quadra:** da 1 para a 2 e da 4 até a 13 (menos a placa FONTE), a mesma câmera anda pelo mesmo lugar. A troca toalha → quadra → toalha acontece à vista, sem a peça de corte por forma: match cut 0.
-- **Quadro das regras fora da área de jogo:** a câmera corre até ele em cada regra e volta. Assim a peteca nunca passa na frente das letras. O nome aparece grande e voa para o espaço; na última regra, só uma estrelinha faz o caminho, para não passar por cima dos outros nomes.
-- **Placar:** apagado na demonstração da cena 2 (ainda não é jogo) e aceso em 0 depois de "a conversa trava". Os toques 15 a 19 acontecem durante a placa FONTE, num placarzinho com a peteca; os de 23 a 26, com a câmera no quadro.
+- **Quadro das regras fora da área de jogo:** a câmera corre até ele em cada regra e volta. Assim a peteca nunca passa na frente das letras. O nome aparece grande e voa para o espaço; em ESPERAR A VEZ e ACEITAR DISCORDAR, só uma estrelinha faz o caminho, para não passar por cima dos outros nomes.
+- **Placar:** apagado na demonstração da cena 2 (ainda não é jogo) e aceso em 0 depois de "a conversa trava". Os toques 15 a 19 acontecem durante a placa FONTE: Duda e Caio rebatem a peteca ao lado do texto, com um placarzinho entre eles; os de 23 a 26, com a câmera no quadro.
 - **Cena 2:** quem mostra "se cair, trava" é um pensamento da própria peteca; ela não cai.
 - **Cena 3:** a ideia que melhora é um barquinho (casco, vela, bandeira). Os dois pensam sobre o mesmo assunto, cada um do seu jeito.
 - **Cena 4:** a peteca cai de bico **na palma da Duda**, e não no chão. Por isso o placar continua em 1 e vai a 2 na cena 5, sem contradizer "zera a cada queda".
-- **Cena 7:** o Caio não passa por baixo do placar: os dois se encontram na rede, com ela no meio. A cena 8 já começa ali.
-- **Cena 8:** a peteca fica entre quatro mãos e escapole para cima. O copo tem canudinho.
+- **Cena 7:** o Caio não passa por baixo do placar: os dois se encontram na rede, com ela no meio. Na cena 8, cada um dá um passo para trás.
+- **Cena 8:** a peteca fica entre quatro mãos e cai reto. O copo tem canudinho.
 - **Cena 9:** os exemplos de "interromper" e "gritar" aparecem ao lado do quadro.
 - **Cena 12:** o dicionário mostra uma palavra por vez, porque a Duda volta as páginas; os dois balões, do mesmo tamanho, ficam até o fim.
 - **Cena 13:** os nomes voam juntos para a tampa em pé; cada um come seis rodelas. A avó aparece atrás da lata vazia.
-- **Final:** a lata fica no chão, entre os dois; eles batem as mãos por cima da peteca, que cochila.
+- **Final:** a lata fica no chão, entre os dois; eles batem as mãos por cima da peteca, que cochila; ela acorda, tomba, e as duas palmas a levantam. Última imagem: a peteca feliz no ar, em cima das duas mãos.
 - **Chapeuzinho de algodão:** nasce na nuvem (11) e fica até o fim do vídeo.
 - **Abertura:** subtítulo do vídeo ("A PETECA NÃO PODE CAIR!") no lugar de "DÁ PARA DISCORDAR SEM BRIGAR?". No lugar das sombras de mão, a dupla inteira espera a peteca.
 - **Etiquetas neutras:** A FESTA, A QUADRA, DUAS PALAVRAS, PRIMEIRO SAQUE, SEGUNDO SAQUE, E AGORA?, UMA PAUSA, OUTRA TENTATIVA, MAIS UMA VEZ, AGORA SIM, MAIS ALTO, O DICIONÁRIO, E NO FIM?, NO DIA A DIA.
 - **Tempo de cada palavra:** marcas de `palavras.js/json` acertadas pela onda da voz e pelo Whisper em janela curta. As que mais mudaram: "tampa" 13,80 · "disse a Duda" 15,76 · "disse o Caio" 17,95 · "volta" 33,40 · "Nada" 46,11 · "Faltou" 66,40 · "polvilho" 84,46 · "lanche" 95,92 · "Ploft" 96,95 e 128,56 · "biscolacha" 127,36 · "Mais" 147,33 · "Estava" 173,00 · "aceitar" 199,74 · "discordar" 200,24 · "bolo" 221,70. O texto não mudou.
-- **Efeitos:** letra-janela 1 · holofote 1 (12) · rastro desenhado na própria peteca quando ela sobe · pullback e glitch 0. Nenhuma peça 3D, nenhum emoji do sistema.
-- **Personagem em cena:** Duda e Caio nas 16 cenas (na placa FONTE, só a peteca).
+- **Efeitos:** letra-janela 1 · facho de luz desenhado dentro do quadro (12) · rastro desenhado na própria peteca quando ela sobe · pullback e glitch 0. Nenhuma peça 3D, nenhum emoji do sistema.
+- **Personagem em cena:** Duda e Caio nas 16 cenas (na placa FONTE também).
 - **Som:** nenhum efeito passa da voz enquanto ela fala (janelas de 0,4 s).
 - **Quadros iguais:** 44 tempos em ordem inversa e 11 em página nova saíram idênticos. Desenhar um quadro leva, em média, 0,02 s.
+
+### Júri e consertos (nota 7,5)
+**Obrigatórios**
+1. **106,6 a 112 s:** Caio sério desde o começo, susto em "rosto" (108,1), mão no peito e "Desculpa!" sem riso; o sorriso só volta depois do aceno da Duda.
+2. **114,6 a 120,5 s:** a frase fica grande até 116,45 e encolhe para uma faixa no alto, que fica até 120,3.
+3. **94,9 a 97,1 s:** balão mais alto, solto do placar, com um rabicho só, para o Caio; seta vermelha separada para a Duda.
+4. **121,6 a 129 s:** cada um longe da rede, peteca em 80%, quatro mãos na bola, tombo reto, placar à vista. Os balões de "falaram juntos" também saíram de cima do placar.
+5. **177,4 a 184 s (FONTE):** o título já entra se abrindo; Duda e Caio rebatem a peteca com a mão, e cada toque muda o placarzinho.
+6. **187,7 a 188,5 s:** voo pela esquerda, longe do selo. Em 121,6 s, a peteca mergulha na frente da cintura do Caio.
+7. **198,8 a 199,4 s:** o facho cai no espaço que falta; os outros três escurecem.
+8. **214,1 a 216,5 s:** lata → mão → boca → migalhas, três rodadas para cada um. Nada voa no rosto.
+
+**Opcionais**
+- **a.** Câmera uns 200 para o lado e objetos novos em várias distâncias (ver a planta). **b.** Mar de nuvens com a quadra pequenina numa abertura. **c.** Corridas de 0,9 s, macias, passando por arquibancada, árvore e amarelinha.
+- **d.** Arcos altos e lentos, sempre em movimento, com rastro de pontinhos. **e.** ESPERAR A VEZ vai de estrelinha. **f.** Cara calma, penas longe da bochecha.
+- **g.** Balão do bolo sobre a avó. **h.** Raios e "Ufa!" na palma. **i.** Sem sombra da peteca na festa. **j.** Duda 15 px mais alta.
+- **k.** Rosto e cor de balão iguais nos dois cartões. **l.** Círculo e triângulo em OPINIÃO. **m.** "Gritar" até 153,4 s, barras longe do muro. **n.** Duas palmas abertas embaixo da peteca no fim. **o.** Os dois efeitos trocados por um toque mais baixo.
+
+**Também mudou, por causa dos consertos:** "Olhe! Está aqui!" e o balão "bolacha" da cena 12 foram para a direita, para não tampar a palavra TOQUES.
+**Conferência depois dos consertos:** regras ✅ (3 avisos: motion blur, split text e holofote, que aqui é desenhado dentro do quadro) · palavras 0 · verificador fino 0 · erros 0 · nada parado · 0 quadro diferente em ordem inversa e em página nova · nenhum efeito acima da voz.
