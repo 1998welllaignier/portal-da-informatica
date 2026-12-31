@@ -4575,7 +4575,7 @@
   }
 
   /* -------- Importar alunos (lista colada ou arquivo) -------- */
-  const subConfig = k => `<div class="painel pp-barra"><span class="pp-missoes">${[["importar", "📥 Importar alunos"], ["ano", "📅 Ano letivo e aulas"], ["horarios", "🗓️ Horários"], ["ajustes", "🎛️ Ajustes da aula"], ["avisos", "📢 Avisos"]].map(([x, r]) => `<a class="pp-mis ${x === k ? "atual" : ""}" href="#/painel/${x}">${r}</a>`).join("")}<button class="btn btn-sec btn-peq" type="button" id="cfg-tema">🎨 Tema do portal (decoração por época)</button></span></div>`;
+  const subConfig = k => `<div class="painel pp-barra"><span class="pp-missoes">${[["importar", "📥 Importar alunos"], ["ano", "📅 Ano letivo e aulas"], ["horarios", "🗓️ Horários"], ["ajustes", "🎛️ Ajustes da aula"], ["avisos", "📢 Avisos"], ["plano", "📋 Plano"]].map(([x, r]) => `<a class="pp-mis ${x === k ? "atual" : ""}" href="#/painel/${x}">${r}</a>`).join("")}<button class="btn btn-sec btn-peq" type="button" id="cfg-tema">🎨 Tema do portal (decoração por época)</button></span></div>`;
   // 📅 26/12/2026: importar as listas novas sem ter virado o ano misturava os alunos antigos com os novos na mesma turma
   async function viradaAntes(cfg) {
     if (!(anoRelogio() > cfg.ano)) return true;
@@ -5222,7 +5222,7 @@
         if (sub === "placar") return await telaPlacar(u, arg);
         if (sub === "presenca") { location.replace("#/painel/panorama"); return; }
         // ⚙️ 26/12/2026: abre na última parte usada (antes era sempre 📥 Importar alunos)
-        const CFG = ["importar", "ano", "horarios", "ajustes", "avisos"]; if (CFG.includes(sub)) { try { localStorage.setItem("painel:cfg", sub); } catch (e) {} }
+        const CFG = ["importar", "ano", "horarios", "ajustes", "avisos", "plano"]; if (CFG.includes(sub)) { try { localStorage.setItem("painel:cfg", sub); } catch (e) {} }
         if (sub === "config") { let v = ""; try { v = localStorage.getItem("painel:cfg") || ""; } catch (e) {} location.replace("#/painel/" + (CFG.includes(v) ? v : "ano")); return; }
         if (sub === "panorama") return await telaPanorama(u);
         if (sub === "prova") return await telaProvaPainel(u, arg);
@@ -5238,6 +5238,7 @@
           lerAulas: tid => db().collection(DIARIO + "/" + tid + "/aulas").get(),
           ler: async t => { const em = Date.now(), [a, b, c, pr, pv] = await Promise.all([db().collection(DIARIO).doc(t.id).get(), db().collection(DIARIO + "/" + t.id + "/aulas").get(), alunosDaTurma(t.id), progressoDaTurma(t.id, true), db().collection("provas").where("turma", "==", t.id).get().catch(() => ({ docs: [] }))]);
             try { if (P.fotoDados && await fotoLigada()) P.fotoDados.guardar(t.id, c.map(x => x.id), pr, em); } catch (e) {} return [a, b, c, pr, pv]; } }, u);   // 🏛️ 25/12/2026 (js/sige.js)
+        if (sub === "plano") { const el = tela(topo(u, "config") + subConfig("plano") + `<div class="painel" id="pl-box"></div>`); ligarSair(el); return await P.plano.tela(el.querySelector("#pl-box")); }   // 📋 31/12/2026 (js/plano.js)
         if (sub === "avisos") return await telaAvisos(u);   // 📢 24/12/2026
         if (sub === "convidados") return await telaConvidados(u);   // 🎲 25/12/2026
         return await telaTurmas(u, sub === "turma" ? arg : null);
