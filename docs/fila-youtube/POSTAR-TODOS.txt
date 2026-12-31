@@ -1220,3 +1220,24 @@ Depois do vídeo, abra a Missão 2 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 66 · 66-6o-ano-3o-bim-M3-Variaveis.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 3: Variáveis: o galinheiro que perdeu a conta | Prof. Welington Laignier
+DESCRIÇÃO:
+No sítio da avó, o Bruno só precisava contar os ovos. Mas a Filomena, uma galinha que canta ópera, sempre atrapalha a conta! A Lara tem uma ideia: quem conta é o programa. Só que, no meio do caminho, um ovo pintadinho começa a rachar…
+
+Neste vídeo:
+• variável: uma caixinha com nome que guarda um valor
+• como criar uma variável no editor de blocos
+• definir troca o valor
+• alterar soma ao valor que já estava lá
+• usar o valor da variável na tela
+• juntar texto e variável numa frase
+• variável também guarda texto
+• tirar com o sinal de menos
+• onde eu uso isso: placar, vidas do jogo e saldo do ônibus
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
