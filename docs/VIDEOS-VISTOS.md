@@ -99,3 +99,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 68 | 6º 3º bim M5 · Listas e tipos de dados | 4:23 |
 | 69 | 6º 3º bim M1 · Meu primeiro programa | 4:32 |
 | 70 | 6º 3º bim M7 · Desafios de lógica | 4:34 |
+| 71 | 6º 3º bim M6 · Projeto: meu joguinho | 4:27 |
