@@ -78,14 +78,25 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 8 i
 - **Cena 3:** a Lara não aparece no close do Bruno. As perguntas saem do livro em molas de papel. O nariz fica vermelhinho, sem machucar.
 - **Cena 5:** sem match cut: o contorno no papel se levanta como dobradura quando a voz diz Fubá.
 - **Cena 6:** o bloco da cena 3 cai do editor antes do programa novo. A linha acende com a ilha subindo; depois a câmera desce até a página. A lua sobe acesa e apaga em “apagada”.
-- **Cena 7:** cinco contornos tracejados e numerados mostram a escada planejada. O repita sai da gaveta com 3, como no editor, e vira 5 em “cinco”. O programa roda desde o começo: a lua acende e apaga de novo antes dos degraus.
-- **Cena 8:** o Fubá já espera no quinto degrau e só encosta na lua quando a última linha aparece. ANIMAÇÃO mostra uma imagem que muda e um texto que muda.
+- **Cena 7:** cinco contornos tracejados e numerados mostram a escada planejada. O repita sai da gaveta com 3, como no editor, e vira 5 em “cinco”. O programa roda desde o começo, com a noite já apagada.
+- **Cena 8:** o Fubá já espera no quinto degrau e só encosta na lua quando a última linha aparece. No clique, a escada desce e sobe rápido, porque a história recomeça. ANIMAÇÃO mostra uma imagem que muda e um texto que muda.
 - **Cena 9:** há um clique em Rodar em “dizia”, e as frases com o buraco saem na voz. O Fubá fica meio dobrado e só some em “Sumiu!”.
 - **Cena 10:** cem cartões contados (20 × 5).
 - **Cena 12:** o balão mostra livros de barco, gato, baleia, robô e castelo; o último é cinza, com uma vírgula tracejada. A dupla chega brava e fica triste com ela.
-- **Cena 13:** o valor muda no bloco; a caixinha só troca de Fubá para Vírgula depois do Rodar. O Fubá pula para a cadeirinha, e a lua acende em “acendeu”. Sem match cut e sem segundo pullback: a câmera fecha na Vírgula com a lua.
+- **Cena 13:** o valor muda no bloco; a caixinha só troca de Fubá para Vírgula depois do Rodar. O Fubá pula para a cadeirinha, embaixo da lua, e a lua acende em “acendeu”. Sem match cut e sem segundo pullback: a câmera fecha na Vírgula com a lua.
 - **Cena 14:** desenho do pintinho, tirinha da flor e jogo com a mesma etiqueta de estrela em três falas (sem nome escrito).
 - **Final:** o livro se fecha e a capa diz “ME CONTE OUTRA”; a Vírgula se enrola e vira o ponto final.
 - **Efeitos:** letra-janela 1 · holofote 1 (9) · rastro na corrida (9) e no salto (13) · pullback e match cut 0 pela função (na 8 a câmera se afasta). Nenhuma peça 3D, nenhum emoji do sistema.
 - **Transições:** 1, 2, 4, 5, 6, 9, 10, 11, 14 e 15; por dentro, nas cenas 3, 8 e 13. As outras continuam no mesmo lugar.
 - **Personagem em cena:** 16 de 16.
+
+### Depois do júri (31/12/2026, nota 8,4)
+1. **Lápis (10):** a mão só aparece enquanto o Bruno segura; depois o lápis cai e fica inteiro no chão. 2. Ele passa na frente do peito, longe do rosto.
+3. **Livro (1 e final):** a capa, com lombada e moldura, aparece durante todo o abre e fecha.
+4. **Mordida (1):** os furos se somam, da beirada perto da boca para dentro.
+5. **Aplausos (13):** a cadeirinha foi para a direita da escada; a câmera fecha só no Fubá em “aplaudiu”, com palmas maiores, e abre em “Missão cumprida!”.
+6. **Bocejo (3):** plano mais aberto, sem selo nem fita no cabelo.
+7. **Buracos da Tela** menores que a linha. 8. **Realce do nome** com espaço antes da palavra seguinte.
+9. **Último quadro:** o livro vem para a frente, com ME / CONTE / OUTRA em três linhas, e a Vírgula fecha a frase como ponto final, sem encostar em letra nem moldura.
+10. **Som:** cada efeito foi medido contra a voz em volta (trechos de 50 ms). Os 29 que passavam, e vários vizinhos, foram trocados por sons mais baixos; a festa da 13 foi para a pausa depois de “cumprida!”.
+- **Outros:** COMEÇO com folga nas fitas; câmera da 6 sem braço na borda; setinha embaixo dos blocos, fora do texto; fio de luz atrás do Fubá; Vírgula entra pela página, e não por trás do selo (9); “?” ao lado da lua apagada (9); plano da letra F sem pedaços no alto; a caixinha pulsa no clique de Rodar (11); Vírgula só cabisbaixa até “chorando”; dupla mais alta na 12; na despedida, a Vírgula dança, os degraus acendem em onda e o Fubá trota.
