@@ -102,3 +102,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 63 | 9º 2º bim M7 · Ransomware e backup | 4:23 |
 | 64 | 9º 2º bim M8 · Esteganografia | 4:19 |
 | 73 | 7º 3º bim M1 · Protocolos | 4:38 |
+| 74 | 7º 3º bim M2 · HTTP, HTTPS e o cadeado | 4:39 |
