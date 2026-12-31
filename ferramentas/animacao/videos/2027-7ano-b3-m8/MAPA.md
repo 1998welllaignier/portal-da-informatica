@@ -1,0 +1,53 @@
+# 🗺️ Mapa do vídeo · 7º ano · 3º bimestre · Missão 8 (extra) · Debate respeitoso: a peteca não pode cair!
+
+**Mundo (uma frase):** na **Quadra das Conversas**, cada conversa é uma **peteca**: argumento é o empurrão que a mantém no ar, ataque pessoal é esquecer a peteca para mirar na pessoa, e a grande questão do dia é se o que está na lata da avó se chama **biscoito ou bolacha**.
+
+**Troca em relação à ideia do diretor:** o rio e a ponte saíram, para ficar longe da ponte de três tábuas do 9º ano. A peteca é brinquedo brasileiro, já traz a expressão “não deixar a peteca cair” (manter a conversa viva) e mostra com o corpo as quatro regras: dar impulso, esperar a vez, acompanhar até chegar e terminar sem perdedor. **Longe do 8º (travesseiro de penas):** uma peteca só, inteira; nenhuma pena voa.
+
+**Personagens fixos da série (7º):** **Duda** (cabelo longo; arco: teimosa → magoada por um instante → apressada → boa ouvinte) e **Caio** (cabelo curto; arco: teimoso → passa do ponto → arrependido → argumentador). Coadjuvantes: a **peteca** (carinha preocupada, base vermelha, quatro penas coloridas) e a **avó do Caio** (avental, só no fim).
+**Regra do jogo:** no muro, o quadro **AS REGRAS DA QUADRA**, com quatro lâmpadas apagadas, **sem número**, desde a cena 2. Acendem nesta ordem da história: dar um motivo (5) · esperar a vez (8) · ouvir até o fim (9) · aceitar discordar (12). Ao lado, o placar **TOQUES**, que zera a cada queda.
+**Placar em cada cena:** cena 4: 1 · cena 5: 2 · cena 6: cai, 0 · cena 8: 1 e cai · cena 9: 1 e cai · cena 10: 1 a 10 · cena 11: 20 · cena 12: 30 · cena 13: para em 30, e a peteca pousa.
+**Elemento que costura:** a peteca que detesta cair (começa suando, termina cochilando na tampa) e a lata, que chega sem nome e sai com dois.
+
+Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 8 inteira) e com as atividades (`dados/atividades/informatica-7ano-2027-3bim.js`, m8, revisão e recuperação) em 31/12/2026.
+**O que não pode aparecer (voz ou tela), porque é item de atividade:** as frases da tabela da apostila (jogo lento, praça que reabre, quadra longe, “você não sabe nada”, “cala a boca”, “ninguém liga”) · celular na aula, recreio maior, passeio caro, futebol e vôlei, cor azul · “porque sim” · “Qual é a fonte?” como pergunta-resposta · a **ordem** das regras no Básico (ouvir, esperar, dar um motivo, aceitar) e a do Turbo (ouvir, discordar, motivo, fonte, ouvir): lâmpadas sem número, e a história acende em outra ordem.
+
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Abertura de Oscar | Quadra ao sol, vista do chão; a peteca desce devagar, de olhos arregalados, e duas sombras de mão aparecem dos dois lados; **PETECA** com a quadra dentro das letras; subtítulo amarelo “DÁ PARA DISCORDAR SEM BRIGAR?”; faixa “Prof. Welington Laignier” | parallax · track matte em PETECA |
+| 1 | A avó do Caio… uma quadra | T2 Situação | Personagem atuando | Mesa da festa; lata aberta, rodelas **finas e chatas**; tampa em branco e um pincel; balões BISCOITO! e BOLACHA!, cada vez maiores; no último, as linhas da toalha escorrem para o chão e viram as linhas da quadra | match cut (1/2): toalha → quadra |
+| 2 | Bem-vindos… suando | T3 → T4 Lugar | Cenário em camadas | **Plano assinatura:** a câmera sobe com a peteca, vê a quadra inteira (Duda de um lado, Caio do outro, rede baixa no meio, muro com quatro lâmpadas apagadas, placar TOQUES em 0) e desce com ela; a peteca enxuga a testa | pullback (1/2) |
+| 3 | Discordar é feio?… um assunto | T5 Dois conceitos | Placa + cena | Placa **DEBATE**: dois balões de cores diferentes ligados pela peteca; depois, **OPINIÃO**: um balão só, com um biscoito desenhado; entre eles, uma ideia pequenina passa de lado a lado e volta maior | mask reveal em DEBATE |
+| 4 | A Duda sacou… de um jeito | T2 Erro → T5 Conceito | Comédia | Saque fraquinho; a peteca sobe um palmo e cai de bico, com cara de quem já sabia; TOQUES 1; placa **ARGUMENTO** = o motivo; a palavra vira uma seta embaixo da peteca | mask reveal em ARGUMENTO |
+| 5 | Acendeu uma regra… pirueta | T2 Acerto | Personagem atuando | 1ª lâmpada: DAR UM MOTIVO; no balão da Duda, “porque” com brilho e três desenhos, um por palavra: redondo, quadrado, de polvilho (argolinha); a peteca dispara e faz uma pirueta; TOQUES 2 | motion blur na peteca |
+| 6 | Mas o Caio… ideia dela | T12 Virada | Personagem atuando, música baixa | A peteca desce em direção ao Caio, que olha para a Duda, e não para ela; o balão dele sai **com ponta para a Duda**; ploft; a peteca cai sozinha; o sorriso da Duda some; placa **ATAQUE PESSOAL**, com duas setas: uma para a ideia (apagada), outra para a pessoa (acesa) | silêncio curto · aproximar no rosto da Duda |
+| 7 | O Caio viu… do outro lado | T5 Conceito-chave | Luz suave | O Caio passa por baixo do placar, vai até a Duda e pede desculpas; ela aceita com um aceno; juntos, levantam a peteca; frase sozinha na tela: **CRITIQUE A IDEIA, NÃO A PESSOA** (3 s, 1 s de respiro); a mão do Caio treina: vai na peteca | mask reveal na frase |
+| 8 | De novo!… de cada vez | T2 Erro → regra | Comédia | Quatro mãos fecham na peteca ao mesmo tempo; balão BISCOLACHA!; ela escapole, ploft, e ganha um copo d'água com canudinho; 2ª lâmpada: ESPERAR A VEZ; as luvas dos dois acendem, uma de cada vez | split text em BISCOLACHA |
+| 9 | O Caio recomeçou… mais alto | T2 Erro → regra | Comédia | O balão do Caio ainda está sendo escrito (“porque…”), e a Duda já rebate o vento e dá uma voltinha; a peteca chega depois e cai ao lado dela; 3ª lâmpada: OUVIR ATÉ O FIM; o volume de um balão que gritava abaixa | câmera lenta curta |
+| 10 | Dessa vez… gostando! | T2 Acerto | Personagem atuando | A Duda, mãos prontas, espera o balão do Caio ficar completo (rodela chata e redonda); só então rebate, com o balão dela (uma família de biscoitos no retrato, e a bolacha no meio); vai, volta; TOQUES sobe até 10; a peteca abre um olho, depois o outro | câmera acompanha a peteca |
+| 11 | E dá para ir… das nuvens | T5 Conceito | Adesivo + cena | Placa **FONTE** = de onde veio a informação; livro, jornal e site com ✓, um por palavra; o Caio abre um dicionário grosso, dedo na palavra **bolacha** (só a palavra, sem o texto do verbete); a peteca sobe, atravessa uma nuvem e volta com um chapeuzinho de algodão; TOQUES 20 | mask reveal em FONTE · motion blur |
+| 12 | A Duda voltou… tudo bem | T5 Regra | Personagem atuando | Ela folheia **para trás** e acha **biscoito**; os dois balões continuam diferentes, do mesmo tamanho; os dois riem; 4ª lâmpada: ACEITAR DISCORDAR (2 s); TOQUES 30 | glow na última lâmpada |
+| 13 | Quatro regras acesas!… Missão cumprida! | T14 Vitória (ecoa a 1) | Personagens felizes | A peteca pousa na tampa da lata; a quadra volta a ser a toalha; na tampa: BISCOITO · BOLACHA, do mesmo tamanho; mãos esvaziam a lata; a avó olha, põe a mão na testa; em “bolo”, um balão mostra um bolo alto e fofo; a dupla se olha e cai na risada; confete | match cut (2/2): quadra → toalha · pullback (2/2) |
+| 14 | Onde eu uso isso?… da escola | T15 Onde eu uso | Adesivos do dia a dia | Três adesivos: vídeo com comentários; grupo da turma com dois lugares de passeio desenhados; urna de papelão do grêmio, com cartazes **sem nome, número nem cor de partido** | wipe na entrada |
+| 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 8”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** a peteca cochila na tampa, escorrega, a dupla estica as mãos ao mesmo tempo, e ela fica no ar, sorrindo; “Prof. Welington Laignier” | — |
+
+**Contagem:** 16 cenas · 560 palavras. **Efeitos:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 0/2. **Câmera:** subir e descer com a peteca (2, plano assinatura), aproximar no rosto (6), acompanhar a troca de passes (10), atravessar a nuvem (11), afastar (13).
+**Personagem em cena:** 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15 (13 de 16).
+**Termos e onde são explicados:** debate e opinião (3) · argumento (4) · ataque pessoal (6) · fonte (11) · polêmico e grêmio (14).
+**Perguntas rápidas:** 1 → cena 7 · 2 → cena 6 · 3 → cena 4 · 4 → cena 12 · 5 → cena 11.
+**PRONÚNCIA:** a missão não tem sigla nem termo em inglês; a seção não existe.
+
+**Testes da metáfora:**
+- Na peteca de verdade, marca ponto quem faz cair no campo do outro. **Aqui, não:** a quadra diz a sua regra na cena 2 (se cair, a conversa trava), e o placar conta **toques dos dois juntos**. Nunca mostrar ponto para um lado nem vencedor.
+- O argumento empurra a peteca, não a pessoa: a seta sai sempre de baixo da peteca.
+- “É biscoito e pronto” é opinião sem motivo: sobe pouco, mas não é ataque. O ataque é outro erro (6) e tem outra cara.
+- A fonte prova o que ela diz, e só: as duas palavras existem no dicionário. Não prova quem “ganhou”, e é por isso que a mesma fonte serve aos dois.
+- No fim, a peteca **pousa**, não cai: o debate acabou bem, sem todo mundo pensar igual.
+
+**Cuidados de montagem:** as rodelas são finas desde a cena 1 (é a pista da piada do bolo); **nada** de bolo, forma ou receita na tela antes da avó falar · os dois nomes têm sempre o mesmo tamanho e destaque; o vídeo não toma partido nem mostra mapa ou região do Brasil · a mágoa da Duda é respeitada: a peteca não faz graça nas cenas 6 e 7 · nenhuma mão encosta em pessoa; peteca nunca acerta rosto · os dois jogam no chão plano, sem subir em nada · lâmpadas sem número, posição em roda ou em quadrado · o dicionário é genérico, sem marca, e não mostra definição · na cena 11, o “site confiável” não tem endereço · a lata tem a tampa em branco até a 13 · barulho de toque da peteca baixo, fora das definições.
+
+**O que eu não tenho certeza (para o professor):**
+1. **Turbo:** a apostila e o portal pedem para montar uma boa resposta, na ordem. O vídeo ensina cada parte, mas não mostra a sequência pronta.
+2. O “biscoito ou bolacha” é briga antiga e bem-humorada entre regiões do Brasil. O vídeo não cita região. As duas palavras estão nos dicionários; não consegui abrir um na internet hoje para copiar o verbete, então a voz só diz que elas **estão** lá.
+3. “Você não entende nada de lanche” é o ataque pessoal mais leve que encontrei; vem seguido de desculpas.
+4. Nenhum erro encontrado na apostila desta missão.

@@ -27,3 +27,5 @@ Se aparecer erro vermelho ao publicar, não publique: tire um print e mande para
 7. **Conferir o painel.** "Espere 1 minuto. Abra o portal, entre no painel e veja se as turmas aparecem. Apareceram?"
 8. **Conferir o aluno.** "Abra uma janela anônima (Ctrl + Shift + N), entre no portal com o código do aluno de teste e abra uma missão. Abriu?"
 9. **Fechar.** Se tudo abriu: anotar no Quadro a data da publicação. **Se algo falhou:** na aba Regras, colar o texto do arquivo regra-antiga e clicar em Publicar. Tudo volta como estava, e nenhum dado de aluno é perdido, porque a regra só diz quem pode ler e gravar.
+
+**✅ 30/12/2026, 14h49:** regra nova publicada pelo professor (179 linhas, idêntica à `docs/firestore.rules` da `main`, conferida pela 🏭 antes e depois). A página inicial abre normal. **Falta** conferir o painel e a entrada do aluno de teste. **Lição:** na 1ª colagem sobrou um pedaço da regra antiga embaixo e a tela não mostrou erro. Apagar tudo, ver o editor vazio, colar e conferir a última linha (179) antes de publicar.

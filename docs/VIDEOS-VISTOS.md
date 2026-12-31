@@ -89,3 +89,7 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 58 | 8º 2º bim M7 · Sistemas distribuídos: um herói ou milhares | 4:14 |
 | 59 | 8º 2º bim M8 · Velocidade da internet: por que demora tanto | 4:13 |
 | 60 | 9º 2º bim M4 · Criptografia hoje: chaves e HTTPS | 4:40 |
+| 61 | 9º 2º bim M5 · Senhas e armazenamento seguro | 4:19 |
+| 62 | 9º 2º bim M6 · Projeto: programa por eventos | 4:28 |
+| 63 | 9º 2º bim M7 · Ransomware e backup | 4:23 |
+| 64 | 9º 2º bim M8 · Esteganografia | 4:19 |

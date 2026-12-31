@@ -1117,3 +1117,86 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 61 · 61-9o-ano-2o-bim-M5-Senhas-e-armazenamento-seguro.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 5: Senhas: quem guarda a sua? | Prof. Welington Laignier
+DESCRIÇÃO:
+O celular do Rafa apitou: o site do jogo sofreu um vazamento de dados, e ele usava a mesma senha em todos os lugares! A Júlia nem piscou: um site sério não guarda a senha escrita. Para descobrir o que ele guarda, os dois descem ao porão do site e encontram um laboratório cheio de monstrinhos.
+
+Neste vídeo:
+• vazamento de dados: quando dados de um site são roubados e espalhados
+• hash: o resumo da senha, que não pode ser desfeito
+• a mesma senha dá sempre o mesmo hash; uma letra diferente muda tudo
+• por que senha fraca dá para adivinhar
+• senha forte: 12 caracteres ou mais, nada pessoal e tudo misturado
+• frase-senha: longa e fácil de lembrar
+• uma senha para cada conta e o gerenciador de senhas
+• verificação em duas etapas
+• onde eu uso isso: contas de jogos, redes sociais, avisos de vazamento e SMS
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 62 · 62-9o-ano-2o-bim-M6-Projeto-programa-por-eventos.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 6: Programa por eventos: o ninja contra o alarme | Prof. Welington Laignier
+DESCRIÇÃO:
+A turma precisa criar o alarme da sala de informática. A Júlia programou, o Rafa se vestiu de ninja para testar... e a sirene disparou antes de ele sair do lugar! O que faltou? A resposta está na casa do ninja, onde o piso canta quando alguém pisa.
+
+Neste vídeo:
+• evento: algo que acontece e que o programa percebe
+• ação: o que o programa faz quando o evento acontece
+• primeiro o evento, depois a ação
+• sensor: movimento, luz e temperatura
+• os cinco passos do projeto: listar, decidir, escrever, testar e apresentar
+• regra: quando acontecer isso, faça aquilo
+• variável: a caixinha que conta os erros
+• o bloco se e a condição verdadeira
+• onde eu uso isso: jogos, celular e portão eletrônico
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 63 · 63-9o-ano-2o-bim-M7-Ransomware-e-backup.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 7: Ransomware e backup: o caso dos brinquedos trancados | Prof. Welington Laignier
+DESCRIÇÃO:
+Véspera da feira de ciências: o Rafa foi abrir o trabalho, e nada abriu. Na tela, só um aviso pedindo dinheiro! Imagine o computador como uma loja de brinquedos à noite e um ladrão de pantufas que não leva nada: ele tranca tudo e fica com a chave. Quem salva a história são os brinquedos gêmeos.
+
+Neste vídeo:
+• ransomware: o malware que tranca os arquivos e pede resgate
+• por que não pagar o resgate
+• backup: a cópia de segurança dos arquivos
+• HD externo, cabo USB e pen drive
+• terminou o backup? desligue o HD
+• guardar na nuvem
+• os cinco passos para agir, na ordem certa
+• a regra 3-2-1
+• onde eu uso isso: hospitais, celular e trabalhos da escola
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 64 · 64-9o-ano-2o-bim-M8-Esteganografia.mp4
+TÍTULO: 9º ano · 2º bim. 2027 · Missão 8: Esteganografia: o segredo está na sua frente | Prof. Welington Laignier
+DESCRIÇÃO:
+Dia de festa na galeria de arte! A foto mais bonita é um ipê amarelo, da Júlia, mas quem posa na frente dela é o Conde Cópia: fui eu que fiz! A Júlia só sorriu, porque a foto dela guarda um segredo que ninguém nem percebe que existe.
+
+Neste vídeo:
+• criptografia esconde o que a mensagem diz
+• esteganografia esconde que a mensagem existe
+• acróstico: as primeiras letras das linhas formam uma palavra
+• a lenda do mensageiro da Grécia antiga
+• pixel: cada pontinho da foto é guardado em números
+• como guardar letras dentro de uma foto
+• marca d'água invisível: mostra quem é o dono
+• onde eu uso isso: fotos, filmes, jogos de enigma e poemas
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 9º ano · 2º bimestre 2027
