@@ -67,3 +67,31 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 3 i
 1. A voz diz “alterar vidas por menos um” como exemplo da apostila; no editor, o aluno digita −1 no bloco.
 2. A avó, a Filomena e o pintinho cantor são inventados.
 3. O placar que “muda a cada gol” está na apostila; o vídeo não mostra os números do Desafio.
+
+## O que mudou na montagem (31/12/2026)
+- **Um galinheiro só, da cena 1 à 13:** cesto em cima do caixote (esquerda, placa verde NO CESTO), computador no meio, fila de ninhos na prateleira (direita, placa rosa NO NINHO). O sítio e a casa da avó aparecem pelas janelas.
+- **Linhas do tempo únicas** no topo do `cenas.js` (`T_OVOS`, `T_CANTORA`, `T_PINT`, `T_POE`, `PINT`): a contagem do cesto e o valor de cada ninho são os mesmos em qualquer cena.
+- **Placar entre os dois:** uma plaquinha com o número do cesto, o sinal (✓ ou ≠) e o número do ninho. O sinal entra só em “Deu certo!”, “Ué!”, “sete no cesto”, “Mas a tela” e depois de “vira seis”.
+- **Ovos do cesto contados na tela:** etiquetas 1 a 4 (cena 5), 1 a 7 (cenas 5 e 7) e 1 a 6 (cenas 11 e 12). O pintadinho é sempre o terceiro da frente.
+- **Nada roda antes do clique em ▶ Rodar.** O valor sai voando do número do bloco e pousa no ninho.
+- **Blocos conferidos com o editor de verdade** (Blockly do portal, aberto e fotografado): nomes, cores das gavetas, “criar texto com” em duas linhas, engrenagem azul com a caixinha “unir / item”.
+- **Cena 2:** a caixinha de exemplo se chama “idade” e guarda 10 (não aparece em nenhuma atividade e não se confunde com os ovos).
+- **Cena 3:** a caixinha vira ninho numa nuvem de palha, no mesmo lugar (sem a peça de corte de forma: 0/2).
+- **Cena 4:** o cesto fica coberto por um pano xadrez (ainda não é hora de comparar), e o pano sai em “No cesto”. O ovão que tenta entrar junto quica duas vezes e vai embora.
+- **Da cena 4 em diante**, a Lara fica perto do cesto e o Bruno perto do ninho.
+- **Cena 5:** três galinhas aparecem por trás do cesto e botam um ovo cada uma.
+- **Cena 6:** replay numa moldura: o 3 empurra o 4, que rola até o chão e some em “embora”. Depois a fita volta, e o ovão mostra “4 + 3”; o 7 só aparece na cena 7.
+- **Cena 7 → 8:** o quadro DEFINIR TROCA · ALTERAR SOMA fica até o começo da 8, para dar tempo de ler.
+- **Cena 9:** no fim, o terceiro “item” entra na caixinha da engrenagem e o bloco ganha mais um espaço.
+- **Cena 10:** a Filomena canta no tapete, no chão (**ninguém sobe em caixote**).
+- **Cena 11:** a Tela do programa ocupa o painel inteiro (“Ovos: 7”); em “Quem muda”, o painel mostra os blocos.
+- **Cena 12:** o sinal de menos aparece grande e sozinho em “sinal”, e vira −1 em “um”.
+- **Cena 13:** o cartaz muda depois do Rodar. A Filomena desmaia num monte de palha, com a asa na testa, e espia com um olho.
+- **Cena 14:** cada cartão tem a placa da variável e um ninho com o valor: placar 2 → 3, vidas 3 → 2, saldo 20 → 16 → 12.
+- **Despedida:** a Filomena acorda e canta em dueto com o pintinho; a dupla bate as mãos ao lado.
+- **Canto:** som `cuco`, só depois do terceiro “có!” (12,0 s e 177,8 s), no fim de “ópera” (224,0 s) e no dueto final.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (6) · riscos de velocidade (10 e 13).
+- **3D:** nenhuma peça nova; só `bola` e `cartaoBus` (14). Ovo, cesto e ninho ficaram em 2D, porque tremem, racham e trocam de valor.
+- **Personagem em cena:** 14 de 16 (fora: 0 e 14).
+- **Quadros iguais:** 47 tempos pedidos sozinhos, em página nova, saíram idênticos aos da sequência.
+- **Legenda (trocas):** “Ovos: 7”, “Hoje canta Filomena”, “Ovos: 6”, “Pintinhos: 1”. Depois dos dois-pontos há um caractere invisível, para a legenda não se partir em duas.
