@@ -1301,3 +1301,24 @@ Depois do vídeo, abra a Missão 1 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 70 · 70-6o-ano-3o-bim-M7-Desafios-de-logica.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 7: Desafios de lógica: a gata que adivinhava tudo errado | Prof. Welington Laignier
+DESCRIÇÃO:
+Madame Bigode, a gata que adivinha tudo! Ela olha a bola de cristal e só vê um peixe. Atrás da cortina, um computador prepara biscoitos, e só ganha o lanche quem disser quantos vão sair antes de rodar o programa. O Bruno chuta. A Lara lê os blocos. Quem acerta?
+
+Neste vídeo:
+• prever não é chutar: é seguir os blocos, um por um
+• a tabela para rastrear o valor da variável
+• bug: o erro do programa
+• depurar: achar e consertar, um erro de cada vez
+• ordem trocada
+• bloco fora do lugar
+• número errado
+• comparação errada: maior, ou maior ou igual
+• onde eu uso isso: jogos, contas e receitas
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
