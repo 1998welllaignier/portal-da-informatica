@@ -28,6 +28,7 @@
 | 37 | 6º 2º bim M3 · Repetição: o cachecol que não acabava mais | viu inteiro em 26/12: "Esse eu assisti do começo ao final. O do cachecol! Perfeito! Os detalhes. Parabéns." |
 | 38 | 7º 2º bim M2 · O caminho mais curto: a expedição dos rios | 26/12: "foi esse que eu assisti e aprovei. Da expedição na Amazônia." |
 | 39 | 8º 2º bim M1 · Como a internet funciona: o caminho dos pacotes | viu em 26/12 à noite: "Assisti o formigueiro" e "Formigueiro aprovado 👏👏" |
+| 65 | 6º 3º bim M2 · Repita e se: o lava-rápido do elefante | 31/12: "Eu assisti o lava rápido e aprovei." |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
@@ -93,7 +94,6 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 62 | 9º 2º bim M6 · Projeto: programa por eventos | 4:28 |
 | 63 | 9º 2º bim M7 · Ransomware e backup | 4:23 |
 | 64 | 9º 2º bim M8 · Esteganografia | 4:19 |
-| 65 | 6º 3º bim M2 · Repita e se | 4:32 |
 | 66 | 6º 3º bim M3 · Variáveis | 4:30 |
 | 67 | 6º 3º bim M4 · Um bloco para muitos casos | 4:18 |
 | 68 | 6º 3º bim M5 · Listas e tipos de dados | 4:23 |
