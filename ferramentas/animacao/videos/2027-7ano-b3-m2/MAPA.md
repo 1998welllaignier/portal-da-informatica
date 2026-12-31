@@ -52,3 +52,37 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 2 i
 
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
 **Não mostrar na tela:** cifra de três casas com GOL ou SENHA (Turbo "Embaralhe como o https").
+
+## O que mudou na montagem (31/12/2026)
+- **Uma rua só** (`rua()`, 0 a 3830 px): casa do Caio à esquerda, três casinhas, a placa "Rua dos Papagaios", o terreno vazio e o Clube do Boto no fim, à direita. A mensagem anda pendurada numa linha entre os postes. A janela do quarto mostra essa mesma rua: no plano assinatura (cena 2), a câmera sai por ela sem corte.
+- **Elenco contado:** 40 papagaios, sempre nos mesmos lugares (o chefe é o do poste do meio). Na cena 4, "Quarenta papagaios leram!" conta os 40 da tela.
+- **Tempo de cada palavra:** marcas de `palavras.js/json` acertadas pela onda da voz e pelo Whisper. O título termina em 7,28 s (o corte da cena 0 estava no meio dele, em 4,7 s); "Clube do… Bote" (10); "Tinha cadeado" (8); "e cadeado? Tem. O nome? … com O no fim. Entrou!" (13). O texto não mudou.
+- **Abertura:** subtítulo amarelo "UM SEGREDO NO BICO DO PAPAGAIO!" (é o subtítulo do vídeo; "QUEM ESTÁ LENDO A SUA SENHA?" saiu).
+- **Cena 1:** o cartão sai da tela e passa pela janela antes do grito. A senha velha tem 12 bolinhas (batata frita, com o espaço); a nova tem sempre 8.
+- **Cena 3:** a sigla vira três placas penduradas no fio da rua (HT, T, P); a tradução entra embaixo, na ordem da voz. O exemplo de hipertexto é uma página sobre o boto-cor-de-rosa.
+- **Cena 5:** a mensagem do exemplo é QUERO JOGAR!; embaralhada, as mesmas letras viram G!RUO QAJREO, sem formar palavra. A mesma sopa de letras volta no segredo do final.
+- **Cena 7:** o S que falta aparece tracejado, com ✗, e a janela da casa se fecha com a senha dentro.
+- **Cenas 8 e 9:** a mensagem chega no computador, não no celular (o Caio clica e já está com os dedos no teclado). Quem cobre a última letra é o chefe: pousa em cima do monitor para espiar, com a asa pendurada na frente da tela. A página falsa abre no lugar, sem crescer, para a letra nunca aparecer. "SERÁ?" escurece só a página; o endereço continua à vista.
+- **Cena 10:** o focinho fura a janela pintada da fachada em "focinho", antes de a cobra existir na tela; a fachada vira em "estava", e a cobra se levanta em "cobra". O letreiro da fachada diz CLUBE DO BOTO (ela imita); quem denuncia é o endereço da plaquinha, clubedobote.exemplo.
+- **Cena 11:** os dois cartões ficam na tela até o fim, e a viagem da carta até a cobra acontece embaixo, dentro de um pensamento tracejado do Caio.
+- **Cena 12:** três nomes parecidos, só com a última letra trocada (bote, bota, botu); depois, os dois caminhos lado a lado.
+- **Cena 13:** ✓ na ordem da voz: digitado por mim, HTTPS e cadeado, nome do site. A fachada tomba quando a cobra vai embora.
+- **Etiquetas neutras:** "CARA NOVA", "OLHE BEM", "MAIS PERTO", "MAIS UMA COISA", "A HORA DA SENHA".
+- **Efeitos:** pullback 2/2 (2 e 13) · match cut 0 · letra-janela 1 · glitch 1 (10, fraco, sem clarão) · holofote 1 (4). **3D:** nenhum.
+- **Som:** gritos (cuco) só nas pausas; nenhum efeito passa da voz enquanto ela fala.
+- **Quadros iguais:** 44 tempos em ordem inversa e 11 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 8,4)
+- **Tempo das palavras:** cena 8, "clicou" 144,45 · "Tinha" 145,42 · "HTTPS" 145,88; cena 13, "lição" 232,05 · "leia" 232,84 (e as vizinhas). O texto não mudou.
+- **Chefe na barra (8, 9 e 10):** maior (no monitor, 1,5; na barra gigante, 1,6), com asa aberta de verdade: três camadas e penas soltas na ponta. A última letra fica coberta até "Bote!"; o T continua à vista. A câmera deixa o topete abaixo da plaquinha em todas as tomadas.
+- **Cena 8:** "Então é seguro!" só abre com a câmera já no Caio, no alto da parede, longe do chefe e do endereço.
+- **Topete:** câmera mais alta em 30 a 32 s e no LEIA O NOME!; o título RUA DOS PAPAGAIOS sai em 29,6 s.
+- **Cadeado e ajustes:** mais espaço entre o ícone e o "h" em todas as barras; círculo laranja solto do texto.
+- **Caio:** sai inteiro do quadro nas aproximações (4, 8 e 13) e cabe inteiro nas cenas 9 e 11.
+- **Cena 9:** etiquetas mais afastadas, pulo menor, cartão "página lá dentro" longe do cotovelo.
+- **Placa da rua:** letra menor; no cartão final, sem placa.
+- **".exemplo"** em azul mais claro nas cenas 10 e 13: o nome do site vai até a barra, e só a letra trocada tem destaque.
+- **Cena 11:** o segundo cartão agora diz "NÃO prova que o site é honesto", com sinal de atenção no lugar do ✗.
+- **Fio e caixa de cartas:** o fio fica preso na janela do Caio, e a caixa do terreno tem poste próprio, sem sumir quando a fachada vira.
+- **Cena 12:** o tracejado vermelho sai do "clique aqui"; teclado com teclas.
+- **Também:** cartão da cena 2 já começa na rua; rabicho da fala da Duda sem cruzar o rosto; telhado da cena 7 sem papagaio cortado; "https://portal.exemplo" e "clubedobote.exemplo" na 14; HTTP, HTTPS maior e mais baixo ao nascer.

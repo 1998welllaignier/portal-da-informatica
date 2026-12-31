@@ -1200,3 +1200,228 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 9º ano · 2º bimestre 2027
+
+✅ professor ASSISTIU E APROVOU em 31/12 · 65 · 65-6o-ano-3o-bim-M2-Repita-e-se.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 2: Repita e se: o lava-rápido dos bichos gigantes | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara e o Bruno abriram um lava-rápido só para bichos gigantes! Quem lava é uma máquina, que faz tudo o que o programa manda. O primeiro cliente é um elefante enlameado, com um barulhinho muito estranho na tromba. O que será?
+
+Neste vídeo:
+• repita: um bloco no lugar de muitos
+• dentro do repita, repete; fora, roda uma vez só
+• se e senão: a máquina escolhe um caminho
+• condição: uma pergunta de sim ou não
+• verdadeiro e falso
+• comparar: igual, maior, menor, maior ou igual
+• o se sem senão
+• onde eu uso isso: polichinelos, dia frio e jogos
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 66 · 66-6o-ano-3o-bim-M3-Variaveis.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 3: Variáveis: o galinheiro que perdeu a conta | Prof. Welington Laignier
+DESCRIÇÃO:
+No sítio da avó, o Bruno só precisava contar os ovos. Mas a Filomena, uma galinha que canta ópera, sempre atrapalha a conta! A Lara tem uma ideia: quem conta é o programa. Só que, no meio do caminho, um ovo pintadinho começa a rachar…
+
+Neste vídeo:
+• variável: uma caixinha com nome que guarda um valor
+• como criar uma variável no editor de blocos
+• definir troca o valor
+• alterar soma ao valor que já estava lá
+• usar o valor da variável na tela
+• juntar texto e variável numa frase
+• variável também guarda texto
+• tirar com o sinal de menos
+• onde eu uso isso: placar, vidas do jogo e saldo do ônibus
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 67 · 67-6o-ano-3o-bim-M4-Um-bloco-para-muitos-casos.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 4: Um bloco para muitos casos: a pastelaria dos vinte sabores | Prof. Welington Laignier
+DESCRIÇÃO:
+Dia de feira! A máquina da avó da Lara faz pastel sozinha, mas só com um programa. São vinte sabores para programar, a fila já está enorme e, no fim dela, um cachorrinho espera. E se um bloco só servisse para todos os sabores?
+
+Neste vídeo:
+• quando muitos blocos são quase iguais
+• meu bloco, ou função: um bloco criado por você
+• criar não basta: é preciso chamar
+• a variável dentro do bloco
+• parâmetro: o valor que muda a cada uso
+• definir e chamar
+• mudar num lugar só e reaproveitar
+• onde eu uso isso: o botão curtir e a chamada da escola
+
+Depois do vídeo, abra a Missão 4 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 68 · 68-6o-ano-3o-bim-M5-Listas-e-tipos-de-dados.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 5: Listas e tipos de dados: o varal do polvo goleiro | Prof. Welington Laignier
+DESCRIÇÃO:
+Final do futebol de praia! O goleiro do time da Lara e do Bruno é um polvo: oito braços, oito luvas, e cada luva só serve num braço. Faltam dez minutos para o jogo, as luvas estão no varal, e o Bruno calça tudo de qualquer jeito. O polvo vira um nó! E um dos pregadores do varal acabou de piscar…
+
+Neste vídeo:
+• tipo de dado: número, texto e lógico
+• verdadeiro ou falso: as perguntas de sim ou não do programa
+• lista: uma variável que guarda vários valores, em ordem
+• item e posição
+• obter o item pelo número
+• o tamanho da lista
+• para cada: um de cada vez
+• onde eu uso isso: compras, chamada, playlist e cadastro
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 69 · 69-6o-ano-3o-bim-M1-Meu-primeiro-programa.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 1: Meu primeiro programa: o dinossauro que obedecia demais | Prof. Welington Laignier
+DESCRIÇÃO:
+Numa escavação, a Lara e o Bruno encontram um dinossauro enorme, só de ossos, roncando debaixo da terra. O sonho da dupla é uma foto com ele acordado, mas ele só obedece a um programa. E faz exatamente o que mandam, na ordem em que mandam. Até com melancia!
+
+Neste vídeo:
+• algoritmo e programa
+• bloco: uma instrução para o computador
+• as gavetas de blocos do editor
+• encaixar um bloco no outro
+• rodar, ou executar, o programa
+• sequência: a ordem muda o resultado
+• bloco solto não roda
+• onde eu uso isso: jogos, aplicativos, despertador e receitas
+
+Depois do vídeo, abra a Missão 1 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 70 · 70-6o-ano-3o-bim-M7-Desafios-de-logica.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 7: Desafios de lógica: a gata que adivinhava tudo errado | Prof. Welington Laignier
+DESCRIÇÃO:
+Madame Bigode, a gata que adivinha tudo! Ela olha a bola de cristal e só vê um peixe. Atrás da cortina, um computador prepara biscoitos, e só ganha o lanche quem disser quantos vão sair antes de rodar o programa. O Bruno chuta. A Lara lê os blocos. Quem acerta?
+
+Neste vídeo:
+• prever não é chutar: é seguir os blocos, um por um
+• a tabela para rastrear o valor da variável
+• bug: o erro do programa
+• depurar: achar e consertar, um erro de cada vez
+• ordem trocada
+• bloco fora do lugar
+• número errado
+• comparação errada: maior, ou maior ou igual
+• onde eu uso isso: jogos, contas e receitas
+
+Depois do vídeo, abra a Missão 7 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 71 · 71-6o-ano-3o-bim-M6-Projeto-meu-joguinho.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 6: Projeto, meu joguinho: o tatu-bola que apertava tudo | Prof. Welington Laignier
+DESCRIÇÃO:
+A Lara e o Bruno inventaram um joguinho, o Pega-Moeda. O herói é um tatu-bola que rola por uma pista cheia de botões gigantes. Só que a tela puxou os dois para dentro do jogo, os botões não fazem nada, e ninguém fez a saída!
+
+Neste vídeo:
+• evento: algo que acontece e o programa percebe
+• o bloco quando
+• projeto em etapas: planejar, montar, testar e melhorar
+• decompor: dividir o problema em partes
+• as regras do jogo antes dos blocos
+• testar mostra o erro
+• melhorar com uma regra nova
+• onde eu uso isso: jogos, controle remoto e trabalho em equipe
+
+Depois do vídeo, abra a Missão 6 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+✅ professor ASSISTIU EM 31/12, fica como está · 72 · 72-6o-ano-3o-bim-M8-Minha-historia-animada.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 8: Minha história animada: o livro que se levantava sozinho | Prof. Welington Laignier
+DESCRIÇÃO:
+Na biblioteca, a Lara e o Bruno acham um livro de dobradura com as páginas em branco e um pedido na capa: me conte uma história. Cada linha do programa levanta uma cena de papel. Mas a Vírgula, uma traça curiosa, está de olho no nome do herói…
+
+Neste vídeo:
+• roteiro: começo, meio e fim
+• cena e personagem
+• sequência: uma cena depois da outra
+• repita também conta história
+• animação: imagens ou textos que mudam e contam algo
+• a variável que guarda o nome do herói
+• criar texto com: juntar os pedaços da frase
+• mudar um valor e mudar a história inteira
+• onde eu uso isso: desenhos, quadrinhos e jogos
+
+Depois do vídeo, abra a Missão 8 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 73 · 73-7o-ano-3o-bim-M1-Protocolos.mp4
+TÍTULO: 7º ano · 3º bim. 2027 · Missão 1: Protocolos: o planeta que começava pelo tchau | Prof. Welington Laignier
+DESCRIÇÃO:
+O telefone da Duda tocou, e a ligação começou pelo tchau! Era engano: do outro lado da linha está um planeta de bala, que precisa combinar uma festa surpresa com o planeta vizinho. Só que lá cada um telefona de um jeito, e a conversa virou um nó. No telefone da Duda, cinco teclas apagadas esperam um nome…
+
+Neste vídeo:
+• protocolo: regras combinadas para dois aparelhos conversarem
+• IP: o endereço de cada aparelho
+• navegador e servidor: quem pede e quem responde
+• HTTP, hipertexto e link
+• erro 404: página não encontrada
+• HTTPS: o HTTP com os dados cifrados
+• Wi-Fi: a rede sem fio
+• Bluetooth: aparelhos bem pertinho
+• onde eu uso isso: sites, fone sem fio e o Wi-Fi da escola
+
+Depois do vídeo, abra a Missão 1 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 74 · 74-7o-ano-3o-bim-M2-HTTP-HTTPS-e-o-cadeado-v2.mp4
+TÍTULO: 7º ano · 3º bim. 2027 · Missão 2: HTTP, HTTPS e o cadeado: um segredo no bico do papagaio | Prof. Welington Laignier
+DESCRIÇÃO:
+O Caio digitou a senha do jogo, e a rua inteira gritou: batata frita! É que, para chegar ao site, a mensagem atravessa a Rua dos Papagaios, e papagaio lê tudo o que passa aberto. E repete! Antes de mandar uma senha, a Duda confere três coisas. Você sabe quais são?
+
+Neste vídeo:
+• HTTP: os dados viajam abertos, como um cartão-postal
+• hipertexto, link e navegador
+• HTTPS: os dados viajam cifrados, como uma carta lacrada
+• o que o cadeado mostra, e o que ele não prova
+• onde fica o nome do site no endereço
+• site falso: uma letra trocada
+• digitar o endereço em vez de confiar no link
+• onde eu uso isso: portal da escola, jogos, redes sociais e mensagens
+
+Depois do vídeo, abra a Missão 2 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 75 · 75-7o-ano-3o-bim-M3-Senhas-e-verificacao-em-duas-etapas.mp4
+TÍTULO: 7º ano · 3º bim. 2027 · Missão 3: Senhas e verificação em duas etapas: o dragão que perdeu os óculos | Prof. Welington Laignier
+DESCRIÇÃO:
+No fundo de uma caverna mora o tesouro do Caio: a conta do jogo dele. Quem guarda a porta é um dragão enorme e muito educado. Só tem um problema: ele perdeu os óculos e não reconhece ninguém! Quem diz a senha certa, entra. E um duende está de olho nas figurinhas…
+
+Neste vídeo:
+• senha fraca: nome, apelido, data de nascimento, curta ou repetida
+• senha forte: comprida, misturada, sem nada pessoal e diferente em cada conta
+• caractere: cada letra, número, símbolo ou espaço
+• frase-senha: longa e fácil de lembrar
+• verificação em duas etapas: a segunda prova
+• três tipos de prova: o que você sabe, tem e é
+• PIN e SMS
+• o código é só seu: se alguém pedir, é golpe
+• onde eu uso isso: contas de jogo, e-mail e celular
+
+Depois do vídeo, abra a Missão 3 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 3º bimestre 2027

@@ -51,3 +51,40 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 1 i
 3. O S de secure vem da Missão 2 da apostila (a Missão 1 só diz que o HTTPS cifra). Entrou para a sigla não ficar sem explicação.
 4. Na cena 13, os dois planetas dançam “juntos” pela tela, cada um no seu lugar.
 **Não mostrar na tela:** a ordem numerada do pedido até o erro 404 (Turbo "A conversa que termina em 404").
+
+## O que mudou na montagem (31/12/2026)
+- **Um lugar só, em dois planos:** de longe (`fundoMundo`) e de perto (`fundoPerto`), sempre com Blim à esquerda, Tum à direita e a casa da Duda no meio. A sala da Duda está desenhada dentro da casinha: no plano assinatura (cena 2), a câmera sai do rosto do Caio e chega aos dois planetas sem corte.
+- **O fio tem uma emenda no céu:** Blim e Tum ligados por cima, e dela desce um ramal até a janela da Duda. É por esse ramal que a ligação caiu na casa errada (1 e 7); com o endereço, a luzinha da emenda aponta para o Tum. O nó da cena 3 se forma nela e só se desfaz na 5, em “Funcionou!”.
+- **Elenco fixo:** 2 netos Blim (bola da antena amarela e verde), a vovó e 3 Tum. A vovó fica fora do quadro nas cenas 8, 10 e 12: a festa é surpresa.
+- **Painel PROTOCOLOS** no alto da tela, igual ao telefone da Duda: sai do telefone em “teclas” (cena 2) e fica até a 13.
+- **Cena 1:** o Caio segue o fio com os olhos, de dentro da sala, com holofote; quem sai pela janela é a câmera.
+- **Cena 4:** no lugar de quatro adesivos, um telefonema inteiro da Duda com a tia, em tela dividida. A cada frase, um desenho entra na folhinha REGRAS (2 × 2, sem número e sem texto), que é a mesma mandada na 5, comparada na 6 e conferida com ✓ na 13.
+- **Cena 5:** “Como é a dança?” viaja sozinho pelo fio, enquanto o Tum espera.
+- **Cena 6:** match cut nos telefones; “uma marca” e “outra marca” são só etiquetas, sem logotipo.
+- **Cena 7:** plano de longe, e não isométrico, para o recado fazer o mesmo caminho das outras cenas. Números de mentira: Blim 3, casa 5, Tum 8. Etiqueta da cena: “POR QUÊ?” (não adianta “endereço”).
+- **Cena 8:** “Agora, o pé 5!” no fone: a Duda só tem dois pés. O navegador é uma janela de tênis; o servidor, um armário-computador com seis gavetas.
+- **Cena 10:** quem leva o pedido do Caio é o navegador. Nenhum passo numerado. O servidor aparece aceso e sorrindo ao lado do cartão 404.
+- **Cena 11:** FESTA! passa pela porta do S e sai embaralhado. Na vovó, o papel volta para o fio e chega legível ao Tum, sem corte, no começo da 12.
+- **Cena 12:** a pista tem caixa de som, refletor, telão e a caixinha da rede; os três cabos somem em “sem fio”. Etiqueta: “NA PISTA”.
+- **Cena 13:** a vovó aparece numa janelinha redonda. A dupla fica à esquerda do telefone.
+- **Cena 14:** celular na escola (nada de notebook), fone e celular sem falar em marca.
+- **Final:** o fio se recolhe até o Tum, no céu; a vovó acena com as quatro orelhas e um TCHAU!.
+- **Efeitos:** pullback 2/2 (2 e 13) · match cut (6) · letra-janela 1 · glitch 0 · holofote 1 (1) · rastro nos recados e balões. **3D:** nenhum; tudo no mesmo traço.
+- **Tempo de cada palavra:** cinco marcas de `palavras.js/json` caíam em silêncio e foram acertadas pela onda da voz: “tchau!”, “E” e “Tocou” (cena 1), “Ela” e “falou” (cena 13). O texto não mudou.
+- **Som:** nenhum efeito passa da voz (janelas de 0,4 s, com a voz falando). O toque do telefone cai nas pausas.
+- **Quadros iguais:** 48 tempos em ordem inversa e 12 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 8,5)
+- **Cena 3:** balão “Falem mais alto!” 48 px mais baixo, fora do painel.
+- **Cena 5:** entra por cortina reta, começando no nó do céu (uma Duda só). Um balão por vez: “Alô?”, depois “Aqui é o Blim!”, depois “Como é a dança?”, que passa por cima do fio e some antes do Tum. As folhinhas ficam no chão de cada planeta. A vovó cochila (z z z).
+- **Cena 6:** um telefone por vez: o celular em “celular”, o computador em “computador”.
+- **Cena 7:** o rabicho de “Pra mim?” aponta para a Duda; a placa IP abre com a câmera já no telefone.
+- **Cena 8:** no navegador, só “Site do Tum”; a dança só aparece depois de pedida (10).
+- **Cena 9:** HIPERTEXTO mais baixo; seta com folga dos dois lados; saiu o estouro em cima do texto.
+- **Cena 10:** bilhete na mão do navegador; a página voa para dentro da janela e só então o conteúdo troca. Na busca, o servidor pensa na minhoca. O cartão 404 fica ao lado do servidor, no Tum, sem tampar ninguém.
+- **Cena 11:** câmera mais aberta na vovó. Um neto escreve FESTA!, com lápis, e empurra o papel para a porta do S. O recado embaralhado agora é T!EAFS; saiu a etiqueta “sopa de letras”, e as letras soltas giram fora de ordem. FESTA! fica legível até 205 s, longe do Tum.
+- **Cena 12:** títulos mais baixos; aparelhinho livre, com a etiqueta “rede”; o ✗ fica ao lado da ondinha, longe do fio.
+- **Cena 13:** SURPRESA! dura 1,8 s; folhinha acima do telefone, sem cobrir tecla; o último ✓ só depois do fone no gancho; MISSÃO CUMPRIDA! livre do fio e das notas.
+- **Cena 14:** título mais alto; um site aberto uma vez só (clique, pedido, página, tela cheia); menino no centro até o celular chegar; aparelho de Wi-Fi na parede da escola.
+- **Final:** a Duda aponta para o botão; TCHAU! longe das orelhas da vovó.
+- **Efeitos:** match cut 2/2 (os dois na 6).

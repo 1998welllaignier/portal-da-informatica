@@ -71,3 +71,43 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 4. Polvo goleiro, siri e partida são inventados.
 
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (31/12/2026)
+- **Mundo único:** uma praia só do começo ao fim, da esquerda para a direita: computador do time embaixo do guarda-sol, varal, gol com o polvo e a torcida. O mar fica ao fundo, atrás das dunas. A corda passa acima da cabeça das crianças, com as luvas ao alcance da mão.
+- **Polvo:** laranja, bigodinho, faixa do time (verde e amarela) na testa. O número fica numa munhequeira branca em cada braço, na ordem do leque: 1 em cima à esquerda … 8 em cima à direita. No nó, cada luva está num braço errado (nenhuma cai no certo por acaso), e o desenho é sempre o mesmo da cena 2 à 7.
+- **Luvas:** penduradas pela ponta dos dedos. Assim, quando a oitava entra no braço, o siri fica mesmo na ponta. 1 vermelha e branca, 2 xadrez azul, 3 roxa e peluda, 4 verde com flores, 5 azul com remendos, 6 dourada, 7 azul-escura com estrelas, 8 turquesa de bolinhas.
+- **Bloco “na lista … obter nº …”:** o editor de verdade escreve **“na lista varal obter nº 3”** (conferido no Blockly do portal, `lib/blockly/pt-br.js`), e não “em lista”. O vídeo mostra o nome real, que é também o que a voz diz. Os outros nomes e as cores saíram da mesma conferência.
+- **Cena 1:** o gol começa vazio; o polvo cai na areia em “polvo”. Depois, uma linha pontilhada liga cada luva ao braço do mesmo número. O placar entra em “serve”.
+- **Cena 3:** três valores (5, “polvo”, verdadeiro) com a etiqueta “tipo: ?”: os nomes dos tipos só aparecem nas cenas 4 e 5.
+- **Cena 4:** entrou “gol” + “aço” = “golaço” em “juntar e mostrar”. Nome, palavra e frase: “Bruno”, “gol”, “Vai, polvo!”.
+- **Cena 5:** a chave fica no meio, sem cor, entre uma resposta e outra. Bruno aperta a luva da ponta do nó: “nem uma gota!”.
+- **Cena 6:** Bruno pega a “peluda” com uma redinha de praia (ele não alcançaria a palavra); a palavra vem inteira. No fim ela ganha as aspas do bloco de texto: um texto só. Duas medidas mostram que ela é mais comprida que o polvo.
+- **Cena 7:** a caixinha já traz o nome “varal”. A etiqueta “tipo: texto” é riscada em “tipo” e vira em “outro”.
+- **Cena 8:** à direita, o varal desliza e a luva da vez para no meio; o polvo aponta com o braço do mesmo número.
+- **Cena 10 (plano assinatura):** o editor fica dentro da tela do computador. A câmera sai dela, segue uma luz pela corda (1, 2, 3) e acompanha a luva até o braço 3, sem corte. No pregador 3 fica a silhueta com a palavra “peluda”.
+- **Cena 11:** um contador soma os oito pregadores (o 3 conta, com a silhueta) antes de o programa rodar.
+- **Cena 12:** “uma por uma” são oito blocos iguais. Depois, a luzinha para nos oito pregadores, e um quadrinho mostra o valor de item em cada parada. Nada aparece na Tela do programa antes do clique em Rodar, na 13.
+- **Cena 13:** no varal ficam as silhuetas (a lista não muda). A bola contorna as luvas de 1 a 7, na ordem. O siri fura a bola, e ela cai murcha na areia, na frente da linha; só então a linha acende com o nome.
+- **Cena 14:** lista: arroz, sabonete, escova, leite. Playlist: Onda Boa (Trio Coqueiro), Gol de Areia (Banda Chinelo), Samba do Siri (DJ Maré), tudo inventado.
+- **Despedida:** o siri, de medalha, dança no varal sem largar a oitava luva, fecha as garras, vira pregador e pisca.
+- **Efeitos:** pullback 2/2 (6 e 13) · match cut 1/2 (7) · letra-janela 1 · glitch 0 · holofote 1 (o siri, na 13) · rastro nas luvas que voam (2, 7, 10 e 13). Sem peça 3D: luva, pregador e bola dobram, enrolam e murcham durante a cena.
+- **Personagem em cena:** Lara ou Bruno em 12 das 16 (fora: 0, 4, 9 e 14).
+- **Som:** nenhum efeito passa da voz (medido em janelas de 0,4 s, com a voz falando).
+- **Legenda (trocas):** 4: “Superpolvo” entre aspas · 10: “obter nº” e “o nº 3”.
+- **Cada quadro começa com o pincel zerado:** 50 tempos em ordem inversa e 17 em página nova saíram idênticos.
+
+### Depois do júri (31/12/2026, nota 8,0)
+- **Chave do lógico (5):** volta ao meio, cinza, assim que a pergunta troca para “O polvo desfez o nó?”. O suor fica colado na testa.
+- **Oito luvas até o fim (15):** o siri nunca larga a luva 8; dança, vira pregador e pisca.
+- **Gol mais alto, com a linha na areia na frente do polvo** (em todas as cenas). Na 13, a bola passa rente às luvas 1 a 7 sempre dentro das traves; o siri fica uns 80 px abaixo do travessão e inteiro abaixo do placar.
+- **Linha do gol:** acende com a seta de 221,1 a 223,3 s; a bola murcha está na areia, do lado de cá dela.
+- **Rosto do polvo** livre da legenda em todos os planos (nó, siri e pênalti). Câmera do pênalti: juiz e Lara inteiros ou fora do quadro; o adversário sai correndo.
+- **Cena 1:** Lara e Bruno afastados. **Cena 2:** no close do nó, os dois saem do quadro.
+- **Cena 4:** molduras tracejadas esperam o que a voz vai dizer; “Super” e “polvo” aparecem grandes à direita e se juntam no polvo de capa.
+- **Cena 6:** Bruno entra e sai andando do editor. **Cena 7:** luvas longe do título; dupla fora da legenda. **Cena 8:** “8 espaços” não cobre os espaços; Lara longe da luva.
+- **Blocos:** “definir varal para” com folga antes do bloco roxo, como no editor.
+- **Cena 9:** varal mais alto, faixa fina embaixo das luvas, textos centrados, brilho só dentro da faixa.
+- **Cena 10:** o Bruno do editor sai antes de a câmera mergulhar para fora. **Cena 11:** a luva G fica nas mãos, no peito, e é guardada depois do “Não, Bruno!”. **Cena 12:** o painel “uma por uma” fica sobre a praia vazia, sem tapar o polvo.
+- **Cena 13:** varal acima da Tela do programa; a passagem para o pênalti é uma cortina.
+
+**Voz (31/12/2026):** o programa de conferência ouviu “povo” no lugar de “polvo”; o professor ouviu e confirmou: é “polvo”. Não regravar.

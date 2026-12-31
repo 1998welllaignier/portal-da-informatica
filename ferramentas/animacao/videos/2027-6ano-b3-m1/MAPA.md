@@ -63,3 +63,36 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 1 i
 2. A apostila diz “(ou *app*)”. A voz fala só “aplicativo”, para não precisar de guia de pronúncia.
 3. O aviso “nunca apague nem mexa nos arquivos dos colegas” (regra do laboratório) ficou fora do vídeo.
 4. O dinossauro, o calango e a melancia são inventados, para divertir.
+
+## O que mudou na montagem (31/12/2026)
+- **Cenário único:** a mesma escavação em todas as cenas: barracas, computador do acampamento, tripé com a máquina fotográfica, caixa de melancias e a pedra do calango. O dinossauro fica sempre à direita, virado para a Tela do programa. Leitura da esquerda para a direita: programa → Tela → dinossauro.
+- **Dinossauro de pé, com a coluna na vertical:** assim os ossos ficam de cima para baixo, como os blocos. Até a cena 7 ele dorme sentado num monte raso de terra (ninguém entra em buraco). As três vagas têm o encaixe dos blocos, e cada osso leva o nome do bloco. A placa COLUNA fica presa ao lado.
+- **Cena 0:** o monte treme com o ronco, a terra cai e aparece só o alto da cabeça.
+- **Cena 3:** a lista de passos é “tirar uma foto” (ligar a câmera, mirar, apertar o botão): combina com a história e não está em nenhuma atividade. As linhas voam para o computador e viram três blocos com o mesmo texto (feito à mão, sem a peça de corte de forma: 0/2).
+- **Cena 4:** o osso de exemplo é um fantasma amarelo, sem nome; a contagem continua em 0 de 3.
+- **Gavetas:** só Mostrar e Texto, as que a Missão 1 abre no portal.
+- **Bloco que sai da gaveta:** o texto aparece vazio. No portal ele vem com uma frase que é resposta da Mão na massa.
+- **Cenas 5, 6 e 12 (segunda parte):** a câmera desliza para a esquerda, e o editor fica maior, sem o dinossauro. Na 6 ela volta na fala “na coluna do dinossauro”, e os dois blocos voam e viram ossos.
+- **Cena 7:** o clique é em “Rodar” (115 s); o calango corre do tripé até a pedra; cada linha entra na Tela quando a voz diz “seguir” e “os blocos”.
+- **Cena 9:** fundo claro; os pedaços de melancia caem quando ele se sacode, e o calango come.
+- **Cena 10:** os cartões se chamam PRIMEIRO TESTE e SEGUNDO TESTE. As três frases ficam até o começo da 11, para dar tempo de ler.
+- **Cenas 11 a 13:** o osso cai ao lado do pé, sem nome, som forte nem brilho; o nome só aparece na 12. O bloco solto fica cinza a partir de “largou”, no mesmo lugar do editor nas três cenas. O aviso do portal só entra na 12.
+- **Cena 13:** na foto, uma nuvem de poeira com “?” esconde o meio até “O calango!”.
+- **Cena 14:** o forno está sozinho; os ingredientes entram separados, e o bolo sai estragado em “estragar”.
+- **Cena 15:** ele senta e abana o rabo; o calango sobe pelo rabo e dorme na cabeça dele.
+- **Efeitos:** pullback 2/2 (4 e 13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 2 (1 e 12) · rastro nos pedaços que caem (8).
+- **3D:** nenhuma peça nova; só `maquinaFoto`. Osso, melancia e despertador ficaram em 2D, porque voam, se quebram ou têm ponteiros que andam.
+- **Personagem em cena:** 15 de 16 (fora: 14).
+- **Primeira conferência:** 30 tempos pedidos sozinhos, em página nova, saíram idênticos aos da sequência; a voz fica acima dos efeitos do começo ao fim.
+
+### Depois do júri (31/12/2026, nota 7,5)
+- **Regra nova, vídeo inteiro:** a boca do dinossauro só abre, morde ou sorri quando a linha correspondente acende na Tela do programa. Fora disso, boca fechada e neutra (dormindo, ao levantar, na abertura, nos cartões da 10 e no final): a emoção vem dos olhos, das sobrancelhas, da cabeça, do rabo e das patas. O sorriso só existe a partir de “sorriu” (219 s) e na foto tirada em seguida.
+- **1, 2 e 3:** boca neutra antes do Rodar (213,8), na SEQUÊNCIA, em “Só faltava a foto!” e depois do PLOFT. Na cena 9 entrou a Tela do programa, para os dois gestos dele seguirem a linha acesa.
+- **4:** etiqueta da cena 8 virou HORA DO LANCHE. **5:** os painéis se apagam antes de a câmera andar (também nas cenas 7, 8 e 11).
+- **6:** os “Z” nascem fora da ponta do focinho, do lado em que ele está virado, e somem durante a virada.
+- **7:** a melancia da cena 5 virou pensamento do Bruno; a caixa está no cenário desde a 4; o calango fica no pé do tripé; o editor encolhe antes de passar por cima da dupla.
+- **8 e 9:** a dupla entra correndo depois que a lista e o monitor saem; o bloco grande diz “mirar”, com UMA INSTRUÇÃO embaixo.
+- **10:** cortina diagonal da abertura para a cena 1. **11 e 12:** folga igual em RODAR = EXECUTAR e entre as três frases e as setas; cabeças menores nos cartões.
+- **13 e 14:** bloco solto mais perto, longe do aviso, e o cursor pega o bloco pelo alto. Só as gavetas Mostrar e Texto.
+- **Cena 4:** clique no Rodar, um traço sem nome acende na Tela, e ele responde dormindo: levanta a pata e abana o rabo.
+- **Outros:** câmera desliza da 1 para a 2 · calango só aparece quando espia · gaveta abre antes de cada bloco sair (5, 6 e 11) · a Tela só entra depois que o editor encolhe · tripé na 12 · monitor pequeno com o risquinho cinza · lixeira no editor · BLOCO SOLTO NÃO RODA em duas linhas, longe da mesa · calango e pedra inteiros na tela · “?” e rabinho mexendo na foto · ponteiros do despertador andando · “2 misturar” maior, com a tigela sem uso ao lado do forno · calango sobe pelas costas, longe da placa · osso solto cai sem poeira, com o calango perto do tripé até a 12.

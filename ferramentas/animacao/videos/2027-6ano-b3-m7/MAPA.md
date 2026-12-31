@@ -2,7 +2,7 @@
 
 **Mundo (uma frase):** a sala de almofadas da **Madame Bigode**, uma gata que “adivinha” olhando uma bola de cristal que é um **aquário**, e por isso só vê peixe; atrás da cortina, um computador prepara biscoitos, e só quem **prevê com uma tabela**, linha por linha, e conserta quatro erros chega ao lanche.
 
-Personagens fixos da série (6º): **Lara** (cabelo comprido, camiseta roxa com estrela; lê, rastreia e conserta) e **Bruno** (cabelo preto cacheado e curto, camiseta azul; chuta, depois conserta). Coadjuvante: a **Madame Bigode** (gata cinza, turbante, bigode postiço). Costura: o **peixinho** do aquário, que reage em todas as cenas e tem a última palavra.
+Personagens fixos da série (6º): **Lara** (cabelo comprido, camiseta roxa com estrela; lê, rastreia e conserta) e **Bruno** (cabelo preto cacheado e curto, camiseta azul; chuta, depois conserta). Coadjuvante: a **Madame Bigode** (gata cinza, chapéu de mágico pontudo e azul, com estrelas, bigode postiço). Costura: o **peixinho** do aquário, que reage em todas as cenas e tem a última palavra.
 Arco do Bruno: encantado → palpiteiro → surpreso → ajudando a consertar → rindo. Arco da Madame Bigode: pose de sabida → bigode caído → apavorada → aprendendo → vaidosa de novo.
 História: problema (adivinhar quantos biscoitos) → chutes → descoberta (prever e rastrear) → vitória parcial → problema maior (o programa do lanche endoidou) → quatro erros, quatro consertos → a cortina abre (eram peixes!).
 Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 7 inteira) e com as atividades (`m7`) em 31/12/2026.
@@ -26,8 +26,8 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 7 i
 
 | Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
 |---|---|---|---|---|---|
-| 0 | Título | T1 Abertura | Abertura de Oscar | Cortinas de veludo se abrem; as patas da gata giram em volta da bola; bolhas do aquário; **LÓGICA** com o aquário dentro das letras; subtítulo amarelo “A GATA QUE ADIVINHAVA TUDO ERRADO”; faixa “Prof. Welington Laignier” | parallax · track matte em LÓGICA |
-| 1 | Na porta, um cartaz… um aquário! | T2 Problema (comédia) | Personagem atuando | A porta, o cartaz com a gata de turbante; dentro, almofadas e velas de mentira (lampadinhas); a gata faz pose; a câmera chega na bola: um peixinho acena | aproximar na bola |
+| 0 | Título | T1 Abertura | Abertura de Oscar | Cortinas de veludo se abrem; as patas da gata giram em volta da bola; bolhas do aquário; **LÓGICA** com a névoa da bola dentro das letras; subtítulo amarelo “A GATA QUE ADIVINHAVA TUDO ERRADO”; faixa “Prof. Welington Laignier” | parallax · track matte em LÓGICA |
+| 1 | Na porta, um cartaz… um aquário! | T2 Problema (comédia) | Personagem atuando | A porta, o cartaz com a gata de chapéu de mágico; dentro, almofadas e velas de mentira (lampadinhas); a gata faz pose; a câmera chega na bola: um peixinho acena | aproximar na bola |
 | 2 | Atrás da cortina… cem! | T17 Desafio | Personagem atuando | Cortina fechada, com cheirinho saindo; o quadro CHUTE × PREVISÃO; balão da gata: um peixe; balão do Bruno: 100; o peixinho cobre os olhos | — |
 | 3 | Já a Lara foi ler… guarda um valor | T7 Tela viva | Editor redesenhado | Os quatro blocos acendem um por vez, com a voz; o mostrar está fora do repita; a caixinha **biscoitos** ao lado, ainda vazia | glow no bloco lido |
 | 4 | Dá para saber… um por um | T5 Conceito | Personagem + adesivo | De um lado, a gata joga um dado = CHUTAR; do outro, o dedo da Lara desce pelos blocos = **PREVER** | mask reveal em PREVER |
@@ -39,7 +39,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 7 i
 | 10 | Segundo erro… uma vez só | T8 Processo | Tela viva | O repita abre como uma caixa: “Está servido!” dá voltas lá dentro; Lara puxa para fora, embaixo; FORA DO LUGAR; roda: uma vez só | holofote no bloco |
 | 11 | Terceiro erro… plim, plim! | T8 Processo (comédia) | Personagem atuando | Dois pratinhos: Lara e Bruno; a gata cruza os braços; o peixinho bate no vidro; o 2 do repita vira 4; quatro plins, quatro pratinhos; NÚMERO ERRADO | aproximar no peixinho |
 | 12 | E a cortina? Fechada!… Verdadeiro! | T12 Descoberta | Adesivo + tela | Plaquinha na cortina: “11 biscoitos ou mais”; 11 > 11: falso, a cortina nem mexe; o sinal vira ≥; 11 ≥ 11: verdadeiro; COMPARAÇÃO ERRADA; 4 de 4 | holofote no sinal |
-| 13 | A cortina abriu!… Missão cumprida! | T14 Vitória | Personagem feliz | A cortina sobe: onze biscoitos em forma de peixe, em fila, contáveis; a gata aponta, vaidosa; risada; mergulho para dentro do aquário: o peixinho, de turbante de alga, olha a gata pelo vidro; confete | pullback (1/2) · match cut bola de cristal → olho do peixinho (1/2) |
+| 13 | A cortina abriu!… Missão cumprida! | T14 Vitória | Personagem feliz | A cortina sobe: onze biscoitos em forma de peixe, em fila, contáveis; a gata aponta, vaidosa; risada; mergulho para dentro do aquário: o peixinho, de chapeuzinho de alga, olha a gata pelo vidro; confete | pullback (1/2) · match cut bola de cristal → olho do peixinho (1/2) |
 | 14 | Onde eu uso isso?… deu errado? | T15 Onde eu uso | Adesivos do dia a dia | Jogo inventado parado na tela, com uma lupa; conta de caderno refeita linha por linha, com o erro achado; bolo baixinho ao lado da receita | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 7”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** a gata faz a sua primeira tabela, e o peixinho confere | — |
 
@@ -71,3 +71,34 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 7 i
 2. A apostila mostra os quatro erros comuns numa ordem (ordem, número, lugar, comparação); no vídeo o lugar vem antes do número, porque a história pede.
 3. No fim da missão, o Desafio também tem um bloco dentro do repita e um número errado. O vídeo ensina a achar os dois tipos de erro com outro programa e outros números, como a tabela da apostila.
 4. Gata, peixinho e biscoitos são inventados.
+
+## O que mudou na montagem (31/12/2026)
+- **Uma sala só, da cena 1 à 13 e na 15:** Lara e Bruno à esquerda, com o programa em cima deles; mesa com o aquário e a gata no meio; Tela do programa em cima do aquário; cortina à direita. As cenas 3, 4, 5, 8 e 14 e o começo da 6 ficam em fundo claro, para ler.
+- **Faixa da regra do jogo no alto, e não à esquerda** (à esquerda fica o programa): CHUTE (gata = peixe, Bruno = 100) × PREVISÃO (Lara = ?). O 11 entra em “Vai aparecer onze” (95,2 s) e o ✓ em 107,1 s, depois do Rodar. Na cena 8, em “depurar”, ela vira BUGS CONSERTADOS, com 1, 2, 3 e 4 sem nome; os nomes curtos (ORDEM, LUGAR, NÚMERO, COMPARAÇÃO) entram quando a voz os diz, e o ✓ só depois de rodar de novo.
+- **Peixinho em todas as cenas**, inclusive nas de fundo claro (banquinho) e na 14. Na 1, a bola começa com névoa: o peixe aparece em “peixe” e a boca do aquário, em “aquário”.
+- **Cena 3:** marcador 1-2-3-4 que acompanha os quatro blocos; etiqueta “fora do repita”.
+- **Cena 5 (plano assinatura):** a tabela desce linha por linha, com a conta (3 + 2, 5 + 2…); contador VOLTAS para em 4; a caixinha “biscoitos” troca de valor junto. A Lara aparece nela, ao lado do programa.
+- **Cena 6:** a tabela inteira cabe na tela para o RASTREAR; depois, a sala, o clique (105,8 s) e o 11. O bigode cai no tapete e fica lá até a 13, quando volta para a cara dela em “eu não disse?”.
+- **Cena 7:** a sineta do carrinho toca nos plins e o carrinho treme em “está servido” (é a “bandeja” do mapa).
+- **Cenas 9 e 10:** a câmera chega perto do programa para o arrasto e abre depois do Rodar. Na 9, a gata lava as patas numa bacia quando a linha aparece. Na 10, a Tela marca a 1ª e a 2ª volta.
+- **Cena 12, programa da cortina:** definir biscoitos para 3 · repita 4 vezes [alterar biscoitos por 2] · se biscoitos > 11 [mostrar “Abre a cortina!”]. O mapa trazia só o “se”; sozinho, a variável estaria vazia e o programa daria “(nada)” até com ≥. A parte de cima fica apagada enquanto se fala do “se”. O “(nada)” aparece na Tela só como aviso, em cinza.
+- **Cena 12 → 13:** o segundo clique é no fim da 12 (217,4 s); a linha “Abre a cortina!” entra em 218,2 s e a cortina começa a abrir em 218,9 s. O quarto ✓ entra em “abriu”.
+- **Cena 13:** atrás da cortina há onze tampas, contadas de 1 a 11 em “onze biscoitos”; só em “em forma de peixe” elas sobem.
+- **Mergulho (13):** a câmera mergulha no aquário com um clarão azul-claro, no lugar do match cut (0/2), para não haver dois peixinhos na tela.
+- **Cena 14:** 48 + 36 = 74 (errado, faltou o 1 que vai) → 84.
+- **Legenda:** as trocas sugeridas (9, 10 e 12). **Som:** efeito forte espera a folga da voz; os plins usam o som mais macio.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 1/2 (7) · holofote (12) · riscos no pulo da gata (7). **3D:** só a `lupa` (14).
+- **Personagem em cena:** Lara ou Bruno em 15 de 16 (fora: 14).
+- **Quadros iguais:** 34 tempos em ordem inversa e 6 em página nova saíram idênticos.
+
+### Depois do júri (31/12/2026, nota 8,4)
+- **Chapéu:** saiu o turbante (é roupa de povos e religiões). A gata usa chapéu pontudo de mágico, azul com estrelas, sem joia na testa, em todas as cenas, no cartaz e no rostinho da faixa. O peixinho usa um chapeuzinho pontudo de folhas de alga.
+- **1:** embaixo do 11 da esquerda entrou a etiqueta “biscoitos”, com a cor do bloco. **2:** onze tampas e onze biscoitos juntos, com folga dos dois lados; a câmera fecha neles, e o computador fica acima do quadro. **3:** os quatro ✓ ficam de 219,6 a 223,4 s.
+- **4 e 5:** a câmera fica parada até 108,8 s; a janela do programa tem folga da borda (a câmera da sala balança menos). **6:** blocos um pouco mais baixos: o pé do “se” aparece inteiro.
+- **7:** coluna BISCOITOS mais larga na tabela pequena. **8:** o dado sobe longe do chapéu. **9:** “3º erro” longe do acento.
+- **10:** nenhum efeito acima da voz (janelas de 0,4 s): os 16 trechos com efeito viraram um toque baixinho.
+- **Abertura e cena 1:** a bola só tem névoa e fica mais baixa; o peixe aparece em 19,6 s. Dentro de LÓGICA, névoa e estrelas.
+- **Cena 5:** VOLTAS pisca de 1 a 4 em “quatro vezes”; Lara feliz antes do último 11. **Cena 6:** clarão entre a tabela e a sala, sem duas gatas.
+- **Cena 7:** o rabo treme. **Cena 8:** “no programa: ?” vira “no programa: erro”. **Cena 11:** os quatro pratos inteiros, com “?” em “E a gata?”.
+- **Cena 12:** o título “Programa da cortina” acende por meio segundo; COMPARAÇÃO ERRADA com mais espaço.
+- **Cena 15:** a gata escreve a tabela no cavalete, com o lápis na pata; a tabela fica atrás dela.

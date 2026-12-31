@@ -39,7 +39,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 2 i
 | 10 | Toc, toc!… O teto abriu | T11 Número | Cenário em corte + régua | Cabeça da girafa por cima do teto; régua na parede, com a marca 3; a gaveta ⚖️ Comparar com =, > e <; “altura > 3”, com altura 5; VERDADEIRO; o teto se abre | **plano assinatura:** a câmera sobe pelo pescoço |
 | 11 | E o elefante voltou… Verdadeiro! | T12 Descoberta | Personagem + tela | Topete novo; a régua marca 3 na cabeça; 3 > 3: FALSO; o teto fica parado e o topete amassa; a Lara troca > por ≥; 3 ≥ 3: VERDADEIRO; o teto abre e o topete salta de volta | holofote no sinal |
 | 12 | Também existe… atchim! | T5 → suspense | Tela viva → personagem | O bloco **se espirrou faça lenço**, sem senão (o primeiro da gaveta 🔀 Se); girafa parada: a tela fica vazia; a tromba do elefante incha, incha… | câmera lenta aproximando |
-| 13 | Da tromba… Missão cumprida! | T14 Vitória | Personagem feliz | O patinho sai voando e pousa na cabeça do Bruno; espuma em todo mundo; chuva de lenços; REPETIR ✓ e ESCOLHER ✓; todos os bichos de gravata, uma cada um | pullback (1/2) · motion blur no patinho |
+| 13 | Da tromba… Missão cumprida! | T14 Vitória | Personagem feliz | O patinho sai voando e pousa na cabeça do Bruno; espuma em todo mundo; chuva de lenços; REPETIR ✓ e ESCOLHER ✓; elefante e porco-espinho de gravata, uma cada um; a girafa sem gravata, porque nenhuma linha “gravata” rodou para ela | pullback (1/2) · motion blur no patinho |
 | 14 | Onde eu uso isso?… fim de jogo! | T15 Onde eu uso | Adesivos do dia a dia | Três adesivos: polichinelos com contador até 10; termômetro caindo e o casaco; jogo inventado com a vida zerando e FIM DE JOGO | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 2”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** o patinho passa de barquinho na espuma: quém! | — |
 
@@ -67,3 +67,34 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 2 i
 2. O exemplo “se chover, levo guarda-chuva” da apostila é quase a resposta do Básico 2; a voz usa “se esfriar, visto o casaco”.
 3. A tabela da apostila mostra quatro comparações; a gaveta do editor tem seis (também ≠ e ≤). O vídeo fala de igual, maior, menor e maior ou igual, como na apostila.
 4. As alturas (elefante com 3 metros, girafa com 5) são as dos bichos do vídeo e combinam com as medidas reais desses animais.
+
+## O que mudou na montagem (31/12/2026)
+- **Cenário único:** o mesmo lava-rápido em todas as cenas, com escala fixa: 1 metro = 165 px. O teto fica na marca de 3 m, o elefante tem exatamente 3 m sem o topete, e a girafa tem 5 m até a ponta dos chifrinhos. A régua fica na parede desde a cena 1; os números entram na cena 10.
+- **Tela, programa e painel sempre no mesmo lugar:** painel A MÁQUINA SABE no alto, Tela do programa à direita, programa à esquerda. Ao montar, o editor abre grande, com as gavetas Mostrar, Repita, Se, Comparar e Variáveis; ao rodar, ele encolhe. Nada roda antes do clique em ▶ Rodar.
+- **ESCOLHER:** o nome aparece apagado no fim da cena 6, quando a voz o diz (“o que ela não sabia era escolher”), e só acende na 7. Os ✓ dos dois entram na 13.
+- **Esfregadas:** seis lugares (orelha, outra orelha, tromba e cabeça, costas, barriga, patas). Na cena 3, o programa novo começa do primeiro lugar, então a orelha já limpa é esfregada de novo: seis linhas, seis esfregadas.
+- **Cena 3:** o bloco sai da gaveta com 3, como no editor de verdade, e muda para 6 em “seis”.
+- **Cena 5:** a primeira parte mostra o programa ainda com a gravata dentro (seis voltas) e o lugar de fora vazio. Quando o programa roda de novo, as seis gravatas voltam para a caixa e chega uma.
+- **Cena 6:** a máquina cumpre o programa inteiro da cena 5: seis esfregadas e uma gravata no porco-espinho. Por isso ele também termina com uma gravata. Saiu a ideia de não caber na porta (a voz não fala dela); um ônibus tracejado do mesmo comprimento prova o tamanho. Os espinhos ficam no vaso, e a escova sai limpa.
+- **Cena 7:** a vaga do se mostra “tem espinhos?”; o bloco redondo só entra nela na 9. Na demonstração dos dois braços só a lâmpada acende: não sai água, porque nada foi rodado.
+- **Cena 10:** a girafa espera do lado de fora, no portão dos fundos, com a cabeça acima do teto. O plano sobe das patas até a cabeça.
+- **Cena 11:** o elefante também é medido do lado de fora: a cabeça na linha de 3 m e só o topete passando do teto. Ele entra, o teto continua fechado, e o topete amassa. O sinal ≥ aparece grande no editor e depois na conta, com um holofote.
+- **Cena 12:** o bloco começa com senão e perde essa parte em “sem senão”. Aparece “definir espirrou para falso” com a girafa e “para verdadeiro” na 13. A Tela do programa fica vazia; o “nada!” está fora dela.
+- **Quém:** som também nas pausas das cenas 5 e 11, com o calombinho mexendo. O patinho só aparece na 13.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (11) · rastro nas gravatas e no patinho. Nenhuma peça 3D, nenhum emoji do sistema.
+- **Transições:** 1, 5, 6, 8, 9, 10, 11, 14 e 15; por dentro, nas cenas 5 e 7. As outras continuam no mesmo lugar.
+- **Personagem em cena:** 15 de 16 (só a 8 fica com a máquina, o porco-espinho e o elefante).
+- **Cada quadro começa com o pincel zerado:** 24 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
+
+### Depois do júri (31/12/2026, nota 8,3)
+1. **Voltas (3 e 5):** o contador para no 6, com ✓, até a cena acabar.
+2. **10 → 11:** transição de verdade (a 11 varre a 10); a Tela do programa já começa vazia para o cliente novo.
+3. **Girafa sem gravata** do começo ao fim: gravata só nasce de uma linha da Tela do programa.
+4. **“VERDADEIRO!” (13)** menor e à esquerda, longe do focinho.
+5. **Selo e girafa:** ela fica mais à esquerda, abaixa a cabeça antes do espirro e só volta com a espuma. A câmera do espirro é uma só nas cenas 12 e 13, sem salto.
+6. **Girafa (10):** a dupla sai do quadro na subida, e o plano aberto mostra os dois inteiros, acima da legenda.
+7. **Borda esquerda:** Lara inteira ou fora do quadro nas cenas 4, 6, 12 e 13.
+8. **Gavetas** com coluna mais larga. 9. **Blocos** menores no editor grande, longe da borda, também ao arrastar.
+10. **FALSO (12):** entra em “falsa”; seta, FALSO e “não faz nada” ficam até 213,2 s.
+11. **Casaco** com mangas. 12. **Título** com espaço claro entre REPITA, E e SE.
+- **Outros:** placa com folga no acento; títulos das cenas 3, 7 e 8 mais baixos; coluna DENTRO/FORA longe da borda; estrelinhas só no corpo do elefante; espuma some aos poucos (9); o 5 voa da régua até “definir altura” (10); topete com mechas; passo do elefante antes de entrar (11); arco do patinho mais baixo; polichinelos mais calmos, com o 10 antes do cartão do frio; “visto o casaco” junto de SELEÇÃO; asteroides somem no FIM DE JOGO; porco-espinho inteiro na comemoração, e a máquina levanta a escova; blocos da janela pequena com 28 px; a caixa de gravatas sai de vez na passagem da 9 para a 10.

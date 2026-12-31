@@ -53,3 +53,38 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 3 i
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
 **O dragão perdeu os óculos (e não "enxerga mal"):** por respeito a quem tem baixa visão, a graça é ele ter perdido os óculos, que ficam à vista do aluno o vídeo todo (por exemplo, na testa ou na ponta do rabo dele), até ele achar na cena 13.
 **Não mostrar na tela:** "senha + código / senha + PIN / rosto + digital" como tabela de tipos diferentes ou iguais (Turbo "As duas provas são diferentes?").
+
+## O que mudou na montagem (31/12/2026)
+- **Uma caverna só** (`gruta()`, 96 a 3830 px): entrada à esquerda, sala do dragão (capacho, plaquinha "limpe os pés", cabide, abajur, retrato da vovó dragoa, tapete e, nas cenas 12 e 13, uma mesinha para a xícara), porta 1, corredor, porta 2 (só da cena 8 em diante) e tesouro à direita. As cenas 1→2 e 12→13 são a mesma tomada, sem corte. A luz vem do abajur e dos cristais.
+- **Os óculos ficam na testa** do dragão, em todas as cenas em que ele aparece, sem ninguém comentar. Na 13, ele abaixa a cabeça, a mão encosta neles e eles descem para os olhos. Na testa (e não na ponta do rabo) porque aparecem também nos planos fechados.
+- **Tempo de cada palavra:** marcas de `palavras.js/json` acertadas pela onda da voz e pelo Whisper em janela curta. As que mudaram mais: "bocejou" 34,83 · "adivinha" 54,11 · "Ficou" 93,08 · "sete" 98,90, "ou" 99,72, "oito" 100,20 · "Por exemplo" 116,03 · "Roxo" 118,72 · "PIN" 151,45 · "algo que você é" 177,45 · "Que código?" 193,11 · "eu?" 206,33 · "é golpe" 213,43. O texto não mudou.
+- **Abertura:** subtítulo amarelo "O DRAGÃO QUE PERDEU OS ÓCULOS!" (é o subtítulo do vídeo; "QUEM ESTÁ AÍ?" saiu).
+- **Cena 1:** o Caio não fica ao lado do álbum; ele entra pela sala e acena para o dragão, que cumprimenta a pedra ("Olá, Caio!").
+- **Cena 2:** a regra aparece com a porta de verdade: senha ✓, e ela abre. A porta do começo é de ripas tortas (sem nomes). O quadro TRAVAS desce do teto e vai para o alto da tela, onde fica até a 13.
+- **Cena 3:** a reclamação acontece no tesouro, na frente do álbum com 7 figurinhas a menos. Ele continua com 7 falhas (8 e 11) até o duende devolver (13).
+- **Cena 4:** as três portinhas são de caverna, com senhas curtas de exemplo inventadas: k7!, 508316 e abacate (nenhuma é das atividades). A mesma chave fica nas cinco portas.
+- **Cena 5:** a dupla segura cada tábua no alto, com a explicação escrita nela, e a tábua voa para a porta: comprida, misturada, nada pessoal, diferente.
+- **Cena 7:** o sapo só fica roxo depois de "Roxo", quando as peças se juntam. O carimbo fica na tela por 2,6 s. A senha do Caio tem sempre 14 bolinhas (7, 8, 9, 11, 13 e 14); a esquecida, da 6, tem 18.
+- **Cenas 9 e 10:** a ficha vira grande, no meio da tela, e só depois vai para a coluna. SABE, TEM e É entram na palavra. O rosto é o do próprio Caio, com a moldura de leitura.
+- **Cena 11:** o banquinho do duende volta. A tela dividida mostra a casa do Caio, e o duende fica do outro lado.
+- **Cena 12:** quem mandou a mensagem aparece como "número desconhecido"; a placa O CÓDIGO É SÓ SEU desce do teto, como o quadro TRAVAS. Com a placa ainda na tela, "Alguém pediu? É golpe!".
+- **Cena 13:** a mãe do Caio não aparece (a apostila só trata do adulto na Missão 4). A dupla assiste ao dragão achar os óculos sozinho.
+- **Final:** o dragão tira os óculos, limpa as lentes, põe de novo e faz a reverência para a frente; o duende dorme de cansaço.
+- **Etiquetas neutras:** A CAVERNA, A REGRA, NO DIA SEGUINTE, MAIS ERROS, A PORTA, NO CAPRICHO, O TRUQUE, A IDEIA DA DUDA, AS PROVAS, NOITE ESCURA, DE MANHÃ, DE VOLTA, NO DIA A DIA.
+- **Efeitos:** pullback 2/2 (8 e 13) · match cut 0 (saiu na revisão do júri) · letra-janela 1 · glitch 1/2 (12, fraco) · holofote 1 (12). **3D:** nenhum.
+- **Som:** só efeitos curtos e baixos em cima da fala; suspense, chegada e festa nas pausas.
+- **Quadros iguais:** 30 tempos em ordem inversa e 5 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 7,8)
+- **Câmera:** na sala, no cochicho e no tesouro, o plano agora mostra dragão, porta e placas inteiros, sem TRAVAS nem selo por cima dos óculos. O plano fechado fica para a 1 e para os óculos (13).
+- **Dragão:** o braço passa atrás da cabeça; na frente só no bocejo e no susto. Ao pegar os óculos, a mão sobe por fora do rosto e só os dedos tocam a armação (13 e 15). A ponta do rabo e a crista são cor-de-rosa; a ponta é um coração, que não lembra chama.
+- **Sala:** o cabide foi para a esquerda, a plaquinha para cima e o abajur para a direita (nunca atrás da cabeça de alguém como chapéu); a dupla tem mais espaço (8 e 13).
+- **Cena 3:** o Caio fala indignado. **Cena 5:** a tábua vai primeiro para o lado e depois para a vaga; um ✗ ao lado de cada etiqueta, até 84,7 s. **Cena 6:** o Caio já começa sentado; "difícil demais!" em "Ficou".
+- **Cena 7:** "15 caracteres" entra quando a contagem chega ao 15; balão das bolinhas mais alto, com o rabicho ao lado do rosto.
+- **Cenas 9 e 10:** o É longe da linha de cima; um celular só por vez; "rosto" desde 179,8 s, e a cena 11 só começa em 181,7 s (a pausa em `palavras.js` foi ajustada; a voz não mudou).
+- **Cena 11:** a janelinha abre em "qual é o código?", com letra menor; "na casa do Caio" entra com a tela já dividida; saiu o match cut, que passava na frente do rosto.
+- **Cena 12:** a xícara é pousada na mesinha; a falha digital fica só dentro da mensagem; a placa é mais estreita, com "Alguém pediu? É GOLPE!" numa faixa vermelha grande.
+- **Cena 13:** a placa fica até 216,7 s, enquanto o Caio, com cara de esperto, guarda o celular, e sobe para o teto; o saco fica à vista, e as figurinhas voltam para o álbum em "Missão cumprida!".
+- **Cena 14:** duas contas, duas senhas diferentes: jogo com 14 bolinhas verdes, e-mail com 17 azuis.
+- **Abertura:** sem o sol atrás do título. **TRAVAS:** espaços mais largos. **Final:** dupla mais para dentro da tela.
+- **Voz nova em dois nomes (Duda, cenas 7 e 8):** marcas "A", "Duda" e "contou" (107,35 · 107,43 · 107,78) e "A", "Duda" e "mandou" (134,31 · 134,40 · 134,80) acertadas; a câmera da caverna em corte recua junto com "Duda".

@@ -67,3 +67,37 @@ Conta conferida: sem o bloco, 20 × 4 = 80; com o bloco, 1 para criar + 4 dentro
 1. A apostila diz que o bloco próprio “deixa o programa mais curto”. É verdade quando o bloco tem vários blocos dentro (no vídeo, 80 viram 45). No exemplo da própria apostila (saudar, com um bloco dentro e dois nomes), o programa fica até um pouco maior. Não muda nenhuma resposta.
 2. O nome do bloco, “pastelar”, é inventado de propósito: mostra que o aluno escolhe o nome.
 3. A receita de suco ficou fora porque responde a uma pergunta do Básico.
+
+## O que mudou na montagem (31/12/2026)
+- **Um lugar só para a feira:** dupla e computador à esquerda, máquina no meio, avó e balcão à direita, fila depois. Igual em todas as cenas.
+- **Luzinhas (SABORES NA MESMA MÁQUINA):** acendem a partir da cena 7, uma por sabor **diferente**: três pastéis de queijo acendem uma luz só, e isso prova o erro. Palmito e goiabada = 3 (cena 10), vento = 4 (11), 19 na cena 12 (o dia andou), e a ração do cachorrinho é a **vigésima** (13).
+- **Vinte botões contados** (4 × 5): só queijo e palmito têm nome. Quando o bloco é encaixado (6), o botão do meio ganha a plaquinha **pastelar**; é sempre ele que aperta, e é nele que os vinte se juntam (10).
+- **Cachorrinho com o número do lugar ao lado:** 10 (cena 1), 9 (2), 8 (3), 7 (4), 6 (6), 5 (7), 4 (10), 3 (11), 2 (12), 1 (13). Quando a câmera está longe dele, ele aparece numa janelinha redonda.
+- **Cenas 7, 10 e 11:** o programa já entra montado, o ▶ Rodar é clicado, e cada bloco acende quando a voz o diz. Assim o programa roda uma vez só, e a contagem de pastéis bate. No canto, “para pastelar …” aparece recolhido, como no editor. Na 13, os dois blocos entram com a voz, e só depois vem o Rodar.
+- **Cena 2:** os 80 bloquinhos são contados (20 colunas de 4) e viram um monte de 80 em volta do Bruno.
+- **Cena 4:** a janela do editor passa pelas quatro gavetas, e o bloco “fazer pastel” não tem.
+- **Cena 5:** os quatro passos já estavam soltos no editor e são arrastados juntos para dentro do bloco.
+- **Cena 6:** “(vazia)” na Tela do programa. A máquina só abre os olhos no encaixe do bloco pastelar.
+- **Lara:** a estrela da camiseta passou para o peito do avental, que cobria a camiseta.
+- **Cena 9:** o botão fica parado, e só o valor da caixinha troca (ícones, sem texto).
+- **Cena 12:** cinco sabores na vitrine; as cinco etiquetas mudam no mesmo quadro. Pilhas exatas: 80 e 45 bloquinhos (1 + 4 + 20 × 2).
+- **Cena 13:** a etiqueta que sai com o pastel já é “Cuidado, está quente!”. O vapor some antes de o cachorrinho provar.
+- **Cena 14:** Lara e Bruno ao lado do primeiro cartão; a plaquinha de nome tem só estrelas.
+- **Final:** o pastel de vento volta, o cachorrinho pula embaixo dele, e a avó olha.
+- **Efeitos:** pullback 2/2 (4 e 10) · match cut 1/2 (8) · letra-janela 1 · glitch 0 · holofote 2 (3 e 7) · rastro no foguete (3). 3D: só `foguete`. Nenhum emoji do sistema.
+- **Personagem em cena:** todas, menos a 9.
+- **Cada quadro começa com o pincel zerado:** 32 tempos pedidos em ordem inversa, em página nova, saíram idênticos.
+- **Legenda (trocas):** 5: “para faça algo” e “faça algo” entre aspas · 12: “Quentinho!” por “Cuidado, está quente!” (ponto dentro das aspas, igual ao balão).
+
+### Depois do júri (31/12/2026, nota 7,5)
+- **Etiquetas do canto neutras**, para não entregar antes da voz: RODAR (6), TRÊS PEDIDOS (7), TROCA DE RECHEIO (8), O VALOR QUE MUDA (9), NOVOS SABORES (10), MAIS UM PEDIDO (11), O PEDIDO DA AVÓ (12).
+- **Abertura:** subtítulo “A PASTELARIA DOS VINTE SABORES”.
+- **Tela do programa** à direita, no alto, nas cenas 7, 10, 11 e 13, com as quatro últimas linhas rolando. As linhas de todos os programas foram conferidas rodando no motor de `js/blocos.js` (12 linhas na 7; na 6, nenhuma).
+- **Cartão do programa:** “criado” ao lado do bloco recolhido, um vão e, embaixo, “chamadas”.
+- **Cena 12:** a janela tem ▶ Rodar e as cinco chamadas em miniatura. O texto acaba de ser digitado, o Rodar é clicado em “bloco”, os cinco pastéis são refeitos (estalo e vapor), e as cinco etiquetas mudam no mesmo quadro.
+- **As luzinhas de 4 a 19:** no começo da 12, o sol anda, quinze sabores passam pelo balcão e quinze luzinhas acendem em onda. A tarde continua na 13.
+- **A máquina dorme** da cena 1 até o encaixe da 6. Na 4, ela não fica mais coberta: a câmera abre espaço para a janela, e a avó não está em cena.
+- **Cena 13:** a avó tira a bandeirinha (o palito não vai à boca), e o cachorrinho estica o pescoço, morde, mastiga e volta para o último pedaço. Avó sempre inteira no quadro.
+- **Balões:** etiqueta do pastel menor, dentro do vidro; o balão da avó na 12 fica à direita dela, com o rabicho ao lado da cabeça.
+- **Cogumelo** virou champignon bege, sem bolinhas. Plaquinhas dos botões com folga, e ícone e palavra nunca juntos.
+- **Outros:** pilha de 45 desde a pausa · setinha presa ao bloco que arrasta · mão da Lara antes do painel · dupla inteira em MISSÃO CUMPRIDA · botão Missão 4 longe do cabelo · seis pastéis em volta do botão em “usar a mesma coisa de novo”.

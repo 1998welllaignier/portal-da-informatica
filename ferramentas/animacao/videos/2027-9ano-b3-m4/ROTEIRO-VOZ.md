@@ -15,6 +15,7 @@ REGRAS
 2. Leia exatamente o texto, sem trocar, tirar ou acrescentar palavras. Os números são importantes.
 3. Faça 1 segundo de pausa entre um parágrafo e outro. Antes de "Onde eu uso isso?", faça 2 segundos.
 4. Não coloque música nem efeitos: só a voz.
+5. Nomes de pessoas: diga inteiros e de uma vez só, como numa conversa. Nunca letra por letra nem em pedaços.
 
 PRONÚNCIA
 - home office: em inglês
