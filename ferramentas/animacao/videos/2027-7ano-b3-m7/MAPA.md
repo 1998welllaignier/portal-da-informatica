@@ -54,7 +54,7 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 7 i
 ## 🌍 A praça vista do alto (planta; medidas do mundo: uma criança tem uns 340 de altura)
 ```
  fundo (Z grande)
-   casario e igrejinha .............................. antena da OPERADORA (1330, 3640)
+   casario e igrejinha .............................. antena da OPERADORA (1120, 3640)
             árvores            CORETO (0, 2560)            árvores
                               Caio canta (165, 2030)
   canteiro      BARRACA A            P1 (0, 1640)         BARRACA B      canteiro
@@ -63,24 +63,24 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 7 i
    -960)        (-960 a -640)       P3 (0, 1250)     tapete vermelho      1720)
         Dona Margarida (-760, 1095)     P4 (170, 1085)   (405 a 675)
   POSTE COM O QUADRO (-1290, 1060)
-  rua de entrada (saída)              P5 (60, 930)
+  rua de entrada (saída)              P5 (120, 930)
   à esquerda (X < -1250)       --- caminho do Caio na cena 12 (Z = 860) --->
  frente (câmera)
 ```
 - X = direita, Y = altura, Z = profundidade; `PR(X, Y, Z)` dá o ponto na tela (a mesma conta do tatu-bola). As barracas, o coreto, o tapete, os canteiros e o chão são faces em perspectiva; pessoas, árvores e placas ficam sempre de frente, e por isso todo texto é reto.
 - **Uma peça só:** `CAMERA(t)`, `dudaP(t)`, `caioP(t)`, `estatua(t)`… dizem onde cada um está em qualquer segundo; `fundoMundo(t)` desenha tudo. Os cartões (três lugares, rede falsa, celular, HTTPS, "Onde eu uso isso?") são retos, por cima.
-- **Pedestais da estátua:** P1 (cenas 0 a 2) → P2 (3 e 4) → P3 (fim da 4, 5 e 6, e de novo 12, 13 e 15) → P4 (7) → P5 (9 a 11). A troca acontece sempre atrás de um cartão. Só na 2 ela anda à vista, de ladinho, na fila da rede aberta.
+- **Pedestais da estátua:** P1 (cenas 0 a 2) → P2 (3 e 4) → P3 (fim da 4, 5 e 6, e de novo 12, 13 e 15) → P4 (7) → P5 (9 a 11). A troca acontece sempre atrás de um cartão. Só aparecem o pedestal de agora e o anterior. Só na 2 ela anda à vista, de ladinho, na fila da rede aberta.
 - **Pombo:** topo do coreto (1) → toldo (3) → chão, cada vez mais perto (6, 7, 9 a 12) → chapéu da estátua (13).
 
 ## O que mudou na montagem (31/12/2026)
 - **Sem corte:** 0→1, 3→4→5→6, 9→10→11→12 são a mesma tomada, com a câmera andando por dentro da praça. Transição só ao entrar ou sair de cartão, e nas trocas de tempo (2→3, 12→13).
 - **Plano assinatura (12):** a câmera desce das duas placas até o Caio, anda de lado com ele, fecha no bolso em "O do Caio" e abre quando ele passa reto.
 - **Abertura:** subtítulo amarelo "A ESTÁTUA QUE TINHA BINÓCULO!" (é o subtítulo do vídeo; "QUEM ESTÁ OLHANDO?" saiu). O olhar da estátua segue a câmera.
-- **Quadro:** cinco vagas em duas fileiras (3 e 2), sem número nem seta, na ordem dados móveis, nome certo, HTTPS e cadeado, esquecer a rede, nada de banco (não é a ordem do Turbo). Enchem em 82,5 · 106,2 · 133,7 · 159,6 · 183,1 s. De longe, os nomes saem e fica o ícone grande; nas cenas 6 e 8 o quadro entra de lado, no próprio poste.
+- **Quadro:** cinco vagas em duas fileiras (3 e 2), sem número nem seta, na ordem dados móveis, nome certo, HTTPS e cadeado, esquecer a rede, nada de banco (não é a ordem do Turbo). Enchem em 84,3 · 106,2 · 135,5 · 159,6 · 183,1 s; "nome certo" e "HTTPS e cadeado" surgem grandes 1,9 s antes (82,4 e 133,6) e encaixam. De longe, os nomes saem e fica o ícone grande; nas cenas 6 e 8 o quadro entra de lado, no próprio poste.
 - **Cena 1:** no celular, as duas redes aparecem com o nome em risquinhos (as placas ainda não se leem).
 - **Cena 2:** a fila da rede aberta entra na barraca da esquerda pela portinhola, que não tem tranca (as duas barracas têm uma igual).
 - **Cena 4, rede falsa:** o exemplo usa outros nomes (BOLO DA VOVÓ e BOLO DA VÓ) e um golpista em silhueta, com máscara sorridente e sem óculos escuros: se ele parecesse o dono da barraca, entregaria a resposta antes da jardineira.
-- **Cena 5:** o dono põe a flor de plástico no balcão só em "Com uma flor só"; antes, nada diferencia as barracas além do tapete e do tom do toldo. A flor fica lá até o fim.
+- **Cena 5:** a flor de plástico só aparece em "Com uma flor só", num cartão redondo ao lado da jardineira; antes, nada diferencia as barracas além do tapete e do tom do toldo. A flor fica lá até o fim.
 - **Cena 7:** cartões abertos dizem só LÁ LÁ LÁ; os cifrados têm cadeado e rabiscos. O balão da estátua mostra o que ela consegue ver.
 - **Cena 8:** endereço `https://letras.exemplo`; a sigla se abre em HT, T, P e S, e a letra de cada vez acende também no endereço. "protocolo" aparece como tradução, e a frase "regras para as páginas viajarem cifradas" vem logo abaixo.
 - **Cena 9:** depois da placa, um cartão mostra o porquê: na rede, só a música; banco e senha guardados fora dela.
@@ -91,4 +91,26 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 7 i
 - **Tempo de cada palavra:** marcas de `palavras.js/json` acertadas pela onda da voz e pelo Whisper em janela curta. As que mudaram mais: "Atchim!" 58,13 · "Pronto!" 106,09 (estava em 107,22) · "Flor? Que Flor?" 107,08 e 107,99 · "Tem HTTPS" 131,30 · "Transfer" 138,18, "Protocol" 138,96, "Secure" 139,76 · "Era." 194,90 · "três, quatro, cinco G" 173,29, 174,24, 175,18. O texto não mudou.
 - **Efeitos:** pullback 0 (os recuos são da câmera da praça) · match cut 0 (a lista vazia → rua virou a folhinha) · letra-janela 1 · glitch 1 (4, fraco) · holofote 1 (7). **3D:** nenhuma peça gravada; tudo desenhado na hora.
 - **Som:** nenhum efeito passa da voz (janelas de 0,4 s); assobio e chegada caem nas pausas. A banda não tem som próprio: é a música de fundo.
-- **Quadros iguais:** 54 tempos em ordem inversa e 9 em página nova saíram idênticos.
+- **Quadros iguais (conferido de novo depois do júri):** 54 tempos em ordem inversa e 9 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 7,5)
+**A imagem e a fala**
+- **Cena 8:** a página sai do site já cifrada, viaja o trecho todo com cadeado e só abre dentro do celular; os símbolos ficam longe do cadeado.
+- **Cena 10:** a antena mudou de lugar no mundo e aparece inteira à esquerda da placa da direita; a linha sai do topo dela, e "operadora" fica ligada à antena. "Só sua" fica junto do celular da mãe.
+- **Cenas 7, 9, 10 e 11:** o golpista não está no balcão, e a estátua não estica mais o braço para o vaso dele.
+- **Cena 9:** em "Assim", o banco dá lugar aos ícones do celular, e a mãe ouve o Caio. Ele sai do quadro no plano fechado e volta num pulo em "Não, mãe!".
+- **Cena 12:** abre com PRAÇA DA FLOR na barraca do tapete; a placa dá uma volta em "trocado" (201,4 s) e volta como PRAÇA DAS FLORES.
+- **Cena 13:** o golpista enrola o tapete de frente, o rolo engorda no chão e vai para as mãos, na altura da cintura; ele sai pela frente do canteiro. A Dona Margarida aponta, e um ✗ grande aparece na barraca falsa.
+**Câmera**
+- **7 → 8:** a praça para até a transição acabar. **Cena 5:** sem voo; a flor está no cartão redondo.
+- **Cenas 9 a 11:** plano mais aberto, com quadro e placas inteiros e com texto. Placa inteira nunca fica em branco por mais de 0,3 s, a não ser com a câmera andando (perto de 214 s).
+- **Cena 12:** Caio mais baixo na tela: o cabelo não cobre a placa.
+**Corpo e rosto**
+- **Cena 3:** o Caio entra pela esquerda, de corpo inteiro; no celular, só o anel de toque, em volta do campo vazio; gotinhas curtas no espirro.
+- **Cena 1:** golpista inteiro no plano da estátua; sem o feixe branco. **Cena 2:** cartão do cabo acima do chapéu; mãos longe dos olhos na barraca cheia.
+- **Cena 4:** golpista do exemplo com os pés na sombra. **Cena 7:** Duda e Dona Margarida separadas; ondinhas por cima da cabeça do Caio; cartões longe dos rostos; "cifrado = embaralhado" embaixo de um cartão roxo grande.
+- **Plateia:** duas pessoas em vez de três; nenhuma na cena 7.
+**Texto**
+- **Quadro:** ícones menores e mais altos, letra de 31 medidas (29 px ou mais quando aparece).
+- "REDE ABERTA = SEM SENHA" numa placa azul; "apagar a rede da lista" em etiqueta branca; balões presos a quem fala, mesmo andando; "sem internet" na cena 14.
+**Outros:** varal preso em postes; botão "Missão 7" no chão da praça, longe da barraca do golpista; vaso no outro canto do balcão.

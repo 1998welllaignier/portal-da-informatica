@@ -49,3 +49,73 @@ As quatro perguntas são faladas na ordem da apostila (outra ordem ensinaria err
 3. A apostila não usa a palavra “boato” na lista de termos desta missão, só no texto; a voz explica com a definição da Missão 2.
 4. O sorvete de graça e a senhora são inventados. A voz diz que era boato.
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+---
+
+## 🌍 A PRAÇA DE VENTO vista do alto (planta)
+Um lugar só, em perspectiva de verdade. X = direita, Z = fundo. **Escala das pessoas:** criança 330, adulto 375, porta de prédio 390, andar 437, janela 240 × 290 (cabe uma pessoa), porta da casa 355, poste 710. Nada menor que isso pode ficar ao lado de gente.
+
+```
+ Z 12434 ┌ prédio do fim da avenida ┐
+ Z 8680 a 11072   prédios dos dois lados da AVENIDA (X −1200 e 1200; vão livre de −641 a 641)
+ Z 7484  ═══ FRENTE DA CIDADE: dez prédios (X ±1200, ±2396, ±3592, ±4788, ±5984) · a janela do print é [0, "F", 1, 1]
+ Z 6860 a 7484   rua e calçadas
+ Z 2660 a 6880   gramado com árvores e a ALAMEDA (X −240 a 240), que liga a praça à avenida
+ Z 3900                                            CASA DO LÉO (1150), na grama, sem número
+ Z 2560                                   biruta (330)
+ Z 2250        CATAVENTÃO (−860)
+ Z 2000                          LUGAR VAZIO DO CARRINHO (60), cena 3 · mesa da senhora (300), cena 13
+ Z 1960  poste (−1120)                                                 poste (1120, 1840)
+ Z 1590                  tenda da lei (−90; cena 12)
+ Z 1400                                                  BANCO DA SENHORA (760)
+ Z 1300                                          três vizinhos (510, 742, 974; cena 7)
+ Z 1140  Léo (−1020) · BANCO DO TRAVESSEIRO (−520): plaquinha SÓ ABRE COM 4 SIM e, desde a cena 6, a cestinha · Bia (−20)
+ canteiros de cataventos nos dois lados (X ±1270 a ±1500) · calçadão de ondas (X −1240 a 1240, até Z 2660)
+```
+**Voo da cena 2 (`ROTA`):** sobe do banco (0) → passa por cima da alameda (1 a 4) → vira e entra na avenida (5) → para olhando os prédios da direita e o do fim (7).
+
+## O que mudou na montagem (31/12/2026)
+- **Um lugar só, sem corte:** 1 a 13 são a mesma praça. Transição só ao sair da abertura, na 14 e na 15. As mudanças de dia não usam corte: na 2→3 (com anoitecer e amanhecer), na 9→10 e na 12→13, a câmera sobe até o céu e desce no outro dia (`ponte`).
+- **Plano assinatura (2):** a câmera sobe com as penas, umas perto e outras longe, passa pela alameda, vira e entra na avenida, entre os prédios; a janela que recebe acende, com um rostinho e um celular. Na 4, ida e volta rápidas à mesma rua. As janelas acesas ficam assim até o fim: cada um continua com a sua cópia.
+- **De onde vem o travesseiro:** cada mensagem sai do celular do Léo e pula para o banco; a que não é compartilhada volta para o celular dele. Cores: rosa (sorvete), lilás (duas fotos da Bia, dois travesseiros), azul (vídeo), verde (foto do Léo), ouro (foto dos três).
+- **Botões:** só o desenho, sem número e sem lista escrita. A pergunta aparece grande por 1,5 s e vira só o desenho, que voa até o botão. “NÃO” e aro vermelho = o botão segura; “solto” = botão torto, com uma pontinha de pena. Plaquinha **SÓ ABRE COM 4 SIM** sempre logo abaixo do travesseiro (no banco, em cima ficavam as mensagens e as perguntas).
+- **Cena 6:** a fronha é a do travesseiro rosa, que murchou na 2; por isso a mesma cor recebe a mesma mensagem na 7. A Bia costura com a linha, sem agulha; no SIM o botão de exemplo se solta, no NÃO ele fecha de novo.
+- **Cena 3:** “ERA BOATO” é um selo reto embaixo da mensagem (carimbo torto taparia o texto).
+- **Cena 4:** “apagou só no celular do Léo” ao lado do celular, de 48,3 a 50 s. O álbum do print tem 4 lugares, um só usado. Ao lado, “a do Léo: apagada”.
+- **Cena 7:** os três vizinhos ficam na frente do banco da senhora, ainda vazio. Página inventada (praca.exemplo). O “quanto mais… mais” virou duas barras que enchem juntas.
+- **Cena 9:** a imagem é só uma silhueta borrada. As risadas são papéis que a Bia varre. Ninguém ri. Os dois se sentam um de cada lado da senhora, com espaço entre eles.
+- **Cenas 10 e 11:** o Léo usa uniforme só nesse dia, com escudo inventado (folha e onda). A Bia anda na frente da foto grande com a lupa. No corte sobram o rosto e o céu, e a localização é desligada; só então o 4º botão se solta. Saiu a segunda falha digital; ficou uma (boleto).
+- **Cena 12:** quatro crianças embaixo da tenda; a mãe do Léo chega e é a responsável. A fita com laço liga as duas contas.
+- **Cena 13:** a mesa da senhora fica ao lado do lugar vazio do carrinho. As respostas aparecem uma de cada vez.
+- **Cena 14:** aparecem o Léo e a Bia (não só as mãos): mão sem corpo é erro da lista.
+- **Final (5,4 s):** a pena teimosa diz “tchau!”, pousa no travesseiro de ouro, e ele se abotoa sozinho.
+- **Etiquetas neutras:** APITOU!, NO MEIO DO VENTO, NO SÁBADO, E AGORA?, NA FRONHA, SERÁ?, DUAS FOTOS, UM VÍDEO, NA FOTO, NO POST, UMA LEI, OUTRO SÁBADO, NO DIA A DIA.
+- **Legenda (trocas):** 12: “dezesseis” → “16”.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta: cena 1, “sábado”, “Um segundo, e pronto!”; 2, “puf!” 19,36 e “Imagine” 20,42; 4, “Resolveu?” 49,72 e “Não.” 50,48; 5, “Desfazer” 67,90 e “pode” 69,10; 8, da “autorização” ao fim: “Ela respondeu” 130,28, “essa,” 131,28, “não!” 131,92, “A outra,” 132,72, “sim.” 133,42; 9, “Isso é expor”; 12, “Até existe uma lei para isso”; 13, as perguntas e respostas: “É verdade?” 210,34, “É!” 211,12, “É meu?” 211,76, “É,” 212,50, “Protege as pessoas?” 214,86, “Protege.” 216,28, “Protege você?” 217,12, “Também!” 218,14. O texto não mudou.
+- **Efeitos:** pullback 1 (13) · match cut 1 (2, o botão vira travesseiro) · letra-janela 1 · falha digital 1 (11) · holofote 1 (9). Nenhuma peça 3D nem emoji do sistema.
+- **Som:** efeitos fortes caem nas pausas; em cima da voz, só estalinhos.
+
+### Peças para os próximos vídeos do 8º ano (3º bimestre)
+- **Gente:** `LEO`, `BIA8`, `LEO_U` e `BIA_U` (uniforme), `DONA` (a senhora), `MAE` (do Léo), `VZ` (sete vizinhos), `VJAN` (quem tira o print), `ator` (`senta` para sentar; `v: 1` vira para a esquerda), `naMao` (celular), `maoAponta` (mão inteira), `altos` (festa sem mão no rosto dos outros). Cada um tem `fase`, para ninguém piscar junto.
+- **Cenário:** `cenario` (a praça inteira), `PRED`, `naParede`, `janelaPerto` (prédios com janelas em qualquer ângulo da câmera), `rota` e `CAMV` (voo com curva), `ponte` (troca de dia pelo céu), `casaL`, `arvoreP`, `catavento`, `poste`, `banco`.
+- **Objetos:** `travesseiro`, `pena`, `teimosa`, `panela`, `cesta`, `boleto`, `mapinha`, `confeteAlto`.
+- **Cuidados:** o Léo nunca é espelhado quando tem a pena no cabelo. A Bia à direita usa `v: 1`. Placa que chega à faixa do selo (X > 1384) começa em Y ≥ 150. Pessoa parada longe só se a escala da planta permitir.
+
+### Júri e consertos (31/12/2026, nota 8,0)
+1. **Escala:** cidade refeita nas medidas das pessoas (planta acima), com rua, avenida e alameda; casa 2,5 vezes maior, na grama; saíram os três passeadores.
+2. **“Apagou só no celular do Léo”:** placa de 48,3 a 50 s; a câmera só fecha no rosto depois.
+3. **Bia à direita** virada para o travesseiro (`v: 1`).
+4. **Pena teimosa** sempre à vista: placas mais estreitas ou para a direita (7, 8 e 9), “celular dele” ao lado do celular, tenda e placa da sigla mais abertas (12), voo por baixo da faixa (15).
+5. **Placas longe do selo:** PRINT, LINK, PERMISSÃO e EXPOR começam em Y ≥ 150; FONTE termina antes do selo; “conta do Léo” desceu.
+6. **Celular da praça:** endereço menor, com folga; espaço entre a placa LINK e a página.
+7. **“?” dos vizinhos** só depois de a placa FONTE sair.
+8. **Folga dentro das placas:** PERMISSÃO, ECA DIGITAL, “até 16 anos:” e “tchau!”.
+9. **Baldes** sobem até a cintura, ao lado do corpo; potes sobem na vertical.
+10. **Print:** o cartão nasce à direita da janela e entra no álbum por baixo da placa.
+11. **Festa:** braços na vertical; ninguém encosta no rosto do vizinho.
+12. **“As duas deram permissão”** ao lado do “É!”, acima das cabeças; o Léo sorri.
+13. **Cena 14:** o título já entra com a transição.
+14. **Cestinha** pousa no banco e fica lá; a linha sai da mão da Bia.
+15. **“Tchau!”** por 1,9 s, no alto, à direita; final de 5,4 s.
+16. **Cena 9:** a Bia passa por trás do banco e entra pela ponta; a câmera se aproxima com os três e o 3º botão no quadro.
+- **Também:** o próprio “enviada” vira o travesseiro · o travesseiro sai por baixo do quadro · mais 0,5 s de janelas acendendo · parte do povo entra andando, com a câmera parada · ida e volta à janela em 0,9 s · outra pessoa na janela · na figurinha, só o sorvete; “a do Léo: apagada” mais escuro · o NÃO da 1ª pergunta aparece em “nada de sorvete” e vai para o botão · círculo preso à mão do Léo · mapa com ruas e “praça” · “conta ligada” e “a um responsável” na hora da voz · mesa à direita, com o sorvete à vista · mão inteira na frente do celular, longe do botão · confete acima das cabeças.
