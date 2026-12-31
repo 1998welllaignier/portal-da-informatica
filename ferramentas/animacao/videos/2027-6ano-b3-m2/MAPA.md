@@ -67,3 +67,21 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 2 i
 2. O exemplo “se chover, levo guarda-chuva” da apostila é quase a resposta do Básico 2; a voz usa “se esfriar, visto o casaco”.
 3. A tabela da apostila mostra quatro comparações; a gaveta do editor tem seis (também ≠ e ≤). O vídeo fala de igual, maior, menor e maior ou igual, como na apostila.
 4. As alturas (elefante com 3 metros, girafa com 5) são as dos bichos do vídeo e combinam com as medidas reais desses animais.
+
+## O que mudou na montagem (31/12/2026)
+- **Cenário único:** o mesmo lava-rápido em todas as cenas, com escala fixa: 1 metro = 165 px. O teto fica na marca de 3 m, o elefante tem exatamente 3 m sem o topete, e a girafa tem 5 m até a ponta dos chifrinhos. A régua fica na parede desde a cena 1; os números entram na cena 10.
+- **Tela, programa e painel sempre no mesmo lugar:** painel A MÁQUINA SABE no alto, Tela do programa à direita, programa à esquerda. Ao montar, o editor abre grande, com as gavetas Mostrar, Repita, Se, Comparar e Variáveis; ao rodar, ele encolhe. Nada roda antes do clique em ▶ Rodar.
+- **ESCOLHER:** o nome aparece apagado no fim da cena 6, quando a voz o diz (“o que ela não sabia era escolher”), e só acende na 7. Os ✓ dos dois entram na 13.
+- **Esfregadas:** seis lugares (orelha, outra orelha, tromba e cabeça, costas, barriga, patas). Na cena 3, o programa novo começa do primeiro lugar, então a orelha já limpa é esfregada de novo: seis linhas, seis esfregadas.
+- **Cena 3:** o bloco sai da gaveta com 3, como no editor de verdade, e muda para 6 em “seis”.
+- **Cena 5:** a primeira parte mostra o programa ainda com a gravata dentro (seis voltas) e o lugar de fora vazio. Quando o programa roda de novo, as seis gravatas voltam para a caixa e chega uma.
+- **Cena 6:** a máquina cumpre o programa inteiro da cena 5: seis esfregadas e uma gravata no porco-espinho. Por isso, no fim, cada bicho tem uma gravata. Saiu a ideia de não caber na porta (a voz não fala dela); um ônibus tracejado do mesmo comprimento prova o tamanho. Os espinhos ficam no vaso, e a escova sai limpa.
+- **Cena 7:** a vaga do se mostra “tem espinhos?”; o bloco redondo só entra nela na 9. Na demonstração dos dois braços só a lâmpada acende: não sai água, porque nada foi rodado.
+- **Cena 10:** a girafa espera do lado de fora, no portão dos fundos, com a cabeça acima do teto. O plano sobe das patas até a cabeça.
+- **Cena 11:** o elefante também é medido do lado de fora: a cabeça na linha de 3 m e só o topete passando do teto. Ele entra, o teto continua fechado, e o topete amassa. O sinal ≥ aparece grande no editor e depois na conta, com um holofote.
+- **Cena 12:** o bloco começa com senão e perde essa parte em “sem senão”. Aparece “definir espirrou para falso” com a girafa e “para verdadeiro” na 13. A Tela do programa fica vazia; o “nada!” está fora dela.
+- **Quém:** som também nas pausas das cenas 5 e 11, com o calombinho mexendo. O patinho só aparece na 13.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (11) · rastro nas gravatas e no patinho. Nenhuma peça 3D, nenhum emoji do sistema.
+- **Transições:** 1, 5, 6, 8, 9, 10, 14 e 15; por dentro, nas cenas 5 e 7. As outras continuam no mesmo lugar.
+- **Personagem em cena:** 15 de 16 (só a 8 fica com a máquina, o porco-espinho e o elefante).
+- **Cada quadro começa com o pincel zerado:** 24 tempos pedidos sozinhos, em página nova, saíram idênticos aos pedidos em sequência.
