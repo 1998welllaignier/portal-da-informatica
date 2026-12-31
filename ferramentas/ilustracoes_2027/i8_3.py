@@ -39,7 +39,7 @@ fig("m2", "Pergunta O que procurar",
     720, 300, "".join(c), "As 5 perguntas da fonte.")
 
 # ======================= MISSÃO 3 =======================
-c = [f'<circle cx="200" cy="150" r="118" fill="#e0f2fe" stroke="{COR["azul"]}" stroke-width="3" stroke-dasharray="4 4"/>', t(200, 20, "🫧 na bolha", 15, "azul", 800)]
+c = [f'<circle cx="200" cy="150" r="118" fill="#e0f2fe" stroke="{COR["azul"]}" stroke-width="3" stroke-dasharray="4 4"/>', t(200, 20, "🔵 na bolha", 15, "azul", 800)]
 for (x, y) in [(150, 100), (250, 100), (120, 170), (200, 150), (280, 170), (170, 220), (240, 225)]:
     c.append(emoji(x, y, "👍", 26))
 c.append(t(200, 290, "só opiniões iguais: “todo mundo concorda”", 12, "azul", 800))
@@ -61,8 +61,8 @@ for i, (txt, cor) in enumerate(clausulas):
     y = 62 + i * 44
     c.append(caixa(56, y, 348, 34, cor=cor, fundo=cor + "_c", rx=6, larg=1.5) + t(66, y + 22, f"{i + 1}. {txt}", 12, "tinta", 700, "start"))
 c.append(etiqueta(570, 70, "👍 tranquila", "verde", 14) + etiqueta(570, 120, "⚠️ atenção", "vermelho", 14) + etiqueta(570, 170, "📢 propaganda", "amarelo", 14))
-c.append(caixa(450, 200, 250, 86, cor="roxo", fundo="roxo_c", rx=12) + t(575, 224, "Antes de aceitar:", 13, "roxo", 800)
-         + t(575, 246, "1) que dados pega?", 12, "tinta", 700) + t(575, 264, "2) com quem compartilha?", 12, "tinta", 700) + t(575, 282, "3) dá para apagar a conta?", 12, "tinta", 700))
+c.append(caixa(450, 192, 250, 98, cor="roxo", fundo="roxo_c", rx=12) + t(575, 216, "Antes de aceitar:", 13, "roxo", 800)
+         + t(575, 239, "1) que dados pega?", 12, "tinta", 700) + t(575, 257, "2) com quem compartilha?", 12, "tinta", 700) + t(575, 275, "3) dá para apagar a conta?", 12, "tinta", 700))
 fig("m4", "O que procurar Exemplo de frase nos termos Por que importa",
     "Uma folha de termos de uso inventados com cinco frases coloridas: idade mínima e excluir a conta em verde (tranquila), coleta de contatos e localização e compartilhamento com parceiros em vermelho (atenção), anúncios personalizados em amarelo. Ao lado, as 3 perguntas antes de aceitar.",
     720, 300, "".join(c), "Leia os termos procurando o que importa.")
@@ -123,7 +123,7 @@ fig("m8", "O que você faz O que o algoritmo entende",
     "Um ciclo: você curte, assiste, comenta ou pula; o algoritmo observa e escolhe; o feed mostra mais do que prendeu você; e o ciclo recomeça. No alto: o objetivo é você ficar mais tempo, vendo mais propaganda.",
     720, 300, "".join(c), "O feed aprende com o que você faz.")
 
-ICONES = {"m1": "📤", "m2": "🔎", "m3": "🫧", "m4": "📜", "m5": "📲", "m6": "👣", "m7": "✅", "m8": "🎛️", "rv": "🔁"}
+ICONES = {"m1": "📤", "m2": "🔎", "m3": "🔵", "m4": "📜", "m5": "📲", "m6": "👣", "m7": "✅", "m8": "🎛️", "rv": "🔁"}
 
 try:
     from cenas_8_3 import F as CENAS   # 🎬 cenas de abertura (IA + camada que ensina), quando existirem

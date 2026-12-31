@@ -1847,7 +1847,7 @@ button.tb-av:hover .avatar-svg, button.tb-av:focus-visible .avatar-svg { transfo
 
 /* 🧱 Editor de blocos (js/blocos.js, 14/11/2026) */
 .blk { display: flex; flex-direction: column; gap: .6rem; }
-.blk-area { width: 100%; min-height: 300px; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #f8fafc; position: relative; }
+.blk-area { isolation: isolate; width: 100%; min-height: 300px; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #f8fafc; position: relative; }   /* isolation: o menu de blocos não passa por cima da capa ▶ Começar */
 .blk-carrega { padding: 1rem; color: #475569; }
 .blk-bts { display: flex; flex-wrap: wrap; gap: .5rem; }
 .blk-bts .btn { min-height: 44px; }

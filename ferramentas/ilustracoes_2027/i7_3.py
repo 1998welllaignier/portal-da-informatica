@@ -70,9 +70,9 @@ fig("m4", "Sinal Exemplo",
 
 # ======================= MISSÃO 5 =======================
 c = [caixa(20, 20, 330, 250, cor="verde", fundo="verde_c", rx=16), t(185, 48, "🗣️ ao vivo", 15, "verde", 800)]
-c.append(boneco(110, 200, "azul", 0.9) + boneco(260, 200, "verde", 0.9))
+c.append(boneco(110, 192, "azul", 0.9) + boneco(260, 192, "verde", 0.9))
 c.append(balao(150, 80, 150, 50, ["Que legal! 😄"], "verde", "papel", "baixo-esq", 13))
-c.append(t(185, 254, "vê o rosto e ouve o tom", 13, "verde", 800))
+c.append(t(185, 259, "vê o rosto e ouve o tom", 13, "verde", 800))
 c.append(caixa(370, 20, 330, 250, cor="amarelo", fundo="amarelo_c", rx=16) + t(535, 48, "⌨️ na mensagem escrita", 15, "amarelo", 800))
 c.append(caixa(410, 80, 250, 56, cor="tinta", fundo="papel", rx=14, larg=2) + t(535, 114, "Que legal.", 16, "tinta", 700))
 c.append(t(470, 180, "😊 ?", 30, "tinta", 700) + t(600, 180, "😒 ?", 30, "tinta", 700))

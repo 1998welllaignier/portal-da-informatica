@@ -52,7 +52,7 @@ c.append(tela(40, 190, 200, 150, ["pula", "pula", "pula", "fim"]))
 c.append(t(540, 22, "🔁 fim DENTRO do repita", 14, "vermelho", 900))
 c.append(boca(420, 40, 230, 74, "repita 3 vezes", "repita") + bloco(444, 76, 190, "mostrar “pula”", "mostrar") + bloco(444, 110, 190, "mostrar “fim”", "mostrar"))
 c.append(tela(420, 190, 230, 150, ["pula", "fim", "pula", "fim", "pula", "fim"]))
-c.append(etiqueta(360, 160, "a posição muda o resultado", "amarelo", 12))
+c.append(etiqueta(360, 146, "a posição muda", "amarelo", 12) + etiqueta(360, 176, "o resultado", "amarelo", 12))
 fig("m2", "Bloco O que faz Exemplo",
     "Dois programas lado a lado. À esquerda, o “mostrar fim” está fora (embaixo) do repita 3 vezes: a tela mostra pula, pula, pula, fim. À direita, o “fim” está dentro: a tela mostra pula, fim, pula, fim, pula, fim, um por linha.",
     720, 352, "".join(c), "Dentro do repita repete; fora, aparece uma vez só.")
@@ -65,7 +65,7 @@ for i, (bl, val) in enumerate(passos3):
     c.append(bloco(20, y, 250, bl, "var") + seta(282, y + 17, 340, y + 17, "roxo", 2.5))
     c.append(f'<path d="M360 {y - 6} h90 v52 h-90z" fill="#fef3c7" stroke="{COR["amarelo"]}" stroke-width="2.5"/>'
              + f'<path d="M360 {y - 6} l12 -12 h90 l-12 12" fill="#fde68a" stroke="{COR["amarelo"]}" stroke-width="2.5"/>'
-             + t(405, y + 30, val, 24, "amarelo", 900) + t(462, y + 46, "📦 pontos", 11, "tinta", 700, "start"))
+             + t(405, y + 21, val, 22, "amarelo", 900) + t(405, y + 38, "📦 pontos", 12, "tinta", 700))
 c.append(bloco(510, 60, 200, "mostrar “Pontos: ” + pontos", "mostrar", size=12) + tela(510, 126, 200, 50, ["Pontos: 8"]))
 fig("m3", "Bloco Valor de pontos depois do bloco",
     "Três blocos de variável, um abaixo do outro: definir pontos para 0, alterar pontos por 5, alterar pontos por 3. Ao lado de cada um, a caixinha “pontos” com o valor: 0, 5 e 8. À direita, o mostrar e a tela com Pontos: 8.",
@@ -79,7 +79,7 @@ for i, (txt_, cor) in enumerate(prog):
 c.append(t(470, 20, "📞 o programa chama 2 vezes", 12, "roxo", 800))
 c.append(tela(360, 200, 230, 66, ["Olá, Ana", "Olá, Leo"]))
 c.append(etiqueta(160, 190, "🎛️ parâmetro: nome (o que muda)", "amarelo", 12))
-c.append(seta(470, 102, 300, 70, "roxo", 2, tracejada=True) + seta(470, 174, 300, 74, "roxo", 2, tracejada=True))
+c.append(seta(354, 84, 302, 70, "roxo", 2, tracejada=True) + seta(354, 156, 302, 76, "roxo", 2, tracejada=True))
 fig("m4", "Blocos do programa Tela",
     "À esquerda, o bloco criado “para saudar”, que mostra Olá, + nome. À direita, o programa: definir nome Ana, saudar, definir nome Leo, saudar. Setas tracejadas mostram que cada saudar usa o mesmo bloco. A tela mostra Olá, Ana e Olá, Leo.",
     720, 290, "".join(c), "Um bloco para muitos casos: só o parâmetro muda.")
