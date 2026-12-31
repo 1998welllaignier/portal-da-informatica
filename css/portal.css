@@ -215,7 +215,7 @@ th { background: #eef0f6; }
 
 /* classificar */
 .banco { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 2px dashed var(--linha); border-radius: 12px; min-height: 58px; background: #fafbfd; }
-.chip { border: 2px solid var(--linha); background: #fff; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 600; text-align: left; }
+.chip { border: 2px solid var(--linha); background: #fff; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 600; text-align: left; max-width: 100%; overflow-wrap: anywhere; }
 .chip.sel { border-color: #f2a900; box-shadow: 0 0 0 3px rgba(242, 169, 0, .35); }
 .chip.certo { border-color: var(--ok); background: var(--ok-bg); }
 .chip.errado { border-color: var(--erro); background: var(--erro-bg); }
