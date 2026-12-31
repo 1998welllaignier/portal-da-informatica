@@ -830,3 +830,6 @@ html .es-pc-lin > .seg { width: auto; max-width: 100%; flex-wrap: wrap; }   /* o
 /* 🎮 27/12/2026: escolhas em que várias ficam ligadas ao mesmo tempo (Salas abertas, jogos que já estrearam): mesma cor das outras escolhas do painel */
 html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op { border: 2px solid #cbd5e1; border-radius: 12px; padding: 6px 12px; background: #fff; color: #24304a; }
 html.vn :is(.es-pc-varias, .aj-jogos) .es-pc-op.on { background: linear-gradient(180deg, #0f766e, #115e59); border-color: #115e59; color: #fff; }
+/* 🧰 31/12/2026: na tarefa em tela cheia, a tarefa deixa livre o lugar da barrinha de ferramentas (ela cobria a ponta do ▶️ Rodar no PC e a 💡 Dica no celular) */
+@media (min-width: 601px) { html.vn body.vn-trilho .atv.simc-foco { padding-left: 92px; } html.vn body.vn-trilho .atv.simc-foco > .atv-cab { margin-left: -92px !important; padding-left: 92px !important; } }
+@media (max-width: 600px) { html.vn body.vn-trilho .atv.simc-foco { padding-bottom: 100px; } }
