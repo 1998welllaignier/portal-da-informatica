@@ -52,3 +52,22 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 2 i
 
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
 **Não mostrar na tela:** cifra de três casas com GOL ou SENHA (Turbo "Embaralhe como o https").
+
+## O que mudou na montagem (31/12/2026)
+- **Uma rua só** (`rua()`, 0 a 3830 px): casa do Caio à esquerda, três casinhas, a placa "Rua dos Papagaios", o terreno vazio e o Clube do Boto no fim, à direita. A mensagem anda pendurada numa linha entre os postes. A janela do quarto mostra essa mesma rua: no plano assinatura (cena 2), a câmera sai por ela sem corte.
+- **Elenco contado:** 40 papagaios, sempre nos mesmos lugares (o chefe é o do poste do meio). Na cena 4, "Quarenta papagaios leram!" conta os 40 da tela.
+- **Tempo de cada palavra:** marcas de `palavras.js/json` acertadas pela onda da voz e pelo Whisper. O título termina em 7,28 s (o corte da cena 0 estava no meio dele, em 4,7 s); "Clube do… Bote" (10); "Tinha cadeado" (8); "e cadeado? Tem. O nome? … com O no fim. Entrou!" (13). O texto não mudou.
+- **Abertura:** subtítulo amarelo "UM SEGREDO NO BICO DO PAPAGAIO!" (é o subtítulo do vídeo; "QUEM ESTÁ LENDO A SUA SENHA?" saiu).
+- **Cena 1:** o cartão sai da tela e passa pela janela antes do grito. A senha velha tem 12 bolinhas (batata frita, com o espaço); a nova tem sempre 8.
+- **Cena 3:** a sigla vira três placas penduradas no fio da rua (HT, T, P); a tradução entra embaixo, na ordem da voz. O exemplo de hipertexto é uma página sobre o boto-cor-de-rosa.
+- **Cena 5:** a mensagem do exemplo é QUERO JOGAR!; embaralhada, as mesmas letras viram G!RUO QAJREO, sem formar palavra. A mesma sopa de letras volta no segredo do final.
+- **Cena 7:** o S que falta aparece tracejado, com ✗, e a janela da casa se fecha com a senha dentro.
+- **Cenas 8 e 9:** a mensagem chega no computador, não no celular (o Caio clica e já está com os dedos no teclado). Quem cobre a última letra é o chefe: pousa em cima do monitor para espiar, com a asa pendurada na frente da tela. A página falsa abre no lugar, sem crescer, para a letra nunca aparecer. "SERÁ?" escurece só a página; o endereço continua à vista.
+- **Cena 10:** o focinho fura a janela pintada da fachada em "focinho", antes de a cobra existir na tela; a fachada vira em "estava", e a cobra se levanta em "cobra". O letreiro da fachada diz CLUBE DO BOTO (ela imita); quem denuncia é o endereço da plaquinha, clubedobote.exemplo.
+- **Cena 11:** os dois cartões ficam na tela até o fim, e a viagem da carta até a cobra acontece embaixo, dentro de um pensamento tracejado do Caio.
+- **Cena 12:** três nomes parecidos, só com a última letra trocada (bote, bota, botu); depois, os dois caminhos lado a lado.
+- **Cena 13:** ✓ na ordem da voz: digitado por mim, HTTPS e cadeado, nome do site. A fachada tomba quando a cobra vai embora.
+- **Etiquetas neutras:** "CARA NOVA", "OLHE BEM", "MAIS PERTO", "MAIS UMA COISA", "A HORA DA SENHA".
+- **Efeitos:** pullback 2/2 (2 e 13) · match cut 0 · letra-janela 1 · glitch 1 (10, fraco, sem clarão) · holofote 1 (4). **3D:** nenhum.
+- **Som:** gritos (cuco) só nas pausas; nenhum efeito passa da voz enquanto ela fala.
+- **Quadros iguais:** 44 tempos em ordem inversa e 11 em página nova saíram idênticos.
