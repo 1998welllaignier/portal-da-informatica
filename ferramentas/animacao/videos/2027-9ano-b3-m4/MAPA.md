@@ -56,3 +56,4 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 4 i
 1. **O acordador não está na apostila.** É um fato conhecido: na Inglaterra (e também na Irlanda), da época das primeiras fábricas até o século passado, havia pessoas pagas para acordar os trabalhadores batendo na janela com uma vara comprida; em inglês, *knocker-up*. “Acordador” é a minha tradução, não um nome oficial.
 2. A apostila cita o desenvolvedor de aplicativos como profissão nova. A voz usa a instaladora de painéis solares, porque o desenvolvedor é um dos pares de ligar do Básico.
 3. A apostila chama a primeira parte de “algumas vagas diminuem”. O vídeo mostra isso só pela história do acordador, sem falar de nenhuma profissão atual.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

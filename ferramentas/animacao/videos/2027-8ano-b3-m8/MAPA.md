@@ -48,3 +48,4 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-3bim.md`, Missão 8 i
 1. A apostila lista “Comenta ou compartilha: interessou muito”. A cena 9 aplica isso a um comentário de reclamação; a apostila não dá esse caso, mas é o mesmo princípio: o que conta é a ação.
 2. A apostila diz que o objetivo “costuma ser” prender a pessoa; a voz mantém o “costuma”, para não generalizar.
 3. O restaurante, o garçom, a aranha e o ioiô são inventados.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

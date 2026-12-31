@@ -49,3 +49,4 @@ As três perguntas são faladas na ordem da apostila, mas **sem número e sem li
 3. A apostila mostra o caminho Configurações → Sobre; a voz diz só “em Configurações”, porque o resto do caminho muda de um aplicativo para outro.
 4. No simulador da Mão na massa (`m4-sim-termos`, último passo) falta um verbo: “Os termos compartilhar suas fotos e localização com publicidade”. O certo seria “Os termos **permitem** compartilhar…”. Não mexi.
 5. A dentista, o carteiro, o pombo e a tuba são inventados.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

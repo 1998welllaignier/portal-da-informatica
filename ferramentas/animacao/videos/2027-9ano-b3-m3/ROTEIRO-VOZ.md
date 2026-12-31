@@ -52,7 +52,7 @@ Quem começa mais embaixo precisa de mais linha! Isso é equidade: dar mais apoi
 O festival virou um mutirão! Numa mesa, gente consertando pipa usada: dali saiu a do Lucas. No meio do campo, linha de graça. E, numa roda, aula de pipa: professor, Lucas; primeiro aluno, seu João!
 
 [explicando, um exemplo de cada vez]
-Na vida real, isso é inclusão digital: ações para que todos possam usar a tecnologia. Consertar e doar computadores. Pôr Wi-Fi, a rede sem fio que liga os aparelhos à internet, de graça na praça. Ter laboratório na escola e cursos para quem quer aprender.
+Na vida real, isso é inclusão digital: ações para que todos possam usar a tecnologia. Consertar e doar computadores. Pôr Wi-Fi grátis na praça: a rede sem fio que liga os aparelhos à internet. Ter laboratório na escola e cursos para quem quer aprender.
 
 [olhando do alto, curioso e sério]
 E no planeta inteiro? Quem mede quantas pessoas usam a internet é a UIT, União Internacional de Telecomunicações, uma agência da ONU, Organização das Nações Unidas. Nos países ricos, quase todo mundo está conectado. Nos mais pobres, uma minoria.

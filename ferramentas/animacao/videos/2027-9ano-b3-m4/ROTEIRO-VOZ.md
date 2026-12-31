@@ -54,7 +54,7 @@ Faltava um carimbo: amanhã. Tchum! Uma rua cheia de placas em branco. São prof
 O acordador percebeu, puxou conversa e, juntos, os dois acharam o caminho. Isso é empatia: colocar-se no lugar do outro. Empatia, criatividade e comunicação. Trabalhar em equipe e resolver problemas novos. Essas habilidades, coisas que a pessoa sabe fazer bem, continuam muito humanas.
 
 [explicando com calma, um impacto de cada vez]
-O terceiro carimbo saiu pela metade. É que toda tecnologia tem efeitos, os impactos. No emprego e na renda, o impacto é socioeconômico. Nas pessoas e na natureza, socioambiental. No jeito de viver, cultural. Nas leis e nas decisões, político.
+O terceiro carimbo saiu pela metade: faltava olhar os efeitos da tecnologia, os impactos. No emprego e na renda, o impacto é socioeconômico. Nas pessoas e na natureza, socioambiental. No jeito de viver, cultural. Nas leis e nas decisões, político.
 
 [em ritmo de conversa, uma pergunta de cada vez]
 E cada desafio pede uma alternativa: outro caminho para resolver. São três passos. Qual é o desafio? O despertador ficou com a tarefa. Quem é afetado? O acordador e os colegas. Que ação é possível? Todo sábado, quem já sabe uma função nova ensina os outros.

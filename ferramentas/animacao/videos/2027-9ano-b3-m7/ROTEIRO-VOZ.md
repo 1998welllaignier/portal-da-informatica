@@ -50,7 +50,7 @@ Segunda porta: um vídeo. O Davi é surdo e conversa em Libras, a Língua Brasil
 O Davi deu outra ideia: o VLibras, ferramenta do governo que traduz textos para a Libras. Quem faz os sinais é um avatar, um personagem digital.
 
 [bem-humorado; a Marta fala como capitã]
-Terceira porta: letrinhas azuis num fundo azul. A Marta tem baixa visão: enxerga com dificuldade. Ela comandou: letra grande e alto contraste, cores bem diferentes entre o texto e o fundo! Pronto. O que fica mais molhada enquanto seca? A toalha! Clac!
+Terceira porta: letrinhas azuis num fundo azul. A Marta tem baixa visão: enxerga com dificuldade. Ela comandou: letra grande e alto contraste, cores bem diferentes entre o texto e o fundo! Pronto. O que fica mais molhado enquanto seca? A toalha! Clac!
 
 [ritmo rápido no fim, como narração de corrida]
 Quarta porta: só funcionava com o máus. O Pedro tem dificuldade de movimento nas mãos e usa só o teclado: a tecla Tab passa de um botão para o outro. O Rafa consertou o programa, e o Pedro disparou: Tab, Tab, Tab, Enter! Clac! Recorde da feira!

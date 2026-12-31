@@ -25,7 +25,7 @@ TEXTO
 Dados abertos da cidade!
 
 [contando uma história; o Rafa muito seguro, depois sem graça]
-A cidade da dupla vai ganhar um bicicletário, um lugar para prender as bicicletas. Mas em qual das quatro praças? O Rafa respondeu na hora: na Praça do Sol, que é a minha! A Júlia perguntou: e como você sabe que ela é a melhor? Ele não sabia. Era puro chute.
+A cidade da Júlia e do Rafa vai ganhar um bicicletário, um lugar para prender as bicicletas. Mas em qual das quatro praças? O Rafa respondeu na hora: na Praça do Sol, que é a minha! A Júlia perguntou: e como você sabe que ela é a melhor? Ele não sabia. Era puro chute.
 
 [maravilhado, vendo a cidade se transformar]
 Foi aí que apareceu um robozinho limpa-vidros. Ele passou o rodo na parede da biblioteca, e ela virou vidro! Depois, um por um, todos os prédios públicos ficaram transparentes. Dava para ver os números lá dentro: quantos livros, quantos ônibus, quanto dinheiro.

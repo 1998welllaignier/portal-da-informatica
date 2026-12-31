@@ -56,3 +56,4 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 3 i
 1. “Quase todo mundo” (94%) e “uma minoria” (23%) são a minha forma de dizer sem número os dados da UIT que estão na apostila.
 2. A apostila diz que poucas empresas grandes controlam as redes sociais e os buscadores. A voz não cita isso, para não parecer crítica; o assunto continua na atividade de ligar do Básico.
 3. O nome **Lucas** é o reserva já aprovado no teste de voz. **Seu João** é um nome novo, bem comum: se quiser seguir a regra à risca, vale um teste de poucos segundos.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

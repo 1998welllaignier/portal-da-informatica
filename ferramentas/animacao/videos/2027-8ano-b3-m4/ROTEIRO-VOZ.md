@@ -27,7 +27,7 @@ Termos de uso: o que eu aceitei?!
 O Léo achou um aplicativo grátis, com o desenho de uma lâmpada. Tocou nele, e puf: saiu um gênio! Desejos de graça, para sempre! É só aceitar aqui. E desenrolou um contrato tão comprido que sumiu no fim da rua.
 
 [divertido, rápido; curioso com a Bia]
-O Léo leu? Nem uma linha. Tocou em Li e aceito. E a cidade inteira fez igual: a dentista, o carteiro, até um pombo carimbou o papel! Só a Bia pegou uma lupa e começou a ler.
+O Léo leu? Nem uma linha. Tocou no botão Li e aceito. E a cidade inteira fez igual: a dentista, o carteiro, até um pombo carimbou o papel! Só a Bia pegou uma lupa e começou a ler.
 
 [explicando, sério e claro]
 Aquilo eram os termos de uso: o contrato com as regras do aplicativo, que fica guardado em Configurações. Contrato é um acordo com regras que as duas partes prometem cumprir. Clicou em aceito, concordou com tudo. Mesmo sem ter lido.
@@ -45,7 +45,7 @@ O Léo pesquisou uma tuba. Pronto: tuba no ônibus, no muro, na caixa de cereal!
 O gênio ofereceu cookies. Em inglês, cookie é biscoito. Na internet, são pequenos arquivos que os sites guardam no navegador, o programa que abre os sites, para lembrar de você. Alguns servem para anúncios.
 
 [assustado, depois explicando]
-O Léo gelou: a foto dele, de boca cheia, num cartaz gigante! Está no contrato! É a licença de uso do conteúdo: a permissão que você dá para a empresa usar as fotos, os vídeos e os textos que publica.
+O Léo gelou: a foto dele, de boca cheia, num cartaz gigante! Está no contrato! É a licença de uso do conteúdo: a permissão que você dá para a empresa usar as fotos, os vídeos e os textos que você publica.
 
 [investigando; surpreso quando a linha muda]
 A Bia continuou lendo. Idade mínima: muitas redes sociais exigem treze anos ou mais. E, de repente, uma linha mudou sozinha! Os termos podem mudar depois que você aceitou.

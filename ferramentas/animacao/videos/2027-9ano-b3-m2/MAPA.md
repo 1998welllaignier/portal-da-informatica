@@ -61,3 +61,4 @@ Conferido: 30 + 10 + 20 + 60 = **120**; o maior é o Vento.
 **O que eu não tenho certeza (para o professor):**
 1. O número e o ano da LAI (Lei nº 12.527/2011) estão na apostila, mas não na voz (o vídeo não leva ano). Se quiser, dá para pôr só “Lei nº 12.527” pequeno na placa da cena 9.
 2. A cidade de vidro, as praças e os números são inventados, e a tela diz isso na cena 10.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

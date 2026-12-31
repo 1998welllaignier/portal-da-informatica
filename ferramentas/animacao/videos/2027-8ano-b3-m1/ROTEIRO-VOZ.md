@@ -30,7 +30,7 @@ O celular do Léo apitou: sábado, sorvete de graça na praça! Ele nem pensou d
 E puf! Imagine que cada mensagem é um travesseiro cheio de penas. Compartilhou, ele se abre no meio do vento. E cada pena leva uma cópia para um lugar diferente.
 
 [divertido, montando a cena; explicando no fim]
-No sábado, a praça amanheceu lotada. Gente com colher, gente com balde, e uma senhora com uma panela enorme. Só faltou o sorvete! Era boato: uma informação que se espalha sem prova.
+No sábado, a praça amanheceu lotada. Gente com pote, gente com balde, e uma senhora com uma panela enorme. Só faltou o sorvete! Era boato: uma informação que se espalha sem prova.
 
 [apressado; depois desanimado; explicando o print]
 O Léo correu e apagou a mensagem. Resolveu? Não. Ele recolheu uma pena só: a dele. As outras já voavam longe: muita gente tinha repassado. E alguém fez um print, a foto da tela, que guarda o que foi postado mesmo depois de apagado.
@@ -42,10 +42,10 @@ Compartilhar leva um segundo. Desfazer pode ser impossível. Então a Bia teve u
 Ela costurou quatro botões na fronha. Cada botão é uma pergunta, e só se abre com um sim. Se a resposta for não, o travesseiro continua fechado.
 
 [investigando; firme no fim]
-É verdade? A Bia foi atrás da fonte, que é de onde veio a informação. Ninguém sabia. Ela tocou no link da praça, o endereço que abre uma página da internet: nada de sorvete. O Léo avisou o grupo. Quanto mais chocante a notícia, mais importante é conferir antes.
+É verdade? A mensagem do sorvete voltou! A Bia foi atrás da fonte, de onde veio a informação. Ninguém sabia. Ela tocou no link da praça, o endereço que abre uma página da internet: nada de sorvete. O Léo avisou o grupo. Quanto mais chocante a notícia, mais importante é conferir antes.
 
 [tranquilo, explicando; divertido no fim]
-É meu para compartilhar? O Léo tinha uma foto da Bia com penas no cabelo. O celular era dele, mas o rosto era dela. Então ele pediu permissão: a autorização para usar a imagem, a voz ou o trabalho de alguém. Ela respondeu: essa, não! Aquela, sim.
+É meu para compartilhar? O Léo tinha duas fotos da Bia com penas no cabelo. O celular era dele, mas o rosto era dela. Então ele pediu permissão: a autorização para usar a imagem, a voz ou o trabalho de alguém. Ela respondeu: essa, não! A outra, sim.
 
 [sério e com carinho]
 Protege as pessoas? Chegou um vídeo da senhora da panela, sozinha no banco, com risadas por cima. Isso é expor: deixar alguém visível de um jeito que pode trazer problema. O Léo não repassou. Botão fechado!

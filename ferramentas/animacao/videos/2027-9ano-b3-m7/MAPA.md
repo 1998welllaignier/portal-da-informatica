@@ -59,3 +59,4 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 7 i
 3. NVDA, TalkBack e VoiceOver são nomes de programas (os da apostila). Entraram sem logotipo e sem dizer de que empresa são.
 4. O número e o ano da lei (nº 13.146/2015) estão na apostila, mas não na voz.
 5. A apostila diz que Libras é “a língua das pessoas surdas no Brasil”, e a voz repete. Nem toda pessoa surda usa Libras (a própria tabela diz “pessoas surdas que usam a Libras”).
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

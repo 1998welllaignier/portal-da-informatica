@@ -49,3 +49,4 @@ Comentário, foto, curtida, localização, tempo em cada vídeo e histórico sã
 2. “Alguém pode ter guardado uma cópia” não está na Missão 6, mas está no comentário das atividades dela e é o print da Missão 1; entrou para o vídeo não prometer que apagar resolve tudo.
 3. Conta em rede social de aluno de 13 anos deve estar ligada a um responsável (Missão 1). O vídeo não entra no assunto.
 4. A calçada, a rádio, o pato e o caracol são inventados.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

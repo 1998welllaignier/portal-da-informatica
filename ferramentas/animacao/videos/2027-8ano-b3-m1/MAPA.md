@@ -5,14 +5,14 @@
 Personagens fixos da série (8º): **Léo** (cabelo curto; arco: apressado → arrependido → cuidadoso → orgulhoso) e **Bia** (cabelo longo; esperta, dona da ideia dos botões). Coadjuvante: a **senhora da panela** (simpática e digna; nunca é motivo de piada para nós).
 Texto conferido com a fonte (`fontes/informatica-8ano-2027-3bim.md`, Missão 1 inteira) e com as atividades (`dados/atividades/informatica-8ano-2027-3bim.js`, m1, com as melhorias do fim do arquivo). A missão não tem blocos de programação.
 **Regra do jogo:** os **quatro botões da fronha**, iguais em todas as cenas a partir da 6, com rótulo curto em cima: “SÓ ABRE COM 4 SIM”. Cada botão tem um desenho (✓ verdade · mão erguida · escudo com pessoas · escudo com casa) e acende só quando a voz faz a pergunta.
-**O que costura a história:** a **pena teimosa** do Léo, a única que ele conseguiu recolher (cena 4). Fica presa no cabelo dele até o fim e, na última cena, dá tchau.
+**O que costura a história:** a **pena teimosa** do Léo, a única que ele conseguiu repote (cena 4). Fica presa no cabelo dele até o fim e, na última cena, dá tchau.
 
 | Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
 |---|---|---|---|---|---|
 | 0 | Título | T1 Abertura | Abertura de Oscar | Praça ao vento, um travesseiro treme num banco; uma pena escapa, a câmera a segue, e ela pousa no título; **COMPARTILHAR** com penas voando dentro das letras; subtítulo amarelo “DÁ PARA JUNTAR DEPOIS?”; faixa “Prof. Welington Laignier” | parallax · track matte em COMPARTILHAR |
 | 1 | O celular do Léo apitou… outras pessoas verem | T2 Problema | Personagem atuando | O celular treme com a mensagem “Sábado: sorvete de graça na praça!”; Léo lambe os lábios e toca no botão; um cronômetro mostra 1 s; placa COMPARTILHAR = mandar ou publicar para outras pessoas verem | aproximar no dedo · mask reveal em COMPARTILHAR |
 | 2 | E puf!… lugar diferente | T3 → T4 (**plano assinatura**) | Match cut → cenário em camadas | O botão do celular vira um travesseiro, que se abre no vento; a câmera sobe com as penas, cada uma com a mesma mensagem em miniatura, e elas entram em janelas diferentes do bairro | match cut (1/2) · pullback (1/2) · motion blur nas penas |
-| 3 | No sábado… sem prova | T2 Consequência | Cenário + personagens | Praça cheia, só com colheres, baldes e a panela, na ordem da fala; todos olham para o carrinho que não existe (um lugar vazio, contornado); placa **BOATO** = informação que se espalha sem prova; a mensagem ganha o carimbo ERA BOATO | mask reveal em BOATO |
+| 3 | No sábado… sem prova | T2 Consequência | Cenário + personagens | Praça cheia, só com potes, baldes e a panela, na ordem da fala; todos olham para o carrinho que não existe (um lugar vazio, contornado); placa **BOATO** = informação que se espalha sem prova; a mensagem ganha o carimbo ERA BOATO | mask reveal em BOATO |
 | 4 | O Léo correu… depois de apagado | T2 Erro | Personagem atuando | Léo apaga: a mensagem some **só do celular dele** e uma pena só volta para a mão; as outras seguem voando; numa janela, alguém captura a tela do celular: a pena vira figurinha num álbum, com a etiqueta PRINT | holofote na figurinha · mask reveal em PRINT |
 | 5 | Compartilhar leva um segundo… o travesseiro! | T12 Regra de ouro | Placa (respiro) → personagem | Duas frases, uma de cada vez: “Compartilhar: **1 segundo**” · “Desfazer: **pode ser impossível**” (2 s de respiro); a Bia chega com linha, botões e uma ideia | — |
 | 6 | Ela costurou… continua fechado | T5 Regra do jogo | Adesivo grande | Fronha fechada; quatro botões se prendem um a um, com os desenhos; teste: SIM solta o botão; NÃO, o botão fica. Os botões entram já costurados, com um brilho (sem agulha na mão) | glow no botão |
@@ -48,3 +48,4 @@ As quatro perguntas são faladas na ordem da apostila (outra ordem ensinaria err
 2. “ECA vem de Estatuto da Criança e do Adolescente” não está na apostila; é o nome oficial da sigla e entrou pela regra de explicar toda sigla.
 3. A apostila não usa a palavra “boato” na lista de termos desta missão, só no texto; a voz explica com a definição da Missão 2.
 4. O sorvete de graça e a senhora são inventados. A voz diz que era boato.
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.

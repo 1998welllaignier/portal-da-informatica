@@ -42,7 +42,7 @@ Curtidas, comentários, compartilhamentos e tempo assistindo: tudo isso junto se
 E dá-lhe ioiô! Ioiô com molho. Sopa de ioiô. Pudim de ioiô! Lá fora, o sol já tinha mudado de lugar. E uma aranha, de lacinho, fez uma teia inteira no cotovelo do Léo. Ele nem percebeu.
 
 [curioso na pergunta; devagar e sério na resposta]
-Por que o garçom não para nunca? Porque o objetivo do algoritmo costuma ser este: fazer você ficar mais tempo no aplicativo. Entre um prato e outro, vem uma propaganda. Mais tempo, mais propaganda vista.
+Por que o garçom nunca descansa? Porque o objetivo do algoritmo costuma ser este: fazer você ficar mais tempo no aplicativo. Entre um prato e outro, vem uma propaganda. Mais tempo, mais propaganda vista.
 
 [irritado; depois rindo da situação]
 O Léo perdeu a paciência e comentou: chega de ioiô! O garçom ficou radiante e anotou: comentou, interessou muito! E voltou empurrando um ioiô do tamanho da mesa.
