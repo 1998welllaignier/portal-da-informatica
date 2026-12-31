@@ -1,4 +1,4 @@
-# 🗺️ Mapa do vídeo · 7º ano · 3º bimestre · Missão 3 · Senhas e verificação em duas etapas: o dragão que enxergava mal!
+# 🗺️ Mapa do vídeo · 7º ano · 3º bimestre · Missão 3 · Senhas e verificação em duas etapas: o dragão que perdeu os óculos!
 
 **Mundo (uma frase):** a conta do Caio é um **tesouro de figurinhas numa caverna**, guardado por um **dragão educadíssimo que não enxerga nada**: ele não reconhece ninguém, só confere provas, e é por isso que uma senha fraca deixa entrar um duende e uma segunda porta o deixa de fora.
 
