@@ -6,7 +6,7 @@ const aid = process.argv[2];
   const b = await chromium.launch(); const pg = await b.newPage(); const errs = [];
   pg.on('pageerror', e => errs.push(e.message));
   await pg.route(/gstatic\.com\/firebasejs/, r => r.fulfill({ body: '', contentType: 'application/javascript' }));
-  await pg.goto('http://localhost:8765/'); await pg.waitForTimeout(1500);
+  await pg.goto('' + (process.env.SIM_URL || 'http://localhost:8765') + '/'); await pg.waitForTimeout(1500);
   const res = await pg.evaluate(async (aid) => {
     await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'dados/atividades/' + aid + '.js?t=' + Date.now(); s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     const B = await PORTAL.carregarBlockly(); const G = window.javascript.javascriptGenerator;
@@ -15,7 +15,7 @@ const aid = process.argv[2];
     const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     const roda = (prog, at) => {
       const ws = new B.Workspace(); ws.__eventos = at.eventos || null; PORTAL._blkEventos = at.eventos || null;
-      B.serialization.workspaces.load(PORTAL.blocosJSON(prog), ws); G.init(ws); const code = G.workspaceToCode(ws);
+      B.serialization.workspaces.load(PORTAL.blocosJSON(prog), ws); const code = PORTAL.blocosCodigo(ws).codigo;   // o mesmo caminho do ▶️ Rodar (bloco solto não roda)
       const saida = [], tr = {}; let erro = null;
       try { new Function("dizer", "campo", "__on", "let __lim = 5000;\n" + code)(x => saida.push(mv(x)), (f, k) => f[k], (ev, fn) => (tr[ev] = tr[ev] || []).push(fn)); (at.disparos || []).forEach(ev => (tr[ev] || []).forEach(fn => fn())); } catch (e) { erro = e.message; }
       const usados = new Set(ws.getAllBlocks(false).map(b => GAV[b.type] || b.type)); ws.dispose();

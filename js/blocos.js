@@ -165,6 +165,22 @@
   }
   P.blocosJSON = montarJSON;
 
+  /* ---------- 🧩 bloco solto não roda (30/12/2026: é o que a apostila do 6º ensina) ----------
+     Rodam: a pilha principal (a que tem mais blocos; empate: a de cima), cada ⚡ quando e cada bloco criado em 🧩 Meus blocos.
+     O resto está solto: continua na área e no trabalho salvo, mas fica apagadinho e não roda. */
+  const SOZINHO = /^(quando|procedures_def)/;
+  function separar(ws) {
+    const tops = ws.getTopBlocks(true).filter(b => !(b.isInsertionMarker && b.isInsertionMarker())), n = b => b.getDescendants(false).filter(x => !x.isShadow()).length;
+    const pilhas = tops.filter(b => !SOZINHO.test(b.type) && !b.outputConnection), principal = pilhas.reduce((m, b) => !m || n(b) > n(m) ? b : m, null);
+    return { rodam: tops.filter(b => b === principal || SOZINHO.test(b.type)), soltos: tops.filter(b => b !== principal && !SOZINHO.test(b.type)) };
+  }
+  function codigoDe(ws) {
+    const G = window.javascript.javascriptGenerator, { rodam, soltos } = separar(ws); G.init(ws);
+    const codigo = G.finish(rodam.map(b => G.blockToCode(b)).filter(x => typeof x === "string" && x).join("\n"));
+    return { codigo, soltos, blocos: rodam.flatMap(b => b.getDescendants(false)) };
+  }
+  P.blocosCodigo = codigoDe;   // também usado por ferramentas/testar_blocos.js
+
   /* ---------- rodar o programa com segurança ---------- */
   const mostrarValor = v => Array.isArray(v) ? v.map(mostrarValor).join(", ")
     : (v && typeof v === "object") ? Object.entries(v).map(([k, x]) => k + ": " + mostrarValor(x)).join(" · ")
@@ -210,6 +226,7 @@
       c.innerHTML = `<div class="blk">${criar}<div class="blk-area" style="height:${at.altura || (at.eventos || (at.inicio || []).length > 4 ? 460 : 380)}px"><p class="blk-carrega">🧱 Abrindo o editor de blocos…</p></div>
         <div class="blk-bts"><button type="button" class="btn btn-ok" data-rodar>▶️ Rodar o programa</button>
         <button type="button" class="btn" data-limpar>${at.inicio ? "↩️ Voltar ao programa inicial" : "🧹 Limpar tudo"}</button></div>
+        <p class="blk-solto" role="status" hidden></p>
         <div class="blk-tela" aria-live="polite"><div class="blk-tela-tit">📺 Tela do programa</div><pre class="blk-saida">(aperte ▶️ Rodar para ver)</pre></div>
         ${at.disparos ? `<p class="blk-ev">⚡ Ao rodar, o portal faz acontecer, nesta ordem: <strong>${at.disparos.map(d => esc(((at.eventos || []).find(e => e[1] === d) || [d])[0])).join(" → ")}</strong></p>` : ""}
         ${at.esperado ? `<details class="blk-meta"><summary>🎯 O que o programa precisa mostrar</summary><pre>${esc(at.esperado.join("\n"))}</pre></details>` : ""}</div>`;
@@ -225,28 +242,32 @@
         const inicial = () => { ws.clear(); if (at.inicio) { B.serialization.workspaces.load(montarJSON(at.inicio), ws); arrumar(); } };
         if (at.solucao) ctx.resolver = () => { ws.clear(); B.serialization.workspaces.load(montarJSON(at.solucao), ws); arrumar(); st.prog = B.serialization.workspaces.save(ws); ctx.salvar(); };
         try { if (st.prog) B.serialization.workspaces.load(st.prog, ws); else inicial(); } catch (e) { inicial(); }
-        let t = null;
-        ws.addChangeListener(ev => { if (ev.isUiEvent) return; clearTimeout(t); t = setTimeout(() => { st.prog = B.serialization.workspaces.save(ws); ctx.salvar(); }, 400); });
+        // 🧩 apaga de leve o que está solto e avisa (só na tela: não entra no trabalho salvo)
+        const avisoSolto = c.querySelector(".blk-solto");
+        const marcarSoltos = () => { if (ws.isDragging && ws.isDragging()) return; const { soltos } = separar(ws), k = soltos.length;
+          ws.getAllBlocks(false).forEach(b => b.getSvgRoot().classList.toggle("blk-fora", soltos.includes(b))); avisoSolto.hidden = !k;
+          avisoSolto.textContent = k === 1 ? "🧩 Este bloco apagadinho está solto e não roda: encaixe no programa ou jogue na lixeira." : `🧩 ${k} partes apagadinhas estão soltas e não rodam: encaixe no programa ou jogue na lixeira.`; };
+        marcarSoltos();
+        let t = null, tm = null;
+        ws.addChangeListener(ev => { clearTimeout(tm); tm = setTimeout(marcarSoltos, 60); if (ev.isUiEvent) return; clearTimeout(t); t = setTimeout(() => { st.prog = B.serialization.workspaces.save(ws); ctx.salvar(); }, 400); });
         c.querySelector("[data-limpar]").onclick = () => P.confirmar(at.inicio ? "Voltar ao programa do começo? Os seus blocos somem." : "Apagar todos os blocos?", () => { inicial(); saidaEl.textContent = "(aperte ▶️ Rodar para ver)"; });
         c.querySelector("[data-rodar]").onclick = () => {
-          const G = window.javascript.javascriptGenerator;
-          G.init(ws);
-          const r = rodar(G.workspaceToCode(ws), at.disparos);
+          const pr = codigoDe(ws), r = rodar(pr.codigo, at.disparos), solto = pr.soltos.length ? " 🧩 Tem bloco solto: ele não roda. Encaixe no programa." : "";
           saidaEl.textContent = r.saida.length ? r.saida.slice(0, 40).join("\n") + (r.saida.length > 40 ? "\n…" : "") : "(o programa não mostrou nada)";
           saidaEl.classList.toggle("erro", !!r.erro);
           if (r.erro) { saidaEl.textContent += "\n⚠️ " + r.erro; return ctx.errou(r.erro); }
-          const usados = new Set(ws.getAllBlocks(false).map(b => GAVETA_DO_BLOCO[b.type] || b.type));
+          const usados = new Set(pr.blocos.map(b => GAVETA_DO_BLOCO[b.type] || b.type));
           const falta = (at.exige || []).filter(k => !usados.has(k));
           if (at.esperado) {
             const a = r.saida.map(norm), e = at.esperado.map(norm);
             const ok = a.length === e.length && a.every((x, i) => x === e[i]);
             if (!ok) {
               const i = e.findIndex((x, k) => a[k] !== x);
-              return ctx.errou(i >= 0 && a[i] !== undefined ? `A linha ${i + 1} mostrou “${r.saida[i]}”, mas devia mostrar “${at.esperado[i]}”.`
-                : a.length < e.length ? `Faltam linhas: o programa mostrou ${a.length} e devia mostrar ${e.length}.` : `Sobraram linhas: o programa mostrou ${a.length} e devia mostrar ${e.length}.`);
+              return ctx.errou((i >= 0 && a[i] !== undefined ? `A linha ${i + 1} mostrou “${r.saida[i]}”, mas devia mostrar “${at.esperado[i]}”.`
+                : a.length < e.length ? `Faltam linhas: o programa mostrou ${a.length} e devia mostrar ${e.length}.` : `Sobraram linhas: o programa mostrou ${a.length} e devia mostrar ${e.length}.`) + solto);
             }
           }
-          if (falta.length) return ctx.errou("O resultado está certo, mas use também: " + falta.map(k => (GAVETAS[k] || { nome: k }).nome).join(", ") + ".");
+          if (falta.length) return ctx.errou("O resultado está certo, mas use também: " + falta.map(k => (GAVETAS[k] || { nome: k }).nome).join(", ") + "." + solto);
           ctx.feedback("ok", "▶️ Funcionou!");
           if (!st.status) ctx.concluir("certo", at.okMsg || "Programa certo! 🎉");
         };
