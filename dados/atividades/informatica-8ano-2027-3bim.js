@@ -209,7 +209,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
           { faca: "Clique em <b>Salvar escolhas</b>. Os essenciais ficam: sem eles o site não funciona.", ok: "pagina:salvar", onde: "pg:salvar" },
           { faca: "Agora os <b>termos de uso</b>. Role <b>até o fim</b> antes de decidir.", ok: "rolar:fim:fototop.app/termos" },
           { faca: "Clique na frase dos termos que pede <b>ATENÇÃO</b> (a que mais mexe com os seus dados).", ok: "pagina:cl-venda", onde: "pg:cl-venda", erros: { "pagina:cl-*": "Essa frase é tranquila. Procure a que fala de <b>compartilhar suas fotos e localização</b> com empresas." } },
-          { faca: "Os termos compartilhar suas fotos e localização com publicidade. Você não é obrigado a aceitar: clique em <b>Não aceito</b>.", ok: "pagina:recusar", onde: "pg:recusar", erros: { "pagina:aceitar-termos": "Você aceitou sem concordar com a frase 9! Neste treino, clique em <b>Não aceito</b>. Na vida real, converse com a família antes de aceitar." } }
+          { faca: "Os termos permitem compartilhar suas fotos e localização com publicidade. Você não é obrigado a aceitar: clique em <b>Não aceito</b>.", ok: "pagina:recusar", onde: "pg:recusar", erros: { "pagina:aceitar-termos": "Você aceitou sem concordar com a frase 9! Neste treino, clique em <b>Não aceito</b>. Na vida real, converse com a família antes de aceitar." } }
         ],
         fimMsg: "Você personalizou os cookies, leu os termos até o fim, achou a frase perigosa e decidiu com consciência. Isso é cuidar dos seus dados!",
         explicacao: "Cookies: “Personalizar” deixa você escolher; só os essenciais são necessários. Termos de uso: leia até o fim, procure o que coletam e com quem compartilham. Pela LGPD, você tem direito de saber e de apagar os seus dados." },
@@ -588,7 +588,7 @@ PORTAL.registrarAtividades("informatica-8ano-2027-3bim", {
   const perm = (titulo, enun, itens, expl) => ({ tipo: "permissoes", titulo, enunciado: `<p>${enun}</p>`, itens: itens.map(([ic, app, pede, c, why]) => ({ ic, app, pede, c, why })), explicacao: expl });
 
   /* ---------- M1 · compartilhar com responsabilidade ---------- */
-  A.m1.gancho = { html: "<p>📸 O Leo postou uma foto da turma na frente da escola, todos de uniforme, com a legenda “agora no pátio” e a localização ligada.</p><p>🤔 O que essa foto conta sobre ele e os amigos, sem ninguém perceber? Dá para apagar depois, se der problema?</p>" };
+  A.m1.gancho = { html: "<p>📸 O Léo postou uma foto da turma na frente da escola, todos de uniforme, com a legenda “agora no pátio” e a localização ligada.</p><p>🤔 O que essa foto conta sobre ele e os amigos, sem ninguém perceber? Dá para apagar depois, se der problema?</p>" };
   A.m1.lembra = [perg("🔍 O que você já sabe?", "Começou o 3º bimestre! Responda o que você já sabe. Se não souber, tudo bem: chute com calma, e o portal mostra onde está a resposta. 😉",
     ["Uma foto da tela do celular, que pode ser guardada e espalhada, é um…", ["Print", "Boleto", "Uniforme"], "É o <b>print</b>."],
     ["Postar a foto de um colega sem pedir…", ["Não é certo", "É sempre permitido", "Só é errado de noite"], "Peça <b>permissão</b> a quem aparece."],

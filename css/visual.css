@@ -847,3 +847,6 @@ html.vn .jogos5-cta { background: linear-gradient(100deg, #c73d28, #c24a06) !imp
 @media print { .ouv { display: none; } }
 /* 🧭 30/12/2026 (aprovado): painel do Servidor com menos escolhas à vista */
 html.vn .es-gav-in > .es-gav { margin: 10px 0 0; } .es-pc-grupo { margin: 22px 0 8px; padding: 6px 12px; font-size: 1.05rem; background: #e6f4f1; color: #0b5a54; border-left: 5px solid #0f766e; border-radius: 8px; } .es-pc-grupo:first-child { margin-top: 0; }
+/* 🧰 31/12/2026: na tarefa em tela cheia, a tarefa deixa livre o lugar da barrinha de ferramentas (ela cobria a ponta do ▶️ Rodar no PC e a 💡 Dica no celular) */
+@media (min-width: 601px) { html.vn body.vn-trilho .atv.simc-foco { padding-left: 92px; } html.vn body.vn-trilho .atv.simc-foco > .atv-cab { margin-left: -92px !important; padding-left: 92px !important; } }
+@media (max-width: 600px) { html.vn body.vn-trilho .atv.simc-foco { padding-bottom: 100px; } }
