@@ -63,3 +63,24 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 1 i
 2. A apostila diz “(ou *app*)”. A voz fala só “aplicativo”, para não precisar de guia de pronúncia.
 3. O aviso “nunca apague nem mexa nos arquivos dos colegas” (regra do laboratório) ficou fora do vídeo.
 4. O dinossauro, o calango e a melancia são inventados, para divertir.
+
+## O que mudou na montagem (31/12/2026)
+- **Cenário único:** a mesma escavação em todas as cenas: barracas, computador do acampamento, tripé com a máquina fotográfica, caixa de melancias e a pedra do calango. O dinossauro fica sempre à direita, virado para a Tela do programa. Leitura da esquerda para a direita: programa → Tela → dinossauro.
+- **Dinossauro de pé, com a coluna na vertical:** assim os ossos ficam de cima para baixo, como os blocos. Até a cena 7 ele dorme sentado num monte raso de terra (ninguém entra em buraco). As três vagas têm o encaixe dos blocos, e cada osso leva o nome do bloco. A placa COLUNA fica presa ao lado.
+- **Cena 0:** o monte treme com o ronco, a terra cai e aparece só o alto da cabeça.
+- **Cena 3:** a lista de passos é “tirar uma foto” (ligar a câmera, mirar, apertar o botão): combina com a história e não está em nenhuma atividade. As linhas voam para o computador e viram três blocos (feito à mão, sem a peça de corte de forma: 0/2).
+- **Cena 4:** o osso de exemplo é um fantasma amarelo, sem nome; a contagem continua em 0 de 3.
+- **Gavetas:** Mostrar, Texto, Número e Repita. Na Missão 1 o portal abre só as duas primeiras; quatro mostram melhor o “separados por tipo”.
+- **Bloco que sai da gaveta:** o texto aparece vazio. No portal ele vem com uma frase que é resposta da Mão na massa.
+- **Cenas 5, 6 e 12 (segunda parte):** a câmera desliza para a esquerda, e o editor fica maior, sem o dinossauro. Na 6 ela volta na fala “na coluna do dinossauro”, e os dois blocos voam e viram ossos.
+- **Cena 7:** o clique é em “Rodar” (115 s); cada linha entra na Tela quando a voz diz “seguir” e “os blocos”.
+- **Cena 9:** fundo claro; os pedaços de melancia caem quando ele se sacode, e o calango come.
+- **Cena 10:** os cartões se chamam PRIMEIRO TESTE e SEGUNDO TESTE. As três frases ficam até o começo da 11, para dar tempo de ler.
+- **Cenas 11 a 13:** o osso cai ao lado do pé, sem nome, som forte nem brilho; o nome só aparece na 12. O bloco solto fica cinza a partir de “largou”, no mesmo lugar do editor nas três cenas. O aviso do portal só entra na 12.
+- **Cena 13:** na foto, uma nuvem de poeira com “?” esconde o meio até “O calango!”.
+- **Cena 14:** o forno está sozinho; os ingredientes entram separados, e o bolo sai estragado em “estragar”.
+- **Cena 15:** ele senta e abana o rabo; o calango sobe pelo rabo e dorme na cabeça dele.
+- **Efeitos:** pullback 2/2 (4 e 13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote na 1 e na 12 · rastro nos pedaços que caem (8).
+- **3D:** nenhuma peça nova; `maquinaFoto` e `despertador`. Osso e melancia ficaram em 2D, porque voam, encaixam e se quebram.
+- **Personagem em cena:** 15 de 16 (fora: 14).
+- **Conferência:** 30 tempos pedidos sozinhos, em página nova, saíram idênticos aos da sequência; a voz fica acima dos efeitos do começo ao fim.
