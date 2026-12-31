@@ -59,6 +59,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 1 i
 
 **Dúvidas (para o professor):**
 1. ⚠️ **O portal faz o contrário do que a apostila diz sobre o bloco solto.** Rodei o editor de verdade (`js/blocos.js`, função do botão ▶️ Rodar): um “mostrar na tela” solto **também roda** e a frase dele aparece na tela. A apostila, o V/F 4, o Básico 3, a Revisão e a dica do roteiro do professor (“mostre um bloco solto e rode: ele não aparece”) dizem que não roda. O vídeo segue a apostila (cenas 11 e 12). **Precisa ser resolvido no editor antes da aula**, senão a demonstração falha na frente da turma. Não mexi em nada.
+   ✅ **Resolvido no editor em 30/12 (💻, versão junta, ainda não publicada):** bloco solto não roda mais. **No desenho das cenas 11 e 12:** o bloco solto aparece **cinza, com a letra legível**, e o aviso é “O bloco cinza está solto e não roda: encaixe no programa ou jogue na lixeira.” Encaixou, volta à cor normal. Conferir em `js/blocos.js` publicado antes de desenhar.
 2. A apostila diz “(ou *app*)”. A voz fala só “aplicativo”, para não precisar de guia de pronúncia.
 3. O aviso “nunca apague nem mexa nos arquivos dos colegas” (regra do laboratório) ficou fora do vídeo.
 4. O dinossauro, o calango e a melancia são inventados, para divertir.
