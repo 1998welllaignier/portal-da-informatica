@@ -84,7 +84,25 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 6 i
 - **Cenas 10 e 12:** ficha “ordem dos botões”, como o portal mostra.
 - **Cena 13:** o botão roxo e a porta fechada aparecem depois do Rodar; o amarelo está na frente dela desde o começo do vídeo. A dupla sai uma de cada vez, dançando, depois de “Dancinha!” na Tela.
 - **Plano fechado dos portões (6, segunda parte, a 9):** placar, moeda e bomba ficam fora do quadro.
+- **Placas dos portões:** o nome aparece sempre que cabe inteiro; quando a letra ficaria pequena ou outro portão ou a porta tapa a placa, entra o número (1 a 4). A conta é feita em cada quadro (`placaDe`).
 - **Efeitos:** pullback 2/2 (5 e 13) · match cut 1/2 (13, porta → tela do computador) · letra-janela 1 · glitch 0 · holofote 1 (11) · riscos de velocidade no tatu. Nenhuma peça 3D nem emoji do sistema.
 - **Personagem em cena:** Lara e Bruno em 15 de 16 (fora: 3, que fica com o tatu e o programa).
 - **Programas rodados de novo no motor do portal:** resultados iguais aos da tabela lá em cima.
 - **Legenda (trocas):** 4: “Dancinha!” · 13: “Porta aberta!” (o ponto não se repete depois das aspas).
+
+### Depois do júri (31/12/2026, nota 8,0)
+1. **Placas dos portões** nunca em branco: nome, ou número grande.
+2. **Placar** sempre com PONTOS e com o número, mesmo com o editor na frente.
+3. **Cena 13:** o editor chega já grande; só depois o bloco sai da gaveta Eventos, por dentro da janela.
+4. **Cena 7:** os botões recolhidos voam por trás da dupla e do tatu.
+5. **Cena 2:** a dupla corre até perto do placar à vista, depois do segundo botão; ninguém troca de lugar no meio da câmera, e a moeda não cobre a Lara.
+6. **6 → 7:** sem corte: a dupla e o tatu vão da posição final da 6 até o primeiro portão, com a câmera.
+7. **Balão da bomba (10):** o rabicho sai por baixo e passa longe do placar.
+8. **Balão das três bombas (11):** acima do tatu, entre o placar e a bomba.
+9. **Cena 11:** na comparação, o tatu dá a volta por trás e fica à direita, sempre à vista.
+10. **Rolo de papel** termina em y = 938.
+11. **Cena 15:** faixa do professor acima da moldura do mural.
+12. **Gavetas** com coluna de 256 px.
+13. **Som:** nenhum efeito passa da voz (medido em janelas de 0,4 s; o mais próximo fica 0,6 dB abaixo). Efeito comprido só toca em pausa de até 1 s depois da ação; sem pausa, vira um estalinho. Saiu o acorde de suspense.
+- **Volta da câmera (10 e 12):** botões, moeda, bomba e tatu só aparecem quando já cabem na tela (`LONGE`); nada passa colado na lente.
+- **Outros:** o tatu entra pelos fundos da pista, à vista (2) · moeda fora do visor e longe do cabelo (2, 4 a 6 e 13) · mãos da Lara dentro do quadro · botões do Bruno só balançam (5) · PROJETO e PROBLEMA GRANDE chegam quase junto do texto, sem clarão (6) · **o tatu espia por trás do papel e pula no botãozinho de cada regra, e nos dois em “cada evento” (7 e 8)** · acento de VARIÁVEL com folga · planos dos portões 2, 3 e 4 e do “Um ponto?” reenquadrados · cursor vai ao Rodar uma vez só (10) · ordem dos botões antes do clique (12) · a dupla anda com o cenário (13) · no plano da porta (13), a moeda sai de cena e a bomba fica entre as colunas do portão, longe do cabelo · na 14, os cartões entram um a um, sem vaga vazia · peixe nada para a frente · MISSÃO CUMPRIDA! nasce em 228,7 s.
