@@ -148,11 +148,17 @@
   }
 
   /* ================= 🖼️ O SLIDE (igual para aluno, projetor e professor) ================= */
-  function cab(d, M, extra) { const sl = M.slides[d.slide || 0] || {}, nT = M.T.lista.length;
-    const pos = extra || (sl.t === "pergunta" ? (M.rev ? `🤔 Pergunta · Estação ${sl.num} de ${M.nEst}` : "🤔 Pergunta relâmpago") : sl.t === "estacao" ? (sl.num ? `Estação ${sl.num} de ${M.nEst}` : "") : `Trecho ${(sl.i || 0) + 1} de ${nT}`);
-    if (M.cor) return `<div class="pc-cab pc-cab-trem pc-cab-rv"><span class="pc-selo">⚔️ Revanche</span>${mapaRounds(d, M)}<span class="pc-pos">${sl.k === "q" ? `Round ${sl.num} de ${M.nQ}` : sl.k === "fim" ? "🏆 fim" : "🎮 começo"}</span></div>`;
+  function cab(d, M, extra) { const sl = M.slides[d.slide || 0] || {};
+        if (M.cor) return `<div class="pc-cab pc-cab-trem pc-cab-rv"><span class="pc-selo">⚔️ Revanche</span>${mapaRounds(d, M)}<span class="pc-pos">${sl.k === "q" ? `Round ${sl.num} de ${M.nQ}` : sl.k === "fim" ? "🏆 fim" : "🎮 começo"}</span></div>`;
     if (M.rev) return `<div class="pc-cab pc-cab-trem"><span class="pc-selo">🚂 Revisão</span>${mapaViagem(d, M)}<span class="pc-pos">${extra || momentoTrem(d, M)}</span></div>`;
-    return `<div class="pc-cab"><span class="pc-selo">📖 Leitura guiada</span><b>${esc(M.T.icone || "")} ${esc(semTags(M.T.titulo || ""))}</b><span class="pc-pos">${pos}</span></div>`; }
+    // 🗺️ 31/12/2026: “onde estou e o que vem depois”, no mesmo jeito do Trem: uma linha só, igual para o aluno, o projetor e o professor
+    const o = ondeLeitura(d, M);
+    return `<div class="pc-cab pc-cab-ler"><span class="pc-selo">📖 Leitura guiada</span><b class="pc-tit">${esc(M.T.icone || "")} ${esc(semTags(M.T.titulo || "").split(" – ")[0])}</b>${o.mapa}<span class="pc-pos">${extra || o.agora}</span>${o.depois && !extra ? `<span class="pc-dep">depois: ${o.depois}</span>` : ""}</div>`; }
+  /* Leitura normal: ✔ ✔ 📖 3 ━ 4 ━ 🏁 + o momento de agora + o que vem depois. A pergunta é do trecho que a turma acabou de ler. */
+  function ondeLeitura(d, M) { const k = d.slide || 0, sl = M.slides[k] || {}, nT = M.T.lista.length, i = sl.i || 0, perg = sl.t === "pergunta", px = M.slides[k + 1];
+    const nome = x => !x ? "🏁 fim da leitura" : x.t === "pergunta" ? "🤔 pergunta" : `📖 trecho ${(x.i || 0) + 1}`;
+    return { mapa: nT > 1 && nT < 11 ? `<span class="pc-mapa${nT > 5 ? " curto" : ""}" role="img" aria-label="Trecho ${i + 1} de ${nT}">${M.T.lista.map((_, j) => `<span class="${j < i ? "feita" : j === i ? "aqui" : ""}">${j < i ? "✔" : j === i ? `${perg ? "🤔" : "📖"} ${j + 1}` : j + 1}</span>`).join("<i>━</i>")}<i>━</i><span>🏁</span></span>` : "",
+      agora: perg ? "🤔 Pergunta" : `Trecho ${i + 1} de ${nT}`, depois: nome(px) }; }
   /* 🗺️ "Você está aqui" do Trem (28/11/2026, pedido do professor: uma linha só, sem ocupar espaço):
      M1 ✅ ━ 🚂 M2 ━ M3 ━ 🏁 + o momento ("🤔 pergunta 2 de 3"). Mesma linha no aluno, no projetor e no professor. */
   function mapaViagem(d, M) { const sl = M.slides[d.slide || 0] || {}, ests = M.slides.filter(x => x.t === "estacao" && x.num), atual = sl.num || (sl.m === "fim" ? ests.length + 1 : 0);
