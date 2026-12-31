@@ -56,19 +56,33 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 5 i
 - **A FRASE:** atriz de papel com máscara branca redonda (olhos, sem boca), chapéu de jornal, gola franzida, linguetas de boneco de recortar e cartaz. O texto vem de uma constante só (`FR3` / `FR4`), idêntico em todas as cenas em que aparece.
 - **Entrada em cena (3 e 12):** a mensagem sai pequenina do celular do Caio e cresce até o palco.
 - **Cópias (4):** 1 cartaz vira 2, 4 e 8 no total; o original continua na mão da atriz. Nunca se vê uma cópia sumindo. O “abraço” do mapa virou “Desculpa!” dito ao vivo, sem mão de um no corpo do outro.
-- **Refletores:** nomes curtos em duas linhas: evitar maiúsculas · ler antes de enviar · usar emoji · com raiva, esperar · ajudar a entender · pedir desculpas. A luz acende no número do combinado, e o nome entra na palavra. A barra nasce no alto do teatro (5) e depois fica no mesmo lugar até a 14.
+- **Refletores:** nomes curtos em duas linhas: nem tudo maiúsculo · ler antes de enviar · usar emoji · com raiva, esperar · ajudar a entender · pedir desculpas. A luz acende no número do combinado, e o nome entra na palavra. A barra nasce no alto do teatro (5) e depois fica no mesmo lugar até a 12; sobe na entrada da escola (13) e volta em “Onde eu uso isso?” (14).
 - **Cena 5:** começa com a cortina fechada, que abre quando a primeira luz acende; o vento descabela a plateia, e um boneco careca tira um pente.
-- **Cena 6:** “ler antes” usa uma mensagem de riscos, sem texto; só depois vem a do Caio, com o dedo no botão. “Que susto você me deu!” é de outra atriz (verde-água, chapéu amarelo).
+- **Cena 6:** “ler antes” usa uma mensagem de riscos, sem texto; só depois vem a do Caio, e o botão afunda com um anel de toque. “Que susto você me deu!” é de outra atriz (verde-água, chapéu amarelo).
 - **Cena 7:** em “Pare!”, só ela congela (vapor, celular e luz continuam). O texto é apagado letra por letra.
 - **Cena 8:** a atriz inteira gira e mostra o avesso oco da máscara, com o Caio na cadeira. A pausa entre 8 e 9 em `palavras.js` foi ajustada para a última frase ficar 2 s na tela (a voz não mudou).
 - **Cena 10:** a fantasia, no cabideiro, está no palco para o Caio apontar o ninho; o coração rachado da Duda ganha um curativo.
 - **Cena 11:** os cartões descem com “?” e viram na palavra; o “NÃO” cai no do meio, e “NÃO POSTE!” entra com a cortina fechando.
-- **Cena 12:** o cartaz entra em branco, com as palmas em “emoji”; as palavras entram com a voz. No fim, o Caio passa para trás da atriz, e a máscara vira o rosto dele. Saíram os dois match cuts.
+- **Cena 12:** o cartaz entra com três riscos cinza (mensagem escrita, ainda sem ler), com as palmas em “emoji”; cada linha vira palavra com a voz. No fim, o Caio passa para trás da atriz, e a máscara vira o rosto dele. Saíram os dois match cuts.
 - **Cena 13:** o passarinho entra com o bico cobrindo os olhos e o levanta em “Era o Caio!”. O tablado é baixo, e os dois estão no chão dele.
 - **Final:** a atriz se curva, gira e volta com um sorriso e o cartaz “Até a próxima!”. A cortina não fecha, para não cobrir a dupla.
 - **Subtítulo da abertura:** “A FRASE QUE VIROU DUAS!” (é o subtítulo do vídeo; “O QUE ELE QUIS DIZER?” saiu).
 - **Etiquetas neutras:** NA ESCOLA, NO BASTIDOR, O TEATRO, COMPARAÇÃO, NO PALCO, MAIS LUZES, MAIS CALMA, A PERGUNTA, NO DIA A DIA.
 - **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (`palavras.js/json`; o texto não mudou): “Pare!” 117,87 · “Quarto” 118,83 · “emoji” 102,37 · “olhar” 132,66 · “rosto” 156,35 · “voz” 157,18 · “berros” 158,14 · “Nossa!” 159,10 · “ajudar” 164,10 · “explicando” 165,90 · “Sexto” 171,83 · “pergunte” 187,75 · “sim, sim e sim” 198,88 / 199,42 / 200,02 · “Era” 221,20.
 - **Som:** sininhos, carimbo e festa só nas pausas; em cima da fala, toques curtos.
-- **Efeitos:** pullback 2/2 (11 e 13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (8). **3D:** nenhum.
+- **Efeitos:** pullback 1/2 (13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 2 (3 e 8). **3D:** nenhum.
 - **Quadros iguais:** 30 tempos em ordem inversa e 5 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 8,5)
+- **Máscara neutra:** só dois furos escuros, sem brilho, sem nariz, sem piscar e sem olhar para os lados. Olhos vivos só quando ela ganha uma cara (abertura na virada, berro, emoji, final).
+- **Refletores:** na palavra, o nome aparece numa plaquinha grande (62 px, 1,5 s) e voa para dentro da lâmpada. Lâmpadas mais largas, com corpo e abas; nomes com 28 px. “evitar maiúsculas” virou “nem tudo maiúsculo”, porque o combinado é não escrever TUDO em maiúsculas.
+- **Cena 2:** dupla menor e mais baixa: os cartazes não encostam no ninho; divisória escondida na borda antes da hora.
+- **Cena 3:** câmera aberta o tempo todo, com holofote na máscara: a Duda e a placa do teatro nunca saem cortadas. **Cena 5:** a câmera já desce fechada no palco, com a Duda fora do quadro até o berro. **Cena 11:** sem aproximação na entrada; os seis fachos acendem um a um no palco vazio.
+- **Cena 4:** “o jeito como algo é dito” num cartão branco, até “brincando”; cartões dos tons mais à esquerda; rabicho acima do cabelo.
+- **Cena 6:** sem dedo na tela. **EMOJI** 40 px mais baixo.
+- **Cena 7:** “PARE!” livre do ninho; a fantasia sai por trás da Duda, de lado; o celular fica inteiro em cima da penteadeira.
+- **Cena 8:** em “pessoa”, o Caio acende, sorrindo, dentro do contorno de um celular.
+- **Cena 10:** nenhuma mão no cartaz; a Duda muda a cara antes do coração; o balão vazio some do celular.
+- **Cenas 11 e 12:** o “É” tem o tamanho da palavra; o cartaz da frase nova chega com três riscos.
+- **Cena 13:** plateia em pé com pernas, sapatos e um pulinho; sem a barra dos refletores; “MISSÃO CUMPRIDA!” solto da viga; as folhas caem por fora do rosto da Duda.
+- **Cena 14:** a dupla sai andando; janela do chat maior.
