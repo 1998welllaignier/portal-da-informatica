@@ -109,3 +109,5 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 - **Cena 9:** varal mais alto, faixa fina embaixo das luvas, textos centrados, brilho só dentro da faixa.
 - **Cena 10:** o Bruno do editor sai antes de a câmera mergulhar para fora. **Cena 11:** a luva G fica nas mãos, no peito, e é guardada depois do “Não, Bruno!”. **Cena 12:** o painel “uma por uma” fica sobre a praia vazia, sem tapar o polvo.
 - **Cena 13:** varal acima da Tela do programa; a passagem para o pênalti é uma cortina.
+
+**Voz (31/12/2026):** o programa de conferência ouviu “povo” no lugar de “polvo”; o professor ouviu e confirmou: é “polvo”. Não regravar.
