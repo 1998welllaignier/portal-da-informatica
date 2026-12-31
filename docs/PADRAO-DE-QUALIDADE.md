@@ -640,7 +640,7 @@ Questões **contextualizadas** (situação curta: 1–2 frases no 6º, 2–3 no 
 - **Telão (3 telas):** um player só no projetor, criado já **sem som**, seguindo o tempo do player do professor pelo relógio do servidor. O som sai só do player do professor.
 
 ## 🧰 Ferramentas da aula numa barra só (23/11/2026, pedido do professor)
-- Na aba 🎤 Aula, todas as ferramentas do momento da aula ficam **juntas numa barra escura logo abaixo da turma**, que **fica presa no alto** enquanto ele rola o roteiro: 📺 Vídeo da missão, 📖 Leitura guiada, 🎡 Roleta, 🖥️ Mostrar minha tela, ⬜ Quadro, 📡 Vídeo nos computadores, 🧩 Apoios e casa, e a escolha **Telas: 2 | 3**.
+- Na aba 🎤 Aula, todas as ferramentas do momento da aula ficam **juntas numa barra escura logo abaixo da turma**, que **fica presa no alto** enquanto ele rola o roteiro: 📺 Vídeo da missão, 📖 Leitura guiada, 🎡 Roleta, 🖥️ Mostrar minha tela, ⬜ Quadro, 📡 Vídeo nos computadores, 🧩 Apoios e casa, e a escolha **Telas: 2 | 3**. **(31/12/2026: mudou. Nada disso fica mais preso; só a 📏 barra fina acompanha a rolagem.)**
 - Ação rápida = um toque. O que é grande (vídeo, transmitir, apoios) abre numa **gaveta** embaixo da barra, uma de cada vez, com ✕ Fechar; fechar a gaveta para o vídeo.
 - Leitura guiada e roleta funcionam pelo painel em 2 ou 3 telas. Nada de ferramenta solta lá no fim da página. Classe nova: `pp-kit` (`.pp-caixa` já era a caixinha de pergunta).
 
@@ -801,7 +801,7 @@ O tamanho é o do **💡 Para começar** (é ele que vira a leitura guiada). Cad
 
 ## 🧭 Painel do professor reorganizado (22/11/2026, avaliação sincera pedida pelo professor; "faça todas as modificações… só me informa depois")
 - 🔙 **Ponto de volta:** o portal como estava às 16h31 de 22/11/2026 está guardado no ramo `backup/painel-antes-2026-11-22` do GitHub. Se o professor não gostar, volta-se a ele (inteiro ou só uma parte).
-- **Topo compacto:** uma barra só, fina e **fixa** no alto (acompanha a rolagem), logo abaixo da barra escura do portal: abas à esquerda; ▶️ Iniciar aula, 🏁 Finalizar, 🔴 Ao vivo e 🏆 Placar no meio; 🔎 📅 🔑 🕘 🔔 ❓ 👤 só com o ícone (o nome aparece ao passar o mouse). A ❓ ajuda de cada aba e a conta (Sair) abrem num menu suspenso. Saiu o título grande, a linha da escola e as migalhas. No celular a barra não fica fixa.
+- **Topo compacto:** uma barra só, fina e **fixa** no alto (acompanha a rolagem), logo abaixo da barra escura do portal: abas à esquerda; ▶️ Iniciar aula, 🏁 Finalizar, 🔴 Ao vivo e 🏆 Placar no meio; 🔎 📅 🔑 🕘 🔔 ❓ 👤 só com o ícone (o nome aparece ao passar o mouse). A ❓ ajuda de cada aba e a conta (Sair) abrem num menu suspenso. Saiu o título grande, a linha da escola e as migalhas. No celular a barra não fica fixa. **(31/12/2026: mudou. Nada disso fica mais preso; só a 📏 barra fina acompanha a rolagem.)**
 - **5º ano no fim** de todas as listas de turma, do Panorama e dos horários (é atendimento por vontade própria, fora das 15 turmas oficiais).
 - **Aba 🎤 Aula:** turma + 📌 Missão de hoje no alto → índice **Ir para** → 📖 roteiro logo em seguida → **🧰 Ferramentas da aula** depois do roteiro (vídeo, 📡 transmitir, todos os vídeos, 🏠 em casa, 🧩 apoios). A barra fixa do roteiro ganhou atalhos 📺 📡 🧩 ⬆️.
 - **Recados num lugar só:** escrever, marcar e ver o histórico = 📒 Diário › 🟧 Meus recados. A aba Aula mostra só os **pendentes** (quadro laranja com ✔ Já li); sem pendentes, o quadro some.
@@ -1222,3 +1222,10 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 
 ## 🧰 Tarefa em tela cheia (31/12/2026, aprovado)
 - `.atv.simc-foco` deixa livre o lugar da barrinha de ferramentas (à esquerda no PC, embaixo no celular). Mudou o tamanho da barrinha? Mude o espaço junto (`css/visual.css`). Teste: `roteiro-caixa-rodar.js`.
+
+## 📏 Barra fina do painel (31/12/2026, opção B do professor)
+
+- **Combinado:** no painel, ao rolar, só UMA linha acompanha: até 56 px e no máximo 12% da altura da tela, em qualquer aba, com a aula iniciada ou não. Barra nova presa no alto, não.
+- **Tamanho que manda:** 1279 × 585, a área útil do notebook do professor (tela ampliada em 150%). Toda tela do painel é conferida também nesse tamanho.
+- Ela mostra turma, situação, ▶️ Iniciar ou 🏁 Finalizar, 🔴 Ao vivo, 🏆 Placar e ▲ Topo; na aba 🎤 Aula, também 🧰 Ferramentas e 📖 Roteiro (gavetas, uma de cada vez). Os botões tocam nos do alto: não há regra repetida.
+- É fixa e aparece quando as abas saem da tela, por isso o conteúdo não pula. O espaço dela vem de `scroll-padding-top` (`css/visual.css`). Código: `js/painel.js` › `finaMontar`. Teste: `roteiro-barra-fina.js`.
