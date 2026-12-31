@@ -76,3 +76,19 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 6 i
 - **Efeitos:** pullback 1/2 (13) · match cut 0 (o risquinho voa sem corte até a boca da nuvem) · letra-janela 1 · glitch 0 · holofote 1 (3, fraco) · rastro nos chapéus, no boné e nos rabiscos. **3D:** nenhum; tudo no mesmo traço.
 - **Som:** só efeitos curtos e baixos em cima da fala; "ding", festa e chegada nas pausas.
 - **Quadros iguais:** 34 tempos em ordem inversa e 6 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 7,8)
+Onde esta lista difere da seção de cima, vale esta.
+- **Cena 1:** plano aberto com a dupla inteira; a nuvem só desce do alto em "nuvem".
+- **Cena 3:** cena mais alta, sem legenda nos pés; nuvem neutra em "O que estava escrito?"; Duda e Caio sérios em "Aqui, a gente não repete".
+- **Cena 4:** "de propósito" e "várias vezes" ficam até 63,6 s, enquanto a palavra se divide; dupla mais afastada; no segundo círculo, laranja no lugar do verde, um celular na mão do roxo e a etiqueta "cyberbullying".
+- **Cena 5:** plano fechado no Caio sem nuvem nenhuma; quando abre, tudo aparece inteiro. A nuvem não tem mais tromba: inclina o corpo, com a boca no rosto e a língua de um lado ao outro. O rabisco solta fiapinhos na direção dela, que somem em "apagou".
+- **Cena 7:** a Sombrinha aponta para o sol.
+- **Cena 8:** "O ALVO NUNCA TEM CULPA" fica sozinha até 130 s, sobe e continua como faixa até 132,5 s. A Duda aparece em pé e se senta à vista em "sentou", com olhar calmo.
+- **Cenas 8, 9 e 10:** uma tomada só, com o grupo sempre na mesma ordem (Duda, Pingo, Caio, Guarda-Sol) e o sol no mesmo céu; a tela grande passou para a esquerda. Na 9, o Pingo chega ao celular com a Duda atrás, um rabisco começa na caixa, a mão recua, o rabisco some e o botão "responder" ganha ✗. Na 10, o aviso entra pela porta da plataforma.
+- **Cena 11:** caras neutras até "riram" (o verde nunca ri); o verde guarda o celular à vista; na vista do alto, a nuvem é uma sombra encolhendo ao lado do Pingo.
+- **Cena 12:** uma tomada só. A câmera chega ao Xadrez em "Faltava o", e AUTOR entra só com ele no quadro; o Guarda-Sol vem, e os dois se sentam, sérios. O livro sobe já inteiro, com o fundo dele. O Xadrez fica no centro até "responde pelo…".
+- **Cena 13:** o Caio dança mais alto, com a boca livre e o pé em cima das galochas.
+- **Cena 14:** Caio de boné; o guarda-chuva cinza começa aberto e se fecha em "zomba".
+- **Final:** a Sombrinha e a Galocha dançam ao lado do Pingo debaixo da chuvinha boa; a setinha do mouse vem de baixo.
+- **Folgas:** nuvem × quadro, telhado da plataforma × cartão e "É" × faixa vermelha.

@@ -51,3 +51,44 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 8 i
 2. O “biscoito ou bolacha” é briga antiga e bem-humorada entre regiões do Brasil. O vídeo não cita região. As duas palavras estão nos dicionários; não consegui abrir um na internet hoje para copiar o verbete, então a voz só diz que elas **estão** lá.
 3. “Você não entende nada de lanche” é o ataque pessoal mais leve que encontrei; vem seguido de desculpas.
 4. Nenhum erro encontrado na apostila desta missão.
+
+## Planta da quadra, vista do alto (um lugar só, em perspectiva)
+Medidas do mundo: X para a direita, Z para o fundo, Y para cima. A conta é `PR(X, Y, Z)`; `CAMG(t)` é uma câmera só para as cenas 1, 2 e 4 a 13.
+
+```
+ Z 1700+  árvores · morros · nuvens (Y 1300 para cima; camada atravessada na 11: Y 1600 a 1800)
+ Z 1400   muro baixo com bandeirinhas pintadas ───────────────────── paredão: AS REGRAS DA QUADRA (X 3770)
+ Z 1180            banco com a lata (X 1330)
+ Z 1150         placar TOQUES (X 960, em dois postes)
+ Z  980   ┌─────────────── linha do fundo ───────────────┐
+          │                    │ rede │                  │
+ Z  300   │   DUDA (X 470)     │ X 960│   CAIO (X 1450)  │     faixa de areia até o paredão
+ Z  200   │                    │ baixa│                  │
+ Z  120   └─────────────── linha da frente ──────────────┘
+          X 100                                       X 1820
+```
+- **Quadro das regras** (em quadrado, sem número): em cima, DAR UM MOTIVO e ACEITAR DISCORDAR; embaixo, OUVIR ATÉ O FIM e ESPERAR A VEZ. Essa leitura não é a ordem das atividades nem a da história.
+- **Na festa (1 e 13), a toalha é a quadra:** ela desce da mesa, cresce e vira o chão; no fim, encolhe e volta para a mesa. Nesse tempo, a lata pula para o banco e volta; rede e placar sobem e descem.
+- **Na 11 e na 12**, a mesinha do dicionário fica na frente da rede.
+
+## O que mudou na montagem (31/12/2026)
+- **Sem corte na quadra:** da 1 para a 2 e da 4 até a 13 (menos a placa FONTE), a mesma câmera anda pelo mesmo lugar. A troca toalha → quadra → toalha acontece à vista, sem a peça de corte por forma: match cut 0.
+- **Quadro das regras fora da área de jogo:** a câmera corre até ele em cada regra e volta. Assim a peteca nunca passa na frente das letras. O nome aparece grande e voa para o espaço; na última regra, só uma estrelinha faz o caminho, para não passar por cima dos outros nomes.
+- **Placar:** apagado na demonstração da cena 2 (ainda não é jogo) e aceso em 0 depois de "a conversa trava". Os toques 15 a 19 acontecem durante a placa FONTE, num placarzinho com a peteca; os de 23 a 26, com a câmera no quadro.
+- **Cena 2:** quem mostra "se cair, trava" é um pensamento da própria peteca; ela não cai.
+- **Cena 3:** a ideia que melhora é um barquinho (casco, vela, bandeira). Os dois pensam sobre o mesmo assunto, cada um do seu jeito.
+- **Cena 4:** a peteca cai de bico **na palma da Duda**, e não no chão. Por isso o placar continua em 1 e vai a 2 na cena 5, sem contradizer "zera a cada queda".
+- **Cena 7:** o Caio não passa por baixo do placar: os dois se encontram na rede, com ela no meio. A cena 8 já começa ali.
+- **Cena 8:** a peteca fica entre quatro mãos e escapole para cima. O copo tem canudinho.
+- **Cena 9:** os exemplos de "interromper" e "gritar" aparecem ao lado do quadro.
+- **Cena 12:** o dicionário mostra uma palavra por vez, porque a Duda volta as páginas; os dois balões, do mesmo tamanho, ficam até o fim.
+- **Cena 13:** os nomes voam juntos para a tampa em pé; cada um come seis rodelas. A avó aparece atrás da lata vazia.
+- **Final:** a lata fica no chão, entre os dois; eles batem as mãos por cima da peteca, que cochila.
+- **Chapeuzinho de algodão:** nasce na nuvem (11) e fica até o fim do vídeo.
+- **Abertura:** subtítulo do vídeo ("A PETECA NÃO PODE CAIR!") no lugar de "DÁ PARA DISCORDAR SEM BRIGAR?". No lugar das sombras de mão, a dupla inteira espera a peteca.
+- **Etiquetas neutras:** A FESTA, A QUADRA, DUAS PALAVRAS, PRIMEIRO SAQUE, SEGUNDO SAQUE, E AGORA?, UMA PAUSA, OUTRA TENTATIVA, MAIS UMA VEZ, AGORA SIM, MAIS ALTO, O DICIONÁRIO, E NO FIM?, NO DIA A DIA.
+- **Tempo de cada palavra:** marcas de `palavras.js/json` acertadas pela onda da voz e pelo Whisper em janela curta. As que mais mudaram: "tampa" 13,80 · "disse a Duda" 15,76 · "disse o Caio" 17,95 · "volta" 33,40 · "Nada" 46,11 · "Faltou" 66,40 · "polvilho" 84,46 · "lanche" 95,92 · "Ploft" 96,95 e 128,56 · "biscolacha" 127,36 · "Mais" 147,33 · "Estava" 173,00 · "aceitar" 199,74 · "discordar" 200,24 · "bolo" 221,70. O texto não mudou.
+- **Efeitos:** letra-janela 1 · holofote 1 (12) · rastro desenhado na própria peteca quando ela sobe · pullback e glitch 0. Nenhuma peça 3D, nenhum emoji do sistema.
+- **Personagem em cena:** Duda e Caio nas 16 cenas (na placa FONTE, só a peteca).
+- **Som:** nenhum efeito passa da voz enquanto ela fala (janelas de 0,4 s).
+- **Quadros iguais:** 44 tempos em ordem inversa e 11 em página nova saíram idênticos. Desenhar um quadro leva, em média, 0,02 s.
