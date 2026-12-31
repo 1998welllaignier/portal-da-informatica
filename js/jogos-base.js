@@ -177,7 +177,7 @@
       const area = box.querySelector(".jg-area");
       let ultPonto = 0, acabou = false;
       const api = {
-        ponto: el => { const t = Date.now(); if (t - ultPonto < 1200) return; ultPonto = t; opc.ganhar && opc.ganhar(P.ajustes.v("jogoPt"), el || area); },
+        ponto: el => { const t = Date.now(); if (t - ultPonto < 1200) return false; ultPonto = t; opc.ganhar && opc.ganhar(P.ajustes.v("jogoPt"), el || area); return true; },
         fim: pts => { if (acabou) return; acabou = true; setTimeout(() => fim(j, Math.max(0, Math.round(pts || 0))), 500); },
         avatar: opc.avatar, area, esc, R, D,
         // 💾 progresso salvo do jogo (fases liberadas etc.; 25/11/2026): fica nos recordes do aluno com a chave "<jogo>_<nome>"
