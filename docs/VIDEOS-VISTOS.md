@@ -105,3 +105,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 74 | 7º 3º bim M2 · HTTP, HTTPS e o cadeado | 4:39 |
 | 75 | 7º 3º bim M3 · Senhas e verificação em duas etapas | 4:29 |
 | 76 | 7º 3º bim M5 · Empatia na rede | 4:27 |
+| 77 | 7º 3º bim M6 · Cyberbullying: como agir | 4:30 |
