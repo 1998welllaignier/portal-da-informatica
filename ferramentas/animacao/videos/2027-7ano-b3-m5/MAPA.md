@@ -50,3 +50,25 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 5 i
 1. O Turbo pede a ordem “escrever, ler, perguntar, postar”, e o próprio enunciado já a conta. O vídeo ensina cada parte, mas não a sequência.
 2. A história do teatro é inventada. “Você nasceu para ser árvore” foi escolhida porque dá para ler dos dois jeitos sem ofender ninguém de verdade.
 3. Nenhum erro encontrado na apostila desta missão.
+
+## O que mudou na montagem (31/12/2026)
+- **Lugares:** palco da escola (1 e 13), bastidor (2 e 7), pátio (4) e um teatro só para todo o resto: palco à esquerda, **poltrona vermelha de quem lê** à direita e a plateia de bonecos de papel ao lado. O Caio fica sempre à esquerda. Na 9, ele troca de lugar e senta na poltrona da Duda.
+- **A FRASE:** atriz de papel com máscara branca redonda (olhos, sem boca), chapéu de jornal, gola franzida, linguetas de boneco de recortar e cartaz. O texto vem de uma constante só (`FR3` / `FR4`), idêntico em todas as cenas em que aparece.
+- **Entrada em cena (3 e 12):** a mensagem sai pequenina do celular do Caio e cresce até o palco.
+- **Cópias (4):** 1 cartaz vira 2, 4 e 8 no total; o original continua na mão da atriz. Nunca se vê uma cópia sumindo. O “abraço” do mapa virou “Desculpa!” dito ao vivo, sem mão de um no corpo do outro.
+- **Refletores:** nomes curtos em duas linhas: evitar maiúsculas · ler antes de enviar · usar emoji · com raiva, esperar · ajudar a entender · pedir desculpas. A luz acende no número do combinado, e o nome entra na palavra. A barra nasce no alto do teatro (5) e depois fica no mesmo lugar até a 14.
+- **Cena 5:** começa com a cortina fechada, que abre quando a primeira luz acende; o vento descabela a plateia, e um boneco careca tira um pente.
+- **Cena 6:** “ler antes” usa uma mensagem de riscos, sem texto; só depois vem a do Caio, com o dedo no botão. “Que susto você me deu!” é de outra atriz (verde-água, chapéu amarelo).
+- **Cena 7:** em “Pare!”, só ela congela (vapor, celular e luz continuam). O texto é apagado letra por letra.
+- **Cena 8:** a atriz inteira gira e mostra o avesso oco da máscara, com o Caio na cadeira. A pausa entre 8 e 9 em `palavras.js` foi ajustada para a última frase ficar 2 s na tela (a voz não mudou).
+- **Cena 10:** a fantasia, no cabideiro, está no palco para o Caio apontar o ninho; o coração rachado da Duda ganha um curativo.
+- **Cena 11:** os cartões descem com “?” e viram na palavra; o “NÃO” cai no do meio, e “NÃO POSTE!” entra com a cortina fechando.
+- **Cena 12:** o cartaz entra em branco, com as palmas em “emoji”; as palavras entram com a voz. No fim, o Caio passa para trás da atriz, e a máscara vira o rosto dele. Saíram os dois match cuts.
+- **Cena 13:** o passarinho entra com o bico cobrindo os olhos e o levanta em “Era o Caio!”. O tablado é baixo, e os dois estão no chão dele.
+- **Final:** a atriz se curva, gira e volta com um sorriso e o cartaz “Até a próxima!”. A cortina não fecha, para não cobrir a dupla.
+- **Subtítulo da abertura:** “A FRASE QUE VIROU DUAS!” (é o subtítulo do vídeo; “O QUE ELE QUIS DIZER?” saiu).
+- **Etiquetas neutras:** NA ESCOLA, NO BASTIDOR, O TEATRO, COMPARAÇÃO, NO PALCO, MAIS LUZES, MAIS CALMA, A PERGUNTA, NO DIA A DIA.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (`palavras.js/json`; o texto não mudou): “Pare!” 117,87 · “Quarto” 118,83 · “emoji” 102,37 · “olhar” 132,66 · “rosto” 156,35 · “voz” 157,18 · “berros” 158,14 · “Nossa!” 159,10 · “ajudar” 164,10 · “explicando” 165,90 · “Sexto” 171,83 · “pergunte” 187,75 · “sim, sim e sim” 198,88 / 199,42 / 200,02 · “Era” 221,20.
+- **Som:** sininhos, carimbo e festa só nas pausas; em cima da fala, toques curtos.
+- **Efeitos:** pullback 2/2 (11 e 13) · match cut 0/2 · letra-janela 1 · glitch 0 · holofote 1 (8). **3D:** nenhum.
+- **Quadros iguais:** 30 tempos em ordem inversa e 5 em página nova saíram idênticos.
