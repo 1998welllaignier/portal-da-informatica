@@ -1363,3 +1363,24 @@ Depois do vídeo, abra a Missão 8 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 73 · 73-7o-ano-3o-bim-M1-Protocolos.mp4
+TÍTULO: 7º ano · 3º bim. 2027 · Missão 1: Protocolos: o planeta que começava pelo tchau | Prof. Welington Laignier
+DESCRIÇÃO:
+O telefone da Duda tocou, e a ligação começou pelo tchau! Era engano: do outro lado da linha está um planeta de bala, que precisa combinar uma festa surpresa com o planeta vizinho. Só que lá cada um telefona de um jeito, e a conversa virou um nó. No telefone da Duda, cinco teclas apagadas esperam um nome…
+
+Neste vídeo:
+• protocolo: regras combinadas para dois aparelhos conversarem
+• IP: o endereço de cada aparelho
+• navegador e servidor: quem pede e quem responde
+• HTTP, hipertexto e link
+• erro 404: página não encontrada
+• HTTPS: o HTTP com os dados cifrados
+• Wi-Fi: a rede sem fio
+• Bluetooth: aparelhos bem pertinho
+• onde eu uso isso: sites, fone sem fio e o Wi-Fi da escola
+
+Depois do vídeo, abra a Missão 1 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 7º ano · 3º bimestre 2027

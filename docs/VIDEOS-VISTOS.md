@@ -101,3 +101,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 70 | 6º 3º bim M7 · Desafios de lógica | 4:34 |
 | 71 | 6º 3º bim M6 · Projeto: meu joguinho | 4:27 |
 | 72 | 6º 3º bim M8 · Minha história animada | 4:25 |
+| 73 | 7º 3º bim M1 · Protocolos | 4:38 |
