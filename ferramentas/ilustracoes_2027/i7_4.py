@@ -71,7 +71,7 @@ linhas_ = [("🎬", "Celular no lixo? Não!"), ("👥", "Ana (roteiro) · Léo (
 for i, (e, txt) in enumerate(linhas_):
     y = 64 + i * 42
     c.append(caixa(36, y, 298, 34, cor="linha", fundo="#f8fafc", rx=6, larg=1.2) + emoji(56, y + 25, e, 18) + t(76, y + 23, txt, 12, "tinta", 800, "start"))
-c.append(t(185, 280, "licença: CC BY (use com crédito)", 12, "roxo", 900))
+c.append(t(185, 285, "licença: CC BY (use com crédito)", 12, "roxo", 900))
 chk = [("Todos autorizaram?", True), ("Nenhum dado pessoal?", True), ("Tudo com crédito?", True), ("Lugar seguro?", True)]
 c.append(caixa(380, 14, 320, 280, cor="verde", fundo="verde_c", rx=12, larg=2.5) + t(540, 42, "✅ Antes de publicar", 15, "verde", 900))
 for i, (p_, _) in enumerate(chk):

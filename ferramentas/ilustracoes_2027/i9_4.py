@@ -35,7 +35,7 @@ fig("m2", "Situação Pode publicar?",
 
 # ======================= MISSÃO 3 =======================
 c = [caixa(20, 30, 680, 230, cor="tinta", fundo="#f8fafc", rx=10, larg=2)]
-abas = [("⚠️ noticiasbombasticas.xyz", "vermelho"), ("🔎 quem é esse site?", "azul"), ("📰 jornal conhecido", "verde"), ("🏛️ fonte original", "roxo")]
+abas = [("noticiasbombasticas.xyz", "vermelho"), ("🔎 quem é esse site?", "azul"), ("📰 jornal conhecido", "verde"), ("🏛️ fonte original", "roxo")]
 for i, (rot, cor) in enumerate(abas):
     x = 30 + i * 168
     c.append(caixa(x, 40, 160, 34, cor=cor, fundo=cor + "_c" if i else "vermelho_c", rx=8, larg=2) + t(x + 80, 62, rot, 11, cor, 800))
@@ -54,7 +54,7 @@ c = [circulo(200, 150, 100, "tinta", "#fde7c7")]
 c.append(f'<ellipse cx="165" cy="125" rx="14" ry="6" fill="#1c1f22"/><ellipse cx="235" cy="125" rx="14" ry="2" fill="#1c1f22"/>')
 c.append(f'<path d="M160 195 q40 18 80 -6" fill="none" stroke="#1c1f22" stroke-width="5" stroke-linecap="round"/>')
 c.append(emoji(320, 260, "🖐️", 40) + t(338, 238, "6", 12, "vermelho", 900))
-sinais_ = [(60, "👄 boca fora de sincronia com a fala", 230, 196), (100, "👁️ piscar estranho", 245, 125), (140, "🤖 voz robótica", 300, 150), (180, "✋ mãos e dedos deformados", 330, 245), (220, "🎁 promessa fácil por link", 300, 170)]
+sinais_ = [(60, "👁️ piscar estranho", 245, 125), (100, "🤖 voz robótica", 300, 145), (140, "👄 boca fora de sincronia com a fala", 242, 188), (180, "🎁 promessa fácil por link", 296, 188), (220, "✋ mãos e dedos deformados", 338, 248)]
 for y, rot, x0, y0 in sinais_:
     c.append(seta(420, y, x0 + 4, y0, "vermelho", 2) + etiqueta(426, y + 4, rot, "vermelho", 12, "start"))
 c.append(etiqueta(360, 288, "⚠️ pode não ter sinal nenhum: cheque a fonte!", "amarelo", 13))

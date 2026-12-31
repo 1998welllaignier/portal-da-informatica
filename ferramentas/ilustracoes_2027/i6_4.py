@@ -129,7 +129,7 @@ fig("m8", "Onde guardar a cópia Vantagem Cuidado",
     "No meio, o computador com os arquivos originais. Setas verdes levam cópias para três lugares: pen drive (sem internet), nuvem (longe de casa) e outro computador. No canto, a regra 3-2-1: 3 cópias, 2 tipos de lugar, 1 longe de casa.",
     720, 390, "".join(c), "Backup é cópia em outro lugar.")
 
-ICONES = {"m1": "📦", "m2": "🗺️", "m3": "💾", "m4": "🗂️", "m5": "🛒", "m6": "♻️", "m7": "💬", "m8": "🛟", "rv": "🔁"}
+ICONES = {"m1": "📦", "m2": "🗺️", "m3": "💾", "m4": "🗂️", "m5": "🛒", "m6": "♻️", "m7": "💬", "m8": "💾", "rv": "🔁"}
 
 try:
     from cenas_6_4 import F as CENAS   # 🎬 cenas de abertura (IA) e fotos reais com crédito, quando existirem

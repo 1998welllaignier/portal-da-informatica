@@ -23,7 +23,7 @@ c = []
 for e, rot, y in pecas:
     c.append(caixa(20, y - 26, 250, 46, cor="azul", fundo="azul_c", rx=10, larg=2) + emoji(46, y + 4, e, 22) + t(70, y + 3, rot, 13, "tinta", 800, "start")
              + seta(274, y - 3, 400, 135, "azul", 2))
-c.append(caixa(406, 90, 290, 92, cor="vermelho", fundo="vermelho_c", rx=14) + emoji(446, 146, "🪪", 34)
+c.append(caixa(406, 90, 290, 92, cor="vermelho", fundo="vermelho_c", rx=14) + emoji(446, 146, "📇", 34)
          + t(580, 124, "Juntas, essas", 14, "vermelho", 900) + t(580, 146, "informações dizem", 14, "vermelho", 900) + t(580, 168, "quem é a pessoa!", 14, "vermelho", 900))
 c.append(etiqueta(360, 278, "🤔 Quem está pedindo? · Para quê? · Precisa mesmo?", "amarelo", 13))
 fig("m1", "Dado pessoal Exemplo",
@@ -31,7 +31,7 @@ fig("m1", "Dado pessoal Exemplo",
     720, 296, "".join(c), "Sozinhas parecem nada; juntas, identificam.")
 
 # ======================= MISSÃO 2 =======================
-c = [caixa(20, 14, 250, 196, cor="azul", fundo="azul_c", rx=12) + t(145, 42, "🪪 Dado pessoal", 15, "azul", 900)]
+c = [caixa(20, 14, 250, 196, cor="azul", fundo="azul_c", rx=12) + t(145, 42, "📇 Dado pessoal", 15, "azul", 900)]
 for i, rot in enumerate(["🧑 nome", "🏠 endereço", "📞 telefone", "🎂 nascimento"]):
     c.append(t(145, 76 + i * 34, rot, 14, "tinta", 800))
 c.append(caixa(290, 14, 410, 196, cor="vermelho", fundo="vermelho_c", rx=12, larg=3) + t(495, 42, "🔐 Dado sensível (mais delicado)", 15, "vermelho", 900))
@@ -78,7 +78,7 @@ c = [caixa(10, 10, 700, 276, cor="amarelo", fundo="#fef9c3", rx=12, larg=2), t(3
 for i, (e, rot, ex) in enumerate(partes):
     x = 30 + (i % 3) * 226 if i < 3 else 143 + (i - 3) * 226; y = 56 + (i // 3) * 108
     c.append(caixa(x, y, 210, 94, cor="roxo", fundo="papel", rx=10, larg=2) + emoji(x + 30, y + 52, e, 30) + t(x + 120, y + 40, rot, 14, "roxo", 900) + t(x + 120, y + 66, ex, 12, "tinta", 700))
-c.append(t(360, 276, "🚫 nenhum dado pessoal real · ✅ só exemplos inventados", 12, "vermelho", 800))
+c.append(t(360, 280, "🚫 nenhum dado pessoal real · ✅ só exemplos inventados", 12, "vermelho", 800))
 fig("m5", "Parte Pergunta Exemplo",
     "Um quadro de planejamento com cinco cartões: tema (proteger a conta), público (os avós), formato (cartaz digital), tarefas (quem faz o quê) e fontes (apostila, sites oficiais). Embaixo: nenhum dado pessoal real, só exemplos inventados.",
     720, 296, "".join(c), "Cinco partes do plano, pensando no público.")
@@ -125,7 +125,7 @@ fig("m8", "Golpe Como é",
     "Um celular com a mensagem de uma falsa central que já sabe o nome e o final do CPF (dados vazados) e pede o código do SMS. Ao lado, a regra de ouro: saber os seus dados não prova que a pessoa é de confiança. O que fazer: desligar e ligar para o número oficial, trocar a senha, ativar as duas etapas e nunca passar senha nem código.",
     720, 296, "".join(c), "Golpe com dados vazados parece confiável, mas não é.")
 
-ICONES = {"m1": "🪪", "m2": "🔐", "m3": "🛡️", "m4": "⚙️", "m5": "📋", "m6": "🎤", "m7": "📍", "m8": "🎣", "rv": "🔁"}
+ICONES = {"m1": "📇", "m2": "🔐", "m3": "🛡️", "m4": "⚙️", "m5": "📋", "m6": "🎤", "m7": "📍", "m8": "🎣", "rv": "🔁"}
 
 try:
     from cenas_8_4 import F as CENAS   # 🎬 cenas de abertura (IA + camada que ensina), quando existirem
