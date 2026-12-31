@@ -1,0 +1,31 @@
+Minha história animada: o livro que se levantava sozinho!
+
+Na biblioteca, a Lara e o Bruno acharam um livro de dobradura, daqueles em que as figuras ficam em pé. Mas as páginas estavam em branco! Na capa, um pedido: me conte uma história. E, na lombada, espiava a Vírgula, uma traça, o bichinho que come papel.
+
+Flap! Da primeira página, subiu um computador de papel, com blocos e tudo. O livro obedecia ao programa, a lista de passos que o computador entende. Cada mostrar na tela põe uma linha na tela. E cada linha levanta uma cena! Cena é cada parte da história.
+
+O Bruno foi com tudo: mostrar na tela, e a lua acendeu, fim! Rodar! Flap! Subiu uma lua de papel. E ploft! O livro fechou no nariz dele. Que lua? Quem acendeu? Por quê? A Vírgula bocejou.
+
+Faltava um roteiro: o plano da história. Todo roteiro tem começo: quem é o personagem. Tem meio: o que acontece. E tem fim: como termina.
+
+Personagem é quem vive a história. Eles inventaram o Fubá, um burrinho de papel com medo do escuro. E planejaram: no começo, a lua apaga. No meio, o Fubá sobe uma escada. No fim, ele acende a lua.
+
+Começo! Mostrar na tela: Fubá viu a lua apagar. Flap! Ficaram em pé uma ilha, uma lua apagada e um burrinho tremendo. Os próximos blocos vão embaixo, em sequência: uma cena depois da outra.
+
+Meio! A escada tem cinco degraus. Cinco blocos iguais? Não precisa! O bloco repita faz várias vezes o que está dentro dele. Repita cinco vezes: mostrar, degrau. Flap, flap, flap, flap, flap! A escada subiu sozinha. História também tem repetição!
+
+Fim! Mostrar na tela: Fubá acendeu a lua. Flap! E o livro inteiro brilhou. As cenas mudavam e contavam a história. Isso é uma animação: imagens ou textos que mudam e contam algo!
+
+De repente: nhac! Nhac! A Vírgula comeu o nome do herói nos blocos de papel! A história dizia: buraco viu a lua apagar. Buraco acendeu a lua. E o Fubá? Sumiu! A traça disfarçou, com uma letra F no canto da boca.
+
+O Bruno já ia escrever o nome de novo, cena por cena. E se fossem cem cenas? A Lara pensou: uma variável, uma caixinha com nome que guarda um valor. O nome dela: herói. Definir herói para Fubá!
+
+E, nas cenas, o bloco criar texto com junta dois pedaços: a variável herói e o resto da frase. Todas as cenas pegam o nome na mesma caixinha. Rodar! Flap! O Fubá voltou para a história inteira.
+
+Mas a Vírgula ficou num canto, chorando confete. Por que ela comeu o nome? Porque já tinha morado em mil livros, e nenhum contava a história de uma traça. Ela só queria ser a heroína. Uma vez!
+
+A Lara sorriu. Definir herói para Vírgula. Rodar! Flap! Vírgula viu a lua apagar. Os cinco degraus subiram. Vírgula acendeu a lua! O nome mudou na caixinha e mudou em todas as cenas. O Fubá aplaudiu na primeira fila, já sem medo do escuro. Missão cumprida!
+
+Onde eu uso isso? Nos desenhos animados, cada cena vem depois da outra. Nas histórias em quadrinhos também. E, nos jogos com história, o nome do herói aparece em várias falas!
+
+Agora é com vocês: abram a Missão 8 no portal e contem a sua história com blocos!

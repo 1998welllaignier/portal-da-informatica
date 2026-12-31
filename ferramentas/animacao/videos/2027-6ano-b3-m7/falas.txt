@@ -1,0 +1,31 @@
+Desafios de lógica: a gata que adivinhava tudo errado!
+
+Na porta, um cartaz: Madame Bigode, a gata que adivinha tudo! A Lara e o Bruno entraram. Cortinas, almofadas, mistério… A gata olhou a bola de cristal: eu vejo… um peixe! Claro que via. A bola de cristal era um aquário!
+
+Atrás da cortina, um computador preparava biscoitos. Quem dissesse quantos iam sair, antes de rodar o programa, ganhava o lanche. A gata olhou a bola: eu vejo… um peixe! O Bruno chutou: cem!
+
+Já a Lara foi ler o programa, a lista de passos que o computador entende. Definir biscoitos para três. Repita quatro vezes: alterar biscoitos por dois. E, fora do repita, mostrar biscoitos. Biscoitos é uma variável: uma caixinha com nome que guarda um valor.
+
+Dá para saber o resultado sem rodar? Dá! Isso é prever: dizer o resultado antes de acontecer. Prever não é chutar. É seguir os blocos, de cima para baixo, um por um.
+
+Ela desenhou uma tabela. Definir: a caixinha começa com três. O repita roda o alterar quatro vezes, e cada alterar soma dois. Primeira volta: cinco. Segunda: sete. Terceira: nove. Quarta: onze! E mostrar? Vai aparecer onze.
+
+Seguir o programa passo a passo, anotando os valores, é rastrear. E, depois de prever, a gente roda para conferir. Rodar! Na tela: onze! O bigode da Madame Bigode caiu de susto. Era postiço!
+
+Mas a cortina não abriu. E o programa do lanche endoidou: plim, está servido! Plim, está servido! E, só no fim: lavem as patas! A gata se escondeu na almofada: meu computador está enfeitiçado!
+
+Feitiço, nada. É bug! Em inglês, bug quer dizer inseto. No programa, é um erro. E achar e consertar o erro é depurar. Sem varinha mágica: um erro de cada vez, e rodar depois de cada conserto.
+
+Primeiro erro: ordem trocada. As patas a gente lava antes de comer! O Bruno arrastou o lavem as patas para cima de tudo e rodou. Melhorou! Mas o está servido ainda apareceu duas vezes.
+
+Segundo erro: bloco fora do lugar. O está servido estava dentro do repita, e o que fica dentro roda em todas as voltas. A Lara arrastou para fora, embaixo. Pronto! Apareceu uma vez só.
+
+Terceiro erro: número errado. Era para tocar um plim para cada um. O repita estava com dois: a Lara e o Bruno. E a gata? E o peixinho, que já batia no vidro, ofendido? São quatro! Trocaram o número: plim, plim, plim, plim!
+
+E a cortina? Fechada! Ela devia abrir com onze biscoitos ou mais. Mas a pergunta, no bloco, era: biscoitos maior que onze? Onze é maior que onze? Falso! Quarto erro: comparação errada. O sinal certo é maior ou igual. Onze é maior ou igual a onze? Verdadeiro!
+
+A cortina abriu! E lá estavam onze biscoitos… em forma de peixe! A gata deu um pulo: eu não disse? Eu vi um peixe! Todo mundo riu. No aquário, o peixinho encostou a nadadeira no vidro: eu vejo… uma gata! Missão cumprida!
+
+Onde eu uso isso? O jogo travou? Alguém precisa achar o bug. A conta de matemática deu errado? Refaça passo a passo. E, se o bolo não cresceu, volte à receita: qual passo deu errado?
+
+Agora é com vocês: abram a Missão 7 no portal e descubram o resultado antes de rodar!
