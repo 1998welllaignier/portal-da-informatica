@@ -1,4 +1,4 @@
-# 🎙️ Roteiro de voz: 7º ano · 3º bimestre · Missão 3 · "Senhas e verificação em duas etapas: o dragão que enxergava mal!"
+# 🎙️ Roteiro de voz: 7º ano · 3º bimestre · Missão 3 · "Senhas e verificação em duas etapas: o dragão que perdeu os óculos!"
 
 ⚠️ IMPORTANTE: grave SÓ este texto, colado aqui. Se algum roteiro não chegar até você, não invente: peça ao professor.
 
@@ -23,10 +23,10 @@ PRONÚNCIA
 
 TEXTO
 [animado, com um toque de mistério]
-Senhas e verificação em duas etapas: o dragão que enxergava mal!
+Senhas e verificação em duas etapas: o dragão que perdeu os óculos!
 
 [contando uma história; carinhoso com o dragão]
-No fundo de uma caverna, mora o tesouro do Caio: a conta do jogo dele, cheia de figurinhas raras. Quem guarda a porta é um dragão enorme e muito educado. Só tem um problema: ele não enxerga um palmo na frente do focinho!
+No fundo de uma caverna, mora o tesouro do Caio: a conta do jogo dele, cheia de figurinhas raras. Quem guarda a porta é um dragão enorme e muito educado. Só tem um problema: ele perdeu os óculos e não reconhece ninguém!
 
 [cochichando na fala do duende; bocejando na do dragão]
 Por isso, a regra é uma só: quem diz a senha certa entra. Numa noite, um duende cochichou o nome do Caio e o ano em que ele nasceu. Certinho, bocejou o dragão. E lá se foi um saco de figurinhas!
@@ -47,7 +47,7 @@ O Caio caprichou: misturou tudo, de olhos fechados. Ficou tão difícil que, no 
 A Duda contou o truque da frase-senha: várias palavras misturadas com números e símbolos, longa e fácil de lembrar. Por exemplo: Sapo, exclamação, Roxo, nove, Canta. São quinze caracteres e um sapo cantor! Mas não use esta: invente a sua.
 
 [preocupado; depois apresentando a grande ideia]
-Só que o duende é teimoso. E se, um dia, ele descobrir até a senha forte? A Duda mandou abrir uma segunda porta. É a verificação em duas etapas: além da senha, a conta pede uma segunda prova.
+Só que o duende é teimoso. E se, um dia, ele descobrir até a senha forte? A Duda mandou pôr uma segunda porta, atrás da primeira. É a verificação em duas etapas: além da senha, a conta pede uma segunda prova.
 
 [explicando com calma]
 Existem três tipos de prova. Tipo um: algo que você sabe. É a senha, ou o PIN, Personal Identification Number, número de identificação pessoal: uma senha curta de números, como a do celular.
@@ -62,7 +62,7 @@ Noite escura. O duende voltou e, desta vez, sabia a senha nova. Primeira porta: 
 De manhã, chegou uma mensagem: aqui é o dragão, me passa o código! O dragão de verdade escutou: eu? Eu nem tenho celular! Regra de ouro: o código é só seu. Se alguém pedir, é golpe.
 
 [cômico; surpreso no dragão; vitorioso no fim]
-O Caio não passou o código e trocou a senha. O duende desistiu e devolveu as figurinhas. E o dragão ganhou óculos. Continuou pedindo as duas provas, claro. Mas olhou em volta e levou um susto: eu moro numa caverna? Missão cumprida!
+O Caio não passou o código e trocou a senha. O duende desistiu e devolveu as figurinhas. E o dragão achou os óculos. Continuou pedindo as duas provas, claro. Mas olhou em volta e levou um susto: eu moro numa caverna? Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Ao criar a conta de um jogo ou de um e-mail. Quando chega um código por SMS para entrar numa conta. E ao desbloquear o celular com a digital.

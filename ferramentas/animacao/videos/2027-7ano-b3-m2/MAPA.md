@@ -49,3 +49,6 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 2 i
 2. **Turbo diferente da apostila:** o texto diz “confira o nome certo do site e cifre uma palavra”, mas no portal não há palavra para cifrar (há um texto para completar e a conferência de nomes).
 3. Muitos navegadores escondem o `https://` até a pessoa clicar no endereço. Na cena 7, mostrar o clique na barra.
 4. Clube do Boto, Clube do Bote e a senha são inventados.
+
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+**Não mostrar na tela:** cifra de três casas com GOL ou SENHA (Turbo "Embaralhe como o https").

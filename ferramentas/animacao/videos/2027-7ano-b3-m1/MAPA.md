@@ -50,3 +50,4 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 1 i
 2. A voz diz “quatrocentos e quatro”. Muita gente diz “quatro zero quatro”; se preferir, é só trocar.
 3. O S de secure vem da Missão 2 da apostila (a Missão 1 só diz que o HTTPS cifra). Entrou para a sigla não ficar sem explicação.
 4. Na cena 13, os dois planetas dançam “juntos” pela tela, cada um no seu lugar.
+**Não mostrar na tela:** a ordem numerada do pedido até o erro 404 (Turbo "A conversa que termina em 404").

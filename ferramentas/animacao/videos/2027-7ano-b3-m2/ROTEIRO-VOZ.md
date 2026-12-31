@@ -49,7 +49,7 @@ Primeira coisa a conferir: tem HTTPS e cadeado? O cadeado fica ao lado do endere
 Aí, chegou uma mensagem: o Clube do Boto está de cara nova, clique aqui! O Caio clicou. Tinha HTTPS. Tinha cadeado. Então é seguro, comemorou, com os dedos no teclado. Será?
 
 [calmo, explicando com o dedo na tela]
-A Duda pediu calma: olhe o endereço do site, o texto no alto do navegador. O nome do site vem depois do HTTPS e vai até a próxima barra, o risquinho inclinado. O resto é só uma página lá dentro.
+A Duda pediu calma: olhe o endereço do site, o texto no alto do navegador. O nome fica entre as duas primeiras barras, os risquinhos inclinados, e a barra seguinte. O resto é só uma página lá dentro.
 
 [devagar, em suspense; susto em bote; cômico no fim]
 Segunda coisa: leia o nome, letra por letra. Clube do… Bote! Com E no fim! Trocaram uma letra só. E, atrás da fachada, com focinho de papelão, estava uma cobra, prontinha para dar o bote na senha.

@@ -49,3 +49,7 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 3 i
 2. A apostila diz que, com as duas etapas, quem descobre a senha “não entra”. É a ideia certa para a idade, e a história mostra isso; na vida real, elas dificultam muito, mas quem entrega o código abre a porta. A regra de ouro (cena 12) cobre esse ponto.
 3. O exemplo “Sapo!Roxo9Canta” não está na apostila: criei para não usar os dela, que são respostas do Básico.
 4. Na 12, a apostila da Missão 3 só diz “é golpe”. Contar para um adulto aparece na Missão 4 e é item do Turbo desta; por isso a voz não diz. Na tela da 13, a mãe do Caio pode estar ao lado enquanto ele troca a senha.
+
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+**O dragão perdeu os óculos (e não "enxerga mal"):** por respeito a quem tem baixa visão, a graça é ele ter perdido os óculos, que ficam à vista do aluno o vídeo todo (por exemplo, na testa ou na ponta do rabo dele), até ele achar na cena 13.
+**Não mostrar na tela:** "senha + código / senha + PIN / rosto + digital" como tabela de tipos diferentes ou iguais (Turbo "As duas provas são diferentes?").

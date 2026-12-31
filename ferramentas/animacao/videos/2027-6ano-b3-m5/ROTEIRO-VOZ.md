@@ -33,7 +33,7 @@ Faltavam dez minutos para o jogo. O Bruno pegou as luvas de qualquer jeito e foi
 Era preciso guardar a ordem! A Lara abriu o computador do time. O programa, a lista de passos que o computador entende, guarda valores. E o jeito de cada valor se chama tipo de dado. É o tipo que decide o que dá para fazer.
 
 [animado, mostrando um exemplo de cada vez; divertido no fim]
-Número dá para fazer contas: cinco defesas mais uma, seis! Texto dá para juntar e mostrar. Nome, palavra, frase: tudo isso é texto. Super, junto com polvo: superpolvo!
+Número serve para fazer contas: cinco defesas mais uma, seis! Texto serve para juntar e mostrar. Nome, palavra, frase: tudo isso é texto. Super, junto com polvo: superpolvo!
 
 [explicando; como um jogo de perguntas, com humor]
 E existe o tipo lógico, que só pode ser verdadeiro ou falso. Ele responde às condições, as perguntas de sim ou não do programa. As luvas secaram? Verdadeiro! O polvo desfez o nó? Falso.
@@ -60,7 +60,7 @@ Falta alguma? Quem responde é o bloco tamanho de. O Bruno esticou uma luva: tam
 O juiz já olhava o relógio! Pedir uma por uma demora! A Lara abriu a gaveta Para cada. Para cada item na lista varal, faça: mostrar o item. Os blocos de dentro rodam para todos os itens, um de cada vez.
 
 [acelerado, como narrador de futebol; suspense no pênalti; explosão de alegria no fim]
-Listrada, vapt! Xadrez, vapt! Peluda, vapt! Até a oitava, que veio com o pregador grudado. Era um siri! E não soltava! Último minuto, pênalti! A bola passou por sete luvas. Na oitava, o siri fez nhec! Pssss… A bola murchou antes da linha. Defendeu! Missão cumprida!
+Listrada, vapt! Xadrez, vapt! Peluda? Já estava! Vapt, até a oitava, que veio com o pregador grudado. Era um siri! E não soltava! Último minuto, pênalti! A bola passou por sete luvas. Na oitava, o siri fez nhec! Pssss… A bola murchou antes da linha. Defendeu! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? A lista de compras guarda vários itens. A chamada também. Na playlist, a lista de músicas, cada música tem uma posição. E aquela pergunta, você é maior de doze anos, sim ou não? É um valor lógico!

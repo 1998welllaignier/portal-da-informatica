@@ -5,7 +5,7 @@
 Personagens fixos da série (8º): **Léo** (cabelo curto; arco: apressado → arrependido → cuidadoso → orgulhoso) e **Bia** (cabelo longo; esperta, dona da ideia dos botões). Coadjuvante: a **senhora da panela** (simpática e digna; nunca é motivo de piada para nós).
 Texto conferido com a fonte (`fontes/informatica-8ano-2027-3bim.md`, Missão 1 inteira) e com as atividades (`dados/atividades/informatica-8ano-2027-3bim.js`, m1, com as melhorias do fim do arquivo). A missão não tem blocos de programação.
 **Regra do jogo:** os **quatro botões da fronha**, iguais em todas as cenas a partir da 6, com rótulo curto em cima: “SÓ ABRE COM 4 SIM”. Cada botão tem um desenho (✓ verdade · mão erguida · escudo com pessoas · escudo com casa) e acende só quando a voz faz a pergunta.
-**O que costura a história:** a **pena teimosa** do Léo, a única que ele conseguiu repote (cena 4). Fica presa no cabelo dele até o fim e, na última cena, dá tchau.
+**O que costura a história:** a **pena teimosa** do Léo, a única que ele conseguiu recolher (cena 4). Fica presa no cabelo dele até o fim e, na última cena, dá tchau.
 
 | Cena | O que a voz diz | Tipo | Estilo | O que acontece | Efeitos (5.7) |
 |---|---|---|---|---|---|

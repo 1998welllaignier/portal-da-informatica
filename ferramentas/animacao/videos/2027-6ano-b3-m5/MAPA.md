@@ -69,3 +69,5 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 2. A apostila chama o bloco de “obter nº”; no editor ele aparece inteiro como “em lista … obter nº …”. O vídeo mostra o bloco inteiro.
 3. As gavetas 🔤 Texto e 📝 Listas têm, cada uma, um bloco escrito “tamanho de” (um conta letras, o outro conta itens). Nas atividades com as duas gavetas, vale lembrar o aluno de usar o da gaveta Listas.
 4. Polvo goleiro, siri e partida são inventados.
+
+**Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
