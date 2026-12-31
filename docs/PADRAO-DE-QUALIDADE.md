@@ -1217,7 +1217,7 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - Nos roteiros, `T.servidorTudo(prof)` abre as gavetas de dentro.
 
 ## 🧩 Bloco solto não roda (31/12/2026, aprovado pelo professor)
-- No editor de blocos rodam: a pilha principal (a que tem mais blocos; empate: a de cima), cada ⚡ quando e cada bloco de 🧩 Meus blocos. O resto fica apagadinho (`.blk-fora`), com aviso, e continua no trabalho salvo. Bloco pedido em `exige` só conta se estiver encaixado.
+- No editor de blocos rodam: a pilha principal (a que tem mais blocos; empate: a de cima), cada ⚡ quando e cada bloco de 🧩 Meus blocos. O resto fica cinza (`.blk-fora`; legível, para o aluno consertar), com aviso, e continua no trabalho salvo. Bloco pedido em `exige` só conta se estiver encaixado.
 - Todo código dos blocos sai de `P.blocosCodigo(ws)` (`js/blocos.js`), nunca direto do `workspaceToCode`. Testes: `roteiro-bloco-solto.js` e `ferramentas/testar_blocos.js`.
 
 ## 🧰 Tarefa em tela cheia (31/12/2026, aprovado)

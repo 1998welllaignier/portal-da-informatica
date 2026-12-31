@@ -4,7 +4,7 @@ Regra do professor (07/12/2026): o que passou na regressão segue para o ar e o 
 
 | Publicado em | O quê | Como conferir | Situação |
 |---|---|---|---|
-| 31/12/2026 (20261231a) | 🧩 Bloco solto e 🧰 caixa | Num PC da sala, 6º 3º bim. 2027, M1: abrir a tarefa de blocos em tela cheia, deixar um bloco solto e tocar em ▶️ Rodar. O solto fica apagadinho e não aparece na tela; a caixa de ferramentas não cobre o botão | ⏳ |
+| 31/12/2026 (20261231a) | 🧩 Bloco solto e 🧰 caixa | Num PC da sala, 6º 3º bim. 2027, M1: abrir a tarefa de blocos em tela cheia, deixar um bloco solto e tocar em ▶️ Rodar. O solto fica cinza e não aparece na tela; a caixa de ferramentas não cobre o botão | ⏳ |
 | 30/12/2026 (20261231a) | 🔊 Ouvir a leitura | Num PC da sala, com fone: ⚙️ Configurar › 🎛️ Ajustes da aula › ♿ Acessibilidade › Para todos. Entrar com o aluno de teste, abrir o 💡 Para começar e tocar em 🔊 Ouvir. Conferir se a voz fala em português, se Pausar e Devagar funcionam e se o trecho fica pintado. Se o botão não aparecer, o PC não tem voz em português | ⏳ |
 | 30/12/2026 (20261231a) | 🎮 Painel do Servidor mais curto | Na aula, abrir a gaveta 🎮 Servidor da turma, trocar uma opção em ⚙️ Avançado e ver se ela continua marcada depois de recarregar | ⏳ |
 | 07/12/2026 (20261207d) | 📸 Panorama e 📅 Minha semana lendo menos | Abrir o 🗺️ Panorama duas vezes: aparece "📸 Dados dos alunos das HH:MM"; 🔄 Atualizar agora muda a hora | ⏳ |

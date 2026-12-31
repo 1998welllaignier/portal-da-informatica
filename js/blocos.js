@@ -167,7 +167,7 @@
 
   /* ---------- 🧩 bloco solto não roda (30/12/2026: é o que a apostila do 6º ensina) ----------
      Rodam: a pilha principal (a que tem mais blocos; empate: a de cima), cada ⚡ quando e cada bloco criado em 🧩 Meus blocos.
-     O resto está solto: continua na área e no trabalho salvo, mas fica apagadinho e não roda. */
+     O resto está solto: continua na área e no trabalho salvo, mas fica cinza e não roda. */
   const SOZINHO = /^(quando|procedures_def)/;
   function separar(ws) {
     const tops = ws.getTopBlocks(true).filter(b => !(b.isInsertionMarker && b.isInsertionMarker())), n = b => b.getDescendants(false).filter(x => !x.isShadow()).length;
@@ -242,11 +242,11 @@
         const inicial = () => { ws.clear(); if (at.inicio) { B.serialization.workspaces.load(montarJSON(at.inicio), ws); arrumar(); } };
         if (at.solucao) ctx.resolver = () => { ws.clear(); B.serialization.workspaces.load(montarJSON(at.solucao), ws); arrumar(); st.prog = B.serialization.workspaces.save(ws); ctx.salvar(); };
         try { if (st.prog) B.serialization.workspaces.load(st.prog, ws); else inicial(); } catch (e) { inicial(); }
-        // 🧩 apaga de leve o que está solto e avisa (só na tela: não entra no trabalho salvo)
+        // 🧩 deixa cinza o que está solto e avisa (só na tela: não entra no trabalho salvo)
         const avisoSolto = c.querySelector(".blk-solto");
         const marcarSoltos = () => { if (ws.isDragging && ws.isDragging()) return; const { soltos } = separar(ws), k = soltos.length;
           ws.getAllBlocks(false).forEach(b => b.getSvgRoot().classList.toggle("blk-fora", soltos.includes(b))); avisoSolto.hidden = !k;
-          avisoSolto.textContent = k === 1 ? "🧩 Este bloco apagadinho está solto e não roda: encaixe no programa ou jogue na lixeira." : `🧩 ${k} partes apagadinhas estão soltas e não rodam: encaixe no programa ou jogue na lixeira.`; };
+          avisoSolto.textContent = k === 1 ? "🧩 O bloco cinza está solto e não roda: encaixe no programa ou jogue na lixeira." : `🧩 ${k} partes cinza estão soltas e não rodam: encaixe no programa ou jogue na lixeira.`; };
         marcarSoltos();
         let t = null, tm = null;
         ws.addChangeListener(ev => { clearTimeout(tm); tm = setTimeout(marcarSoltos, 60); if (ev.isUiEvent) return; clearTimeout(t); t = setTimeout(() => { st.prog = B.serialization.workspaces.save(ws); ctx.salvar(); }, 400); });
