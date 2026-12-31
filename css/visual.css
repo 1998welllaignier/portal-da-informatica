@@ -850,3 +850,27 @@ html.vn .es-gav-in > .es-gav { margin: 10px 0 0; } .es-pc-grupo { margin: 22px 0
 /* 🧰 31/12/2026: na tarefa em tela cheia, a tarefa deixa livre o lugar da barrinha de ferramentas (ela cobria a ponta do ▶️ Rodar no PC e a 💡 Dica no celular) */
 @media (min-width: 601px) { html.vn body.vn-trilho .atv.simc-foco { padding-left: 92px; } html.vn body.vn-trilho .atv.simc-foco > .atv-cab { margin-left: -92px !important; padding-left: 92px !important; } }
 @media (max-width: 600px) { html.vn body.vn-trilho .atv.simc-foco { padding-bottom: 100px; } }
+
+/* 📏 BARRA FINA DO PAINEL (31/12/2026, opção B do professor). No notebook dele a tela é ampliada em 150% (1279 × 585 px úteis) e as barras presas
+   tomavam quase tudo. No painel, nada mais fica preso no alto além desta linha de 54 px (js/painel.js › finaMontar). Meta: até 12% da altura; roteiro-barra-fina.js confere */
+html.no-painel { scroll-padding-top: 66px; }
+html.no-painel .topbar { position: relative !important; }
+.pp-fina { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 54px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 max(12px, calc((100vw - 1376px) / 2)); background: #14213d; color: #fff; font-weight: 700; box-shadow: 0 8px 18px -10px rgba(15,23,42,.6); animation: finaDesce .18s ease-out; }
+.pp-fina[hidden], .pp-fina [hidden] { display: none !important; }
+@keyframes finaDesce { from { transform: translateY(-100%); } }
+.fn-turma { font-family: "Space Grotesk", "Nunito", system-ui, sans-serif; font-size: 1.15rem; white-space: nowrap; }
+.fn-sit { background: #334155; border-radius: 999px; padding: 4px 12px; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .fn-sit.on { background: #157a3f; }
+.fn-bts { display: flex; gap: 6px; margin-left: auto; }
+.fn-b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-width: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: #14213d; font: inherit; font-size: .95rem; white-space: nowrap; cursor: pointer; }
+.fn-b:hover { background: #e0f2fe; } .fn-b.ini { background: #157a3f; color: #fff; } .fn-b.fim { background: #b91c1c; color: #fff; } .fn-b.ini:hover { background: #0f6231; } .fn-b.fim:hover { background: #991b1b; }
+.fn-b[aria-expanded="true"] { background: #facc15; color: #14213d; } .fn-b.gav .fn-r::after { content: " ▾"; } .fn-b.topo { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #64748b; } .fn-b.topo:hover { background: #334155; }
+.pp-fina button:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.fn-menu { position: absolute; right: max(12px, calc((100vw - 1376px) / 2)); top: 60px; display: grid; gap: 4px; padding: 8px; background: #fff; border: 2px solid #14213d; border-radius: 14px; box-shadow: 0 18px 40px rgba(15,23,42,.3); max-height: calc(100vh - 72px); overflow: auto; }
+.fn-menu button { min-height: 42px; padding: 6px 16px; border: 0; border-radius: 9px; background: #f1f5f9; color: #14213d; font: inherit; text-align: left; cursor: pointer; } .fn-menu button:hover { background: #dbeafe; }
+.painel-prof .pp-kit.na-fina { position: fixed; top: 60px; left: max(12px, calc((100vw - 1376px) / 2)); right: max(12px, calc((100vw - 1376px) / 2)); width: auto; margin: 0; z-index: 39; } .pp-kit.na-fina .pp-cx-bar { box-shadow: 0 18px 40px rgba(15,23,42,.45); } .pp-kit.na-fina .pp-cx-pain { max-height: calc(100vh - 190px); }
+.pp-kit-vaga { margin: 0 0 12px; }
+@media (max-width: 1080px) { .fn-b:not(.ini):not(.fim) .fn-r { display: none; } .fn-b.gav::after { content: "▾"; } }
+@media (max-width: 640px) { .pp-fina { gap: 6px; padding: 0 8px; } .fn-turma { font-size: 1rem; } .fn-sit { font-size: 0; padding: 0; flex: 0 0 14px; height: 14px; background: #94a3b8; } .fn-sit.on { background: #4ade80; } .fn-bts { gap: 4px; } .fn-b { padding: 0 7px; } .fn-b .fn-r { display: none; }
+  .painel-prof .pp-kit.na-fina { max-height: calc(100vh - 72px); overflow: auto; } }
+@media (prefers-reduced-motion: reduce) { .pp-fina { animation: none; } }
+@media print { .pp-fina { display: none !important; } }

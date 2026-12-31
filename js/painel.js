@@ -308,14 +308,9 @@
      TELAS
      ============================================================ */
   let mountFn;
-  const tela = html => { const r = mountFn(`<section class="tela painel-prof">${html}</section>`); try { saMontar(); } catch (e) { console.warn("status da aula", e); } medirTopo(); if (P.molde) P.molde.vigiar(r); return r; };
-  /* a barra do painel fica fixa logo abaixo da barra escura do portal; mede a altura dela (muda com a largura da tela) */
-  function medirTopo() { try { const tb = document.getElementById("topbar"), pt = document.querySelector(".pp-topo"), st = document.documentElement.style;
-    st.setProperty("--pp-top", (tb && getComputedStyle(tb).position === "sticky" ? tb.offsetHeight : 0) + "px");
-    if (pt) st.setProperty("--pp-alt", pt.offsetHeight + "px"); } catch (e) {} }
-  window.addEventListener("resize", () => medirTopo());
+  const tela = html => { const r = mountFn(`<section class="tela painel-prof">${html}</section>`); try { saMontar(); } catch (e) { console.warn("status da aula", e); } try { finaMontar(); } catch (e) { console.warn("barra fina", e); } if (P.molde) P.molde.vigiar(r); return r; };
   /* 🧭 TOPO COMPACTO (22/11/2026, avaliação do painel): antes o título, a linha da escola, 8 botões, as abas e a ajuda
-     ocupavam uns 400 px em toda aba. Agora é uma barra só, fina e fixa no alto (acompanha a rolagem), com as abas à esquerda,
+     ocupavam uns 400 px em toda aba. Agora é uma barra só, com as abas à esquerda (desde 31/12/2026 ela fica no alto da página e só a 📏 barra fina acompanha),
      os botões da aula no meio e os de consulta só com o ícone (o nome aparece ao passar o mouse). */
   const topo = (u, ativo) => `<div class="pp-topo" role="navigation" aria-label="Painel do professor">
     <nav class="pp-abas">${[["aula", "🎤 Aula"], ["", "🏫 Turmas"], ["diario", "📒 Diário"], ["panorama", "🗺️ Panorama"], ["prova", "📝 Prova"], ["config", "⚙️ Configurar"]].map(([k, r]) =>
@@ -502,11 +497,68 @@
       if (tE && SA.d.geral && SA.d.hoje !== undefined && SA.d.liberar !== undefined) { const tx = tarefasTurma(tE, SA.d.geral, SA.d.liberar || {}, SA.d.hoje || {}).txt, sp = em.querySelector(".st"); if (sp.textContent !== tx) sp.textContent = tx; } } catch (e) {}
     try { const st = document.querySelector(".painel-prof .pp-hoje .pp-ini-st.on"), tE = document.querySelector(".painel-prof .pp-emerg"); if (st && tE && tE.dataset.turma === SA.tid && aulaFim(SA.d.hoje)) { st.className = "pp-ini-st off"; st.textContent = `🏁 Aula finalizada às ${saHm(saMs(SA.d.hoje.finalizadaEm))}`; } } catch (e) {}
     try { mesaPintar(); } catch (e) { console.warn("mesa", e); }
+    try { finaPintar(); } catch (e) { console.warn("barra fina", e); }
     if (!SA.box || !SA.box.isConnected) return;
-    if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; if (P.guarda) P.guarda.por(SA.box); medirTopo(); return; }
+    if (SA.cfg.mostrar === false) { SA.box._html = ""; SA.box.className = "pp-status escondido"; SA.box.innerHTML = `<button type="button" class="pp-st-b pp-st-volta" data-st="mostrar" title="Mostrar de novo o quadro de status da aula">📊 Mostrar o status da aula</button>`; if (P.guarda) P.guarda.por(SA.box); return; }
     const e = saEstado(); if (!e) { SA.box.innerHTML = ""; return; }
     const html = saHtml(e, saMini(), false);
-    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (saMini() ? " mini" : ""); SA.box.innerHTML = html; if (P.guarda) P.guarda.por(SA.box); medirTopo(); }
+    if (html !== SA.box._html) { SA.box._html = html; SA.box.className = "pp-status" + (saMini() ? " mini" : ""); SA.box.innerHTML = html; if (P.guarda) P.guarda.por(SA.box); }
+  }
+  /* ============================================================
+     📏 BARRA FINA (31/12/2026, o professor escolheu a opção B): no notebook dele (tela a 150%, 1279 × 585 px úteis) as barras presas
+     tomavam quase a tela toda. Agora tudo fica no alto da página, normal, e UMA linha de 54 px acompanha a rolagem, com o que se usa
+     no meio da aula. Ela é fixa e aparece quando as abas saem da tela: o conteúdo não pula. Os botões são os mesmos do alto
+     (ela só toca neles), por isso não há regra repetida aqui.
+     ============================================================ */
+  const FINA = { box: null, vista: null, html: "", aberto: "" };
+  const finaNaAula = () => /^#\/painel\/aula(\/|$)/.test(location.hash);
+  const FN_ROT = [["#pp-barra-aula", "📌 Missão de hoje"], ["#aula-abrir", "🎬 Abrir"], ["#aula-onde", "🌎 Onde uso"], ["#aula-resp", "✅ Respostas"], ["#aula-atencao", "⚠️ Atenção"], ["#aula-pergs", "💬 Perguntas"]];
+  function finaMontar() {
+    const topo = document.querySelector(".painel-prof .pp-topo"), R = document.documentElement;
+    if (!FINA.box) { const b = FINA.box = document.createElement("div"); b.className = "pp-fina"; b.setAttribute("role", "navigation"); b.setAttribute("aria-label", "Barra da aula (acompanha a rolagem)"); b.hidden = true; b.addEventListener("click", finaClique); document.body.appendChild(b);
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && FINA.aberto && !document.querySelector("dialog[open]")) { const k = FINA.aberto; finaAbrir(""); const q = b.querySelector(`[data-fn="${k}"]`); if (q) q.focus(); } });
+      document.addEventListener("click", e => { if (FINA.aberto && e.target.isConnected && !e.target.closest(".pp-fina, .pp-kit, dialog")) finaAbrir(""); });
+      window.addEventListener("hashchange", () => { if (!/^#\/painel/.test(location.hash)) finaSair(); }); }
+    if (FINA.vista) { FINA.vista.disconnect(); FINA.vista = null; }
+    FINA.aberto = ""; FINA.html = "";
+    if (!topo) return finaSair();
+    R.classList.add("no-painel");
+    FINA.vista = new IntersectionObserver(v => { const q = v[v.length - 1]; if (!topo.isConnected) return finaSair(); finaMostrar(!q.isIntersecting && q.boundingClientRect.bottom <= 1); });
+    FINA.vista.observe(topo); finaPintar();
+  }
+  function finaSair() { if (FINA.vista) { FINA.vista.disconnect(); FINA.vista = null; } finaMostrar(false); document.documentElement.classList.remove("no-painel"); }
+  function finaMostrar(v) { if (!FINA.box) return; if (!v) finaAbrir(""); FINA.box.hidden = !v; if (v) finaPintar(); }
+  /* uma gaveta de cada vez: "ferr" (as 🧰 Ferramentas da aula, as mesmas da página) ou "rot" (atalhos do roteiro) */
+  function finaAbrir(k) {
+    FINA.aberto = k; const kit = document.querySelector(".painel-prof .pp-kit"), b = FINA.box; if (!b) return;
+    if (kit) { const on = k === "ferr"; let v = kit.previousElementSibling; v = v && v.classList.contains("pp-kit-vaga") ? v : null;
+      if (on && !v) { v = document.createElement("div"); v.className = "pp-kit-vaga"; v.style.height = kit.offsetHeight + "px"; kit.before(v); } if (!on && v) v.remove();   // a vaga guarda o lugar: nada pula
+      kit.classList.toggle("na-fina", on); if (!on && kit.dataset.fina) { delete kit.dataset.fina; const x = kit.querySelector(".pp-cx-pain:not([hidden]) .pp-cx-x"); if (x) x.click(); } if (on) kit.dataset.fina = 1; }
+    b.querySelectorAll("[data-fn][aria-expanded]").forEach(q => q.setAttribute("aria-expanded", q.dataset.fn === k));
+    const m = b.querySelector(".fn-menu"); if (m) m.hidden = k !== "rot";
+  }
+  function finaPintar() {
+    const b = FINA.box; if (!b || b.hidden) return;
+    const t = turmasDeAula().find(x => x.id === SA.tid), H = SA.d.hoje || {}, ini = H.dia === N.hoje() && H.iniciadaDia === N.hoje(), fim = aulaFim(H);
+    const h = ms => ms ? " às " + saHm(saMs(ms)) : "", sit = !t ? "" : ini ? (H.espera && !H.largadaEm ? "🚦 Sala de espera" : "Iniciada" + h(H.iniciadaEm)) : fim ? "Finalizada" + h(H.finalizadaEm) : "Não iniciada";
+    const aula = finaNaAula(), rot = aula ? FN_ROT.filter(([a]) => document.querySelector(".painel-prof " + a)) : [], ferr = aula && document.querySelector(".painel-prof .pp-kit");
+    const bt = (k, ic, r, c, tit, x) => `<button type="button" class="fn-b ${c || ""}" data-fn="${k}" title="${esc(tit)}" aria-label="${esc(r)}"${x || ""}><span aria-hidden="true">${ic}</span><span class="fn-r">${r}</span></button>`, gav = " aria-expanded=\"false\"";
+    const html = `${t ? `<span class="fn-turma">${esc(nomeTurma(t.id))}</span><span class="fn-sit ${ini ? "on" : ""}">${sit}</span>` : ""}<span class="fn-bts">
+      ${ini ? bt("fim", "🏁", "Finalizar", "fim", "Finaliza a aula agora: fecha as tarefas e mostra o pódio") : bt("ini", "▶️", "Iniciar", "ini", "Iniciar uma aula agora (abre as tarefas da turma)")}
+      ${bt("vivo", "🔴", "Ao vivo", "", "Painel ao vivo da turma")}${bt("placar", "🏆", "Placar", "", "Abre numa aba nova, para deixar no projetor")}
+      ${ferr ? bt("ferr", "🧰", "Ferramentas", "gav", "Abre as ferramentas da aula aqui mesmo", gav) : ""}${rot.length ? bt("rot", "📖", "Roteiro", "gav", "Vai direto para uma parte do roteiro", gav) : ""}</span>
+      ${bt("topo", "▲", "Topo", "topo", "Volta ao alto da página, com as abas e todos os botões")}
+      ${rot.length ? `<span class="fn-menu" hidden>${rot.map(([a, r]) => `<button type="button" data-fn-ir="${a}">${r}</button>`).join("")}</span>` : ""}`;
+    if (html === FINA.html) return; const foco = b.contains(document.activeElement) && document.activeElement.dataset.fn, k = FINA.aberto;
+    FINA.html = html; b.innerHTML = html; if (k) finaAbrir(k); if (foco) { const q = b.querySelector(`[data-fn="${foco}"]`); if (q) q.focus(); }
+  }
+  function finaClique(e) {
+    const q = e.target.closest("button"); if (!q) return; const k = q.dataset.fn, toca = s => { const x = document.querySelector(s); if (x) x.click(); };
+    if (q.dataset.fnIr) { const a = document.querySelector(".painel-prof " + q.dataset.fnIr); finaAbrir(""); if (a) { a.scrollIntoView({ behavior: "smooth", block: "start" }); a.tabIndex = -1; a.focus({ preventScroll: true }); } return; }
+    if (k === "ferr" || k === "rot") return finaAbrir(FINA.aberto === k ? "" : k);
+    finaAbrir("");
+    if (k === "topo") { window.scrollTo({ top: 0, behavior: "smooth" }); const a = document.querySelector(".painel-prof .pp-abas a.atual") || document.querySelector(".painel-prof .pp-abas a"); if (a) a.focus({ preventScroll: true }); return; }
+    e.stopPropagation(); toca({ ini: "#pp-ini", fim: "#pp-fim", vivo: "#pp-vivo", placar: "#pp-placar" }[k]);
   }
   /* ============================================================
      🎛️ MESA DA AULA (24/12/2026, pedido e desenho aprovados pelo professor: "um painel de controle da aula… ligar ou desligar
@@ -917,7 +969,8 @@
       "<b>✏️ Pincel e ⬜ Quadro branco</b>: os botões redondos no canto direito (nesta aba, na 👀 apostila do aluno e no 🎬 modo apresentação). ✏️ = riscar, sublinhar, passar marca-texto, formas, texto, laser e carimbos <b>por cima da página</b> (os riscos acompanham a rolagem; 🖱️ Mouse deixa a página clicável de novo; ⇄ muda a barra de lugar; Ctrl+Z desfaz). ⬜ = quadro branco em tela cheia, com fundos (branco, quadriculado, pautado, lousa verde), páginas, colar imagem (Ctrl+V) e 💾 salvar em imagem. Espelhando a tela, os alunos veem tudo.",
       "<b>🎤 Aula ao vivo</b> (o caminho do começo da aula): ▶️ Iniciar a aula → 🚦 os alunos esperam na <b>sala de espera</b> → <b>🎬 Vídeo</b> ou <b>📖 Leitura guiada</b> em todas as telas ao mesmo tempo (troque quando quiser) → ✕ fechar = todos voltam para a sala de espera → <b>🏁 Dar a largada</b> (cada um vai para a missão, no próprio ritmo; a largada não abre vídeo). Use os botões do quadro 🚦 Sala de espera ou da barra 🧰. <b>Telas</b>: 🖥️ <b>1 tela</b> (o projetor repete o seu monitor; comandos numa barra embaixo e 👥 A turma num botão) ou 🖥️📽️ <b>2 telas</b> (abre a janela do projetor, só com o conteúdo e o vídeo com som: clique uma vez nela; no seu monitor ficam o slide, os comandos e a turma). Na leitura: 🎡 sortear quem lê (com o <b>🎙️ Duelo do Microfone</b> ligado no botão 🎡 Roleta da sala de espera ou no ⚙️ da roleta: 2 ou 3 roletas sorteiam nomes diferentes e eles disputam no pedra, papel e tesoura, no par ou ímpar ou no zerinho ou um; quem vence lê), ✔ Leu, ◀ ▶ slides, ✏️ Riscar, 🔴 Laser, 🧽 Apagar, 🖱️ Mouse (para clicar na palavra pontilhada e abrir para todos). As 🤔 perguntas relâmpago são slides: quando todos responderem, a certa aparece sozinha com quem acertou e quem errou. No vídeo: ▶️/⏸, 🔇/🔊, ⏮ voltar ao início (pausado). Os alunos não precisam clicar em nada. 🖥️ Mostrar minha tela e ⬜ Quadro continuam na barra 🧰. <b>👥 Aluno que chega depois</b>: quem você cadastra (ou que entra) com a Aula ao vivo já aberta aparece sozinho na lista da turma e na roleta, sem F5. <b>↩️ Continuar de onde parou</b>: se a página recarregar (F5) no meio da leitura ou do vídeo, os alunos voltam para a sala de espera; ao abrir de novo a Aula ao vivo (até 20 min, na mesma aba), aparece “↩️ Continuar de onde parou”, com os pontos e as respostas de antes (ou “✕ Não, começar do zero”). Ligar/desligar: ⚙️ do 📊 quadro de status. <b>🏁 Largada no fim</b>: no último slide da leitura e quando o vídeo acaba aparece “🏁 Dar a largada”, que fecha a leitura (ou o vídeo) e dá a largada de uma vez, igual a fazer pela sala de espera (ligar/desligar no mesmo ⚙️).",
       "<b>▶️ Iniciar a aula</b>: as tarefas da turma só abrem quando você inicia a aula. No horário, o painel pergunta sozinho (turma, 📌 missão, 🔒 travar). Fora do horário (reposição), use o botão verde <b>▶️ Iniciar aula</b> na barra de cima (é o único; nesta aba ele já vem com a turma que está aberta). O <b>🏁 Finalizar aula</b> fecha na hora e mostra o pódio; se você não finalizar, <b>as tarefas fecham sozinhas no fim do horário da aula</b> (+ a tolerância, ⭐ 15 min: ⚙️ Configurar › 🎛️ Ajustes da aula). Aula iniciada fora do horário (reposição) dura 1h15 (+ a tolerância) a partir do início. Antes de iniciar, os alunos entram e leem, mas veem “Aguardando o professor”.",
-      "<b>🧭 Como a aba está arrumada</b>: no alto, a turma e a 📌 Missão de hoje; com a aula iniciada, a 🎛️ Mesa da aula e a 🚦 sala de espera; mais abaixo, o 📖 roteiro da aula (falas e respostas). 🎤 Aula ao vivo, 🎬 Vídeo, 📖 Leitura guiada, 🎡 Roleta, 🖥️ Mostrar minha tela, ⬜ Quadro para a turma, 📺 Outros vídeos e 🧩 Apoios ficam em <b>🧰 Ferramentas da aula</b>, antes do roteiro. Para passar qualquer vídeo do YouTube: 🎤 Aula ao vivo › <b>🔗 Outro vídeo (colar link)</b>. Para chegar a qualquer parte com um toque, use o <b>Ir para</b> (abaixo da Missão de hoje) ou os atalhos da barra fixa do roteiro.",
+      "<b>📏 Barra fina</b>: ao rolar a página, em qualquer aba do painel, acompanha só uma linha com a turma, a situação da aula, ▶️ Iniciar ou 🏁 Finalizar, 🔴 Ao vivo e 🏆 Placar. Na aba 🎤 Aula, ela tem também as 🧰 Ferramentas e os atalhos do 📖 Roteiro. <b>▲ Topo</b> volta às abas e aos outros botões.",
+      "<b>🧭 Como a aba está arrumada</b>: no alto, a turma e a 📌 Missão de hoje; com a aula iniciada, a 🎛️ Mesa da aula e a 🚦 sala de espera; mais abaixo, o 📖 roteiro da aula (falas e respostas). 🎤 Aula ao vivo, 🎬 Vídeo, 📖 Leitura guiada, 🎡 Roleta, 🖥️ Mostrar minha tela, ⬜ Quadro para a turma, 📺 Outros vídeos e 🧩 Apoios ficam em <b>🧰 Ferramentas da aula</b>, antes do roteiro. Para passar qualquer vídeo do YouTube: 🎤 Aula ao vivo › <b>🔗 Outro vídeo (colar link)</b>. Para chegar a qualquer parte com um toque, use o <b>Ir para</b> (abaixo da Missão de hoje) ou o <b>📖 Roteiro</b> da barra fina, que aparece quando o senhor rola a página.",
       "<b>🟧 Meus recados</b> (🔒 só você vê; os alunos não veem): o lugar dos recados é o <b>📒 Diário › 🟧 Meus recados</b> (escrever, marcar como lido e ver o histórico). Aqui na aula aparecem só os <b>pendentes</b> da turma, num quadro laranja no alto; toque em “✔ Já li” e ele vai para o histórico. Sem recado pendente, o quadro não aparece. Para falar com os alunos, use 🏫 Turmas › 📣 Avisos para os alunos.",
       "<b>🕘 A turma já vem certa</b>: ao abrir o painel, ele escolhe sozinho a turma que está em aula agora (ou a próxima aula de hoje) e a missão do dia pela mesma regra do 🗺️ Panorama (a próxima missão que a turma ainda não fez). Para ver outra turma, é só trocar na lista; a sua escolha vale até a próxima aula começar.",
       "<b>A missão da aula</b> é a 📌 Missão de hoje (o roteiro abre nela). Para só olhar o roteiro de outra missão, abra “👁️ Só olhar o roteiro de outra missão”. Aparece o roteiro da aula com as falas, as respostas de cada atividade e quantos alunos já entraram e concluíram o Básico.",
@@ -4531,7 +4584,6 @@
     pintarIndice();
     montarCaixa(el, t, cxPain);
     try { mesaMontar(el, t, u); } catch (e) { console.warn("mesa", e); }   // 🎛️ Mesa da aula (24/12/2026)
-    medirTopo();
   }
 
   // 🧰 a barra de ferramentas da aula (23/11/2026)
@@ -4569,9 +4621,6 @@
       telas.innerHTML = `<span>Telas:</span><button type="button" data-tl="2" class="${m === "2" ? "on" : ""}" title="O projetor repete o seu monitor (tela duplicada)">🖥️ 1 tela</button><button type="button" data-tl="3" class="${m === "3" ? "on" : ""}" title="O projetor é uma tela separada só para os alunos (o monitor do Veyon não conta)">🖥️📽️ 2 telas</button>`;
       telas.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { setModoTelas(b.dataset.tl); pintaT(); toast(b.dataset.tl === "3" ? "🖥️📽️ 2 telas: o projetor mostra só o conteúdo (e o vídeo com som); os comandos e a turma ficam aqui no seu monitor." : "🖥️ 1 tela: o projetor repete o seu monitor; os comandos ficam numa barra só sua e 👥 A turma num botão."); }); };
     pintaT();
-    // a barra fica presa no alto; a barra do roteiro ("Ir para") gruda logo abaixo dela
-    const medir = () => document.documentElement.style.setProperty("--pp-cx", bar.offsetHeight + "px");
-    medir(); try { new ResizeObserver(medir).observe(bar); } catch (e) {}
   }
 
   /* -------- Importar alunos (lista colada ou arquivo) -------- */
@@ -4798,6 +4847,7 @@
      Cada mudança que mexe no que ele ou o aluno faz (tempo, pontos, presença, nota, comandos) ganha uma linha aqui, com id único.
      Aparece uma vez (depois das janelas do início), num cartão só; a confirmação fica em prof/avisosLidos. */
   const NOVIDADES = [
+    { id: "nov-20261231-fina", ic: "📏", titulo: "Mais espaço para ler no painel", texto: "Ao rolar a página, agora só uma barra fina acompanha. Ela mostra a turma e a situação da aula, com ▶️ Iniciar ou 🏁 Finalizar, 🔴 Ao vivo e 🏆 Placar. Na aba 🎤 Aula, tem também 🧰 Ferramentas e 📖 Roteiro, que leva direto para as respostas. As abas e os outros botões ficam no alto: toque em ▲ Topo para voltar." },
     { id: "nov-20261231-solto", ic: "🧩", titulo: "Nos blocos, o que está solto não roda mais", texto: "É o que a apostila do 6º ensina. O bloco que não está encaixado no programa fica cinza, não roda e mostra um aviso para o aluno encaixar ou jogar na lixeira. Ele não some do trabalho salvo. Quem montar o programa em duas partes precisa encaixar as duas. As tarefas já concluídas continuam concluídas. 🧰 E, com a tarefa em tela cheia, a caixa de ferramentas não cobre mais os botões." },
     { id: "nov-20261230-ouvir", ic: "♿", titulo: "Botão 🔊 Ouvir a leitura, teclado e cores mais fortes", texto: "🔊 O 💡 Para começar pode ganhar um botão que lê o texto em voz alta e pinta o trecho lido. Ele nasce DESLIGADO. Para ligar: ⚙️ Configurar › 🎛️ Ajustes da aula › ♿ Acessibilidade, e escolha só na 👣 Trilha ou para todos. Na sala, só serve com fone. ⌨️ Quem usa o teclado agora vê um contorno amarelo no menu da missão. 🎨 Algumas cores ficaram mais fortes, para ler melhor nos monitores da sala." },
     { id: "nov-20261230-servidor", ic: "🎮", titulo: "Painel do Servidor da turma mais curto", texto: "Na aba 🎤 Aula, a gaveta 🎮 Servidor da turma mostra só as escolhas do dia a dia. Os jogos que aparecem ficam em 🎮 Salas abertas, e o ajuste fino de cada jogo fica em ⚙️ Avançado. Nenhum ajuste sumiu, e o que o senhor já tinha escolhido continua valendo. Para o aluno, nada muda." },

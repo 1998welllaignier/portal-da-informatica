@@ -602,8 +602,8 @@ body.modo-trilha { font-size: 21px; line-height: 1.65; }
 .quem-lista li { margin: 6px 0; }
 
 .painel-prof { max-width: 1400px; }
-/* 🧭 topo compacto do painel (22/11/2026): uma barra só, fina e fixa logo abaixo da barra escura do portal */
-.pp-topo { position: sticky; top: var(--pp-top, 0px); z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap;
+/* 🧭 topo compacto do painel (22/11/2026). 📏 31/12/2026: fica no alto da página; quem acompanha a rolagem é só a .pp-fina (css/visual.css) */
+.pp-topo { position: relative; z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap;
   margin: -18px -18px 12px; padding: 6px 18px; background: var(--fundo, #f6f7fb); border-bottom: 2px solid var(--linha); box-shadow: 0 6px 10px -10px rgba(15,23,42,.45); }
 .pp-user { display: flex; gap: 6px; align-items: center; color: var(--suave); font-size: .9rem; flex-wrap: wrap; }
 .pp-user .btn { padding: 5px 10px; min-height: 34px; }
@@ -669,7 +669,7 @@ body.modo-trilha { font-size: 21px; line-height: 1.65; }
 .aula-v b { font-size: 1.4rem; }
 .aula-v.ok { background: #e5f4e4; color: #1f6b2a; }
 .aula-v-t { font-size: .8rem; color: var(--suave); }
-.aula-ir { position: sticky; top: calc(var(--pp-top, 0px) + var(--pp-alt, 0px)); z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 0; background: var(--fundo, #f6f7fb); }
+.aula-ir { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 0; background: var(--fundo, #f6f7fb); }
 .aula-ir a { text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--cor); color: var(--tinta); font-size: 1rem; }
 .aula-ir a:hover, .aula-ir a:focus { background: var(--cor); color: #fff; }
 .aula-tempo { display: flex; gap: 4px; margin: 10px 0 18px; border-radius: var(--r); overflow: hidden; }
@@ -2641,7 +2641,7 @@ body.lg-travado{overflow:hidden}
 .banner-dominio{background:#fffbeb!important;border-color:#f59e0b!important;color:#1c1f22!important}.banner-dominio *{color:#1c1f22!important}.banner-dominio a{color:#1d4ed8!important}.banner-dominio small{color:#92400e!important}.banner-dominio .bd-lista{margin:6px 0 0;padding-left:20px;text-align:left}.banner-dominio .bd-lista a{font-weight:700}
 
 /* 🧭 aba Aula reorganizada, 🔎 procurar aluno, 📇 ficha e 📅 minha semana (22/11/2026) */
-.painel-prof .pp-alvo, .painel-prof [id^="aula-"], .painel-prof [id^="pp-"] { scroll-margin-top: calc(var(--pp-top, 0px) + var(--pp-alt, 0px) + 64px); }
+.painel-prof .pp-alvo, .painel-prof [id^="aula-"], .painel-prof [id^="pp-"] { scroll-margin-top: 0; }   /* o espaço da barra fina vem do scroll-padding-top da página */
 .pp-indice { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; font-size: .9rem; }
 .pp-indice > span { font-weight: 800; color: var(--suave); }
 .pp-indice a { padding: 4px 10px; border-radius: 999px; background: #fff; border: 1.5px solid var(--linha); text-decoration: none; color: var(--tinta); font-weight: 700; }
@@ -2720,8 +2720,8 @@ body.lg-travado{overflow:hidden}
 .pp-telas-bts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pp-telas small{color:var(--suave)}
 
-/* 🧰 Ferramentas da aula numa barra só, presa no alto (23/11/2026) */
-.pp-kit{width:100%;box-sizing:border-box;align-self:stretch;position:sticky;top:calc(var(--pp-top,0px) + var(--pp-alt,0px));z-index:20;margin:0 0 12px}
+/* 🧰 Ferramentas da aula numa barra só (23/11/2026); abrem também pelo 🧰 da barra fina */
+.pp-kit{width:100%;box-sizing:border-box;align-self:stretch;position:relative;z-index:20;margin:0 0 12px}
 .pp-cx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#1e293b;color:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(15,23,42,.18)}
 .pp-cx-tit{font-size:.95rem;margin-right:4px;white-space:nowrap}
 .pp-cx-bts{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
@@ -2734,9 +2734,7 @@ body.lg-travado{overflow:hidden}
 .pp-cx-pain{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:72vh;overflow:auto;background:var(--fundo,#f6f7fb);border:3px solid #1e293b;border-radius:14px;padding:10px;box-shadow:0 18px 40px rgba(15,23,42,.3)}
 .pp-cx-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;position:sticky;top:-10px;background:var(--fundo,#f6f7fb);padding:4px 0;z-index:1}
 .pp-cx-pain [data-cx] > .painel{margin-top:0}
-.painel-prof .aula-ir{top:calc(var(--pp-top,0px) + var(--pp-alt,0px) + var(--pp-cx,0px) + 6px)}
-.painel-prof .pp-alvo,.painel-prof [id^="aula-"]{scroll-margin-top:calc(var(--pp-top,0px) + var(--pp-alt,0px) + var(--pp-cx,0px) + 70px)}
-@media (max-width:700px){.pp-kit{position:static}.pp-cx-pain{position:static;margin-top:6px;max-height:none}}
+@media (max-width:700px){.pp-kit:not(.na-fina){position:static}.pp-cx-pain{position:static;margin-top:6px;max-height:none}}
 /* 📱 P40 (08/12/2026): no celular, o título fica numa linha e os botões na de baixo (dividindo a linha, eles passavam da tela) */
 @media (max-width:700px){.pp-cx-bts{flex:1 1 100%}.pp-cx-b{white-space:normal;max-width:100%}}
 
