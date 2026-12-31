@@ -30,7 +30,7 @@
 
   function registrar(def) { def.estreia = def.estreia || ESTREIA[def.id] || "2027-12-31"; lista.push(def); }
   /* ⌨️ 26/12/2026 (varredura): jogo que só obedece ao teclado não funciona no celular. Lá ele ganha o selo "só no computador" e vai para o fim da lista. */
-  const SO_TECLADO = ["labirinto-antivirus", "cobrinha", "bloco-a-bloco", "2048-bytes", "atravessa-rede", "tecla", "chuva-letras", "atalho-relampago"];
+  const SO_TECLADO = ["labirinto-antivirus", "cobrinha", "bloco-a-bloco", "2048-bytes", "atravessa-rede", "tecla", "chuva-letras", "atalho-relampago", "digitacao"];
   const noDedo = () => { try { return matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches; } catch (e) { return false; } };
   const naoServe = j => noDedo() && SO_TECLADO.includes(j.id);
   const hojeS = () => (P.nuvem && P.nuvem.hoje) ? P.nuvem.hoje() : new Date().toLocaleDateString("sv-SE");
@@ -182,18 +182,23 @@
         avatar: opc.avatar, area, esc, R, D,
         // 💾 progresso salvo do jogo (fases liberadas etc.; 25/11/2026): fica nos recordes do aluno com a chave "<jogo>_<nome>"
         ler: k => recordes[j.id + "_" + k] || 0,
-        salvar: (k, v) => { recordes[j.id + "_" + k] = v; opc.salvarRecorde && opc.salvarRecorde(j.id + "_" + k, v); }
+        salvar: (k, v) => { recordes[j.id + "_" + k] = v; opc.salvarRecorde && opc.salvarRecorde(j.id + "_" + k, v); },
+        // ⌨️ 31/12/2026: jogo com tela de fim própria (treino de digitação): guarda o recorde sem abrir o "Fim de jogo", vai para outro jogo ou sai
+        recorde: pts => guardarRecorde(j, Math.max(0, Math.round(pts || 0))), pontua: !opc.todos, ir: id => { const x = liberados().find(q => q.id === id); x ? comoJogar(x) : menu(); }, sair: () => menu()
       };
       parar = j.tipo === "dom" ? (j.criar(api) || (() => {})) : rodarCanvas(area, j, api);
     }
+    /* guarda o recorde pessoal e diz se bateu também o da turma e o da série */
+    function guardarRecorde(j, pts) {
+      const novo = pts > (recordes[j.id] || 0); if (novo) { recordes[j.id] = pts; opc.salvarRecorde && opc.salvarRecorde(j.id, pts); }
+      const t = recT[j.id], sr = recS[j.id], serie = pts > 0 && !!sr && pts > sr.pts && !meu(sr), turma = pts > 0 && (!t || (pts > t.pts && !meu(t)));
+      if (turma || (t && meu(t) && pts > t.pts)) recT[j.id] = { pts, nome: opc.nome || "Você", id: (opc.eu || [])[0] };
+      const pl = novo && box.querySelector(".jg-topo .jg-rec"); if (pl) pl.innerHTML = `⭐ Seu recorde: <b>${pts}</b>`;   // o alto do jogo acompanha
+      return { novo, serie, turma };
+    }
     function fim(j, pts) {
       if (!box.isConnected) return;
-      const novo = pts > (recordes[j.id] || 0);
-      if (novo) { recordes[j.id] = pts; opc.salvarRecorde && opc.salvarRecorde(j.id, pts); }
-      const t = recT[j.id], sr = recS[j.id];
-      const bateuS = pts > 0 && sr && pts > sr.pts && !meu(sr), bateuT = pts > 0 && (!t || (pts > t.pts && !meu(t)));
-      const nomeEu = (opc.nome || "Você");
-      if (bateuT || (t && meu(t) && pts > t.pts)) recT[j.id] = { pts, nome: nomeEu, id: (opc.eu || [])[0] };
+      const t = recT[j.id], { novo, serie: bateuS, turma: bateuT } = guardarRecorde(j, pts);
       const ov = document.createElement("div"); ov.className = "jg-fim";
       ov.innerHTML = `<div class="jg-fim-cx"><p class="jg-fim-t">🏁 Fim de jogo!</p><p class="jg-fim-p">${pts} <small>pontos no jogo</small></p>
         ${bateuS ? `<p class="jg-fim-rec jg-fim-serie">🌟 Você bateu o RECORDE DA SÉRIE!</p>` : bateuT ? `<p class="jg-fim-rec jg-fim-turma">🏆 Novo RECORDE DA TURMA!</p>` : ""}

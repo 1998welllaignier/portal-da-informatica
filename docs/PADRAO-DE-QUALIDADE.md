@@ -1229,3 +1229,11 @@ O botão 🎮 Sala de jogos (o mesmo do 5º ano) aparece na lista de missões de
 - **Tamanho que manda:** 1279 × 585, a área útil do notebook do professor (tela ampliada em 150%). Toda tela do painel é conferida também nesse tamanho.
 - Ela mostra turma, situação, ▶️ Iniciar ou 🏁 Finalizar, 🔴 Ao vivo, 🏆 Placar e ▲ Topo; na aba 🎤 Aula, também 🧰 Ferramentas e 📖 Roteiro (gavetas, uma de cada vez). Os botões tocam nos do alto: não há regra repetida.
 - É fixa e aparece quando as abas saem da tela, por isso o conteúdo não pula. O espaço dela vem de `scroll-padding-top` (`css/visual.css`). Código: `js/painel.js` › `finaMontar`. Teste: `roteiro-barra-fina.js`.
+
+## ⌨️ Treino de digitação (31/12/2026, desenho aprovado pelo professor)
+
+- Jogo da sala (`js/digitacao.js`), só no computador. 5 níveis por fileira; prontos: 1 (meio), 2 (cima) e 3 (baixo). Faltam 4 (acentos e maiúsculas) e 5 (frases da missão de hoje), que aparecem como “Em breve”.
+- Cada linha usa **só letras já treinadas** naquele nível, sem frase que ensine conteúdo de atividade. Teste: `roteiro-digitacao.js`.
+- 1 minuto, contado do primeiro toque. 90% de acertos abre o próximo nível e vale recorde; menos que isso, não. Treino com menos de 25 toques certos não conta.
+- O aluno corre contra o **próprio** recorde (👻). Pontos: só linha sem nenhum erro, com o mesmo valor dos outros jogos (`jogoPt`); fora da aula, a tela não fala em pontos.
+- Jogo com tela de fim própria usa `api.recorde`, `api.ir`, `api.sair` e `api.pontua` (`js/jogos-base.js`).
