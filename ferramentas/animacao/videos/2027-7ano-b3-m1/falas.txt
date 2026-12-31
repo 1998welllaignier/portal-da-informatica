@@ -1,0 +1,31 @@
+Protocolos: as regras da conversa!
+
+O telefone da Duda tocou. Alô? Uma voz fininha respondeu: tchau! E desligou. Tocou de novo. Tchau! O Caio seguiu o fio com os olhos. Ele saía pela janela, subia, e sumia entre as estrelas. Duda, é engano… de outro planeta!
+
+Era do planeta Blim. A vovó Blim vai fazer trezentos anos, e os netos querem uma festa surpresa, com a dança do planeta vizinho, o Tum. No telefone, cinco teclas apagadas. É só pedir o passo a passo. Fácil, não é?
+
+Que desastre! No Blim, a conversa começa pelo tchau. No Tum, todos falam ao mesmo tempo. O Caio quis ajudar: falem mais alto! Agora era o mesmo desastre, só que gritando.
+
+A Duda teve um estalo: no nosso telefonema, todo mundo segue regras, mesmo sem perceber. Quem atende diz alô. Quem ligou se apresenta. Os dois conversam, um de cada vez. No fim, eles se despedem e desligam.
+
+Ela mandou as quatro regras para os dois planetas. Alô? Aqui é o Blim! Um falou, o outro esperou. Funcionou! Isso é um protocolo: um conjunto de regras combinadas para dois aparelhos conversarem. Sem regra combinada, só tem barulho.
+
+E ninguém precisou ficar igual a ninguém. O telefone do Blim é redondo. O do Tum, quadrado. Na Terra, um celular de uma marca conversa com um computador de outra. Basta seguir o mesmo protocolo.
+
+E por que a ligação caiu na casa da Duda? Faltava o endereço! Primeira tecla: IP, Internet Protocol, protocolo da internet. Ele dá um endereço a cada aparelho, para os dados chegarem ao lugar certo.
+
+Mas dança ninguém aprende de ouvido. Ela está no site do Tum! Quem busca é o navegador, programa que abre os sites. Quem guarda o site é o servidor, o computador que responde aos pedidos.
+
+Segunda tecla: HTTP, que serve para pedir e receber as páginas da internet. É a sigla de HyperText Transfer Protocol, protocolo de transferência de hipertexto. Hipertexto é texto com links, e link é o texto ou botão que abre outra página.
+
+O Blim clicou num link. O navegador pediu a página. O servidor respondeu, mandando a página. E o navegador mostrou a dança na tela! O Caio pediu outra: a dança da minhoca de patins. O servidor procurou, procurou, e respondeu: erro quatrocentos e quatro! Página não encontrada.
+
+A vovó Blim tem quatro orelhas e adora uma novidade. E a surpresa? Terceira tecla: HTTPS, o HTTP com os dados cifrados, ou seja, embaralhados. O S vem de secure, seguro em inglês. A vovó espiou no caminho e só viu uma sopa de letras.
+
+Quarta tecla: Wi-Fi, que liga os aparelhos à rede sem fio. Ninguém tropeça em cabo na pista! Quinta: Bluetooth, que liga aparelhos pertinho, como o fone sem fio. De um planeta ao outro, nem pensar. Para ensaiar escondido, perfeito!
+
+Cinco teclas acesas. Surpresa! Os dois planetas dançaram juntos. Aí, o telefone da Duda tocou. Alô? Aqui é a vovó Blim! Adorei a festa! Tchau! Ela falou tudo na ordem certinha. Missão cumprida!
+
+Onde eu uso isso? Quando você abre um site, o navegador e o servidor seguem o HTTP. O fone sem fio conversa com o celular pelo Bluetooth. E o Wi-Fi da escola também tem o seu protocolo.
+
+Agora é com vocês: abram a Missão 1 no portal e ponham os aparelhos para conversar!
