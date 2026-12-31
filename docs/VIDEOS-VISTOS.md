@@ -93,3 +93,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 62 | 9º 2º bim M6 · Projeto: programa por eventos | 4:28 |
 | 63 | 9º 2º bim M7 · Ransomware e backup | 4:23 |
 | 64 | 9º 2º bim M8 · Esteganografia | 4:19 |
+| 65 | 6º 3º bim M2 · Repita e se | 4:32 |
