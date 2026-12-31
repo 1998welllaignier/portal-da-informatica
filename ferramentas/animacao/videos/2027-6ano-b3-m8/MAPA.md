@@ -66,3 +66,5 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 8 i
 1. O Desafio pede para trocar o herói mudando um bloco só. A ideia da cena 13 é a mesma, porque está no Resumo, no Básico 3 e na Pergunta rápida 3; o vídeo usa outra história e outros nomes, e não diz “o primeiro bloco”.
 2. A apostila mostra a história começando com “Era uma vez”; o vídeo não usa a frase, para não entregar a Mão na massa.
 3. A traça de livro existe mesmo e come papel; o nome, a tristeza e a coragem dela são inventados.
+
+**Voz (31/12/2026):** no original (`voz-2027-6ano-b3-m8-v1.mp3`, no Drive), o Chilito diz “O Brununo já ia”, na cena 10. A sílaba repetida foi tirada (0,27 s, em 158,12 s) e a voz limpa é a que vale: 250,7 s. Se a voz for baixada de novo do Drive, refazer esse corte.
