@@ -67,3 +67,24 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 6 i
 2. A regra do vermelho (“perde um ponto”) é dita porque está na tabela da apostila e na Pergunta rápida 4; a montagem dela não é mostrada.
 3. O bloco ⚡ quando fica **separado** dos outros na área branca e roda mesmo assim, porque começa um pedaço próprio do programa. Como a Missão 1 diz que “bloco solto não roda”, algum aluno pode perguntar. O vídeo não entra nisso.
 4. O tatu, a dança e a porta são inventados; o Pega-Moeda e as três regras são os da apostila.
+
+## O que mudou na montagem (31/12/2026)
+- **Uma ilha-pista só, em perspectiva de verdade** (X, altura e profundidade): os botões, os portões, o placar e a porta têm lugar fixo, e a câmera anda entre eles. Na reta da frente: verde, vermelho, amarelo e, na 13, o roxo. A pista é um circuito fechado, com muro em toda a volta.
+- **Painel ETAPAS DO PROJETO** no alto (igual ao dos outros vídeos do bimestre), da cena 6 em diante: os portões da pista ficam longe em alguns planos, e no painel o nome é sempre legível. Antes da 6, os portões têm só “?”; o rótulo não aparece antes, porque a palavra “projeto” ainda não foi dita.
+- **Lâmpadas:** acendem no portão e no painel ao mesmo tempo, no fim de cada etapa: 139,3 s, 155,4 s, 192,7 s e 221,4 s (porta aberta). O portão aceso é visto no plano do portão seguinte.
+- **Etiquetas do canto neutras:** APERTOU, E AGORA? (3), CALMA! (6), PORTÃO 1 a 4.
+- **Cena 1:** a folha fica num mural; a pista é desenhada na tela do computador. A ligação com a cena 2 é um redemoinho colorido e a íris, sem a peça de corte de forma. Os dois saem do redemoinho já no chão (ninguém cai de alto).
+- **Cena 2:** a Tela do programa mostra “(vazia)”; a moeda e a bomba ficam no ar e não saem do lugar.
+- **Cena 4:** o ▶ Rodar é clicado em 63,0 s. O tatu passa da direita para a esquerda e depois volta, sem tocar no vermelho. O bloco e a gaveta foram conferidos no Blockly do portal.
+- **Cena 5:** a volta tracejada percorre a pista inteira e chega ao mesmo ponto: prova que não há saída. O tatu passa no amarelo antes de dançar.
+- **Cena 6:** o PROJETO é um bloco que nasce da pista e se abre em 1, 2, 3 e 4. No voo, os portões ficam em fila. Depois, “problema grande” se divide em quatro partes, que voam até os portões.
+- **Cena 7:** os botões do Bruno voltam para uma caixa antes de o papel abrir.
+- **Cenas 9 a 13:** as regras são silhuetas (começo, verde, vermelho, amarelo), sempre quatro, porque a do amarelo já existia. Legíveis: só a do amarelo (4), a do roxo (13) e o bloco “alterar pontos por” (11 e 12).
+- **Cena 10:** a fumaça colorida passa na frente da Tela e do placar; quando sai, os dois mostram 1 juntos, na fala “a tela mostrou”. O placar acende em 0 no clique em Rodar (é a primeira regra).
+- **Cenas 10 e 12:** ficha “ordem dos botões”, como o portal mostra.
+- **Cena 13:** o botão roxo e a porta fechada aparecem depois do Rodar; o amarelo está na frente dela desde o começo do vídeo. A dupla sai uma de cada vez, dançando, depois de “Dancinha!” na Tela.
+- **Plano fechado dos portões (6, segunda parte, a 9):** placar, moeda e bomba ficam fora do quadro.
+- **Efeitos:** pullback 2/2 (5 e 13) · match cut 1/2 (13, porta → tela do computador) · letra-janela 1 · glitch 0 · holofote 1 (11) · riscos de velocidade no tatu. Nenhuma peça 3D nem emoji do sistema.
+- **Personagem em cena:** Lara e Bruno em 15 de 16 (fora: 3, que fica com o tatu e o programa).
+- **Programas rodados de novo no motor do portal:** resultados iguais aos da tabela lá em cima.
+- **Legenda (trocas):** 4: “Dancinha!” · 13: “Porta aberta!” (o ponto não se repete depois das aspas).
