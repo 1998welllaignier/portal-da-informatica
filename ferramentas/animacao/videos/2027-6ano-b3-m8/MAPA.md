@@ -68,3 +68,24 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 8 i
 3. A traça de livro existe mesmo e come papel; o nome, a tristeza e a coragem dela são inventados.
 
 **Voz (31/12/2026):** no original (`voz-2027-6ano-b3-m8-v1.mp3`, no Drive), o Chilito diz “O Brununo já ia”, na cena 10. A sílaba repetida foi tirada (0,27 s, em 158,12 s) e a voz limpa é a que vale: 250,7 s. Se a voz for baixada de novo do Drive, refazer esse corte.
+
+## O que mudou na montagem (31/12/2026)
+- **Um palco só:** o livro gigante se desdobra na cena 2 e fica igual até a 13. Da esquerda para a direita: editor, Tela do programa, caixinha heroi, Lara, Bruno e ilha. A câmera mostra o editor para montar e a ilha para rodar. A setinha clica em ▶ Rodar antes de qualquer linha nova.
+- **Fitas do ROTEIRO** no alto, sempre no mesmo lugar. Nas cenas 2 e 3 ficam sem nome nenhum: a palavra ROTEIRO só aparece quando a voz diz, na 4 (o mapa punha o rótulo desde a 2).
+- **Etiquetas do canto neutras:** NA BIBLIOTECA, O LIVRO MÁGICO, PRIMEIRA TENTATIVA, ANTES DE COMEÇAR, MÃOS À OBRA, A PRIMEIRA CENA, A ESCADA, A ÚLTIMA CENA, E AGORA?, UMA IDEIA, MONTANDO DE NOVO, NO CANTINHO, MAIS UMA HISTÓRIA, ONDE EU USO ISSO?
+- **Blocos conferidos no Blockly do portal** (desenho zelos): “criar texto com” tem os dois pedaços em duas linhas, com a engrenagem azul, como no editor. As linhas da Tela também foram conferidas rodando os programas no motor.
+- **Cena 1:** o livro começa fechado e deitado; o castelo em pé é só o exemplo, no balão de pensamento. A capa ganha o pedido palavra por palavra.
+- **Cena 3:** a Lara não aparece no close do Bruno. As perguntas saem do livro em molas de papel. O nariz fica vermelhinho, sem machucar.
+- **Cena 5:** sem match cut: o contorno no papel se levanta como dobradura quando a voz diz Fubá.
+- **Cena 6:** o bloco da cena 3 cai do editor antes do programa novo. A linha acende com a ilha subindo; depois a câmera desce até a página. A lua sobe acesa e apaga em “apagada”.
+- **Cena 7:** cinco contornos tracejados e numerados mostram a escada planejada. O repita sai da gaveta com 3, como no editor, e vira 5 em “cinco”. O programa roda desde o começo: a lua acende e apaga de novo antes dos degraus.
+- **Cena 8:** o Fubá já espera no quinto degrau e só encosta na lua quando a última linha aparece. ANIMAÇÃO mostra uma imagem que muda e um texto que muda.
+- **Cena 9:** há um clique em Rodar em “dizia”, e as frases com o buraco saem na voz. O Fubá fica meio dobrado e só some em “Sumiu!”.
+- **Cena 10:** cem cartões contados (20 × 5).
+- **Cena 12:** o balão mostra livros de barco, gato, baleia, robô e castelo; o último é cinza, com uma vírgula tracejada. A dupla chega brava e fica triste com ela.
+- **Cena 13:** o valor muda no bloco; a caixinha só troca de Fubá para Vírgula depois do Rodar. O Fubá pula para a cadeirinha, e a lua acende em “acendeu”. Sem match cut e sem segundo pullback: a câmera fecha na Vírgula com a lua.
+- **Cena 14:** desenho do pintinho, tirinha da flor e jogo com a mesma etiqueta de estrela em três falas (sem nome escrito).
+- **Final:** o livro se fecha e a capa diz “ME CONTE OUTRA”; a Vírgula se enrola e vira o ponto final.
+- **Efeitos:** letra-janela 1 · holofote 1 (9) · rastro na corrida (9) e no salto (13) · pullback e match cut 0 pela função (na 8 a câmera se afasta). Nenhuma peça 3D, nenhum emoji do sistema.
+- **Transições:** 1, 2, 4, 5, 6, 9, 10, 11, 14 e 15; por dentro, nas cenas 3, 8 e 13. As outras continuam no mesmo lugar.
+- **Personagem em cena:** 16 de 16.
