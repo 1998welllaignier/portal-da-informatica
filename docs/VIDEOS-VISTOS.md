@@ -29,6 +29,13 @@
 | 38 | 7º 2º bim M2 · O caminho mais curto: a expedição dos rios | 26/12: "foi esse que eu assisti e aprovei. Da expedição na Amazônia." |
 | 39 | 8º 2º bim M1 · Como a internet funciona: o caminho dos pacotes | viu em 26/12 à noite: "Assisti o formigueiro" e "Formigueiro aprovado 👏👏" |
 | 65 | 6º 3º bim M2 · Repita e se: o lava-rápido do elefante | 31/12: "Eu assisti o lava rápido e aprovei." |
+| 66 | 6º 3º bim M3 · Variáveis | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 67 | 6º 3º bim M4 · Um bloco para muitos casos | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 68 | 6º 3º bim M5 · Listas e tipos de dados | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 69 | 6º 3º bim M1 · Meu primeiro programa | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 70 | 6º 3º bim M7 · Desafios de lógica | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 71 | 6º 3º bim M6 · Projeto: meu joguinho | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 72 | 6º 3º bim M8 · Minha história animada | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
@@ -94,11 +101,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 62 | 9º 2º bim M6 · Projeto: programa por eventos | 4:28 |
 | 63 | 9º 2º bim M7 · Ransomware e backup | 4:23 |
 | 64 | 9º 2º bim M8 · Esteganografia | 4:19 |
-| 66 | 6º 3º bim M3 · Variáveis | 4:30 |
-| 67 | 6º 3º bim M4 · Um bloco para muitos casos | 4:18 |
-| 68 | 6º 3º bim M5 · Listas e tipos de dados | 4:23 |
-| 69 | 6º 3º bim M1 · Meu primeiro programa | 4:32 |
-| 70 | 6º 3º bim M7 · Desafios de lógica | 4:34 |
-| 71 | 6º 3º bim M6 · Projeto: meu joguinho | 4:27 |
-| 72 | 6º 3º bim M8 · Minha história animada | 4:25 |
 | 73 | 7º 3º bim M1 · Protocolos | 4:38 |
