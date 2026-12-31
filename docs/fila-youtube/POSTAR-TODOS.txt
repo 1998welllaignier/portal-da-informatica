@@ -1261,3 +1261,23 @@ Depois do vídeo, abra a Missão 4 no Portal da Informática!
 
 Prof. Welington Laignier · Portal da Informática
 PLAYLIST: 6º ano · 3º bimestre 2027
+
+👀 professor AINDA NÃO ASSISTIU · 68 · 68-6o-ano-3o-bim-M5-Listas-e-tipos-de-dados.mp4
+TÍTULO: 6º ano · 3º bim. 2027 · Missão 5: Listas e tipos de dados: o varal do polvo goleiro | Prof. Welington Laignier
+DESCRIÇÃO:
+Final do futebol de praia! O goleiro do time da Lara e do Bruno é um polvo: oito braços, oito luvas, e cada luva só serve num braço. Faltam dez minutos para o jogo, as luvas estão no varal, e o Bruno calça tudo de qualquer jeito. O polvo vira um nó! E um dos pregadores do varal acabou de piscar…
+
+Neste vídeo:
+• tipo de dado: número, texto e lógico
+• verdadeiro ou falso: as perguntas de sim ou não do programa
+• lista: uma variável que guarda vários valores, em ordem
+• item e posição
+• obter o item pelo número
+• o tamanho da lista
+• para cada: um de cada vez
+• onde eu uso isso: compras, chamada, playlist e cadastro
+
+Depois do vídeo, abra a Missão 5 no Portal da Informática!
+
+Prof. Welington Laignier · Portal da Informática
+PLAYLIST: 6º ano · 3º bimestre 2027

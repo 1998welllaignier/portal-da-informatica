@@ -96,3 +96,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 65 | 6º 3º bim M2 · Repita e se | 4:32 |
 | 66 | 6º 3º bim M3 · Variáveis | 4:30 |
 | 67 | 6º 3º bim M4 · Um bloco para muitos casos | 4:18 |
+| 68 | 6º 3º bim M5 · Listas e tipos de dados | 4:23 |
