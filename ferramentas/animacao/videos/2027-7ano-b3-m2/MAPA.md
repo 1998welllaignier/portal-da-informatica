@@ -71,3 +71,18 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-3bim.md`, Missão 2 i
 - **Efeitos:** pullback 2/2 (2 e 13) · match cut 0 · letra-janela 1 · glitch 1 (10, fraco, sem clarão) · holofote 1 (4). **3D:** nenhum.
 - **Som:** gritos (cuco) só nas pausas; nenhum efeito passa da voz enquanto ela fala.
 - **Quadros iguais:** 44 tempos em ordem inversa e 11 em página nova saíram idênticos.
+
+### Júri e consertos (31/12/2026, nota 8,4)
+- **Tempo das palavras:** cena 8, "clicou" 144,45 · "Tinha" 145,42 · "HTTPS" 145,88; cena 13, "lição" 232,05 · "leia" 232,84 (e as vizinhas). O texto não mudou.
+- **Chefe na barra (8, 9 e 10):** maior (no monitor, 1,5; na barra gigante, 1,6), com asa aberta de verdade: três camadas e penas soltas na ponta. A última letra fica coberta até "Bote!"; o T continua à vista. A câmera deixa o topete abaixo da plaquinha em todas as tomadas.
+- **Cena 8:** "Então é seguro!" só abre com a câmera já no Caio, no alto da parede, longe do chefe e do endereço.
+- **Topete:** câmera mais alta em 30 a 32 s e no LEIA O NOME!; o título RUA DOS PAPAGAIOS sai em 29,6 s.
+- **Cadeado e ajustes:** mais espaço entre o ícone e o "h" em todas as barras; círculo laranja solto do texto.
+- **Caio:** sai inteiro do quadro nas aproximações (4, 8 e 13) e cabe inteiro nas cenas 9 e 11.
+- **Cena 9:** etiquetas mais afastadas, pulo menor, cartão "página lá dentro" longe do cotovelo.
+- **Placa da rua:** letra menor; no cartão final, sem placa.
+- **".exemplo"** em azul mais claro nas cenas 10 e 13: o nome do site vai até a barra, e só a letra trocada tem destaque.
+- **Cena 11:** o segundo cartão agora diz "NÃO prova que o site é honesto", com sinal de atenção no lugar do ✗.
+- **Fio e caixa de cartas:** o fio fica preso na janela do Caio, e a caixa do terreno tem poste próprio, sem sumir quando a fachada vira.
+- **Cena 12:** o tracejado vermelho sai do "clique aqui"; teclado com teclas.
+- **Também:** cartão da cena 2 já começa na rua; rabicho da fala da Duda sem cruzar o rosto; telhado da cena 7 sem papagaio cortado; "https://portal.exemplo" e "clubedobote.exemplo" na 14; HTTP, HTTPS maior e mais baixo ao nascer.
