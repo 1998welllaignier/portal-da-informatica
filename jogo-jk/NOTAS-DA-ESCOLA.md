@@ -34,6 +34,6 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Sempre na parede que tem janela, virado para fora; nunca na parede do corredor.
 - Salas de aula: 2 aparelhos de 24.000 BTUs na mesma parede, distribuídos como na Sala de Informática.
 - Secretaria (parte principal) e Sala dos professores: 1 de 24.000 BTUs.
-- Sala 12: duas janelas altas, mais largas que altas, sem cortina, viradas para o corredor do lado da quadra (mesma parede das portas da sala dos professores e da secretaria). Falta confirmar onde ficam os ares; por enquanto estão na parede da sala dos professores.
+- Sala 12: duas janelas altas, mais largas que altas, sem cortina, viradas para o corredor do lado da quadra (mesma parede das portas da sala dos professores e da secretaria). É a única sala com janela para o corredor. Os ares seguem a regra (fora da parede do corredor): estão na parede da sala dos professores, lugar a confirmar.
 - Diretoria e Coordenação: 1 de 12.000 BTUs (desenhar menor).
 - Laboratório de ciências: 1 aparelho, 2 janelas na parede, bancadas de mármore com torneiras. Foto só no começo das aulas.
