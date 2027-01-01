@@ -5,7 +5,13 @@ V=os.path.dirname(os.path.abspath(__file__))+'/../videos/'+sys.argv[1]; I=V+'/vo
 h=open(V+'/index.html').read(); R=[{k:float(v) for k,v in re.findall(r'\b(a|b|fica): *([0-9.]+)',x)} for x in re.findall(r'\{([^{}]*\ba: *[0-9.]+[^{}]*)\}',h[h.index('recortes'):])]
 if not os.path.exists(I): shutil.copy(O,I)
 t='/tmp/recorta.wav'; subprocess.run(['ffmpeg','-loglevel','error','-y','-i',I,'-ac','1','-ar','44100',t],check=True); w=wave.open(t); sr=44100; x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)
-P=[];ini=0;tot=0;n=int(.012*sr)
+n=int(.012*sr)
+# remendos: [{ de, ate, em, fim }]: palavra que saiu torta; copia [de, ate] (a mesma palavra, boa, noutro ponto da voz inteira) no lugar de [em, fim], encostada no fim; a duração não muda
+inteira=x.copy()
+for q in re.findall(r'\{([^{}]*\bem: *[0-9.]+[^{}]*)\}',h[h.index('remendos'):] if 'remendos' in h else ''):
+    e={k:int(float(v)*sr) for k,v in re.findall(r'\b(de|ate|em|fim): *([0-9.]+)',q)}; y=inteira[e['de']:e['ate']].copy(); y[:n]*=np.linspace(0,1,n); y[-n:]*=np.linspace(1,0,n)
+    assert len(y)<=e['fim']-e['em'],'o remendo não cabe'; x=x.copy(); x[e['em']-n:e['em']]*=np.linspace(1,0,n); x[e['em']:e['fim']]=0; x[e['fim']-len(y):e['fim']]=y
+P=[];ini=0;tot=0
 for r in R: P+=[x[ini:int(r['a']*sr)],np.zeros(int(r.get('fica',0)*sr))]; ini=int(r['b']*sr); tot+=r['b']-r['a']-r.get('fica',0)
 P.append(x[ini:]); S=[]
 for i,p in enumerate(P):
