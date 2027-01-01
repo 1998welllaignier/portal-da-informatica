@@ -36,7 +36,8 @@ rm -rf "$MG/demos/animacao"; mkdir -p "$MG/demos/animacao/videos"
 FIM=$(node -e "const s=require('fs').readFileSync('$PASTA/palavras.js','utf8');console.log(s.match(/FIM=([0-9.]+)/)[1])")
 # 🎉 final animado (24/12/2026): VIDEO.final no index.html = segundos de animação depois da última fala
 EXTRA=$(grep -o 'final: *[0-9.]*' "$PASTA/index.html" | grep -o '[0-9.]*$' || true); EXTRA=${EXTRA:-0}
-FIM=$(python3 -c "print(round($FIM + $EXTRA, 3))")
+MENOS=$(grep -o 'menos: *[0-9.]*' "$PASTA/index.html" | grep -o '[0-9.]*$' || true)   # ✂️ recortes (VIDEO.recortes): segundos tirados da voz
+FIM=$(python3 -c "print(round($FIM + $EXTRA - ${MENOS:-0}, 3))")
 DE=${DE:-0}; ATE=${ATE:-$FIM}
 mkdir -p "$PASTA/out"; TMP=$(mktemp -d)
 # 1b) 📏 regras do cardápio (20/12/2026): efeitos, personagem, som, transições, mão, texto datado
