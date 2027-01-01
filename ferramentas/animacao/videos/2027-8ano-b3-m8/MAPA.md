@@ -58,29 +58,29 @@ Z 6900   fim da COZINHA (X 400 a 1260) ......... há 1 h (Z 5480) · O PRATO ESC
 Z 2010   ==== BALCÃO: X 820 a 1130, duas filas de 27 pratos ==== postado agora (Z 2980)
 Z 1700   parede: JANELA X -1210 a -540 · letreiro RODÍZIO QUE NUNCA ACABA X -50 · PORTA DE VAIVÉM X 560 a 880
 Z 1560   plantas X -60 e X 1120
-Z 1050   garçom atrás da mesa (X 20 a 70) · ioiô gigante para em X 420, Z 1235
-Z  950   Bia X -985 (da 10 em diante, X -648, na cadeira que ela puxa) · Léo X -400 · garçom X 235
+Z 1050   garçom atrás da mesa (X 20 a 70) · ioiô gigante (640 de largura) para em X 560, Z 1020
+Z  950   Bia X -985 (da 10 em diante, X -648, na cadeira que ela puxa; em 194, X -900) · Léo X -400 · garçom X 200
 Z  880   MESA DA BIA X -1500 a -895 · MESA DO LÉO X -540 a 155 (porta-cardápio X -519, prato X -150, pratinho X 104) · carrinho X 412
 ```
 A SALA da casa fica em outro endereço (X = 6000): sofá, janela e abajur; é a mesma na 1 e na 13.
 - **Um lugar só, sem corte:** do PUF da 1 (8,4 s) ao PUF da 13 (195,98 s). Transições só em 0→1, 13→14 e 14→15.
-- **Voo assinatura (2):** sai do plano geral, passa pela porta (28,2 s) e corre junto do balcão até 31,7 s, com as três etiquetas; recua, o garçom passa direto pelos primeiros pratos e pega o 21º em 36,6 s. A volta à mesa (38,6 a 39,8 s) é por dentro da mesma porta. A lente abre na cozinha (1000) e fecha no salão (1700), para ninguém deformar.
+- **Voo assinatura (2):** sai do plano geral, passa pela porta (28,2 s) e corre junto do balcão até 31,8 s, com as três etiquetas; recua em 1,25 s, o garçom passa direto pelos primeiros pratos e pega o 21º em 36,6 s. A volta à mesa (38,6 a 39,8 s) é por dentro da mesma porta. A lente abre na cozinha (1000) e fecha no salão (1700), para ninguém deformar.
 - **Garçom:** azul-claro de tela, porque ele é um programa, e não gente; colete, avental, luvas e gravata.
 - **Fila:** as telinhas da cozinha têm doze assuntos neutros, nenhum da lista de "Não entregar respostas".
-- **Caderninho:** painel no canto direito, embaixo do selo, da 3 (41,3 s) ao PUF da 13. Um desenho grande por vez, com a setinha (+ para cima, − para baixo); os anteriores ficam pequenos embaixo, sem seta e sem frase (não vira a tabela). Na 7 ele sai de lado nos planos de perto; na 9 e na 10 cresce no mesmo lugar. Página nova em 164,5 s.
+- **Caderninho:** painel no canto direito, embaixo do selo, da 3 (41,3 s) ao PUF da 13. Um desenho grande por vez, com a setinha (+ para cima, − para baixo); os anteriores ficam pequenos embaixo, sem seta e sem frase (não vira a tabela). Nos planos de perto (5, 7, 9 e mesa da Bia, na 10) ele sai de lado e volta; na 9 e na 10 cresce no mesmo lugar. Página nova em 164,5 s.
 - **"Tempo assistindo"** é uma barra de vídeo cheia, e não um relógio.
 - **Cena 1:** a Bia também está no sofá, com o celular dela. "Bem-vindo!" no balão; a frase do rodízio acende no letreiro.
-- **Cena 3:** ele sai da cozinha com o prato numa mão e o caderninho erguido na outra. Definições inteiras desde o começo: FEED 24,0 a 27,0 s · ALGORITMO DE RECOMENDAÇÃO 47,4 a 51 · RECOMENDAR 51,5 a 54,7 · ENGAJAMENTO (quatro cartões desde 88,4; nome de 91,8 a 95) · objetivo 119,3 a 123.
+- **Cena 3:** ele sai da cozinha com o prato numa mão e o caderninho erguido na outra. Definições inteiras desde o começo: FEED 24,0 a 27,0 s · ALGORITMO DE RECOMENDAÇÃO 47,4 a 51 · RECOMENDAR 51,5 a 54,7 · ENGAJAMENTO (quatro cartões desde 88,4; nome de 91,8 a 95) · objetivo 120,0 a 123.
 - **Cena 5:** a cópia, com a etiqueta "cópia", voa para o celular da Bia; o prato do Léo não sai do lugar.
 - **Cena 9:** o balão sai da telinha; no caderninho entra só um balão com três pontinhos: ele conta que houve comentário, não lê as palavras.
 - **Cena 10:** a Bia puxa a cadeira até a mesa do Léo; os três vídeos dela acendem na palavra. O lápis fica com o Léo de 155,7 a 157,1 s.
 - **Cena 11:** em "menos disso", o prato de ioiô encolhe e vai para o cantinho; é ele que ainda está lá na 12. O ioiô gigante rola de volta, e o garçom vai atrás.
-- **Cena 12:** os três perfis são montanha, bicicleta e planeta, para não contar antes o vulcão e a baleia. As tampas vão da mesa para o carrinho.
+- **Cena 12:** os três perfis são montanha, bicicleta e planeta, para não contar antes o vulcão e a baleia. O garçom volta com o carrinho até 174,3 e serve os dois pratos só depois da busca (177,8 a 178,6). Uma tampa volta ao carrinho; a outra fica na bandeja dele, do mesmo tamanho, até o fim da 13.
 - **Cena 15:** a bandeja com o botão vem no carrinho (na mão, ela tapava o rosto dele). Depois ele se senta numa poltrona e a aranha faz o ioiô.
 - **Etiquetas neutras:** NO SOFÁ, À MESA, O RESTAURANTE, NA COZINHA, COMO ELE ESCOLHE?, TUDO ANOTADO, MAIS PRATOS, TUDO ISSO JUNTO, E DÁ-LHE IOIÔ!, POR QUÊ?, CHEGA!, OUTRA MESA, OUTRO JEITO, PRATOS NOVOS, O SEGREDO, EM CASA, NO DIA A DIA.
 - **Legenda (trocas):** 11: “Não tenho interesse” · 14: “você também pode gostar”.
 - **Tempo das palavras** acertado pela onda (o texto não mudou): 1, “Só unzinho” 5,14, “cada” 16,27, “e era um” 19,44 · 2, “Como ele escolhe” 37,80 · 7, “Lá fora” 103,42, “de lacinho” 107,44 · 8, “Mais tempo” 126,19 · 10, “vulcão” 146,35 a “sapos” 148,70 · 13, “desceu… subiu” 200,15 a 202,50, “nenhum algoritmo” 205,80 · 14, “uso isso? Nos vídeos” 211,82 a 212,95 · 15, “e” 228,56.
-- **Efeitos:** match cut 1 (1) · pullback 1 (13) · letra-janela 1 · falha digital 0 · holofote 1 (10). Nenhuma peça 3D nem emoji do sistema.
+- **Efeitos:** match cut 0 · pullback 1 (13) · letra-janela 1 · falha digital 0 · holofote 1 (10). Nenhuma peça 3D nem emoji do sistema.
 - **Som:** em cima da voz, só estalinhos; os fortes caem nas pausas.
 
 ### 🕷️ Onde está a aranha de lacinho (lugar na tela de 1920 × 1080)
@@ -99,7 +99,7 @@ A SALA da casa fica em outro endereço (X = 6000): sofá, janela e abajur; é a 
 | 10 | 143 a 145,3 e 150 a 157,8 | na teia, entre a Bia e o Léo (x 735 e x 435) |
 | 11 | 158 a 172,7 | na teia (x 370 a 520) |
 | 12 | 173 a 188,8 | na teia (x 430 a 450) |
-| 13 | 189 a 195,9 | na teia, que se solta em 194,1 |
+| 13 | 189 a 195,9 | na teia, que se solta em 193,9 |
 | 13 | 196,2 a 210,4 | na sala: espera à direita do celular (x 1290) e faz o ioiô no meio (x 960) |
 
 ### Peças para outros vídeos
@@ -108,6 +108,25 @@ A SALA da casa fica em outro endereço (X = 6000): sofá, janela e abajur; é a 
 - **Gente:** `GAR` (garçom; `ex.costas` mostra as costas), `luva`; `ator` com `parte: "corpo" | "bracos"` (a mesa fica entre os dois) e `cot()` (onde está o cotovelo).
 - **Objetos:** `prato` (molho, sopa, pudim), `telinha` e `VIDS` (24 vídeos desenhados), `tampa`, `ICO` (nove ações), `setinha`, `painel`, `ioio`, `gigante`, `teia`, `aranha`, `lapis`, `cadernoMao`, `nuvemPuf`.
 - **Cuidado:** quem está atrás da parede é recortado pelo vão da porta (em `restaurante`); `FD` é a distância em que um objeto some perto da câmera.
+
+### Júri e consertos (01/01/2027, nota 8,0)
+Aprovados: metáfora, garçom, aranha, cozinha (28 a 39 s), mesa da Bia sem a aranha e a busca "vulcão".
+1. **139:** ele entra de vez (139,14), a porta fecha (139,4) e só então o ioiô sai (139,6). Conferido de 0,03 em 0,03 s.
+2. **RECOMENDAR:** o prato vem por baixo, na altura do avental.
+3. **Caderninho × gente:** garçom um palmo à esquerda; nos planos de perto, painel recolhido (`FORA`) e garçom fora do quadro.
+4. **20,2 a 21,9:** só o Léo e o prato no quadro.
+5. **Letreiro** (`letreiroVis`), COZINHA e etiquetas de tempo: inteiros ou nada.
+6. **Cena 12:** sem tampas enquanto ele segue e pesquisa; o caderninho só se escreve com o garçom ali.
+7. **Ioiô gigante** do tamanho da mesa (640 × 695): sai espremido pela porta e cresce no salão. O carrinho vai para a cozinha com o garçom.
+8. **"O Léo se levantou":** a cadeira recua, ele sai para o lado da mesa e fica de pé, de corpo inteiro (193,7 a 194,6); a Bia abre espaço com a cadeira.
+9. **Fumaça** na ponta do lápis, em cima da página.
+10. **Pensamento** logo acima da cabeça do Léo, com duas bolinhas; a placa encolhe antes (92,95 a 93,35), só com os desenhos.
+11. **Objetivo** aceso em 120,0.
+12. **Cozinha:** recuo de 31,85 a 33,1; ele entra pela lateral esquerda; na volta vem correndo atrás da câmera e está na porta em 39,5.
+13. **Prato** sai na mão dele (26,3); o Léo deixa o **celular** no sofá (203,0), e ele fica lá.
+14. **Sinais de mais** por cima, com espaço.
+15. **Balões:** rabicho de "Só unzinho!" acima do cabelo; "Bem-vindo!" menor e mais alto.
+- **Também:** luz da janela esquenta aos poucos de 158 a 195 s · a Bia aponta e a luz pega nela · nuvem do PUF no Léo; saiu a passagem de forma do ícone · Léo animado na 1 e decidido em "fazer pausas" · sem tira do letreiro embaixo das placas · dois vaivéns de câmera a menos entre 55 e 70 s · primeiro adesivo da 14 em 211,0, com o nome na voz · teia mais grossa, presa no cotovelo · tampa do mesmo tamanho (`LID`) · "há 1 h" com espaço · fundo da 14 só com círculos.
 
 ### Conferência
 antes-de-gravar: regras ✅, palavras 0, texto encostando 0, nada parado. Quadro sozinho = quadro em sequência em 36 tempos.
