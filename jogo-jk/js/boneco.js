@@ -131,7 +131,12 @@ const BONECO = window.PORTAL.boneco = (() => {
       /* gola */
       const fechada = /^(bombeiro|farda|astronauta|batina)$/.test(a.roupa); if (!fechada && C > .08) { const g = a.blusa === "regata" ? 1.35 : 1, x0 = cil(0)[0] * .5, h = 27 * g * max(C, .35); p(`M${n1(x0 - h)} -183L${n1(x0 + W * .28 * S)} ${-150 + (g > 1 ? 14 : 0)}L${n1(x0 + h)} -183Z`, pele, NAVY, 4.5); if (uni || a.blusa === "polo" || fut) dentro(T, () => p(`M${n1(x0 - h - 6)} -183L${n1(x0 + W * .28 * S)} -145L${n1(x0 + h + 6)} -183`, null, uni ? AZ : fut ? c2 : tom(c1 === "#ffffff" ? "#cbd5e1" : c1, -.3), 9)); }
       else if (!fechada) p(`M${n1(-W * .4)} -181Q0 -170 ${n1(W * .4)} -181`, null, uni ? AZ : tom(base, -.2), 9);
-      p(calca === "pantalona" ? T.slice(0, -1) : T, null, NAVY, 5); roupaFora();
+      p(calca === "pantalona" ? T.slice(0, -1) : T, null, NAVY, 5);
+      /* 🎮 jogo: gola polo dobrada, com listrinha na beirada (a.friso = cor) */
+      if (a.friso && !fechada) { const g = tom(c1, .13);
+        if (C > .08) { const x0 = cil(0)[0] * .5, m = x0 + W * .28 * S, h = 27 * max(C, .35); for (const s of [-1, 1]) { const k = s * max(C, .4), A = [x0 + s * h, -190], B = [m, -150], D = [m + k * 17, -136], E = [x0 + s * (h + 17 * max(C, .5)), -168]; p(poli([A, B, D, E]), g, NAVY, 3.5); const u = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]; p(lin([u(B, D, .68), u(D, E, .03).map((v, i) => i ? v - 4 : v), u(E, A, .24)]), null, a.friso, 3.6); } p(lin([[m, -150], [m, -112]]), null, tom(c1, .3), 3); for (const y of [-140, -124]) p(el(m, y, 2.4, 2.4), "#ffffff"); }
+        else { const w = W * .5; p(`M${n1(-w)} -190Q0 -182 ${n1(w)} -190L${n1(w * 1.12)} -168Q0 -154 ${n1(-w * 1.12)} -168Z`, g, NAVY, 3.5); p(`M${n1(-w * 1.02)} -172Q0 -159 ${n1(w * 1.02)} -172`, null, a.friso, 3.6); } }
+      roupaFora();
     };
     /* ---------- roupa por cima (💼 profissões) ---------- */
     const xc = (lon, w) => { let v = ((lon * RAD + th + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI; return (w || W) * sin(clamp(v, -PI / 2, PI / 2)); }, vis = lon => cos(lon * RAD + th);
