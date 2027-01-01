@@ -1,0 +1,31 @@
+Fotos e sons viram dados: o mistério da última cocada!
+
+Na festa da vovó, a última cocada sumiu. Sobrou o prato, com um farelinho de coco. A família inteira olhou para o bode. Ele parou de mastigar. Era capim! Mas quem acredita num bode?
+
+O Caio tinha uma foto da festa. Ao lado do prato, aparecia um borrãozinho branco. Deu zoom. Mais zoom. Zoom demais! O culpado não apareceu. Apareceram quadradinhos. Pronto, quebrei a foto!, disse ele.
+
+Quebrou nada! A Duda tocou num quadradinho, e a dupla entrou na foto. Era uma parede gigante de azulejos de luz. Cada azulejo é um pixel: o menor ponto de cor de uma imagem digital. De longe, ninguém vê os pixels. Só se vê a imagem.
+
+Digital quer dizer guardado em números. Que números?, perguntou o Caio. Ele espiou dentro de um azulejo: três luzes! Uma vermelha, uma verde e uma azul. Cada uma tem um número, de zero a duzentos e cinquenta e cinco. Zero é apagada. Duzentos e cinquenta e cinco é o máximo.
+
+Esse sistema é o RGB. As letras vêm do inglês: red, vermelho. Green, verde. Blue, azul. O Caio testou. As três no zero: preto! As três no máximo: branco! Só a vermelha no máximo: vermelho!
+
+Agora, vermelha e verde no máximo, e azul no zero. Deu amarelo! O Caio estranhou: com tinta, isso não dá amarelo. É que aqui ninguém mistura tinta. Aqui se mistura luz!
+
+E o borrão? Naquela foto, ele tinha só seis pixels. Quem descobre um culpado com seis quadradinhos? Faltava resolução: a quantidade de pixels de uma imagem. Mais pixels, mais detalhes. E o arquivo fica maior.
+
+A Duda tinha outra foto da mesma hora, com quatro mil pixels de largura e três mil de altura. Quatro mil vezes três mil: doze milhões de pixels! Um milhão de pixels é um megapixel. Então, são doze megapixels de festa!
+
+Zoom de novo, no mesmo lugar. Agora, sim: cabelo branco, preso com um grampo! Primeira pista. O Caio olhou para o bode. Branco, ele é. Mas desde quando bode usa grampo?
+
+A segunda pista era um som: a gravação da cantoria. O microfone transforma o som em eletricidade, e ela sobe e desce, como uma onda. A parede se abriu, e a onda passou, comprida, cheia de subidas e descidas.
+
+O celular mede essa onda sem parar, como uma régua. Mediu, virou número. Mediu, virou número. Cada medida é uma amostra. Numa música comum, são quarenta e quatro mil e cem amostras por segundo! Piscou? Já passaram milhares.
+
+Mais amostras, som mais fiel e arquivo maior. E aquele som era tão fiel que, atrás da cantoria, dava para ouvir: nhac! Hum… ficou ótima, modéstia à parte. A Duda e o Caio se olharam. Eles conheciam aquela voz.
+
+Vovó! Ela riu, com coco no queixo e grampo no cabelo. Fui eu mesma! Depois, pediu desculpas ao bode e fez outra bandeja. Ele ganhou capim fresquinho e um retrato só dele. Doze milhões de pixels de inocência! Missão cumprida!
+
+Onde eu uso isso? Na câmera do celular, com os seus megapixels. Ao dar zoom numa foto. E ao ouvir música no celular, amostra por amostra.
+
+Agora é com vocês: abram a Missão 7 no portal e vejam o que os pixels escondem!
