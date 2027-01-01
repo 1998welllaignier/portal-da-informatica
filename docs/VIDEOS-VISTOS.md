@@ -31,7 +31,7 @@
 | 65 | 6º 3º bim M2 · Repita e se: o lava-rápido do elefante | 31/12: "Eu assisti o lava rápido e aprovei." |
 | 66 | 6º 3º bim M3 · Variáveis | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 67 | 6º 3º bim M4 · Um bloco para muitos casos | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
-| 68 | 6º 3º bim M5 · Listas e tipos de dados | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 68 | 6º 3º bim M5 · Listas e tipos de dados | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". ⚠️ Em 01/01 saiu a v2 (palavra trocada e "Bruno" consertado): falta ele ver a v2. |
 | 69 | 6º 3º bim M1 · Meu primeiro programa | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 70 | 6º 3º bim M7 · Desafios de lógica | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 71 | 6º 3º bim M6 · Projeto: meu joguinho | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
@@ -108,18 +108,19 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 76 | 7º 3º bim M5 · Empatia na rede | 4:27 |
 | 77 | 7º 3º bim M6 · Cyberbullying: como agir | 4:30 |
 | 78 | 7º 3º bim M7 · Wi-Fi público | 4:28 |
-| 79 | 7º 3º bim M8 · Debate respeitoso | 4:22 |
+| 79 | 7º 3º bim M8 · Debate respeitoso | 4:18 |
 | 80 | 8º 3º bim M1 · Compartilhar com responsabilidade | 4:23 |
 | 82 | 8º 3º bim M3 · Vieses e bolhas | 4:15 |
 | 83 | 8º 3º bim M4 · Termos de uso | 4:24 |
 | 84 | 8º 3º bim M5 · Permissões dos aplicativos | 4:19 |
 | 85 | 8º 3º bim M6 · Pegada digital | 4:11 |
-| 86 | 8º 3º bim M7 · Checagem de fatos | 4:36 |
+| 86 | 8º 3º bim M7 · Checagem de fatos | 4:32 |
 | 87 | 8º 3º bim M8 · O algoritmo do feed | 4:06 |
 | 88 | 9º 3º bim M1 · Problemas de Curionópolis | 4:37 |
 | 89 | 9º 3º bim M2 · Dados abertos da cidade | 4:33 |
 | 90 | 9º 3º bim M3 · Desigualdade digital | 4:22 |
-| 91 | 9º 3º bim M4 · Tecnologia e trabalho | 4:41 |
+| 91 | 9º 3º bim M4 · Tecnologia e trabalho | 4:37 |
 | 92 | 9º 3º bim M5 · Inteligência artificial: impactos | 4:35 |
 | 93 | 9º 3º bim M6 · Tecnologia e meio ambiente | 4:32 |
-| 95 | 9º 3º bim M8 · Tecnologia, eleições e informação | 4:40 |
+| 94 | 9º 3º bim M7 · Inclusão digital e acessibilidade | 4:21 |
+| 95 | 9º 3º bim M8 · Tecnologia, eleições e informação | 4:39 |
