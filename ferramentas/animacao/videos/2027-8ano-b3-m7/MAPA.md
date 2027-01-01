@@ -50,3 +50,40 @@ Os cinco passos são falados **na ordem da apostila** (outra ordem ensinaria err
 4. O exemplo da apostila em “Onde eu uso isso?” é a “enchente de hoje”; como ele é a atividade do Básico, a voz diz só “uma foto de hoje”.
 5. O unicórnio, o cavalo e a festa são inventados, e a voz diz que era boato.
 6. A apostila define agência de checagem como “empresa de jornalismo” e cita o Fato ou Fake, que é o serviço de checagem do g1, e não uma empresa separada. A voz segue a apostila; fica o aviso.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo; Léo e Bia têm 337 de altura, adulto 375, a notícia 480 com cartola, o cavalo 500, a porta 820)
+```
+Z 3900  PAREDE DA JUÍZA: janelas (X -1420 e -900) · cortina vermelha · TELÃO (X 660 a 1720, Y 230 a 826)
+Z 3620–3850  MESA DO MARTELO (X -400 a 400, tampo em 940): luzinhas e “A ROUPA AGUENTA?” na frente · PÚLPITO DAS PROVAS (X 425 a 655, altura 300), com degraus
+Z 2860–2960  DEFESA (X -770 a -410): Léo em (-590, 3000), cenoura ao lado · TABLADO DO RÉU (X -200 a 200): notícia em (0, 2950) · INVESTIGAÇÃO (X 410 a 770): Bia em (590, 3000)
+             no chão: cartola (-304) · bigode e gravata no tablado · manga (318) · terno na frente do tablado
+Z 2560 → 0   TAPETE DO CORREDOR (X -210 a 210)
+Z 650–1490   BANCOS DO PÚBLICO, 4 fileiras de cada lado, virados para a juíza (24 pessoas diferentes)
+Z 0          PORTA GRANDE (X -300 a 300)
+Z -60        FACHADA “TRIBUNAL DOS FATOS” · Z -640 a -60: calçada (cena 1: Léo em 1500 → 830, barraca de cenouras em 2400) · Z < -640: rua (ninguém pisa)
+```
+- **Um lugar só, sem corte, da abertura à cena 13:** a porta da abertura é a mesma por onde a câmera entra na 2 e o cavalo entra na 13. De fora, o salão é visto de verdade pelo buraco da porta. Transição só na 14 e na 15.
+- **Voo assinatura (2):** a câmera entra pela porta, desce o corredor, para na notícia e dá a **volta completa no salão** (Léo → público e porta → Bia → juíza).
+- **O telão** é onde a investigação mostra tudo: conceitos (3, 6, 9, 10), a notícia ampliada (5), a foto (8 e 9) e o buscador. A Bia apresenta do púlpito e anda até lá, sem aparecer do nada.
+- **Cena 1:** calçada na frente do próprio tribunal. Celular só com a manchete, sem foto (a foto é surpresa da 8).
+- **O que cai, e quando:** bigode 91,1 · gravata 107,3 · manga 125,5 · cartola 158,9 · botão 186,7 · terno 187,6. As luzinhas acendem no fim de cada passo (68,8 · 91,7 · 107,8 · 125,9 · 184,5); a cartola não acende luz, porque a foto não é um dos cinco passos.
+- **Cena 6:** a câmera entra no telão e corre de celular em celular, por um caminho com setas que apontam para o Léo (o sentido em que a notícia viajou). O post do dono é só texto: a foto ficaria antes da hora.
+- **Cena 7:** a data é um papelzinho que sai de dentro da manga, passa por cima da Bia e vira “há 3 anos”.
+- **Cena 8:** o público é visto de frente no “ooooh!”.
+- **Cena 9:** a foto é **uma só** (`fotoFesta`). O pedaço do Léo é o retrato da cabeça, e o corte passa logo acima da volta do elástico. No resultado, a moldura cresce até a foto inteira, com o tracejado mostrando o que o Léo tinha. Nada é carimbado em cima dela.
+- **Cena 11:** depois que o terno cai, uma nuvem de papel picado esconde o que havia dentro; três pares de olhinhos piscam, e as fofocas só aparecem em “Eram três”.
+- **Cena 12:** o carimbo NOTÍCIA FALSA cai na folha do texto, não na foto.
+- **Cena 13:** o cavalo vem de frente pelo corredor, a passo, e depois de lado. O Léo oferece a cenoura pela ponta, nas palmas abertas. As três fofocas assistem, lado a lado no tablado. O celular mostra INCRÍVEL!!! num cartão, e a Bia passa a lupa para ele.
+- **Final (5,4 s):** o botão é clicado pela setinha (o martelo ficou no salão); o cavalo galopa no lugar com o cabinho, e as três fofocas conferem o próprio crachá.
+- **Saíram:** match cut e falha digital (a nuvem de papel conta melhor a queda do terno). **Efeitos:** pullback 1 (13) · letra-janela 1 · holofote 1 (11). Nenhuma peça 3D nem emoji do sistema.
+- **Etiquetas neutras:** CHEGOU!, NO TRIBUNAL, O QUE FAZER?, PASSO 1 a PASSO 5 (um por vez), ESPERA AÍ!, E AGORA?, O ÚLTIMO BOTÃO, A DECISÃO, QUEM É?, NO DIA A DIA.
+- **Tempo das palavras** acertado pelas pausas da voz (`voz/frases.json`), nos dois arquivos: 1, “unicórnio de verdade… parque”, “Ele”, “Você” · 2, “que é quem…”, “terno de jornal”, “isso é verdade?” · 3, “sai dali… inteiro”, “Se não for” · 4, “desconfiar” (57,03 → 56,64), “no parque”, “cartola, suando” · 5, “bigode caiu” · 7, “escondida… manga” · 9, “Uma foto pode ser antiga” · 10, “Fato ou Fake, do g1” · 11, “o terno caiu”, “Era um boato” · 13, “a porta se abriu”, “calma” · 14, “chocante”. O texto não mudou.
+- **Som:** martelo nas pausas (36,4 e 204,7); em cima da voz, só estalinhos.
+
+### Peças para os próximos vídeos
+- **Salão:** `salaoCasca`, `moveis`, `caixa3` (bloco de madeira em qualquer ângulo), `janelaP`, `lateral`, `paredePorta`, `folhaPorta`, `fachada`, `rua`, `calcada`; `posto`/`gente`/`camadas` (ordem pela profundidade, também com a câmera girada); `povo` (público sentado, de frente e de costas).
+- **Telão:** `telaoC(t)` diz o que aparece; `conceitoT` (título e definição), `telaTitulo` (folha com lupa), `telaBusca` (busca reversa), `telaFontes`.
+- **Personagens:** `noticia` (roupa por peças, peito estufado, suor, olhinhos no paletó), `fofoca`, `torre`, `balaoCara`, `coruja` + `marteloC`, `cavalo` (de lado: passo, galope, mastigar, chifre torto), `cavaloF` (de frente).
+- **Objetos:** `cenoura` (com mordidas), `cabinho`, `cartola`, `bigodeD`, `gravataD`, `mangaD`, `ternoMonte`, `barraca`, `jornalI`, `unicI`, `lupaM`, `maoAberta`, `fotoJ`.
+- **Cuidado:** a foto usa um tempo fixo (`FTT`): foto não se mexe.
