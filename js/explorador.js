@@ -323,7 +323,7 @@
       const cores = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"];
       c.innerHTML = `<div class="ex-ceu"><button type="button" class="ex-balao" aria-label="Balão: clique para estourar">🎈</button><p class="ex-cont"></p></div>`;
       const b = c.querySelector(".ex-balao"), cont = c.querySelector(".ex-cont");
-      const mover = () => { b.style.left = (5 + Math.random() * 80) + "%"; b.style.top = (5 + Math.random() * 65) + "%"; b.style.filter = `drop-shadow(0 0 0 ${cores[n % cores.length]})`; b.style.color = cores[n % cores.length]; };
+      const mover = () => { b.style.left = `calc((100% - 84px) * ${Math.random().toFixed(3)} + 8px)`; b.style.top = (5 + Math.random() * 65) + "%"; b.style.filter = `drop-shadow(0 0 0 ${cores[n % cores.length]})`; b.style.color = cores[n % cores.length]; };
       const mostrar = () => { cont.textContent = n >= total ? "🎉 Todos estourados!" : `Estourados: ${n} de ${total}`; b.hidden = n >= total; };
       b.onclick = () => { n++; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); mostrar(); if (n >= total) ctx.concluir("certo", "Você estourou todos! Mira de campeão! 🎯"); else mover(); };
       mover(); mostrar();

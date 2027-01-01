@@ -68,7 +68,7 @@ body.sp-travado{overflow:hidden}
 .sp-cartao .sp-fala .f{display:flex;align-items:center;gap:16px;font-size:1.45rem;line-height:1.25;margin:0}
 .sp-cartao .sp-fala .f{flex-wrap:wrap;row-gap:8px}.sp-cartao .sp-fala .f>span:last-child{flex:1 1 150px}
 .sp-cartao .spc-gest{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid #1c1f22;border-radius:14px;padding:6px 10px 8px;box-shadow:3px 3px 0 #1c1f22}
-.sp-cartao .spc-gest .gs-mouse{width:78px;height:76px}.sp-cartao .spc-gest .gs-rot{display:block;font-size:.85rem}.sp-cartao .spc-gest .gs-k{min-width:40px;height:40px;font-size:1rem}
+.sp-cartao .spc-gest .gs-mouse{width:78px;height:76px}.sp-cartao .spc-gest{max-width:100%;box-sizing:border-box}.sp-cartao .spc-gest .gs-rot{display:block;font-size:.85rem;white-space:normal;text-align:center}.sp-cartao .spc-gest .gs-k{min-width:40px;height:40px;font-size:1rem}
 .sp-cartao .spc-t{font-weight:700}.sp-cartao .spc-t b,.sp-cartao .sp-fala .f b{color:#1c1f22;background:#fde047;padding:0 5px;border-radius:6px}
 .sp-cartao .spc-s{display:block;font-size:1rem;font-weight:500;color:#475569;margin-top:4px}.sp-cartao .spc-s b{background:none;padding:0;color:#1c1f22}
 .sp-cartao .sp-prog{gap:6px;margin-top:10px;max-width:420px}.sp-cartao .sp-prog i{height:10px;border:2px solid #1c1f22;background:#e5e7eb}.sp-cartao .sp-prog i.ok{background:#22c55e}.sp-cartao .sp-prog i.at{background:#facc15}

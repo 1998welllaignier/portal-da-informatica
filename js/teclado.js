@@ -226,7 +226,7 @@
 
   /* ---------- estilo ---------- */
   const css = `
-  .tg{display:grid;gap:12px}
+  .tg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}   /* 01/01/2027: no celular, o teclado desenhado rola por dentro; antes, alargava a atividade toda e cortava a frase */
   .tg-cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cartao2,#f1f5f9);border-radius:14px;padding:10px 14px}
   .tg-ic{font-size:2rem}
   .tg-bau{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
