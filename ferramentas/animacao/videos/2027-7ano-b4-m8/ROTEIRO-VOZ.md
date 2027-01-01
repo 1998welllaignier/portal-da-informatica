@@ -26,13 +26,13 @@ TEXTO
 Um site simples: o pedreiro de penas!
 
 [contando uma história; orgulhoso do tomate; surpresa no fim]
-Nasceu o primeiro tomate da horta da escola! Pequeno, torto e muito importante. A Duda e o Caio queriam uma página da internet só para ele. Mas quem monta uma página? Toc, toc, toc! Chegou um passarinho de capacete.
+Nasceu o primeiro tomate da horta da escola! Pequeno, vermelho e muito importante. A Duda e o Caio queriam uma página da internet só para ele. Mas quem monta uma página? Toc, toc, toc! Chegou um pedreiro diferente.
 
 [simpático; claro em navegador; apressado no papel]
 Era um joão-de-barro, o pássaro que constrói a própria casa. Ali, ele tinha outro trabalho: era o navegador, o programa que abre as páginas. Cadê o projeto?, perguntou. O Caio escreveu num papel: a nossa horta, nasceu o primeiro tomate.
 
-[cômico no resultado; sincero na fala do passarinho]
-O passarinho leu e construiu. Que estranho! O letreiro grudou no texto, tudo do mesmo tamanho, numa linha só. Ué, ninguém me contou o que é título e o que é texto!, disse ele. Faltou o HTML.
+[cômico no resultado; sincero na fala do joão-de-barro]
+O joão-de-barro leu e construiu. Que estranho! O letreiro grudou no texto, tudo do mesmo tamanho, numa linha só. Ué, ninguém me contou o que é título e o que é texto!, disse ele. Faltou o HTML.
 
 [explicando com calma; pausa antes da última frase]
 HTML é a linguagem usada para escrever páginas da internet. As letras vêm do inglês, HyperText Markup Language: linguagem de marcação de hipertexto. Hipertexto é o texto que leva a outras páginas. E marcar é dizer o que é cada parte.
@@ -41,10 +41,10 @@ HTML é a linguagem usada para escrever páginas da internet. As letras vêm do 
 Quem marca é a tag. Em português, etiqueta. Ela fica entre os sinais de menor e maior. Quase toda tag vem em dupla: uma abre, e a outra, com uma barra, fecha. O navegador lê as tags e mostra a página.
 
 [animado; cada vez mais espantado]
-Primeira etiqueta: a de título grande, com a letra agá e o número um. A Duda abriu a etiqueta, e o letreiro subiu para o telhado. Enorme! Só que o texto do tomate cresceu também. A casa inteira virou letreiro!
+Primeira etiqueta: a de título grande, com a letra agá e o número um. A Duda abriu a etiqueta, e o letreiro foi para o telhado, bem grande. Só que o texto do tomate ficou grande também. A casa inteira virou letreiro!
 
 [esperto; alívio no pluft; marcado e divertido no fim]
-Vocês abriram e não fecharam!, gritou o passarinho. O Caio correu e colocou, no fim do título, a etiqueta com a barra. Pluft! Agora, só o título ficou grande. Abriu? Fechou!
+Vocês abriram e não fecharam!, avisou o joão-de-barro. O Caio correu e colocou, no fim do título, a etiqueta com a barra. Pluft! Agora, só o título ficou grande. Abriu? Fechou!
 
 [satisfeito, encaixando a peça]
 Segunda: a etiqueta de parágrafo, que é um bloco de texto. Ela usa a letra pê. Abre, nasceu o primeiro tomate, fecha. Uma plaquinha se encaixou na parede, com um respiro em volta.
@@ -53,19 +53,19 @@ Segunda: a etiqueta de parágrafo, que é um bloco de texto. Ela usa a letra pê
 Terceira: a etiqueta de imagem. Essa é diferente: não tem fechamento. Ela diz qual é o arquivo da foto. Uma janela se abriu, e lá estava ele, o tomate! Embaixo, o crédito, que conta quem tirou a foto.
 
 [atento e respeitoso; sorriso na resposta da visitante]
-Chegou uma visitante que não enxerga. O celular dela lia a página em voz alta. Título. Texto. Imagem. Imagem de quê?, perguntou ela. Faltava o texto alternativo: a descrição da imagem para quem não enxerga. A Duda escreveu: tomate pequeno, vermelho e torto. A moça riu: já gostei dele!
+Chegou uma visitante que não enxerga. O celular dela lia a página em voz alta. Título. Texto. Imagem. Imagem de quê?, perguntou ela. Faltava o texto alternativo: a descrição da imagem para quem não enxerga. A Duda escreveu: tomate pequeno, vermelho e brilhante. A moça sorriu: que tomate simpático!
 
 [animado; claro em link; intrigado no fim]
 Só faltava a porta: a etiqueta de link, com a letra a. Link é um texto que, ao ser clicado, abre outra página. Na porta, a Duda escreveu: conheça a chefe da horta. Chefe? Que chefe?, estranhou o Caio.
 
-[suspense; revelação engraçada; carinhoso no fim]
-Clique! Do outro lado da porta, tinha outra página, com letreiro, plaquinha e janela. E, na janela, a chefe: uma minhoca de coroa! É ela quem deixa a terra fofinha.
+[suspense; revelação engraçada; orgulhoso no fim]
+Clique! Do outro lado da porta, tinha outra página, com letreiro, plaquinha e janela. E, na janela, a chefe: uma joaninha, de coroa na cabeça! É ela quem protege a horta dos pulgões.
 
 [orgulhoso, juntando tudo; vitorioso no fim]
-Título claro, textos curtos, imagens com crédito e texto alternativo: isso é uma página bem-feita. O passarinho guardou o capacete e voltou para a casinha dele. Agora, com letreiro: abriu, fechou! Missão cumprida!
+Título claro, textos curtos, imagens com crédito e texto alternativo: isso é uma página bem-feita. O joão-de-barro tirou o avental e voltou para a casinha dele. Agora, com letreiro: abriu, fechou! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Em todo site que você abre. Para criar a página da sua equipe. E ao clicar com o botão direito numa página e ver o código-fonte: é o HTML dela!
 
 [animado, chamando a turma]
-Agora é com vocês: abram a Missão 8 no portal e entreguem o projeto ao passarinho!
+Agora é com vocês: abram a Missão 8 no portal e entreguem o projeto ao joão-de-barro!

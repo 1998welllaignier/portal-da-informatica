@@ -1,4 +1,4 @@
-# 🎙️ Roteiro de voz: 7º ano · Missão 2 · "Dentro do celular: a menor mina do mundo!"
+# 🎙️ Roteiro de voz: 7º ano · Missão 2 · "Dentro do celular: o elevador dos metais!"
 
 ⚠️ IMPORTANTE: grave SÓ este texto, colado aqui. Se algum roteiro não chegar até você, não invente: peça ao professor.
 
@@ -19,34 +19,34 @@ REGRAS
 
 TEXTO
 [animado, como abertura de programa]
-Dentro do celular: a menor mina do mundo!
+Dentro do celular: o elevador dos metais!
 
 [contando uma história; vozinha abafada no chamado; espanto no fim]
 O celular velho do Caio só servia para segurar papel. Mudo, arranhado e meio barrigudo. Até que uma vozinha saiu lá de dentro: ei! Tem alguém aí em cima? O Caio derrubou o biscoito. Celular desligado não fala. Fala?
 
 [firme no nem pensar; mágico no plim; suspense na pergunta]
-Abrir o aparelho? Nem pensar! Quem mudou foi a dupla. Plim! Menores que um grão de arroz, os dois entraram pelo buraquinho do carregador. Lá dentro, um elevador de mina com cinco botões apagados: cinco partes do celular. De qual delas vinha a vozinha?
+Abrir o aparelho? Nem pensar! Quem mudou foi a dupla. Plim! Menores que um grão de arroz, os dois passaram pela entrada do carregador. Lá dentro, um elevador de mineração com cinco luzes apagadas: cinco partes do celular. De qual delas vinha a vozinha?
 
 [divertido; orgulhoso na fala do alumínio]
-Primeiro botão: o corpo. A parede se apresentou: alumínio, às ordens! Eu protejo o aparelho. Em alguns celulares, quem faz isso é o plástico. Já fui latinha de suco! Foi você quem chamou? Eu, não!
+Primeira luz: o corpo. A parede se apresentou: alumínio, às ordens! Eu protejo o aparelho. Em alguns celulares, quem faz isso é o plástico. Já fui latinha de suco! Foi você quem chamou? Eu, não!
 
 [curioso; risada curta nas cócegas]
-Segundo botão: a tela. É de vidro, com um pouco de índio. Aqui, índio é o nome de um metal! A tela mostra a imagem e sente o toque. O Caio encostou a mão, e ela riu: faz cócegas! Mas a vozinha não era dela.
+Segunda luz: a tela. É de vidro, com um pouco de índio. Aqui, índio é o nome de um metal! A tela mostra a imagem e sente o toque. O Caio desenhou uma estrela, e ela riu: faz cócegas! Mas a vozinha não era dela.
 
 [maravilhado, como quem entra num lugar enorme]
-Terceiro botão: a placa. É a peça cheia de circuitos, os caminhos da eletricidade: o cérebro do aparelho. O elevador saiu do poço e deslizou por uma gruta de trilhas brilhantes: cobre, prata e ouro!
+Terceira luz: a placa. É a peça cheia de circuitos, os caminhos da eletricidade: o cérebro do aparelho. O elevador saiu do poço e seguiu por uma gruta de trilhas brilhantes: cobre, prata e ouro!
 
 [explicando com clareza; convencido na fala do ouro; risadinha na prata]
-Os três são metais. Metal conduz eletricidade, ou seja, deixa a eletricidade passar. E o ouro, todo metido: eu já fui coroa de rei! A prata tossiu: você foi um brinco. Um só. O par se perdeu!
+Os três são metais. Metal conduz eletricidade, ou seja, deixa a eletricidade passar. E o ouro, todo vaidoso: eu já fui coroa de rei! A prata tossiu: você foi um brinco. Um só. O par se perdeu!
 
 [curioso; com orgulho do lugar]
 E de onde vocês vieram? De uma mina, lugar de onde se tiram minérios da terra. Minério é a pedra que guarda o metal. No Pará, a região de Carajás tem mineração de cobre e de ouro. E Serra Pelada, em Curionópolis, ficou famosa pelo garimpo, a procura de ouro na terra.
 
 [simpático e atrapalhado; baixinho no fim]
-Quarto botão: as soldas, gotinhas de estanho. Elas prendem as peças na placa. O estanho segurava uma peça em cada mão: desculpem, não posso acenar! E a vozinha? Ele apontou com o nariz: lá embaixo.
+Quarta luz: as soldas, gotinhas de estanho. Elas prendem as peças na placa. O estanho segurava uma peça em cada mão: desculpem, não posso acenar! E a vozinha? Ele apontou com o nariz: última parada!
 
 [suspense crescendo; aflito na fala da bateria]
-Quinto botão: a bateria. Ela guarda a energia, com cobalto e lítio, um metal leve. Mas o elevador travou. A parede estava redonda, empurrando tudo. Fui eu que chamei!, disse a vozinha. Estou inchada!
+Quinta luz: a bateria. Ela guarda a energia, com cobalto e lítio, um metal leve. Mas o elevador travou. A parede estava curva, toda torta. Fui eu que chamei!, disse a vozinha. Estou estufada!
 
 [sério e claro, sem assustar; uma instrução por vez]
 É uma bateria estufada, sinal de perigo. Estufada, furada ou amassada, ela pode pegar fogo. Não fure. Não jogue no lixo comum. Pare de usar, chame um adulto e leve a um ponto de coleta, que recebe eletrônicos usados, ou a uma assistência, a oficina de celulares.
@@ -55,7 +55,7 @@ Quinto botão: a bateria. Ela guarda a energia, com cobalto e lítio, um metal l
 Elevador, para cima! A dupla saiu, cresceu e chamou a mãe do Caio. Sem furar nem apertar nada, ela levou o celular ao ponto de coleta. Ufa!, disse a vozinha.
 
 [explicando a grande ideia; pausa antes de mineração urbana]
-Na reciclagem, gente treinada separou os metais, para usar de novo. Isso é mineração urbana: tirar metais do lixo eletrônico, os aparelhos jogados fora, em vez de abrir uma mina nova. Gasta menos natureza!
+Na reciclagem, gente treinada separou os metais, para usar de novo. Isso é mineração urbana: tirar metais do lixo eletrônico, os aparelhos jogados fora, em vez de cavar a terra de novo. Gasta menos natureza!
 
 [festivo; dramático na fala do ouro; vitorioso no fim]
 O alumínio foi parar numa bicicleta. O cobre virou fio. E o ouro, que sonhava com uma coroa? Foi para a placa de um celular novo. No escuro, outra vez! Ei!, gritou ele. Alguém aí em cima tem um espelho? Missão cumprida!
@@ -64,4 +64,4 @@ O alumínio foi parar numa bicicleta. O cobre virou fio. E o ouro, que sonhava c
 Onde eu uso isso? Ao ver uma bateria de celular inchada. Quando a família pensa em trocar de celular. E nas notícias sobre mineração no Pará.
 
 [animado, chamando a turma]
-Agora é com vocês: abram a Missão 2 no portal e acendam os cinco botões dessa mina!
+Agora é com vocês: abram a Missão 2 no portal e acendam as cinco luzes do elevador!

@@ -28,7 +28,7 @@ Documentar e publicar: a ilha que sumiu!
 Num navio que faz mapas, a Duda e o Caio gravavam um vídeo: Mar Sem Lixo. A estrela era uma ilha pequenina, com um coqueiro só. Faltava a última cena. Na manhã seguinte, tentaram voltar. Só acharam água. Cadê a ilha?
 
 [curioso; seco e engraçado na frase do diário]
-Qual foi o caminho?, perguntou a capitã. Ninguém lembrava. O Caio correu para o diário de bordo, o caderno da viagem. Tinha uma frase só: hoje teve pastel.
+Qual foi o caminho?, perguntou a capitã. Ninguém lembrava. O Caio correu para o diário de bordo, o caderno da viagem. Tinha uma frase só: hoje teve pipoca.
 
 [descobrindo; pausa antes de documentar]
 Faltou documentar! Documentar é registrar como o trabalho foi feito. Quem vê entende, e a equipe lembra depois. Dali em diante, tudo foi para o diário.
@@ -55,7 +55,7 @@ O mar subiu. Surgiu uma ilha com floresta, cachoeira e três montanhas. Pois nã
 Segunda: o vídeo está sem dado pessoal? É a informação que identifica alguém, como endereço, telefone e uniforme com nome. O Caio parou a imagem. O nome da capitã, bordado no uniforme! Corta!
 
 [ágil; divertido na garrafa; tranquilo no fim]
-Terceira: tudo tem crédito? Está na ficha! Quarta: o lugar de publicação é seguro? O Caio já ia pôr o vídeo numa garrafa. E quem vai pegar?, perguntou a Duda. Ninguém sabe! E o filme se chama Mar Sem Lixo! Melhor o portal da turma ou a mostra da escola.
+Terceira: tudo tem crédito? Está na ficha! Quarta: o lugar de publicação é seguro? O Caio já ia pôr o vídeo numa garrafa. E quem vai achar?, perguntou a Duda. Ninguém sabe! E o filme se chama Mar Sem Lixo! Melhor o portal da turma ou a mostra da escola.
 
 [explicando com calma; pausa antes de CC BY]
 E se outro navio quiser usar o vídeo? Quem responde é a licença: a regra que diz como os outros podem usar a obra. A dupla escolheu a CC BY. CC é Creative Commons, uma organização que cria licenças para compartilhar obras. BY é a palavra por, em inglês: diz por quem a obra foi feita. Pode usar, desde que dê o crédito à equipe.
