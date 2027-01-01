@@ -32,7 +32,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-3bim-trilha", {
   m2: {
     pratica: [
       { tipo: "classificar", titulo: "Aberto ou cifrado?",
-        enunciado: "<p>Veja a tabela <strong>Endereço · Parece com…</strong>.</p>",
+        enunciado: "<p>Veja a tabela <strong>Endereço · Parece com…</strong></p>",
         categorias: [{ id: "A", rot: "📮 Aberto (http)" }, { id: "C", rot: "✉️ Cifrado (https)" }],
         itens: [{ t: "http://jogos.exemplo", c: "A" }, { t: "https://portal.professorwell.com.br 🔒", c: "C" }, { t: "https://loja.exemplo 🔒", c: "C" }],
         explicacao: "http = aberto; https = cifrado." }
