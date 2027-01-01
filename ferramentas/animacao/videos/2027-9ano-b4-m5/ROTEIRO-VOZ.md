@@ -43,7 +43,7 @@ Segundo: público, para quem o trabalho é feito. O Rafa escreveu: diretrizes co
 Terceiro: formato, o jeito de apresentar. Cartaz, vídeo ou slides? O Rafa queria os três, e mais um musical! A Júlia só olhou para ele. Está bem: slides, as páginas de uma apresentação. Cada página, uma tábua.
 
 [fazendo força; depois claro e sem pressa na definição]
-Mas fazer o guia inteiro era como carregar uma tora do tamanho de um ônibus. Ninguém levantava! A Júlia riscou a madeira: pesquisar, escrever, desenhar. E a tora virou tábuas leves. Isso é decompor: dividir um problema grande em partes menores.
+Mas fazer o guia inteiro era como carregar um tronco do tamanho de um ônibus. Nem saía do lugar! A Júlia riscou a madeira: pesquisar, escrever, desenhar. E o tronco virou tábuas leves. Isso é decompor: dividir um problema grande em partes menores.
 
 [organizado; silêncio cômico depois de quem apresenta]
 Cada parte pequena, com um responsável, é uma tarefa. Quarto pilar: quem faz o quê? A Júlia pesquisa. O Rafa escreve. A colega de tranças desenha. E quem apresenta? Todo mundo olhou para o céu. Está bem, eu!, disse o Rafa.

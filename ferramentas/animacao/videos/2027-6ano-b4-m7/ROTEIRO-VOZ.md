@@ -25,7 +25,7 @@ TEXTO
 O Bruno adorava mandar figurinhas. Uma noite, mandou cem hipopótamos bailarinos no grupo da turma. Cem! E dormiu rindo. De madrugada, o celular fez plim, e um hipopótamo pulou da tela. Para dentro do quarto!
 
 [confusão engraçada; mais devagar na última frase]
-Plim, plim, plim! Vieram os cem. Hipopótamo na gaveta, hipopótamo no chinelo, hipopótamo no travesseiro! A Lara mandou uma mensagem e, plim, apareceu ela mesma, de pijama: no meu quarto tem cem também! Tudo o que a gente manda entra na casa de alguém.
+Plim, plim, plim! Vieram os cem. Hipopótamo na gaveta, hipopótamo no chinelo, hipopótamo no travesseiro! A Lara mandou uma mensagem e, plim, apareceu ela mesma, com cara de sono: na minha casa tem cem também! Tudo o que a gente manda entra na casa de alguém.
 
 [cada vez mais agitado; absurdo na Lua]
 E o grupo não parava. Dez áudios seguidos viraram dez colegas, falando todos juntos. Uma notícia entrou correndo: amanhã, a aula vai ser na Lua! Quem disse? Ninguém sabia.

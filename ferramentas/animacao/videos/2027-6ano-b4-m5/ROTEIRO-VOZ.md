@@ -55,7 +55,7 @@ Então, o radinho cantou três perguntas. Ele ainda funciona? Dá para consertar
 O Bruno olhou para as orelhas de coelho. Desejo! Ter desejo não é feio. Só não deixe a vitrine escolher por você. Consumo consciente é comprar pensando no bolso, no planeta e no que você precisa.
 
 [animado, dando dicas]
-O celular de coelho gostou: e, quando alguém precisar de mim, como eu duro mais? Capa e película, o plástico ou vidro fino que protege a tela. Apagar o que não usa, para ficar mais rápido. Longe do calor, que estraga a bateria. E o carregador adequado: o ruim pode estragar também!
+O celular de coelho gostou: e, quando alguém precisar de mim, como eu vivo mais? Capa e película, o plástico ou vidro fino que protege a tela. Apagar o que não usa, para ficar mais rápido. Longe do calor, que estraga a bateria. E o carregador adequado: o ruim pode estragar também!
 
 [tendo uma ideia; festa; brincando com "toca"]
 E o botão? A Lara tirou um da própria mochila, amarelo, enorme. Serviu! Lá, lá, lá! O radinho cantou tão bonito que as vitrines até perderam uma letra: toca, toca, toca! Missão cumprida!

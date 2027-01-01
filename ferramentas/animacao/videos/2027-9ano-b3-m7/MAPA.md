@@ -60,3 +60,41 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 7 i
 4. O número e o ano da lei (nº 13.146/2015) estão na apostila, mas não na voz.
 5. A apostila diz que Libras é “a língua das pessoas surdas no Brasil”, e a voz repete. Nem toda pessoa surda usa Libras (a própria tabela diz “pessoas surdas que usam a Libras”).
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo, Y = altura; todo mundo tem 300 de altura)
+```
+Z 700 a 2500   morros, árvores · barraquinhas atrás e ao lado da casa (X -4050 a -2620 e 3050 a 4600)
+Z 420 a 1700   SALA DO MEIO, uma só, da largura da casa (TV do vídeo do Rafa em X -500, Z 1300; banda à esquerda)
+Z 0 a 420      QUATRO CORREDORES curtos, um atrás de cada porta
+Z 0            FACHADA (X -2390 a 2750):  1 BIGODE (-2100)   2 LAÇO (-700)   3 CHAPÉU (700)   4 COROA (2100)
+               cada porta tem o rosto em cima do vão e, à direita (X da porta + 357), a tela da charada, ligada por um fio
+Z -90          onde todos ficam: a equipe à esquerda da porta; a dupla à direita, embaixo da tela
+Z -150 a -230  mesinha do teclado (porta 4) · mesa da planta nova (X -3115 a -2495, à esquerda da porta 1, cena 13)
+Z -1380        a outra fileira de barraquinhas e os mastros das bandeirinhas, que vão até o fundo (X -3300 a 3740)
+```
+- **Um lugar só, sem corte:** 1 a 5, 7 a 11, 13 e 15. Transições: cortina (1), reta (6), cortina (7), para cima (12), cortina (13), reta (14), círculo (15).
+- **Voo assinatura:** o passeio de porta em porta (106,1 a 107,5 · 140,7 a 142,1 · 161,1 a 162,5), com a equipe e a dupla correndo junto com a câmera; no fim, as quatro abertas ao mesmo tempo (182,3 a 183,3), a feira entrando de costas para nós e a câmera passando pela segunda porta até a sala (183,3 a 185,3).
+- **A porta é o personagem** (olhos, boca, bigode) e a barreira. A primeira tem o vão estreito (178) e se alarga para 300 na cena 5; fica larga até o fim. O bigode cai em “bigode murchou” e volta a subir quando ela se alarga.
+- **Fechaduras:** ✓ em 64,40 · 128,61 · 160,41 · 179,07, no “Clac!” medido na onda. Aparecem em “quatro portas” (9,5) e ficam até o fim da 13, sempre no mesmo lugar.
+- **Abertura:** a letra-janela é ACESSIBILIDADE!, com a feira dentro das letras (no lugar de TODOS: assim o título é o que a voz diz).
+- **Cena 2:** a camiseta tem um “?”, que vira o nome de cada um na hora em que a voz o diz.
+- **Cena 5:** primeiro entram a equipe e a dupla (a Ana por último, sozinha), depois oito visitantes, entre eles uma moça em cadeira de rodas e um senhor de bengala. A planta virou a própria porta.
+- **Cena 6:** braille conferido letra por letra (alfabeto de seis pontos): “abra a porta” e “mais um jogo”, palavras sem acento. O texto da faixa escura e os pininhos são sempre o mesmo. As duas trocas: 89,3 (sobem) e 89,9 (descem).
+- **Cena 7:** o balão do Davi tem só três bolinhas; a pergunta aparece na placa LEGENDA, que sai da fala do Pedro. O gesto é só o começo: mãos fechadas em bolinha, no peito, abrindo e juntando devagar. O mesmo vale para o boneco digital da 8, desenhado por nós (cabelo de degraus, blusa azul).
+- **Cena 8:** a câmera mergulha na tela da segunda porta, que vira a página.
+- **Cena 9:** a pergunta já está lá desde o começo, em azul no azul; cresce em “letra grande” e só fica legível em “alto contraste”.
+- **Cena 10:** a moldura sai do A e dá três saltos (176,91 · 177,24 · 177,54); o Enter aperta ABRIR (178,0). O “joia” com a mão saiu do plano (é um gesto que pode parecer sinal).
+- **Cena 13:** mesa no pátio, ao lado da porta de bigode; a planta nova já nasce com quatro portas largas.
+- **Final (5,4 s):** a porta de bigode está encostada e se abre sozinha: PODE ENTRAR!
+- **Etiquetas neutras:** NA FEIRA, QUEM CHEGOU?, E AGORA?, FALTAVA ALGO, UMA IDEIA, MAIS RECURSOS, SEGUNDA/TERCEIRA/QUARTA PORTA, OUTRA IDEIA, CASA CHEIA, POR QUÊ?, DE VOLTA, NO DIA A DIA.
+- **Definições inteiras na tela:** LEITOR DE TELA 4,1 s · TEXTO ALTERNATIVO 3,9 · ACESSIBILIDADE 9,9 · LINHA BRAILLE 8 · NVDA 9 · LIBRAS 4,9 · LEGENDA 3,8 · VLIBRAS 5,6 · AVATAR 2,8 · BAIXA VISÃO 3,1 · ALTO CONTRASTE 4,9 · TECLA TAB 5,3 · INCLUSÃO DIGITAL 6,1 (título desde 207,6).
+- **Saíram do plano:** pullback, holofote, letra por letra e rastro das funções da casa (o recuo é da câmera do próprio mundo). Letra-janela 1 · falha digital 0 · nenhuma peça 3D, emoji do sistema, marca ou logotipo.
+- **Som:** na fala, só `toque`, `pop`, `tec` e `click`; os maiores caem nas pausas.
+- **Tempo das palavras** acertado pela onda (palavras.js e palavras.json), nas cenas 3, 4 e 6 a 11. Os que mais mudaram: 4, “abriu” 65,41 e “murchou” 66,82 · 6, “linha braille” 84,28 · 9, “A toalha!” 159,28 e “Clac!” 160,41 · 10, os três “Tab” e o “Enter” · 11, “vídeo” 186,72 e “salvou” 188,0. O texto não mudou.
+
+### Peças reutilizáveis
+- **Equipe:** `ANA`, `DAVI9`, `MARTA`, `PEDRO` (rosto, óculos, camiseta com nome), `bengala`, fone no pescoço ou na cabeça (`FONE`), `maosConversa` (começo do gesto), `bracosEquipe` (gesto alto sem invadir o vizinho), `FEI` (dez pessoas da feira), `COSTAS` (qualquer um de costas) e `vira` (girar de frente para costas), `cadeira` / `cadeiraC` (cadeira de rodas de frente e de trás), `bengalaV`.
+- **Lugar:** câmera por alvo (`KC`, `F_`, `TEL`, `V_`), `casa`, `porta` (vão de verdade, folha que abre para dentro), `rostoPorta` + `humor`, `telaP`, `interior`, `salaMeio`, `barraca`, `bandeirinhas`, `ceu`, `naParede`.
+- **Objetos:** `linhaBraille` com a tabela `BRL`, `maosAna`, `tecladoP`, `cronometro`, `guardaChuva`, `pente`, `toalha`, `boneco`, `tvRafa`, `tambor`, `corneta`, `saquinho`, `mesaPlanta`, `cadeado` e `hud`, `site`, `botaoM7`.
+- **Conferido:** 60 tempos em ordem direta e inversa, idênticos; cerca de 40 ms por quadro.

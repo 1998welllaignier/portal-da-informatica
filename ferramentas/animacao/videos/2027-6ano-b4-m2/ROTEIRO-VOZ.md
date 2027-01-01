@@ -31,7 +31,7 @@ O caminho dos pacotes: a viagem do soluço!
 Faltava pouco para o Bruno tocar flauta no sarau. Fiu, fiu, hic! Um soluço. Fiu, fiu, hic! Outro! A Lara lembrou de um site que explica tudo sobre soluços. E onde ele fica guardado? Em Portugal, do outro lado do mar!
 
 [entrando na aventura, empolgado]
-Os dois encolheram e entraram no celular. O aparelho dividiu a pergunta em pacotes, os pedaços pequenos que viajam pela internet. Quatro: como, parar, um, soluço. Cada um ganhou uma cabine de teleférico, com um número no teto. Eles pularam na quatro. Hic!
+Os dois encolheram e entraram no celular. O aparelho dividiu a pergunta em pacotes, os pedaços pequenos que viajam pela internet. Quatro: como, parar, um, soluço. Cada um ganhou uma cabine de teleférico, com um número no teto. Eles pularam na última. Hic!
 
 [surpreso; explicando com leveza]
 A cabine saiu voando. Cadê o cabo? Não tem! É o Wi-Fi, uma rede sem fio. Ele liga o celular e o computador ao roteador pelo ar.

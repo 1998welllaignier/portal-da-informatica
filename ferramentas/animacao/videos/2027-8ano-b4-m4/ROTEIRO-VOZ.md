@@ -28,25 +28,25 @@ O Léo criou uma conta nova numa rede social, postou uma foto e foi dormir. De m
 A casa dele tinha virado um estádio! Desconhecidos comiam pipoca na arquibancada. No microfone, um galo de gravata narrava tudo. E a Bia, lá do alto: Léo, a sua conta está aberta para todo mundo!
 
 [em tom de descoberta; firme na última frase]
-Atrás do armário, a dupla achou um painel com seis alavancas: as configurações de privacidade. É o menu em que você escolhe quem vê os seus dados e posts. Fica em Configurações, em quase todo aplicativo, que é um programa do celular ou do computador. Você decide quem vê o quê.
+Atrás da estante, a dupla achou um painel com seis alavancas: as configurações de privacidade. É o menu em que você escolhe quem vê os seus dados e posts. Fica em Configurações, em quase todo aplicativo, que é um programa do celular ou do computador. Você decide quem vê o quê.
 
 [animado; surpreso com a arquibancada vazia]
-Primeira alavanca: a conta. Estava pública, e qualquer pessoa via. O Léo escolheu a conta privada: aquela em que só as pessoas aceitas veem os posts. Pronto! A arquibancada esvaziou. O galo ficou. Ele é do vizinho, e o Léo aceitou.
+Primeira alavanca: a conta. Estava pública, e qualquer pessoa via. O Léo escolheu a conta privada: aquela em que só as pessoas aceitas veem os posts. Pronto! A arquibancada esvaziou. Só sobrou o galo. Ele é do vizinho e foi aceito.
 
-[divertido na galinha; explicando]
-Segunda: quem pode marcar você. Marcar é colocar o nome de alguém num post. E puseram o nome do Léo num vídeo de uma galinha de patins! O galo pediu autógrafo. A opção mais protegida: só quem você segue. Ou ninguém.
+[divertido na tartaruga; explicando]
+Segunda: quem pode marcar você. Marcar é colocar o nome de alguém num post. E puseram o nome do Léo num vídeo de uma tartaruga de patins! O galo pediu autógrafo. A opção mais protegida: só quem você segue. Ou ninguém.
 
-[rápido, no ritmo dos aviõezinhos; aliviado no fim]
-De repente, choveu aviãozinho de papel. Oi! Responde! Oi! Eram mensagens de gente que o Léo nunca viu. Terceira alavanca: quem pode mandar mensagem. Só amigos! E a chuva parou.
+[rápido, no ritmo dos bilhetes; aliviado no fim]
+De repente, choveu bilhete. Oi! Responde! Oi! Eram mensagens de gente que o Léo nunca viu. Terceira alavanca: quem pode mandar mensagem. Só amigos! E a chuva parou.
 
 [curioso; aliviado no fim]
-E aquela seta enorme em cima do Léo? Ele postava da padaria, e a seta gritava: está aqui! É a localização nos posts. Quarta alavanca: localização desligada. E a seta murchou, feito balão.
+E aquela seta gigante, piscando em cima do Léo? Ele postava da padaria, e a seta gritava: está aqui! É a localização nos posts. Quarta alavanca: localização desligada. E a seta sumiu, feito fumaça.
 
 [explicando; engraçado no letreiro]
 Quinta: aparecer em buscas pelo telefone. Ligada, quem tem o seu número acha a sua conta. Melhor desligada. Sexta: mostrar quando está on-line, ou seja, conectado. Era só o Léo pegar o celular, e um letreiro piscava: acordou! Desligada também.
 
-[aliviado; divertido com o cacto; claro na definição]
-Silêncio. Que paz! Quase. Uma colega posta o cacto dela sem parar. Cacto de chapéu. Cacto de óculos. Cacto dormindo. Ela é legal. O Léo só cansou do cacto. Ele pode silenciar: parar de ver os posts de alguém, sem que a pessoa saiba.
+[aliviado; divertido com a samambaia; claro na definição]
+Silêncio. Que paz! Quase. Uma colega posta a samambaia dela sem parar. Samambaia de chapéu. Samambaia de óculos. Samambaia dormindo. Ela é legal. O Léo só cansou da samambaia. Ele pode silenciar: parar de ver os posts de alguém, sem que a pessoa saiba.
 
 [mais sério; firme na diferença]
 Já um tal de Fã Número Um, que o Léo aceitou sem conhecer, pedia as moedas do jogo dele todo dia. Aí, é bloquear: impedir que a pessoa veja você e fale com você. Silenciar muda só o que você vê. Bloquear corta o contato.

@@ -25,7 +25,7 @@ TEXTO
 Fotos e sons viram dados: o mistério da última cocada!
 
 [contando uma história, com suspense de brincadeira; pena do bode no fim]
-Na festa da vovó, a última cocada sumiu. Sobrou o prato, com um farelinho de coco. A família inteira olhou para o bode. Ele parou de mastigar. Era capim! Mas quem acredita num bode?
+Na festa da vovó, a última cocada sumiu. Sobrou o prato, com um farelinho doce. A família inteira olhou para o bode. Ele parou de mastigar. Era capim! Mas quem acredita num bode?
 
 [investigando; cada vez mais empolgado; decepcionado no fim]
 O Caio tinha uma foto da festa. Ao lado do prato, aparecia um borrãozinho branco. Deu zoom. Mais zoom. Zoom demais! O culpado não apareceu. Apareceram quadradinhos. Pronto, quebrei a foto!, disse ele.
@@ -52,16 +52,16 @@ A Duda tinha outra foto da mesma hora, com quatro mil pixels de largura e três 
 Zoom de novo, no mesmo lugar. Agora, sim: cabelo branco, preso com um grampo! Primeira pista. O Caio olhou para o bode. Branco, ele é. Mas desde quando bode usa grampo?
 
 [misterioso, abrindo um lugar novo; explicando com clareza]
-A segunda pista era um som: a gravação da cantoria. O microfone transforma o som em eletricidade, e ela sobe e desce, como uma onda. A parede se abriu, e a onda passou, comprida, cheia de subidas e descidas.
+A segunda pista era um som: a gravação da cantoria. O microfone transforma o som em eletricidade, e ela varia, como uma onda. A parede se abriu, e a onda passou, cheia de altos e baixos.
 
 [ritmado nas medidas; devagar no número; divertido no fim]
-O celular mede essa onda sem parar, como uma régua. Mediu, virou número. Mediu, virou número. Cada medida é uma amostra. Numa música comum, são quarenta e quatro mil e cem amostras por segundo! Piscou? Já passaram milhares.
+O celular mede essa onda sem parar. Mediu, virou número. Mediu, virou número. Cada medida é uma amostra. Numa música comum, são quarenta e quatro mil e cem amostras por segundo! Piscou? Já passaram milhares.
 
 [claro; baixinho e guloso na voz misteriosa; suspense no fim]
 Mais amostras, som mais fiel e arquivo maior. E aquele som era tão fiel que, atrás da cantoria, dava para ouvir: nhac! Hum… ficou ótima, modéstia à parte. A Duda e o Caio se olharam. Eles conheciam aquela voz.
 
 [gargalhando com carinho; solene e cômico na inocência; vitorioso no fim]
-Vovó! Ela riu, com coco no queixo e grampo no cabelo. Fui eu mesma! Depois, pediu desculpas ao bode e fez outra bandeja. Ele ganhou capim fresquinho e um retrato só dele. Doze milhões de pixels de inocência! Missão cumprida!
+Vovó! Ela riu, com farelo no queixo e grampo no cabelo. Fui eu mesma! Depois, pediu desculpas ao bode e fez outra bandeja. Ele ganhou capim fresquinho e um retrato só dele. Doze milhões de pixels de inocência! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Na câmera do celular, com os seus megapixels. Ao dar zoom numa foto. E ao ouvir música no celular, amostra por amostra.

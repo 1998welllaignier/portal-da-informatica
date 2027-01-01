@@ -14,9 +14,9 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 |---|---|---|
 | 4 | mostrar 5 + 1 · mostrar criar texto com “Super” e “polvo” | 6 / Superpolvo |
 | 5 | não vai para a Tela: usar o bloco **se** com a luz do sim ou do não (ver Dúvida 1) | — |
-| 6 | definir luvas para “listradaxadrezpeludafloridaremendadadouradaestreladade bolinhas” · mostrar luvas | a palavra comprida, inteira |
-| 8 | definir **varal** para **criar lista com** listrada, xadrez, peluda, florida, remendada, dourada, estrelada, de bolinhas | (nada: só guarda) |
-| 10 | mostrar **em lista varal obter nº 3** | peluda |
+| 6 | definir luvas para “listradaxadrezfofinhafloridaremendadadouradaestreladade bolinhas” · mostrar luvas | a palavra comprida, inteira |
+| 8 | definir **varal** para **criar lista com** listrada, xadrez, fofinha, florida, remendada, dourada, estrelada, de bolinhas | (nada: só guarda) |
+| 10 | mostrar **em lista varal obter nº 3** | fofinha |
 | 11 | mostrar **tamanho de** varal (o da gaveta 📝 Listas) | 8 |
 | 12 e 13 | **para cada item na lista varal, faça:** mostrar item | as oito luvas, uma por linha, na ordem |
 
@@ -34,7 +34,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 | 7 | Para guardar várias coisas… no seu pregador! | T12 Descoberta | Objeto → conceito | Uma caixinha com nome; ela se estica e vira uma corda com oito divisões; as luvas voltam sozinhas para o varal, cada uma no seu pregador; o nó do polvo se desfaz; cartão 📝 LISTA | match cut caixinha → varal (1/2) · mask reveal em LISTA |
 | 8 | Na gaveta Listas… na variável varal | T7 Tela viva | Editor redesenhado | Gaveta 📝 Listas; **criar lista com**; ⚙️ abre e vai a oito espaços; o polvo aponta as luvas e as palavras entram; **definir varal para** abraça a lista | glow na gaveta e na engrenagem |
 | 9 | Cada valor da lista… é a posição | T5 Ideia-chave | Adesivo no varal | Os três primeiros pregadores enormes; a luva acende em ITEM, o número acende em POSIÇÃO; 2 s de respiro com a frase “ITEM = a luva · POSIÇÃO = o número” | holofote no pregador · mask reveal |
-| 10 | E para pedir uma só?… riu de cócegas | T7 → T2 | Tela viva + personagem | **em lista varal obter nº 3** dentro do mostrar; ▶️; a tela mostra peluda; a luva 3 desliza para o braço 3; cócegas; bolinha 3 acesa | **plano assinatura:** a câmera viaja da tela, pela corda, até o braço 3 |
+| 10 | E para pedir uma só?… riu de cócegas | T7 → T2 | Tela viva + personagem | **em lista varal obter nº 3** dentro do mostrar; ▶️; a tela mostra fofinha; a luva 3 desliza para o braço 3; cócegas; bolinha 3 acesa | **plano assinatura:** a câmera viaja da tela, pela corda, até o braço 3 |
 | 11 | Falta alguma?… oito braços | T5 Conceito (comédia) | Personagem + tela | Bruno estica uma luva reserva com etiqueta G; Lara balança o dedo aberto da mão inteira; **tamanho de varal**; um contador passa pelos oito pregadores; 8 | — |
 | 12 | O juiz já olhava… um de cada vez | T7 Tela viva | Editor + relógio | Um minuto no relógio; gaveta 👉 Para cada; o bloco abraça o mostrar; uma luzinha anda de pregador em pregador, parando em cada um; **UM DE CADA VEZ** | glow na luzinha |
 | 13 | Listrada, vapt!… Missão cumprida! | T14 Vitória | Personagem atuando | As luvas voam em ordem para os braços, e a Tela ganha uma linha para cada; na oitava, o pregador abre os olhos: o siri; pênalti em câmera lenta; a bola fura na pinça e cai antes da linha; 8 de 8; confete | motion blur na bola · pullback (2/2) |
@@ -49,20 +49,20 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 
 **Testes da metáfora:**
 - A corda é uma variável só, com vários valores em ordem; o primeiro pregador é o 1, como no editor.
-- Pegar o item 3 **não tira** a luva da lista: o bloco obter só lê. Na 10, o braço 3 recebe a luva, e no pregador 3 fica a silhueta dela, com a palavra “peluda” (o item continua na lista). Por isso o tamanho segue 8 na cena 11.
+- Pegar o item 3 **não tira** a luva da lista: o bloco obter só lê. Na 10, o braço 3 recebe a luva, e no pregador 3 fica a silhueta dela, com a palavra “fofinha” (o item continua na lista). Por isso o tamanho segue 8 na cena 11.
 - O número do pregador é a posição, nunca um número escrito na luva (número de camisa não serve para fazer conta).
 - “Tamanho” é a quantidade de itens, e não P, M ou G: a piada da cena 11 é o erro mais comum.
 
 **Cuidados de montagem:**
 - Contar sempre oito luvas, oito braços e oito pregadores. O siri é o oitavo pregador desde a cena 1, parado, com um piscar só; **sem** seta nem nome até a 13.
-- As luvas 1, 2 e 3 (listrada, xadrez, peluda) têm desenho bem diferente, igual do começo ao fim.
+- As luvas 1, 2 e 3 (listrada, xadrez, fofinha) têm desenho bem diferente, igual do começo ao fim.
 - Na cena 5, o polvo ainda está com o nó; ele se solta na 7, antes do braço 3 ser usado.
 - Na cena 13, só as três primeiras são ditas; as outras cinco passam na tela, com a linha de cada uma.
 - A oitava luva entra no braço com o siri na ponta; quem fura a bola é ele.
 - A tela da cena 11 mostra “8”, e não “tamanho: 8”.
 
 **Segurança:** a história é toda na areia, longe da água; ninguém encosta no siri de verdade (ele só mexe com a luva e a bola); o varal fica na altura das crianças, e ninguém brinca com a corda.
-**Peças 3D sugeridas (só objetos):** luva peluda, pregador, bola.
+**Peças 3D sugeridas (só objetos):** luva fofinha, pregador, bola.
 
 **Dúvidas (para o professor):**
 1. No editor, mostrar um valor lógico na tela escreve **true** e **false**, em inglês, e não “verdadeiro” e “falso” (rodei para conferir). Nenhuma atividade da missão mostra isso, mas um aluno curioso pode tentar. Por isso a cena 5 não usa a Tela do programa.
@@ -75,16 +75,16 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-3bim.md`, Missão 5 i
 ## O que mudou na montagem (31/12/2026)
 - **Mundo único:** uma praia só do começo ao fim, da esquerda para a direita: computador do time embaixo do guarda-sol, varal, gol com o polvo e a torcida. O mar fica ao fundo, atrás das dunas. A corda passa acima da cabeça das crianças, com as luvas ao alcance da mão.
 - **Polvo:** laranja, bigodinho, faixa do time (verde e amarela) na testa. O número fica numa munhequeira branca em cada braço, na ordem do leque: 1 em cima à esquerda … 8 em cima à direita. No nó, cada luva está num braço errado (nenhuma cai no certo por acaso), e o desenho é sempre o mesmo da cena 2 à 7.
-- **Luvas:** penduradas pela ponta dos dedos. Assim, quando a oitava entra no braço, o siri fica mesmo na ponta. 1 vermelha e branca, 2 xadrez azul, 3 roxa e peluda, 4 verde com flores, 5 azul com remendos, 6 dourada, 7 azul-escura com estrelas, 8 turquesa de bolinhas.
+- **Luvas:** penduradas pela ponta dos dedos. Assim, quando a oitava entra no braço, o siri fica mesmo na ponta. 1 vermelha e branca, 2 xadrez azul, 3 roxa e fofinha, 4 verde com flores, 5 azul com remendos, 6 dourada, 7 azul-escura com estrelas, 8 turquesa de bolinhas.
 - **Bloco “na lista … obter nº …”:** o editor de verdade escreve **“na lista varal obter nº 3”** (conferido no Blockly do portal, `lib/blockly/pt-br.js`), e não “em lista”. O vídeo mostra o nome real, que é também o que a voz diz. Os outros nomes e as cores saíram da mesma conferência.
 - **Cena 1:** o gol começa vazio; o polvo cai na areia em “polvo”. Depois, uma linha pontilhada liga cada luva ao braço do mesmo número. O placar entra em “serve”.
 - **Cena 3:** três valores (5, “polvo”, verdadeiro) com a etiqueta “tipo: ?”: os nomes dos tipos só aparecem nas cenas 4 e 5.
 - **Cena 4:** entrou “gol” + “aço” = “golaço” em “juntar e mostrar”. Nome, palavra e frase: “Bruno”, “gol”, “Vai, polvo!”.
 - **Cena 5:** a chave fica no meio, sem cor, entre uma resposta e outra. Bruno aperta a luva da ponta do nó: “nem uma gota!”.
-- **Cena 6:** Bruno pega a “peluda” com uma redinha de praia (ele não alcançaria a palavra); a palavra vem inteira. No fim ela ganha as aspas do bloco de texto: um texto só. Duas medidas mostram que ela é mais comprida que o polvo.
+- **Cena 6:** Bruno pega a “fofinha” com uma redinha de praia (ele não alcançaria a palavra); a palavra vem inteira. No fim ela ganha as aspas do bloco de texto: um texto só. Duas medidas mostram que ela é mais comprida que o polvo.
 - **Cena 7:** a caixinha já traz o nome “varal”. A etiqueta “tipo: texto” é riscada em “tipo” e vira em “outro”.
 - **Cena 8:** à direita, o varal desliza e a luva da vez para no meio; o polvo aponta com o braço do mesmo número.
-- **Cena 10 (plano assinatura):** o editor fica dentro da tela do computador. A câmera sai dela, segue uma luz pela corda (1, 2, 3) e acompanha a luva até o braço 3, sem corte. No pregador 3 fica a silhueta com a palavra “peluda”.
+- **Cena 10 (plano assinatura):** o editor fica dentro da tela do computador. A câmera sai dela, segue uma luz pela corda (1, 2, 3) e acompanha a luva até o braço 3, sem corte. No pregador 3 fica a silhueta com a palavra “fofinha”.
 - **Cena 11:** um contador soma os oito pregadores (o 3 conta, com a silhueta) antes de o programa rodar.
 - **Cena 12:** “uma por uma” são oito blocos iguais. Depois, a luzinha para nos oito pregadores, e um quadrinho mostra o valor de item em cada parada. Nada aparece na Tela do programa antes do clique em Rodar, na 13.
 - **Cena 13:** no varal ficam as silhuetas (a lista não muda). A bola contorna as luvas de 1 a 7, na ordem. O siri fura a bola, e ela cai murcha na areia, na frente da linha; só então a linha acende com o nome.

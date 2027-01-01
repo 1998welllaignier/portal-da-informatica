@@ -162,6 +162,13 @@ Um aluno de uma série **não assiste nem lê** o material de outra série, e n�
 - Se a tradução não diz nada ao aluno (ex.: pen drive ≠ "unidade caneta"), **ela fica de fora** e o termo é explicado pelo que é e faz. **Nunca traduzir só por fazer.**
 - Sigla é outra regra: diz o que as letras significam (CPU, *Central Processing Unit*, unidade central de processamento).
 
+## 🙊 REGRA: nada de palavra com duplo sentido (01/01/2027, professor: "Evite palavras que possam gerar duplo sentido. Gala, por exemplo, é um evento chique, mas eles entendem" outra coisa)
+- Vale para tudo que o aluno lê ou ouve: apostila, atividade, jogo, treino de digitação, prêmio, aviso, roteiro de voz, vídeo.
+- **Como conferir:** depois de pronto, releia com os ouvidos de um adolescente que procura piada em tudo. Olhe a palavra, a **combinação** (objeto comprido + verbo; algo que abre, incha ou endurece) e o **som** da junção entre duas palavras.
+- Exemplos que já saíram: *gala* → festa · *rabo* → cauda · *lamber* → provar · *tora* → tronco · *vara* → bastão ou haste · *botãozinho* (flor) → outra imagem · *mandioca* (nome de herói) → tapioca · *pozinho* → brilhinho.
+- Termo técnico e nome próprio ficam (disco rígido, Serra Pelada), de preferência longe de verbo que dê piada.
+- Não escreva o sentido feio em lugar nenhum do portal nem dos documentos: basta a troca.
+
 ## 🧰 REGRA: nada depende da máquina (20/12/2026, pedido do professor)
 - Fontes, imagens, bibliotecas e programas que um material precisa ficam **no repositório** ou são instalados pelo `ferramentas/preparar_maquina.sh` (que também confere tudo). Toda conversa nova roda o script antes de montar vídeo, desenho, PDF ou relatório.
 - Por quê: a máquina antiga tinha a fonte Poppins instalada por fora, sem registro; na máquina nova, o vídeo 06 saiu com a legenda esburacada e o nome do professor fora do selo.

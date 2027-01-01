@@ -66,6 +66,13 @@ function wt(k, w, n = 0) { const alvo = norm(w); let c2 = 0; for (let i = 0; i <
 
 /* ---------------- legenda de UMA linha, acendendo na palavra exata ---------------- */
 // o que a voz fala por extenso, a legenda escreve do jeito certo (VIDEO.trocas)
+/* ✂️ RECORTES (01/01/2027): tira uma palavra ou frase de um vídeo já pronto sem regravar a voz. VIDEO.recortes = [{ a, b, fica, m, prox }]
+   a, b = trecho tirado (tempo da voz ORIGINAL); fica = silêncio que sobra no lugar; m = margem em que a cena anda mais depressa, sem pulo;
+   prox = como a palavra seguinte passa a ser escrita. VIDEO.menos = total de segundos a menos (o montar.sh lê). A voz é cortada por conferencia/recorta-voz.py. */
+const REC = (VID.recortes || []).map(r => ({ fica: 0, m: .5, ...r })); let _d = 0; REC.forEach(r => { r.ra = r.a - _d; _d += r.b - r.a - r.fica; r.d = _d; });
+const tempoCena = r => { let d = 0; for (const c of REC) { const A = c.ra - c.m, B = c.ra + c.fica + c.m; if (r < A) return r + d; if (r < B) return lerp(c.a - c.m, c.b + c.m, (r - A) / (B - A)); d = c.d; } return r + d; };
+const tempoVoz = r => { let d = 0; for (const c of REC) { if (r < c.ra) return r + d; if (r < c.ra + c.fica) return c.a + (r - c.ra) * .001; d = c.d; } return r + d; };
+const tempoReal = t => { let d = 0; for (const c of REC) { const A = c.a - c.m, B = c.b + c.m; if (t < A) return t - d; if (t < B) return c.ra - c.m + (t - A) / (B - A) * (c.fica + 2 * c.m); d = c.d; } return t - d; };
 const TROCAS = VID.trocas || {};
 let LEG = null;
 function montarLegendas() {
@@ -79,6 +86,8 @@ function montarLegendas() {
           const pd = d.split(" "); const t0 = T[i], t1 = T[i + n - 1]; pd.forEach((p, z) => tok.push({ s: p, t: lerp(t0, t1, pd.length > 1 ? z / (pd.length - 1) : 0) })); i += n; feito = true; break; } }
       if (!feito) { tok.push({ s: ws[i], t: T[i] }); i++; }
     }
+    for (const c of REC) { const i = tok.findIndex(w => w.t >= c.a - .01 && w.t < c.b - .01); if (i < 0) continue; let n = 0; while (tok[i + n] && tok[i + n].t < c.b - .01) n++;
+      const fora = tok.splice(i, n), pont = (fora[n - 1].s.match(/[.!?…]+$/) || [""])[0]; if (pont && i && !/[.!?…:]$/.test(tok[i - 1].s)) tok[i - 1].s = tok[i - 1].s.replace(/,$/, "") + pont; if (c.prox && tok[i]) tok[i].s = c.prox; }
     // pedaços de uma linha: frase a frase, depois nas vírgulas, depois em partes iguais
     const frases = []; let cur = [];
     tok.forEach((w, i) => { cur.push(w); if (/[.!?…:]$/.test(w.s) || i === tok.length - 1) { frases.push(cur); cur = []; } });
@@ -254,6 +263,7 @@ function bilhete(x, y, t, s, texto) { g.save(); g.translate(x, y + Math.sin(t * 
 /* ---------------- o quadro ---------------- */
 function iniciarVideo(CENAS) {
   window.renderAt = async t => {
+    const voz = REC.length ? Math.min(tempoVoz(t), FIM - .001) : 0; if (REC.length) t = tempoCena(t);
     t = Math.min(t, FIM - .001); window.__txt = []; window.__modo = "cena";
     let k = 0; for (let i = 0; i < NC; i++) if (t >= INI[i]) k = i;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]);
@@ -261,10 +271,10 @@ function iniciarVideo(CENAS) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); g.globalCompositeOperation = "source-over"; g.filter = "none";
     if (VID.grao && typeof grao === "function") grao(VID.grao);   // ✨ granulado do vídeo todo (efeitos.js; só se o vídeo pedir)
     window.__modo = "fixo";
-    etapa(t, (CENAS[k] || {}).chip, INI[k] + .15); selo(t); legenda(t); window.__modo = "cena";
+    etapa(t, (CENAS[k] || {}).chip, INI[k] + .15); selo(t); legenda(REC.length ? voz : t); window.__modo = "cena";
   };
-  window.listaSons = () => { const s = []; CENAS.forEach(C => C && C.sons && C.sons().forEach(x => s.push(x))); return s.sort((a, b) => a[0] - b[0]); };
-  window.DEMO = { width: W, height: H, fps: 30, duration: FIM };
+  window.listaSons = () => { const s = []; CENAS.forEach(C => C && C.sons && C.sons().forEach(x => s.push(x))); return (REC.length ? s.map(x => [tempoReal(x[0]), ...x.slice(1)]) : s).sort((a, b) => a[0] - b[0]); };
+  window.DEMO = { width: W, height: H, fps: 30, duration: FIM - _d };
   /* 🔤 TRAVA DA FONTE (20/12/2026): a Poppins vem da pasta fontes/ do próprio repositório (não depende da máquina).
      Sem ela, a legenda sai com buracos entre as palavras e o nome sai da caixa do selo. O verificador reprova se
      window.__fonteOk ou window.__seloOk forem falsos. */

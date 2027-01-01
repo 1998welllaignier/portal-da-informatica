@@ -28,7 +28,7 @@ Dados sensíveis e LGPD!
 O Léo e a Bia foram ajudar numa estufa: um jardim de vidro em que cada planta guarda um dado de alguém. Na frente, girassóis com dados pessoais, informações que identificam a pessoa, como o nome e o telefone. No fundo, atrás de uma cortina de folhas, uma placa: com cuidado!
 
 [empolgado; depois, decepção]
-O Léo espiou: que plantinhas lindas! E ninguém vê? Abriu tudo e chamou visita. Entrou um bando de gafanhotos curiosos. Cutucaram, cochicharam, deram palpite. E as plantinhas, uma por uma, se fecharam.
+O Léo espiou: que plantinhas lindas! E ninguém vê? Abriu tudo e chamou visita. Entrou um bando de gafanhotos curiosos. Mexeram nas folhas, cochicharam, deram palpite. E as plantinhas, uma por uma, se fecharam.
 
 [em tom de descoberta; claro na definição]
 Existe mesmo uma planta assim: a dormideira, ou sensitiva. Encostou, ela se fecha. E há dados parecidos. Dado sensível é o dado pessoal mais delicado.
@@ -55,13 +55,13 @@ Terceiro, apagar: o endereço da lagoa antiga não era mais necessário. Quarto,
 Aí entrou um girino: também quero uma plantinha aqui! Calma, pequeno. Para dados de crianças, menores de doze anos, em geral a lei exige a autorização de um dos pais ou responsáveis. O sapo estufou o peito: o pai sou eu!
 
 [misterioso; depois claro]
-E quem confere se a lei é cumprida? Uma coruja de lupa! É a ANPD, Agência Nacional de Proteção de Dados: o órgão que fiscaliza a LGPD. Ela olhou folha por folha. O Léo até prendeu o ar.
+E quem confere se a lei é cumprida? Uma coruja de lupa! É a ANPD, Agência Nacional de Proteção de Dados: o órgão que fiscaliza a LGPD. Ela olhou folha por folha. O Léo até prendeu a respiração.
 
 [espantado; firme no conselho]
 Plim! No celular do Léo, um aplicativo, um programa de pôr bigode em foto, pediu o dado genético dele. Para pôr bigode?! Se um aplicativo pede um dado sensível de que não precisa, você não informa e conversa com um adulto.
 
 [carinhoso, quase em segredo; feliz no fim]
-O Léo pediu desculpa à joaninha, e os gafanhotos também. Depois, fechou a cortina de folhas. Silêncio. Chegou a médica do sapo, com autorização e mãos leves. E a plantinha da saúde, só para ela, se abriu em flor. Missão cumprida!
+O Léo pediu desculpa à joaninha, e os gafanhotos também. Depois, fechou a cortina de folhas. Silêncio. Chegou a médica do sapo, com autorização e muito cuidado. E, só para ela, a plantinha da saúde mostrou as folhas. Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Ao desbloquear o celular com a digital ou com o rosto. Numa ficha médica, na escola ou no posto de saúde. E quando um aplicativo pede para usar os seus dados.
