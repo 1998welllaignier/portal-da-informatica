@@ -64,16 +64,16 @@ Z 0          PORTA GRANDE (X -300 a 300)
 Z -60        FACHADA “TRIBUNAL DOS FATOS” · Z -640 a -60: calçada (cena 1: Léo em 1500 → 830, barraca de cenouras em 2400) · Z < -640: rua (ninguém pisa)
 ```
 - **Um lugar só, sem corte, da abertura à cena 13:** a porta da abertura é a mesma por onde a câmera entra na 2 e o cavalo entra na 13. De fora, o salão é visto de verdade pelo buraco da porta. Transição só na 14 e na 15.
-- **Voo assinatura (2):** a câmera entra pela porta, desce o corredor, para na notícia e dá a **volta completa no salão** (Léo → público e porta → Bia → juíza).
-- **O telão** é onde a investigação mostra tudo: conceitos (3, 6, 9, 10), a notícia ampliada (5), a foto (8 e 9) e o buscador. A Bia apresenta do púlpito e anda até lá, sem aparecer do nada.
+- **Voo assinatura (2):** a câmera entra pela porta, desce o corredor, para na notícia e vira pelo caminho curto: **Léo → notícia → Bia → juíza**.
+- **O telão** é onde a investigação mostra tudo: conceitos (3, 6, 9, 10), a notícia ampliada (5), a foto (8 e 9) e o buscador. A Bia apresenta do púlpito e anda até lá, sem aparecer do nada; fica nele até a nuvem de papel da 11 e volta para a mesa dela (188,6 a 190,1).
 - **Cena 1:** calçada na frente do próprio tribunal. Celular só com a manchete, sem foto (a foto é surpresa da 8).
-- **O que cai, e quando:** bigode 91,1 · gravata 107,3 · manga 125,5 · cartola 158,9 · botão 186,7 · terno 187,6. As luzinhas acendem no fim de cada passo (68,8 · 91,7 · 107,8 · 125,9 · 184,5); a cartola não acende luz, porque a foto não é um dos cinco passos.
+- **O que cai, e quando:** bigode 91,1 · gravata 107,3 · manga 125,5 · cartola 159,0 (com ela pula o primeiro botão, 159,1) · último botão 186,8 · terno 187,7. As luzinhas acendem no fim de cada passo (68,8 · 91,7 · 107,8 · 125,9 · 185,5); a cartola não acende luz, porque a foto não é um dos cinco passos.
 - **Cena 6:** a câmera entra no telão e corre de celular em celular, por um caminho com setas que apontam para o Léo (o sentido em que a notícia viajou). O post do dono é só texto: a foto ficaria antes da hora.
 - **Cena 7:** a data é um papelzinho que sai de dentro da manga, passa por cima da Bia e vira “há 3 anos”.
 - **Cena 8:** o público é visto de frente no “ooooh!”.
 - **Cena 9:** a foto é **uma só** (`fotoFesta`). O pedaço do Léo é o retrato da cabeça, e o corte passa logo acima da volta do elástico. No resultado, a moldura cresce até a foto inteira, com o tracejado mostrando o que o Léo tinha. Nada é carimbado em cima dela.
 - **Cena 11:** depois que o terno cai, uma nuvem de papel picado esconde o que havia dentro; três pares de olhinhos piscam, e as fofocas só aparecem em “Eram três”.
-- **Cena 12:** o carimbo NOTÍCIA FALSA cai na folha do texto, não na foto.
+- **Cena 12:** o dedo virou uma setinha de tela; o carimbo NOTÍCIA FALSA cai na folha do texto, não na foto.
 - **Cena 13:** o cavalo vem de frente pelo corredor, a passo, e depois de lado. O Léo oferece a cenoura pela ponta, nas palmas abertas. As três fofocas assistem, lado a lado no tablado. O celular mostra INCRÍVEL!!! num cartão, e a Bia passa a lupa para ele.
 - **Final (5,4 s):** o botão é clicado pela setinha (o martelo ficou no salão); o cavalo galopa no lugar com o cabinho, e as três fofocas conferem o próprio crachá.
 - **Saíram:** match cut e falha digital (a nuvem de papel conta melhor a queda do terno). **Efeitos:** pullback 1 (13) · letra-janela 1 · holofote 1 (11). Nenhuma peça 3D nem emoji do sistema.
@@ -87,3 +87,26 @@ Z -60        FACHADA “TRIBUNAL DOS FATOS” · Z -640 a -60: calçada (cena 1:
 - **Personagens:** `noticia` (roupa por peças, peito estufado, suor, olhinhos no paletó), `fofoca`, `torre`, `balaoCara`, `coruja` + `marteloC`, `cavalo` (de lado: passo, galope, mastigar, chifre torto), `cavaloF` (de frente).
 - **Objetos:** `cenoura` (com mordidas), `cabinho`, `cartola`, `bigodeD`, `gravataD`, `mangaD`, `ternoMonte`, `barraca`, `jornalI`, `unicI`, `lupaM`, `maoAberta`, `fotoJ`.
 - **Cuidado:** a foto usa um tempo fixo (`FTT`): foto não se mexe.
+
+### Júri e consertos (nota 8,2)
+**Obrigatórios**
+1. Voo da 2 pelo caminho curto, Léo → notícia → Bia (30,75 a 32,0), cerca de 63° com partida e chegada macias.
+2. Cada pessoa presa ao seu móvel (`naBancada`), e os bancos do público desenhados por fileira (`povo`): ninguém passa na frente da própria mesa nos giros.
+3. Chegada do cavalo (227,45 a 228,76): a câmera vira pela parede da direita, longe do telão, e chega ao Léo; o cavalo sai por um lado e entra andando em 228,8. Nunca há dois cavalos nem quadro vazio.
+4. Dois botões no paletó: um pula com a cartola (159,1), o outro na 11 (186,8). Depois, zero no paletó e dois no chão.
+5. Queda do terno: câmera mais perto (186,3 a 187,0), sem o Léo nem a Bia na frente.
+6. FAKE = FALSO fica até 185,1; a quinta luz só acende em 185,5.
+7. Data: a ponta do papel sai do punho (117,0), a Bia puxa (118,2 a 119,3) e ele voa até virar “há 3 anos” (120,06).
+8. FESTA À FANTASIA inteira desde 155,05; “outra cidade” pequena, na grama; a câmera já chegou em “voou”.
+9. Rabinho do balão a um palmo da coruja.
+10. Setinha de tela no lugar da mão solta.
+11. Placa BOATO mais baixa (Y 152 a 384): cabeça da Bia livre.
+12. A Bia termina de subir o púlpito enquanto a câmera vira (130 a 131).
+13. A cenoura fica na mão do Léo; o cavalo avança a cada mordida, e a última leva o cabinho com as folhas (231,1).
+14. Fofocas a 210 uma da outra, lupa quase transparente, cavalo menor e à esquerda.
+
+**Extras:** a) barraca fora do quadro no celular · b) olhos do Léo abertos de 8,7 a 10 · c) prima inteira · d) luzinhas longe do topo e do selo · e) MISSÃO CUMPRIDA acima da coruja · f) olhinhos a mais em cima da gravata, botões empurrados · g) três balõezinhos de pensamento em linha · h) bigode cai sem passar pelos olhos · i) balões à esquerda, rabinho na boca do Léo · j) “unicórnio?” e vagas tracejadas desde o começo · k) título da abertura mais alto e fino · l) cartola voa para a esquerda, e o rótulo some enquanto ela passa.
+
+**Achados na revisão:** nos giros, o que está no telão agora acompanha a inclinação da moldura (`telaoTorto`, em tiras de 2 px); o balão “Se tem foto, é verdade?” nasce quando o Léo entra no quadro (138,25), e não em cima da Bia.
+
+**Ficou como está:** a volta do público para a juíza (137,25 a 138,4) ainda é de 180° em 1,15 s, porque a fala não dá mais tempo; em 186,1 aparece uma beirada do Léo durante a aproximação. A silhueta da abertura não mudou de tamanho.
