@@ -86,3 +86,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Ainda atrás da cozinha (desenho e descrição do professor): **pia de inox** simples apoiada em duas muretinhas de cimento, depois da porta da salinha, **telhadinho** com estrutura de ferro preto (metalon) sobre a porta e a janela dela, e uma **mureta** que sai do muro e vai estreitando o corredor.
 - No fim, atrás da quadra, um poste com uma caixa simples, desenhados de forma genérica.
 - **Corredor da quadra** (desenho do professor): entre a parede da cozinha e a tela da quadra, liga o pátio do recreio à parte de trás; portão verde de chapa, sem grade, do lado de trás. A grade da quadra segue reta nessa linha até a frente; entre ela e o pátio, chão de bloquinho com a grelha verde para escoar a água.
+- As **pilastras do telhado da quadra** ficam embutidas na linha da grade (não no corredor); o telhado termina nelas, com um beiral curto em cima da grelha.

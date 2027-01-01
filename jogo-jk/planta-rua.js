@@ -67,7 +67,7 @@ window.JK_RUA = (() => {
     /* grelha verde entre a quadra e o pátio, para escoar a água */
     { t: "grelha", x: -1.3, z: 16.8, olha: "l", larg: 31.2, y: .016 },
     /* portão verde de chapa entre o corredor da quadra e a parte de trás */
-    { t: "portaoChapa", x0: -2, x1: -.62, fim: 0, z: 1 },
+    { t: "portaoChapa", x0: -1.79, x1: -.4, fim: 0, z: 1 },
     /* arandelas nos muros, dos dois lados */
     ...[16.8, 20.7, 24.6, 28.5, 32.4, 36.3].flatMap(x => [1, -1].map(s => ({ t: "arandelaMuro", x, z: -3.2 - (x - 15.4) * .0729 + s * .1, olha: s > 0 ? "s" : "n" }))), ...[3, 7, 10.6].map(x => ({ t: "arandelaMuro", x, z: -3.09, olha: "s" })),
     /* portãozinho de duas folhas entre o corredor de trás e o estacionamento, aberto para o aluno passar */
