@@ -68,16 +68,16 @@ Z 1900–6300  O LAGO (margem de areia ondulada)      patos de Z 2120 a 4500 · 
 Z 1720–1730  grama de dentro: mochila (130) · patinete (890)
 Z 1500  CERCA baixinha, de ponta a ponta ........ PORTÃO (X 790, vão de 560 a 1020)
 Z 1400  TOCO do porteiro (X 400)
-Z 1330  Júlia (−180) · Rafa (90) · lugar de cada visitante (1230)      a fila chega pela direita
+Z 1330  Júlia (−240) · Rafa (30), na 13 em −420 e −150 · lugar de cada visitante (1230)      a fila chega pela direita
 Z 1280  ÁLBUM no cavalete (X −1000, 660 de largura) · Rafa (−1480) e Júlia (−520) dos dois lados
 Z 1000–1060  AS QUATRO PEGADAS: 1 (−820) · 2 (−435) · 3 (−50) · 4 (335), no caminho de terra que sai do lugar do ovo e vai até o portão
 Z 900  lugar do ovo: o carrinho para em X −1500      Z 1150  toco com o tablet do chatbot (X 2720), do lado de fora, com a pata (2480)
 ```
 - **Um lugar só, sem corte, da abertura à 6, na 8 até o portão da 9, na 10 e na 13.** Transições: cortina (7), reta (8), portão que vira filtro do e-mail (146,9), cortina (10), para cima (11), reta (12), cortina (13), para cima (14), cortina (15).
 - **Voo assinatura:** 37,3 a 39,6 s, do peito do Quá até o alto, com as quatro pegadas, o portão e o lago no mesmo quadro; volta de 44,5 a 46. De novo na 8: começa do alto (120,8) e desce até a pegada 3 (122,9).
-- **Pegadas:** 1 verde em 53,4 · 2 em 62,6 · 4 VERMELHA em 66,7, apaga em 131,0 (“Tudo”) · TESTAR ganha o nome em 127,1 e acende em 144,65 · 4 verde em 146,1. O painel do alto repete as quatro, sempre no mesmo lugar, com um risco cinza no lugar do nome até a voz dizer. Na 4, o salto por cima da 3 está à vista (64,96 a 65,83), e ninguém comenta.
-- **O Quá** é sempre desenhado de frente. As asas são braços de mola que esticam até o visitante; quando cruzam, a mão dá a volta por fora, sem passar no rosto. No toque, o carimbo deixa uma ficha no ar, acima da coisa: nada cobre o visitante.
-- **O ovo de metal** tem dobradiça: a tampa abre para o lado e vai embora com o carrinho.
+- **Pegadas:** 1 verde em 53,4 · 2 em 62,6 · 4 VERMELHA em 66,7 · na 8, as três apagam em 131,0 (“Tudo”); a 1 volta em 136,85 (álbum novo completo) e a 2 em 138,5 (o Quá acabou de folhear) · TESTAR ganha o nome em 127,1 e acende em 144,65 · 4 verde em 146,1; o painel com as quatro verdes fica até 148,5. O painel do alto repete as quatro, sempre no mesmo lugar, com um risco cinza no lugar do nome até a voz dizer. Na 4, o salto por cima da 3 está à vista (64,96 a 65,83), e ninguém comenta.
+- **O Quá** é sempre desenhado de frente. As asas são braços de mola que esticam até o visitante; quando cruzam, a mão dá a volta por fora, sem passar no rosto. No toque, o carimbo deixa uma ficha no ar, acima da coisa: nada cobre o visitante. Na mochila (5 e 13), a ficha cai ao lado dela, com contorno brilhante e tracinho.
+- **O ovo de metal** tem dobradiça: a tampa abre para o lado, e o ovo se fecha vazio quando o Quá pula (21 s).
 - **Cena 2:** no lugar do espelho d’água (ele ficaria do lado de dentro da cerca), um pato de verdade para na frente do Quá, e ele fica com um “?”: prova melhor que ele não sabia o que era um pato.
 - **Patos do lago:** só amarelos até a 9 (por isso o Rafa só tinha foto de pato amarelo); de todas as cores na 13, com a pata de colar na frente.
 - **Álbum:** fechado até “juntou fotos”. Primeira leva: 6 patos amarelos; pedras, malas, bola vermelha e guarda-chuva roxo. Etiquetas só em “resposta certa”. Álbum novo: 3 amarelos, 2 brancos, 2 cinzentos, 2 malhados; do outro lado, girassol, patinete, capacete, regador e guarda-chuva amarelos. **Banana e pata de colar não entram no álbum**: são as “fotos novas” da 9.
@@ -88,7 +88,7 @@ Z 900  lugar do ovo: o carrinho para em X −1500      Z 1150  toco com o tablet
 - **Cena 13:** luz de fim de tarde; pausa de 229,9 a 230,6 antes do NÃO É PATO.
 - **Final (5,4 s):** as quatro pegadas acendem uma a uma com a voz; o Quá entra, carimba a tela e acena.
 - **Etiquetas neutras:** DIA DE INAUGURAR, É O QUÁ!, OLHE O CHÃO, O QUÁ ESTUDA, A FILA, DE VOLTA ÀS FOTOS, COM GENTE, O CHÃO DE NOVO, HORA DO TESTE, A PATA PERGUNTA, NA ESCOLA, UMA GOTA, NO FIM DA TARDE, NO DIA A DIA.
-- **Definições inteiras na tela:** IA 6,5 s · DADOS 3 · PADRÃO 3,4 · VIÉS 6,9 · RECONHECIMENTO FACIAL 3,8 · TESTAR 4 · SPAM 6,5 · CHATBOT 4,3 · PLÁGIO 4,8 · IMPACTO 3,6 · DEEPFAKE 7 · RECOMENDAÇÃO 3,4.
+- **Definições inteiras na tela:** IA 6,5 s · DADOS 3 · PADRÃO 3,4 · VIÉS 6,9 · RECONHECIMENTO FACIAL 3,8 · TESTAR 4 · SPAM 6,5 · CHATBOT 1,4 (só na voz; CHAT = conversa desde 160,6) · PLÁGIO 4,8 · IMPACTO 3,6 · DEEPFAKE 7 · RECOMENDAÇÃO 3,4.
 - **Tempo das palavras** acertado em todas as cenas pela onda e pelo Whisper, pedaço por pedaço entre as pausas (palavras.js e palavras.json). Maiores diferenças: 2 (“a IA: programas”, meio segundo mais tarde), 12 (“tecnologia causa”, 0,8 s mais cedo). O texto não mudou.
 - **Saíram do plano:** pullback, letra por letra e holofote das funções da casa (o recuo é da câmera do próprio mundo). Letra-janela 1 · nenhuma peça 3D nem emoji do sistema.
 - **Conferido:** 55 tempos em ordem direta e inversa, idênticos; cerca de 25 ms por quadro.
@@ -99,3 +99,18 @@ Z 900  lugar do ovo: o carrinho para em X −1500      Z 1150  toco com o tablet
 - **Lugar:** `agua`, `margem`, `cerca`, `arco` (o letreiro aparece inteiro ou não aparece), `folhas` (portão que abre), `caminho`, `toco`, `pegadas` e `contPe` (pegada de pato), `painel`.
 - **Álbum e coisas:** `album`, `fotoA`, `fotoG`, `bananaI`, `patineteI`, `mochilaI`, `malaI`, `pedraI`, `girassolI`, `capaceteI`, `regadorI`, `guardaI`, `bolaI`.
 - **Informação:** `rosto` e `foneR` (rostos com o mesmo tamanho), `tablet`, `caraBot`, `carta`, `sinoI`, `vitoria`, `telaVideo`, `cadeado`, `fichaD`, `cartao11`, `cartao14`.
+
+### Júri e consertos (nota 8,6 · 8 obrigatórios)
+**Obrigatórios**
+1. **“Tudo de novo!”:** a 1, a 2 e a 4 apagam em 131,0; a 1 reacende em 136,85, e a 2 em 138,5.
+2. **COR ✓** fica até 93,7; depois, uma tira com os seis patos amarelos e “COR ✓” segue embaixo da definição de VIÉS, com os patos andando e um grifo que acompanha a voz linha por linha.
+3. **Cena 7:** todos com a mesma sobrancelha reta e suave (`sereno` no `ator`); a 12ª foto do treino virou um homem de barba e camisa verde, bem diferente da moça testada.
+4. **USAR verde:** painel com as quatro verdes até 148,5, por cima da passagem para o filtro; a etiqueta acompanha a câmera até o portão (147,1).
+5. **“programa que conversa”** só em 163,6; antes, barrinha cinza.
+6. **Carimbo na mochila:** ficha ao lado dela, contorno brilhante e tracinho (`fichaMoch`), em 76,6 e em 230,6 a 234,8.
+7. **Folgas:** acento de VIÉS, botões “cinema” e “parque”, pegadinha do painel longe do C de COLETAR.
+8. **Arco preto (45,6 a 54,3):** era a asa do Quá, colada na lente; ele some antes de chegar perto demais.
+
+**Também**
+- **a.** O ovo se fecha, e acabou a “barbatana”. **b.** ÁLBUM escrito desde o começo. **c.** O Quá chega ao toco antes, e é o Rafa quem passa na frente (68,6 a 68,9), com o rosto livre. **d.** A foto cresce e encolhe na mão da Júlia, com o carimbo preso a ela. **e.** TESTAR na grama, ao lado do Rafa. **f.** Mais uma carta no filtro. **g.** Pata mais para trás. **h.** Topete da máscara inteiro. **i.** Cabeça da Júlia inteira no videozinho. **j.** Um palmo entre o Rafa e o professor, de sobrancelha suave.
+- **k.** O voo de 145,05 a 145,75 passa por um ponto em que nem o álbum nem o toco mostram o Quá: é ali (145,3) que ele troca de lugar. **l.** Plano da dupla sem o portão (232,5 a 234,6).
