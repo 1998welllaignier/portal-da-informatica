@@ -63,14 +63,14 @@ Um lugar só, em perspectiva de verdade. X = direita, Z = fundo, e o chão tem *
  Z 6200  JORNAL DA CIDADE (−2300)
          caminho largo (560) faz a curva: X 300 → −700 (Z 6200) → 200 (Z 8800)
  Z 3900                                        BICA DA UNIVERSIDADE (1000)
- Z 3600  TERREIRO redondo de areia (X −660 a 1240) · PEDRA DA JARRA (130) · polvo (−360), Bia (400) e Léo (640) nas cenas 10 e 11
- Z 2900          LOJINHA (−450), na beira do caminho
+ Z 3600  TERREIRO redondo de areia (X −660 a 1240) · PEDRA DA JARRA (130) · polvo (−360), Bia (400) e Léo (684) nas cenas 10 e 11
+ Z 2900  LOJINHA (−860), na beira do caminho, que faz uma curva até perto dela (meio do caminho em X 50)
  Z 1500  FONTE BRILHANTE (−700)        caminho (X 20 a 580)
  Z 1290  Léo (0) e Bia (285) nas cenas 4 e 5
  Z 420   entrada do vale: a dupla na cena 1
  Z 300                                                         BICICLETA encostada na cerca (2100), cena 15
 ```
-**Voo assinatura (8):** sobe da bica → para na frente do jornal → atravessa o vale pelo alto → para na frente do .gov.br → recua e sobe até ver as três fontes ao mesmo tempo, com os três jatos caindo na jarra (132,7 a 134,5 s).
+**Voo assinatura (8):** sobe da bica → para na frente do jornal → atravessa o vale pelo alto → para na frente do .gov.br → recua e sobe até ver as três fontes ao mesmo tempo, com os três jatos caindo na jarra (132,8 a 134,5 s). **Subida (6):** a dupla vira de costas e sobe o caminho na frente da câmera (89,9 a 93,4 s).
 
 **A SALA DE AULA (fim da 1, 2, 3 e 13)**, também em perspectiva: lousa no fundo (X −360, Z 2600), mesa da jarra (−420, 1480), Léo à esquerda da mesa (−690), Bia à direita (−160; na 2, à esquerda do Léo), seis alunos sempre nos mesmos lugares (ruiva, cachos e faixa no degrau; boné, óculos e coques na frente).
 
@@ -91,7 +91,7 @@ Um lugar só, em perspectiva de verdade. X = direita, Z = fundo, e o chão tem *
 - **Etiquetas neutras:** O TRABALHO, NA SALA, A PERGUNTA, DE VOLTA, MAIS ACIMA, O VALE INTEIRO, E AGORA?, AS PLAQUINHAS, A LOJINHA, O DIA, NO DIA A DIA.
 - **Legenda (trocas):** 8: “ponto gov ponto bê érre” → “.gov.br”.
 - **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta: 4, “Nenhum autor”, “Nenhuma data”, “Quem contou?”; 5, “placa”; 6, “polvo”; 7, “Tinha data”; 9, “Calma!” 144,48; 10, “O polvo contou os dele, ofendido” 164,08 a 165,57, “oito!” 166,46 (estava em 167,06), “Relevância” 167,67, “fala” 168,79. O texto não mudou.
-- **Efeitos:** pullback 2 (8 e 13) · match cut 0 · letra-janela 1 · falha digital 1 (4) · holofote 4 e 5 (fraco) e 11 (ponto final). Nenhuma peça 3D nem emoji do sistema.
+- **Efeitos:** pullback 2 (8 e 13) · match cut 0 · letra-janela 1 · falha digital 1 (4) · holofote 4, 5 e 11 (fraco). Nenhuma peça 3D nem emoji do sistema.
 - **Som:** efeitos fortes caem nas pausas; em cima da voz, só estalinhos.
 - **Final (5,8 s):** o polvo chega a pé, olha a bicicleta, balança a cabeça que não e segue acenando com quatro braços.
 
@@ -101,3 +101,18 @@ Um lugar só, em perspectiva de verdade. X = direita, Z = fundo, e o chão tem *
 - **Informação:** `glifo` e `jorro` (letrinhas, números e desenhos carimbados: rápido, e não conta como texto da tela), `repuxo`, `bacia`, `fofa` (espuma).
 - **Objetos:** `jarra`, `painelJ`, `pergunta`, `plaq`, `folhaP`, `cartazMao`, `navegador`, `calendario`, `correnteD`, `app`, `loja`, `bici`, `cerca`, `quebra`.
 - **Cuidado técnico:** quem usa `PR()` antes de `cenarioV`/`cenarioS` precisa da câmera armada; `fundoVale` e `sala` já fazem isso na primeira linha.
+
+### Júri e consertos (nota 8,3)
+1. **Viés (193–197,9 s):** placa à direita; a balança começa reta e pende em “puxa” (194,7 s), à vista. A loja fica num plano um pouco mais aberto.
+2. **FONTE CONFIÁVEL (135,2–142,8 s):** placa de 850 px no vão entre o jornal e o .gov.br, título em duas linhas; a câmera fica no plano geral até 143 s, com os três nomes e os três jatos à vista (os jatos passam mais baixo).
+3. **Subida (89,9–93,4 s):** os dois viram de costas (`nuca`, `viraDe`) e sobem o caminho de verdade, à frente da câmera, diminuindo com a distância; na chegada, viram de frente.
+4. **A Bia pega a jarra (189,3–190,4 s):** vai até a pedra, estende a mão e ergue a jarra; o rolo do Léo fica sempre na mesma mão; o polvo muda de pose aos poucos.
+5. **Lojinha:** saiu do meio do quadro (X −860). A câmera recua até ela, e ela entra pela lateral, sem transparência.
+6. **Definições inteiras na tela:** a frase acende toda no começo da explicação e fica: BOATO 3,3 s · FONTE 2,8 · LINK 5 · CORRENTE 4,7 · APLICATIVO 3,7 · FONTE CONFIÁVEL 6 · PRECISÃO 4 · ADEQUAÇÃO 3,2 · VIÉS 3,6 e 4,4.
+7. **Corrente:** desenho menor, com mais de 30 px de folga embaixo e do lado.
+8. **Palmas (221–226 s):** a turma se levanta; as mãos abrem ao lado do rosto e se encontram embaixo do queixo, com risquinhos.
+9. **Saída do vale (16,5–17,3 s):** a Bia sai primeiro, e o Léo nunca a alcança.
+10. **“para cientistas”** virou o cabeçalho da própria página.
+11. **Sala:** plano mais aberto em 44–53,5 e 217–226 s, e degrau da fileira de trás mais baixo: nenhum aluno atrás do painel, e o cartaz inteiro.
+- **Também:** letrinhas na espuma, bico e vidro transparente na jarra · painel apagado (sem esvaziar) nas cenas 10 a 12 · riscos na placa vermelha antes da voz · recuo do voo em 1,65 s, por cima da bica · o Léo entra de longe na fonte · faixa escura atrás do subtítulo amarelo · câmera mais perto do polvo na contagem · o círculo do ponto final some antes da página · folga no cartaz da loja · etiquetas da cena 13 mais altas · três molduras vazias desde o título na 14 · o Léo dá um passo e pousa a jarra na mesa (34,9–35,4 s).
+

@@ -20,7 +20,7 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-3bim.md`, Missão 5 i
 | 8 | Lanterna precisa ver… força do hábito! | T5 Teste | Personagem atuando | A tábua dourada em cima; porta dos contatos: NÃO; porta da localização: NÃO; o desenho de uma lâmpada: SIM; o vaga-lume passa de verde a vermelho | glow na porta falada |
 | 9 | Dim-dom!… onde você está | T5 Teste | Personagem atuando | A abelha chega com o mapa debaixo da asa; pede **uma** chave; a tábua responde SIM; ela abre o mapa: um caminho pontilhado que só começa quando o pino “você está aqui” acende | mask reveal no caminho |
 | 10 | E a chave nem precisa… a porta tranca | T5 Conceito | Cena em dois tempos | Palquinho do grilo: a janela do karaokê aberta na tela → a chave do microfone brilha e a porta abre; a janela se fecha → a chave se apaga e a porta tranca; placa PERMITIR SÓ DURANTE O USO | match cut (2/2): janela fechando → porta fechando |
-| 11 | A segunda é perguntar sempre… é você! | T5 Conceito | Duas portas lado a lado | Porta com campainha: um bichinho genérico bate, espera, o Léo decide; ele volta outro dia e bate **de novo** (PERGUNTAR SEMPRE); depois, porta fechada com um tapetinho “hoje não” (NÃO PERMITIR); no fim, as três placas juntas e o Léo no meio | split text nas três escolhas |
+| 11 | A segunda é perguntar sempre… é você! | T5 Conceito | Duas portas lado a lado | Porta com campainha: um bichinho genérico bate, espera, o Léo decide; ele volta outro dia e bate **de novo** (PERGUNTAR SEMPRE); depois, porta fechada com um tapetinho “FECHADA” (NÃO PERMITIR; “hoje não” seria a resposta do PERGUNTAR SEMPRE); no fim, as três placas juntas e o Léo no meio | split text nas três escolhas |
 | 12 | E quem já entregou tudo?… uma por uma | T7 Tela viva | Tela do celular + quadro | Engrenagem **CONFIGURAÇÕES** vira a sala do quadro de chaves; na linha da lanterna, cinco botões ligados se desligam, e a cada um uma cópia some da argola e a carinha do vaga-lume some do gancho: cinco toques, cinco chaves; na argola sobra só a da bicicleta; a abelha e o grilo continuam no quadro, cada um com a sua | mask reveal em CONFIGURAÇÕES |
 | 13 | Mas, sem chave nenhuma… Missão cumprida! | T14 Vitória (ecoa a 1) | Personagens felizes | Suspense; Léo toca no botão, e o quarto inteiro se ilumina; a meia embaixo da cama, com o biscoito; o vaga-lume devolve a sexta chave, come o biscoito e se deita na meia; confete | pullback (1/2): do quarto aceso para a casa-celular inteira, com as portas trancadas para ele |
 | 14 | Onde eu uso isso?… em Configurações | T15 Onde eu uso | Adesivos do dia a dia | Três adesivos: jogo inventado com o pedido na tela (o botão não aparece apertado), a pergunta da localização, a engrenagem | wipe na entrada |
@@ -59,7 +59,7 @@ Z:  −2000        70–770       860–1720        3040   3680   4320   4960   
 De frente para a parede, Z cresce para a direita da tela (`FR(uc, s)`). As pessoas pisam em X = −430. Porta: 380 × 500, dobradiça à direita, com um quartinho de 460 de fundo (`sala`).
 **Planta do QUARTO:** fundo em Z = 1300; bicicleta (X −850), samambaia (−480), janela (−210), cartaz (430), cama (200 a 1040, Z 1010 a 1290), tapete no meio, Léo deitado em X −90, Z 850. O mesmo na 1, 7, 13 e 15.
 - **Passagem:** `dentro(t)` (0 = quarto, 1 = casa); entre um e outro, a câmera atravessa a tela do celular da mão do Léo (`portal`): 23,3 s (entra), 104 s (sai), 108,4 s (entra), 202,2 s (sai).
-- **Voo assinatura (2):** entra na tela, desce o corredor atrás do vaga-lume, passa pelas cinco portas (cada cadeado estala) e volta de frente para o quadro.
+- **Voo assinatura (2):** entra na tela, desce o corredor, passa pelo quadro, pelo vaga-lume e pelo Léo (que abre caminho) e para de 30,3 a 30,8 s com as cinco portas à vista (cada cadeado estala). Volta de frente para o quadro em 1,25 s.
 - **Um lugar só:** 2 a 12 são o mesmo corredor. As placas (3), “o tempo todo” e as três escolhas (10 e 11) entram por cima com uma cortina que varre. Transição comum só na 1, 14 e 15.
 - **Abertura:** o vaga-lume, de luz apagada, aperta um **interruptor** na parede, e as portas acendem uma por uma.
 - **Léo** também está dentro da casa, como dono dela, da 2 à 13. A Bia entra na casa na 7.
@@ -70,8 +70,8 @@ De frente para a parede, Z cresce para a direita da tela (`FR(uc, s)`). As pesso
 - **Cena 8:** em vez das portas 3 e 4 (longe da tábua), três plaquinhas penduradas ao lado dela: agenda, pino e a luz do celular.
 - **Cena 9:** depois do SIM, a abelha recebe a cópia e vai até a porta 3; o mapa abre ao lado. O caminho só começa depois do “você está aqui” (151,4).
 - **Cena 10:** a janela do karaokê se fecha, a tela inicial continua acesa, a porta fecha e o cadeado estala. A primeira escolha é mostrada sem bicho nenhum ao lado.
-- **Cena 11:** dia e noite: o aplicativo bate, ganha um “Hoje pode!”, volta e bate de novo. As três placas juntas, com o Léo no meio.
-- **Cena 12:** cinco toques em 197,7 · 198,3 · 198,9 · 199,3 · 199,5. No celular, só os desenhos das portas, sem o caminho do Android.
+- **Cena 11:** dia e noite: o aplicativo bate, ganha um “Hoje pode!”, volta e bate de novo. As três placas juntas, na mesma base, com o Léo no meio, embaixo delas.
+- **Cena 12:** cinco toques em 197,65 · 198,1 · 198,6 · 199,1 · 199,6 (um na primeira “uma”, outro na última). No celular, só os desenhos das portas, sem o caminho do Android.
 - **Cena 13:** o pullback recua no quarto aceso, e um celular ao lado mostra a casa com as cinco portas trancadas (em vez de sair de novo pela tela).
 - **Cena 15, a meia (contradição do plano):** na 13 o vaga-lume dorme na meia amarela, e na 15 o Léo está com as duas calçadas. Por isso, na 15 ele ganhou **outra meia, azul de listras**; a amarela voltou para o pé do Léo.
 - **Etiquetas neutras:** CADÊ A MEIA?, IMAGINE, PALAVRA NOVA, CINCO PEDIDOS, DE PORTA EM PORTA, E A LUZ?, O TESTE, OUTRA VISITA, TRÊS ESCOLHAS, DÁ PARA MUDAR?, E AGORA?, NO DIA A DIA.
@@ -82,3 +82,13 @@ De frente para a parede, Z cresce para a direita da tela (`FR(uc, s)`). As pesso
 - **Gente:** `LEO` com `pes` (meia e pé descalço; `meias: 2` calça as duas), `leoDeitado`, `cabecaSo`. **Bichos:** `vagalume`, `abelha`, `grilo`, `bichinho` (aplicativo sem nome), `carinha`, `dorminhoco`, `saquinho`.
 - **Lugares:** `casa` (corredor), `porta`, `sala`, `noMuro` (desenho preso na parede em qualquer ângulo), `quarto`, `cama`, `portal` (atravessar a tela do celular).
 - **Objetos:** `chave`, `argola`, `quadro`, `tabua`, `icone` (câmera, microfone, pino, agenda, foto, bicicleta), `cadeado`, `mapaD`, `agendaG`, `telaInicial`, `engrenagem`, `trio`, `portaG`, `samambaia`, `bicicleta`, `meiaS`, `rabisco`, `livre` (texto do cenário some quando passa atrás do selo ou da etapa).
+
+### Júri e consertos (01/01/2027, nota 8,7)
+Aprovados: corredor, contagem das chaves e luz apagada.
+1. **Tapete do NÃO PERMITIR:** “FECHADA” no lugar de “hoje não”, mais alto e com folga. “Hoje não” é resposta do PERGUNTAR SEMPRE, e o Básico cobra essa diferença.
+2. **Resumo das três placas:** portas menores e na mesma base; o Léo fica embaixo, com a cabeça livre.
+3. **Meia e biscoito:** desenhados depois do brilho. O biscoito só sai da meia, num pulinho, em 211,55. Etiqueta mais à direita, câmera mais aberta, argola inteira.
+4. **Volta do voo:** parada de 30,3 a 30,8 s e retorno suave de 1,25 s.
+5. **Cinco toques** com meio segundo entre eles; “uma por uma” acertado na onda (199,05 · 199,27 · 199,53).
+- **Também:** quadro, vaga-lume e Léo saem pela lateral, sem ficar transparentes (o quadro visto de lado é esticado coluna por coluna, `noMuroFino`) · o aplicativo bate na porta de verdade · fio de “luz apagada” até a barriga · a tábua sobe por trás da Bia · entrada menor em DURANTE O USO · Léo ao lado da barra e das três escolhas (153 a 160,5 s) · PERMITIR centrado, com o dedo embaixo do texto · virada de 0,2 s quando a argola troca de lado (`VIRA`) · abelha chega na palavra · mergulho de 0,3 s na meia · troca de pose do Léo fora da tela · celular longe do rosto do Léo em 192 s · parte de baixo do estrado e sombra debaixo da cama · ícone da tela inicial virou um livro marrom · pergunta de ouro 60 px mais alta · tela pisca com 0,7 s por volta.
+- **Quadro sozinho = quadro em sequência:** 36 tempos em ordem direta e inversa, idênticos. A diferença de 1 nível de cor vinha de um estado interno do navegador; `g.reset()` no começo de cada quadro resolveu.
