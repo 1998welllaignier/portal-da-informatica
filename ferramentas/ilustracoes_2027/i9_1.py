@@ -86,7 +86,7 @@ c.append(t(290, 222, "sem voltas", 12, "verde", 800))
 c.append(caixa(384, 20, 340, 230, cor="vermelho", fundo="vermelho_c", rx=16, larg=3) + t(554, 48, "✖ NÃO É ÁRVORE: tem ciclo", 16, "vermelho", 800))
 Vb = {"A": (554, 80, "A"), "B": (474, 170, "B"), "C": (634, 170, "C")}
 c.append(grafo(Vb, [("A", "B", ""), ("B", "C", ""), ("A", "C", "")], r=18))
-c.append(seta(600, 220, 510, 220, "vermelho", 3, curva=30) + t(554, 244, "A → B → C → A: volta ao começo", 12, "vermelho", 800))
+c.append(seta(600, 200, 510, 200, "vermelho", 3, curva=24) + t(554, 239, "A → B → C → A: volta ao começo", 12, "vermelho", 800))
 fig("m2", "Regra Por quê Tem uma raiz", "À esquerda, em verde, uma árvore: A em cima, ligada a B e C; B ligada a D e E; sem voltas. À direita, em vermelho, um grafo com ciclo: A, B e C ligados em triângulo, dá para sair de A e voltar a A; por isso não é árvore.",
     744, 264, "".join(c), "Árvore não tem voltas: entre dois vértices há um só caminho.")
 
@@ -103,7 +103,7 @@ c.append(seta(300, 60, 220, 120, "verde", 3) + t(240, 84, "sim", 13, "verde", 80
 folhas = [(100, "🖥️ Monitor", "verde"), (280, "⌨️ Teclado", "vermelho"), (460, "✏️ Lápis", "verde"), (640, "🪑 Cadeira", "vermelho")]
 for i, (x, txt, cor) in enumerate(folhas):
     px = 190 if i < 2 else 550
-    c.append(seta(px + (-40 if i % 2 == 0 else 40), 172, x, 222, cor, 2.5) + t((px + x) / 2 + (-30 if i % 2 == 0 else 30), 192, "sim" if i % 2 == 0 else "não", 12, cor, 800))
+    c.append(seta(px + (-40 if i % 2 == 0 else 40), 172, x, 222, cor, 2.5) + t((px + x) / 2 + (-34 if i % 2 == 0 else 40), 192, "sim" if i % 2 == 0 else "não", 12, cor, 800))
     c.append(caixa(x - 66, 228, 132, 40, cor="roxo", fundo="roxo_c", rx=20, larg=2.5) + t(x, 254, txt, 14, "tinta", 800))
 c.append(t(370, 300, "◆ amarelo = pergunta · roxo = decisão (folha) · 4 folhas · profundidade 2", 13, "tinta", 700))
 fig("m3", "Pergunta 1 Pergunta 2 Folha (resposta)", "Árvore de decisão: a pergunta da raiz é eletrônico? Pelo galho sim vem tem tela? (monitor ou teclado); pelo galho não vem serve para escrever? (lápis ou cadeira). As perguntas são losangos amarelos, os galhos sim são verdes, os não são vermelhos e as folhas roxas são as decisões.",

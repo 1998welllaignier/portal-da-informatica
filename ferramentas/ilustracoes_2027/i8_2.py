@@ -67,7 +67,7 @@ c.append(f'<path d="M300 150 Q190 150 120 100" fill="none" stroke="{COR["amarelo
 c.append(f'<path d="M420 150 Q540 150 590 100" fill="none" stroke="{COR["amarelo"]}" stroke-width="6" stroke-linecap="round"/>')
 c.append(f'<path d="M360 184 Q360 250 470 270" fill="none" stroke="{COR["amarelo"]}" stroke-width="6" stroke-linecap="round"/>')
 c.append(etiqueta(470, 270, "rumo à África", "amarelo", 12))
-c.append(etiqueta(190, 196, "🌊 cabo submarino de fibra óptica", "azul", 12))
+c.append(etiqueta(154, 196, "🌊 cabo submarino de fibra óptica", "azul", 12))
 c.append(etiqueta(560, 196, "💡 dados como pulsos de luz", "amarelo", 12))
 c.append(etiqueta(360, 24, "Esquema simplificado (fora de escala)", "suave", 11))
 fig("m3", "Parte O que é Detalhe",
@@ -111,8 +111,8 @@ for j, nome in enumerate(["Ana", "Bia", "Caio", "Davi"]):
     c.append(caixa(x + 24, 54 + j * 38, 120, 30, cor="azul", fundo="papel", rx=6, larg=2) + t(x + 40, 74 + j * 38, str(j + 1), 12, "azul", 800) + t(x + 96, 74 + j * 38, nome, 13, "tinta", 700))
 x = 188
 for j in range(3):
-    c.append(emoji(x + 40 + j * 44, 120, "🧍", 32))
-c.append(seta(x + 160, 108, x + 132, 108, "amarelo", 3) + t(x + 84, 160, "entra no fim", 12, "amarelo", 700) + t(x + 84, 180, "sai na frente", 12, "amarelo", 700))
+    c.append(emoji(x + 28 + j * 38, 120, "🧍", 32))
+c.append(seta(x + 160, 108, x + 128, 108, "amarelo", 3) + t(x + 84, 160, "entra no fim", 12, "amarelo", 700) + t(x + 84, 180, "sai na frente", 12, "amarelo", 700))
 c.append(t(x + 84, 212, "1º a entrar = 1º a sair", 11, "amarelo", 800))
 x = 366
 for j, linha in enumerate([("Nome", "Nota"), ("Ana", "8"), ("Bia", "9")]):
@@ -140,7 +140,7 @@ for i, (x, ok) in enumerate([(120, True), (360, False), (600, True)]):
 c.append(t(360, 120, "✖", 70, "vermelho", 900))
 c.append(etiqueta(360, 200, "🛠️ quebrou", "vermelho", 13))
 c.append(seta(300, 220, 180, 250, "verde", 3) + seta(420, 220, 540, 250, "verde", 3))
-c.append(etiqueta(360, 270, "🛟 os outros assumem: o site continua no ar (tolerância a falhas)", "verde", 13))
+c.append(etiqueta(360, 270, "💾 os outros assumem: o site continua no ar (tolerância a falhas)", "verde", 13))
 c.append(etiqueta(360, 18, "📄 o mesmo dado copiado nos três (réplicas)", "azul", 12))
 fig("m7", "Ideia Como funciona Exemplo",
     "Três servidores com cópias dos mesmos dados; o servidor do meio quebra (X vermelho) e os outros dois assumem o trabalho, mantendo o site no ar.",

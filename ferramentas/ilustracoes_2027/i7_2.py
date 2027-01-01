@@ -8,8 +8,9 @@ def fig(missao, ancora, rotulo, w, h, corpo, legenda=None, pagina="comecar", peq
     F.append({"missao": missao, "pagina": pagina, "ancora": ancora, "rotulo": rotulo, "html": figura(w, h, rotulo, corpo, legenda, pequena)})
 
 
-def grafo(V, A, cam=(), destaque=(), r=30, cor_cam="verde", tracejadas=()):
-    """V: {id: (x, y, rótulo, emoji)}; A: [(a, b, peso)]; cam: arestas destacadas [(a, b)]."""
+def grafo(V, A, cam=(), destaque=(), r=30, cor_cam="verde", tracejadas=(), acima=(), desvio=None):
+    """acima: nomes que vão em cima do círculo (quando há linha passando embaixo); desvio: {id: dx}.
+    V: {id: (x, y, rótulo, emoji)}; A: [(a, b, peso)]; cam: arestas destacadas [(a, b)]."""
     s = []
     no = lambda a, b, L: (a, b) in L or (b, a) in L
     for a, b, p in A:
@@ -25,7 +26,7 @@ def grafo(V, A, cam=(), destaque=(), r=30, cor_cam="verde", tracejadas=()):
         s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{COR["roxo"]}" stroke-width="3" stroke-dasharray="8 7"/>')
     for k, (x, y, rot, em) in V.items():
         cor = "verde" if k in destaque else "azul"
-        s.append(circulo(x, y, r, cor=cor, fundo=cor + "_c", larg=3) + emoji(x, y + 10, em, r * 0.95) + t(x, y + r + 20, rot, 14, "tinta", 800))
+        s.append(circulo(x, y, r, cor=cor, fundo=cor + "_c", larg=3) + emoji(x, y + 10, em, r * 0.95) + t(x + (desvio or {}).get(k, 0), y - r - 8 if k in acima else y + r + 20, rot, 14, "tinta", 800))
     return "".join(s)
 
 
@@ -33,7 +34,7 @@ def grafo(V, A, cam=(), destaque=(), r=30, cor_cam="verde", tracejadas=()):
 V = {"E": (90, 210, "Escola", "🏫"), "P": (300, 70, "Praça", "🌳"), "M": (510, 210, "Mercado", "🛒")}
 c = [grafo(V, [("E", "P", 5), ("P", "M", 4), ("E", "M", 12)])]
 c.append(etiqueta(300, 22, "⚪ vértice = um lugar", "azul", 13))
-c.append(etiqueta(300, 236, "➖ aresta = a rua (a linha)", "suave", 13))
+c.append(etiqueta(300, 246, "➖ aresta = a rua (a linha)", "suave", 13))
 c.append(etiqueta(190, 112, "🔢 peso = 5 minutos", "amarelo", 13))
 c.append(etiqueta(300, 296, "🔗 grau da Praça = 2 (duas arestas chegam nela)", "verde", 13))
 fig("m1", "Parte do grafo O que é Exemplo no mapa da cidade",
@@ -52,9 +53,9 @@ fig("m2", "Caminho Conta Total Casa → Escola (rua direta)",
 
 # ======================= MISSÃO 3 =======================
 V = {"A": (240, 160, "Ana", "👧"), "B": (80, 60, "Bia", "👩"), "C": (80, 270, "Caio", "👦"), "D": (400, 160, "Davi", "🧑"), "E": (540, 270, "Eva", "👱‍♀️")}
-c = [grafo(V, [("A", "B", None), ("A", "C", None), ("A", "D", None), ("B", "C", None), ("D", "E", None)], destaque=("A",), tracejadas=[("A", "E")])]
+c = [grafo(V, [("A", "B", None), ("A", "C", None), ("A", "D", None), ("B", "C", None), ("D", "E", None)], destaque=("A",), tracejadas=[("A", "E")], acima=("B", "D"))]
 c.append(etiqueta(240, 80, "grau 3: mais conexões", "verde", 13))
-c.append(etiqueta(460, 70, "💡 sugestão: Eva? (amiga do Davi)", "roxo", 13))
+c.append(etiqueta(470, 50, "💡 sugestão: Eva? (amiga do Davi)", "roxo", 13))
 fig("m3", "Pessoa Amigos Grau Ana",
     "Grafo de amizades: Ana ligada a Bia, Caio e Davi (grau 3, em destaque); Bia ligada a Caio; Davi ligado a Eva. Uma linha tracejada roxa entre Ana e Eva mostra a sugestão de amizade pelo amigo em comum, Davi.",
     620, 330, "".join(c), "A rede social sugere os amigos dos seus amigos.")
@@ -121,7 +122,7 @@ fig("m6", "Passo O que fazer 🛠️ 1. Construir",
 
 # ======================= MISSÃO 7 =======================
 V = {"Es": (70, 170, "Escola", "🏫"), "Pr": (260, 50, "Praça", "🌳"), "Ig": (500, 50, "Igreja", "⛪"), "Fe": (260, 290, "Mercado", "🛒"), "Ro": (510, 290, "Rodoviária", "🚌")}
-c = [grafo(V, [("Es", "Pr", 6), ("Pr", "Ig", 2), ("Pr", "Fe", 4), ("Es", "Fe", 9), ("Fe", "Ro", 5), ("Ig", "Ro", 8)], cam=[("Es", "Fe"), ("Fe", "Ro")], destaque=("Es", "Ro"))]
+c = [grafo(V, [("Es", "Pr", 6), ("Pr", "Ig", 2), ("Pr", "Fe", 4), ("Es", "Fe", 9), ("Fe", "Ro", 5), ("Ig", "Ro", 8)], cam=[("Es", "Fe"), ("Fe", "Ro")], destaque=("Es", "Ro"), acima=("Pr", "Ig"))]
 c.append(etiqueta(380, 372, "✅ Escola → Mercado → Rodoviária = 9 + 5 = 14 min", "verde", 13))
 fig("m7", "Aresta Peso (minutos de caminhada) Escola – Praça",
     "Grafo com Escola, Praça, Igreja, Mercado e Rodoviária e os tempos inventados de caminhada. O caminho mais curto da Escola até a Rodoviária, pelo Mercado, aparece em verde: 14 minutos.",
@@ -142,7 +143,7 @@ for r, ln in enumerate(lab):
 c.append(t(120, 254, "Labirinto", 15, "tinta", 800))
 c.append(seta(240, 130, 300, 130, "amarelo", 4) + t(270, 108, "vira", 12, "amarelo", 800))
 V = {"en": (340, 50, "entrada", "🚪"), "x1": (340, 200, "cruzamento", "✳️"), "b1": (500, 60, "beco", "🚫"), "x2": (500, 200, "cruzamento", "✳️"), "sa": (590, 300, "saída", "🏁")}
-c.append(grafo(V, [("en", "x1", None), ("x1", "x2", None), ("x2", "b1", None), ("x2", "sa", None)], r=24))
+c.append(grafo(V, [("en", "x1", None), ("x1", "x2", None), ("x2", "b1", None), ("x2", "sa", None)], r=24, acima=("en", "b1"), desvio={"x2": -24}))
 c.append(t(470, 360, "Grafo", 15, "tinta", 800))
 fig("m8", "No labirinto No grafo Entrada e saída",
     "À esquerda, um labirinto quadriculado com entrada e saída; à direita, o mesmo labirinto como grafo: entrada, dois cruzamentos, um beco sem saída e a saída, ligados por arestas (os corredores).",

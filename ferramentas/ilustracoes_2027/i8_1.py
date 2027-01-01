@@ -161,7 +161,7 @@ for p, (antes, comps, depois) in enumerate(passadas):
         c.append(t(xm, y + 70, "⇄ troca" if troca else "= mantém", 11, "vermelho" if troca else "verde", 800))
     c.append(seta(390, y + 22, 440, y + 22, "tinta", 3))
     c.append(fila(452, y, depois, w=56, indices=False, cor="azul", marca={3 - p: "roxo"}))
-    c.append(emoji(452 + (3 - p) * 64 + 28, y - 6, "🫧", 18))
+    c.append(emoji(452 + (3 - p) * 64 + 28, y - 6, "🔵", 18))
 c.append(t(380, 362, "A cada passada, o maior que falta sobe para o final (em roxo), como uma bolha.", 13, "tinta", 600))
 fig("m5", "Passada Comparações e trocas Lista no fim da passada", "O método da bolha ordenando 6, 3, 9, 1 em três passadas: em cada passada os vizinhos são comparados (troca ou mantém) e o maior que falta vai para o final, marcado em roxo com uma bolha: 3, 6, 1, 9; depois 3, 1, 6, 9; depois 1, 3, 6, 9.",
     760, 380, "".join(c), "Compara vizinhos, troca os fora de ordem; o maior sobe como bolha.")
@@ -179,7 +179,7 @@ alturas = [180, 130, 90, 56]; xs = [90, 270, 420, 540]
 for i, (hh, x, cor) in enumerate(zip(alturas, xs, ["vermelho", "amarelo", "verde", "azul"])):
     c.append(boneca(x, 230, hh, cor))
     if i < 3:
-        c.append(seta(x + hh * 0.42, 150, xs[i+1] - alturas[i+1] * 0.42 - 6, 150 + (180-alturas[i+1])*0.25, "azul", 2.5) + t((x + xs[i+1]) / 2, 122, "abre: dentro tem", 11, "azul", 800))
+        c.append(seta(x + hh * 0.42, 150, xs[i+1] - alturas[i+1] * 0.42 - 6, 150 + (180-alturas[i+1])*0.25, "azul", 2.5) + t((x + xs[i+1]) / 2 + 6, 97, "abre: dentro tem", 11, "azul", 800))
 c.append(etiqueta(250, 270, "🔁 passo recursivo: abrir e repetir com a de dentro (menor)", "azul", 12))
 c.append(etiqueta(620, 120, "🛑 caso base:", "vermelho", 12) + t(620, 146, "a menor não abre", 12, "vermelho", 800) + t(620, 162, "→ PARA", 12, "vermelho", 800))
 c.append(seta(610, 172, 560, 196, "vermelho", 2.5))
@@ -270,7 +270,7 @@ c.append(t(595, 290, "cada galho vira 2 → dobra a cada nível", 13, "tinta", 7
 fig("m8", "Nível Galhos novos", "Árvore fractal desenhada com recursão: o tronco se divide em 2 galhos, cada galho em 2 menores, e assim por diante. Ao lado, a tabela: nível 1, 2 galhos; nível 2, 4; nível 3, 8; nível 4, 16; nível 5, 32.",
     740, 306, "".join(c), "Cada galho é uma árvore menor: dobra a cada nível.")
 
-ICONES = {"m1": "📝", "m2": "➕", "m3": "🔎", "m4": "🎯", "m5": "🫧", "m6": "🪆", "m7": "🏅", "m8": "❄️", "rv": "🔁"}
+ICONES = {"m1": "📝", "m2": "➕", "m3": "🔎", "m4": "🎯", "m5": "🔵", "m6": "🪆", "m7": "🏅", "m8": "❄️", "rv": "🔁"}
 
 # 🎬 cenas de abertura (IA + camada que ensina) vão na frente: entram no topo de cada missão (20/11/2026)
 from cenas_8_1 import F as CENAS
