@@ -56,3 +56,5 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 ## Salas montadas pelo professor (planta-salas.js)
 - Diretoria, coordenação, auditório (72 cadeiras: 8 filas de 9) e laboratório vieram da página "Monte a sala da JK", marcadas por ele como prontas.
 - Escada da frente: vidro só na frente; do lado é só parede, nos dois andares.
+- Biblioteca: prateleiras de aço baixas (3 tábuas) e altas (6), em azul, vermelho ou cinza, de largura variada (`prateleiraAco`).
+- Sala AEE: amarelinha de tapete colorida (`amarelinha`) e mesa com cadeira azul de pés brancos (`conjuntoAzul`).
