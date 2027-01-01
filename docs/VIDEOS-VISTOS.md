@@ -120,3 +120,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 89 | 9º 3º bim M2 · Dados abertos da cidade | 4:33 |
 | 90 | 9º 3º bim M3 · Desigualdade digital | 4:22 |
 | 91 | 9º 3º bim M4 · Tecnologia e trabalho | 4:41 |
+| 95 | 9º 3º bim M8 · Tecnologia, eleições e informação | 4:40 |
