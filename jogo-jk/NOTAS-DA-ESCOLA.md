@@ -46,3 +46,9 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 
 ## Piso de fora (dito pelo professor, com foto)
 - Pátio da entrada e toda a parte externa onde não há jardim: bloquinhos de concreto **cinza**, encaixados em zigue-zague (uns 25 × 12 cm). No código: `bloquete: 1` no piso.
+
+## Peças ditas pelo professor (prontas em js/pecas-lab.js, à espera das salas)
+- Pias dos banheiros e do laboratório: bancada de granito **cinza andorinha** (cinza claro com pontinhos escuros). `bancadaMarmore`, com `cor`, `pias` e `torneiras`.
+- Baia de 6 lugares (`ilhaMdf`), na **biblioteca** e no **laboratório**: só o tampo é de madeira; divisórias e pés são pretos. Sempre em grupos de 6.
+- Auditório: cadeiras azuis almofadadas, sem braço (`plateia`, `cadeiraAlm`).
+- Coordenação: mesas com impressora, uma branca e uma preta (`mesaImp`).
