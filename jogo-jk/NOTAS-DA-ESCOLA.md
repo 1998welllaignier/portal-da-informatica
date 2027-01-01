@@ -8,6 +8,7 @@ A planta só entra no jogo depois do sim do professor.
 | Parede | creme `#f6ebce` |
 | Barra de baixo (corredor, pátio, pé dos pilares) | verde-petróleo `#1d7f8a` |
 | Duas faixas acima da barra | amarela `#f2c04a` embaixo, azul `#2a4f9c` em cima |
+| Cortinas | azul forte `#2459c4`, a mesma em todas as salas (dito pelo professor) |
 | Portas e batentes | verde bem escuro `#0f6368`, com visor comprido |
 | Placa da sala | verde e branca, acima da porta |
 | Piso de dentro | branco, peças grandes |
