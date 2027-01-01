@@ -451,7 +451,7 @@ CENAS[0] = { chip: "",
 
 /* ================= CENA 1 · A MAQUETE ================= */
 CENAS[1] = { chip: "A MAQUETE",
-  sons() { return [[INI[1] + .1, "whoosh"], [T1.casas, "pop"], [T1.casas + .5, "pop"], [T1.casas + .95, "pop"], [T1.casas + 1.25, "pop"], [T1.casas + 1.5, "pop"], [T1.arv, "toque"], [T1.arv + .5, "toque"], [T1.arv + 1, "toque"], [T1.ruas, "tec"], [T1.risc + .1, "tec"], [T1.giz, "tec"], [T1.luz - .02, "click"], [T1.luz + .3, "misterio"], [T1.ac - .02, "ding"], [T1.ac + .55, "pop"], [22.9, "whoosh"]]; },
+  sons() { return [[INI[1] + .1, "whoosh"], [T1.casas, "pop"], [T1.casas + .5, "pop"], [T1.casas + .95, "pop"], [T1.casas + 1.25, "pop"], [T1.casas + 1.5, "pop"], [T1.arv, "toque"], [T1.arv + .5, "toque"], [T1.arv + 1, "toque"], [T1.ruas, "tec"], [T1.risc + .1, "tec"], [T1.giz, "tec"], [T1.luz - .02, "click"], [T1.ac - .02, "ding"], [T1.ac + .55, "pop"], [22.9, "whoosh"]]; },
   draw(t) { fundoMundo(t); tela(); const w = PR(-1060, 235, 2339), k = luzJ("A0", t); if (t > T1.ac - .1 && t < 22.6) { g.save(); g.globalCompositeOperation = "lighter"; brilho(w[0], w[1], 330 * w[2], .34 * k, t, "255,214,110"); g.restore(); }
     if (t > T1.ac + .6 && t < 23) for (const A of [JU, RA]) if (A) marcaS("!", A.cab[0] + (A === JU ? -104 : 104), A.topo - 26, pisca(t, 22.25, 22.85), t, .5); } };
 
