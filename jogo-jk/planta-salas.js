@@ -39,7 +39,7 @@
     ["plateia", 4.05, 3.45, "l", { n: 9, filas: 8 }], ["quadroBranco", 10.58, 3.55, "o", { texto: "Bem-vindos!" }], ["mesaProf", 9.15, 6.1, "o", { larg: 1.8, prof: .7 }], ["cadeiraAlm", 9.85, 6.25, "o"]
   ]);
 
-  const prat = (x, larg) => ["prateleiraAco", x, .16, "s", { larg, n: 6, cor: "azul" }], tres = (x, z, olha) => ["plateia", x, z, olha, { n: 3, filas: 1 }];
+  const prat = (x, larg) => ["prateleiraAco", x, .16, "s", { larg, n: 6, cor: "cinza" }], tres = (x, z, olha) => ["plateia", x, z, olha, { n: 3, filas: 1 }];
   sala(P, { id: "biblio", nome: "Biblioteca", x0: 28.37, z0: 10.48, x1: 39.07, z1: 17.78, k: 1.02, placa: { x: 29, z: 10.38, dir: "n" }, abre: [29, 10.48] }, [
     [FP, .6, -.08, "s", { larg: .95 }], ...[1.95, 5.35, 8.85].map(x => [CO, x, 6.99, "n", { aberta: 1 }]), [AC, 9, 7, "n"], [AC, 2.65, 7, "n"],
     prat(1.9, .92), prat(3.9, 1.62), prat(5.6, 1.62), prat(7.3, 1.62), prat(9, 1.62),
