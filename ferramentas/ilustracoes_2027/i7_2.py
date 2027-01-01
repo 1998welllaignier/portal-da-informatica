@@ -121,7 +121,7 @@ fig("m6", "Passo O que fazer 🛠️ 1. Construir",
     660, 320, "".join(c), "Construir, testar, ouvir e melhorar.")
 
 # ======================= MISSÃO 7 =======================
-V = {"Es": (70, 170, "Escola", "🏫"), "Pr": (260, 50, "Praça", "🌳"), "Ig": (500, 50, "Igreja", "⛪"), "Fe": (260, 290, "Mercado", "🛒"), "Ro": (510, 290, "Rodoviária", "🚌")}
+V = {"Es": (70, 170, "Escola", "🏫"), "Pr": (260, 60, "Praça", "🌳"), "Ig": (500, 60, "Igreja", "⛪"), "Fe": (260, 290, "Mercado", "🛒"), "Ro": (510, 290, "Rodoviária", "🚌")}
 c = [grafo(V, [("Es", "Pr", 6), ("Pr", "Ig", 2), ("Pr", "Fe", 4), ("Es", "Fe", 9), ("Fe", "Ro", 5), ("Ig", "Ro", 8)], cam=[("Es", "Fe"), ("Fe", "Ro")], destaque=("Es", "Ro"), acima=("Pr", "Ig"))]
 c.append(etiqueta(380, 372, "✅ Escola → Mercado → Rodoviária = 9 + 5 = 14 min", "verde", 13))
 fig("m7", "Aresta Peso (minutos de caminhada) Escola – Praça",
