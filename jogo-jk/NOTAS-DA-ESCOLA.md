@@ -21,6 +21,10 @@ A planta só entra no jogo depois do sim do professor.
 uma fileira simples perto da janela. Monitor, torre e teclado pretos em cima da mesa, tapetinho de mouse vermelho,
 cadeira azul de pés pretos. Quadro branco numa parede, janela e cortina azul em outra.
 
+Para quem entra na sala: a porta abre para dentro, do lado esquerdo, com visor e cartazes. À esquerda fica a parede do quadro,
+onde também aparece a projeção, com um corredor livre ao lado dela. As ilhas de baias começam à direita e vão até o fundo,
+paralelas à parede da porta. Em frente, no fundo, a janela de cortina azul, um pouco para a direita. Luzes compridas no teto.
+
 **Recreio:** pilares, mesas compridas, balcão da cozinha, bebedouro de metal, lixeiras coloridas e portão de tela para a quadra.
 
 **Entrada:** pórtico verde com o nome da escola, três degraus, rampa à esquerda, árvore com bancos à direita.
