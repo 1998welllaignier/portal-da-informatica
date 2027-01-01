@@ -384,7 +384,7 @@ function dentroLetra(d, w, h, t) { const gr = d.createLinearGradient(0, 0, 0, h)
 /** anéis de celular tocando */
 function toca(x, y, t, t0, s) { const d = t - t0; if (d < 0 || d > 1.3) return; g.save(); g.strokeStyle = "#8a4fd0"; g.lineCap = "round"; g.lineWidth = 7 * s; for (let i = 0; i < 2; i++) { const q = (d * 1.6 + i * .5) % 1; g.globalAlpha = Math.sin(q * Math.PI) * (1 - seg(d, 1, 1.3)); for (const l of [0, Math.PI]) { g.beginPath(); g.arc(x, y, (40 + 50 * q) * s, l - .5, l + .5); g.stroke(); } } g.restore(); }
 CENAS[0] = { chip: "",
-  sons() { return [[.02, "misterio"], [T0.tec + .05, "pop"], [.45, "toque"], [T0.ele, "pop"], [1.35, "toque"], [T0.inf - .05, "som"], [2.1, "toque"], [2.5, "whoosh"]]; },
+  sons() { return [[.02, "voa"], [T0.tec + .05, "pop"], [.45, "toque"], [T0.ele, "pop"], [1.35, "toque"], [T0.inf - .05, "som"], [2.1, "toque"], [2.5, "whoosh"]]; },
   draw(t) { /* a sombra felpuda passa no chão */ fundoMundo(t, { extra: add => add(0, 5200, () => { const k = pisca(t, 1.9, 3.7); if (k <= 0) return; const X = lerp(-620, 620, seg(t, 1.9, 3.9)), [x, y, q] = PR(X, 0, 4950); g.fillStyle = `rgba(70,52,50,${.5 * k})`; g.beginPath(); for (let i = 0; i <= 52; i++) { const a = i / 52 * 6.283, r = (i % 2 ? 1.13 + .05 * Math.sin(t * 6 + i) : 1) * 200 * q; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * .34); } g.fill(); }, 900) }); if (RA) { const m = RA.mao(-1); toca(m[0], m[1] - 12, t, 1.35, .6); }
     { const p = PR(-300, 262, 5650); toca(p[0] + 34, p[1], t, .45, .6); const q = PR(-290, 262, 6600); toca(q[0] + 24, q[1], t, 2.1, .5); }
     tela(); const b = Math.sin(t * 2) * 3; { const gr = g.createLinearGradient(0, 0, 0, 700); gr.addColorStop(0, "rgba(24,38,90,.62)"); gr.addColorStop(.72, "rgba(24,38,90,.42)"); gr.addColorStop(1, "rgba(24,38,90,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, 700); }
@@ -489,7 +489,7 @@ function corujaVideo(t) { const tt = Math.min(t, PARADO), ph = tt % 1.9; no2(0, 
 function pausa() { g.fillStyle = "rgba(20,28,52,.55)"; g.beginPath(); g.arc(0, -4, 0, 0, 7); g.fill(); g.fillStyle = "rgba(20,28,52,.72)"; rr(-300, 148, 84, 50, 14); g.fill(); g.fillStyle = "#fff"; g.fillRect(-274, 160, 10, 26); g.fillRect(-256, 160, 10, 26); }
 const telaVideo = (t, sem) => () => { patioV(Math.min(t, PARADO)); if (!sem) corujaVideo(t); if (t > PARADO) pausa(); };
 CENAS[7] = { chip: "UM VÍDEO",
-  sons() { return [[122.95, "whoosh"], [T7.sol, "glitch"], [T7.vid, "pop"], [T7.rec, "toque"], [130.48, "alerta"], [T7.olh + .1, "whoosh"], [T7.esp, "misterio"], [T7.pel, "ding"], [T7.nem, "toque"]]; },
+  sons() { return [[122.95, "whoosh"], [T7.sol, "glitch"], [T7.vid, "pop"], [T7.rec, "toque"], [130.48, "alerta"], [T7.olh + .1, "whoosh"], [T7.esp, "pop"], [T7.pel, "ding"], [T7.nem, "toque"]]; },
   draw(t) { const ki = seg(t, 122.9, 123.4); if (ki < 1) { fundoSerio(t); serie(t); hud(t, 1); } if (ki > 0 && ki < 1) iris(ki, 960, 480, () => cena7(t)); else if (ki >= 1) cena7(t); } };
 function cena7(t) { /* rafa( */ { const v = t > T7.sol - .05; fundoMundo(t, v ? { video: telaVideo(t), vk: eout(seg(t, T7.sol - .05, T7.sol + .35)) } : {}); tela(); if (BO && v) { const w = BO.d * .76, h = BO.d * .45; falha(t, T7.sol + .05, .28, BO.x - w / 2, BO.y - BO.d * .34 - h / 2, w, h); }
     if (BO && t < T7.raf + .2) fala("Recreio, nunca mais!", 1484, 282, BO.x + BO.d * .19, BO.y - BO.d * .33, surge(t, T7.rec - .02, T7.raf - .05), { tam: 50 });

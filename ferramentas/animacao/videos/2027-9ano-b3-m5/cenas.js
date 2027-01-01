@@ -408,7 +408,7 @@ const T0I = wt(0, "impactos");
 
 /* ================= CENA 1 · DIA DE INAUGURAR ================= */
 CENAS[1] = { chip: "DIA DE INAUGURAR",
-  sons() { return [[3.6, "voa"], [T1.so, "ding"], [T1.por + .1, "misterio"], [11.2, "whoosh"], [T1.ovo, "tec"], [T1.ovo + .5, "tec"], [T1.crec, "rasga"], [T1.nas, "pop"], [T1.dois, "tec"], [T1.e1, "toque"], [T1.nao, "toque"]]; },
+  sons() { return [[3.6, "voa"], [T1.so, "ding"], [T1.por + .1, "pop"], [11.2, "whoosh"], [T1.ovo, "tec"], [T1.ovo + .5, "tec"], [T1.crec, "rasga"], [T1.nas, "pop"], [T1.dois, "tec"], [T1.e1, "toque"], [T1.nao, "toque"]]; },
   draw(t) { fundoMundo(t); tela(); { const k = pisca(t, T1.so, 9.2); if (k > 0) { const [x, y, q] = PR(GX, 474, GZ); g.save(); g.globalAlpha *= k; g.strokeStyle = YEL; g.lineWidth = 9; rr(x - 284 * q, y - 84 * q, 568 * q, 164 * q, 30); g.stroke(); g.restore(); for (const l of [-1, 1]) estrela(x + l * 318 * q, y + 8 * Math.sin(t * 5 + l), 24 * k + .1, t * l); } }
     { const k = pisca(t, T1.por + .05, 10.5), [x, y, q] = PR(TX, 250, TZ); if (k > 0) marcaS("?", x, y - 20, k, t, 1.2); }
     if (t > 15 && EL.qua) { const Q = EL.qua, h = Q.s; pil("É PATO", Q.x - 196 * h, Q.y - 306 * h, surge(t, T1.e1 - .02, 20.45), "#c9f7dc", 46, "#0f7a3d"); pil("NÃO É PATO", Q.x + 190 * h, Q.y - 306 * h, surge(t, T1.nao - .02, 20.45), "#ffdcd8", 46, "#b3261e"); } } };
@@ -470,7 +470,7 @@ function fundoSerio(t) { fundoCor("#27406f", "#14244a"); g.save(); g.globalAlpha
 /** celular grande com moldura de rosto: st = 0 procura · 1 certo · 2 dúvida */
 function foneR(x, y, cfg, st, t, k) { no2(x, y, 1, () => { cx3(-226, -372, 452, 744, 56, "#0f172a", 8); cx3(-204, -346, 408, 692, 38, "#dbe6f5", 5); g.save(); rr(-202, -344, 404, 688, 36); g.clip(); ator(cfg, 0, 680, 1.36, [[0, "foco"]], t, { semPernas: 1, semSombra: 1, calmo: 1, ox: 0, oy: 0, sereno: 1, boca: "sorri", D: { a: [.12, .05] }, E: { a: [.12, .05] } }); const cor = st === 1 ? "#22c55e" : st === 2 ? "#ffb020" : "#3b82f6", w = 168, h = 196, cy = 48, p = 5 * Math.sin(t * 3); g.strokeStyle = cor; g.lineWidth = 13; g.lineCap = "round"; g.lineJoin = "round"; for (const a of [-1, 1]) for (const b of [-1, 1]) { g.beginPath(); g.moveTo(a * (w + p), cy + b * (h + p - 62)); g.lineTo(a * (w + p), cy + b * (h + p)); g.lineTo(a * (w + p - 62), cy + b * (h + p)); g.stroke(); } if (!st) { const u = (Math.sin(t * 2.6) + 1) / 2; g.strokeStyle = "rgba(59,130,246,.75)"; g.lineWidth = 7; ln(-w + 14, cy - h + 20 + u * (2 * h - 40), w - 14, cy - h + 20 + u * (2 * h - 40)); } g.restore(); if (st) no2(0, -262, pula(k), () => { if (st === 1) visto(0, 0, 46, 1); else { cheio("#ffb020", 6, () => { g.beginPath(); g.arc(0, 0, 50, 0, 7); }); txt("?", 0, 4, 74, 900, NAVY); } }); }); }
 CENAS[7] = { chip: "COM GENTE",
-  sons() { return [[INI[7] + .1, "whoosh"], [T7.com, "toque"], [T7.rec - .05, "som"], [T7.ros - .1, "ding"], [T7.tre - .1, "pop"], [T7.qua, "toque"], [T7.pod, "toque"], [T7.err, "misterio"], [T7.pen - .05, "som"], [T7.ela, "pop"]]; },
+  sons() { return [[INI[7] + .1, "whoosh"], [T7.com, "toque"], [T7.rec - .05, "som"], [T7.ros - .1, "ding"], [T7.tre - .1, "pop"], [T7.qua, "toque"], [T7.pod, "toque"], [T7.err, "toque"], [T7.pen - .05, "som"], [T7.ela, "pop"]]; },
   draw(t) { fundoSerio(t); /* personagem( : pessoas desenhadas com o mesmo tamanho e o mesmo respeito */ const s1 = 1 - eio(seg(t, T7.rec - .62, T7.rec - .25)); if (s1 > 0) { [MEIA, GENTE[0], IDOSO, GENTE[3], MOCA].forEach((c, i) => { const k = pula(seg(t, INI[7] - .1 + i * .06, INI[7] + .3 + i * .06)); if (k > 0) rosto(c, 232 + i * 364, 540 - (1 - s1) * 900, 336 * k, 430 * k, t); }); }
     const ent = eio(seg(t, T7.rec - .6, T7.rec - .2)); if (ent <= 0) return; const q2 = T7.pod - .1, cfg = t < q2 + .18 ? MEIA : MOCA, tr = Math.sin(Math.PI * seg(t, q2, q2 + .36)); g.save(); g.translate(0, (1 - ent) * 900); const st = t < T7.ros - .1 ? 0 : t < T7.uma - .15 ? 1 : t < T7.err + .25 ? 0 : 2; g.save(); g.translate(330, 540); g.scale(1 - .97 * tr, 1); foneR(0, 0, cfg, tr > .2 ? 0 : st, t, st === 1 ? seg(t, T7.ros - .1, T7.ros + .2) : seg(t, T7.err + .25, T7.err + .55)); g.restore();
     conceito(t, 1240, 530, 1180, 560, surge(t, T7.rec - .15, T7.uma - .05), ["RECONHECIMENTO", "FACIAL"], T7.rec, ["identifica a pessoa pelo rosto"], { tam: 104, tl: 62, topo: 112, vao: 80 });
@@ -479,7 +479,7 @@ CENAS[7] = { chip: "COM GENTE",
 
 /* ================= CENA 8 · A PEGADA APAGADA ================= */
 CENAS[8] = { chip: "O CHÃO DE NOVO",
-  sons() { return [[INI[8] + .1, "voa"], [T8.uma, "misterio"], [T8.tes - .05, "som"], [T8.tudo, "desliga"], [T8.tudo + .15, "voa"], [T8.tudo + .35, "tec"], ...N_SIM.filter(Boolean).map(a => [a[1], "foto"]), ...N_NAO.filter(Boolean).map(a => [a[1], "foto"]), [RE1, "sino"], [137.5, "voa"], [RE2, "sino"]]; },
+  sons() { return [[INI[8] + .1, "voa"], [T8.uma, "toque"], [T8.tes - .05, "som"], [T8.tudo, "toque"], [T8.tudo + .15, "voa"], [T8.tudo + .35, "tec"], ...N_SIM.filter(Boolean).map(a => [a[1], "foto"]), ...N_NAO.filter(Boolean).map(a => [a[1], "foto"]), [RE1, "sino"], [137.5, "voa"], [RE2, "sino"]]; },
   draw(t) { fundoMundo(t); tela(); const f = 131.25; for (const i of [0, 1, 3]) nomePeg(t, i, INI[8] + .35, i === 3 ? T8.tudo + .1 : f, 44); nomePeg(t, 2, T8.tes - .05, f, 54); conceito(t, 1650, 520, 480, 420, surge(t, T8.tes - .12, f), "TESTAR", T8.tes, ["com exemplos", "que a IA", "nunca viu"], { tam: 92, tl: 54, topo: 92, vao: 54 }); painel(t); } };
 
 /* ================= CENA 9 · HORA DO TESTE ================= */
@@ -551,7 +551,7 @@ CENAS[12] = { chip: "UMA GOTA",
 
 /* ================= CENA 13 · NO FIM DA TARDE ================= */
 CENAS[13] = { chip: "NO FIM DA TARDE",
-  sons() { return [[INI[13] + .1, "whoosh"], [T13.pat, "toque"], [T13.cor, "ding"], [T13.abr, "tec"], [T13.car, "misterio"], [T13.nao - .08, "carimbo"], [T13.foi, "pop"], [T13.fel, "ding"], [T13.mis, "festa"]]; },
+  sons() { return [[INI[13] + .1, "whoosh"], [T13.pat, "toque"], [T13.cor, "ding"], [T13.abr, "tec"], [T13.car, "toque"], [T13.nao - .08, "carimbo"], [T13.foi, "pop"], [T13.fel, "ding"], [T13.mis, "festa"]]; },
   draw(t) { fundoMundo(t); tela(); const A = EL.rafa; if (A) { const q = A.s / .6, [bx, by] = A.W2(0, -74), sf = Math.min(1, .7 * q / .96), kf = seg(t, T13.nao + .02, T13.nao + .28) * (1 - seg(t, T13.mis - .35, T13.mis - .2)); if (kf > 0) fichaMoch(0, bx, by, 1.42 * A.s, bx + 88 * q / .96 + 205 * sf, by - 6, kf, sf, t); if (t > T13.foi && t < T13.mis - .3) for (const l of [-1, 1]) marcaS("coracao", A.x + l * 190, A.topo + 60 + 14 * Math.sin(t * 4 + l), pisca(t, T13.foi + .2, T13.mis - .5), t, .8); }
     if (t > T13.mis - .15) { confete(t, T13.mis + .05, 1560, 290); tit("MISSÃO CUMPRIDA!", 900, 232 + Math.sin(t * 2.2) * 4, seg(t, T13.mis - .06, T13.mis + .24), 116); } } };
 

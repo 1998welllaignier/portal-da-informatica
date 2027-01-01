@@ -117,3 +117,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 86 | 8º 3º bim M7 · Checagem de fatos | 4:36 |
 | 87 | 8º 3º bim M8 · O algoritmo do feed | 4:06 |
 | 88 | 9º 3º bim M1 · Problemas de Curionópolis | 4:37 |
+| 90 | 9º 3º bim M3 · Desigualdade digital | 4:22 |
