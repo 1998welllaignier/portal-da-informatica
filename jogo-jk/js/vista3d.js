@@ -26,7 +26,7 @@ window.JK_VISTA3D = async (canvas, M, P, O) => {
   const placas = [], telas = {};
   for (const f of M.cena.formas.concat(M.cena.fora)) {
     if (f.t === "placa") { placas.push(f); continue; }
-    if (f.t === "tela") { const t = telas[f.baia] = telas[f.baia] || novo(); poli(t, [[f.x - f.w / 2, f.y, f.z], [f.x + f.w / 2, f.y, f.z], [f.x + f.w / 2, f.y + f.h, f.z], [f.x - f.w / 2, f.y + f.h, f.z]]); continue; }
+    if (f.t === "tela") { const t = telas[f.baia] = telas[f.baia] || novo(); const a = f.lado ? 0 : f.w / 2, b = f.lado ? f.w / 2 : 0; poli(t, [[f.x - a, f.y, f.z - b], [f.x + a, f.y, f.z + b], [f.x + a, f.y + f.h, f.z + b], [f.x - a, f.y + f.h, f.z - b]]); continue; }
     const k = ped(f); let d = pedacos.get(k); if (!d) pedacos.set(k, d = { cor: novo(), cont: novo(), mi: novo() });
     if (f.t === "chao") poli(d.cor, [[f.x0, f.y, f.z1], [f.x1, f.y, f.z1], [f.x1, f.y, f.z0], [f.x0, f.y, f.z0]], cor(f.cor, 1));
     else if (f.t === "disco") { const V = []; for (let i = 0; i < 14; i++) V.push([f.x + Math.sin(i * .4488) * f.r, f.y, f.z + Math.cos(i * .4488) * f.r]); poli(d.cor, V, cor(f.cor, 1)); }
