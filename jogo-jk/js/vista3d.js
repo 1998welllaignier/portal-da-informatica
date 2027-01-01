@@ -33,7 +33,7 @@ window.JK_VISTA3D = async (canvas, M, P, O) => {
     else if (f.t === "disco") { const V = []; for (let i = 0; i < 14; i++) V.push([f.x + Math.sin(i * .4488) * f.r, f.y, f.z + Math.cos(i * .4488) * f.r]); poli(d.cor, V, cor(f.cor, 1)); }
     else if (f.t === "anel") for (let i = 0; i < 24; i++) { const q = (j, r) => [f.x + Math.sin(j * .2618) * r, f.y, f.z + Math.cos(j * .2618) * r]; poli(d.cor, [q(i, f.r), q(i + 1, f.r), q(i + 1, f.r - f.e), q(i, f.r - f.e)], cor(f.cor, 1)); }
     else { forma(d.cor, f, 0, true); if (!f.sc) forma(f.mi ? d.mi : d.cont, f, f.fora ? .07 : f.mi ? .012 : .022, false); } }
-  const gram = novo(); poli(gram, [[-90, -.02, 90], [90, -.02, 90], [90, -.02, -90], [-90, -.02, -90]], cor("#86cf72", 1)); cena.add(malha(gram, mCor));
+  const gram = novo(); poli(gram, [[-90, -.64, 90], [90, -.64, 90], [90, -.64, -90], [-90, -.64, -90]], cor("#86cf72", 1)); cena.add(malha(gram, mCor));
   const miudos = [], contornos = []; for (const [k, d] of pedacos) { const g = new T.Group(); g.matrixAutoUpdate = false; g.add(malha(d.cor, mCor)); if (d.cont.i.length) { const c = malha(d.cont, mCont); contornos.push(c); g.add(c); } if (d.mi.i.length) { const c = malha(d.mi, mCont); miudos.push(c); g.add(c); } cena.add(g); if (k.startsWith("teto:")) tetos[k.slice(5)] = g; }
   const mTela = {}; for (const b in telas) { mTela[b] = new T.MeshBasicMaterial({ color: 0x3b4560 }); cena.add(malha(telas[b], mTela[b])); }
   /* placas com texto: uma imagem só para todas */
