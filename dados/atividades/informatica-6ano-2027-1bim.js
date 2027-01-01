@@ -66,7 +66,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
           { faca: "Use a <b>rodinha do mouse</b> para <b>rolar</b> a página até o fim, até aparecer 🏁.", ok: "rolar:fim:historia.com", dica: "Deixe o ponteiro em cima do texto da página e gire a rodinha do meio do mouse para baixo." }
         ],
         fimMsg: "Botão direito abriu o menu, o ⊞ abriu o Iniciar, você digitou um endereço e rolou a página com a rodinha!",
-        explicacao: "Botão direito = menu de opções. ⊞ Iniciar = lista dos programas. A rodinha rola a página para cima e para baixo." },
+        explicacao: "Botão direito = menu de opções. ⊞ Iniciar = lista dos programas. A rodinha sobe e desce a página." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "baloes", titulo: "Balões rápidos: nível 2", quantidade: 12,
         enunciado: "<p>Agora são <strong>12 balões</strong>, e eles mudam de lugar! Leve o ponteiro até cada um e dê um <strong>clique</strong>. 🎈</p>",
         explicacao: "Quanto mais você treina, mais rápido e certeiro fica o clique." }
@@ -115,7 +115,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         explicacao: "1 clique (esquerdo) escolhe; duplo clique abre; o botão direito mostra o menu de opções (e a tecla do menu, perto do Ctrl da direita, faz o mesmo)." }
     ],
     desafio: [
-      {"tipo": "classificar", "modo": "tabela", "titulo": "🟡 Desafio: qual ação do mouse resolve?", "colunaItem": "O que você quer fazer", "colunaResp": "Ação", "enunciado": "<p>Situações novas! Para cada uma, escolha a ação do mouse que resolve.</p>", "categorias": [{"id": "C", "rot": "Clique"}, {"id": "D", "rot": "Duplo clique"}, {"id": "B", "rot": "Clique direito"}, {"id": "A", "rot": "Arrastar"}, {"id": "R", "rot": "Rolar"}], "itens": [{"t": "Apertar o botão OK de um aviso", "c": "C", "why": "Apertar um botão é um clique."}, {"t": "Abrir a pasta Fotos", "c": "D", "why": "Pastas abrem com duplo clique."}, {"t": "Ver o menu de opções de um arquivo", "c": "B", "why": "O clique direito mostra o menu com mais opções."}, {"t": "Levar um ícone para o outro canto da tela", "c": "A", "why": "Mudar de lugar é arrastar."}, {"t": "Descer a página de um site comprido", "c": "R", "why": "A rodinha rola a página."}], "explicacao": "Cada jeito de usar o mouse serve para uma coisa: clique escolhe, duplo clique abre, clique direito mostra opções, arrastar muda de lugar e a rodinha rola."},
+      {"tipo": "classificar", "modo": "tabela", "titulo": "🟡 Desafio: qual ação do mouse resolve?", "colunaItem": "O que você quer fazer", "colunaResp": "Ação", "enunciado": "<p>Situações novas! Para cada uma, escolha a ação do mouse que resolve.</p>", "categorias": [{"id": "C", "rot": "Clique"}, {"id": "D", "rot": "Duplo clique"}, {"id": "B", "rot": "Clique direito"}, {"id": "A", "rot": "Arrastar"}, {"id": "R", "rot": "Rolar"}], "itens": [{"t": "Apertar o botão OK de um aviso", "c": "C", "why": "Apertar um botão é um clique."}, {"t": "Abrir a pasta Fotos", "c": "D", "why": "Pastas abrem com duplo clique."}, {"t": "Ver o menu de opções de um arquivo", "c": "B", "why": "O clique direito mostra o menu com mais opções."}, {"t": "Levar um ícone para o outro canto da tela", "c": "A", "why": "Mudar de lugar é arrastar."}, {"t": "Descer a página de um site comprido", "c": "R", "why": "A rodinha sobe e desce a página."}], "explicacao": "Cada jeito de usar o mouse serve para uma coisa: clique escolhe, duplo clique abre, clique direito mostra opções, arrastar muda de lugar e a rodinha sobe e desce a página."},
       { tipo: "teclado", modo: "copiar", titulo: "✍️ Copie igualzinho: maiúsculas, acentos e símbolos",
         enunciado: "<p>Copie cada frase <b>igualzinho</b>. O portal confere letra por letra: <span style='color:#15803d'>verde</span> = certo, <span style='color:#b91c1c'>vermelho</span> = apague com o Backspace e corrija. Acento: aperte a tecla do acento, <b>solte</b>, e depois a vogal.</p>",
         frases: ["Meu e-mail é pedro@escola.com", "Ação! 50% de desconto & frete grátis.", "Hoje fez 30°C em Curionópolis.", "Você já viu a #CampanhaDoLixo?", "Pão, maçã e café: R$ 12,00 (doze reais)."],
@@ -127,11 +127,11 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
         itens: [
           { de: "", t: "Abrir a pasta Fotos", c: "D", why: "Pastas, arquivos e programas abrem com o clique duplo." },
           { de: "", t: "Ver o menu de opções de um arquivo", c: "B", why: "O botão direito abre o menu de opções." },
-          { de: "", t: "Descer uma página comprida do site", c: "R", why: "A rodinha rola a página para cima e para baixo." },
+          { de: "", t: "Descer uma página comprida do site", c: "R", why: "A rodinha sobe e desce a página." },
           { de: "", t: "Mudar uma janela de lugar", c: "A", why: "Segure na barra de cima da janela e arraste." },
           { de: "", t: "Apertar o botão OK", c: "C", why: "Botões se apertam com um clique." },
           { de: "", t: "Selecionar um arquivo sem abrir", c: "C", why: "Um clique só seleciona (marca)." }],
-        explicacao: "Clique: aperta e seleciona. Clique duplo: abre. Botão direito: menu de opções. Rodinha: rola. Arrastar: segura e move." },
+        explicacao: "Clique: aperta e seleciona. Clique duplo: abre. Botão direito: menu de opções. Rodinha: sobe e desce. Arrastar: segura e move." },
       /* ⏱️ +25% de tempo (21/11/2026, pedido do professor) */ { tipo: "sim_pc", titulo: "🗂️ No computador: cuide da janela das Fotos",
         enunciado: "<p>Mais um treino de janelas, agora com a pasta <strong>Fotos</strong>. Siga o <strong>Bit</strong>!</p>",
         area: [{ nome: "Lixeira", app: "lixeira" }, { nome: "Fotos", tipo: "pasta" }, { nome: "Músicas", tipo: "pasta" }],
@@ -183,7 +183,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
       { v: false, corrigir: { trecho: "apenas esconde o programa na barra de tarefas", opcoes: ["apenas esconde o programa na barra de tarefas", "fecha a janela e o programa", "deixa a janela do tamanho da tela toda"], certo: "fecha a janela e o programa" }, why: "Quem esconde é o ➖ Minimizar; o ❌ fecha." },
       { v: true, why: "Backspace apaga a letra antes do cursor." },
       { v: true, why: "Shift segurado faz maiúscula." },
-      { v: true, why: "A rodinha rola a página." }
+      { v: true, why: "A rodinha sobe e desce a página." }
     ]
   },
 
@@ -1301,7 +1301,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-1bim", {
   bonus("m1", { tipo: "memoria", titulo: "⭐ Bônus: memória do mouse e da janela", enunciado: "<p>Vire duas cartas e ache os pares.</p>", porRodada: 3, dicas: ["Guarde onde cada carta está: a que não serviu agora serve depois.", "As palavras estão no 📖 O que significa?"], pares: [
     { a: "➖ Minimizar", b: "Esconde a janela na barra de tarefas" }, { a: "⬜ Maximizar", b: "A janela ocupa a tela toda" }, { a: "❌ Fechar", b: "Encerra o programa" },
     { a: "Duplo clique", b: "Abre a pasta" }, { a: "Clique direito", b: "Mostra o menu de opções" }, { a: "Rodinha", b: "Sobe e desce a página" }],
-    explicacao: "Minimizar só esconde; quem encerra é o Fechar. O duplo clique abre, o clique direito mostra opções e a rodinha rola a página." });
+    explicacao: "Minimizar só esconde; quem encerra é o Fechar. O duplo clique abre, o clique direito mostra opções e a rodinha sobe e desce a página." });
   bonus("m2", { tipo: "caca", titulo: "⭐ Bônus: caça às peças", enunciado: "<p>Leia cada pista e ache a palavra no quadro.</p>", tam: 11,
     palavras: ["TECLADO", "MONITOR", "PROCESSADOR", "PENDRIVE", "MICROFONE"], pistas: ["Entrada: por ele entram as letras", "Saída: mostra a imagem", "Faz as contas", "Guarda arquivos e cabe no bolso (tudo junto)", "Entrada: por ele entra a voz"],
     dicas: ["As palavras estão deitadas (→) ou em pé (↓)."], explicacao: "Teclado e microfone são entrada, o monitor é saída, o processador faz as contas e o pen drive guarda." });

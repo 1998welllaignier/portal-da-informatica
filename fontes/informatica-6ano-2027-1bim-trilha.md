@@ -71,7 +71,7 @@ A janela minimizada **não sumiu**: clique no ícone dela na **barra de tarefas*
 2. ( ) O botão ❌ só esconde a janela na barra de tarefas.
 3. ( ) A tecla Backspace apaga a letra antes do cursor.
 ### 🧠 Resumo da Aula
-O **mouse** mexe a setinha: **clique** escolhe, **duplo clique** abre, **clique direito** mostra opções, **arrastar** muda de lugar e a **rodinha** rola a página. No **teclado**, **Enter** confirma, **Backspace** apaga e **Shift** faz maiúscula. A **janela** pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌).
+O **mouse** mexe a setinha: **clique** escolhe, **duplo clique** abre, **clique direito** mostra opções, **arrastar** muda de lugar e a **rodinha** sobe e desce a página. No **teclado**, **Enter** confirma, **Backspace** apaga e **Shift** faz maiúscula. A **janela** pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌).
 **Palavras-chave:** mouse · clique · duplo clique · teclado · Enter · Backspace · Shift · janela · minimizar · maximizar · fechar
 
 ## 🔄 Missão 2 – Entrada, processamento e saída

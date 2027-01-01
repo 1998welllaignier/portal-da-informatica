@@ -77,8 +77,8 @@ PORTAL.registrarAtividades("informatica-6ano-4bim-trilha", {
         enunciado: "<p>Clique nos passos <strong>na ordem</strong> certa.</p>",
         etapas: [
           { ic: "🧤", t: "Pegar a pá e a muda", dica: "Primeiro, separe o material." },
-          { ic: "⛏️", t: "Cavar um buraco" },
-          { ic: "🌱", t: "Colocar a muda no buraco" },
+          { ic: "⛏️", t: "Cavar a terra" },
+          { ic: "🌱", t: "Colocar a muda na terra" },
           { ic: "💧", t: "Regar a planta", dica: "A água vem por último." }],
         okMsg: "Algoritmo na ordem certa! 🌳",
         explicacao: "Os passos de um <strong>algoritmo</strong> precisam estar na <strong>ordem</strong> certa." }
@@ -105,7 +105,7 @@ PORTAL.registrarAtividades("informatica-6ano-4bim-trilha", {
           { t: "Se a senha estiver certa, então o celular abre", ic: "📱", c: "S" }],
         explicacao: "<strong>Repetição</strong> faz várias vezes. <strong>Escolha</strong> usa <strong>se… então</strong>." },
 
-      { tipo: "pintura", titulo: "Passo 4 · Siga o algoritmo de pintar", robo: {"paineis": ["🎨 Meu algoritmo: se for o 2º, pinte de preto; senão, deixe branco."], "passos": [{"fala": "Olha como eu sigo <b>outro</b> algoritmo. Primeiro eu leio a regra inteira: se for o 2º, pinte de preto; senão, deixe branco.", "painel": 0, "titulo": "3 quadrados"}, {"fala": "1º quadrado: a regra manda pintar? <b>Não</b> → deixo branco.", "painel": 0, "linha": "1º → ⬜ branco", "espera": 1500}, {"fala": "2º quadrado: a regra manda pintar? <b>Sim</b> → pinto de preto.", "painel": 0, "linha": "2º → ⬛ preto", "marca": true, "espera": 1500}, {"fala": "3º quadrado: a regra manda pintar? <b>Não</b> → deixo branco.", "painel": 0, "linha": "3º → ⬜ branco", "espera": 1500}, {"fala": "Viu? Eu olho <b>um de cada vez</b> e faço a pergunta da regra para cada um.", "painel": null, "espera": 2600}], "fim": "Agora é a sua vez: leia a sua regra e faça um quadrado de cada vez. 💪"}, forma: "quadrado", n: 3, pretos: [1, 3],
+      { tipo: "pintura", titulo: "Passo 4 · Siga o algoritmo de pintar", robo: {"paineis": ["🎨 Meu algoritmo: se for o 2º, pinte de preto; senão, deixe branco."], "passos": [{"fala": "Olha como eu sigo <b>outro</b> algoritmo. Primeiro eu leio a regra inteira: se for o 2º, pinte de preto; senão, deixe branco.", "painel": 0, "titulo": "3 quadrados"}, {"fala": "1º quadrado: a regra manda pintar? <b>Não</b> → deixo branco.", "painel": 0, "linha": "1º → ⬜ branco", "espera": 1500}, {"fala": "2º quadrado: a regra manda pintar? <b>Sim</b> → marco de preto.", "painel": 0, "linha": "2º → ⬛ preto", "marca": true, "espera": 1500}, {"fala": "3º quadrado: a regra manda pintar? <b>Não</b> → deixo branco.", "painel": 0, "linha": "3º → ⬜ branco", "espera": 1500}, {"fala": "Viu? Eu olho <b>um de cada vez</b> e faço a pergunta da regra para cada um.", "painel": null, "espera": 2600}], "fim": "Agora é a sua vez: leia a sua regra e faça um quadrado de cada vez. 💪"}, forma: "quadrado", n: 3, pretos: [1, 3],
         regra: "<strong>Repita 3 vezes:</strong> desenhe um quadrado. Depois: <strong>se</strong> for o 1º ou o 3º, pinte de preto; <strong>senão</strong>, deixe branco.",
         dicas: ["Só o 1º e o 3º ficam pretos. O do meio fica branco."],
         explicacao: "Você usou <strong>repetição</strong> (repita 3 vezes) e <strong>escolha</strong> (se… senão)." }

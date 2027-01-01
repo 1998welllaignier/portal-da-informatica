@@ -115,8 +115,8 @@
           ["Qual é o item da posição 3?", { r: "caju", dica: "Conte a partir do 1." }],
           ["Qual é a posição da uva?", { r: "2", tipo: "num" }],
           ["Qual é o tamanho da lista?", { r: "4", tipo: "num", dica: "Tamanho = quantos itens." }],
-          ["Depois de adicionar “banana” no fim, qual é o tamanho?", { r: "5", tipo: "num" }],
-          ["E qual é a posição da banana?", { r: "5", tipo: "num", dica: "Adicionar coloca no fim." }]],
+          ["Depois de adicionar “goiaba” no fim, qual é o tamanho?", { r: "5", tipo: "num" }],
+          ["E qual é a posição da goiaba?", { r: "5", tipo: "num", dica: "Adicionar coloca no fim." }]],
         explicacao: "Posições começam no 1. Tamanho é quantos itens. Adicionar coloca o item no fim, e o tamanho aumenta 1." },
 
       { tipo: "blocos", titulo: "Item e tamanho",
@@ -772,7 +772,7 @@
       enunciado: "<p>Use o que você aprendeu hoje para responder.</p>",
       perguntas: [
         { p: "O aplicativo toca as músicas da playlist uma por vez, do começo ao fim. Na programação, isso se chama…", opcoes: ["Percorrer a lista", "Apagar a lista", "Criar uma variável"], certo: 0, why: "Passar por todos os itens, um de cada vez, é <b>percorrer</b> a lista (o bloco <b>para cada</b> faz isso)." },
-        { p: "A lista frutas tem maçã, uva, caju e açaí. Você <b>adiciona no fim</b> “banana”. Quantos itens a lista passa a ter?", opcoes: ["5", "4", "1"], certo: 0, why: "O item novo entra no fim: agora são <b>5</b> (o tamanho aumentou)." },
+        { p: "A lista frutas tem maçã, uva, caju e açaí. Você <b>adiciona no fim</b> “goiaba”. Quantos itens a lista passa a ter?", opcoes: ["5", "4", "1"], certo: 0, why: "O item novo entra no fim: agora são <b>5</b> (o tamanho aumentou)." },
         { p: "Uma lista tem <b>4 itens</b> e o programa pede o <b>item nº 5</b>. O que acontece?", opcoes: ["Dá problema: a posição 5 não existe", "Aparece o item nº 1", "A lista ganha um item novo"], certo: 0, why: "As posições vão de 1 até o tamanho. Pedir uma posição que não existe <b>dá problema</b>." }
       ] }
   ];

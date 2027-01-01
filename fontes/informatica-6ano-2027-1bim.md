@@ -115,7 +115,7 @@ Escreva **V** para verdadeiro ou **F** para falso:
 4. ( ) Segurando a tecla Shift, a letra sai maiúscula.
 5. ( ) A rodinha do mouse serve para rolar a página para cima e para baixo.
 ### 🧠 Resumo da Aula
-Usamos o **mouse** para mover o ponteiro e apertar botões: **clique** escolhe, **duplo clique** abre, **clique direito** mostra mais opções, **arrastar** muda de lugar e a **rodinha** rola a página. No **teclado**, **Enter** confirma, **espaço** separa palavras, **Backspace** apaga e **Shift** faz maiúscula. Cada programa abre numa **janela**, que pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌). A **barra de tarefas** mostra os programas abertos.
+Usamos o **mouse** para mover o ponteiro e apertar botões: **clique** escolhe, **duplo clique** abre, **clique direito** mostra mais opções, **arrastar** muda de lugar e a **rodinha** sobe e desce a página. No **teclado**, **Enter** confirma, **espaço** separa palavras, **Backspace** apaga e **Shift** faz maiúscula. Cada programa abre numa **janela**, que pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌). A **barra de tarefas** mostra os programas abertos.
 **Palavras-chave:** mouse · ponteiro · cursor · clique · duplo clique · teclado · Enter · Backspace · Shift · janela · minimizar · maximizar · barra de tarefas
 
 ## 🔄 Missão 2 – Entrada, processamento e saída

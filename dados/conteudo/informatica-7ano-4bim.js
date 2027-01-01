@@ -341,7 +341,7 @@ PORTAL.registrarConteudo("informatica-7ano-4bim", {
     },
     {
      "t": "p",
-     "h": "Quanto mais alta a categoria, mais <strong>proteção</strong> contra o vazamento e a interferência: trança mais apertada, separadores e <strong>blindagem</strong> de metal em volta dos pares. Por isso os cabos ficam mais grossos, mais duros de dobrar e mais caros. E, para distâncias grandes (entre prédios, cidades e países), quem leva os dados é a <strong>fibra óptica</strong>, que usa luz em vez de eletricidade."
+     "h": "Quanto mais alta a categoria, mais <strong>proteção</strong> contra o vazamento e a interferência: trança mais apertada, separadores e <strong>blindagem</strong> de metal em volta dos pares. Por isso os cabos ficam mais largos, mais difíceis de dobrar e mais caros. E, para distâncias grandes (entre prédios, cidades e países), quem leva os dados é a <strong>fibra óptica</strong>, que usa luz em vez de eletricidade."
     },
     {
      "t": "p",

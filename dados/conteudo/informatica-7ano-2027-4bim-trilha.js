@@ -201,7 +201,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "<strong>Cuidado:</strong> bateria <strong>estufada</strong> (inchada) pode <strong>pegar fogo</strong>. Não furo. Levo ao ponto de coleta."
+     "h": "<strong>Cuidado:</strong> bateria <strong>estufada</strong> (inchada) pode <strong>pegar fogo</strong>. Não perfuro. Levo ao ponto de coleta."
     }
    ],
    "termos": [

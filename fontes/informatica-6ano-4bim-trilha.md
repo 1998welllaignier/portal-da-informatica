@@ -59,7 +59,7 @@ O computador **recebe** (entrada), **pensa** (processamento) e **mostra** (saíd
 📅 **Data da aula:** ........ / ........
 ### 💡 Para começar
 Um **algoritmo** é uma lista de **passos em ordem** para fazer alguma coisa. Uma **receita de bolo** é um algoritmo.
-O computador faz **exatamente** o que mandamos. Por isso, a **ordem** dos passos importa: não dá para colocar a muda antes de cavar o buraco.
+O computador faz **exatamente** o que mandamos. Por isso, a **ordem** dos passos importa: não dá para colocar a muda antes de cavar a terra.
 Os algoritmos usam três jeitos de mandar:
 | Jeito | Como é | Exemplo |
 | ➡️ Sequência | Um passo **depois** do outro | Ande, vire, ande |

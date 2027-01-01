@@ -33,10 +33,10 @@ if __name__ == "__main__":
          f'<rect x="252" y="36" width="16" height="30" rx="8" fill="{COR["ciano_c"]}" stroke="{COR["ciano"]}" stroke-width="3"/>')
     s += seta(150, 60, 222, 60, "azul", 3) + t(12, 40, "Botão esquerdo", 15, "azul", 800, "start") + t(12, 58, "clique: escolhe", 12, "tinta", 600, "start") + t(12, 74, "duplo clique: abre", 12, "tinta", 600, "start")
     s += seta(380, 60, 300, 60, "amarelo", 3) + t(388, 40, "Botão direito", 15, "amarelo", 800, "start") + t(388, 58, "mostra mais opções", 12, "tinta", 600, "start") + t(388, 74, "(o menu)", 12, "tinta", 600, "start")
-    s += seta(380, 110, 272, 54, "ciano", 3) + t(388, 108, "Rodinha", 15, "ciano", 800, "start") + t(388, 126, "rola a página", 12, "tinta", 600, "start")
+    s += seta(380, 110, 272, 54, "ciano", 3) + t(388, 108, "Rodinha", 15, "ciano", 800, "start") + t(388, 126, "sobe e desce a página", 12, "tinta", 600, "start")
     s += t(12, 140, "Arrastar", 15, "roxo", 800, "start") + t(12, 158, "segure o botão", 12, "tinta", 600, "start") + t(12, 174, "e mova", 12, "tinta", 600, "start")
     s += seta(100, 190, 190, 190, "roxo", 3, tracejada=True)
-    A.fig(2, "Mouse: botão esquerdo (azul) para clique e duplo clique; botão direito (amarelo) mostra mais opções; rodinha (ciano) rola a página; arrastar (roxo) é segurar o botão e mover.",
+    A.fig(2, "Mouse: botão esquerdo (azul) para clique e duplo clique; botão direito (amarelo) mostra mais opções; rodinha (ciano) sobe e desce a página; arrastar (roxo) é segurar o botão e mover.",
           520, 214, s, None, pequena=True)
 
     # 3 — sequência, repetição, seleção

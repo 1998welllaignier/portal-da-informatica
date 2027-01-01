@@ -204,7 +204,7 @@ PORTAL.registrarConteudo("informatica-6ano-4bim-trilha", {
     },
     {
      "t": "p",
-     "h": "O computador faz <strong>exatamente</strong> o que mandamos. Por isso, a <strong>ordem</strong> dos passos importa: não dá para colocar a muda antes de cavar o buraco."
+     "h": "O computador faz <strong>exatamente</strong> o que mandamos. Por isso, a <strong>ordem</strong> dos passos importa: não dá para colocar a muda antes de cavar a terra."
     },
     {
      "t": "p",

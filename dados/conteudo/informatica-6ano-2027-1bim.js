@@ -328,7 +328,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim", {
     "A rodinha do mouse serve para rolar a página para cima e para baixo."
    ],
    "resumo": {
-    "texto": "Usamos o **mouse** para mover o ponteiro e apertar botões: **clique** escolhe, **duplo clique** abre, **clique direito** mostra mais opções, **arrastar** muda de lugar e a **rodinha** rola a página. No **teclado**, **Enter** confirma, **espaço** separa palavras, **Backspace** apaga e **Shift** faz maiúscula. Cada programa abre numa **janela**, que pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌). A **barra de tarefas** mostra os programas abertos.",
+    "texto": "Usamos o **mouse** para mover o ponteiro e apertar botões: **clique** escolhe, **duplo clique** abre, **clique direito** mostra mais opções, **arrastar** muda de lugar e a **rodinha** sobe e desce a página. No **teclado**, **Enter** confirma, **espaço** separa palavras, **Backspace** apaga e **Shift** faz maiúscula. Cada programa abre numa **janela**, que pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌). A **barra de tarefas** mostra os programas abertos.",
     "chaves": [
      "mouse",
      "ponteiro",

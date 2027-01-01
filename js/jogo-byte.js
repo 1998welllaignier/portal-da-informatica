@@ -98,7 +98,7 @@
     ["bateria", "BATERIA = ESCUDO!", "AGUENTA 1 BATIDA SEM PERDER VIDA"],
     ["mover", "PLATAFORMAS QUE ANDAM!", "SUBA NELAS PARA ATRAVESSAR"],
     ["bug", "BUGS MAIS RAPIDOS!", "OLHE BEM ANTES DE PULAR"],
-    ["ouro", "BURACOS MAIORES!", "ACHE OS 3 BYTES DOURADOS"],
+    ["ouro", "VÃOS MAIORES!", "ACHE OS 3 BYTES DOURADOS"],
     ["rei", "CASTELO DO FIREWALL!", "PULE 3 VEZES NO REI VIRUS"]];
   // 🏫 a equipe da escola (eles toparam participar; 25/11/2026): cada um guia um mundo ou ajuda o Byte pelo caminho
   const GUIA = [["welington", "PROF. WELINGTON"], ["geane", "DIRETORA GEANE"], ["marcileia", "COORD. MARCILÉIA"], ["celia", "COORD. CÉLIA"]];
@@ -421,7 +421,7 @@
           const xx = x - 110 + i * 110; desenha(c, sp, xx - 16, y + 6 + Math.sin(tempo * 3 + i) * 4, e); rot(a, xx, y + 56, "#4ADE80"); rot(b, xx, y + 72); }); }
       else if (cena === "perigos") { desenha(c, Math.floor(tempo * 6) % 2 ? "bug" : "bug2", x - 130, y + 10, 3); rot("BUG", x - 112, y + 56, "#FF5A5F"); rot("PULE EM CIMA", x - 112, y + 72);
         faisca(c, { x: x - 10, y: y + 18, fase: 0 }, tempo); rot("FAÍSCA", x, y + 56, "#FF5A5F"); rot("ESPERE APAGAR", x, y + 72);
-        c.fillStyle = TINTA; c.fillRect(x + 80, y + 20, 70, 24); c.fillStyle = "#3BB273"; c.fillRect(x + 80, y + 20, 14, 8); c.fillRect(x + 136, y + 20, 14, 8); rot("BURACO", x + 115, y + 56, "#FF5A5F"); rot("NÃO CAIA!", x + 115, y + 72); }
+        c.fillStyle = TINTA; c.fillRect(x + 80, y + 20, 70, 24); c.fillStyle = "#3BB273"; c.fillRect(x + 80, y + 20, 14, 8); c.fillRect(x + 136, y + 20, 14, 8); rot("CUIDADO", x + 115, y + 56, "#FF5A5F"); rot("NÃO CAIA!", x + 115, y + 72); }
       else if (cena === "mundos") { MUNDOS.forEach((M, i) => { const xx = x - 150 + i * 100; caixa(c, xx - 22, y + 4, 44, 44, M.cor); txt(c, String(i + 1), xx, y + 16, 16, "#fff", "center", TINTA); rot(M.nome.split(" ").pop(), xx, y + 62); }); desenha(c, "portal", x + 160, y - 4, 3); }
       else if (cena === "vidas") { desenha(c, "byte", x - 120, y + 10, 3); txt(c, "x 3", x - 70, y + 30, 16, "#fff"); txt(c, "TEMPO 160", x + 30, y + 30, 14, "#FFD23F"); }
       else if (cena === "consegue") { desenha(c, "chip", x - 140, y + 20, 4); txt(c, "x 50  =", x - 96, y + 32, 14, "#fff"); desenha(c, "byte", x + 30, y + 10 - Math.abs(Math.sin(tempo * 6)) * 12, 3); txt(c, "+1 VIDA", x + 70, y + 32, 14, "#4ADE80"); }

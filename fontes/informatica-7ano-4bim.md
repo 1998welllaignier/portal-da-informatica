@@ -99,7 +99,7 @@ Quando a tabela diz que o **CAT6 aguenta até 250 MHz**, quer dizer que ele leva
 | **CAT7** | Até 600 MHz | 10 Gbps em até 100 metros | Redes com muita interferência; cada par tem a sua própria **blindagem** (uma capinha de metal) |
 | **CAT8** | Até 2.000 MHz | 25 a 40 Gbps em até 30 metros | **Data centers**: liga um servidor ao outro, bem pertinho |
 
-Quanto mais alta a categoria, mais **proteção** contra o vazamento e a interferência: trança mais apertada, separadores e **blindagem** de metal em volta dos pares. Por isso os cabos ficam mais grossos, mais duros de dobrar e mais caros. E, para distâncias grandes (entre prédios, cidades e países), quem leva os dados é a **fibra óptica**, que usa luz em vez de eletricidade.
+Quanto mais alta a categoria, mais **proteção** contra o vazamento e a interferência: trança mais apertada, separadores e **blindagem** de metal em volta dos pares. Por isso os cabos ficam mais largos, mais difíceis de dobrar e mais caros. E, para distâncias grandes (entre prédios, cidades e países), quem leva os dados é a **fibra óptica**, que usa luz em vez de eletricidade.
 **Na nossa escola:** o cabo do chão é CAT6. A internet da escola é de uns 300 a 400 Mbps e o switch da baia vai só até 100 Mbps: o cabo está sobrando! Para uma internet de até 1 Gbps, um cabo CAT5e também daria conta.
 🧪 **No portal:** no simulador **🔌 Qual cabo é mais rápido?**, você liga cada cabo no computador e vê a velocidade aparecer no monitor.
 🔎 **Como saber qual é o seu cabo?** O nome vem **escrito na capa** do cabo, repetido de tempos em tempos (por exemplo: *CAT6* ou *CAT5e*).

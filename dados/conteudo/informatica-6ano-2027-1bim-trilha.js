@@ -267,7 +267,7 @@ PORTAL.registrarConteudo("informatica-6ano-2027-1bim-trilha", {
     "A tecla Backspace apaga a letra antes do cursor."
    ],
    "resumo": {
-    "texto": "O **mouse** mexe a setinha: **clique** escolhe, **duplo clique** abre, **clique direito** mostra opções, **arrastar** muda de lugar e a **rodinha** rola a página. No **teclado**, **Enter** confirma, **Backspace** apaga e **Shift** faz maiúscula. A **janela** pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌).",
+    "texto": "O **mouse** mexe a setinha: **clique** escolhe, **duplo clique** abre, **clique direito** mostra opções, **arrastar** muda de lugar e a **rodinha** sobe e desce a página. No **teclado**, **Enter** confirma, **Backspace** apaga e **Shift** faz maiúscula. A **janela** pode ser **minimizada** (➖), **maximizada** (⬜) ou **fechada** (❌).",
     "chaves": [
      "mouse",
      "clique",

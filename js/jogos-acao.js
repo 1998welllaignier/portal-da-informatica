@@ -86,7 +86,7 @@
   /* ---------------- 📶 Voo do Wi-Fi (inspirado em Flappy Bird) ---------------- */
   function wifi(c, x, y, s, cor) { c.save(); c.translate(x, y); c.strokeStyle = cor || "#2563eb"; c.lineCap = "round"; c.lineWidth = 5 * s; [1, .66, .33].forEach(k => { c.beginPath(); c.arc(0, 8 * s, 26 * s * k, -Math.PI * .78, -Math.PI * .22); c.stroke(); }); c.fillStyle = cor || "#2563eb"; c.beginPath(); c.arc(0, 8 * s, 4 * s, 0, 7); c.fill(); c.restore(); }
   J.registrar({ id: "voo-wifi", nome: "Voo do Wi-Fi", ic: "📶", cat: "acao", controle: "🖱️ Clique ou aperte a barra de Espaço para subir.",
-    como: ["📶 O sinal de Wi-Fi está voando!", "🖱️ Clique (ou aperte Espaço) para ele subir. Se não clicar, ele cai.", "🧱 Passe pelos buracos entre as paredes sem encostar.", "⭐ Cada parede que você passa vale 1 ponto."],
+    como: ["📶 O sinal de Wi-Fi está voando!", "🖱️ Clique (ou aperte Espaço) para ele subir. Se não clicar, ele cai.", "🧱 Passe pelos vãos entre as paredes sem encostar.", "⭐ Cada parede que você passa vale 1 ponto."],
     demo(c, t, W, H, D) { D.fundo(c, W, H, "#bae6fd", "#f0f9ff"); const x = 240 - t * 60; c.fillStyle = "#64748b"; c.fillRect(x, 0, 40, 70); c.fillRect(x, 150, 40, H); const y = 110 + Math.sin(t * 4) * 18; wifi(c, 110, y, 1); D.mao(c, 300, 170, Math.sin(t * 4) > .7); D.tecla(c, 230, 175, "Espaço", Math.sin(t * 4) > .7, 64); },
     criar(api) { const { W, H, D } = api; let y = H / 2, vy = 0, canos = [], prox = 0, pts = 0, fim = false, comecou = false, t = 0;
       const pula = () => { if (fim) return; comecou = true; vy = -330; };
@@ -265,7 +265,7 @@
 
   /* ---------------- 🔨 Acerta o Bug (inspirado em “acerte a toupeira”) ---------------- */
   J.registrar({ id: "acerta-bug", nome: "Acerta o Bug", ic: "🔨", cat: "acao", controle: "🖱️ Clique rápido nos bugs.",
-    como: ["🐛 Bugs saem dos buracos do teclado gigante.", "🖱️ Clique neles bem rápido, antes que se escondam!", "📄 Cuidado: às vezes sai um arquivo bom. NÃO clique nele!", "🏁 Você tem 40 segundos."],
+    como: ["🐛 Bugs saem do teclado gigante.", "🖱️ Clique neles bem rápido, antes que se escondam!", "📄 Cuidado: às vezes sai um arquivo bom. NÃO clique nele!", "🏁 Você tem 40 segundos."],
     demo(c, t, W, H, D) { D.fundo(c, W, H, "#fef9c3"); for (let i = 0; i < 6; i++) { const x = 60 + (i % 3) * 120, y = 60 + Math.floor(i / 3) * 90; c.fillStyle = "#334155"; c.beginPath(); c.ellipse(x, y + 20, 40, 14, 0, 0, 7); c.fill(); if (i === (Math.floor(t * 1.5) % 6)) D.emoji(c, x, y, "🐛", 34); }
       const i = Math.floor(t * 1.5) % 6; D.mao(c, 60 + (i % 3) * 120, 60 + Math.floor(i / 3) * 90, (t * 1.5) % 1 > .5); },
     criar(api) { const { W, H, D } = api; const bur = []; for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) bur.push({ x: 130 + x * 180, y: 120 + y * 110, t: 0, tipo: null, hit: 0 });
@@ -315,7 +315,7 @@
   const LAB = ["###################", "#S.......#......S.#", "#.##.###.#.###.##.#", "#.................#", "#.##.#.#####.#.##.#", "#....#...#...#....#",
     "####.###.#.###.####", "#........V........#", "#.##.#.##_##.#.##.#", "#..#.....B.....#..#", "##.#.#.#####.#.#.##", "#S...#...#...#...S#", "###################"];
   J.registrar({ id: "labirinto-antivirus", nome: "Labirinto Antivírus", ic: "🛡️", cat: "acao", controle: "⌨️ Use as setas ⬆️ ⬇️ ⬅️ ➡️.",
-    como: ["🤖 Você é o Byte, dentro do labirinto.", "⌨️ Use as setas para andar e comer os bits (as bolinhas).", "👾 Fuja dos vírus: encostou, perde uma vida (são 3).", "🛡️ Pegou o antivírus? Os vírus ficam azuis: agora é você quem apaga eles!"],
+    como: ["🤖 Você é o Byte, dentro do labirinto.", "⌨️ Use as setas para andar e pegar os bits (os pontinhos).", "👾 Fuja dos vírus: encostou, perde uma vida (são 3).", "🛡️ Pegou o antivírus? Os vírus ficam azuis: agora é você quem apaga eles!"],
     demo(c, t, W, H, D) { D.fundo(c, W, H, "#0b1220", "#111827"); const C = 30, ox = 40, oy = 70;
       for (let x = 0; x < 9; x++) { c.fillStyle = "#3a86ff"; c.fillRect(ox + x * C, oy - C, C - 3, C - 3); c.fillRect(ox + x * C, oy + C, C - 3, C - 3); }
       const bx = ox + (t * 2 % 7) * C; for (let x = 0; x < 9; x++) if (ox + x * C > bx) { c.fillStyle = "#fde68a"; c.beginPath(); c.arc(ox + x * C + 13, oy + 13, 4, 0, 7); c.fill(); }

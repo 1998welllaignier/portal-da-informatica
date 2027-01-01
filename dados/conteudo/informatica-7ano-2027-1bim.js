@@ -345,7 +345,7 @@ PORTAL.registrarConteudo("informatica-7ano-2027-1bim", {
       [
        "na lista … adicionar no fim",
        "Coloca um item novo no final",
-       "adicionar “banana” → agora são 5"
+       "adicionar “goiaba” → agora são 5"
       ],
       [
        "👉 para cada item … na lista",

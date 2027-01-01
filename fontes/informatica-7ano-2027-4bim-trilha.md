@@ -59,7 +59,7 @@ Lixo eletrônico vai para o **ponto de coleta**, não para o lixo comum nem para
 | 🧩 Placa | **Cobre** e **ouro** | Levar a eletricidade |
 | 📱 Tela | **Vidro** | Mostrar a imagem |
 
-**Cuidado:** bateria **estufada** (inchada) pode **pegar fogo**. Não furo. Levo ao ponto de coleta.
+**Cuidado:** bateria **estufada** (inchada) pode **pegar fogo**. Não perfuro. Levo ao ponto de coleta.
 ### 📖 O que significa?
 - **Metal**: material como o cobre e o ouro.
 - **Bateria estufada**: bateria inchada, perigosa.

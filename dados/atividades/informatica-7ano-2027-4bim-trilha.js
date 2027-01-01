@@ -23,7 +23,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
     basico: [
       { tipo: "ligar", titulo: "Passo 1 · O que significa?", enunciado: SIGNIF, pares: [{ a: "Metal", b: "Material como o cobre e o ouro" }, { a: "Bateria estufada", b: "Bateria inchada, perigosa" }], explicacao: "Metal e bateria estufada." },
       E("Passo 2 · A bateria", "A bateria do celular usa:", ["Lítio", "Papel"], "Lítio.", "Lítio é um metal leve."),
-      E("Passo 3 · Cuidado", "Bateria estufada, eu:", ["Levo à coleta", "Furo com um lápis"], "Levo à coleta.", "Furada, ela pode pegar fogo.")],
+      E("Passo 3 · Cuidado", "Bateria estufada, eu:", ["Levo à coleta", "Perfuro com um lápis"], "Levo à coleta.", "Furada, ela pode pegar fogo.")],
     vf: [{ v: true }, { v: true }, { v: false, corrigir: { trecho: "Posso furar a bateria estufada", opcoes: ["Posso furar a bateria estufada", "Não fure a bateria estufada", "Posso usar a bateria estufada"], certo: "Não fure a bateria estufada" } }]
   },
   m3: {
@@ -84,7 +84,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
   rv: {
     basico: [
       { tipo: "relembre", de: "m1" }, Object.assign(E("M1 · Descarte", "O celular quebrado vai para:", ["O ponto de coleta", "O lixo comum"], "O ponto de coleta.", "Lá ele é reciclado."), { de: "m1" }),
-      { tipo: "relembre", de: "m2" }, Object.assign(E("M2 · Bateria", "Bateria estufada, eu:", ["Levo à coleta", "Furo com um lápis"], "Levo à coleta.", "Furada, ela pode pegar fogo."), { de: "m2" }),
+      { tipo: "relembre", de: "m2" }, Object.assign(E("M2 · Bateria", "Bateria estufada, eu:", ["Levo à coleta", "Perfuro com um lápis"], "Levo à coleta.", "Furada, ela pode pegar fogo."), { de: "m2" }),
       { tipo: "relembre", de: "m3" }, Object.assign(E("M3 · Roteiro", "O plano do vídeo é o:", ["Roteiro", "Pixel"], "Roteiro.", "Cena por cena."), { de: "m3" }),
       { tipo: "relembre", de: "m4" }, Object.assign(E("M4 · Editor", "Salvar o vídeo pronto é:", ["Exportar", "Cortar"], "Exportar.", "É o último passo."), { de: "m4" }),
       { tipo: "relembre", de: "m5" }, Object.assign(E("M5 · Publicar", "Antes de publicar, todos precisam:", ["Autorizar", "Nada"], "Autorizar.", "Cada um decide sobre a sua imagem."), { de: "m5" }),
@@ -104,7 +104,7 @@ PORTAL.registrarAtividades("informatica-7ano-2027-4bim-trilha", {
   const Q = (mid, titulo, perguntas) => ({ tipo: "escolha", de: mid, titulo: mid.toUpperCase() + " · " + titulo, perguntas, explicacao: perguntas.map(q => q.p + " → <strong>" + q.opcoes[q.certo] + "</strong>").join(" · ") });
   A.rc = { basico: [
     Q("m1", "Descarte", [{ p: "A pilha gasta vai para:", opcoes: ["O ponto de coleta", "O lixo comum"], certo: 0, why: "De lá, vai para a reciclagem." }, { p: "Queimar fios:", opcoes: ["É seguro", "Solta fumaça ruim"], certo: 1, why: "Faz mal para respirar." }]), pega("m1"),
-    Q("m2", "Celular", [{ p: "A bateria usa:", opcoes: ["Lítio", "Vidro"], certo: 0, why: "O vidro fica na tela." }, { p: "Bateria estufada, eu:", opcoes: ["Furo com um lápis", "Levo à coleta"], certo: 1, why: "Furada, ela pode pegar fogo." }]), pega("m2"),
+    Q("m2", "Celular", [{ p: "A bateria usa:", opcoes: ["Lítio", "Vidro"], certo: 0, why: "O vidro fica na tela." }, { p: "Bateria estufada, eu:", opcoes: ["Perfuro com um lápis", "Levo à coleta"], certo: 1, why: "Furada, ela pode pegar fogo." }]), pega("m2"),
     Q("m3", "Roteiro", [{ p: "O plano do vídeo é o:", opcoes: ["Roteiro", "Editor"], certo: 0, why: "Cena por cena." }, { p: "Filmar o rosto do colega:", opcoes: ["Sem pedir", "Com autorização"], certo: 1, why: "A imagem é dele." }]), pega("m3"),
     Q("m4", "Gravar", [{ p: "Celular deitado:", opcoes: ["Ocupa a tela toda", "Fica escuro"], certo: 0, why: "A tela do computador é larga." }, { p: "Salvar o vídeo pronto é:", opcoes: ["Cortar", "Exportar"], certo: 1, why: "É o último passo." }]), pega("m4"),
     Q("m5", "Publicar", [{ p: "Os nomes de quem fez são os:", opcoes: ["Créditos", "Pixels"], certo: 0, why: "Aparecem no fim do vídeo." }, { p: "O telefone do colega no vídeo:", opcoes: ["Pode", "Não pode"], certo: 1, why: "É dado pessoal." }]), pega("m5"),

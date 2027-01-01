@@ -119,7 +119,7 @@ Com a lista, o programa consegue:
 | 📝 criar lista com | Cria a lista com os itens | frutas = maçã, uva, caju, açaí |
 | na lista … obter nº | Pega o item de uma posição | item nº 3 → **caju** |
 | tamanho de | Conta quantos itens a lista tem | tamanho de frutas → **4** |
-| na lista … adicionar no fim | Coloca um item novo no final | adicionar “banana” → agora são 5 |
+| na lista … adicionar no fim | Coloca um item novo no final | adicionar “goiaba” → agora são 5 |
 | 👉 para cada item … na lista | Repete os blocos de dentro **uma vez para cada item** | mostra maçã, uva, caju, açaí (um por linha) |
 
 O **para cada** é uma repetição esperta: você não precisa saber quantos itens tem. Se a lista crescer, ele percorre os novos itens também.

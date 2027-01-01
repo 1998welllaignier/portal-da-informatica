@@ -690,7 +690,7 @@ PORTAL.registrarAtividades("informatica-6ano-2027-4bim", {
       "Grupo em paz! 💬", "Escreva como se a pessoa estivesse na frente, fale do assunto, respeite o horário e peça antes de postar foto."),
     VIDA(
       ["Mandaram no grupo a foto da prova de um colega, com nota baixa. Você…", ["Não repassa e pede para apagar", "Repassa para quem faltou", "Comenta a nota com um emoji"], "A nota é <b>do colega</b>: não repassar e pedir para apagar é ser ético."],
-      ["Escrever no grupo como se a pessoa estivesse na sua frente…", ["Evita ofensas", "Deixa a mensagem mais grossa", "Não muda nada"], "<b>Evita ofensas</b>."],
+      ["Escrever no grupo como se a pessoa estivesse na sua frente…", ["Evita ofensas", "Deixa a mensagem mais mal-educada", "Não muda nada"], "<b>Evita ofensas</b>."],
       ["Áudios e figurinhas no grupo:", ["Com moderação", "Quanto mais, melhor", "Só de madrugada"], "<b>Com moderação</b>."])
   ];
   mais("m7", "desafio",

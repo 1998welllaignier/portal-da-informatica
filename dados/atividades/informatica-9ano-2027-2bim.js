@@ -715,7 +715,7 @@ PORTAL.registrarAtividades("informatica-9ano-2027-2bim", {
     { tipo: "tabela", titulo: "🟡 Ache a palavra escondida (acróstico)",
       enunciado: "<p>Leia a primeira letra de cada linha, de cima para baixo, e escreva a palavra escondida.</p>",
       colunas: ["Bilhete", "Palavra escondida"],
-      linhas: [["Bom dia! / Olhe o céu. / Logo eu volto. / Até mais.", { r: "BOLA", tipo: "letras" }], ["Pão na cesta. / Arroz no fogão. / Tem suco na geladeira. / Ovo cozido. / Sobremesa depois.", { r: "PATOS", tipo: "letras" }],
+      linhas: [["Bom dia! / Olhe o céu. / Logo eu volto. / Até mais.", { r: "BOLA", tipo: "letras" }], ["Pão na cesta. / Arroz no fogão. / Tem suco na geladeira. / Orégano na pizza. / Sobremesa depois.", { r: "PATOS", tipo: "letras" }],
         ["Vou sair às 7. / Irmão vem junto. / Dorme cedo. / Amanhã eu volto.", { r: "VIDA", tipo: "letras" }]],
       explicacao: "B-O-L-A · P-A-T-O-S · V-I-D-A: as primeiras letras escondem a mensagem." });
   mais("m8", "turbo",
