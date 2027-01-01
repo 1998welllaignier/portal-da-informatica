@@ -59,7 +59,7 @@ window.JK_RUA = (() => {
     { t: "meioFio", y, V: guia },
     /* ---- corredor de trás e estacionamento ---- */
     { t: "grelha", x: 20, z: -1, olha: "s", larg: 38, y: .012 }, ...[[3, -2], [12, -2.2], [21, -2.4], [30, -3], [37.4, -3.4]].map(([x, z]) => ({ t: "tampa", x, z })), { t: "ripado", x: 31.2, z: -.08, olha: "n", larg: 14.6 },
-    { t: "muroTorto", de: [15.4, -3.2], ate: [40.1, -5], alt: 2.5, lado: 1 }, { t: "muroAntigo", x0: .07, x1: 11.5, z: -3.2, lado: 1, alt: 2.9 }, { t: "torre", x: 12.5, z: -4.1 }, { t: "muroAntigo", x0: 8.5, x1: 40.2, z: -14.7, lado: 1, alt: 4.3, pintado: 1 }, { t: "paredao", x0: 13.3, x1: 36.6, z: -14.7 }, { t: "muroFundo", x: 11.5, z0: -14.6, z1: -3.2, alt: 2.9, j: -9.1 }, { t: "despensa", x0: 11.6, x1: 15, z0: -13.7, z1: -10.2 }, { t: "casaBomba", x0: 11.75, x1: 13.75, z0: -7.2, z1: -5.35 },
+    { t: "muroTorto", de: [15.4, -3.2], ate: [40.1, -5], alt: 2.5, lado: 1 }, { t: "muroAntigo", x0: .07, x1: 11.5, z: -3.2, lado: 1, alt: 2.9 }, { t: "torre", x: 12.5, z: -4.1 }, { t: "muroAntigo", x0: 8.5, x1: 40.2, z: -14.7, lado: 1, alt: 4.3, pintado: 1 }, { t: "paredao", x0: 13.3, x1: 36.6, z: -14.7 }, { t: "muroFundo", x: 11.5, z0: -14.6, z1: -3.2, alt: 2.9 }, { t: "despensa", x0: 11.6, x1: 15, z0: -13.7, z1: -10.2 }, { t: "casaBomba", x0: 11.75, x1: 13.55, z0: -9.65, z1: -8, cano: -4.7 },
     /* arandelas nos muros, dos dois lados */
     ...[16.8, 20.7, 24.6, 28.5, 32.4, 36.3].flatMap(x => [1, -1].map(s => ({ t: "arandelaMuro", x, z: -3.2 - (x - 15.4) * .0729 + s * .1, olha: s > 0 ? "s" : "n" }))), ...[3, 7, 10.6].map(x => ({ t: "arandelaMuro", x, z: -3.09, olha: "s" })),
     /* portãozinho de duas folhas entre o corredor de trás e o estacionamento, aberto para o aluno passar */

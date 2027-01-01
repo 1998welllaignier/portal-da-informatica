@@ -79,5 +79,5 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - **Arandelas** brancas redondas, em fila, nos muros de trás e do estacionamento.
 - **Estacionamento por dentro** (foto do professor): paredão do vizinho com reboco velho embaixo e tijolo em cima, vagas pintadas de amarelo claro, matinho no pé do muro, quadriciclo; em frente ao portão, uma casa preta de telhado em bico. Arandelas só no muro da escola.
 - O portão do estacionamento fica **entreaberto** (só no desenho: o aluno não sai por ali).
-- **Fundo do estacionamento** (fotos e descrição do professor): casinha da bomba de incêndio com grade verde e telhadinho de chapa ao lado da caixa d'água; no canto, junto do muro do vizinho, a despensa, com telha Brasilit e porta verde de ferro; entre as duas, muro com janelinha.
+- **Fundo do estacionamento** (fotos e descrição do professor): casinha da bomba de incêndio com grade verde e telhadinho de chapa, quase encostada na despensa (mais perto dela do que da caixa d'água); no canto, junto do muro do vizinho, a despensa, com telha Brasilit e porta verde de ferro. O muro do fundo é liso, sem janela: do outro lado é o vizinho.
 - Entre o corredor de trás e o estacionamento há um **portãozinho verde de duas folhas**, no estilo do portão da garagem, ao lado da caixa d'água. No jogo fica aberto.
