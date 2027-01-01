@@ -65,14 +65,14 @@ Um lugar só, o campo do festival. Júlia, Rafa e Lucas = 337 de altura; seu Jo�
 Z 10800  os fios de luz e as torres, no horizonte (X −15500 a −3100)      Z 11500 e 14000  serras
 Z 4700–6600  árvores      Z 2300–5900  a gente do festival, pequena, cada um com sua pipa (LONGE)
 Z 2030, Y 1440  as quatro NUVENS das cartinhas: seu João X −1350 · Lucas −650 · Rafa 50 · Júlia 1820
-Z 2700  carretel gigante, no meio do campo (X −1000); em volta, prima (−1690), Lucas, Júlia (−715), Rafa (−470), primo (−235)
+Z 2700  carretel gigante, no meio do campo (X −1000); em volta, prima (−1690), Lucas, Júlia (−715), Rafa (−450), primo (−258)
 Z 2000  a fila das pipas (7, 8 e 13): seu João −1150 · Lucas −450 · Rafa 250 (caixote em −30) · JÚLIA no alto do MORRO (1900)
 Z 1710  mesa de conserto (X −2330)      Z 1700  pedra da pipa-sol do festival (X −1500; pipa a 2250 de altura)
-Z 1600  roda de aula: Lucas (150), seu João (510); crianças em −235 e 850 (Z 1760)
+Z 1600  roda de aula: Lucas (100), seu João (570); crianças em −290 e 900 (Z 1760)
 Z 1350  tabuleta CAMPO ABERTO / longe dos fios (X −2400; só até a cena 3)
 Z 1100  ponto de encontro: seu João −900 · Lucas −520 · Rafa −120, que corre até 330      Z 950  Rafa e os primos (650 a 1160; cena 5)
 ```
-- **Um lugar só, sem corte, da abertura à 11.** Transições: cortina para a fábrica de linha (dentro da 12), cortina reta (13), cortina para cima (14) e diagonal (15). Voo assinatura de 8,2 a 11,9 s: da pedra da pipa-sol, pela linha, até as nuvens. Na 11, a câmera sobe, fura as nuvens (169,9 a 172,3) e chega ao planeta.
+- **Um lugar só, sem corte, da abertura à 11.** Transições: cortina para a fábrica de linha (dentro da 12), cortina reta (13), cortina para cima (14) e diagonal (15). Voo assinatura de 8,2 a 13,2 s: da pedra da pipa-sol, pela linha, até a pipa-sol inteira e as nuvens (curva única, `VOO` e `voo`). Na 11, a câmera sobe, fura as nuvens (169,9 a 172,3) e chega ao planeta.
 - **Linhas da 7, medidas em pixels (1920 × 1080), do carretel até a pipa:** Júlia 397,4 e Rafa 397,4 (diferença 0). Nuvens em y = 367; a pipa dela em 229 (passa), a dele em 471 (não chega). **Cena 8:** linha dele 642,3, e as duas pipas em y = 233,9, a mesma altura. A régua tem gomos iguais; o que foi acrescentado ao Rafa é amarelo.
 - **✓ na 9:** ACESSO só quando o Lucas tem a pipa e a linha (142,8); QUALIDADE com a linha de graça e uma pipa para cada primo (143,2); HABILIDADE quando a pipa do seu João sobe (149,2).
 - **Cena 2:** a Júlia chega perto da cartinha, mas não pega: as quatro pegam juntas na 13, e o painel enche uma por uma.
@@ -97,3 +97,23 @@ Z 1100  ponto de encontro: seu João −900 · Lucas −520 · Rafa −120, que 
 - **Espaço e fábrica:** `globo` (gira, continentes iguais), `bonequinho`, `fundoFabrica`.
 - **Informação:** `conceito` agora tem `o.td` (segundo em que a definição acende; antes, riscos), `painel`, `nuvemC`, `cartao14`.
 - **Cuidado:** para aproximar o que está longe sem mudar o tamanho de quem está perto, chegue a câmera mais perto e use lente menor (6º número), como em `C_G`.
+
+### Júri e consertos (nota 8,2)
+Aprovados: metáfora, medidas da linha, respeito e segurança.
+**Obrigatórios**
+1. **Réguas** recolhidas de 131,55 a 131,9, antes de a Júlia começar a andar (132,0).
+2. **Trocas fora do quadro:** em 132,7 a câmera vai até a Júlia descendo o morro, e o mutirão se arma enquanto só ela aparece (133,3); depois, um voo só até a mesa. Em 59,9 a câmera sobe ao céu, as oito pessoas saem com a tela só de nuvens, e ela desce até o Lucas (61,5). Em 106,35 a câmera passa pelo seu João, e o Rafa entra andando, empurrando o caixote.
+3. **Cena 6:** a pipa azul começa bem abaixo da cartinha, com vão de céu, e desce mais em “não chega lá”.
+4. **Terra:** um continente só embaixo dos dois grupos desde 183,4; ela gira pouco nessa parte.
+5. **5G:** as pipas nascem acima das cabeças, e os riscos ficam só no céu (da rabiola até acima dos cabelos).
+6. **Cachorro** sai inteiro em 148,2.
+7. **Cotovelo roxo:** o Rafa da 7 só entra na posição fora do quadro.
+8. **Quatro rolos:** quatro no caixote, três quando ele pega o dele (108,1), dois quando o da Júlia pula para a placa (109,6).
+9. **Seu João** sorri até “muita linha”; a dúvida vem em “Só faltava” (96,5). O bigode ganhou pontas para cima.
+10. **Folga** em UIT e ONU, 5G, cartão do Wi-Fi e LABORATÓRIO.
+11. **Fila dos países ricos** mais para dentro: a primeira pipa aparece inteira.
+
+**Também**
+- **a.** Voo sem parada, com a linha sempre no quadro, duas pipas passando perto, o campo encolhendo e a pipa-sol inteira e sorrindo de 10,8 a 12,4; as cartinhas só abrem em 13,4. · **b.** Saiu a nuvem de trás da pipa da Júlia. · **c.** Pontinhos ligam a pipa do Rafa à cartinha dele. · **d.** Júlia de braço baixo e Rafa mais longe. · **e.** Lucas e seu João mais separados; o rolo fica no vão entre as pipas.
+- **f.** Ninguém atrás das cabeças na fila da 13; a pipa-sol fica fora do quadro nas cenas 7, 8 e 13. · **g.** O boné sobe e cai por fora, longe do rosto. · **h.** Quem ficaria com as pernas aparecendo embaixo de uma placa se apaga junto com a entrada dela (`TAPA`). · **i.** Sete bolinhas (música, foto, mapa, agenda, vídeo, tempo, busca) saem do celular em “muita coisa” e vão embora antes de ESTUDAR.
+- **j.** Cena 13: plano médio de 213,6 a 214,5, e a turma corre até a câmera a partir de 220,3. Cena 14: o primeiro cartão é maior enquanto está sozinho. Cena 15: a dupla ficou 10% maior.
