@@ -14,7 +14,7 @@ window.JK_PLANTA = {
   pisos: [
     { x0: -26, z0: -4, x1: 46, z1: 54, cor: "#d9c3a2", y: -.62 },
     { x0: -24, z0: -1, x1: 42, z1: 50, cor: "#e9dcc3", y: -.62 },
-    { x0: -20, z0: 1, x1: .1, z1: 36.4, cor: "#b5e0d4" }, { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, cor: "#f2c93f" },
+    { x0: -20, z0: 1, x1: .1, z1: 32.6, cor: "#b5e0d4" }, { x0: -20, z0: 32.6, x1: -1.7, z1: 36.4, cor: "#b5e0d4" }, { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, cor: "#f2c93f" },
     { x0: .07, z0: 0, x1: 39.07, z1: 7.3, cor: "#eef1f4" },
     { x0: 17.62, z0: 10.48, x1: 39.07, z1: 17.78, cor: "#eef1f4" },
     { x0: -.6, z0: 7.3, x1: 10.35, z1: 33.3, cor: "#f1f3f5", cor2: "#e5eaee", ladrilho: 1 },
@@ -27,7 +27,7 @@ window.JK_PLANTA = {
     { x0: 21.5, z0: 38, x1: 23.1, z1: 48.6, cor: "#e9dcc3", y: -.6 }
   ],
   /* altura do chão: fora destes lugares é a pracinha (0,6 m mais baixa); rampas e degraus ligam os dois */
-  chao: { fora: -.6, altos: [[-20.1, .9, -1.6, 36.5], [-1.8, .9, -.5, 32.7], [-.7, -.1, 11.7, 33.4], [10.3, -.1, 40.3, 25.3], [15.95, 25.2, 19.45, 25.9]], rampas: [["x", -1.7, .9, 33.9, 35.4, 0, -.6], ["x", 15.95, 13, 25.4, 26.68, 0, -.3], ["x", 13, 11.6, 25.4, 26.68, -.3, -.3], ["z", 26.68, 29.7, 11.6, 13, -.3, -.6]], degraus: [[15.95, 19.45, 25.9, 27.04]] },
+  chao: { fora: -.6, altos: [[-20.1, .9, -1.6, 36.5], [-1.8, .9, -.5, 32.7], [-.7, -.1, 11.7, 33.4], [10.3, -.1, 40.3, 25.3], [15.95, 25.2, 19.45, 25.9]], rampas: [["x", -1.7, 3.3, 33.42, 34.78, 0, -.6], ["x", 15.95, 13, 25.4, 26.68, 0, -.3], ["x", 13, 11.6, 25.4, 26.68, -.3, -.3], ["z", 26.68, 29.7, 11.6, 13, -.3, -.6]], degraus: [[15.95, 19.45, 25.9, 27.04]] },
   quadra: { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, linha: "#ffffff", area: "#b5e0d4" },
   /* lugares com nome. fechado = sala onde se entra; teto = altura do forro (só se vê de baixo) */
   lugares: [
@@ -65,7 +65,9 @@ window.JK_PLANTA = {
     { de: [.07, 7.3], ate: [.07, 23.7], alt: 3, grade: .45, vaos: [{ em: 10.5, larg: 2.4, tipo: "aberta" }] },
     /* quadra: mureta baixa com tela; na ponta da frente, a arquibancada, com o portão da rampa */
     { de: [-20, 1], ate: [-20, 36.4], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" }, { de: [-20, 1], ate: [.07, 1], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" },
-    { de: [-20, 36.4], ate: [-1.7, 36.4], alt: 2.9, liso: [[-20, -1.7, -1]], semListra: true }, { de: [-1.7, 32.6], ate: [-1.7, 36.4], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 34.65, larg: 1.7, tipo: "telaDupla", aberto: -1 }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
+    { de: [-20, 36.4], ate: [-1.7, 36.4], alt: 2.9, liso: [[-20, -1.7, -1]], semListra: true }, { de: [-1.7, 32.6], ate: [-1.7, 36.4], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 34.1, larg: 1.3, tipo: "telaDupla", aberto: -1, uma: 1 }] },
+    /* grade que separa a arquibancada da quadra, com o portãozinho da quadra ao lado do da arquibancada */
+    { de: [-20, 32.6], ate: [-1.7, 32.6], alt: 2.7, grade: .12, vaos: [{ em: -2.55, larg: 1.2, tipo: "telaDupla", aberto: -1, uma: 1 }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
     { de: [-.6, 32], ate: [-.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 32], ate: [.07, 32], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 33.3], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [11.6, 25.2], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 },
     { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 17.7, larg: 3.5, tipo: "portaoArco", aberto: -1 }] }, { de: [40.2, 17.78], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6 }, { de: [39.07, 17.78], ate: [40.2, 17.78], alt: 2.7, grade: .12, pe: -.6 }
   ],
@@ -82,12 +84,12 @@ window.JK_PLANTA = {
     { t: "elevador", x: 1.1, z: 25.3, olha: "l" }, { t: "escada", x: 1.72, z: 30.13, olha: "n", larg: 3, comp: 3.6, aberta: 1 }, { t: "escada", x: 37.15, z: 8.89, olha: "o", larg: 2.94, comp: 3.6 },
     /* Quadra */
     { t: "coberta", x0: -20, x1: -.1, z0: 1, z1: 32.6, zf: 36.9, tesouras: [1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4] }, { t: "muroVizinho", x: -22, z0: -3, z1: 42 }, ...[1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4].flatMap(z => [-19.8, -.4].map(x => ({ t: "poste2", x, z }))),
-    { t: "trave", x: -10, z: 3.3, olha: "s" }, { t: "trave", x: -10, z: 30.5, olha: "n" }, { t: "arquibancada", x0: -19.6, x1: -4.4, z0: 33.2, z1: 36.2 }, { t: "folha", x: -.1, z: 9.3 }, { t: "folha", x: -.1, z: 11.7 }, { t: "mural", x0: -19.7, x1: -2, z: 36.5 },
+    { t: "trave", x: -10, z: 3.3, olha: "s" }, { t: "trave", x: -10, z: 30.5, olha: "n" }, { t: "arquibancada", x0: -19.6, x1: -4.4, z0: 33.85, z1: 36.25 }, { t: "folha", x: -.1, z: 9.3 }, { t: "folha", x: -.1, z: 11.7 }, { t: "mural", x0: -19.7, x1: -2, z: 36.5 },
     /* Pátio da entrada */
     { t: "portico", x: 17.9, z: 25, larg: 5.2, texto: ["Escola Municipal", "de Ensino Fundamental", "Juscelino Kubitschek"] }, { t: "mastros", x: 14.1, z: 19.6 }, { t: "banco", x: 28, z: 20 }, { t: "banco", x: 33, z: 20 },
     { t: "suporte", x: 39.3, z: 20, texto: "Patinete" }, { t: "suporte", x: 39.3, z: 22.4, texto: "Bicicleta" },
     /* do lado de fora da grade */
-    { t: "degraus", x: 17.7, z: 25.3, larg: 3.5 }, { t: "rampa", x0: .9, x1: -1.7, z: 34.65, larg: 1.5 }, /* rampa em L: desce junto da grade até o canto, vira e segue para a pracinha */
+    { t: "degraus", x: 17.7, z: 25.3, larg: 3.5 }, { t: "rampa", x0: 3.3, x1: -1.7, z: 34.1, larg: 1.36 }, /* rampa em L: desce junto da grade até o canto, vira e segue para a pracinha */
     { t: "rampa", x0: 13, x1: 15.95, z: 26.05, larg: 1.25, ate: -.3 }, { t: "rampa", x0: 11.72, x1: 13, z: 26.05, larg: 1.25, de: -.3, ate: -.3, lados: [-1] }, { t: "rampa", eixo: "z", x0: 26.67, x1: 25.42, z: 12.36, larg: 1.26, de: -.3, ate: -.3, lados: [-1] }, { t: "rampa", eixo: "z", x0: 29.7, x1: 26.67, z: 12.36, larg: 1.26, de: -.3 },
     { t: "banco", y: -.6, x: 22.8, z: 30.9 }, { t: "banco", y: -.6, x: 20.8, z: 28.8, giro: 1 }, { t: "banco", y: -.6, x: 24.8, z: 28.8, giro: 1 }, { t: "banco", y: -.6, x: 39.3, z: 28.2, giro: 1 }, { t: "banco", y: -.6, x: 14.1, z: 36, giro: 1 },
     { t: "canteiro", y: -.6, x0: 15.1, z0: 32.7, x1: 25.4, z1: 33.5 }, { t: "canteiro", y: -.6, x0: 15.1, z0: 33.5, x1: 15.9, z1: 41.2 }, { t: "canteiro", y: -.6, x0: 28.4, z0: 33.2, x1: 34.2, z1: 34 }, { t: "canteiro", y: -.6, x0: 33.9, z0: 34, x1: 34.7, z1: 45 },

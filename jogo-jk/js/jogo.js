@@ -8,7 +8,7 @@
   const GL = (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2"); if (!g) return null; const e = g.getExtension("WEBGL_debug_renderer_info"), n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); const p = g.getExtension("WEBGL_lose_context"); if (p) p.loseContext(); return n; } catch (e) { return null; } })();
   const SOFT = !GL || /swiftshader|llvmpipe|software|basic render|warp/i.test(GL), toque = matchMedia("(pointer:coarse)").matches; document.body.classList.toggle("toque", toque);
   const aj = Object.assign({ vista: GL ? "3d" : "leve", auto: true, nivel: 2, som: true, letra: 1, calmo: matchMedia("(prefers-reduced-motion: reduce)").matches, medidor: false }, le("ajustes", {})); if (!GL) aj.vista = "leve"; aj.nivel = aj.auto ? SOFT ? 0 : toque ? 1 : 2 : aj.nivel;
-  const ESC = { "3d": [.5, .75, 1], leve: [.65, .85, 1] }, NOME = ["baixa", "média", "alta"];
+  const ESC = { "3d": SOFT ? [.45, .66, 1] : [.5, .75, 1], leve: [.65, .85, 1] }, NOME = ["baixa", "média", "alta"];
   const fig = (a, k, n) => FG.criar(a, k, n);
   const MEUS = window.JK_MEUS || [], AV = MEUS.concat(JK_PRONTOS); let av = MEUS.length ? 0 : Math.min(JK_PRONTOS.length - 1, Math.max(0, le("avatar", 0) | 0)), vista = null, modo = "inicio", carregando = false;
   const J = { t: 0, calmo: aj.calmo, rede: false, itens: {}, alvo: null, cam: { cy: RUMO[P.inicio.olha] + PI, p: .3, d: 4.4 }, jog: { id: "eu", x: P.inicio.x, z: P.inicio.z, a: RUMO[P.inicio.olha], v: 0, fase: null, ps: 0 }, rodas: [], todos: [] }, j = J.jog, C = J.cam;
