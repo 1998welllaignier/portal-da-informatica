@@ -46,7 +46,7 @@ window.JK_PLANTA = {
   ],
   /* andar de cima, visto do lado de fora (some quando o aluno entra no prédio) */
   cima: { alt: 3.3, blocos: [{ x0: .07, z0: 0, x1: 39.07, z1: 17.78 }, { x0: .07, z0: 17.68, x1: 10.37, z1: 32 }],
-    janelas: [...[12.2, 15.7, 19.5, 22.9, 26.6, 30, 33.8, 37.2].map(x => [x, 17.78, "s", 1.9]), ...[19.3, 22.9, 26.4].map(z => [10.37, z, "l", 1.9]), [1.9, 32, "s", 2.4, 1], [5.6, 32, "s", 1.5], [8.4, 32, "s", 1.5]] },
+    janelas: [...[12.2, 15.7, 19.5, 22.9, 26.6, 30, 33.8, 37.2].map(x => [x, 17.78, "s", 1.9]), ...[19.3, 22.9, 26.4].map(z => [10.37, z, "l", 1.9]), [1.73, 32, "s", 2.9, 1], [5, 32, "s", 1.5], [7.59, 32, "s", 1.5], [9.79, 32, "s", .8]] },
   /* paredes retas; "vaos": x ou z do meio do vão. liso = trecho [de, até, lado] todo creme por dentro da sala. grade = mureta com tela */
   paredes: [
     { de: [.07, 7.3], ate: [39.07, 7.3], alt: 3, vaos: [{ em: 6.6, larg: 2.8, tipo: "balcao" }, ...[14.37, 15.95, 17.18, 18.76, 25.3, 31.86, 33.16].map(em => ({ em, larg: .95, tipo: "fechada" }))] },
