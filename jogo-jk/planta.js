@@ -58,7 +58,7 @@ window.JK_PLANTA = { placaVerde: 1,
   ],
   /* salas de porta fechada por enquanto: tampa e plaquinha */
   salas: [
-    { nome: "", x0: 8.86, z0: 0, x1: 10.6, z1: 1.05 }, { nome: "", x0: 10.6, z0: 0, x1: 12.06, z1: 7.3 },
+    { nome: "", x0: 8.86, z0: 0, x1: 12.06, z1: 1.05 }, { nome: "", x0: 10.6, z0: 1.05, x1: 12.06, z1: 7.3 },
   ],
   /* andar de cima, visto do lado de fora (some quando o aluno entra no prédio) */
   cima: { alt: 3.3, blocos: [{ x0: .07, z0: 0, x1: 39.07, z1: 17.78 }, { x0: .07, z0: 17.68, x1: 10.37, z1: 32 }],
@@ -69,11 +69,11 @@ window.JK_PLANTA = { placaVerde: 1,
     { de: [10.35, 10.48], ate: [39.07, 10.48], alt: 3, frente: -1, liso: [[10.43, 17.54, 1], [17.7, 28.29, 1], [28.45, 38.99, 1]], vaos: [{ em: 16.9, larg: 1.05, tipo: "porta" }, { em: 27.7, larg: .95, tipo: "porta" }, { em: 29, larg: .95, tipo: "porta" }] },
     { de: [10.35, 17.78], ate: [39.07, 17.78], alt: 3, rua: 1, liso: [[10.43, 17.54, -1], [17.7, 28.29, -1], [28.45, 38.99, -1]], vaos: [...[12.4, 19.6, 23.1, 26.6, 30.4, 33.8, 37.3].map(em => ({ em, larg: 2, tipo: "janela" }))] },
     { de: [10.35, 10.48], ate: [10.35, 17.78], alt: 3, liso: [[10.56, 17.7, 1]] }, { de: [17.62, 10.48], ate: [17.62, 17.78], alt: 3, liso: [[10.56, 17.7, -1], [10.56, 17.7, 1]] },
-    { de: [39.07, 0], ate: [39.07, 17.78], alt: 3, liso: [[.08, 7.22, -1], [10.56, 17.7, -1]], vaos: [{ em: 8.89, larg: 2.9, tipo: "vidraca" }] }, { de: [.07, 0], ate: [39.07, 0], alt: 3, rua: -1, liso: [[.15, 3.54, 1, "#ffffff"], [3.7, 8.78, 1, "#ffffff"], [13.78, 16.47, 1, "#ffffff"], [16.63, 19.32, 1, "#ffffff"], [19.48, 25.89, 1], [26.05, 32.42, 1], [32.58, 38.99, 1]], vaos: [1.5, 4.9, 7.55, 21.2, 24.2, 27.8, 30.8, 34.3, 37.3].map(em => ({ em, larg: 1.9, tipo: "janela" })).concat([15.13, 17.98].map(em => ({ em, larg: .8, tipo: "janelaAlta" })), { em: 12.89, larg: .96, tipo: "porta" }) }, { de: [12.06, 0], ate: [12.06, 7.3], alt: 3 }, { de: [.07, 0], ate: [.07, 7.3], alt: 3, liso: [[2.58, 7.16, 1], [.08, 2.37, 1, "#ffffff"]] },
+    { de: [39.07, 0], ate: [39.07, 17.78], alt: 3, liso: [[.08, 7.22, -1], [10.56, 17.7, -1]], vaos: [{ em: 8.89, larg: 2.9, tipo: "vidraca" }] }, { de: [.07, 0], ate: [39.07, 0], alt: 3, rua: -1, liso: [[.15, 3.54, 1, "#ffffff"], [3.7, 8.78, 1, "#ffffff"], [13.78, 16.47, 1, "#ffffff"], [16.63, 19.32, 1, "#ffffff"], [19.48, 25.89, 1], [26.05, 32.42, 1], [32.58, 38.99, 1]], vaos: [1.5, 4.9, 7.55, 21.2, 24.2, 27.8, 30.8, 34.3, 37.3].map(em => ({ em, larg: 1.9, tipo: "janela" })).concat([15.13, 17.98].map(em => ({ em, larg: .8, tipo: "janelaAlta" })), { em: 12.89, larg: .96, tipo: "porta" }, { em: 3.02, larg: .86, tipo: "porta" }) }, { de: [12.06, 0], ate: [12.06, 7.3], alt: 3 }, { de: [.07, 0], ate: [.07, 7.3], alt: 3, liso: [[2.58, 7.16, 1], [.08, 2.37, 1, "#ffffff"]] },
     /* cozinha por dentro */
     { de: [3.62, 0], ate: [3.62, 7.2], alt: 3, liso: [[2.58, 7.16, -1], [.08, 2.37, -1, "#ffffff"], [.13, 7.18, 1, "#ffffff"]], vaos: [{ em: 1.75, larg: 1.05, tipo: "porta" }, { em: 3.1, larg: 1.05, tipo: "porta" }] }, { de: [.07, 2.45], ate: [3.62, 2.45], alt: 3, liso: [[.15, 3.54, 1], [.15, 3.54, -1, "#ffffff"]] },
     { de: [8.86, 0], ate: [8.86, 7.3], alt: 3, cor: "#e9eef0", liso: [[.08, 7.22, -1, "#ffffff"], [1.13, 7.22, 1, "#ffffff"]], vaos: [{ em: 3.1, larg: 2, tipo: "vao" }] },
-    { de: [8.86, 1.05], ate: [10.6, 1.05], alt: 3, liso: [[8.94, 10.52, 1, "#ffffff"]] }, { de: [10.6, 0], ate: [10.6, 7.3], alt: 3, liso: [[1.13, 7.22, -1, "#ffffff"]] },
+    { de: [8.86, 1.05], ate: [12.06, 1.05], alt: 3, liso: [[8.94, 10.52, 1, "#ffffff"]] }, { de: [10.6, 1.05], ate: [10.6, 7.3], alt: 3, liso: [[1.13, 7.22, -1, "#ffffff"]] },
     ...[13.7, 16.55, 19.4, 25.97, 32.5].map(x => ({ de: [x, 0], ate: [x, 7.3], alt: 3, liso: x > 19 ? [[.08, 7.22, 1], x > 25 ? [.08, 7.22, -1] : [.08, 7.22, -1, "#ffffff"]] : [[.08, 7.22, 1, "#ffffff"], ...(x > 16 ? [[.08, 7.22, -1, "#ffffff"]] : [])] })), { de: [28.37, 10.48], ate: [28.37, 17.78], alt: 3, liso: [[10.56, 17.7, -1], [10.56, 17.7, 1]] },
     { de: [.07, 23.7], ate: [.07, 32], alt: 3 }, { de: [.07, 32], ate: [3.4, 32], alt: 3, vaos: [{ em: 1.72, larg: 2.9, tipo: "vidraca" }] }, /* lado da escada: só parede; vidro é só na frente */ { de: [3.37, 28.25], ate: [3.37, 32], alt: 3.1 },
     { de: [.07, 7.3], ate: [.07, 23.7], alt: 3, grade: .45, vaos: [{ em: 9.3, larg: 2.2, tipo: "aberta" }] },
