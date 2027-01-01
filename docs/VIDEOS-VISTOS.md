@@ -110,3 +110,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 79 | 7º 3º bim M8 · Debate respeitoso | 4:22 |
 | 80 | 8º 3º bim M1 · Compartilhar com responsabilidade | 4:23 |
 | 81 | 8º 3º bim M2 · Fontes confiáveis | 4:27 |
+| 82 | 8º 3º bim M3 · Vieses e bolhas | 4:15 |
