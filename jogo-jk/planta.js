@@ -1,70 +1,95 @@
 /* ============================================================
    🗺️ PLANTA DO JOGO (só dados; o código não sabe onde fica nada)
-   ESTA É UMA ESCOLA DE MENTIRINHA, para a amostra técnica. Quando o professor aprovar a planta da Escola JK,
-   troca-se só este arquivo. Medidas em METROS: x cresce para a direita (leste), z cresce para baixo (sul), 1 = 1 metro.
+   ESCOLA JK, primeira parte: Sala de Informática, corredor, recreio e pátio da entrada. O resto aparece de porta fechada.
+   Medidas em METROS: x cresce para a direita (leste), z cresce para baixo (sul), 1 = 1 metro.
    ⚠️ Nunca pôr aqui: câmeras, alarme, chaves, entrada dos fundos, quadro de energia, onde ficam roteadores/servidores,
    dinheiro ou documentos da escola de verdade. Para isso, desenhar algo genérico.
    ============================================================ */
 window.JK_PLANTA = {
-  nome: "Escola de mentirinha (amostra)",
-  limites: { x0: -20, z0: -12, x1: 20, z1: 21 },
-  inicio: { x: 5, z: 12.5, olha: "n" },
+  nome: "Escola JK",
+  limites: { x0: -1.5, z0: -1.5, x1: 42, z1: 34.5 },
+  centro: [19, 16],
+  inicio: { x: 24.5, z: 21.6, olha: "o" },
+  fora: "Pátio da entrada",
   pisos: [
-    { x0: -20, z0: -12, x1: 20, z1: 21, cor: "#86cf72" },
-    { x0: -18, z0: 0, x1: 18, z1: 19, cor: "#e9e3d6", cor2: "#e2dbcb", ladrilho: 2 },
-    { x0: -18, z0: -3, x1: 18, z1: 0, cor: "#d9ecec", cor2: "#c8e2e3", ladrilho: 1 },
-    { x0: -18, z0: -11, x1: -2, z1: -3, cor: "#efe6f7" },
-    { x0: -2, z0: -11, x1: 12, z1: -3, cor: "#f5f6f8", cor2: "#e9ecf1", ladrilho: 1 },
-    { x0: 12, z0: -11, x1: 18, z1: -3, cor: "#efe6f7" },
-    { x0: 7, z0: 5, x1: 16, z1: 16, cor: "#86cf72", y: .05 }
+    { x0: -26, z0: -4, x1: 46, z1: 54, cor: "#d9c3a2" },
+    { x0: -24, z0: -1, x1: 42, z1: 50, cor: "#e9dcc3" },
+    { x0: -20, z0: 1, x1: -1.7, z1: 35.2, cor: "#bfe3dc" }, { x0: -17.6, z0: 3.6, x1: -4.1, z1: 32.6, cor: "#ffffff" }, { x0: -17.5, z0: 3.7, x1: -4.2, z1: 32.5, cor: "#f3bb3d" }, { x0: -17.5, z0: 18, x1: -4.2, z1: 18.1, cor: "#ffffff" },
+    { x0: .07, z0: 0, x1: 39.07, z1: 7.3, cor: "#eef1f4" },
+    { x0: 17.62, z0: 10.48, x1: 39.07, z1: 17.78, cor: "#eef1f4" },
+    { x0: -.6, z0: 7.3, x1: 10.35, z1: 33.3, cor: "#f1f3f5", cor2: "#e5eaee", ladrilho: 1 },
+    { x0: 10.35, z0: 25.2, x1: 11.6, z1: 33.3, cor: "#f1f3f5", cor2: "#e5eaee", ladrilho: 1.25 },
+    { x0: 10.35, z0: 7.3, x1: 39.07, z1: 10.48, cor: "#f1f3f5", cor2: "#e5eaee", ladrilho: 1.06 },
+    { x0: 10.35, z0: 10.48, x1: 17.62, z1: 17.78, cor: "#f7f8fa", cor2: "#eceff3", ladrilho: 1.04 },
+    { x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2, cor: "#e3d0b1", cor2: "#dac5a3", ladrilho: 1.5 },
+    /* pracinha: por enquanto só se vê de dentro da grade */
+    { x0: 14.9, z0: 32.5, x1: 26, z1: 48.6, cor: "#8fbf55" }, { x0: 28, z0: 33, x1: 38.5, z1: 48.6, cor: "#8fbf55" }, { x0: 31, z0: 27, x1: 38.6, z1: 31.5, cor: "#8fbf55" }, { x0: -5.8, z0: 38, x1: 6, z1: 49, cor: "#8fbf55" }
   ],
-  quadra: { x0: -16, z0: 5.5, x1: 0, z1: 16.5, cor: "#2aa198", linha: "#ffffff" },
-  /* lugares com nome; "teto" some quando o aluno está dentro */
+  /* lugares com nome. fechado = sala onde se entra; teto = altura do forro (só se vê de baixo) */
   lugares: [
-    { id: "lab", nome: "Sala de Informática", x0: -2, z0: -11, x1: 12, z1: -3, teto: "#e8735f" },
-    { id: "secretaria", nome: "Secretaria", x0: -10, z0: -11, x1: -2, z1: -3, teto: "#e8735f", embreve: true },
-    { id: "biblioteca", nome: "Biblioteca", x0: -18, z0: -11, x1: -10, z1: -3, teto: "#e8735f", embreve: true },
-    { id: "sala1", nome: "Sala de aula", x0: 12, z0: -11, x1: 18, z1: -3, teto: "#e8735f", embreve: true },
-    { id: "corredor", nome: "Corredor", x0: -18, z0: -3, x1: 18, z1: .2, teto: "#f0876f", aberto: true },
-    { id: "quadra", nome: "Quadra", x0: -16, z0: 5.5, x1: 0, z1: 16.5 },
-    { id: "jardim", nome: "Jardim", x0: 7, z0: 5, x1: 16, z1: 16 },
-    { id: "patio", nome: "Pátio", x0: -18, z0: 0, x1: 18, z1: 19 }
+    { id: "lab", nome: "Sala de Informática", x0: 10.35, z0: 10.48, x1: 17.62, z1: 17.78, teto: 3, fechado: true, placa: { x: 15.1, z: 10.38, dir: "n" } },
+    { id: "corredor", nome: "Corredor", x0: 10.35, z0: 7.3, x1: 39.07, z1: 10.48, teto: 3, aberto: true, semRodas: true },
+    { id: "recreio", nome: "Recreio", x0: .07, z0: 7.3, x1: 10.35, z1: 32, teto: 3, aberto: true, semRodas: true },
+    { id: "frente", nome: "Frente do recreio", x0: -.6, z0: 25.2, x1: 11.6, z1: 33.3, semRodas: true },
+    { id: "patio", nome: "Pátio da entrada", x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2 }
   ],
-  /* paredes retas; "vaos": em = metros a partir do começo até o meio do vão */
+  /* salas de porta fechada por enquanto: tampa e plaquinha */
+  salas: [
+    { nome: "Cozinha", x0: .07, z0: 0, x1: 13.7, z1: 7.3, placa: { x: 6.6, z: 7.4, dir: "s" } },
+    { nome: "Banheiro feminino", x0: 13.7, z0: 0, x1: 16.55, z1: 7.3, placa: { x: 15.15, z: 7.4, dir: "s" } },
+    { nome: "Banheiro masculino", x0: 16.55, z0: 0, x1: 19.4, z1: 7.3, placa: { x: 17.97, z: 7.4, dir: "s" } },
+    { nome: "Laboratório", x0: 19.4, z0: 0, x1: 25.97, z1: 7.3, placa: { x: 23.4, z: 7.4, dir: "s" } },
+    { nome: "Sala 02", x0: 25.97, z0: 0, x1: 32.5, z1: 7.3, placa: { x: 30.2, z: 7.4, dir: "s" } },
+    { nome: "Sala 01", x0: 32.5, z0: 0, x1: 39.07, z1: 7.3, placa: { x: 34.8, z: 7.4, dir: "s" } },
+    { nome: "Auditório", x0: 17.62, z0: 10.48, x1: 28.37, z1: 17.78, placa: { x: 26, z: 10.38, dir: "n" } },
+    { nome: "Biblioteca", x0: 28.37, z0: 10.48, x1: 39.07, z1: 17.78, placa: { x: 30.8, z: 10.38, dir: "n" } }
+  ],
+  /* andar de cima, visto do lado de fora (some quando o aluno entra no prédio) */
+  cima: { alt: 3.3, blocos: [{ x0: .07, z0: 0, x1: 39.07, z1: 17.78 }, { x0: .07, z0: 17.68, x1: 10.37, z1: 32 }],
+    janelas: [...[12.2, 15.7, 19.5, 22.9, 26.6, 30, 33.8, 37.2].map(x => [x, 17.78, "s", 1.9]), ...[19.3, 22.9, 26.4].map(z => [10.37, z, "l", 1.9]), [1.9, 32, "s", 2.4, 1], [5.6, 32, "s", 1.5], [8.4, 32, "s", 1.5]] },
+  /* paredes retas; "vaos": x ou z do meio do vão. liso = trecho [de, até, lado] todo creme por dentro da sala. grade = mureta com tela */
   paredes: [
-    { de: [-18, -3], ate: [18, -3], alt: 3, vaos: [
-      { em: 4, larg: 1.1, tipo: "fechada" }, { em: 1.8, larg: 1.6, tipo: "janela" }, { em: 6.3, larg: 1.6, tipo: "janela" },
-      { em: 12, larg: 1.1, tipo: "fechada" }, { em: 9.7, larg: 1.6, tipo: "janela" }, { em: 14.3, larg: 1.6, tipo: "janela" },
-      { em: 18.6, larg: 1.4, tipo: "porta" }, { em: 21.6, larg: 2, tipo: "janela" }, { em: 24.6, larg: 2, tipo: "janela" }, { em: 27.6, larg: 2, tipo: "janela" },
-      { em: 31.6, larg: 1.1, tipo: "fechada" }, { em: 34.2, larg: 1.6, tipo: "janela" }] },
-    { de: [-18, -11], ate: [18, -11], alt: 3 },
-    { de: [-18, -11], ate: [-18, -3], alt: 3 }, { de: [-10, -11], ate: [-10, -3], alt: 3 }, { de: [-2, -11], ate: [-2, -3], alt: 3 }, { de: [12, -11], ate: [12, -3], alt: 3 }, { de: [18, -11], ate: [18, -3], alt: 3 },
-    { de: [-20, -12], ate: [20, -12], alt: 2.3, muro: true }, { de: [-20, -12], ate: [-20, 21], alt: 2.3, muro: true }, { de: [20, -12], ate: [20, 21], alt: 2.3, muro: true },
-    { de: [-20, 21], ate: [20, 21], alt: 2.3, muro: true, vaos: [{ em: 25, larg: 4, tipo: "portao" }] }
+    { de: [.07, 7.3], ate: [39.07, 7.3], alt: 3, vaos: [{ em: 6.6, larg: 2.8, tipo: "balcao" }, ...[14.37, 15.95, 17.18, 18.76, 25.3, 31.86, 33.16].map(em => ({ em, larg: .95, tipo: "fechada" }))] },
+    { de: [10.35, 10.48], ate: [39.07, 10.48], alt: 3, frente: -1, liso: [[10.43, 17.54, 1]], vaos: [{ em: 16.9, larg: 1.05, tipo: "porta" }, { em: 27.7, larg: .95, tipo: "fechada" }, { em: 29, larg: .95, tipo: "fechada" }] },
+    { de: [10.35, 17.78], ate: [39.07, 17.78], alt: 3, semListra: true, liso: [[10.43, 17.54, -1]], vaos: [{ em: 12.4, larg: 2, tipo: "janela" }, ...[19.6, 23.1, 26.6, 30.4, 33.8, 37.3].map(em => ({ em, larg: 2, tipo: "cortinada" }))] },
+    { de: [10.35, 10.48], ate: [10.35, 17.78], alt: 3, liso: [[10.56, 17.7, 1]] }, { de: [17.62, 10.48], ate: [17.62, 17.78], alt: 3, liso: [[10.56, 17.7, -1]] },
+    { de: [39.07, 0], ate: [39.07, 17.78], alt: 3 }, { de: [.07, 0], ate: [39.07, 0], alt: 3 }, { de: [.07, 0], ate: [.07, 7.3], alt: 3 },
+    ...[13.7, 16.55, 19.4, 25.97, 32.5].map(x => ({ de: [x, 0], ate: [x, 7.3], alt: 3 })), { de: [28.37, 10.48], ate: [28.37, 17.78], alt: 3 },
+    { de: [.07, 7.3], ate: [.07, 32], alt: 3, grade: .45, vaos: [{ em: 10.5, larg: 2.4, tipo: "telaDupla" }] },
+    { de: [-.6, 32], ate: [-.6, 33.3], alt: 2, grade: .5 }, { de: [-.6, 32], ate: [.07, 32], alt: 2, grade: .5 }, { de: [-.6, 33.3], ate: [11.6, 33.3], alt: 2, grade: .5 }, { de: [11.6, 25.2], ate: [11.6, 33.3], alt: 2, grade: .5 },
+    { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2, grade: .5, vaos: [{ em: 17.4, larg: 3.6, tipo: "telaDupla" }] }, { de: [40.2, 17.78], ate: [40.2, 25.2], alt: 2, grade: .5 }, { de: [39.07, 17.78], ate: [40.2, 17.78], alt: 2, grade: .5 }
   ],
-  /* móveis e coisas: tipo (desenhado em js/pecas.js), lugar e giro em quartos de volta */
+  /* móveis e coisas: tipo (desenhado em js/pecas.js), lugar e para que lado olha */
   coisas: [
-    { t: "baia", x: 6.7, z: -5.7, n: 4, id: 0 }, { t: "baia", x: 6.7, z: -7.9, n: 4, id: 1 }, { t: "baia", x: 6.7, z: -10.1, n: 4, id: 2 },
-    { t: "bancada", x: -1.45, z: -7, giro: 1 }, { t: "quadro", x: .8, z: -10.9 }, { t: "mesaProf", x: 1, z: -9.6 },
-    { t: "pilar", x: -17.6, z: -.1 }, { t: "pilar", x: -13.2, z: -.1 }, { t: "pilar", x: -8.8, z: -.1 }, { t: "pilar", x: -4.4, z: -.1 }, { t: "pilar", x: 4.4, z: -.1 }, { t: "pilar", x: 8.8, z: -.1 }, { t: "pilar", x: 13.2, z: -.1 }, { t: "pilar", x: 17.6, z: -.1 },
-    { t: "arvore", x: 9.2, z: 7.4 }, { t: "arvore", x: 14, z: 9.2, k: 1.2 }, { t: "arvore", x: 9.8, z: 13.6, k: 1.1 }, { t: "arvore", x: -18.9, z: 3 }, { t: "arvore", x: -18.9, z: 18, k: 1.1 }, { t: "arvore", x: 18.9, z: 17.5 }, { t: "arvore", x: 18.9, z: 3.2, k: .9 },
-    { t: "banco", x: 6.2, z: 7.5, giro: 1 }, { t: "banco", x: 6.2, z: 13, giro: 1 }, { t: "banco", x: 12, z: 4.3 }, { t: "banco", x: -4, z: 4.3 }, { t: "banco", x: -12, z: 4.3 },
-    { t: "trave", x: -15.6, z: 11, giro: 1 }, { t: "trave", x: -.4, z: 11, giro: 3 },
-    { t: "bebedouro", x: 16.6, z: -2.55 }, { t: "lixeiras", x: 3.3, z: 17.9 }, { t: "mastro", x: -2, z: 2.6 }, { t: "mural", x: -14.2, z: -2.84 },
-    { t: "flores", x: 12.4, z: 11.8 }, { t: "flores", x: 14.6, z: 14.2 }, { t: "flores", x: 8.2, z: 10.4 }, { t: "flores", x: 12, z: 6.2 },
-    { t: "vaso", x: -.6, z: -2.55 }, { t: "vaso", x: 1.9, z: -2.55 }, { t: "suporte", x: 16.9, z: 2.2, texto: "Patinete" }, { t: "suporte", x: 16.9, z: 4.2, texto: "Bicicleta" }
+    /* Sala de Informática */
+    { t: "ilha", x: 11.98, z: 13.45, n: 3, id: 0 }, { t: "ilha", x: 15.4, z: 13.45, n: 2, id: 1 }, { t: "ilha", x: 11.98, z: 16.15, n: 3, id: 2 }, { t: "ilha", x: 15.4, z: 16.15, n: 2, id: 3 },
+    { t: "quadroBranco", x: 17.52, z: 13.5, olha: "o", larg: 3, texto: "Hoje: redes" }, { t: "mesaProf", x: 17.05, z: 16.5, olha: "o" }, { t: "bancada", x: 10.86, z: 11.35, larg: 1.5 },
+    { t: "cortina", x: 12.4, z: 17.69, olha: "n", larg: 2, aberta: 1 }, { t: "ar", x: 14.6, z: 17.68, olha: "n" }, { t: "ar", x: 11.9, z: 17.68, olha: "n" },
+    /* Recreio */
+    { t: "mesaRecreio", x: 6.8, z: 13.05, larg: 3.6 }, { t: "mesaRecreio", x: 6.8, z: 15.6, larg: 3.6 }, { t: "lixeiras", x: 1.4, z: 7.75 }, { t: "bebedouroAco", x: 3.3, z: 7.72 },
+    ...[10.75, 17.5, 24.2, 28.2, 31.8].flatMap(z => [.3, 3.5, 10.35].filter(x => !(x === 10.35 && z < 17))  .map(x => ({ t: "pilar", x, z }))),
+    { t: "elevador", x: 1.1, z: 25.3, olha: "l" }, { t: "escada", x: 1.75, z: 29.6, olha: "n", larg: 3, comp: 2.6 }, { t: "escada", x: 36.45, z: 8.9, olha: "o", larg: 2.9, comp: 2.3 },
+    /* Pátio da entrada */
+    { t: "portico", x: 17.4, z: 24.75, larg: 3.6, texto: "Escola Juscelino Kubitschek" }, { t: "mastros", x: 14.1, z: 19.6 }, { t: "banco", x: 28, z: 20 }, { t: "banco", x: 33, z: 20 },
+    { t: "suporte", x: 39.3, z: 20, texto: "Patinete" }, { t: "suporte", x: 39.3, z: 22.4, texto: "Bicicleta" },
+    /* do lado de fora da grade */
+    { t: "arvore", x: 22.8, z: 28.8, k: 1.5 }, { t: "arvore", x: 24.6, z: 47.3, k: 1.3 }, { t: "arvore", x: 34, z: 29.3, k: .7 }, { t: "arvore", x: 18, z: 38, k: .8 }, { t: "arvore", x: 33, z: 39, k: .8 }, { t: "arvore", x: -3, z: 47, k: 1.1 }, { t: "arvore", x: 3, z: 40, k: .8 }, { t: "quiosque", x: 8.3, z: 45.9 }
   ],
+  /* casas da rua, só para o horizonte */
+  casas: [[-32, 4, "#ffd9a0"], [-32, 16, "#bfe3ff"], [-32, 28, "#ffc9c0"], [52, 2, "#d8ccff"], [52, 14, "#ffe08a"], [52, 27, "#ffc9c0"], [52, 40, "#bfe3ff"], [-14, 62, "#ffc9c0"], [0, 61, "#bfe3ff"], [14, 62, "#ffd9a0"], [28, 61, "#d8ccff"], [41, 62, "#ffe08a"], [-10, -12, "#d8ccff"], [6, -12, "#ffe08a"], [22, -12, "#ffc9c0"], [36, -12, "#bfe3ff"]],
   rodas: [
-    { tipo: "patinete", x: 15.9, z: 2.2, olha: "o" },
-    { tipo: "bicicleta", x: 15.8, z: 4.2, olha: "o" }
+    { tipo: "patinete", x: 38.2, z: 20, olha: "o" },
+    { tipo: "bicicleta", x: 38.1, z: 22.4, olha: "o" }
   ],
-  bancada: { x: -.55, z: -7 },
+  bancada: { x: 11.65, z: 11.35, seta: 10.9, onde: "A bancada fica dentro da sala, à direita de quem entra." },
+  /* volta do teste de velocidade */
+  volta: [[24.5, 21.6], [9, 21], [5, 18], [9, 9], [16.9, 9.2], [16.9, 11.4], [13, 11.4], [16.9, 9.2], [9, 9], [20, 21]],
   /* os desenhos são os que já existem no avatar (js/podio.js); aqui fica só o lugar e o que cada um fala no passeio */
   pessoas: [
-    { id: "prof", nome: "Prof. Welington", com: "o Prof. Welington", x: 2.6, z: .9, olha: "s", alto: 1.14 },
-    { id: "geane", nome: "Diretora Geane", com: "a Diretora Geane", x: -6.4, z: 1.6, olha: "s", alto: 1.1 },
-    { id: "railena", nome: "Secretária Railena", com: "a Secretária Railena", x: -4.6, z: -1.9, olha: "s", alto: 1.1 },
-    { id: "colega1", nome: "Colega da quadra", com: "o colega", x: -4.2, z: 8.2, olha: "o" },
-    { id: "colega2", nome: "Colega do jardim", com: "a colega", x: 11.3, z: 9.4, olha: "o", rota: [[11.3, 9.4], [11.3, 12], [13, 12.8], [12, 8]] }
+    { id: "prof", nome: "Prof. Welington", com: "o Prof. Welington", x: 15.5, z: 9.7, olha: "n", alto: 1.14 },
+    { id: "geane", nome: "Diretora Geane", com: "a Diretora Geane", x: 20.6, z: 20.2, olha: "l", alto: 1.1 },
+    { id: "railena", nome: "Secretária Railena", com: "a Secretária Railena", x: 8.2, z: 20.4, olha: "l", alto: 1.1 },
+    { id: "colega1", nome: "Colega da quadra", com: "o colega", x: 1.7, z: 13.2, olha: "l" },
+    { id: "colega2", nome: "Colega do pátio", com: "a colega", x: 29, z: 22.6, olha: "o", rota: [[29, 22.6], [34, 23.2], [35, 21.6], [30, 21.4]] }
   ]
 };
