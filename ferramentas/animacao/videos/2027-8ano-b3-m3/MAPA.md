@@ -46,3 +46,62 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-3bim.md`, Missão 3 i
 1. A apostila diz que bloquear todo mundo que discorda fecha a bolha. Acrescentei uma frase, “Bloquear quem ofende é se proteger”, para nenhum aluno entender que deve aguentar ofensa. Se preferir só a apostila, basta tirar essa frase e começar a seguinte sem o “Mas”.
 2. O exemplo do futebol é o da apostila e também uma pergunta do Básico. A voz conta a situação sem dizer o nome dela.
 3. Conta em rede social de aluno de 13 anos deve estar ligada a um responsável (Missão 1). O vídeo não entra no assunto.
+
+---
+
+## 🌍 O céu das bolhas visto do alto (planta)
+Um lugar só, em perspectiva de verdade: X = direita, Y = altura, Z = fundo (`PR(X, Y, Z)`). Criança = 336, bolha = 600 de diâmetro, porta da escola = 390, coelho = 250 com as orelhas.
+
+```
+ Z 5000 a 20000  casinhas e árvores da cidade, plantações, morros no horizonte (em toda a volta)
+ Z 2200 a 8700   bolhas distantes (30)                       Y 2000 a 6600
+ Z 2600          ESCOLA (X −1250 a 1250, com frontão)        Y 0
+ Z 700           cartaz do DEBATE (X 0)                      Y 0
+ Z 0   X −3600 ......... X −1900 ..... X 0 ....... X 2100 ......... X 3600
+       CÉU DE CACHORROS  Léo lê o feed o debate   onde a dupla     CÉU DE GATOS
+       Y 3700 (laranja)  (gramado)                pousa (gramado)  Y 3700 (lilás)
+ Z −5400 a 0     as 14 bolhas com gente, perto e longe (cena 8)
+```
+- **Degraus (Y do centro da bolha):** bloqueio 4900 · encontro 3700 · janela 1: 3000 · janela 2: 2400 · janela 3: 1750 · janela 4: a grama (225, pés no zero). Na última descida o vento leva a dupla de X 0 a X 2100, longe do cartaz, para ninguém tapar as letras.
+- **Anel do céu de cachorros:** 12 nuvenzinhas a 1500 da bolha do Léo (o caminho do coelho), e nuvem, estrela e trovão a 1700.
+
+## O que mudou na montagem (01/01/2027)
+- **Voo assinatura (cena 4):** volta inteira em torno da bolha (53,1 a 62,9 s), rosto de perto, e a câmera se afasta (64,6 a 67,6) até a bolha virar uma bolinha. O balão “Todo mundo pensa igual a mim!” continua grande e preso nela: a piada é essa.
+- **Cena 5, prova dupla:** a bolinha fica marcada no céu enorme e, ao lado, uma **lente** mostra a mesma bolha por dentro, onde só há cachorro. No fim a lente cresce e vira a cena 6, sem corte.
+- **Quem fecha a parede:** o coração sai do celular do Léo, chega ao **aplicativo** (um quadradinho com cara, apresentado na 2), e é ele quem sopra o sabão. Cresce em 38,7 · 43,4 · 44,7 e só fecha em “estava dentro” (47,7).
+- **Feed do começo é variado** (bolo, bicicleta, livro, música); depois da curtida, vira só cachorro, cada vez mais igual.
+- **Janelas: duas na bolha de cada um** (1 e 4 na da Bia, 2 e 3 na do Léo), quatro no total, e não quatro em cada bolha: assim a conta da dupla fecha. A régua, sempre no mesmo lugar, tem as quatro e a bolinha que desce.
+- **Régua “BOLHA FECHADA / BOLHA ABERTA”** de 76,5 a 198 s (some só na 7).
+- **Cena 6:** o boato atravessa a parede e cola na bolha; a notícia verdadeira bate e volta. O gato passa por um bambolê (a mão sozinha dando a pata seria “mão sem corpo”).
+- **Cena 7:** a cabeça do Léo abre a tampa do cabelo; esteira rápida (“combina”) e escada (“não combina”) chegam às duas orelhas.
+- **Cena 9:** só o Léo some do feed e a parede dela embaça; ele continua lá, acenando, até ela subir.
+- **Cena 10:** ao desbloquear, a Bia volta para o lado do Léo; a descida é contada a partir daí. A caneca tem estrela de um lado e lua do outro.
+- **Cena 12:** saiu o match cut da gota; a parede entre os dois some (192,6) antes de a janela 4 se abrir. Pés na grama desde 196,3; ploc em 197,7.
+- **Cena 13:** os três quadrinhos são as próprias cenas 3, 4 e 9 redesenhadas pelo código (`foto`): mostram exatamente onde ele estava. Ninguém troca de cartaz: trocar enquanto a voz diz “ainda prefere” ensinaria o contrário.
+- **Cena 14:** quadros “no feed”, “no futebol”, “no debate”, com vagas tracejadas; torcidas roxa e laranja, inventadas.
+- **Etiquetas neutras:** O DEBATE, NO CELULAR, O QUE É ISSO?, QUE CÉU É ESSE?, SÓ QUE…, DUAS NOTÍCIAS, POR QUÊ?, OUTRO CÉU, O ENCONTRO, LÁ EM CIMA, SERÁ?, SÓ FALTAVA UMA, NO GRAMADO, NO DIA A DIA.
+- **Tempo das palavras** acertado pela onda (o texto não mudou): “E o Léo?” 95,46 e “Duvidou” 96,28 · “Cachorro!” 128,52 e “Gato!” 129,26 · “ploc!” 197,68 · “o tempo todo” 203,02 · “E você, viu?” 205,84 · “No feed, que mostra” 220,60 · “abram a Missão 3” 235,88.
+- **Efeitos:** letra-janela 1 · falha digital 1 (bloqueio) · holofote 1 (5) · match cut 0. Nenhuma peça 3D, nenhum emoji do sistema.
+- **Som:** os efeitos fortes caem nas pausas; em cima da voz, só estalinhos.
+
+### 🐰 Onde está o coelho (segundo e lugar na tela, de 1920 × 1080)
+| Cena | Segundo | Lugar |
+|---|---|---|
+| 1 | 3 a 17 | na grama, à esquerda, atrás do Léo (x 240) |
+| 2 | 18 a 36 | na grama, no meio, entre o Léo e o celular (x 900) |
+| 3 | 38 a 50 | na grama, à esquerda, fora da bolha (x 285); em 50,2 sobe junto |
+| 4 | 52 a 67 | pulando de nuvem em nuvem, à esquerda da bolha (x 300 a 500) |
+| 5 | 67 a 80,6 | na nuvenzinha embaixo, no meio (x 895) |
+| 6 | 81 a 97 | na nuvenzinha embaixo, entre o Léo e a notícia (x 905) |
+| 7 | 98 a 110 | na nuvenzinha do alto, à direita (x 1700) |
+| 8 | 110 a 125 | embaixo, entre a notícia e a Bia (x 840); na multidão, à direita (x 1390) |
+| 9 | 127 a 147 | no alto, entre as duas bolhas (x 870 a 1050); depois embaixo, entre os quadros e a Bia (x 1000) |
+| 10 | 147 a 165 | embaixo, à esquerda (x 350 a 400) |
+| 11 | 166 a 183 | embaixo, encostado na bolha do Léo (x 750) |
+| 12 | 184 a 198 | embaixo, à esquerda (x 200); passa por trás da dupla (194 a 195,5) e espera na grama, à direita (x 1560) |
+| 13 | 199 a 218 | na grama, à direita, à vista de todos |
+
+Conferido de 0,25 em 0,25 s: sempre inteiro na tela, acima da legenda, longe do selo e da régua. Alguém ou algo passa na frente dele só em instantes de movimento: o Léo andando (17,2 s e 37,2 s), a janela 3 descendo (182,9 s) e a travessia por trás da dupla (194,3 a 195,4 s). Nos voos da câmera o salto dele é medido na tela (`saltoTela`).
+
+### Peças para os próximos vídeos
+`mundo(t, câmera, o)` (não mexe na transformação da tela: serve dentro de lente ou quadrinho) · `KC` + `camCrua` (câmera por âncora: fixa, Léo, Bia ou dupla, com giro) · `endereco(t, x, y, escala)` (põe alguém no mundo a partir do lugar na tela) · `bolhaFundo` / `bolhaFrente` / `plocB` / `parBolhas` (sabão, inclusive a bolha dupla) · `janelaB`, `vento`, `regua` · `caraCao`, `caraGato`, `cao`, `gatoI`, `coelho` · `nuvemBicho`, `estrelaBicho` · `balanca`, `cabecaAberta` · `appQ`, `post`, `noticia`, `busca` · `GENTE` (14 pessoas, com cadeirante, lenço, idosos e criança) · `lente`, `foto`.
