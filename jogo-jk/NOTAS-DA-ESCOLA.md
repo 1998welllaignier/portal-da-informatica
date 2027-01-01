@@ -74,3 +74,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - O aluno não atravessa a guia: a rua é só para olhar.
 - **Corredor da cozinha** (planta do projeto): 1,51 m de largura, entre a cozinha e o banheiro feminino, com porta nas duas pontas; é por ele que se chega atrás do prédio.
 - **Esquina**: farmácia de três andares (térreo e sobrado vermelhos, último andar branco com varanda), loja de toldo vermelho e a rua que segue em frente.
+- **Do outro lado da rua lateral**, antes da farmácia: loja de fachada preta (moda) na esquina e, ao lado, prédio amarelo de três andares com escritório e lotérica no térreo.
