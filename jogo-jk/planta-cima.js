@@ -56,7 +56,7 @@ JK_PLANTA.andar = {
     { t: "placaPorta", x: 9.79, z: 24.43, olha: "s", nome: "Diretoria" }, { t: "armario", x: 4.85, z: 24.66, olha: "s", cor: "#7f8a92" }, { t: "armario", x: 5.82, z: 24.66, olha: "s", cor: "#7f8a92" }, { t: "trofeus", x: 5.33, z: 24.66, olha: "s", larg: 1.9 },
     { t: "mesaEsc", x: 6.7, z: 25.35, olha: "s", larg: 1.1 }, { t: "cadeira", x: 6.75, z: 24.78, olha: "s" }, { t: "mesaEsc", x: 7.9, z: 25.35, olha: "s", larg: 1.1, com: "papeis" }, { t: "cadeira", x: 7.85, z: 24.78, olha: "s" },
     { t: "mesaEsc", x: 9.4, z: 26.6, olha: "o", larg: 1.1, painel: 1 }, { t: "cadeiraGiro", x: 9.96, z: 26.5, olha: "o" }, { t: "cortina", x: 10.28, z: 26.3, olha: "o", larg: 1.9, aberta: 1, cinza: 1 }, { t: "ar", x: 10.27, z: 26.3, olha: "o" },
-    { t: "gaveteiro", x: 10, z: 27.5, olha: "o" }, { t: "mesaEsc", x: 9, z: 27.5, olha: "n", com: "computador" }, { t: "mesaEsc", x: 7.1, z: 26.95, olha: "n", com: "atendimento" }, { t: "cadeira", x: 7.1, z: 27.55, olha: "n" }, { t: "cesto", x: 6.3, z: 26.8 },
+    { t: "gaveteiro", x: 10, z: 27.5, olha: "o", garrafa: 1 }, { t: "mesaEsc", x: 9, z: 27.5, olha: "n", com: "computador" }, { t: "mesaEsc", x: 7.1, z: 26.95, olha: "n", com: "atendimento" }, { t: "cadeira", x: 7.1, z: 27.55, olha: "n" }, { t: "cesto", x: 6.3, z: 26.8 },
     { t: "mesaEsc", x: 7.7, z: 28.15, olha: "n", larg: 1.1, prof: .5, com: "impressora" }, { t: "retrato", x: 6.87, z: 28.39, olha: "n" }, { t: "armario", x: 6.05, z: 28.15, olha: "n", cor: "#8b969e" }, { t: "armario", x: 5.08, z: 28.15, olha: "n", cor: "#bcc4ca" }, { t: "trofeus", x: 5.56, z: 28.15, olha: "n", larg: 1.9, placas: 7 },
     { t: "longarina", x: 3.73, z: 26.45, olha: "l", n: 3 }, { t: "cortica", x: 3.46, z: 26.8, olha: "l" }
   ]
