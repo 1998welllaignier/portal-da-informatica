@@ -26,5 +26,8 @@ window.JK_MUNDO = P => {
   function recuo(x, y, z, cy, p, D, dentro) { const dx = Math.sin(cy) * Math.cos(p), dz = Math.cos(cy) * Math.cos(p), dy = Math.sin(p); let m = D; if (dentro) { const q = .25; m = Math.min(D, Math.max(0, dx > 1e-6 ? (dentro.x1 - q - x) / dx : dx < -1e-6 ? (dentro.x0 + q - x) / dx : D), Math.max(0, dz > 1e-6 ? (dentro.z1 - q - z) / dz : dz < -1e-6 ? (dentro.z0 + q - z) / dz : D)); } for (const s of altos) { let a = 0, b = D; for (const [o, d, i, f] of [[x, dx, s.x0 - .12, s.x1 + .12], [z, dz, s.z0 - .12, s.z1 + .12]]) { if (Math.abs(d) < 1e-6) { if (o < i || o > f) { a = 1e9; break; } continue; } let t0 = (i - o) / d, t1 = (f - o) / d; if (t0 > t1) [t0, t1] = [t1, t0]; if (t0 > a) a = t0; if (t1 < b) b = t1; if (a > b) { a = 1e9; break; } } if (a < m && (dentro || y + dy * a < s.alt + .15)) m = a; }
     const dentroDe = t => { const cx = x + dx * t, cy = y + dy * t, cz = z + dz * t; return redondos.some(o => Math.hypot(cx - o.x, cy - o.y, cz - o.z) < o.r || (o.poste && Math.hypot(cx - o.x, cz - o.z) < o.r)); }; for (let i = 0; i < 40 && m > .5 && dentroDe(m - .12); i++) m -= .1; return m; }
   const lugar = (x, z) => P.lugares.find(l => x >= l.x0 && x <= l.x1 && z >= l.z0 && z <= l.z1);
-  return { cena, andar, livre, caminho, recuo, lugar };
+  /* altura do chão em cada ponto */
+  const H = P.chao, em = (q, x, z) => x >= q[0] && z >= q[1] && x <= q[2] && z <= q[3];
+  function piso(x, z) { if (!H || H.altos.some(q => em(q, x, z))) return 0; for (const [e, a, b, c0, c1, h0, h1] of H.rampas) { const u = e === "x" ? x : z, v = e === "x" ? z : x; if (v >= c0 && v <= c1 && u >= Math.min(a, b) && u <= Math.max(a, b)) return h0 + (h1 - h0) * (u - a) / (b - a); } for (const [x0, x1, z0, z1] of H.degraus) if (x >= x0 && x <= x1 && z >= z0 && z <= z1) return H.fora * (Math.floor((z - z0) / (z1 - z0) * 3) + 1) / 4; return H.fora; }
+  return { cena, piso, andar, livre, caminho, recuo, lugar };
 };

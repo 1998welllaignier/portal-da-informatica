@@ -7,7 +7,7 @@
    ============================================================ */
 window.JK_PLANTA = {
   nome: "Escola JK",
-  limites: { x0: -21, z0: -1.5, x1: 42, z1: 38 },
+  limites: { x0: -21, z0: -1.5, x1: 42, z1: 50.5 },
   centro: [19, 16],
   inicio: { x: 24.5, z: 21.6, olha: "o" },
   fora: "Pátio da entrada",
@@ -22,9 +22,12 @@ window.JK_PLANTA = {
     { x0: 10.35, z0: 7.3, x1: 39.07, z1: 10.48, cor: "#f1f3f5", cor2: "#e5eaee", ladrilho: 1.06 },
     { x0: 10.35, z0: 10.48, x1: 17.62, z1: 17.78, cor: "#f7f8fa", cor2: "#eceff3", ladrilho: 1.04 },
     { x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2, cor: "#e3d0b1", cor2: "#dac5a3", ladrilho: 1.5 },
-    /* pracinha: por enquanto só se vê de dentro da grade */
-    { x0: 14.9, z0: 32.5, x1: 26, z1: 48.6, cor: "#8fbf55", y: -.6 }, { x0: 28, z0: 33, x1: 38.5, z1: 48.6, cor: "#8fbf55", y: -.6 }, { x0: 31, z0: 27, x1: 38.6, z1: 31.5, cor: "#8fbf55", y: -.6 }, { x0: -5.8, z0: 38, x1: 6, z1: 49, cor: "#8fbf55", y: -.6 }
+    /* pracinha */
+    { x0: 14.9, z0: 32.5, x1: 26, z1: 48.6, cor: "#8fbf55", y: -.6 }, { x0: 28, z0: 33, x1: 38.5, z1: 48.6, cor: "#8fbf55", y: -.6 }, { x0: 31, z0: 27, x1: 38.6, z1: 31.5, cor: "#8fbf55", y: -.6 }, { x0: -5.8, z0: 38, x1: 5, z1: 49, cor: "#8fbf55", y: -.6 },
+    { x0: 21.5, z0: 38, x1: 23.1, z1: 48.6, cor: "#e9dcc3", y: -.6 }
   ],
+  /* altura do chão: fora destes lugares é a pracinha (0,6 m mais baixa); rampas e degraus ligam os dois */
+  chao: { fora: -.6, altos: [[-20.1, .9, -1.6, 36.5], [-1.8, .9, -.5, 32.7], [-.7, -.1, 11.7, 33.4], [10.3, -.1, 40.3, 25.3], [15.95, 25.2, 19.45, 25.9]], rampas: [["x", -1.7, .9, 33.9, 35.4, 0, -.6], ["x", 15.95, 13, 25.4, 26.68, 0, -.3], ["x", 13, 11.6, 25.4, 26.68, -.3, -.3], ["z", 26.68, 29.7, 11.6, 13, -.3, -.6]], degraus: [[15.95, 19.45, 25.9, 27.04]] },
   quadra: { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, linha: "#ffffff", area: "#b5e0d4" },
   /* lugares com nome. fechado = sala onde se entra; teto = altura do forro (só se vê de baixo) */
   lugares: [
@@ -33,7 +36,8 @@ window.JK_PLANTA = {
     { id: "recreio", nome: "Recreio", x0: .07, z0: 7.3, x1: 10.35, z1: 32, teto: 3, furo: { x0: .07, z0: 28.33, x1: 3.34, z1: 32 }, aberto: true, semRodas: true },
     { id: "quadra", nome: "Quadra coberta", x0: -20, z0: 1, x1: .07, z1: 36.4, semRodas: true },
     { id: "frente", nome: "Frente do recreio", x0: -.6, z0: 25.2, x1: 11.6, z1: 33.3, semRodas: true },
-    { id: "patio", nome: "Pátio da entrada", x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2 }
+    { id: "patio", nome: "Pátio da entrada", x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2 },
+    { id: "pracinha", nome: "Pracinha", x0: -21, z0: 25.2, x1: 42, z1: 50.5 }
   ],
   /* salas de porta fechada por enquanto: tampa e plaquinha */
   salas: [
@@ -61,9 +65,9 @@ window.JK_PLANTA = {
     { de: [.07, 7.3], ate: [.07, 23.7], alt: 3, grade: .45, vaos: [{ em: 10.5, larg: 2.4, tipo: "aberta" }] },
     /* quadra: mureta baixa com tela; na ponta da frente, a arquibancada, com o portão da rampa */
     { de: [-20, 1], ate: [-20, 36.4], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" }, { de: [-20, 1], ate: [.07, 1], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" },
-    { de: [-20, 36.4], ate: [-1.7, 36.4], alt: 2.9, liso: [[-20, -1.7, -1]], semListra: true }, { de: [-1.7, 32.6], ate: [-1.7, 36.4], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 34.65, larg: 1.7, tipo: "telaDupla" }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
+    { de: [-20, 36.4], ate: [-1.7, 36.4], alt: 2.9, liso: [[-20, -1.7, -1]], semListra: true }, { de: [-1.7, 32.6], ate: [-1.7, 36.4], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 34.65, larg: 1.7, tipo: "telaDupla", aberto: -1 }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
     { de: [-.6, 32], ate: [-.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 32], ate: [.07, 32], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 33.3], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [11.6, 25.2], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 },
-    { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 17.7, larg: 3.5, tipo: "portaoArco" }] }, { de: [40.2, 17.78], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6 }, { de: [39.07, 17.78], ate: [40.2, 17.78], alt: 2.7, grade: .12, pe: -.6 }
+    { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 17.7, larg: 3.5, tipo: "portaoArco", aberto: -1 }] }, { de: [40.2, 17.78], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6 }, { de: [39.07, 17.78], ate: [40.2, 17.78], alt: 2.7, grade: .12, pe: -.6 }
   ],
   /* móveis e coisas: tipo (desenhado em js/pecas.js), lugar e para que lado olha */
   coisas: [
@@ -72,6 +76,7 @@ window.JK_PLANTA = {
     { t: "quadroBranco", x: 17.52, z: 13.5, olha: "o", larg: 3, texto: "Hoje: redes" }, { t: "mesaProf", x: 17.05, z: 16.5, olha: "o" }, { t: "bancada", x: 10.86, z: 11.35, larg: 1.5 },
     { t: "cortina", x: 12.4, z: 17.69, olha: "n", larg: 2, aberta: 1 }, { t: "ar", x: 14.6, z: 17.68, olha: "n" }, { t: "ar", x: 11.9, z: 17.68, olha: "n" },
     /* Recreio */
+    { t: "quadroAvisos", x: 10.27, z: 14.2, olha: "o" },
     ...[12.2, 13.95, 15.7, 17.45].flatMap(z => [{ t: "mesaRecreio", x: 1.8, z, larg: 2.6 }, { t: "mesaRecreio", x: 5.6, z, larg: 3.5 }]), { t: "lixeiras", x: 1.4, z: 7.75 }, { t: "bebedouroAco", x: 3.3, z: 7.72 },
     ...[10.75, 17.5, 24.2, 28.2, 31.8].flatMap(z => [.3, 3.5, 10.35].filter(x => !(x === 10.35 && z < 17))  .map(x => ({ t: "pilar", x, z }))),
     { t: "elevador", x: 1.1, z: 25.3, olha: "l" }, { t: "escada", x: 1.72, z: 30.13, olha: "n", larg: 3, comp: 3.6, aberta: 1 }, { t: "escada", x: 37.15, z: 8.89, olha: "o", larg: 2.94, comp: 3.6 },
@@ -82,11 +87,17 @@ window.JK_PLANTA = {
     { t: "portico", x: 17.9, z: 25, larg: 5.2, texto: ["Escola Municipal", "de Ensino Fundamental", "Juscelino Kubitschek"] }, { t: "mastros", x: 14.1, z: 19.6 }, { t: "banco", x: 28, z: 20 }, { t: "banco", x: 33, z: 20 },
     { t: "suporte", x: 39.3, z: 20, texto: "Patinete" }, { t: "suporte", x: 39.3, z: 22.4, texto: "Bicicleta" },
     /* do lado de fora da grade */
-    { t: "degraus", x: 17.7, z: 25.3, larg: 3.5 }, { t: "rampa", x0: .9, x1: -1.7, z: 34.65, larg: 1.5 }, { t: "rampa", x0: 11.9, x1: 15.95, z: 26.05, larg: 1.25 },
+    { t: "degraus", x: 17.7, z: 25.3, larg: 3.5 }, { t: "rampa", x0: .9, x1: -1.7, z: 34.65, larg: 1.5 }, /* rampa em L: desce junto da grade até o canto, vira e segue para a pracinha */
+    { t: "rampa", x0: 13, x1: 15.95, z: 26.05, larg: 1.25, ate: -.3 }, { t: "rampa", x0: 11.72, x1: 13, z: 26.05, larg: 1.25, de: -.3, ate: -.3, lados: [-1] }, { t: "rampa", eixo: "z", x0: 26.67, x1: 25.42, z: 12.36, larg: 1.26, de: -.3, ate: -.3, lados: [-1] }, { t: "rampa", eixo: "z", x0: 29.7, x1: 26.67, z: 12.36, larg: 1.26, de: -.3 },
     { t: "banco", y: -.6, x: 22.8, z: 30.9 }, { t: "banco", y: -.6, x: 20.8, z: 28.8, giro: 1 }, { t: "banco", y: -.6, x: 24.8, z: 28.8, giro: 1 }, { t: "banco", y: -.6, x: 39.3, z: 28.2, giro: 1 }, { t: "banco", y: -.6, x: 14.1, z: 36, giro: 1 },
     { t: "canteiro", y: -.6, x0: 15.1, z0: 32.7, x1: 25.4, z1: 33.5 }, { t: "canteiro", y: -.6, x0: 15.1, z0: 33.5, x1: 15.9, z1: 41.2 }, { t: "canteiro", y: -.6, x0: 28.4, z0: 33.2, x1: 34.2, z1: 34 }, { t: "canteiro", y: -.6, x0: 33.9, z0: 34, x1: 34.7, z1: 45 },
     { t: "poste", y: -.6, x: 27, z: 31.5 }, { t: "poste", y: -.6, x: 14, z: 31 }, { t: "poste", y: -.6, x: 40, z: 35 },
-    { t: "arvore", y: -.6, x: 22.8, z: 28.8, k: 1.5 }, { t: "arvore", y: -.6, x: 24.6, z: 47.3, k: 1.3 }, { t: "arvore", y: -.6, x: 34, z: 29.3, k: .7 }, { t: "arvore", y: -.6, x: 18, z: 38, k: .8 }, { t: "arvore", y: -.6, x: 33, z: 39, k: .8 }, { t: "arvore", y: -.6, x: -3, z: 47, k: 1.1 }, { t: "arvore", y: -.6, x: 3, z: 40, k: .8 }, { t: "quiosque", y: -.6, x: 8.3, z: 45.9 }
+    { t: "arvore", y: -.6, x: 22.8, z: 28.8, k: 1.5 }, { t: "arvore", y: -.6, x: 24.6, z: 47.3, k: 1.3 }, { t: "arvore", y: -.6, x: 34, z: 29.3, k: .7 }, { t: "arvore", y: -.6, x: 18, z: 38, k: .8 }, { t: "arvore", y: -.6, x: 33, z: 39, k: .8 }, { t: "arvore", y: -.6, x: -4.4, z: 40, k: 1 }, { t: "arvore", y: -.6, x: 3, z: 40, k: .8 }, { t: "quiosque", y: -.6, x: 8.3, z: 45.9 },
+    { t: "pergola", y: -.6, x: 22.3, z: 38, larg: 4.6 }, { t: "escorregador", y: -.6, x: 2.6, z: 42.3, teto: "#e2543f", tubo: "#3fa34d" }, { t: "escorregador", y: -.6, x: -2.6, z: 46, teto: "#3b6fd1", tubo: "#14b8a6" },
+    ...[[-10.8, 45.2], [-12.6, 42.6], [20.3, 44.5], [29.8, 43.6]].map(([x, z]) => ({ t: "palmeira", y: -.6, x, z })), ...[[17.4, 35.6], [17.6, 46.4], [20, 41.2], [25, 35.4], [30.6, 36.2], [31.4, 46.4], [36.4, 36], [36.6, 43], [33.4, 30.2], [36.6, 30]].map(([x, z]) => ({ t: "flor", y: -.6, x, z })),
+    { t: "banco", y: -.6, x: -14, z: 45, giro: 1 }, { t: "banco", y: -.6, x: -8.2, z: 43, giro: 1 }, { t: "banco", y: -.6, x: -11, z: 48.6 }, { t: "banco", y: -.6, x: 27, z: 49.3 }, { t: "banco", y: -.6, x: 17, z: 49.3 }, { t: "banco", y: -.6, x: 39.4, z: 41, giro: 1 },
+    /* limites da calçada, ao lado do prédio */
+    { t: "fim", x: 41.1, z: 25.2, larg: 1.8 }, { t: "fim", x: -20.5, z: 36.4, larg: 1 }
   ],
   /* casas da rua, só para o horizonte */
   casas: [[-34, -8, "#ffd9a0"], [-34, 46, "#ffc9c0"], [52, 2, "#d8ccff"], [52, 14, "#ffe08a"], [52, 27, "#ffc9c0"], [52, 40, "#bfe3ff"], [-14, 62, "#ffc9c0"], [0, 61, "#bfe3ff"], [14, 62, "#ffd9a0"], [28, 61, "#d8ccff"], [41, 62, "#ffe08a"], [-10, -12, "#d8ccff"], [6, -12, "#ffe08a"], [22, -12, "#ffc9c0"], [36, -12, "#bfe3ff"]],
