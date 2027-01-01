@@ -69,3 +69,41 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 6 i
 1. **DETER e PRODES:** a apostila não explica as letras das siglas; a voz os apresenta como nomes de sistemas e diz para que servem. Se quiser as letras na tela, vale conferir no site do INPE antes.
 2. A apostila fala em aplicativos “de carona e de rotas”; a voz usa só o de carona, para não apertar a cena.
 3. “Daqui saíram os meus metais” é a ideia da mineração da apostila contada pelo celular; a voz não diz quais metais nem de que lugar.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo, Y = altura; centímetros; gente = 169 de altura)
+```
+Z 12750–13950  DATA CENTER (X 250 a 2250, altura 620; a parede da frente sobe) · parada do ônibus (-380, 12000) · fio de ENERGIA à direita, cano de ÁGUA à esquerda
+Z 9300         MONTANHA DE LIXO ELETRÔNICO (centro X -1750, raio 1330, altura 1000) · parada (330, 7500)
+Z 7650–7900    RIACHO, com ponte na estrada
+Z 5350         MINA em seis degraus (centro X 2150, raio 1400; cresce para 1680 em “aumenta a mineração”) · parada (200, 3180)
+Z 2290–2630    estrada que cruza: ROÇA (X 5850 a 9500, Z 2950 a 8200; sensor 7230, torneira 7540; parada 8130) · CARONA (quatro casas, X 10500 a 13650)
+Z 2140–13550   ESTRADA da excursão (X -195 a 195)
+Z 0–2140       QUINTAL (X -1100 a 1140), com cerca e portão; o ônibus nasce e pousa em (250, 1350)
+Z -900–0       CASA (X -800 a 1100: cozinha, porta de vidro, armário, televisão) · PONTO DE COLETA (caixa em 1690) · jardim · OFICINA (X 2760 a 3810, balcão em 3190 a 3320)
+Y 60000        o espaço (Terra, satélite e o ônibus)
+```
+- **Um lugar só.** Sem corte da 1 à 10: a câmera sai da cozinha pela porta aberta, corre a estrada, sobe e volta ao quintal. Três nuvens cobrem a tela nas trocas de altura (114,1 · 151,0 · 169,5 s). Transições: 1 cortina, 11 cortina reta, 13 cortina, 14 para cima, 15 cortina. Na 11 e na 12, a câmera desliza de porta em porta, e a dupla vai junto.
+- **Voo assinatura (110,9 a 113,5 s):** um balão listrado se enche no teto, o ônibus sobe, a câmera gira e mostra casa, mina, lixo e data center, com o caminho tracejado. No espaço não há balão.
+- **Uma peça só para o celular e o ônibus** (`onibus` + `frenteFone`): cresce, ganha comprimento, porta, janelas, rodas e lança, com o mesmo rosto e a mesma trinca. Na 10, encolhe de volta (184,2 a 185,0). A trinca some em “tela nova” (212,9).
+- **Balança:** a grande fica na ponta de uma lança, ao lado do para-choque (assim não tampa o rosto nem os faróis). O placar do alto usa a mesma função (`balanca`). Pesos em `CAIF` e `CAIL`: 56,5 · 77,1 · 97,4 · 148,2 · 161,6 · 168,6 · 192,0 · 200,3 · 218,2 · 229,1 s. Na 13 o placar vem para o meio da tela e vira a grande: sobram só uma balança e uma flor.
+- **Cena 1:** o celular escorrega da mão, bate na mesa e trinca; na hora do susto, pula sozinho da mão do Rafa para um banquinho.
+- **Cena 3:** a mina não é isométrica: é vista de cima e de perto, em perspectiva. Os aparelhos trocados voam para a montanha, que cresce no fundo.
+- **Cena 5:** DATA CENTER e SERVIDORES em duas placas. As máquinas avermelham com o gasto e voltam ao azul quando a água resfria.
+- **Cena 11:** o controle com fita vai para a coleta; por isso, na 13, a televisão é desligada **no botão do próprio aparelho**, e não por um controle.
+- **Cena 12:** a técnica recebe o celular por cima do balcão, e ele reaparece pronto, entre estrelinhas. Nada aberto.
+- **Cena 14:** o primeiro celular da gaveta não tem trinca (não é o do Rafa), e o terceiro adesivo diz “apagar a luz do quarto vazio”.
+- **Final (5,4 s):** o ônibus passa pela estrada, para, buzina e segue, com FIM DA EXCURSÃO! no teto.
+- **Definições inteiras na tela:** MINERAÇÃO 3,3 s · LIXO ELETRÔNICO 12 · DATA CENTER 7,5 · SERVIDORES 5 · SATÉLITE 4,4 · DESMATAMENTO 4,7 · DETER 11 · PRODES 6 · SENSOR 3,7 · PONTO DE COLETA 4,6 · NINGUÉM ABRE APARELHO 4.
+- **Saíram do plano:** match cut, pullback, isométrico e holofote das funções da casa. Letra-janela 1 · falha digital 0 · nenhuma peça 3D, emoji do sistema, marca ou logotipo.
+- **Etiquetas neutras:** NA COZINHA, QUE ÔNIBUS É ESSE?, PRIMEIRA/SEGUNDA/TERCEIRA PARADA, E AGORA?, LÁ EM CIMA, OLHOS DO INPE, MAIS PARADAS, OS DOIS LADOS, EM CASA, FALTAVA ELE, DE VOLTA, NO DIA A DIA.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (palavras.js e palavras.json), em todas as cenas menos 14 e 15. Os que mais mudaram: 4, “pilhas” 63,97 e “carregadores” 64,82 · 7, “satélite” 115,02 · 8, “Plim” 148,22 · 9, de “sozinho” (156,00) a “regar” (160,93) · 11, “funciona” 189,60 e “doar” 191,70. O texto não mudou.
+- **Conferido:** 47 tempos em ordem direta e inversa, idênticos; cerca de 4 ms por quadro.
+
+### Peças reutilizáveis
+- **Ônibus-celular:** `BUS(t)` (estado), `onibus`, `frenteFone` (`o.cara`, `o.fala`, `o.farol`, `o.trinca`), `preparaFace` + `naFace` (qualquer figura colada numa face em pé, na perspectiva certa e sem emenda; chamar **antes** de desenhar o lugar), `celMao` (celular na mão de alguém), `naPorta` (subir e descer).
+- **Câmera por alvo:** `KCAM` = [X, Y, Z do alvo, x e y na tela, escala, horizonte, giro, lente, preso a quê]. O alvo pode ser o ônibus (1), a ponta da lança (2), a janela do Rafa (3) ou a da Júlia (4).
+- **Lugares:** `mina`, `caminhao`, `escava`, `lixao`, `escorre`, `dataCenter`, `entraDC`, `horta`, `plantas`, `rega`, `sensorP`, `torneira`, `casasCarona`, `carroL` (com gente nas janelas), `quintal`, `caixaM`, `ceuChao`, `nuvemTela`, `vistaDoAlto`.
+- **Casa e rua:** `casaDentro`, `armario`, `tv`, `lixeira`, `coletaDentro`, `setasRoda`, `oficina`, `luva`, `joguinho`, `remoto`.
+- **Espaço e floresta:** `espaco`, `satelite`, `terraSat`, `floresta`, `fotoSat`. **Regra do jogo:** `balanca`, `peso`, `placar`, `florzinha`.
+- **Cuidado:** `wt` casa pelo começo: “Só” cai em “sozinho”, “O” em “onde”, “foto” em “fotografar”.
