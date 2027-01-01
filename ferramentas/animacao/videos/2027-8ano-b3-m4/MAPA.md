@@ -70,12 +70,12 @@ Z < 760 gramado com palmeiras
 - **Voo assinatura (2):** a câmera vira e corre na calçada, junto do papel, com o rolo à frente, da porta do Léo até a Bia. **Na 12**, o rolo volta pelo mesmo caminho, passa pelas mesmas pessoas, anoitece e amanhece, e para na porta do Léo: por isso a 13 começa sem corte.
 - **Na 3**, o Léo e o gênio chegam andando pela calçada, seguindo o papel até a Bia.
 - **Na 5**, a ficha do Léo fica com o primeiro gênio (“a ficha continua aqui”) e cada parceiro ganha uma com a etiqueta **cópia**: três fichas. **Na 6**, os parceiros voam com as cópias e são eles que aparecem em cima do ônibus e do muro com a tuba. Nada mostra as cópias sumindo.
-- **Na 6**, câmera chicote: ônibus → muro → caixa de cereal, cada um na palavra. O Léo come de uma tigela, tira a foto e publica num celular no canto (93,9 a 98,0 s). O anúncio do pombo é MILHO!.
+- **Na 6**, câmera chicote: ônibus → muro → caixa de cereal, cada um na palavra. O Léo come de uma tigela, tira a foto e publica num celular no canto (93,9 a 98,0 s). O pombo e o anúncio dele, MILHO!, só entram em 98,5 s.
 - **Na 8**, o cartaz está em branco e a foto se desenrola em “a foto dele”.
-- **Na 9**, a Bia anda na frente da folha grande; a linha “1 desejo por dia” vira “1 desejo por mês” (letras trocam de lugar; uma falha digital de 0,25 s). O envelope de aviso chega depois.
+- **Na 9**, a Bia anda na frente da folha grande; a linha “1 desejo por dia” vira “1 desejo por mês” (letras trocam de lugar; uma falha digital de 0,25 s, sem clarear). O envelope de aviso chega depois.
 - **Na 10**, o gênio encolhe; na **11**, ele aparece em cima de uma xícara, do tamanho dela, e continua pequeno até voltar para a lâmpada na 12.
 - **Na 11**, cada cartão entra grande e depois vira miniatura à direita; no fim, os quatro ficam lado a lado. A pílula “consentimento = a sua autorização” explica a palavra (não o direito).
-- **Na 12**, o arco no fim do papel só mostra SAÍDA na palavra. “e os dados? os termos dizem” resume a frase, sem prometer que apaga. O anúncio da foto continua lá.
+- **Na 12**, o arco no fim do papel só mostra SAÍDA na palavra. “e os dados? veja nos termos” resume a frase, sem prometer que apaga. O anúncio da foto continua lá.
 - **Na 13**, as três perguntas saem do Léo, uma por vez; o dedo vai até o celular e recua; a escolha dele não aparece. Dentista, carteiro e pombo (de óculos) leem o contrato novo.
 - **Etiquetas neutras:** UM ACHADO, NA RUA, O QUE É AQUILO?, DE REPENTE…, COM QUEM?, UMA PESQUISA, UMA OFERTA, NA ESQUINA, LETRAS MIÚDAS, DÁ PARA VOLTAR?, OS SEUS DIREITOS, NO FIM DO PAPEL, NO OUTRO DIA, NO DIA A DIA.
 - **Legenda (trocas):** 2: “Li e aceito” entre aspas · 9: “13 anos” · 10: “12 anos”.
@@ -89,3 +89,20 @@ Z < 760 gramado com palmeiras
 - **Gente e bichos:** `genio` (quatro cores, pasta, crachá, suor, encolhe), `DENT`, `CART`, `MENOR`, `ADUL`, `pombo` (bico, óculos, asa), `carimboC`, `lupaP`.
 - **Outras:** `tira` e `seloC` (os sete carimbos), `fichaL`, `copiaF`, `tubaD`, `lampadaM`, `iconeApp`, `etiquetaP` (vira do avesso), `livro`, `envelope`, `biscoito`, `navegador`, `risc` (risco cinza que guarda o lugar do texto), `suave` (alisa um caminho).
 - **Cuidado:** chamar `armaCam(t, CAMERA(t))` antes de qualquer `PR()`, inclusive de quem calcula posição fora do desenho (`fundoRua` já faz isso); senão o quadro sozinho sai diferente do da sequência.
+
+### Júri e consertos (nota 8,2)
+1. **Ficha do Léo** na altura do colete (62,5 a 105,5): o rosto do gênio fica livre.
+2. **Celular “pesquisa”** à esquerda (86,9 a 88,4): a Bia aparece inteira.
+3. **Celularzinho do Léo:** só a lupa até a palavra “tuba” (88,0).
+4. **Janela do navegador** com menos altura e mais acima: não corta a cabeça da Bia.
+5. **LICENÇA DE USO / DO CONTEÚDO:** linha amarela embaixo das duas.
+6. **Troca da 8 para a 9:** uma Bia só.
+7. **Lupa embaixo da linha** (146 a 149); “1 desejo por dia” legível em 145,5.
+8. **Gaveta (SABER):** as fichas não aparecem por baixo.
+9. **“e os dados? veja nos termos”** na 12.
+10. **MISSÃO CUMPRIDA, LER e DECIDIR** uns 25 px mais baixos; a câmera abre 0,4 s antes, para não encostar no cabelo de ninguém.
+11. **3º adesivo:** “aviso na tela”.
+- **Placas × topete:** pés em y = 920 (eram 905) e placas mais finas. **Entrada das placas:** `pM` próprio, sem passar do ponto; CONFIGURAÇÕES com folga. **Fumaça roxa** menor e longe da Bia. **Tuba do ônibus** entre as rodas. **GRÁTIS do avesso:** “muitas vezes, pago com propaganda + dados”.
+- **Lupa grande (9)** de tamanho fixo: sobe com a folha e vai embora com ela; a pequena é guardada antes e volta na 10. **Falha digital** própria (`falha`), só faixas que escorregam, sem clarear.
+- **11:** o Léo já entra sorrindo; os quatro direitos ficam juntos em 192,6, com “RETIRAR O / CONSENTIMENTO” em duas linhas.
+- **12 e 13:** a Bia só aparece a partir de 226,9; a dentista sai andando antes de a câmera parar e volta inteira na hora de ler; o pombo ficou 25% menor em todas as cenas e longe da frente dela.

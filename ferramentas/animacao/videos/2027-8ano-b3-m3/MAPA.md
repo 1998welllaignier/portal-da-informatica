@@ -91,17 +91,38 @@ Um lugar só, em perspectiva de verdade: X = direita, Y = altura, Z = fundo (`PR
 | 2 | 18 a 36 | na grama, no meio, entre o Léo e o celular (x 900) |
 | 3 | 38 a 50 | na grama, à esquerda, fora da bolha (x 285); em 50,2 sobe junto |
 | 4 | 52 a 67 | pulando de nuvem em nuvem, à esquerda da bolha (x 300 a 500) |
-| 5 | 67 a 80,6 | na nuvenzinha embaixo, no meio (x 895) |
+| 5 | 67 a 81,4 | na nuvenzinha embaixo, bem à esquerda, um pouco menor (x 92) |
 | 6 | 81 a 97 | na nuvenzinha embaixo, entre o Léo e a notícia (x 905) |
 | 7 | 98 a 110 | na nuvenzinha do alto, à direita (x 1700) |
 | 8 | 110 a 125 | embaixo, entre a notícia e a Bia (x 840); na multidão, à direita (x 1390) |
 | 9 | 127 a 147 | no alto, entre as duas bolhas (x 870 a 1050); depois embaixo, entre os quadros e a Bia (x 1000) |
-| 10 | 147 a 165 | embaixo, à esquerda (x 350 a 400) |
-| 11 | 166 a 183 | embaixo, encostado na bolha do Léo (x 750) |
-| 12 | 184 a 198 | embaixo, à esquerda (x 200); passa por trás da dupla (194 a 195,5) e espera na grama, à direita (x 1560) |
+| 10 | 147 a 165 | embaixo, à direita da bolha (x 1120; depois x 1500 a 1590) |
+| 11 | 166 a 183 | embaixo, à direita, do lado de fora da bolha (x 1600) |
+| 12 | 183 a 198 | embaixo, à direita, entre a bolha e a régua (x 1575), e desce junto até a grama: nunca atravessa |
 | 13 | 199 a 218 | na grama, à direita, à vista de todos |
 
-Conferido de 0,25 em 0,25 s: sempre inteiro na tela, acima da legenda, longe do selo e da régua. Alguém ou algo passa na frente dele só em instantes de movimento: o Léo andando (17,2 s e 37,2 s), a janela 3 descendo (182,9 s) e a travessia por trás da dupla (194,3 a 195,4 s). Nos voos da câmera o salto dele é medido na tela (`saltoTela`).
+Conferido de 0,25 em 0,25 s: sempre inteiro na tela, acima da legenda, longe do selo e da régua. Só o Léo andando passa na frente dele, por instantes (17,2 s e 37,2 s). Nos voos da câmera o salto dele é medido na tela (`saltoTela`).
 
 ### Peças para os próximos vídeos
 `mundo(t, câmera, o)` (não mexe na transformação da tela: serve dentro de lente ou quadrinho) · `KC` + `camCrua` (câmera por âncora: fixa, Léo, Bia ou dupla, com giro) · `endereco(t, x, y, escala)` (põe alguém no mundo a partir do lugar na tela) · `bolhaFundo` / `bolhaFrente` / `plocB` / `parBolhas` (sabão, inclusive a bolha dupla) · `janelaB`, `vento`, `regua` · `caraCao`, `caraGato`, `cao`, `gatoI`, `coelho` · `nuvemBicho`, `estrelaBicho` · `balanca`, `cabecaAberta` · `appQ`, `post`, `noticia`, `busca` · `GENTE` (14 pessoas, com cadeirante, lenço, idosos e criança) · `lente`, `foto`.
+
+## Júri e consertos (nota 8,6)
+**Obrigatórios**
+1. **66,2 a 66,9:** o coelho fica o tempo todo à esquerda da bolha; o Léo aparece e o rabicho aponta para a bolha dele.
+2. **Cenas 10 a 12:** o coelho está à direita da dupla desde 150,9, do lado de fora, e desce junto. Acabou a travessia.
+3. **63,3 a 65,2 e 131,5:** câmera um pouco mais aberta: corpo inteiro acima da legenda.
+4. **“só um pedacinho”:** letra 50, seta grossa, na tela de 79,5 a 81,4. A lente abre de 81,42 a 81,93 (já na cena 6).
+5. **“TODO MUNDO”** só com a câmera parada (121,9); régua recolhida nos voos (120 a 122 e 125,5 a 127,7); bolha de gente que encostaria no selo se apaga antes.
+6. **Ninguém em dobro:** três pessoas novas (`NOVOS`: coque grisalho, ruivo de sardas, faixa vermelha).
+7. **110,3 a 115,9:** a Bia sorri, olha em volta e mostra as nuvens.
+8. **Desde 129,76** ela está irritada.
+9. **158 a 158,5:** os cartões voam por cima das bolhas e entram pelo alto da bolha da Bia.
+10. **CONFIRMAÇÃO:** linha amarela 14 px mais baixa (`pMd`).
+11. **17,2 a 18,3:** cartaz com o texto até sair da tela, sempre abaixo do selo.
+
+**Também**
+- **a.** Violão no lugar da panela. **b.** Cadeira com encosto, roda grande e escura, foguete, nenhuma bolha em cima. **c.** Nuvem de bicho que chegaria à régua não aparece enquanto ela está na tela. **d.** Léo encantado desde a manchete.
+- **e.** O aplicativo sopra também o último pedaço (47,4 a 48,2) e só então some. **f.** Cartão a 34 px da régua. **g.** Cabeça fechada, com testa e sobrancelhas, até 98,35. **h.** “com respeito” e “ouvindo os argumentos” lado a lado.
+- **i.** Braços em V na festa. **j.** Três vagas desde o começo da 14, título palavra por palavra com a voz. **k.** Jornais recusados mais altos. **l.** Bolhinhas saem da boca. **m.** Legendas de 32 px (“pequeno” no lugar de “é pequeno”, para caber com folga).
+- **n.** Voos: 119,85 a 122,15 (era 2,0 s, ficou 2,3) e 125,45 a 127,95 (era 2,0 s, ficou 2,5).
+- **Também mudou por causa disso:** nuvem que passa perto da câmera some sem mostrar o traço dos círculos; a câmera da 10 só se aproxima depois de os pensamentos saírem.
