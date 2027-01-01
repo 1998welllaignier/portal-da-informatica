@@ -62,3 +62,38 @@ Conferido: 30 + 10 + 20 + 60 = **120**; o maior é o Vento.
 1. O número e o ano da LAI (Lei nº 12.527/2011) estão na apostila, mas não na voz (o vídeo não leva ano). Se quiser, dá para pôr só “Lei nº 12.527” pequeno na placa da cena 9.
 2. A cidade de vidro, as praças e os números são inventados, e a tela diz isso na cena 10.
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo, Y = altura; medidas em centímetros; gente = 169 de altura)
+```
+Z 5700–6300  O PRÉDIO MAIOR: Portal Brasileiro de Dados Abertos (X −560 a 560, altura 2600; fecha a avenida) · porta X −350 · montanha de tabelas (160, 6150)
+Z 5698       A TABELA, no vidro da frente dele (X −190 a 230) · degrau de madeira (250, 5664)
+Z 5350       BALCÃO do pedido (X 760 a 1110), na pracinha do prédio maior
+Z 4150–4800  PORTAL DA TRANSPARÊNCIA (X −1230 a −470)   |avenida|   IBGE CIDADES (470 a 1230), com o contador do Censo (965, 4600)
+Z 3800–4030  rua que cruza, com faixas de pedestres
+Z 2950–3650  PRAÇA DA CHUVA (−1170 a −470)              |avenida|   PRAÇA DO VENTO (470 a 1170) · o bicicletário fica em (820, 2880)
+Z 1950–2650  PRAÇA DO SOL                               |avenida|   PRAÇA DA LUA (as quatro têm 700 × 700)
+Z 1700–1890  rua que cruza        Z 1600  ARCO da avenida, onde desce a placa “SEM CHUTE!”
+Z 900–1500   BIBLIOTECA (−1230 a −470)                  |avenida|   ÔNIBUS (470 a 1230)
+Z 720–1200   A PRIMEIRA CASA, de tijolo (−2020 a −1480), ao lado da biblioteca; mais nove casas de tijolo nas bordas, todas de cortina fechada
+Z 500–560    largo de entrada, só para pedestres: mapa da cidade (30 a 330) · bicicleta do Rafa (−122) · bicicletário com laço (690)
+Avenida X −170 a 170; calçadas de cada lado até 440.
+```
+- **Um lugar só, sem corte, da 1 à 13.** Transição só em 0→1, 13→14 e 14→15. **Voo assinatura (32,3 a 36,7 s):** da parede da biblioteca para trás e para cima; cada prédio público vira vidro na vez dele (33,1 · 34,0 · 34,8 · 35,6 a 36,7 s). O segundo recuo é o da 12.
+- **Cena 2:** o rodo limpa a biblioteca em três faixas, e a parede vira vidro só onde ele já passou. Entrou um prédio público a mais, o dos ÔNIBUS, para os três números terem dono. No DINHEIRO, o contador gira borrado, sem número que se leia.
+- **Cena 4:** a placa diz DADO PESSOAL, “informação que identifica uma pessoa” (a voz diz no plural).
+- **Cenas 6, 7 e 8:** o robozinho limpa o letreiro no tempo da voz, e a câmera entra pela porta. O contador do Censo soma 1 a cada bonequinho que passa; não é número de cidade real.
+- **Cena 11:** o Rafa sobe num degrau de 30 cm para alcançar o 30 e desce junto com a mão até o 60.
+- **Cena 12:** em vez do canudo de luz, o vidro embaçado com um furo redondo: só a Praça do Sol aparece (o Rafa está lá, com a bicicleta). O rodo limpa a tela toda. Parado para ler de 219,4 a 221,2 s. Saiu o painel do mapa: quem aparece é a cidade de verdade.
+- **Cena 13:** os donos das outras quatro bicicletas são vizinhos inventados; a primeira vaga fica fora do quadro até “adivinhe”.
+- **Final (5,4 s):** um vidro embaça ao lado da dupla, e o robozinho escreve TCHAU! com o rodo.
+- **Saiu do plano:** match cut, peça 3D e falha digital. Letra-janela 1 · holofote 1 (no 60).
+- **Etiquetas neutras:** EM QUAL PRAÇA?, O ROBOZINHO, NA BIBLIOTECA, A PRIMEIRA CASA, A REGRA, PRIMEIRO/SEGUNDO/TERCEIRO PRÉDIO, NO BALCÃO, A TABELA, E AGORA?, VISTA DO ALTO, A DECISÃO, NO DIA A DIA.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta, nos dois arquivos (palavras.js e palavras.json), em quase todas as cenas. Os que mais mudaram: 10, “Sol” 187,00, “trinta” 187,53, “Lua” 188,24, “dez” 188,85, “Chuva” 189,40, “vinte” 190,05, “Vento” 190,60, “sessenta” 191,02 · 11, “Sessenta!” 206,23 · 4, “não!” 69,82 · 5, “decidir” 96,12. O texto não mudou.
+
+### Peças reutilizáveis
+- **Cidade:** `predioFundo` / `predioFrente` (prédio que passa de parede a vidro; `VIDRO[id]` = começo e fim), `casa` (tijolo e cortina), `pracaChao` / `pracaCoisas` / `placaPraca`, `arvore`, `poste`, `arco`, `balcao`, `placaPredio` (letreiro limpo no tempo da voz), `rolo` (contador que gira), `onibus`.
+- **Câmera:** `cA(x, y, z, lente, Z, pe)` põe os pés de quem está em Z na altura `pe` da tela. `gente(cfg, X, Z, …)` põe um `ator` no mundo. `COSTAS` = Júlia e Rafa de costas.
+- **Texto pintado em objeto do mundo:** use `tm(...)` no lugar de `txt(...)`; ele some quando o objeto passa por trás da legenda, do selo ou da etiqueta.
+- **Robozinho:** `limpinho(x, y, s, t, o)`, `rodo`, `rodoVidro`. **Bicicleta:** `bici` (`dele: 1` = a do Rafa, com cestinha e bandeirinha), `bicicletario`. **Informação:** `conceito`, `ficha3` / `fichas`, `tabelaVidro`, `placaAlto`, `folhinha`, `barbaPapel`, `dado`.
+- **Cuidado:** objeto da calçada com Z dentro da faixa de um prédio pode sair coberto por ele; deixe árvore e poste nos vãos entre os prédios, e longe do caminho da câmera.
