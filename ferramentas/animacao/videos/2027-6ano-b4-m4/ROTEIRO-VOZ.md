@@ -22,10 +22,10 @@ TEXTO
 Metadados e organização: o mistério da limonada salgada!
 
 [contando uma história, divertido; nojo engraçado; devagar no fim]
-Que calor! O bicho-preguiça abriu uma barraca de limonada. A Lara e o Bruno deram um golão e… eca! Salgada! O Bruno fez uma careta que virou o rosto do avesso. O bicho-preguiça provou também. Mas ele é tão lento que a careta dele ainda vinha vindo.
+Que calor! O jabuti abriu uma barraca de limonada. A Lara e o Bruno deram um golão e… eca! Salgada! O Bruno fez uma careta que virou o rosto do avesso. O jabuti provou também. Mas ele é tão lento que a careta dele ainda vinha vindo.
 
 [em tom de mistério]
-Alguém trocou o açúcar pelo sal! E a despensa dele fica dentro do computador: um corredor de prateleiras sem fim. Lá, cada pote é um arquivo: uma foto, um texto, uma música, tudo o que fica guardado. Todos brancos, todos fechados, todos iguais!
+Alguém trocou o açúcar pelo sal! E a despensa do jabuti fica dentro do computador: um corredor de prateleiras sem fim. Lá, cada pote é um arquivo: uma foto, um texto, uma música, tudo o que fica guardado. Todos brancos, todos fechados, todos iguais!
 
 [irônico; firme no "nem pensar"]
 Na bancada, dois suspeitos: documento um e documento dois. Que nomes, hein? Nome assim não diz nada e se perde. O Bruno já ia lamber um por um. Nem pensar! Pó desconhecido não vai à boca. A Lara tinha uma ideia melhor.
@@ -43,10 +43,10 @@ Primeira pista: o nome, com a extensão, as letras depois do ponto, que mostram 
 Só restava uma pista: a data de modificação. É o dia em que o arquivo foi mudado pela última vez. E aí… achou! O documento um foi mexido ontem. O documento dois, hoje.
 
 [pensando junto com a turma, com pausas; vitorioso no fim]
-Pensem com a Lara. Ontem, a limonada estava doce: ele mexeu no açúcar. Hoje, saiu salgada: ele mexeu no sal. Então, qual pote é o sal? O que foi mexido hoje! O documento dois. Mistério resolvido, sem lamber nada!
+Pensem com a Lara. Ontem, a limonada estava doce: o jabuti mexeu no açúcar. Hoje, saiu salgada: ele mexeu no sal. Então, qual pote é o sal? O que foi mexido hoje! O documento dois. Mistério resolvido, sem lamber nada!
 
-[animado; lento e engraçado; surpresa no fim]
-Bora fazer outra! Mas acabou o limão. Onde fica o limoeiro? O bicho-preguiça mostrou uma foto… bem… devagar. Foto pode guardar mais metadados: o aparelho que tirou e o local, se a localização estava ligada. Estava! O limoeiro ficava… atrás da barraca!
+[animado; lento e engraçado; surpresa em "atrás da barraca"; cuidado simpático no fim]
+Bora fazer outra! Mas acabou o limão. Onde fica o limoeiro? O jabuti trouxe uma foto… um passinho por vez. Foto pode guardar mais metadados: o aparelho que tirou e o local, se a localização estava ligada. Estava! O limoeiro ficava… atrás da barraca! Por isso, cuidado ao mandar foto com localização!
 
 [alerta simpático, olhando a bagunça]
 Para não trocar tudo de novo, faltava arrumar. Aquela bancada, cheia de potes soltos, é a Área de Trabalho: a tela inicial do computador, com os ícones. Tudo solto ali vira confusão.
@@ -58,7 +58,7 @@ Para isso existe a pasta: o lugar que guarda arquivos, como uma gaveta. E uma pa
 Nos potes, nomes bons, que dizem o que é. O documento um virou: açúcar da limonada. O documento dois virou: sal, fique longe da limonada! E um truque: começar o nome com o ano. Assim, os arquivos ficam em ordem sozinhos.
 
 [alegre; suspense; gargalhada no fim]
-Limão, água, gelo e, agora sim, açúcar! Todo mundo bebeu. Hum, docinha! Só um fez careta: o bicho-preguiça. Era a careta do primeiro gole, que finalmente chegou! Missão cumprida!
+Limão, água, gelo e, agora sim, açúcar! Todo mundo bebeu. Hum, docinha! Só um fez careta: o jabuti. Era a careta do primeiro gole, que finalmente chegou! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Para descobrir quando uma foto foi tirada. Para guardar os trabalhos da escola sem perder nenhum. E na galeria do celular, que organiza as fotos por data.

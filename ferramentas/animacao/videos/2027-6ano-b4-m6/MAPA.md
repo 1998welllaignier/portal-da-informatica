@@ -34,7 +34,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-4bim.md`, Missão 6 i
 | 14 | Onde eu uso isso?… escola | T15 Onde eu uso | Adesivos do dia a dia | Controle sem pilha; fone e carregador estragados; caixa da campanha no pátio | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 6”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** a bicicleta encostada toca sozinha, bip, e a campainha pisca um olho | — |
 
-**Contagem:** 16 cenas · 518 palavras. **Efeitos:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 0/2. **Câmera:** aproximar na mão (1), correr rente ao cabo (3, assinatura), ir ao chão (5), voltar pelo corredor (10), afastar (13).
+**Contagem:** 16 cenas · 519 palavras. **Efeitos:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 0/2. **Câmera:** aproximar na mão (1), correr rente ao cabo (3, assinatura), ir ao chão (5), voltar pelo corredor (10), afastar (13).
 **Personagem em cena:** 1, 2, 3 (no fim do voo), 5, 6, 7, 8, 9, 10, 11, 12, 13, 15 (13 de 16).
 **Termos e onde são explicados:** lixo eletrônico (4) · contaminar (5) · tóxico (6) · repensar, recusar (8) · reduzir (9) · reutilizar (10) · reciclar, ponto de coleta (12) · reciclagem, matéria-prima (13).
 **Perguntas rápidas:** 1 → cena 4 · 2 → cena 5 · 3 → cenas 12 e 13 · 4 → cena 10 · 5 → cena 6.

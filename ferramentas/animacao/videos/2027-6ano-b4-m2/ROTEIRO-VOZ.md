@@ -19,6 +19,7 @@ REGRAS
 
 PRONÚNCIA
 - IP: sigla; leia letra por letra
+- hic: som curto de soluço, como "ic"; nunca letra por letra
 - Internet Protocol: em inglês
 - EllaLink: nome de um cabo; leia "Ela Link"
 

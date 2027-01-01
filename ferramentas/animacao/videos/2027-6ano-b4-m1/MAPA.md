@@ -35,7 +35,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-4bim.md`, Missão 1 i
 | 14 | Onde eu uso isso?… enviada | T15 Onde eu uso | Adesivos do dia a dia | Foto e áudio saindo de um celular; vídeo com a barrinha enchendo; mensagem com reloginho que vira ✓ | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 1”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** o jacaré dança montado, a barriga-travesseiro pula atrás dele e faz um último ronc | — |
 
-**Contagem:** 16 cenas · 555 palavras. **Efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** correr ao longo do jacaré (1), seguir a esteira (7, assinatura), aproximar no rosto (8), parar no vão (9), afastar (13).
+**Contagem:** 16 cenas · 556 palavras. **Efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** correr ao longo do jacaré (1), seguir a esteira (7, assinatura), aproximar no rosto (8), parar no vão (9), afastar (13).
 **Personagem em cena:** 1, 2, 3, 5, 6 (Lara carimbando), 8, 9, 10, 11, 12, 13, 15 (12 de 16).
 **Termos e onde são explicados:** arquivo, pacote (4) · destino, origem (5) · número de ordem, dados (6) · dividir a estrada (7) · remontar (9) · reenviar (11).
 **Perguntas rápidas:** 1 → cena 4 · 2 → cena 5 · 3 → cena 8 · 4 → cenas 10 e 11 · 5 → cena 9.

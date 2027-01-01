@@ -64,4 +64,4 @@ Bip! E lá foi ele! Ploc! De lá, tudo segue para a reciclagem: transformar o ma
 Onde eu uso isso? Quando as pilhas do controle acabam. Quando o fone ou o carregador estraga. E numa campanha de coleta da escola.
 
 [animado, chamando a turma]
-Agora é com vocês: abram a Missão 6 no portal e deem um destino certo ao Novelo!
+Agora é com vocês: abram a Missão 6 no portal e deem um destino certo a cada aparelho!

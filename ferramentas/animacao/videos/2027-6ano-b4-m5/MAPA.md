@@ -42,7 +42,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-4bim.md`, Missão 5 i
 | 14 | Onde eu uso isso?… propaganda | T15 Onde eu uso | Adesivos do dia a dia | Um celular novo, com uma roda de gente; um celular com a tela quebrada na mesa da família; um cartaz de propaganda com um “hum…” na cabeça de quem olha | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 5”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** o radinho passa cantando com a flor amarela, e uma vitrine bem pequena, atrasada, cochicha “toca?” | — |
 
-**Contagem:** 16 cenas · 559 palavras. **Efeitos:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 0/2. **Câmera:** aproximar no furinho (1), andar pela rua (2 a 5), fechar no rosto (6), voar pela portinha (7 e 8, assinatura), afastar (9).
+**Contagem:** 16 cenas · 560 palavras. **Efeitos:** pullback 2/2 · match cut 2/2 · track matte 1/1 · glitch 0/2. **Câmera:** aproximar no furinho (1), andar pela rua (2 a 5), fechar no rosto (6), voar pela portinha (7 e 8, assinatura), afastar (9).
 **Personagem em cena:** 1, 2, 3, 4, 5, 6, 7 (na portinha), 9 (os dois voltam, suando), 10, 11, 12, 13, 15 (13 de 16).
 **Termos e onde são explicados:** obsolescência (3) · aplicativo, atualização (4) · caminho da produção, extração (7) · cobalto (8) · sustentabilidade (9) · necessidade, desejo (10) · consumo consciente (11) · película (12).
 **Perguntas rápidas:** 1 → cena 3 · 2 → cena 3 · 3 → cena 12 · 4 → cena 10 · 5 → cena 11.

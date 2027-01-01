@@ -33,7 +33,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-4bim.md`, Missão 3 i
 | 14 | Onde eu uso isso?… tempo | T15 Onde eu uso | Adesivos do dia a dia | Celular com o aviso ARMAZENAMENTO CHEIO; várias fotos entrando num .zip; uma lupa sobre um trabalho da escola | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 3”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** a centopeia passa com as cem meias, entra na gaveta, e as oito lâmpadas se apagam uma a uma, menos a última, que pisca | — |
 
-**Contagem:** 16 cenas · 556 palavras. **Efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** deslizar pelos pés (1), entrar na gaveta (2), recuar até o país (4 e 5, assinatura), aproximar na lista (12), afastar (13).
+**Contagem:** 16 cenas · 557 palavras. **Efeitos:** pullback 2/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** deslizar pelos pés (1), entrar na gaveta (2), recuar até o país (4 e 5, assinatura), aproximar na lista (12), afastar (13).
 **Personagem em cena:** 1, 2, 3, 7, 8, 9, 10, 11 (Lara ao lado da janela), 12, 13, 15 (11 de 16).
 **Termos e onde são explicados:** arquivo (1) · bit (2) · binário, byte (3) · KB, MB (4) · GB, TB (5) · armazenamento, HD, SSD (6) · nuvem, pen drive (7) · compactar, .zip (8) · descompactar, extrair, pasta (9) · buscar (10) · extensão (11) · ordenar, nome bom (12).
 **Perguntas rápidas:** 1 → cena 2 · 2 → cena 3 · 3 → cena 5 · 4 → cena 8 · 5 → cena 11.

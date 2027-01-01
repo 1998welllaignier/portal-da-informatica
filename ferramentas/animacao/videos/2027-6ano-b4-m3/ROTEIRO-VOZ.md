@@ -29,7 +29,7 @@ Bits e bytes: a mala da centopeia!
 No computador da Lara mora uma centopeia dançarina, com noventa e nove meias e um pé gelado. Hoje ela vai dançar no computador do Bruno! Na mala, só arquivos, as coisas guardadas no computador: uma foto, uma música e cem diários de texto, um de cada pé. A mala não fecha!
 
 [curioso, descobrindo; destaque em bit]
-Do que é feito um arquivo? O Bruno abriu o guarda-roupa dela. Cada gaveta tinha oito lâmpadas. Apagada vale zero. Acesa vale um. Cada lâmpada é um bit, a menor informação do computador. Vem de binary digit, dígito binário.
+Do que é feito um arquivo? O Bruno abriu o guarda-roupa da centopeia. Cada gaveta tinha oito lâmpadas. Apagada vale zero. Acesa vale um. Cada lâmpada é um bit, a menor informação do computador. Vem de binary digit, dígito binário.
 
 [explicando com calma; pausa antes de byte]
 Texto, foto, música e vídeo: lá dentro, tudo vira zero e um. Esse jeito de escrever é o binário. E a gaveta inteira, com oito bits, é um byte. Cabe mais ou menos uma letra.

@@ -47,7 +47,7 @@ Texto conferido com a fonte (`fontes/informatica-7ano-2027-4bim.md`, Missão 6 i
 | 14 | Onde eu uso isso?… opiniões | T15 Onde eu uso | Adesivos do dia a dia | Estande de uma feira da escola; colega apresentando um cartaz; duas pessoas trocando bilhetes de opinião | wipe na entrada |
 | 15 | Agora é com vocês… | T16 Chamada final | Cartão final animado | Botão “▶ Missão 6”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** uma cadeira vazia com a plaquinha RESERVADO; o pinguim do Caio tira o pó dela com a asa, aponta para quem está assistindo e espirra; “Prof. Welington Laignier” | — |
 
-**Contagem:** 16 cenas · 539 palavras. **Efeitos:** pullback 2/2 · match cut 0/2 · track matte 1/1 · glitch 0/2. **Câmera:** fechar no casaco (1), voo por cima da plateia (3, plano assinatura), fechar nos olhos (5), andar pelos holofotes (10), voo de volta (13).
+**Contagem:** 16 cenas · 541 palavras. **Efeitos:** pullback 2/2 · match cut 0/2 · track matte 1/1 · glitch 0/2. **Câmera:** fechar no casaco (1), voo por cima da plateia (3, plano assinatura), fechar nos olhos (5), andar pelos holofotes (10), voo de volta (13).
 **Personagem em cena:** 1, 2, 4, 5, 6, 7 (de costas, no palco), 8, 9, 11, 12, 13, 15 (12 de 16).
 **Termos e onde são explicados:** mostra (1) · plateia (3) · podcast (4) · rubrica e critério (9) · ficha técnica e autorização (11) · feedback (12).
 **Perguntas rápidas:** 1 → cenas 1 e 4 · 2 → cena 7 · 3 → cena 12 · 4 → cena 10 · 5 → cena 6.
