@@ -81,7 +81,7 @@ const BONECO = window.PORTAL.boneco = (() => {
     const calca = fut ? "bermuda" : a.calca, mangaDe = l => RP && RP[1] ? cR : uni ? AZ : fut && (ES === "gola" || ES === "metade" && l > 0) ? c2 : c1, semManga = a.blusa === "regata" && !(RP && RP[1]), comprida = RP && RP[1] === 2;
     /* o que está na cabeça: chapéu, boné ou o enfeite da data (quem escolheu chapéu ou boné fica com ele) */
     const TM = a.semEnfeite ? "" : o.tema || "", K = a.chapeu !== "nenhum" ? a.chapeu : a.bone === "frente" ? "bone" : a.bone === "tras" ? "tras" : TM && TM !== "mascara" ? TM : "nenhum", carnaval = TM === "mascara" && a.oculos === "nenhum";
-    const pose = (POSES[o.pose] || POSES.parado)(t), feliz = o.feliz || 0, DT = !!o.det;   // det: boneco grande, com mais detalhes
+    const pose = o.bracos || (POSES[o.pose] || POSES.parado)(t), feliz = o.feliz || 0, DT = !!o.det;   // det: boneco grande, com mais detalhes
     const DOB = "rgba(11,22,54,.34)";
 
     const partes = [];                                                                       // [profundidade, desenha]
