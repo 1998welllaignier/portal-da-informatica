@@ -114,7 +114,7 @@ window.JK_PLANTA = { placaVerde: 1,
     { t: "coberta", x0: -20, x1: -.1, z0: 1, z1: 32.6, zf: 36.9, tesouras: [1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4] }, { t: "muroVizinho", x: -22, z0: -3, z1: 42 }, ...[1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4].flatMap(z => [-19.8, -.4].map(x => ({ t: "poste2", x, z }))),
     { t: "trave", x: -10, z: 3.3, olha: "s" }, { t: "trave", x: -10, z: 30.5, olha: "n" }, { t: "arquibancada", x0: -19.6, x1: -4.4, z0: 33.85, z1: 36.25 }, { t: "folha", x: -.1, z: 8.2 }, { t: "folha", x: -.1, z: 10.4 }, { t: "mural", x0: -19.7, x1: -2, z: 36.5 },
     /* Pátio da entrada */
-    { t: "portico", x: 17.9, z: 25, larg: 5.2, texto: ["Escola Municipal", "de Ensino Fundamental", "Juscelino Kubitschek"] }, { t: "mastros", x: 14.1, z: 19.6 }, { t: "banco", x: 28, z: 20 }, { t: "banco", x: 33, z: 20 },
+    { t: "portico", x: 17.9, z: 25, larg: 5.2, texto: ["Escola Municipal", "de Ensino Fundamental", "Juscelino Kubitschek"] }, { t: "grelha", x: 24.8, z: 18.24, olha: "s", larg: 28.5 }, { t: "placaInaug", x: 12.6, z: 18.75, olha: "s" }, { t: "mastros", x: 14.1, z: 19.6 }, { t: "banco", x: 28, z: 20 }, { t: "banco", x: 33, z: 20 },
     { t: "suporte", x: 39.3, z: 20, texto: "Patinete" }, { t: "suporte", x: 39.3, z: 22.4, texto: "Bicicleta" },
     /* do lado de fora da grade */
     { t: "degraus", x: 17.7, z: 25.3, larg: 3.5 }, { t: "rampa", x0: 3.3, x1: -1.7, z: 34.1, larg: 1.36 }, /* rampa em L: desce junto da grade até o canto, vira e segue para a pracinha */

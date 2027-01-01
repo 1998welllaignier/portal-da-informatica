@@ -58,3 +58,7 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Escada da frente: vidro só na frente; do lado é só parede, nos dois andares.
 - Biblioteca: prateleiras de aço baixas (3 tábuas) e altas (6), em azul, vermelho ou cinza, de largura variada (`prateleiraAco`).
 - Sala AEE: amarelinha de tapete colorida (`amarelinha`) e mesa com cadeira azul de pés brancos (`conjuntoAzul`).
+
+## Entrada (foto do professor)
+- Placa de inauguração: inclinada, em dois pés verdes, perto da janela da Sala de Informática. No jogo, sem texto legível, nomes nem brasão.
+- Grade verde no chão, de fora a fora, rente à parede da frente: por ela escorre a água da chuva.
