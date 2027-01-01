@@ -49,9 +49,9 @@ JK_PLANTA.andar = {
     { t: "muralCorredor", x: 13, z: 10.4, olha: "n", larg: 2.4, texto: "FIQUE POR DENTRO" }, { t: "hidrante", x: 18.3, z: 10.4, olha: "n" }, { t: "extintor", x: 27.4, z: 10.4, olha: "n" },
     /* Sala 10: cadeiras azuis de braço e quadro branco do lado da porta de entrada */
     { t: "quadroBranco", x: 24.67, z: 13.6, olha: "o", larg: 3, texto: "Bom estudo!" }, { t: "mesaProf", x: 23.7, z: 16.6, olha: "o" }, ...[12, 13.15, 14.3, 15.45, 16.6].flatMap(z => [18.6, 19.8, 21, 22.2].map(x => ({ t: "carteira", x, z, olha: "l" }))),
-    ...[19.5, 22.9].map(x => ({ t: "cortina", x, z: 17.69, olha: "n", larg: 2, aberta: 1 })), { t: "ar", x: 21.2, z: 17.68, olha: "n" },
+    ...[19.5, 22.9].map(x => ({ t: "cortina", x, z: 17.69, olha: "n", larg: 2, aberta: 1 })), { t: "ar", x: 21.87, z: 17.68, olha: "n" }, { t: "ar", x: 19.17, z: 17.68, olha: "n" },
     /* Sala dos professores, com o cantinho */
-    { t: "mesaReuniao", x: 7.45, z: 19.76, larg: 2.7 }, { t: "armario", x: 9.2, z: 21.1, olha: "n" }, { t: "armario", x: 8.1, z: 21.1, olha: "n" }, { t: "quadroAvisos", x: 7, z: 17.76, olha: "s" }, { t: "ar", x: 3.47, z: 20.2, olha: "l" }, { t: "cortina", x: 10.28, z: 19.5, olha: "o", larg: 2, aberta: 1 },
+    { t: "mesaReuniao", x: 7.45, z: 19.76, larg: 2.7 }, { t: "armario", x: 9.2, z: 21.1, olha: "n" }, { t: "armario", x: 8.1, z: 21.1, olha: "n" }, { t: "quadroAvisos", x: 7, z: 17.76, olha: "s" }, { t: "ar", x: 10.27, z: 19.5, olha: "o" }, { t: "cortina", x: 10.28, z: 19.5, olha: "o", larg: 2, aberta: 1 },
     /* Secretaria, conforme as fotos */
     { t: "placaPorta", x: 9.79, z: 24.43, olha: "s", nome: "Diretoria" }, { t: "armario", x: 4.85, z: 24.66, olha: "s", cor: "#7f8a92" }, { t: "armario", x: 5.82, z: 24.66, olha: "s", cor: "#7f8a92" }, { t: "trofeus", x: 5.33, z: 24.66, olha: "s", larg: 1.9 },
     { t: "mesaEsc", x: 6.7, z: 25.35, olha: "s", larg: 1.1 }, { t: "cadeira", x: 6.75, z: 24.78, olha: "s" }, { t: "mesaEsc", x: 7.9, z: 25.35, olha: "s", larg: 1.1, com: "papeis" }, { t: "cadeira", x: 7.85, z: 24.78, olha: "s" },

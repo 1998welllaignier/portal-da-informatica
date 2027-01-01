@@ -29,3 +29,10 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 **Pórtico:** verde, com o nome da escola. Árvore com bancos de madeira em volta.
 
 **Para o professor ler depois:** as falas da Diretora Geane e da Secretária Railena (em `missoes.js`) foram inventadas para a amostra.
+
+## Ar-condicionado (o professor contou)
+- Sempre na parede que tem janela, virado para fora; nunca na parede do corredor.
+- Salas de aula: 2 aparelhos de 24.000 BTUs na mesma parede, distribuídos como na Sala de Informática.
+- Secretaria (parte principal) e Sala dos professores: 1 de 24.000 BTUs.
+- Diretoria e Coordenação: 1 de 12.000 BTUs (desenhar menor).
+- Laboratório de ciências: 1 aparelho, 2 janelas na parede, bancadas de mármore com torneiras. Foto só no começo das aulas.
