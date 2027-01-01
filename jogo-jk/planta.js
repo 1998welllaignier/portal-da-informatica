@@ -80,10 +80,10 @@ window.JK_PLANTA = { placaVerde: 1,
     /* muro do fundo da quadra, atrás da grade, com as cores das paredes */
     { de: [-21.9, -3.2], ate: [.07, -3.2], alt: 3.1 },
     /* quadra: mureta baixa com tela; na ponta da frente, a arquibancada, com o portão da rampa */
-    { de: [-20, 1], ate: [-20, 36.4], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" }, { de: [-21.9, 1], ate: [-2, 1], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" }, /* corredor entre a cozinha e a quadra, do pátio para a parte de trás */ { de: [-2, 1], ate: [-2, 32.6], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9", vaos: [{ em: 10, larg: 2.2, tipo: "aberta" }] },
+    { de: [-20, 1], ate: [-20, 36.4], alt: 3.3, grade: .45, arame: 1, pe: -.6, corPe: "#f0e5c9" }, { de: [-21.9, 1], ate: [-2, 1], alt: 3.3, grade: .45, arame: 1, pe: -.6, corPe: "#f0e5c9" }, /* corredor entre a cozinha e a quadra, do pátio para a parte de trás */ { de: [-2, 1], ate: [-2, 32.6], alt: 3.3, grade: .45, arame: 1, pe: -.6, corPe: "#f0e5c9", vaos: [{ em: 10, larg: 2.2, tipo: "aberta" }] },
     { de: [-21.9, 36.4], ate: [-1.7, 36.4], alt: 2.9, liso: [[-20, -1.7, -1]], semListra: true }, { de: [-1.7, 32.6], ate: [-1.7, 36.4], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 34.1, larg: 1.3, tipo: "telaDupla", aberto: -1, uma: 1 }] },
     /* grade que separa a arquibancada da quadra, com o portãozinho da quadra ao lado do da arquibancada */
-    { de: [-20, 32.6], ate: [-1.7, 32.6], alt: 2.7, grade: .12, vaos: [{ em: -2.85, larg: 1.2, tipo: "telaDupla", aberto: -1, uma: 1 }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
+    { de: [-20, 32.6], ate: [-1.7, 32.6], alt: 2.7, grade: .12, arame: 1, vaos: [{ em: -2.85, larg: 1.2, tipo: "telaDupla", aberto: -1, uma: 1 }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
     { de: [-.6, 32], ate: [-.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 32], ate: [.07, 32], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 33.3], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [11.6, 25.2], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 },
     { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 17.7, larg: 3.5, tipo: "portaoArco", aberto: -1 }] }, { de: [40.2, -5], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6 }, { de: [39.07, 17.78], ate: [40.2, 17.78], alt: 2.7, grade: .12, pe: -.6 },
     /* estacionamento: muro da rua com o portão sempre fechado */
