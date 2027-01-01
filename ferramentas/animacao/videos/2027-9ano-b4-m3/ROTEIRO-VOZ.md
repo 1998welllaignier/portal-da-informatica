@@ -37,31 +37,31 @@ Pesquisar como? De lado, ué! É o meu jeito de andar! A Júlia entendeu: é a l
 Cada casinha da vila era uma aba. Na primeira, o texto da notícia. Autor? Ninguém. Data? Nenhuma. De onde veio a informação? Não dizia. Foram para o lado, e as casas vizinhas não confirmavam nada. Verdade ou fake? Fake é falso, em inglês. Ainda não dava para saber.
 
 [triunfante na primeira frase; detetive; divertido no dentista]
-Mas tem foto! O Peixe-boi, de boca escancarada. O caranguejo fez a busca reversa de imagem: pesquisar a própria foto, para ver onde e quando ela já apareceu. Apareceu no ano passado, no dentista! Foto verdadeira, mas fora de contexto: de outro tempo ou de outro lugar.
+Mas tem foto! O Peixe-boi, de boca aberta. O caranguejo fez a busca reversa de imagem: pesquisar a própria foto, para ver onde e quando ela já apareceu. Apareceu no ano passado, no dentista! Foto verdadeira, mas fora de contexto: de outro tempo ou de outro lugar.
 
 [dramático no vídeo cortado; cômico no inteiro]
 E tem vídeo! Nele, o Peixe-boi avisa: eu não canto mais! Cadê o vídeo inteiro? A Júlia achou: eu não canto mais… de barriga vazia! Cortaram a fala para mudar o sentido. Isso é conteúdo editado.
 
 [cochichando no áudio; desconfiado no fim]
-Chegou um áudio, bem baixinho: eu ouvi o violão tocando lá dentro. Quem está falando? O áudio não diz. E a fonte? Também não. Áudio sem nome e sem fonte? Desconfie!
+Chegou um áudio, bem baixinho: eu ouvi o violão tocando na barriga dele. Quem está falando? O áudio não diz. E a fonte? Também não. Áudio sem nome e sem fonte? Desconfie!
 
 [achando graça; sério em desinformação]
-O jornalzinho de humor da vila entrou na onda: violão elogia a barriga, quentinha e espaçosa! É sátira: texto de humor que imita notícia. Só que teve gente repassando como verdade. Aí, vira desinformação: informação falsa ou enganosa que se espalha.
+O jornalzinho de humor da vila entrou na onda: violão elogia a barriga: som de primeira! É sátira: texto de humor que imita notícia. Só que teve gente repassando como verdade. Aí, vira desinformação: informação falsa ou enganosa que se espalha.
 
 [suspense; descobrindo; firme no fim]
-Faltava a fonte original: quem deu a informação primeiro. De casa em casa, sempre de lado, eles chegaram à entrevista completa do Peixe-boi. A frase era: comi uma melancia do tamanho de um violão! O violão na barriga foi inventado. Isso é conteúdo falso.
+Faltava a fonte original: quem deu a informação primeiro. De casa em casa, sempre de lado, eles chegaram à entrevista completa do Peixe-boi. A frase era: almocei uma abóbora do tamanho de um violão! O violão na barriga foi inventado. Isso é conteúdo falso.
 
 [perguntando de verdade; cada exemplo com um tom]
 E para que inventar? Toda informação tem um propósito, um objetivo. Há quem queira informar, com fonte e data, ou fazer rir. Há quem queira convencer: mostra um lado só e mexe com raiva ou medo. E há quem queira aplicar um golpe: pede dados, senha ou dinheiro.
 
 [exagerado no título; claro na explicação]
-E aquele primeiro site? O título gritava: chocante, o som que vem de dentro! É um caça-cliques: título chocante feito para ganhar cliques. Cada visita rende dinheiro com propaganda. Estava aí o propósito!
+E aquele primeiro site? O título gritava: chocante, o violão que sumiu! É um caça-cliques: título chocante feito para ganhar cliques. Cada visita rende dinheiro com propaganda. Estava aí o propósito!
 
 [organizando as ideias, com calma; piscadela no fim]
 O caranguejo guardou os óculos e deixou três perguntas. É verdade? Isso é veracidade. Dá para confiar em quem publicou? Isso é credibilidade. Importa para o que eu preciso? Isso é relevância.
 
 [decidido; grandioso no show; comemorando]
-Hora de decidir! O Rafa não compartilhou. Escreveu no grupo: gente, conferi. O violão está inteiro, e o show é hoje! O Peixe-boi tocou a noite toda, cheio de melancia. E a vila inteira dançou… de lado! Missão cumprida!
+Hora de decidir! O Rafa não compartilhou. Escreveu no grupo: gente, conferi. O violão está inteiro, e o show é hoje! O Peixe-boi tocou a noite toda, cheio de abóbora. E a vila inteira dançou… de lado! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Num trabalho de pesquisa da escola. Ao receber uma notícia chocante no grupo. E ao ver um vídeo cortado de alguém famoso.

@@ -22,10 +22,10 @@ TEXTO
 Guia de privacidade: planejar!
 
 [contando uma história, com encanto; divertido no nhac]
-No alto da montanha, uma turma de cabras ganhou o primeiro celular. Agora, elas postam foto de tudo. Uma cabrita desceu com um bilhete: socorro, ensinem privacidade para a gente! E, mal a Bia acabou de ler… nhac! A cabrita comeu o bilhete.
+No alto da montanha, uma turma de cabras ganhou o primeiro celular. Agora, elas postam foto de tudo. Uma cabrinha desceu com um bilhete: socorro, ensinem privacidade para a gente! E, mal a Bia acabou de ler… nhac! O bilhete virou lanche.
 
 [claro na definição; depois empolgado demais; comédia no fim]
-O Léo e a Bia resolveram levar um guia. Guia é um material com dicas para ajudar alguém. O Léo encheu a mochila: uma bola de boliche, três panelas e… um piano. Vai que precisa! A mochila gemeu, inchou e cuspiu tudo.
+O Léo e a Bia resolveram levar um guia. Guia é um material com dicas para ajudar alguém. O Léo encheu a mochila: uma bola de boliche, três panelas e… um piano. Vai que precisa! A mochila roncou, estufou e cuspiu tudo.
 
 [sorrindo, com voz de quem conhece o caminho]
 Quem conhece o caminho é a guia da montanha, de botas vermelhas. Ela riu: essa mochila só fecha com um plano! São cinco bolsos, e cada um faz uma pergunta.
@@ -49,13 +49,13 @@ Quinto, as fontes: de onde vem cada informação? O Léo guardou uma frase que o
 Cinco cliques, e a mochila fechou. Levinha! Uma resposta puxa a outra: sem saber para quem é, ninguém escolhe o formato. E o piano? Não estava no plano. Ficou na sala. O Léo acenou até a curva.
 
 [admirado na subida; susto; firme na regra]
-A trilha subiu até passar das nuvens. Na primeira placa, o Léo ia pintar o endereço verdadeiro da cabrita. Ela ficou branca. Quer dizer, mais branca! Dado pessoal é o que identifica alguém. No guia, não entra nenhum de verdade, nem o telefone de um colega.
+A trilha subiu até passar das nuvens. Na primeira placa, o Léo ia pintar o endereço verdadeiro da cabrinha. Ela ficou branca. Quer dizer, mais branca! Dado pessoal é o que identifica alguém. No guia, não entra nenhum de verdade, nem o telefone de um colega.
 
 [claro e sem pressa; divertido no exemplo]
 Entra um exemplo inventado: um dado de mentira, criado só para explicar. O Léo pintou: Dona Nuvem mora na Rua do Queijo Voador, número zero. Agora, sim!
 
 [explicando; rindo com carinho da batata]
-E as imagens? Ou são suas, ou levam crédito. Crédito é dizer quem fez. A Bia achou na internet uma cabra perfeita, mas sem o nome do autor. Ficou de fora. O Léo desenhou a dele. Parecia uma batata de chifres. A cabrita adorou!
+E as imagens? Ou são suas, ou levam crédito. Crédito é dizer quem fez. A Bia achou na internet uma cabra perfeita, mas sem o nome do autor. Ficou de fora. O Léo desenhou a dele. Parecia uma batata de perninhas. A cabrinha adorou!
 
 [feliz; suspense antes do piano; comemorando]
 Lá no alto, as cabras leram tudo: antes de postar, olhe em volta, como quem procura capim. Na foto seguinte, nada de mapa do queijo! Isso merece música, disse a guia. Ela abriu a cabana, e lá dentro havia… um piano! Missão cumprida!

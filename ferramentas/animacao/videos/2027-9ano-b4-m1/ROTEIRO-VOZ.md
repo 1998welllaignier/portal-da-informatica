@@ -44,25 +44,25 @@ Quem cria decide como a obra é usada. Esse é o direito autoral, e está na lei
 No ensaio, sucesso! Canta mais uma, Rafa! Ele abriu a boca, e saiu um som de porta velha. Trocar a medalha é plágio: apresentar o trabalho de outra pessoa como se fosse seu. Na escola, é como colar.
 
 [suspense; envergonhado; calmo e firme no fim]
-O passarinho bateu asas e pousou no ombro da verdadeira autora: uma compositora de batuta. O Rafa quis sumir dentro do boné. Pediu desculpa, devolveu a medalha e, agora sim, pediu a música. E ela: hoje, não. Quem decide é a autora!
+O passarinho bateu asas e pousou no ombro da verdadeira autora: uma compositora. O Rafa quis sumir dentro do boné. Pediu desculpa, devolveu a medalha e, agora sim, pediu a música. E ela: hoje, não. Quem decide é a autora!
 
 [esperançoso; explicando com clareza]
 E há obra que já vem com a resposta! Licença é a autorização que o autor dá para usar a obra. A Creative Commons é uma organização que criou licenças gratuitas para isso.
 
-[divertido com o cachorro; claro na regra]
-Olha quem vem lá: um cachorro-salsicha desenhado a lápis de cor, tão comprido que demorou para passar! Na medalha: CC BY. CC vem de Creative Commons. BY, em inglês, é por. Feito por quem? Pode usar, dando o crédito.
+[divertido com a lagarta; claro na regra]
+Olha quem vem lá: uma lagarta desenhada a lápis de cor, tão comprida que demorou para passar! Na medalha: CC BY. CC vem de Creative Commons. BY, em inglês, é por. Feito por quem? Pode usar, dando o crédito.
 
 [claro e caprichoso; pausa antes da piada do fim]
-Crédito é escrever quem é o autor da obra que você usou. A Júlia caprichou na plaquinha: o nome do autor, o site onde estava e a licença. O cachorro abanou o rabo. Lá longe, mas abanou.
+Crédito é escrever quem é o autor da obra que você usou. A Júlia caprichou na plaquinha: o nome do autor, o site onde estava e a licença. A lagarta acenou com a última patinha. Lá longe, mas acenou.
 
 [carinhoso; claro no domínio público; a voz do gato é sonolenta]
 E o poema? Um gato de letras, cochilando num banco. Na medalha: domínio público. No Brasil, setenta anos depois da morte do autor, todos podem usar a obra livremente, como as de Machado de Assis. O gato abriu um olho: enfim, um convite!
 
 [com calma, crescendo até a alegria]
-Só faltava a música. O Rafa batucou no boné e assobiou três notas. Errou, riu, tentou de novo. E, na mão dele, nasceu um passarinho amarelo, meio desafinado. Agora, o autor é ele, e quem escolhe a licença também!
+Só faltava a música. O Rafa batucou no boné e assobiou três notas. Errou, riu, tentou de novo. E, em cima do boné, nasceu um passarinho amarelo, meio desafinado. Agora, o autor é ele, e quem escolhe a licença também!
 
 [grandioso; surpreso com a compositora; orgulhoso no fim]
-Noite de show! O gato recitou, o cachorro virou cenário, e o passarinho novo cantou. No fim, o nome de cada autor. Aí a compositora levantou a mão: Rafa, posso usar a sua música? Ele mostrou a medalha, CC BY. Pode, com o meu nome! Missão cumprida!
+Noite de show! O gato recitou, a lagarta virou cenário, e o passarinho novo cantou. No fim, o nome de cada autor. Aí a compositora levantou a mão: Rafa, posso usar a sua música? Ele mostrou a medalha, CC BY. Pode, com o meu nome! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Num trabalho da escola com imagens da internet. Num vídeo com música de outra pessoa, que pode ser bloqueado. E ao publicar os seus próprios desenhos e escolher a licença.

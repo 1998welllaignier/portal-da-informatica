@@ -25,7 +25,7 @@ TEXTO
 Dados pessoais!
 
 [contando uma história, com encanto]
-A tia da Bia tem uma loja de tecidos que não acaba mais. É lá que o Léo e a Bia brincam de esconde-esconde com um camaleão. Ele encosta nas listras e some. Encosta nas bolinhas e some. Nunca perdeu uma partida!
+A tia da Bia tem uma loja de tecidos que não acaba mais. É lá que o Léo e a Bia brincam de esconde-esconde com um camaleão. Ele encosta nas listras e some. Encosta nas flores e some. Nunca perdeu uma partida!
 
 [suspense; espantado no achei; curioso no fim]
 Até hoje. O Léo contou até dez, virou e… achei! Em três segundos! O camaleão continuava invisível. Só que, em volta dele, flutuavam sete etiquetas. De onde elas saíram?
@@ -40,13 +40,13 @@ Cada etiqueta é um dado pessoal: uma informação que identifica uma pessoa ou 
 Vamos ler? Primeira: nome completo. Segunda: endereço. Terceira: telefone. Quarta: data de nascimento. A quinta é a foto do rosto. Ele tentou quarenta vezes: em todas, saiu da cor da parede!
 
 [explicando com calma; rindo no fim]
-A sexta: documentos, como o CPF e o RG. CPF é o Cadastro de Pessoas Físicas, o número de identificação de cada pessoa no Brasil. RG é o Registro Geral, a carteira de identidade. E a sétima é a localização: onde você está agora. Atrás das bolinhas! Assim, até o Léo achava.
+A sexta: documentos, como o CPF e o RG. CPF é o Cadastro de Pessoas Físicas, o número de identificação de cada pessoa no Brasil. RG é o Registro Geral, a carteira de identidade. E a sétima é a localização: onde você está agora. Atrás das listras! Assim, até o Léo achava.
 
 [investigando; em tom de descoberta no fim]
-Ele também soltava umas pistas por aí. Gosta de melancia. Sozinha, essa pista não diz quem é. Só que a Bia juntou outras: toca cavaquinho, ensaia às quintas, mora perto do veludo. Pronto: só podia ser ele! Juntas, informações soltas podem identificar.
+Ele também soltava umas pistas por aí. Gosta de abacaxi. Sozinha, essa pista não diz quem é. Só que a Bia juntou outras: toca cavaquinho, ensaia às quintas, mora perto do veludo. Pronto: só podia ser ele! Juntas, informações soltas podem identificar.
 
 [em voz baixa, revelando o segredo]
-E quem inventou aquele cadastro? Um ganso de bigode postiço. Era um golpista: quem engana para tirar vantagem. O chapéu nunca existiu. Mas o ganso ficou com uma cópia de cada etiqueta. E começou a costurar.
+E quem inventou aquele cadastro? Um marreco de bigode postiço. Era um golpista: quem engana para tirar vantagem. O chapéu nunca existiu. Mas o marreco ficou com uma cópia de cada etiqueta. E começou a costurar.
 
 [sério, um perigo de cada vez]
 Costurou uma fantasia de camaleão! Com os seus dados, um golpista pode fingir ser você. Pode descobrir onde você mora. E pode criar golpes mais convincentes: a mensagem falsa que sabe o seu nome até parece verdadeira.
@@ -55,7 +55,7 @@ Costurou uma fantasia de camaleão! Com os seus dados, um golpista pode fingir s
 No corredor, agora, havia dois camaleões. Qual é o verdadeiro? A Bia pediu: mudem de cor! Um virou flor, virou xadrez, virou onda do mar. O outro só suou. E o bigode caiu! A Bia chamou a tia, que arrancou da parede o cadastro falso.
 
 [gentil; depois firme, com pausa entre as perguntas]
-O camaleão murchou: a culpa foi minha? Não! A culpa é de quem engana. E dá para se proteger. Antes de informar um dado, faça três perguntas. Quem está pedindo? Para quê? Precisa mesmo?
+O camaleão baixou os olhos: a culpa foi minha? Não! A culpa é de quem engana. E dá para se proteger. Antes de informar um dado, faça três perguntas. Quem está pedindo? Para quê? Precisa mesmo?
 
 [testando, em ritmo de brincadeira; firme na senha]
 Chegou outro cadastro. Quem está pedindo? A loja da tia. Para quê? Para avisar quando chegar tecido novo. O telefone? Faz sentido. A data de nascimento? Para isso, não precisa! E a senha? Senha não se informa a ninguém. Informe só o necessário.

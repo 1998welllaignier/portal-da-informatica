@@ -26,19 +26,19 @@ TEXTO
 Localização e rastreamento!
 
 [contando uma história, com encanto; em segredo no fim]
-Imagine se cada celular tivesse uma estrela. A do Léo flutua em cima dele e sabe sempre onde ele está. Ele se perdeu? Ela mostra o caminho! Que amiga! Hoje é aniversário da Bia, e o Léo foi com o avô preparar uma surpresa. E estrela não sabe guardar segredo.
+Imagine se cada celular tivesse uma estrela. A do Léo flutua em cima dele e sabe sempre onde ele está. Ele se perdeu? Ela mostra o caminho! Hoje é aniversário da Bia, e o Léo foi com o avô preparar uma surpresa. Mas estrela não sabe guardar segredo.
 
 [curioso; claro na sigla]
-Como ela sabe o lugar? Ela pergunta a três ajudantes. O primeiro é o GPS, Global Positioning System: Sistema de Posicionamento Global. São satélites que mostram a posição de um aparelho.
+E a estrela descobre o lugar como? Ela pergunta a três ajudantes. O primeiro é o GPS, Global Positioning System: Sistema de Posicionamento Global. São satélites que mostram a posição de um aparelho.
 
 [explicando com calma]
 O segundo é o Wi-Fi, a rede sem fio, que liga o celular ao roteador pelo ar. Roteador é o aparelho que dá acesso à internet. O terceiro são as antenas da operadora, a empresa do celular. Assim funciona o aplicativo de mapa, o programa que mostra o caminho.
 
 [contente; espantado na resposta da Bia; em tom de descoberta]
-Primeira parada: a loja de balões. Lá dormia um gato. O Léo mandou uma foto para a Bia, sem contar onde estava. Ela respondeu: lindo! Tem gato na loja de balões? Como ela sabe?!
+Primeira parada: a loja de balões. Lá dormia um gato. O Léo mandou uma foto para a Bia, sem contar onde estava. Ela respondeu: que soneca! Tem gato na loja de balões? Quem contou para ela?!
 
 [claro na definição; aliviado no clique]
-Dentro da foto, ia escondido um pozinho da estrela. São os metadados: informações escondidas dentro de um arquivo, como a data, o aparelho e o local. Solução: desligar a localização da câmera. Clique!
+Dentro da foto, ia escondido um brilhinho da estrela. São os metadados: informações escondidas dentro de um arquivo, como a data, o aparelho e o local. Solução: desligar a localização da câmera. Clique!
 
 [animado; surpresa nos fogos]
 Segunda parada: o ensaio da banda. O Léo se empolgou e marcou o lugar num post. Pá! Fogos no céu: o Léo está com a banda! Isso é check-in: marcar num post o lugar onde você está.
@@ -59,10 +59,10 @@ Surpresa salva? Ainda não. O Léo tinha pesquisado um chapéu de gato num compu
 Isso é rastreamento: registrar o que alguém faz ou por onde anda. No navegador, o programa que abre as páginas, os sites guardam cookies: pequenos arquivos para lembrar de você. Daí, tanta propaganda de chapéu! Cookie, em inglês, é biscoito. Mas esse, o computador não come!
 
 [carinhoso com a estrela; firme na ideia principal]
-A estrela foi ficando apagadinha: eu só atrapalho? Claro que não! Ela ajuda a achar o caminho, e a família fica tranquila. Só que é você quem decide quem pode ver.
+A estrela foi ficando apagadinha: eu só atrapalho? Claro que não! Ela ajuda a achar o caminho, e a família fica tranquila. Mas você decide quem pode ver.
 
-[divertido nos fingimentos; encantado no gato; comemorando]
-À noite, a Bia fingiu surpresa com os balões. Fingiu surpresa com a banda. O Léo apontou para cima. De propósito, ele tinha ligado o histórico e andado pelo campinho. O caminho virou um gato gigante de luz, com chapéu de festa! Dessa vez, ela não fingiu. Missão cumprida!
+[divertido nas caras de surpresa; encantado no gato; comemorando]
+À noite, a Bia fez cara de surpresa com os balões. E com a banda. O Léo apontou para cima. De propósito, ele tinha ligado o histórico e andado pelo campinho. O caminho virou um gato gigante de luz, com chapéu de festa! Dessa vez, foi surpresa de verdade! Missão cumprida!
 
 [animado, mostrando exemplos do dia a dia]
 Onde eu uso isso? Ao tirar e mandar fotos pelo celular. No aplicativo de mapa. E ao postar um passeio.
