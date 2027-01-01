@@ -8,9 +8,9 @@
 (function () {
   "use strict";
   const LETRAS = { 1: "asdfghjklç", 2: "asdfghjklçqwertyuiop", 3: "asdfghjklçqwertyuiopzxcvbnm" };
-  const PAL = ("sala fada fala gala alga asas saga falha salsa salada alça laça faça haja alfa falas fadas salas algas alças galhada " +
-    "tela rede porta tigre papel letra regra praia ilha gato rato pato lápis prato trigo igreja leque quadro tijolo pipa flor grilo seta terra ferro jogo praça folha escola data dado arte peixe olho galo água rio ".replace(/[^ ]*[áéíóúâêôãõ][^ ]* /g, "") +
-    "mouse teclado monitor nuvem byte caixa banana zebra capim janela menino bola bombom tecla cabo senha arquivo rede pasta imagem vizinho peteca dragão mapa livro caderno mesa cadeira computador programa código mochila amigo campo").split(" ").filter((w, i, L) => /^[a-zç]+$/.test(w) && L.indexOf(w) === i);
+  const PAL = ("sala fada fala alga asas saga falha salsa salada alça laça faça haja alfa falas fadas salas algas alças " +
+    "tela rede porta tigre papel letra regra praia ilha gato rato pato lápis prato trigo igreja leque quadro tijolo flor grilo seta terra jogo praça folha escola data dado arte peixe olho galo água rio ".replace(/[^ ]*[áéíóúâêôãõ][^ ]* /g, "") +
+    "mouse teclado monitor nuvem byte caixa zebra capim janela menino bola bombom tecla cabo senha arquivo rede pasta imagem vizinho peteca dragão mapa livro caderno mesa cadeira computador programa código mochila amigo campo").split(" ").filter((w, i, L) => /^[a-zç]+$/.test(w) && L.indexOf(w) === i);
   const para = n => PAL.filter(w => [...w].every(c => LETRAS[n].includes(c)) && (n === 1 || [...w].some(c => !LETRAS[n - 1].includes(c))));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), DURA = 40;
   window.DIGPAL = { para, PAL, LETRAS };
