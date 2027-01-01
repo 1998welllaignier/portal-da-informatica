@@ -50,3 +50,42 @@ As três perguntas são faladas na ordem da apostila, mas **sem número e sem li
 4. No simulador da Mão na massa (`m4-sim-termos`, último passo) falta um verbo: “Os termos compartilhar suas fotos e localização com publicidade”. O certo seria “Os termos **permitem** compartilhar…”. Não mexi.
 5. A dentista, o carteiro, o pombo e a tuba são inventados.
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo; Léo e Bia têm 337 de altura, adulto 375, porta 390)
+```
+Z 2660  prédios altos do outro lado (16 variações, janelas que acendem ao anoitecer) · morros e sol no horizonte
+Z 1950–2440  RUA (só o ônibus passa; ninguém a pé) ........ ônibus para em X 5250 · ponto em X 4900
+Z 1900/1830                                            muro X 6100 · CARTAZ X 6780
+Z 1700  casas coladas: LÉO (-1010 a 420) · DENTISTA (420 a 1560) · CARTAS (1560 a 2440) · PADARIA (2440 a 3300) | praça aberta
+Z 1590  postes e varal de luzinhas, de ponta a ponta
+Z 1450  quem carimba: óculos 560 · dentista 1180 · chapéu 1500 · carteiro 2080 · vovô 2420 · pombo 2950
+Z 1300  ==== O PAPEL: de X 190 a X 8200, sempre da esquerda para a direita ==== · arco da SAÍDA X 8450
+Z 1130  onde a história conversa: casa (Léo -330, gênio 70) · Bia 5290–5530 · mesa do café 5660 · esquina 6330–7480 · fim do papel 7730–8030
+Z < 760 gramado com palmeiras
+```
+- **Ninguém pisa no papel nem anda na rua:** a turma fica na frente dele, e quem carimba, atrás, com **carimbo de cabo comprido** (assim ninguém se abaixa).
+- **Luz própria:** fim de tarde lilás e pêssego (1 a 5), anoitecer com luzinhas (6 a 12), noite e manhã durante o voo de volta (12 → 13), manhã clara (13 e 15). Casario de platibanda, portas e venezianas, palmeiras e lajotas: nada da praça do M1.
+- **Um lugar só, sem corte, da 1 à 10 e da 12 à 13.** Transições só em 0→1, 10→11, 11→12, 13→14 e 14→15.
+- **Voo assinatura (2):** a câmera vira e corre na calçada, junto do papel, com o rolo à frente, da porta do Léo até a Bia. **Na 12**, o rolo volta pelo mesmo caminho, passa pelas mesmas pessoas, anoitece e amanhece, e para na porta do Léo: por isso a 13 começa sem corte.
+- **Na 3**, o Léo e o gênio chegam andando pela calçada, seguindo o papel até a Bia.
+- **Na 5**, a ficha do Léo fica com o primeiro gênio (“a ficha continua aqui”) e cada parceiro ganha uma com a etiqueta **cópia**: três fichas. **Na 6**, os parceiros voam com as cópias e são eles que aparecem em cima do ônibus e do muro com a tuba. Nada mostra as cópias sumindo.
+- **Na 6**, câmera chicote: ônibus → muro → caixa de cereal, cada um na palavra. O Léo come de uma tigela, tira a foto e publica num celular no canto (93,9 a 98,0 s). O anúncio do pombo é MILHO!.
+- **Na 8**, o cartaz está em branco e a foto se desenrola em “a foto dele”.
+- **Na 9**, a Bia anda na frente da folha grande; a linha “1 desejo por dia” vira “1 desejo por mês” (letras trocam de lugar; uma falha digital de 0,25 s). O envelope de aviso chega depois.
+- **Na 10**, o gênio encolhe; na **11**, ele aparece em cima de uma xícara, do tamanho dela, e continua pequeno até voltar para a lâmpada na 12.
+- **Na 11**, cada cartão entra grande e depois vira miniatura à direita; no fim, os quatro ficam lado a lado. A pílula “consentimento = a sua autorização” explica a palavra (não o direito).
+- **Na 12**, o arco no fim do papel só mostra SAÍDA na palavra. “e os dados? os termos dizem” resume a frase, sem prometer que apaga. O anúncio da foto continua lá.
+- **Na 13**, as três perguntas saem do Léo, uma por vez; o dedo vai até o celular e recua; a escolha dele não aparece. Dentista, carteiro e pombo (de óculos) leem o contrato novo.
+- **Etiquetas neutras:** UM ACHADO, NA RUA, O QUE É AQUILO?, DE REPENTE…, COM QUEM?, UMA PESQUISA, UMA OFERTA, NA ESQUINA, LETRAS MIÚDAS, DÁ PARA VOLTAR?, OS SEUS DIREITOS, NO FIM DO PAPEL, NO OUTRO DIA, NO DIA A DIA.
+- **Legenda (trocas):** 2: “Li e aceito” entre aspas · 9: “13 anos” · 10: “12 anos”.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (palavras.js e palavras.json): 1, “saiu um gênio” 10,20 · 2, “Nem uma linha” 21,51 · 4, “onde” 56,56, “Como?!” 57,90, “O gênio sorriu” 58,81 · 5, “Do bule” 73,39, “Está no contrato” 84,61 · 8, “a foto” 124,05, “Está no contrato” 128,12 · 9, “Idade mínima” 140,33 · 10, “Dá!” 154,70, “A Bia chamou” 155,48, “LGPD” 156,69 · 12, “O Léo confirmou” 204,65 · 13, “começou a suar” 223,45, “Primeiro” 225,05. O texto não mudou.
+- **Efeitos:** pullback 1 (13; a 2 termina chegando perto da Bia) · match cut 1 (ícone → gênio) · letra-janela 1 · falha digital 1 (9) · holofote 1 (9). Nenhuma peça 3D nem emoji do sistema.
+- **Som:** só estalinhos em cima da voz; festa no “Missão cumprida” e depois da última fala.
+
+### Peças para outros vídeos
+- **Rua:** `cenario` (com `LUZ.h` anoitecer, `LUZ.n` noite, `LUZ.m` manhã e `tom()` para misturar as cores), `par(X, Y, Z)` (pincel em qualquer parede de frente, também com a câmera virada), `fachadas`/`CASAS`, `prediosLonge`, `ceu` e `noHz` (horizonte que gira com a câmera), `palma`, `posteD`, `varal`, `onibus`, `muro`, `cartazG`, `arcoS`, `mesaCafe`, `bule`, `garrafaT`, `caixaCereal`.
+- **Papel:** `papel` (faixa em perspectiva com letras miúdas e carimbos), `rolo`, `ponta(t)`, `folha`.
+- **Gente e bichos:** `genio` (quatro cores, pasta, crachá, suor, encolhe), `DENT`, `CART`, `MENOR`, `ADUL`, `pombo` (bico, óculos, asa), `carimboC`, `lupaP`.
+- **Outras:** `tira` e `seloC` (os sete carimbos), `fichaL`, `copiaF`, `tubaD`, `lampadaM`, `iconeApp`, `etiquetaP` (vira do avesso), `livro`, `envelope`, `biscoito`, `navegador`, `risc` (risco cinza que guarda o lugar do texto), `suave` (alisa um caminho).
+- **Cuidado:** chamar `armaCam(t, CAMERA(t))` antes de qualquer `PR()`, inclusive de quem calcula posição fora do desenho (`fundoRua` já faz isso); senão o quadro sozinho sai diferente do da sequência.

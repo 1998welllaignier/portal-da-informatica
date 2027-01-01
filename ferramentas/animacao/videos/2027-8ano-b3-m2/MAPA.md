@@ -51,3 +51,53 @@ As cinco perguntas são faladas na ordem da apostila, mas **sem número e sem a 
 2. “Precisa de cinco sim?” A apostila não diz quantos bastam, só que mais respostas deixam a fonte mais confiável. A voz fala assim: “quanto mais a jarra encher, mais confiável”.
 3. O site do governo que fala do polvo é um exemplo inventado; a tela mostra só o final .gov.br, sem nome de órgão.
 4. O viés aparece aqui (na fonte) e na Missão 3 (em nós). São os dois sentidos da apostila; cada vídeo explica o seu do zero.
+
+---
+
+## 🌍 O VALE DAS FONTES visto do alto (planta)
+Um lugar só, em perspectiva de verdade. X = direita, Z = fundo, e o chão tem **altura** (`altV(X, Z)`): fica plano até Z 1950, sobe até o terreiro da bica (420), sobe de novo até as fontes do alto (980) e termina nos morros. **Escala das pessoas:** criança 335. Bica da universidade 716, lojinha 470 (com a balança, 676), jornal 930, prédio do .gov.br 960 (com a bandeira, 1050).
+
+```
+ Z 9600  ~~~ crista dos morros ~~~
+ Z 6450                                                        .GOV.BR (2300)
+ Z 6200  JORNAL DA CIDADE (−2300)
+         caminho largo (560) faz a curva: X 300 → −700 (Z 6200) → 200 (Z 8800)
+ Z 3900                                        BICA DA UNIVERSIDADE (1000)
+ Z 3600  TERREIRO redondo de areia (X −660 a 1240) · PEDRA DA JARRA (130) · polvo (−360), Bia (400) e Léo (640) nas cenas 10 e 11
+ Z 2900          LOJINHA (−450), na beira do caminho
+ Z 1500  FONTE BRILHANTE (−700)        caminho (X 20 a 580)
+ Z 1290  Léo (0) e Bia (285) nas cenas 4 e 5
+ Z 420   entrada do vale: a dupla na cena 1
+ Z 300                                                         BICICLETA encostada na cerca (2100), cena 15
+```
+**Voo assinatura (8):** sobe da bica → para na frente do jornal → atravessa o vale pelo alto → para na frente do .gov.br → recua e sobe até ver as três fontes ao mesmo tempo, com os três jatos caindo na jarra (132,7 a 134,5 s).
+
+**A SALA DE AULA (fim da 1, 2, 3 e 13)**, também em perspectiva: lousa no fundo (X −360, Z 2600), mesa da jarra (−420, 1480), Léo à esquerda da mesa (−690), Bia à direita (−160; na 2, à esquerda do Léo), seis alunos sempre nos mesmos lugares (ruiva, cachos e faixa no degrau; boné, óculos e coques na frente).
+
+## O que mudou na montagem (01/01/2027)
+- **Sem corte:** da 4 à 12 é uma tomada só, com a câmera andando pelo vale. Transição só na troca de lugar: vale → sala (dentro da 1, na palavra “contar”), 3→4, 12→13, 13→14 e 14→15.
+- **Jarra de cinco marcas:** painel sempre no canto de cima à direita, logo abaixo do selo, da cena 3 (“para cada pergunta”) até o fim. Sobe em 99,28 (“tudo”), 102,31 (“universidade”), 108,21 (“recente”), 121,66 (“Quatro”) e 133,68 s (“Quinta”). A jarra da mão da Bia, da pedra e da mesa usa o mesmo estado (`nivel(t)`).
+- **Perguntas:** uma por vez, grande por cerca de 1 s; viram só o desenho, que voa até a marca. Nunca juntas, nunca com número.
+- **Ficha da fonte brilhante:** autor, data e link são linhas em branco na torre da própria fonte; na 5, esse painel gira e vira a placa COMPARTILHE ANTES QUE APAGUEM!.
+- **Frase da bicicleta:** fica presa no alto desde que o Léo a diz até o carimbo ERA BOATO (32,2 s). Depois, o letreiro da fonte aparece sempre carimbado.
+- **Cena 6:** a hera cobre o nome da bica até a voz dizer “universidade”. Página inventada (universidade.exemplo) e pesquisadora inventada (Marina Alves). O desenho dos três corações fica preso na parede da bica.
+- **Cena 7:** as provas são duas fotos e três contagens iguais (3, 3, 3).
+- **Cena 9:** no lugar do corte de forma, o polvo salta do cartaz do Léo para a jarra e sai dela vivo; no cartaz fica só a sombra do desenho, e o Léo o enrola.
+- **Plaquinhas:** o polvo levanta as cinco de costas e elas vão para uma pilha fixa à esquerda (10 a 12); cada uma vira na sua palavra.
+- **Cena 10:** o polvo conta de 164,4 a 166,46 s; o oitavo braço cai em “oito!”. Carimbo ERRADO: SÃO 8!.
+- **Cena 12:** balança torta no telhado da lojinha: o cartaz TODA CASA PRECISA DE UM! pesa de um lado; do outro, um pano cobre o que a loja não mostra.
+- **Cena 13:** lousa com o cartaz pronto (3 corações, 8 braços); a resposta são três etiquetas: universidade, jornal conhecido e .gov.br. Os quatro pares de braços batem em quatro lugares diferentes.
+- **Placas de longe:** quando o nome de uma fonte ficaria cortado ou tapado pelo painel, vira um risco (`legivel`): nunca meia palavra na tela.
+- **Etiquetas neutras:** O TRABALHO, NA SALA, A PERGUNTA, DE VOLTA, MAIS ACIMA, O VALE INTEIRO, E AGORA?, AS PLAQUINHAS, A LOJINHA, O DIA, NO DIA A DIA.
+- **Legenda (trocas):** 8: “ponto gov ponto bê érre” → “.gov.br”.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta: 4, “Nenhum autor”, “Nenhuma data”, “Quem contou?”; 5, “placa”; 6, “polvo”; 7, “Tinha data”; 9, “Calma!” 144,48; 10, “O polvo contou os dele, ofendido” 164,08 a 165,57, “oito!” 166,46 (estava em 167,06), “Relevância” 167,67, “fala” 168,79. O texto não mudou.
+- **Efeitos:** pullback 2 (8 e 13) · match cut 0 · letra-janela 1 · falha digital 1 (4) · holofote 4 e 5 (fraco) e 11 (ponto final). Nenhuma peça 3D nem emoji do sistema.
+- **Som:** efeitos fortes caem nas pausas; em cima da voz, só estalinhos.
+- **Final (5,8 s):** o polvo chega a pé, olha a bicicleta, balança a cabeça que não e segue acenando com quatro braços.
+
+### Peças para os próximos vídeos do 8º ano
+- **Personagem:** `polvo` (oito braços; `A` = para onde vai cada braço, `num` = contagem, `cor` = três corações, `frente` = braço na frente do rosto), `andaP` (andar), `pelucia`, `PESQ` (pesquisadora), `baleia`. Turma: `VZ` e `TUR`.
+- **Cenário:** terreno com altura (`altV`, `faixaT`, `XC`), `cenarioV`, `cenarioS` (sala de aula em perspectiva), `arvoreP`, `moita`.
+- **Informação:** `glifo` e `jorro` (letrinhas, números e desenhos carimbados: rápido, e não conta como texto da tela), `repuxo`, `bacia`, `fofa` (espuma).
+- **Objetos:** `jarra`, `painelJ`, `pergunta`, `plaq`, `folhaP`, `cartazMao`, `navegador`, `calendario`, `correnteD`, `app`, `loja`, `bici`, `cerca`, `quebra`.
+- **Cuidado técnico:** quem usa `PR()` antes de `cenarioV`/`cenarioS` precisa da câmera armada; `fundoVale` e `sala` já fazem isso na primeira linha.
