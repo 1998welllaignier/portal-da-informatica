@@ -81,3 +81,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - O portão do estacionamento fica **entreaberto** (só no desenho: o aluno não sai por ali).
 - **Fundo do estacionamento** (fotos e descrição do professor): casinha da bomba de incêndio com grade verde e telhadinho de chapa, quase encostada na despensa (mais perto dela do que da caixa d'água); no canto, junto do muro do vizinho, a despensa, com telha Brasilit e porta verde de ferro. O muro do fundo é liso, sem janela: do outro lado é o vizinho.
 - Entre o corredor de trás e o estacionamento há um **portãozinho verde de duas folhas**, no estilo do portão da garagem, ao lado da caixa d'água. No jogo fica aberto.
+- O corredor de trás segue por **trás da quadra** até o muro do outro lado (o professor está descrevendo essa parte; o resto ainda é provisório).
