@@ -5,7 +5,7 @@
    ⚠️ Nunca pôr aqui: câmeras, alarme, chaves, entrada dos fundos, quadro de energia, onde ficam roteadores/servidores,
    dinheiro ou documentos da escola de verdade. Para isso, desenhar algo genérico.
    ============================================================ */
-window.JK_PLANTA = {
+window.JK_PLANTA = { placaVerde: 1,
   nome: "Escola JK",
   limites: { x0: -21, z0: -1.5, x1: 42, z1: 50.5 },
   centro: [19, 16],
@@ -31,7 +31,7 @@ window.JK_PLANTA = {
   quadra: { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, linha: "#ffffff", area: "#b5e0d4" },
   /* lugares com nome. fechado = sala onde se entra; teto = altura do forro (só se vê de baixo) */
   lugares: [
-    { id: "lab", nome: "Sala de Informática", x0: 10.35, z0: 10.48, x1: 17.62, z1: 17.78, teto: 3, fechado: true, placa: { x: 15.1, z: 10.38, dir: "n" } },
+    { id: "lab", nome: "Sala de Informática", x0: 10.35, z0: 10.48, x1: 17.62, z1: 17.78, teto: 3, fechado: true, placa: { x: 16.9, z: 10.38, dir: "n" } },
     { id: "corredor", nome: "Corredor", x0: 10.35, z0: 7.3, x1: 39.07, z1: 10.48, teto: 3, furo: { x0: 35.35, z0: 7.3, x1: 39.07, z1: 10.48 }, aberto: true, semRodas: true },
     { id: "recreio", nome: "Recreio", x0: .07, z0: 7.3, x1: 10.35, z1: 32, teto: 3, furo: { x0: .07, z0: 28.33, x1: 3.34, z1: 32 }, aberto: true, semRodas: true },
     { id: "quadra", nome: "Quadra coberta", x0: -20, z0: 1, x1: .07, z1: 36.4, semRodas: true },
@@ -41,21 +41,21 @@ window.JK_PLANTA = {
   ],
   /* salas de porta fechada por enquanto: tampa e plaquinha */
   salas: [
-    { nome: "Cozinha", x0: .07, z0: 0, x1: 13.7, z1: 7.3, placa: { x: 6.6, z: 7.4, dir: "s" } },
-    { nome: "Banheiro feminino", x0: 13.7, z0: 0, x1: 16.55, z1: 7.3, placa: { x: 15.15, z: 7.4, dir: "s" } },
-    { nome: "Banheiro masculino", x0: 16.55, z0: 0, x1: 19.4, z1: 7.3, placa: { x: 17.97, z: 7.4, dir: "s" } },
-    { nome: "Laboratório", x0: 19.4, z0: 0, x1: 25.97, z1: 7.3, placa: { x: 23.4, z: 7.4, dir: "s" } },
-    { nome: "Sala 02", x0: 25.97, z0: 0, x1: 32.5, z1: 7.3, placa: { x: 30.2, z: 7.4, dir: "s" } },
-    { nome: "Sala 01", x0: 32.5, z0: 0, x1: 39.07, z1: 7.3, placa: { x: 34.8, z: 7.4, dir: "s" } },
-    { nome: "Auditório", x0: 17.62, z0: 10.48, x1: 28.37, z1: 17.78, placa: { x: 26, z: 10.38, dir: "n" } },
-    { nome: "Biblioteca", x0: 28.37, z0: 10.48, x1: 39.07, z1: 17.78, placa: { x: 30.8, z: 10.38, dir: "n" } }
+    { nome: "Cozinha", x0: .07, z0: 0, x1: 13.7, z1: 7.3, placa: { x: 10.4, z: 7.4, dir: "s" } },
+    { nome: "Banheiro fem.", x0: 13.7, z0: 0, x1: 16.55, z1: 7.3, placa: { x: 14.37, z: 7.4, dir: "s" } },
+    { nome: "Banheiro masc.", x0: 16.55, z0: 0, x1: 19.4, z1: 7.3, placa: { x: 17.18, z: 7.4, dir: "s" } },
+    { nome: "Laboratório", x0: 19.4, z0: 0, x1: 25.97, z1: 7.3, placa: { x: 25.3, z: 7.4, dir: "s" } },
+    { nome: "Sala 02", x0: 25.97, z0: 0, x1: 32.5, z1: 7.3, placa: { x: 26.65, z: 7.4, dir: "s" } },
+    { nome: "Sala 01", x0: 32.5, z0: 0, x1: 39.07, z1: 7.3, placa: { x: 33.16, z: 7.4, dir: "s" } },
+    { nome: "Auditório", x0: 17.62, z0: 10.48, x1: 28.37, z1: 17.78, placa: { x: 27.7, z: 10.38, dir: "n" } },
+    { nome: "Biblioteca", x0: 28.37, z0: 10.48, x1: 39.07, z1: 17.78, placa: { x: 29, z: 10.38, dir: "n" } }
   ],
   /* andar de cima, visto do lado de fora (some quando o aluno entra no prédio) */
   cima: { alt: 3.3, blocos: [{ x0: .07, z0: 0, x1: 39.07, z1: 17.78 }, { x0: .07, z0: 17.68, x1: 10.37, z1: 32 }],
     janelas: [...[12.2, 15.7, 19.5, 22.9, 26.6, 30, 33.8, 37.2].map(x => [x, 17.78, "s", 1.9]), ...[19.3, 22.9, 26.4].map(z => [10.37, z, "l", 1.9]), [39.07, 8.89, "l", 2.9, 1], [1.72, 32, "s", 2.9, 1], [5, 32, "s", 1.5], [7.59, 32, "s", 1.5], [9.79, 32, "s", .8]] },
   /* paredes retas; "vaos": x ou z do meio do vão. liso = trecho [de, até, lado] todo creme por dentro da sala. grade = mureta com tela */
   paredes: [
-    { de: [.07, 7.3], ate: [39.07, 7.3], alt: 3, vaos: [{ em: 6.6, larg: 2.8, tipo: "balcao" }, ...[14.37, 15.95, 17.18, 18.76, 25.3, 31.86, 33.16].map(em => ({ em, larg: .95, tipo: "fechada" }))] },
+    { de: [.07, 7.3], ate: [39.07, 7.3], alt: 3, vaos: [{ em: 6.6, larg: 2.8, tipo: "balcao" }, ...[10.4, 14.37, 15.95, 17.18, 18.76, 25.3, 26.65, 33.16].map(em => ({ em, larg: .95, tipo: "fechada" }))] },
     { de: [10.35, 10.48], ate: [39.07, 10.48], alt: 3, frente: -1, liso: [[10.43, 17.54, 1]], vaos: [{ em: 16.9, larg: 1.05, tipo: "porta" }, { em: 27.7, larg: .95, tipo: "fechada" }, { em: 29, larg: .95, tipo: "fechada" }] },
     { de: [10.35, 17.78], ate: [39.07, 17.78], alt: 3, liso: [[10.43, 17.54, -1]], vaos: [{ em: 12.4, larg: 2, tipo: "janela" }, ...[19.6, 23.1, 26.6, 30.4, 33.8, 37.3].map(em => ({ em, larg: 2, tipo: "cortinada" }))] },
     { de: [10.35, 10.48], ate: [10.35, 17.78], alt: 3, liso: [[10.56, 17.7, 1]] }, { de: [17.62, 10.48], ate: [17.62, 17.78], alt: 3, liso: [[10.56, 17.7, -1]] },
@@ -79,6 +79,10 @@ window.JK_PLANTA = {
     { t: "ilha", x: 11.98, z: 13.45, n: 3, id: 0 }, { t: "ilha", x: 15.4, z: 13.45, n: 2, id: 1 }, { t: "ilha", x: 11.98, z: 16.15, n: 3, id: 2 }, { t: "ilha", x: 15.4, z: 16.15, n: 2, id: 3 },
     { t: "quadroBranco", x: 17.52, z: 13.5, olha: "o", larg: 3, texto: "Hoje: redes" }, { t: "mesaProf", x: 17.05, z: 16.5, olha: "o" }, { t: "bancada", x: 10.86, z: 11.35, larg: 1.5 },
     { t: "cortina", x: 12.4, z: 17.69, olha: "n", larg: 2, aberta: 1 }, { t: "ar", x: 14.6, z: 17.68, olha: "n" }, { t: "ar", x: 11.9, z: 17.68, olha: "n" },
+    /* corredor de baixo, conforme as fotos */
+    { t: "aviso", x: 10.4, z: 7.36, olha: "s" }, { t: "saida", x: 12.3, z: 7.38, olha: "s" }, { t: "muralCorredor", x: 22.2, z: 7.38, olha: "s", larg: 3.2, texto: "MURAL DA NOSSA ESCOLA", cores: ["#dfe5ee", "#ffd54a", "#cfd8e3", "#f0604d", "#e8ecf2"] },
+    { t: "muralCorredor", x: 29.1, z: 7.38, olha: "s", larg: 1.7, texto: "AVISOS" }, { t: "muralCorredor", x: 31.7, z: 7.38, olha: "s", larg: 1.4, texto: "TRABALHOS" },
+    { t: "hidrante", x: 18.3, z: 10.4, olha: "n" }, { t: "tvRodas", x: 20.2, z: 10.05, olha: "n" },
     /* Recreio */
     { t: "quadroAvisos", x: 10.27, z: 14.2, olha: "o" },
     ...[12.2, 13.95, 15.7, 17.45].flatMap(z => [{ t: "mesaRecreio", x: 1.8, z, larg: 2.6 }, { t: "mesaRecreio", x: 5.6, z, larg: 3.5 }]), { t: "lixeiras", x: 1.4, z: 7.75 }, { t: "bebedouroAco", x: 3.3, z: 7.72 },
