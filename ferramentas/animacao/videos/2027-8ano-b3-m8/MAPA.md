@@ -49,3 +49,65 @@ Texto conferido com a fonte (`fontes/informatica-8ano-2027-3bim.md`, Missão 8 i
 2. A apostila diz que o objetivo “costuma ser” prender a pessoa; a voz mantém o “costuma”, para não generalizar.
 3. O restaurante, o garçom, a aranha e o ioiô são inventados.
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta do RESTAURANTE (vista do alto; X = direita, Z = fundo; Léo e Bia têm 337 de altura, garçom 375, porta 430)
+```
+Z 6900   fim da COZINHA (X 400 a 1260) ......... há 1 h (Z 5480) · O PRATO ESCOLHIDO: X 902, Z 5570 (o 21º da fila)
+         prateleira de potes (X 400)             há 5 min (Z 4230)
+Z 2010   ==== BALCÃO: X 820 a 1130, duas filas de 27 pratos ==== postado agora (Z 2980)
+Z 1700   parede: JANELA X -1210 a -540 · letreiro RODÍZIO QUE NUNCA ACABA X -50 · PORTA DE VAIVÉM X 560 a 880
+Z 1560   plantas X -60 e X 1120
+Z 1050   garçom atrás da mesa (X 20 a 70) · ioiô gigante para em X 420, Z 1235
+Z  950   Bia X -985 (da 10 em diante, X -648, na cadeira que ela puxa) · Léo X -400 · garçom X 235
+Z  880   MESA DA BIA X -1500 a -895 · MESA DO LÉO X -540 a 155 (porta-cardápio X -519, prato X -150, pratinho X 104) · carrinho X 412
+```
+A SALA da casa fica em outro endereço (X = 6000): sofá, janela e abajur; é a mesma na 1 e na 13.
+- **Um lugar só, sem corte:** do PUF da 1 (8,4 s) ao PUF da 13 (195,98 s). Transições só em 0→1, 13→14 e 14→15.
+- **Voo assinatura (2):** sai do plano geral, passa pela porta (28,2 s) e corre junto do balcão até 31,7 s, com as três etiquetas; recua, o garçom passa direto pelos primeiros pratos e pega o 21º em 36,6 s. A volta à mesa (38,6 a 39,8 s) é por dentro da mesma porta. A lente abre na cozinha (1000) e fecha no salão (1700), para ninguém deformar.
+- **Garçom:** azul-claro de tela, porque ele é um programa, e não gente; colete, avental, luvas e gravata.
+- **Fila:** as telinhas da cozinha têm doze assuntos neutros, nenhum da lista de "Não entregar respostas".
+- **Caderninho:** painel no canto direito, embaixo do selo, da 3 (41,3 s) ao PUF da 13. Um desenho grande por vez, com a setinha (+ para cima, − para baixo); os anteriores ficam pequenos embaixo, sem seta e sem frase (não vira a tabela). Na 7 ele sai de lado nos planos de perto; na 9 e na 10 cresce no mesmo lugar. Página nova em 164,5 s.
+- **"Tempo assistindo"** é uma barra de vídeo cheia, e não um relógio.
+- **Cena 1:** a Bia também está no sofá, com o celular dela. "Bem-vindo!" no balão; a frase do rodízio acende no letreiro.
+- **Cena 3:** ele sai da cozinha com o prato numa mão e o caderninho erguido na outra. Definições inteiras desde o começo: FEED 24,0 a 27,0 s · ALGORITMO DE RECOMENDAÇÃO 47,4 a 51 · RECOMENDAR 51,5 a 54,7 · ENGAJAMENTO (quatro cartões desde 88,4; nome de 91,8 a 95) · objetivo 119,3 a 123.
+- **Cena 5:** a cópia, com a etiqueta "cópia", voa para o celular da Bia; o prato do Léo não sai do lugar.
+- **Cena 9:** o balão sai da telinha; no caderninho entra só um balão com três pontinhos: ele conta que houve comentário, não lê as palavras.
+- **Cena 10:** a Bia puxa a cadeira até a mesa do Léo; os três vídeos dela acendem na palavra. O lápis fica com o Léo de 155,7 a 157,1 s.
+- **Cena 11:** em "menos disso", o prato de ioiô encolhe e vai para o cantinho; é ele que ainda está lá na 12. O ioiô gigante rola de volta, e o garçom vai atrás.
+- **Cena 12:** os três perfis são montanha, bicicleta e planeta, para não contar antes o vulcão e a baleia. As tampas vão da mesa para o carrinho.
+- **Cena 15:** a bandeja com o botão vem no carrinho (na mão, ela tapava o rosto dele). Depois ele se senta numa poltrona e a aranha faz o ioiô.
+- **Etiquetas neutras:** NO SOFÁ, À MESA, O RESTAURANTE, NA COZINHA, COMO ELE ESCOLHE?, TUDO ANOTADO, MAIS PRATOS, TUDO ISSO JUNTO, E DÁ-LHE IOIÔ!, POR QUÊ?, CHEGA!, OUTRA MESA, OUTRO JEITO, PRATOS NOVOS, O SEGREDO, EM CASA, NO DIA A DIA.
+- **Legenda (trocas):** 11: “Não tenho interesse” · 14: “você também pode gostar”.
+- **Tempo das palavras** acertado pela onda (o texto não mudou): 1, “Só unzinho” 5,14, “cada” 16,27, “e era um” 19,44 · 2, “Como ele escolhe” 37,80 · 7, “Lá fora” 103,42, “de lacinho” 107,44 · 8, “Mais tempo” 126,19 · 10, “vulcão” 146,35 a “sapos” 148,70 · 13, “desceu… subiu” 200,15 a 202,50, “nenhum algoritmo” 205,80 · 14, “uso isso? Nos vídeos” 211,82 a 212,95 · 15, “e” 228,56.
+- **Efeitos:** match cut 1 (1) · pullback 1 (13) · letra-janela 1 · falha digital 0 · holofote 1 (10). Nenhuma peça 3D nem emoji do sistema.
+- **Som:** em cima da voz, só estalinhos; os fortes caem nas pausas.
+
+### 🕷️ Onde está a aranha de lacinho (lugar na tela de 1920 × 1080)
+| Cena | Segundo | Lugar |
+|---|---|---|
+| 1 | 2,6 a 8,3 | na sala, entre o Léo e a Bia (x 905, y 160 a 338) |
+| 1 | 10 a 19,8 | desce do teto, à esquerda do Léo, com o primeiro fiozinho (x 175 a 315) |
+| 2 | 22 a 27,3 | no plano geral, entre a Bia e o Léo (x 775, y 610); na cozinha ela não entra |
+| 3 | 41,5 a 54,8 | à esquerda do Léo (x 130 a 315) |
+| 4 | 55,5 a 67 | à esquerda do Léo (x 120 a 280) |
+| 5 | 70 a 85 | à esquerda do Léo; no plano da Bia, entre os dois (x 949) |
+| 6 | 85,5 a 97 | embaixo da placa, à esquerda (x 300, y 560) |
+| 7 | 97 a 112,9 | à esquerda; na janela, à direita (x 1418); no cotovelo, a teia (108,6) e o vasinho (109,5) |
+| 8 | 113 a 129,4 | na teia, no cotovelo do Léo (x 210 a 360) |
+| 9 | 130 a 142,8 | na teia (x 200 a 400) |
+| 10 | 143 a 145,3 e 150 a 157,8 | na teia, entre a Bia e o Léo (x 735 e x 435) |
+| 11 | 158 a 172,7 | na teia (x 370 a 520) |
+| 12 | 173 a 188,8 | na teia (x 430 a 450) |
+| 13 | 189 a 195,9 | na teia, que se solta em 194,1 |
+| 13 | 196,2 a 210,4 | na sala: espera à direita do celular (x 1290) e faz o ioiô no meio (x 960) |
+
+### Peças para outros vídeos
+- **Lugares:** `salao`, `cozinha` (`pratosK`, `ETQ`), `salaCasa`, `janela` + `vista` (sol pela variável `SOL`: 0 manhã, 1 sol baixo, 2 fim de tarde), `luzChao`, `folhas` (porta de vaivém) e `portaA`, `mesa`, `cadeira` (comum ou fofa), `carrinho`, `luminaria`, `planta`, `abajur`, `sofaCasa`.
+- **Câmera:** `armaCam` agora aceita a lente (6º número); `FC3` põe um ponto do mundo num ponto da tela.
+- **Gente:** `GAR` (garçom; `ex.costas` mostra as costas), `luva`; `ator` com `parte: "corpo" | "bracos"` (a mesa fica entre os dois) e `cot()` (onde está o cotovelo).
+- **Objetos:** `prato` (molho, sopa, pudim), `telinha` e `VIDS` (24 vídeos desenhados), `tampa`, `ICO` (nove ações), `setinha`, `painel`, `ioio`, `gigante`, `teia`, `aranha`, `lapis`, `cadernoMao`, `nuvemPuf`.
+- **Cuidado:** quem está atrás da parede é recortado pelo vão da porta (em `restaurante`); `FD` é a distância em que um objeto some perto da câmera.
+
+### Conferência
+antes-de-gravar: regras ✅, palavras 0, texto encostando 0, nada parado. Quadro sozinho = quadro em sequência em 36 tempos.
