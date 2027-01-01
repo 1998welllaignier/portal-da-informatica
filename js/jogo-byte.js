@@ -98,7 +98,7 @@
     ["bateria", "BATERIA = ESCUDO!", "AGUENTA 1 BATIDA SEM PERDER VIDA"],
     ["mover", "PLATAFORMAS QUE ANDAM!", "SUBA NELAS PARA ATRAVESSAR"],
     ["bug", "BUGS MAIS RAPIDOS!", "OLHE BEM ANTES DE PULAR"],
-    ["ouro", "VÃOS MAIORES!", "ACHE OS 3 BYTES DOURADOS"],
+    ["ouro", "PULOS MAIORES!", "ACHE OS 3 BYTES DOURADOS"],
     ["rei", "CASTELO DO FIREWALL!", "PULE 3 VEZES NO REI VIRUS"]];
   // 🏫 a equipe da escola (eles toparam participar; 25/11/2026): cada um guia um mundo ou ajuda o Byte pelo caminho
   const GUIA = [["welington", "PROF. WELINGTON"], ["geane", "DIRETORA GEANE"], ["marcileia", "COORD. MARCILÉIA"], ["celia", "COORD. CÉLIA"]];
