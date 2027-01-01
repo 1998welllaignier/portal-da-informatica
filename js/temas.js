@@ -184,17 +184,9 @@
   // nome do enfeite do avatar no tema atual (para o aviso na tela do avatar)
   P.temaAcessorio = function () { const t = tema && DEF[tema] && DEF[tema].avatar;
     return ({ gorro: ["🎅", "gorro de Papai Noel", "boné ou chapéu"], palha: ["👒", "chapéu de palha", "boné ou chapéu"], festa: ["🥳", "chapéu de festa", "boné ou chapéu"], carapuca: ["🌪️", "gorro vermelho do Saci", "boné ou chapéu"], mascara: ["🎭", "máscara de Carnaval", "óculos"] })[t] || null; };
-  P.enfeiteAvatar = a => { const x = enfeite(a || {}); return x ? `<g class="av-enf">${x}</g>` : ""; };   // o <g> deixa tirar o enfeite de quem já está na tela quando o tema muda
-  const enfeite = function (a) {
-    const d = tema && DEF[tema], tipo = d && d.avatar; if (!tipo || (a && a.semEnfeite)) return "";   // 🎅 o aluno tirou o enfeite (02/12/2026)
-    const livre = !(a.chapeu && a.chapeu !== "nenhum") && !(a.bone && a.bone !== "nenhum");
-    if (tipo === "gorro" && livre) return `<path d="M36 25 Q44 4 66 6 Q86 8 92 20 L84 22 Q78 14 70 15 Q80 22 84 25 Z" fill="#dc2626"/><path d="M36 25 Q50 10 70 15 Q80 22 84 25 Z" fill="#b91c1c" opacity=".35"/><rect x="32" y="21" width="56" height="9" rx="4.5" fill="#fff" stroke="#e5e7eb"/><circle cx="92" cy="21" r="5" fill="#fff" stroke="#e5e7eb"/>`;
-    if (tipo === "palha" && livre) return `<ellipse cx="60" cy="24" rx="38" ry="7" fill="#eab308" stroke="#a16207" stroke-width="1.5"/><path d="M40 24 Q42 4 60 4 Q78 4 80 24 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><path d="M41 18 H79" stroke="#dc2626" stroke-width="4"/><path d="M48 10 L52 6 M66 8 L70 12 M30 26 L26 30 M90 26 L94 30" stroke="#a16207" stroke-width="1.5"/><rect x="62" y="10" width="7" height="6" fill="#3b82f6" transform="rotate(12 65 13)"/>`;
-    if (tipo === "carapuca" && livre) return `<path d="M38 26 Q40 6 60 4 Q82 2 96 -2 Q86 8 84 26 Z" fill="#dc2626"/><path d="M38 26 Q60 16 84 26" stroke="#991b1b" stroke-width="3" fill="none"/>`;
-    if (tipo === "festa" && livre) return `<path d="M50 22 L62 -6 L74 22 Z" fill="#a855f7"/><path d="M53 15 L71 15 M56 8 L68 8" stroke="#facc15" stroke-width="3"/><circle cx="62" cy="-6" r="4" fill="#f43f5e"/><ellipse cx="62" cy="22" rx="13" ry="3" fill="#7c3aed"/>`;
-    if (tipo === "mascara" && (!a.oculos || a.oculos === "nenhum")) return `<path d="M36 42 Q46 32 60 40 Q74 32 84 42 Q80 54 68 52 Q62 50 60 46 Q58 50 52 52 Q40 54 36 42 Z" fill="#7c3aed" stroke="#facc15" stroke-width="1.8"/><ellipse cx="51" cy="44" rx="4" ry="2.6" fill="#fff"/><ellipse cx="69" cy="44" rx="4" ry="2.6" fill="#fff"/><circle cx="51" cy="44" r="1.8" fill="#1f2937"/><circle cx="69" cy="44" r="1.8" fill="#1f2937"/><path d="M84 40 Q92 30 88 22" stroke="#ec4899" stroke-width="2.5" fill="none"/>`;
-    return "";
-  };
+  /* qual enfeite o tema de agora põe no avatar: "gorro", "palha", "festa", "carapuca", "mascara" ou "". O desenho está em js/boneco.js, numa parte
+     marcada com a classe av-enf, que sai de quem já está na tela quando o tema muda. Quem escolheu chapéu, boné ou óculos fica com o dele; semEnfeite = o aluno tirou */
+  P.temaEnfeite = () => (tema && DEF[tema] && DEF[tema].avatar) || "";
 
   /* ---------- aplicar ---------- */
   let local = null;

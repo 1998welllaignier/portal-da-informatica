@@ -48,3 +48,37 @@ A lanterna e o mapa são os exemplos centrais da apostila e caem nas Perguntas r
 1. O caminho do Android (Configurações → Aplicativos → o aplicativo → Permissões) está na apostila, mas é a resposta do Turbo. A voz para em Configurações e manda achar as permissões do aplicativo. Se quiser o caminho completo no vídeo, entra na cena 12.
 2. Karaokê, vaga-lume, abelha, grilo, meia e biscoito são inventados.
 3. A apostila não define “aplicativo” nesta missão; a voz explica em poucas palavras.
+
+## O que mudou na montagem (01/01/2027)
+**Planta da CASA (dentro do celular), vista do alto.** Corredor ao longo de Z (o fundo); X = largura (parede das portas em −600, janelas em 600); altura 880.
+```
+Z:  −2000        70–770       860–1720        3040   3680   4320   4960   5600   6240
+    entrada …  [QUADRO]   [TÁBUA DA BIA]  …   [CÂM]  [MIC]  [LOC]  [CONT] [FOTOS] janela do fundo
+               mala (200)   (da 7 em diante)
+```
+De frente para a parede, Z cresce para a direita da tela (`FR(uc, s)`). As pessoas pisam em X = −430. Porta: 380 × 500, dobradiça à direita, com um quartinho de 460 de fundo (`sala`).
+**Planta do QUARTO:** fundo em Z = 1300; bicicleta (X −850), samambaia (−480), janela (−210), cartaz (430), cama (200 a 1040, Z 1010 a 1290), tapete no meio, Léo deitado em X −90, Z 850. O mesmo na 1, 7, 13 e 15.
+- **Passagem:** `dentro(t)` (0 = quarto, 1 = casa); entre um e outro, a câmera atravessa a tela do celular da mão do Léo (`portal`): 23,3 s (entra), 104 s (sai), 108,4 s (entra), 202,2 s (sai).
+- **Voo assinatura (2):** entra na tela, desce o corredor atrás do vaga-lume, passa pelas cinco portas (cada cadeado estala) e volta de frente para o quadro.
+- **Um lugar só:** 2 a 12 são o mesmo corredor. As placas (3), “o tempo todo” e as três escolhas (10 e 11) entram por cima com uma cortina que varre. Transição comum só na 1, 14 e 15.
+- **Abertura:** o vaga-lume, de luz apagada, aperta um **interruptor** na parede, e as portas acendem uma por uma.
+- **Léo** também está dentro da casa, como dono dela, da 2 à 13. A Bia entra na casa na 7.
+- **Quadro:** sempre no mesmo lugar da parede, do mesmo tamanho. Nas cenas 5, 6, 10 (porta do microfone) e 11, a câmera está longe dele. Embaixo de cada gancho há uma bandejinha com dois lugares: o vaga-lume à esquerda, a abelha ou o grilo à direita.
+- **Argola:** as seis chaves têm lugar fixo (a da bicicleta é a de fora).
+- **Cena 4:** cinco toques em 58,2 · 58,7 · 59,3 · 60,5 · 61,0; a da bicicleta sai da mão do Léo em 64,6.
+- **Cena 7:** a agenda desce para mostrar a barriga apagada; depois ele sobe voando para ler a tábua. A pergunta aparece em 117,3 e 118,7 e fica até a 10.
+- **Cena 8:** em vez das portas 3 e 4 (longe da tábua), três plaquinhas penduradas ao lado dela: agenda, pino e a luz do celular.
+- **Cena 9:** depois do SIM, a abelha recebe a cópia e vai até a porta 3; o mapa abre ao lado. O caminho só começa depois do “você está aqui” (151,4).
+- **Cena 10:** a janela do karaokê se fecha, a tela inicial continua acesa, a porta fecha e o cadeado estala. A primeira escolha é mostrada sem bicho nenhum ao lado.
+- **Cena 11:** dia e noite: o aplicativo bate, ganha um “Hoje pode!”, volta e bate de novo. As três placas juntas, com o Léo no meio.
+- **Cena 12:** cinco toques em 197,7 · 198,3 · 198,9 · 199,3 · 199,5. No celular, só os desenhos das portas, sem o caminho do Android.
+- **Cena 13:** o pullback recua no quarto aceso, e um celular ao lado mostra a casa com as cinco portas trancadas (em vez de sair de novo pela tela).
+- **Cena 15, a meia (contradição do plano):** na 13 o vaga-lume dorme na meia amarela, e na 15 o Léo está com as duas calçadas. Por isso, na 15 ele ganhou **outra meia, azul de listras**; a amarela voltou para o pé do Léo.
+- **Etiquetas neutras:** CADÊ A MEIA?, IMAGINE, PALAVRA NOVA, CINCO PEDIDOS, DE PORTA EM PORTA, E A LUZ?, O TESTE, OUTRA VISITA, TRÊS ESCOLHAS, DÁ PARA MUDAR?, E AGORA?, NO DIA A DIA.
+- **Tempo das palavras** acertado pela onda da voz (palavras.js e .json): “Ah, me dá logo todas” 39,71 a 40,73 · “até a do cadeado” 63,62 · “Nem tinha acendido” 111,17 · “Não!” 123,69 · “Também não” 126,48 · “Chegou” 137,82 · “Faz sentido? Faz!” 147,07 e 147,90 · “aberto na tela” 165,85 · “Fechou” 167,03 · “Dá!” 186,65 · “luz!” 207,95 · “comeu… dormiu” 215,81 a 217,82 · “Quando aparece” 225,57. O texto não mudou.
+- **Efeitos:** pullback, match cut e falha digital: nenhum pelas funções da casa (o recuo da 13 é da câmera do quarto) · letra-janela 1 · holofote 1 (7). Nenhuma peça 3D nem emoji do sistema.
+
+### Peças para os próximos vídeos do 8º ano
+- **Gente:** `LEO` com `pes` (meia e pé descalço; `meias: 2` calça as duas), `leoDeitado`, `cabecaSo`. **Bichos:** `vagalume`, `abelha`, `grilo`, `bichinho` (aplicativo sem nome), `carinha`, `dorminhoco`, `saquinho`.
+- **Lugares:** `casa` (corredor), `porta`, `sala`, `noMuro` (desenho preso na parede em qualquer ângulo), `quarto`, `cama`, `portal` (atravessar a tela do celular).
+- **Objetos:** `chave`, `argola`, `quadro`, `tabua`, `icone` (câmera, microfone, pino, agenda, foto, bicicleta), `cadeado`, `mapaD`, `agendaG`, `telaInicial`, `engrenagem`, `trio`, `portaG`, `samambaia`, `bicicleta`, `meiaS`, `rabisco`, `livre` (texto do cenário some quando passa atrás do selo ou da etapa).

@@ -29,7 +29,7 @@ let falhas = 0; const conf = (ok, msg) => { console.log((ok ? "✅ " : "❌ ") +
   const v = await T.pagina(b, "aluno", { width: 390, height: 844 }); await v.goto(T.BASE + "/#/"); await v.waitForTimeout(1500);
   await v.evaluate(() => { PORTAL.avatar.editor(x => { document.body.innerHTML = x; return document.body.firstElementChild; }, { nome: "Ana", segundos: 240 }); }); await v.waitForTimeout(900);
   conf(await v.locator(".av-tempo:visible").count() === 1 && !(await v.locator("#av-pula").isVisible()), "avatar novo: um relógio só, e sem o botão que ainda não serve"); await v.screenshot({ path: "/tmp/cv-2-avatar.png" });
-  await v.evaluate(() => scrollTo(0, 900)); await v.waitForTimeout(500); conf(await v.locator(".av-tempo-flut").isVisible(), "rolou a página: o relógio que flutua aparece"); erros.push(...v.erros);
+  conf(await v.evaluate(() => document.querySelector("#av-ok").getBoundingClientRect().bottom <= innerHeight + 1), "o relógio e o botão de salvar cabem na mesma tela, sem rolar"); erros.push(...v.erros);
   // ⌨️ jogos no celular
   const cx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), j = await cx.newPage(); j.on("pageerror", e => erros.push(String(e))); await j.goto(T.BASE + "/#/"); await j.waitForTimeout(2000);
   await j.evaluate(() => { document.body.innerHTML = '<div id="cx"></div>'; PORTAL.jogosEspera.abrir(document.getElementById("cx"), { todos: true, telaCheia: false, recordes: {} }); }); await j.waitForTimeout(800);

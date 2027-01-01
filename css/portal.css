@@ -1401,36 +1401,10 @@ body.modo-apresentacao .tm-el, body.modo-apresentacao .cx-balao, body.modo-apres
 .pv-fora summary::-webkit-details-marker { display: none; }
 
 /* 🧍 editor de avatar */
-.av-tela .av-cx { max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 8px 30px rgba(30,58,138,.12); }
-.av-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.av-topo h1 { font-size: 1.5rem; margin: 0; } .av-topo h1 span { color: #2563eb; }
 .av-tempo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.4rem; color: #1e3a8a; }
 .av-tempo i { display: block; width: 140px; height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
 .av-tempo b { display: block; height: 100%; background: #22c55e; transition: width .25s linear; }
 .av-tempo.fim { color: #dc2626; } .av-tempo.fim b { background: #dc2626; }
-/* ⏱️ relógio sempre à vista enquanto o aluno escolhe (flutuante no canto) */
-.av-tempo-flut { position: fixed; right: 16px; bottom: 92px; z-index: 50; background: #fff; border: 3px solid #1e3a8a; border-radius: 999px; padding: 8px 16px; box-shadow: 0 8px 24px rgba(30,58,138,.3); font-size: 1.6rem; }
-.av-tempo-flut.some { display: none; }
-.av-tempo-flut.fim { border-color: #dc2626; animation: avPisca 1s infinite; }
-@keyframes avPisca { 50% { transform: scale(1.08); } }
-.av-tempo-dlg { display: inline-flex; float: right; font-size: 1.2rem; }
-/* ⚽ times prontos logo abaixo da blusa */
-.av-fut-times { background: #ecfdf5; border: 2px solid #22c55e; border-radius: 14px; padding: 6px 10px; margin: 6px 0; }
-.av-fut-times .av-t { margin-top: 0; }
-.av-times-faixa { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
-.av-time { flex: 0 0 auto; width: 92px; font-size: .72rem; padding: 4px; }
-.av-grid { display: grid; grid-template-columns: 260px 1fr; gap: 18px; margin-top: 12px; }
-@media (max-width: 700px) { .av-grid { grid-template-columns: 1fr; } }
-.av-prev { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #e0f2fe, #f8fafc); border-radius: 18px; min-height: 320px; }
-.av-opcoes { padding-right: 6px; }   /* 18/11/2026: sem rolagem interna (uma barra só, a da página) */
-.av-t { font-weight: 800; margin: 10px 0 4px; }
-.av-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
-.av-sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #cbd5e1; background: var(--c); cursor: pointer; }
-.av-sw[aria-pressed="true"] { outline: 3px solid #2563eb; outline-offset: 2px; }
-.av-op { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; }
-.av-op[aria-pressed="true"] { border-color: #2563eb; background: #dbeafe; font-weight: 700; }
-.av-num input { width: 70px; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-.av-bts { margin-top: 14px; }
 
 /* 🏆 placar e pódio (projetor) */
 body.modo-placar #topbar, body.modo-placar #rodape, body.modo-placar .migalhas { display: none !important; }
@@ -1495,7 +1469,7 @@ body.modo-placar .pl-marca img { width: 4rem; height: 4rem; }
 body.modo-placar .pl-lista { max-width: none; width: 100%; }
 body.modo-placar .pl-lin { height: 4rem; }
 body.modo-placar .pl-pos { width: 3.5rem; }
-body.modo-placar .pl-av .avatar-svg { width: 2.4rem; height: auto; }
+body.modo-placar .pl-av .avatar-svg { width: 3.5rem; height: auto; }
 body.modo-placar .pd-tela { min-height: calc(100vh - 12rem); }
 body.modo-placar .pd-palco { gap: 1.2rem; }
 body.modo-placar .pd-col { width: min(15rem, 30vw); }
@@ -1505,30 +1479,12 @@ body.modo-placar .pd-col.l1 .pd-bloco { height: min(12.5rem, 26vh); }
 body.modo-placar .pd-col.l2 .pd-bloco { height: min(9.4rem, 19vh); }
 body.modo-placar .pd-col.l3 .pd-bloco { height: min(6.9rem, 14vh); }
 body.modo-placar .pd-resto { max-width: none; }
-body.modo-placar .pd-r .avatar-svg { width: 1.7rem; height: auto; }
+body.modo-placar .pd-r .avatar-svg { width: 2.2rem; height: auto; }
 .pp-placar-btn { background: #ca8a04; border-color: #ca8a04; color: #fff; }
 .fim-aula { text-align: center; } .fim-aula h2 { font-size: 1.8rem; } .fa-pos { font-size: 1.3rem; }
 @media (prefers-reduced-motion: reduce) { .pd-col, .pd-resto { animation: none; opacity: 1; transform: none; } .pd-conf { display: none; } .pl-lin { transition: none; } }
 .tb-av { display: flex; align-items: center; gap: 4px; }
 .tb-av .avatar-svg { width: 46px; height: 46px; background: radial-gradient(circle at 50% 40%, #e0f2fe, #93c5fd); border-radius: 50%; border: 2px solid #fde68a; }
-.av-ideias-btn { margin-left: 6px; background: #f59e0b; border-color: #f59e0b; color: #fff; }
-.av-ideias { max-width: 860px; }
-.av-ideias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; max-height: 60vh; overflow: auto; }
-.av-ideia { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid #e2e8f0; background: radial-gradient(circle at 50% 35%, #e0f2fe, #fff); border-radius: 14px; padding: 8px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 700; }
-.av-ideia:hover, .av-ideia:focus-visible { border-color: #2563eb; transform: translateY(-2px); }
-.av-passo { font-weight: 900; font-size: 1.05rem; color: #1e3a8a; margin: 6px 0 2px; }
-.av-passo1 { background: #f0f9ff; border-radius: 14px; padding: 4px 10px 8px; }
-.av-passo2 { margin-top: 10px; transition: opacity .3s; }
-.av-passo2.travado > :not(.av-passo) { opacity: .35; filter: grayscale(1); pointer-events: none; }
-.av-trava { display: block; font-size: .85rem; font-weight: 700; color: #b45309; background: #fef3c7; border-radius: 10px; padding: 4px 10px; margin-top: 4px; }
-.av-rapidos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-@media (max-width: 560px) { .av-rapidos { grid-template-columns: 1fr; } }
-.av-rap { width: 100%; justify-content: center; min-height: 58px; font-size: 1.05rem; background: #2563eb; border-color: #2563eb; color: #fff; display: flex; flex-direction: column; align-items: center; }
-.av-rap.uni { background: #1e2f6b; border-color: #1e2f6b; }
-.av-rap[disabled] { opacity: .45; cursor: not-allowed; }
-.av-dupla { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #fef3c7; border: 2px solid #f59e0b; color: #78350f; font-size: .98rem; }
-.av-rap small { font-size: .75rem; font-weight: 600; opacity: .9; }
-.av-ou { text-align: center; color: #64748b; margin: 8px 0 0; font-weight: 700; }
 
 /* 👑 rei da sala */
 @keyframes coroa-flutua { 0%,100% { transform: translateY(0) rotate(-14deg); } 50% { transform: translateY(-4px) rotate(-8deg); } }
@@ -1540,7 +1496,7 @@ body.modo-placar .pd-r .avatar-svg { width: 1.7rem; height: auto; }
 .tb-rei { display: flex; flex-direction: column; align-items: center; line-height: 1.1; background: linear-gradient(135deg, #facc15, #f59e0b); color: #422006; font-weight: 900; border-radius: 12px; padding: 4px 10px; font-size: .95rem; white-space: nowrap; }
 .tb-rei small { font-size: .7rem; font-weight: 800; }
 .pl-av { position: relative; }
-.pl-av.rei .coroa { position: absolute; left: -18px; top: -24px; z-index: 2; animation: coroa-flutua 2.2s ease-in-out infinite; }
+.pl-av.rei .coroa { position: absolute; left: -16px; top: -20px; z-index: 2; animation: coroa-flutua 2.2s ease-in-out infinite; }
 .pl-rei { font-size: .8rem; background: linear-gradient(135deg, #facc15, #f59e0b); color: #422006; border-radius: 999px; padding: 2px 9px; vertical-align: middle; font-weight: 900; }
 .pv-chip.rei { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
 .pv-coroa { display: inline-block; vertical-align: middle; margin-right: 4px; }
@@ -1627,7 +1583,7 @@ body.modo-placar .pd-r .avatar-svg { width: 1.7rem; height: auto; }
 .pp-av-lista { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
 .pp-av-lista li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--linha); transition: opacity .3s; }
 .pp-av-lista li.lido { opacity: .4; text-decoration: line-through; }
-.pp-av-ic { font-size: 1.4rem; } .pp-av-txt { flex: 1; }.av-tema { margin-top: 8px; padding: 9px 14px; border-radius: 10px; background: #fef2f2; border: 2px dashed var(--tm1, #dc2626); font-size: .95rem; }
+.pp-av-ic { font-size: 1.4rem; } .pp-av-txt { flex: 1; }
 
 /* 💬 caixas de mensagem dentro da página (no lugar de alert/confirm/prompt) */
 .pp-caixa { max-width: 480px; width: calc(100% - 32px); }
@@ -2068,18 +2024,10 @@ dialog.pp-dlg, dialog.dlg-aviso, dialog.tela-cheia-dlg { max-height: calc(100dvh
 dialog.pp-dlg > .row-btns:last-child, dialog.pp-dlg > form > .row-btns:last-child, dialog.pp-dlg > .pp-dlg-btns:last-child, dialog.pp-dlg .cur-bts {
   position: sticky; bottom: -22px; z-index: 3; margin: 12px -22px -22px; padding: 12px 22px 16px;
   background: linear-gradient(to bottom, rgba(255,255,255,.92), #fff 30%); box-shadow: 0 -10px 14px -12px rgba(15,23,42,.35); }
-/* 4) avatar: o boneco acompanha a rolagem e o "Pronto! Salvar" fica sempre à vista */
-.av-prev { position: sticky; top: max(84px, calc(50vh - 150px)); align-self: start; }   /* o boneco fica sempre à vista, no meio da tela, ao lado das opções */
-.av-bts { position: sticky; bottom: 0; z-index: 4; margin: 14px -18px -18px; padding: 12px 18px; background: linear-gradient(to bottom, rgba(255,255,255,.9), #fff 35%); border-radius: 0 0 20px 20px; box-shadow: 0 -10px 14px -12px rgba(15,23,42,.35); }
-@media (max-width: 700px) {
-  .av-prev { top: 0; z-index: 3; min-height: 0; height: 170px; box-shadow: 0 8px 12px -10px rgba(15,23,42,.35); }
-  .av-prev svg { height: 160px; width: auto; }
-}
 /* 5) telas baixas (zoom 125%–150% em monitor comum): menos espaço vazio antes de esconder qualquer coisa */
 @media (max-height: 620px) {
   .pp-dlg { padding: 16px; }
   dialog.pp-dlg > .row-btns:last-child, dialog.pp-dlg > form > .row-btns:last-child, dialog.pp-dlg > .pp-dlg-btns:last-child, dialog.pp-dlg .cur-bts { bottom: -16px; margin: 10px -16px -16px; padding: 10px 16px 12px; }
-  .av-prev { min-height: 240px; }
 }
 /* 6) trilha da missão (menu da esquerda) cabe na altura da tela: em telas baixas fica compacta;
    se mesmo assim não couber, deixa de "grudar" e rola junto com a página (classe .solta, posta pelo portal.js) */
@@ -2093,10 +2041,6 @@ dialog.pp-dlg > .row-btns:last-child, dialog.pp-dlg > form > .row-btns:last-chil
 }
 .mis-nav.solta { position: static; }
 /* avatar: escolhas obrigatórias uma de cada vez (18/11/2026) */
-.av-q-novo { animation: av-q-entra .45s ease-out; }
-@keyframes av-q-entra { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.av-proximo { margin: 8px 0 2px; font-weight: 800; color: #b45309; background: #fef3c7; border-radius: 10px; padding: 6px 10px; }
-.av-proximo:empty { display: none; }
 /* 🧠 jogo da memória · 🔎 caça-palavras · 👆 toque no que você já viveu (18/11/2026) */
 .mem-grade { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; max-width: 760px; }
 @media (max-width: 600px) { .mem-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2234,7 +2178,6 @@ button.es-alvo.pop{animation:es-pop .3s}
 .es-espiar h3{margin-top:0}
 .es-rodape{text-align:center}
 .av-espera .av-tempo{display:none}
-.av-espera .av-nao-espera{display:none}
 .es-prof{border:3px solid #2563eb;background:#eff6ff}
 .es-prof.dada{border-color:#16a34a;background:#f0fdf4}
 .es-prof-topo{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}

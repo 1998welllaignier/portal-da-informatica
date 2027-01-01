@@ -14,8 +14,8 @@ for l in (D/'VIDEOS-VISTOS.md').read_text().split('\n'):
     if m: sec={'1':'V','2':'A','3':'S','4':'N'}[m[1]]
     m=re.match(r'\| (\d\d) \| (\d)º (\d)º bim M(\d) · ([^|]+?) \|',l)
     if not m or not sec: continue
-    n,s,b,mi,t=m.groups();p=post[n];d=re.search(r'\((\d:\d\d)',p)[1]
-    S[n]='ar' if 'NO AR' in p else 'fa' if 'RECEBIDO' not in p else 'ap' if 'APROVADO' in p else 'as'
+    n,s,b,mi,t=m.groups();p=post[n];d=re.search(r'\(([1-9]:\d\d)',p)[1]
+    S[n]='ar' if 'NO AR' in p else 'fa' if 'RECEBIDO' not in p else 'ap' if 'APROVADO' in p or 'pasta `2 - VIDEOS' in p else 'as'
     (F if S[n]=='fa' else R).append([n,s,b,mi,html.escape(t),d,sec])
 assert len(R)+len(F)==len(post),('linhas que não batem entre os dois documentos',set(post)-set(S))
 R.sort();F.sort();st=S.get
@@ -38,8 +38,8 @@ leg=lambda k,t:f'<span class=l><i style="background:{C[k]}"></i>{t}</span>'
 fal=''.join(f'<tr><td><b>{n}</b></td><td>{t}</td><td>{s}º ano, {b}º bim., Missão {m}</td><td>{d}</td></tr>' for n,s,b,m,t,d,_ in F)
 falta=f'<h2 style="background:{C["fa"]}">Falta me enviar <span>{len(F)} {"vídeo" if len(F)==1 else "vídeos"}</span></h2><p class=s>O Claude Code já terminou estes, mas eles ainda não chegaram aqui.</p><table class=f>{fal}</table>' if F else ''
 prox=f' O próximo é o <b>{F[0][0]}</b>.' if F else ''
-o=[f'{n} ({s}º ano, {b}º bimestre, Missão {m})' for n,s,b,m,*_ in R+F if b not in '12']
-outros='Fora dos dois mapas: '+', '.join(o)+'. ' if o else ''
+o=[f'{n} ({s}º ano, {b}º bimestre, Missão {m})' for n,s,b,m,*_ in R+F if b not in '123']
+outros='Fora dos mapas: '+', '.join(o)+'. ' if o else ''
 H=f'''<meta charset=utf8><style>
 *{{box-sizing:border-box}}body{{font:11pt Poppins;color:#182033;margin:0;-webkit-print-color-adjust:exact}}
 h1{{font-size:23pt;line-height:1.15;margin:0}}.topo{{background:#1b2a6b;color:#fff;border-radius:14px;padding:16px 20px;margin-bottom:12px}}.topo p{{margin:6px 0 0}}
@@ -56,6 +56,7 @@ table.f{{width:100%;border-collapse:collapse;font-size:10.5pt}}.f td{{padding:5p
 <p class=s style="font-size:11pt"><b>Já recebi {len(R)+1} vídeos do modelo novo:</b> os {len(R)} com número e mais um sem número (7º ano, Registros). Se o número está em verde, azul ou laranja, <b>não precisa enviar de novo</b>.</p>
 <h3>Mapa do 1º bimestre de 2027 (M = Missão)</h3>{grade('1',range(1,9))}
 <h3>Mapa do 2º bimestre de 2027</h3>{grade('2',range(1,9))}
+<h3>Mapa do 3º bimestre de 2027</h3>{grade('3',range(1,9))}
 <p class=s style="margin-top:6px">{outros}Quadrado cinza: não recebi vídeo do modelo novo.</p>
 <p style="margin:6px 0">{leg('ar','No ar')}{leg('ap','Aprovado, na fila')}{leg('as','Para você assistir')}{leg('fa','Falta me enviar')}</p>
 <div class=a><b>Antes de me enviar um vídeo</b><ol><li>Olhe o número no começo do nome do arquivo.</li><li>Se ele está verde, azul ou laranja no mapa, eu já tenho.{prox}</li><li>Só reenvie um número antigo se o vídeo foi refeito, e me avise que é versão nova.</li><li>Pode mandar vários juntos: eu confiro se chegaram todos.</li></ol></div>
