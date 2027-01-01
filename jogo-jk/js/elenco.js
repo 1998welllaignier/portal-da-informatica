@@ -2,7 +2,7 @@
    a Diretora Geane aqui usa calça larga comprida, a pedido do professor. */
 window.JK_ELENCO = {
   prof: { tipo: "m", pele: 1, cabelo: "topete", corCabelo: 0, rosto: "barba", blusa: "lisa", cor1: 10, calca: "calca", corCalca: 6, objeto: "notebook" },
-  geane: { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, oculos: "fino", blusa: "regata", cor1: 8, calca: "pantalona", corCalca: 8, cinto: true },
+  geane: { tipo: "f", pele: 3, cabelo: "longo", corCabelo: 0, oculos: "fino", blusa: "regata", cor1: 8, calca: "pantalona", justa: 1, corCalca: 8, cinto: true },
   railena: { tipo: "f", pele: 4, cabelo: "longo", corCabelo: 0, blusa: "lisa", cor1: 9, calca: "calca", corCalca: 11, objeto: "bolsa" },
   vigia: { tipo: "m", pele: 3, cabelo: "curto", corCabelo: 0, blusa: "polo", cor1: 9, calca: "calca", jeans: 1, magro: 1, costas: ["VIGIA", "PATRIMONIAL"], peito: "SEMAD" },
   colega1: { tipo: "m", pele: 4, cabelo: "black", corCabelo: 0, blusa: "futebol", estilo: "gola", cor1: 7, cor2: 2, corCalcao: 7, corMeiao: 2, corChuteira: 7, numero: 6, calca: "bermuda" },
