@@ -138,6 +138,15 @@ window.JK_PECAS = (() => {
         m.cx(0, .45, .01, .5, .09, .47, T); m.cx(0, .535, .01, .42, .015, .39, T2, s); m.cx(0, .4, -.25, .07, .3, .04, PRETO, { mi: 1 });
         m.cx(0, .64, -.23, .47, .4, .08, T); m.cx(0, .59, -.23, .39, .05, .075, T, s); m.cx(0, 1.04, -.235, .39, .05, .075, T, { mi: 1 }); m.cx(0, 1.09, -.24, .27, .03, .07, T, s); m.cx(0, .7, -.185, .37, .28, .012, T2, s); m.solido(0, 0, .5, .5, 1); },
       longarina: c => { const m = virado(c), n = c.n || 3; m.cx(0, .34, 0, n * .56, .05, .06, PRETO, { mi: 1 }); [-1, 1].forEach(s => { m.cx(s * (n * .28 - .2), 0, 0, .05, .34, .05, PRETO, { mi: 1 }); m.cx(s * (n * .28 - .2), 0, 0, .06, .04, .46, PRETO, { mi: 1 }); }); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * .56; m.cx(x, .41, .02, .46, .07, .42, "#22262f"); m.cx(x, .58, -.2, .42, .34, .06, "#22262f"); } m.solido(0, 0, n * .56, .5, .9); },
+      mesaImp: c => { /* mesa com impressora de tanque em cima: a branca (só preto, gaveta de papel embaixo) ou a preta (colorida, alimentador em cima) */
+        const m = virado(c), L = c.larg || 1.2, D = .6, Y = .74, o = { mi: 1 }, s = { sc: 1 }, P = c.cor === "preta", A = P ? "#2b3140" : "#f4f6f8", B = P ? "#1c2230" : "#dfe5ee", H = P ? .2 : .26;
+        m.cx(0, .7, 0, L, .04, D, CLARO); [-1, 1].forEach(q => { m.cx(q * (L / 2 - .15), 0, 0, .06, .7, .08, "#4a5160", o); m.cx(q * (L / 2 - .15), 0, 0, .08, .05, D, "#4a5160", o); });
+        m.cx(0, Y, 0, .375, H, .347, A); m.cx(0, Y + H, -.01, .375, .035, .32, B, o);
+        if (P) { m.cx(-.02, Y + H + .035, -.02, .26, .045, .2, A, o); m.cx(-.02, Y + H + .08, -.1, .2, .012, .1, "#ffffff", s); m.cx(0, Y + .14, .176, .36, .055, .02, "#3a4152", s); m.cx(0, Y + .15, .188, .07, .035, .006, "#7fd3e6", s); }
+        else { m.cx(-.04, Y + .19, .176, .24, .05, .02, B, s); m.cx(-.04, Y + .2, .188, .07, .03, .006, "#7fd3e6", s); m.cx(0, Y + .01, .176, .35, .055, .014, B, s); m.cx(0, Y + .03, .185, .12, .012, .006, PRETO, s); }
+        m.cx(-.04, Y + (P ? .05 : .09), .172, .25, P ? .07 : .08, .012, PRETO, s); m.cx(-.04, Y + (P ? .055 : .095), .21, .21, .008, .1, "#ffffff", s);
+        (P ? ["#22262e", "#19a7d8", "#d6337c", "#f2c230"] : ["#22262e"]).forEach((cor, i, a) => m.cx(.14 + (i - (a.length - 1) / 2) * .019, Y + (P ? .04 : .09), .178, a.length > 1 ? .014 : .04, .07, .012, cor, s));
+        m.solido(0, 0, L, D, 1); },
       gaveteiro: c => { const m = virado(c), C = "#a3afa8", s = { sc: 1 }; /* arquivo de aço de 4 gavetas, puxador preto embaixo de cada uma */
         m.cx(0, 0, 0, .47, 1.33, .58, C); m.cx(0, 1.33, .005, .49, .025, .6, "#b7c1bb", { mi: 1 }); for (let i = 0; i < 4; i++) { const y = .045 + i * .32; m.cx(0, y, .292, .41, .295, .02, "#b7c1bb", { mi: 1 }); m.cx(0, y + .06, .312, .15, .022, .025, PRETO, s); [-.075, .075].forEach(x => m.cx(x, y + .05, .306, .02, .035, .02, PRETO, s)); } if (c.garrafa) m.cil(.08, 1.355, 0, .05, .24, "#1f9d8f", { n: 8, mi: 1 }); m.solido(0, 0, .47, .58, 1.4); },
       cesto: c => { cil(c.x, 0, c.z, .13, .34, "#b3283a", { r2: .17, n: 8 }); },
