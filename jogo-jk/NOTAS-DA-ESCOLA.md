@@ -16,7 +16,8 @@ A planta só entra no jogo depois do sim do professor.
 | Canteiros | mureta verde-petróleo, pedrinha branca, grama |
 | Bancos e caramanchão | madeira `#8a5636` |
 | Quiosque | telha vermelha `#e2694f` |
-| Piso da quadra | verde-água claro com amarelo, linhas brancas |
+| Piso da quadra | área de jogo amarelo-ouro, faixa de fora verde-água bem clara, linhas brancas grossas |
+| Em volta da quadra | mureta baixa creme, tela de losango com tubo verde, pilares e treliças verde-petróleo, telha clara no alto |
 
 **Sala de Informática:** por dentro, parede toda creme, sem faixas. Baias brancas com divisórias e borda preta. Monitor, torre e teclado pretos,
 tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina azul, teto branco com luzes compridas.
