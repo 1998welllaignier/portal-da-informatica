@@ -37,3 +37,9 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Sala 12: duas janelas altas, mais largas que altas, sem cortina, viradas para o corredor do lado da quadra (mesma parede das portas da sala dos professores e da secretaria). É a única sala com janela para o corredor. Os ares seguem a regra (fora da parede do corredor): 2 de 24.000 BTUs na parede que divide com a sala dos professores (o professor confirmou).
 - Diretoria e Coordenação: 1 de 12.000 BTUs (desenhar menor).
 - Laboratório de ciências: 1 aparelho, 2 janelas na parede, bancadas de mármore com torneiras. Foto só no começo das aulas.
+
+## Tamanhos (1 unidade = 1 metro, conferido com o projeto de arquitetura)
+- Salas: medidas de dentro batem com o projeto (Salas 01 a 06: 6,40 × 7,00 m; 11: 7,09 × 7,00; 12: 6,85 × 7,00; secretaria: 6,85 × 4,00). Andar de cima a 3,10 m do chão; paredes de 15 cm.
+- Pessoas: aluno 1,55 m; adultos de 1,70 a 1,77 m. Portas abertas com 1,05 m (no projeto, 0,96 m), só para o caminho automático passar com folga.
+- Móveis: mesa de escritório 1,20 × 0,60; mesa do professor 1,20 × 0,60; cadeira 0,46; arquivo 0,47 × 0,58 × 1,33; ar de 24.000 BTUs com 1,08 de largura.
+- Banheiros (projeto, iguais nos dois andares): 3 vasos com porta, 3 pias e, no masculino, 3 mictórios; ao lado, um banheiro acessível com porta própria para o corredor.
