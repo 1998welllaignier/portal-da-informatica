@@ -104,6 +104,7 @@ body.modo-placar .tm-faixa { display: none; }
 
 /* 📚 enquanto o aluno lê ou faz as tarefas (logado: a barra tem o botão Sair), os enfeites vão para o FUNDO:
    ficam atrás dos textos e das atividades e só aparecem nos espaços vazios. No login e na página inicial ficam na frente. */
+body:has(.av2-tela) :is(.tm-cai,.tm-canto,.tm-passa) { z-index: -1; opacity: .8; }   /* na tela do avatar, a neve e os enfeites ficam atrás */
 body:has(#tb-sair) .tm-cai, body:has(#tb-sair) .tm-canto, body:has(#tb-sair) .tm-passa { z-index: -1; opacity: .8; }
 body:has(#tb-sair) .tm-cai i { opacity: .5 !important; }
 
