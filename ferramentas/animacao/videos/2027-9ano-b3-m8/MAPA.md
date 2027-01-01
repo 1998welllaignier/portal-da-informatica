@@ -82,19 +82,19 @@ Z 5300   RÉGUA “FOME DE REPASSE”, do chão ao teto      Z 5780  porta amare
 Z 6600   BANCO do lanche        Z 7200  fundo, com porta dupla e relógio
 ```
 - **Um lugar só:** 1, 2, 3, começo da 4, 7, primeira parte da 8, 9, 10, 11, 12, 13 e 15. `AV` = câmera olhando para o fundo; `FV(u, q)` = câmera de frente para a parede; uma vira a outra sem corte.
-- **Voo assinatura:** 19,5 a 23,3 s, rente ao chão, atrás da bolinha; volta de 234,2 a 236,2 s atrás da ervilha, pelo mesmo caminho.
+- **Voo assinatura:** 19,5 a 23,3 s, rente ao chão, atrás da bolinha; volta de 234,2 a 236,2 s atrás da ervilha, pelo lado das janelas. Nos dois, a etiqueta do canto some.
 - **Cena 7, o olhar do Rafa:** a câmera recua pelo corredor até a mesa ficar em primeiro plano, com as pelúcias paradas e, lá no fundo, o Boato passando o vídeo.
 - **Tamanho do Boato (`TAM`):** 52 (bolinha) → 100 em “cresceu” (34,7) → 170 em “cresceu” (36,7) → 290 em “lados” → 420 em “quadra” → 560 em “pátio” → 858, do chão ao teto, em “enorme” (56,4). Cada aumento vem de um repasse engolido. Não muda até a 11: 170 em “bola” (203,4), 82 em “laranja” (204,05), 26 em “ervilha” (205,0). A seta da régua usa a mesma conta.
 - **Brincadeira × verdade:** além dos cartazes do corredor, há uma etiqueta fixa no canto, sempre uma das duas: VOTAÇÃO DO MASCOTE / brincadeira da turma (papel claro) ou ELEIÇÃO DE VERDADE (cinza-azulado). Ela troca junto com o cenário.
 - **Cenas 4, 5 e 6:** uma faixa só, que desliza de assunto em assunto, com a Júlia ao lado (ela sai na 6). Saiu a fila com casa de votação: o povo, com o papelzinho em branco, manda o voto para três silhuetas iguais, “os representantes”.
 - **Cena 6:** o asterisco do 18 é o “* há exceções”; 70 traz “depois dos 70: uma das exceções”. Nenhum boneco na linha do tempo.
-- **Cena 8:** as camadas são dois cartões, “rosto” e “voz”. A segunda placa é INTELIGÊNCIA ARTIFICIAL. A troca para o corredor acontece em 159,2 (e não em 158,8), para o AVISO ficar mais tempo na tela.
+- **Cena 8:** as camadas são dois cartões, “rosto” e “voz”. A segunda placa é INTELIGÊNCIA ARTIFICIAL. O AVISO entra em “precisa” (156,98) e a troca para o corredor acontece em 159,2.
 - **Cena 9:** a Júlia pinta uma tábua ainda com riscos cinza; o nome só aparece em “desconfie”. “PARE.” é um quadrinho de perto: a mão inteira para ao lado do botão REPASSAR.
 - **As quatro placas** ficam no alto, em quatro vagas tracejadas desde “quatro placas” (162,05), e seguem até o fim do vídeo. Cada uma nasce no peito da Júlia (o rosto fica livre) e voa para a vaga.
 - **Cena 11:** em vez de ponto de interrogação, três pontinhos de espera; a ervilha diz “Nhac?”.
-- **Cena 12:** o aviso do Rafa é na parede da régua; o voto é na caixa, com o papel dobrado, em branco, sem nenhum mascote na tela.
+- **Cena 12:** o aviso do Rafa é na parede da régua; o voto é na caixa, com o papel dobrado, em branco, sem nenhum mascote na tela. “Na democracia…” é dito no fundo cinza, com cinco adultos e o papelzinho de cada um.
 - **Cena 13:** 15 papéis voam um por um, 5 para cada mascote: três pilhas iguais, sem número. A pilha do Boato é um contorno tracejado, vazio.
-- **Cena 15:** não há mascote na tela; o Boato entra com o pratinho vazio e a placa “ALGUÉM REPASSA?”, olha para os lados e sai rolando.
+- **Cena 15:** não há mascote na tela; o Boato, ainda ervilha, entra com o pratinho vazio e a placa “ALGUÉM REPASSA?”, olha para os lados e sai rolando.
 - **Regra de enquadramento:** ou aparecem os três mascotes, ou nenhum (fora das passagens rápidas de câmera e do vídeo falso).
 - **Etiquetas neutras:** UM MASCOTE, QUEM É ELE?, NO CORREDOR, COMO É DE VERDADE?, QUEM VOTA?, UM VÍDEO, QUE VÍDEO É ESSE?, QUATRO PLACAS, MAIS UMA PLACA, HORA DA COMIDA, ERREI, E AGORA?, A CONTAGEM, NO DIA A DIA.
 - **Efeitos:** letra-janela 1 · holofote 1 (linha do mural) · falha digital própria, só no vídeo do Boato, 0,28 s, sem clarão · nenhum pullback, match cut, peça 3D nem emoji do sistema.
@@ -106,3 +106,22 @@ Z 6600   BANCO do lanche        Z 7200  fundo, com porta dupla e relógio
 - **Bichos:** `boato` (humor, boca, guardanapo, prato, megafone, tela na barriga, rolando), `coruja`, `tatu`, `lontra` (sem tempo: nunca se mexem), `corujaVideo`, `mensagem`, `repasse` (voa até a boca).
 - **Gente:** `JULIA9` e `RAFA9` sem giz, emoções novas `brava` e `calma`, rosto que esquenta (`VERMELHO`), quatro colegas (`COL`), cinco adultos de roupa apagada (`ADU`), `sentadas` (pernas de quem está no banco), `naMao` (celular), `maoVoto`.
 - **Parte séria:** `fundoSerio`, `serio` (placa de conceito), `urnaE` (urna genérica, tela apagada), `boletimP`, `predioJ`, `silh`, `cartazP`, `portaS`, `etiquetaMundo`, `placasHUD`, `plaquinha`.
+
+### Júri e consertos (01/01/2027, nota 8,0 · 15 obrigatórios)
+1. **Guardanapo:** babador xadrez logo abaixo da boca, preso por uma faixa com nó de lado. Com ele, a boca fica um pouco mais alta.
+2. **“Repassou”:** o Rafa puxa o celular para perto e toca a tela em 32,85 (`TOQUE`); a mensagem nasce na tela em 32,95 e sai por fora do rosto. Os outros repasses também saem da tela do celular de quem manda (`repasse`).
+3. **Laranja e ervilha:** câmera parada até 205,4, com um **tênis** ao lado (estava atrás do Boato); só depois ela se aproxima.
+4. **Júlia na borda:** resolvido com o 3; ela fica inteira até a câmera sair.
+5. **Despedida:** o Boato tem 60 px de altura, e a plaquinha continua com letra de 42.
+6. **“Zero votos”:** câmera fechada no canto da mesa de 237,0 a 239,25 (`PERTO`): ervilha, megafone e lugar tracejado grandes, sem pilha de ninguém.
+7. **Placas:** encolhem no peito, saem pelo lado, sobem por fora da cabeça e seguem por cima até a vaga (`placaMao`, 0,75 a 0,85 s).
+8. **Voos:** no primeiro, a câmera sobe e abre ao passar pela Júlia, e saiu o colega de óculos; o segundo vai pelo lado das janelas, longe da turma. Etiqueta do canto escondida nos dois.
+9. **Quina do fundo:** faixa laranja cortada na quina e continuada na parede do fundo.
+10. **“Na democracia…”** foi para o fundo cinza, com cinco adultos e o papelzinho de cada um; o cartaz da fruta só aparece no lanche.
+11. **Caixa:** rótulo VOTOS 17% mais largo; a mão da Júlia fica na lateral, na tampa ou no alto, nunca na palavra.
+12. **e-Título:** mais de 40 px entre o cartão e “depois dos 70”; o nome aparece em “versão” (119,75) e fica até 122,9 (a troca para a 7 é feita dentro da cena).
+13. **Grupo:** três bolinhas lisas.
+14. **“A turma gritou”:** os quatro de boca aberta.
+15. **Abertura:** linha de cima mais alta, INFORMAÇÃO menor e mais baixa, subtítulo mais baixo; vão normal depois da vírgula.
+- **Também:** a. Tatu novo: focinho comprido virado de lado, escudo na testa, casca com três faixas e escaminhas, rabo em anéis · b. passagem rápida da mesa para a caixa (0,5 s) · c. título e definição entram juntos em DEMOCRACIA e JUSTIÇA ELEITORAL · d. “o povo” aparece no lugar, sem subir de trás da legenda · e. predinho com folga no cartão · f. “!” longe do cartaz · g. megafone baixo na 11 e sem o rótulo da régua na 8 · h. RAIVA e MEDO mais à direita · i. 12 → 13 por cortina reta, sem placa em branco · j. votos em arco alto, igual para os três, caindo reto na pilha · k. DESCONFIE com espaço do celular · l. o Boato sai rolando em 267,8 · m. AVISO em “precisa”.
+- **Conferido de novo:** antes-de-gravar zerado; 64 tempos em ordem direta, inversa e embaralhada, idênticos.
