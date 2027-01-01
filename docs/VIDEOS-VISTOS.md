@@ -111,3 +111,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 80 | 8º 3º bim M1 · Compartilhar com responsabilidade | 4:23 |
 | 81 | 8º 3º bim M2 · Fontes confiáveis | 4:27 |
 | 82 | 8º 3º bim M3 · Vieses e bolhas | 4:15 |
+| 83 | 8º 3º bim M4 · Termos de uso | 4:24 |
