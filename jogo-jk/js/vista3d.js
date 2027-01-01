@@ -22,7 +22,7 @@ window.JK_VISTA3D = async (canvas, M, P, O) => {
   function esfera(m, f, e, c) { const g = new T.IcosahedronGeometry(f.r + e, f.r > 5 ? 2 : f.mi ? 0 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i += 3) { const V = [0, 1, 2].map(j => [f.x + p.getX(i + j), f.y + f.r + p.getY(i + j), f.z + p.getZ(i + j)]), ny = (V[0][1] + V[1][1] + V[2][1]) / 3 - f.y - f.r; poli(m, V, c && cor(f.cor, .84 + .16 * Math.max(-.6, Math.min(1, Math.round(ny / f.r * 3) / 3)))); } }
   const forma = (m, f, e, c) => { if (!f.em) return forma0(m, f, e, c); const t = novo(), b = m.p.length / 3; forma0(t, f, e, c); const rx = Math.cos(f.rx || 0), sx = Math.sin(f.rx || 0), rz = f.deitada; for (let i = 0; i < t.p.length; i += 3) { let [x, y, z] = [t.p[i], t.p[i + 1], t.p[i + 2]]; if (rz) [x, y] = [y, -x]; m.p.push(x + f.em[0], y * rx - z * sx + f.em[1], y * sx + z * rx + f.em[2]); } m.c.push(...t.c); for (const i of t.i) m.i.push(i + b); };   // em/rx/deitada: peça girada (rodas e quadro da bicicleta)
   const forma0 = (m, f, e, c) => f.t === "cx" ? caixa(m, f, e, c) : f.t === "cil" ? cilindro(m, f, e, c) : esfera(m, f, e, c);
-  const pedacos = new Map(), tetos = {}, ped = f => { if (f.g) return f.g; const x = f.x != null ? f.x : (f.x0 + f.x1) / 2, z = f.z != null ? f.z : (f.z0 + f.z1) / 2; return f.fora ? "fora" : Math.floor((x + 20) / 13.4) + "," + (z < -2.9 ? 0 : 1 + Math.floor((z + 3) / 12)); };
+  const pedacos = new Map(), tetos = {}, ped = f => { if (f.g) return f.g; const x = f.V ? f.V[0][0] : f.x != null ? f.x : (f.x0 + f.x1) / 2, z = f.V ? f.V[0][2] : f.z != null ? f.z : (f.z0 + f.z1) / 2; return f.fora ? "fora" : Math.floor((x + 20) / 13.4) + "," + (z < -2.9 ? 0 : 1 + Math.floor((z + 3) / 12)); };
   const placas = [], telas = {};
   for (const f of M.cena.formas.concat(M.cena.fora)) {
     if (f.t === "placa") { placas.push(f); continue; }
@@ -31,7 +31,8 @@ window.JK_VISTA3D = async (canvas, M, P, O) => {
     if (f.t === "chao") poli(d.cor, [[f.x0, f.y, f.z1], [f.x1, f.y, f.z1], [f.x1, f.y, f.z0], [f.x0, f.y, f.z0]], cor(f.cor, 1));
     else if (f.t === "forro") poli(d.cor, [[f.x0, f.y, f.z0], [f.x1, f.y, f.z0], [f.x1, f.y, f.z1], [f.x0, f.y, f.z1]], cor(f.cor, 1));
     else if (f.t === "disco") { const V = []; for (let i = 0; i < 14; i++) V.push([f.x + Math.sin(i * .4488) * f.r, f.y, f.z + Math.cos(i * .4488) * f.r]); poli(d.cor, V, cor(f.cor, 1)); }
-    else if (f.t === "anel") for (let i = 0; i < 24; i++) { const q = (j, r) => [f.x + Math.sin(j * .2618) * r, f.y, f.z + Math.cos(j * .2618) * r]; poli(d.cor, [q(i, f.r), q(i + 1, f.r), q(i + 1, f.r - f.e), q(i, f.r - f.e)], cor(f.cor, 1)); }
+    else if (f.t === "pano") poli(d.cor, f.V, cor(f.cor, 1));
+    else if (f.t === "anel") for (let i = 0; i < 24; i++) { if (f.meio && f.meio * Math.cos((i + .5) * .2618) < 0) continue; const q = (j, r) => [f.x + Math.sin(j * .2618) * r, f.y, f.z + Math.cos(j * .2618) * r]; poli(d.cor, [q(i, f.r), q(i + 1, f.r), q(i + 1, f.r - f.e), q(i, f.r - f.e)], cor(f.cor, 1)); }
     else { forma(d.cor, f, 0, true); if (!f.sc) forma(f.mi ? d.mi : d.cont, f, f.fora ? .07 : f.mi ? .012 : .022, false); } }
   const gram = novo(); poli(gram, [[-90, -.64, 90], [90, -.64, 90], [90, -.64, -90], [-90, -.64, -90]], cor("#86cf72", 1)); cena.add(malha(gram, mCor));
   const miudos = [], contornos = []; for (const [k, d] of pedacos) { const g = new T.Group(); g.matrixAutoUpdate = false; g.add(malha(d.cor, mCor)); if (d.cont.i.length) { const c = malha(d.cont, mCont); contornos.push(c); g.add(c); } if (d.mi.i.length) { const c = malha(d.mi, mCont); miudos.push(c); g.add(c); } cena.add(g); if (k.startsWith("teto:")) tetos[k.slice(5)] = g; }

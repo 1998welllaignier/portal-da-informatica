@@ -19,7 +19,7 @@ window.JK_MISSOES = {
         "As três peças da rede nova chegaram, mas ficaram espalhadas pela escola: o roteador, o switch e o cabo de rede.",
         "Ache as três peças e monte a rede na bancada da sala. Siga a seta amarela. Conto com você!"] },
       { tipo: "pegar", objetivo: "Ache as peças da rede", itens: [
-        { id: "roteador", nome: "Roteador", x: 8.35, z: 13.05, y: .78, texto: "É o aparelho que recebe os pacotes (os pedacinhos em que os dados viajam) e escolhe por onde mandá-los. É ele que liga a rede da sala à internet." },
+        { id: "roteador", nome: "Roteador", x: 8.35, z: 12.95, y: .78, texto: "É o aparelho que recebe os pacotes (os pedacinhos em que os dados viajam) e escolhe por onde mandá-los. É ele que liga a rede da sala à internet." },
         { id: "switch", nome: "Switch", x: 28, z: 20, y: .5, texto: "É uma caixa com várias entradas de cabo, chamadas portas. Ele divide a rede para vários computadores." },
         { id: "cabo", nome: "Cabo de rede", x: 6.2, z: 30.6, y: .05, texto: "Por dentro ele tem 8 fios de cobre, enrolados de dois em dois. Na ponta fica o plugue, chamado RJ45. Ele leva os dados de um aparelho para o outro." }] },
       { tipo: "montar", objetivo: "Monte a rede na bancada da Sala de Informática", titulo: "Monte a rede",
