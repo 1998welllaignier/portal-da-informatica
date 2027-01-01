@@ -57,3 +57,47 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 4 i
 2. A apostila cita o desenvolvedor de aplicativos como profissão nova. A voz usa a instaladora de painéis solares, porque o desenvolvedor é um dos pares de ligar do Básico.
 3. A apostila chama a primeira parte de “algumas vagas diminuem”. O vídeo mostra isso só pela história do acordador, sem falar de nenhuma profissão atual.
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo, Y = altura)
+Uma rua só, de pedestres (nenhum carro), com as fachadas em X = −600 (lado E) e X = 600 (lado D). Cada casa tem 700 de largura em Z; adulto = 382 de altura, jovem = 348, porta = 400, janela de cima entre 585 e 810.
+```
+ Z 5500          DRONE ......................... PILOTA (X 1900)      campo aberto, morros ao longe
+ Z 4750   Júlia, Rafa e acordador olhando o céu (cena 7)
+ Z 4300 ───────────── fim da rua ─────────────
+ Z 3500  E5                                      D5
+ Z 2800  E4                                      D4
+ Z 2100  E3 casa da ANALISTA (hoje)              QUINTAL: lenha (ontem) · painel solar no chão (hoje e amanhã)
+ Z 1400  E2 janela do TOC TOC (ontem)            D2 ATELIÊ da arquiteta (hoje)
+            = HOTEL (amanhã)
+ Z  700  E1                                      D1   BALCÃO da máquina "PRÓXIMO!" na calçada (X 450, Z 880; amanhã)
+ Z    0  E0                                      D0          ↑ a câmera entra por aqui
+```
+A sala do Rafa (cenas 1 e 13) é outra caixa: rede baixinha em X −780 a −180, mesinha com o caderno em X 100, relógio de ponto na parede em X 680.
+- **Uma tomada só da 1 à 13**, sem corte. Transição só em 0→1, 13→14 e 14→15. **Voo assinatura (21,1 a 39 s):** a câmera mergulha no mostrador, os ponteiros viram túnel e ela sai voando na rua de ontem. **Na volta (235,4 a 236,8 s)** é o contrário: a rua fica dentro do mostrador, e a câmera recua até a sala.
+- **A rua muda na frente do aluno:** em “Hoje!” (93,6) e “Tchum!” (144,9), a mudança corre pela rua, casa por casa; o mostrador aparece no céu.
+- **A janela em que o acordador batia é o endereço do hotel** em que ele trabalha no fim.
+- **Cartão O TRABALHO** fixo no alto, no meio. Ele cresce na hora do carimbo: ONTEM 91,9 · HOJE 141,3 · AMANHÃ pela metade 186,8 · completo 226,45.
+- **Definições inteiras desde o começo da explicação:** relógio de ponto, acordador, automação, tarefa repetitiva, drone, analista de dados, teletrabalho (ou home office), empatia, habilidades, impactos, alternativa.
+- **Cena 6:** a prancheta vira a tela no mesmo lugar, com a mesma casa desenhada. MUDOU só em “mudou”, NOVA só em “nova”. A persiana do ateliê desce quando a câmera vai para o quintal.
+- **Cena 7:** a pilota só aparece em “Uma pilota”. O círculo mostra o que o acordador vê: o drone de perto, e ninguém dentro.
+- **Cena 8:** uma floreira tampa as pantufas até a câmera descer.
+- **Cena 9:** só o visor e as letras dizem PRÓXIMO!. Uma mala só, para a máquina e o rosto do viajante ficarem livres.
+- **Cena 11:** IMPACTOS entra grande no meio e só depois abre os quatro quadros.
+- **Cena 13:** os hóspedes têm nome comum (Lucas, que é o viajante, e Ana): a voz diz “pelo nome”. A rede sai do suporte, vira um rolo no chão, e o Rafa pega o caderno da mesinha.
+- **Final (5,4 s):** botão ▶ Missão 4, a dupla bate as mãos; o acordador bate três vezes na tela com a ponta de pano e tira a boina.
+- **Saíram do plano:** pullback, match cut, rastro e letra por letra pelas funções da casa (o recuo e a troca são do próprio mundo). Letra-janela 1 · holofote 1 (pilota) · falha digital 0 · nenhuma peça 3D nem emoji do sistema.
+- **Etiquetas neutras:** O PLANO DO RAFA, TCHUM!, QUEM É ELE?, E AGORA?, POR QUÊ?, A MESMA RUA, O QUE É AQUILO?, NA JANELA, O ÚLTIMO CARIMBO, O CAMINHO, O CARIMBO, TRÊS PASSOS, DE VOLTA, NO DIA A DIA.
+
+### Peças reutilizáveis
+- **Rua em épocas:** `CASAS` (endereços), `casa`, `ep(Z, t)` (época de cada casa), `ERA`/`e3` (cores), `LUZ3`, `neblina`, `viradaNoCeu`; `vao` (abre uma janela para um cômodo de verdade), `salaP`, `caixaM` (móvel em perspectiva), `noP` (desenho reto num ponto do mundo), `linhas3` (muitos riscos num traço só).
+- **Cômodos:** `atelie`, `casaAna`, `lobby`, `sala` (com `rede`, `roloRede`, `relogioPonto`), `quintal` com `painelSolar`.
+- **Gente:** `gente(cfg, X, Z, emoções, t, o)` e `lugar` (quem está onde e quando); ACOR, ACOR2 (recepcionista), ARQ, INST, PIL, ANA, VIA, HOSP, SONOS (de touca), COL1 a COL3. `cfg.luva` pinta a mão de luva; `o.ex.semBoina` tira a boina.
+- **Objetos:** `despertador`, `mostrador`, `vara`, `boinaD`, `drone`, `controleD`, `maquinaBalcao`, `mala`, `mapaV`, `miniCartao`, `cartaoP`, `carimboD`, `carimbador`, `tunel`, `engren`, `pantufa`.
+- **Cuidados:** `armaCam` antes de qualquer `PR()`. Placa nunca começa acima de Y 135 (o cartão fica ali). Com a câmera dentro de um lado da rua (|X| > 600), as casas desse lado não são desenhadas.
+
+### Tempo das palavras
+Conferido pela onda e pelo Whisper em janela curta (`palavras.js` e `palavras.json`; o texto não mudou). Acertos maiores: “Venha” 91,0 · “Hoje!” 93,66 · “dela não sumiu” 99,02 a 99,42 · “home office” 138,3 · “o escritório em casa” 139,15 · “um carimbo: amanhã” 142,75 a 143,66 · “acharam o caminho” 166,5 · “criatividade e comunicação” 172,85 a 173,95 · “socioeconômico” 194,0 · “político” 203,5.
+
+### Conferência
+antes-de-gravar: regras ✅ (três avisos: sem parallax, rastro e letra por letra da biblioteca, porque a perspectiva é de verdade), palavras 0, texto encostando 0, nada parado. Quadro sozinho = quadro em sequência em 47 tempos, ordem direta e inversa. Tempo de desenho: em média 0,05 s por quadro, no máximo 0,13 s.
