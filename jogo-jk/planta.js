@@ -62,7 +62,7 @@ window.JK_PLANTA = {
     { de: [39.07, 0], ate: [39.07, 17.78], alt: 3, vaos: [{ em: 8.89, larg: 2.9, tipo: "vidraca" }] }, { de: [.07, 0], ate: [39.07, 0], alt: 3 }, { de: [.07, 0], ate: [.07, 7.3], alt: 3 },
     ...[13.7, 16.55, 19.4, 25.97, 32.5].map(x => ({ de: [x, 0], ate: [x, 7.3], alt: 3 })), { de: [28.37, 10.48], ate: [28.37, 17.78], alt: 3 },
     { de: [.07, 23.7], ate: [.07, 32], alt: 3 }, { de: [.07, 32], ate: [3.4, 32], alt: 3, vaos: [{ em: 1.72, larg: 2.9, tipo: "vidraca" }] },
-    { de: [.07, 7.3], ate: [.07, 23.7], alt: 3, grade: .45, vaos: [{ em: 10.5, larg: 2.4, tipo: "aberta" }] },
+    { de: [.07, 7.3], ate: [.07, 23.7], alt: 3, grade: .45, vaos: [{ em: 9.3, larg: 2.2, tipo: "aberta" }] },
     /* muro do fundo da quadra, atrás da grade, com as cores das paredes */
     { de: [-21.9, -.4], ate: [-.02, -.4], alt: 3.1 },
     /* quadra: mureta baixa com tela; na ponta da frente, a arquibancada, com o portão da rampa */
@@ -82,12 +82,12 @@ window.JK_PLANTA = {
     /* Recreio */
     { t: "quadroAvisos", x: 10.27, z: 14.2, olha: "o" },
     ...[12.2, 13.95, 15.7, 17.45].flatMap(z => [{ t: "mesaRecreio", x: 1.8, z, larg: 2.6 }, { t: "mesaRecreio", x: 5.6, z, larg: 3.5 }]), { t: "lixeiras", x: 1.4, z: 7.75 }, { t: "bebedouroAco", x: 3.3, z: 7.72 },
-    ...[10.75, 17.5, 24.2, 28.2, 31.8].flatMap(z => [.3, 3.5, 10.35].filter(x => !(x === 10.35 && z < 17))  .map(x => ({ t: "pilar", x, z }))),
-    { t: "elevador", x: 1.1, z: 25.3, olha: "l" }, { t: "escada", x: 1.72, z: 30.13, olha: "n", larg: 3, comp: 3.6, aberta: 1 }, { t: "escada", x: 37.15, z: 8.89, olha: "o", larg: 2.94, comp: 3.6 },
+    { t: "pilar", x: 3.5, z: 11.5 }, ...[17.5, 24.2, 28.2, 31.8].flatMap(z => [.3, 3.5, 10.35].filter(x => !(x === 10.35 && z < 17))  .map(x => ({ t: "pilar", x, z }))),
+    { t: "elevador", x: 1.1, z: 25.3, olha: "n" }, { t: "escada", x: 1.72, z: 30.13, olha: "n", larg: 3, comp: 3.6, aberta: 1 }, { t: "escada", x: 37.15, z: 8.89, olha: "o", larg: 2.94, comp: 3.6 },
     /* Quadra */
     ...[-17.6, -13.7, -9.9, -6.1, -2.3].map(x => ({ t: "arandela", x, z: -.31, olha: "s" })),
     { t: "coberta", x0: -20, x1: -.1, z0: 1, z1: 32.6, zf: 36.9, tesouras: [1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4] }, { t: "muroVizinho", x: -22, z0: -3, z1: 42 }, ...[1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4].flatMap(z => [-19.8, -.4].map(x => ({ t: "poste2", x, z }))),
-    { t: "trave", x: -10, z: 3.3, olha: "s" }, { t: "trave", x: -10, z: 30.5, olha: "n" }, { t: "arquibancada", x0: -19.6, x1: -4.4, z0: 33.85, z1: 36.25 }, { t: "folha", x: -.1, z: 9.3 }, { t: "folha", x: -.1, z: 11.7 }, { t: "mural", x0: -19.7, x1: -2, z: 36.5 },
+    { t: "trave", x: -10, z: 3.3, olha: "s" }, { t: "trave", x: -10, z: 30.5, olha: "n" }, { t: "arquibancada", x0: -19.6, x1: -4.4, z0: 33.85, z1: 36.25 }, { t: "folha", x: -.1, z: 8.2 }, { t: "folha", x: -.1, z: 10.4 }, { t: "mural", x0: -19.7, x1: -2, z: 36.5 },
     /* Pátio da entrada */
     { t: "portico", x: 17.9, z: 25, larg: 5.2, texto: ["Escola Municipal", "de Ensino Fundamental", "Juscelino Kubitschek"] }, { t: "mastros", x: 14.1, z: 19.6 }, { t: "banco", x: 28, z: 20 }, { t: "banco", x: 33, z: 20 },
     { t: "suporte", x: 39.3, z: 20, texto: "Patinete" }, { t: "suporte", x: 39.3, z: 22.4, texto: "Bicicleta" },
@@ -112,7 +112,7 @@ window.JK_PLANTA = {
   ],
   bancada: { x: 11.65, z: 11.35, seta: 10.9, onde: "A bancada fica dentro da sala, à direita de quem entra." },
   /* volta do teste de velocidade */
-  volta: [[24.5, 21.6], [9, 21], [8.4, 15], [5, 10.3], [-6, 12], [9, 9], [16.9, 9.2], [16.9, 11.4], [13, 11.4], [16.9, 9.2], [9, 9], [20, 21]],
+  volta: [[24.5, 21.6], [9, 21], [8.4, 15], [5, 9.6], [-6, 12], [9, 9], [16.9, 9.2], [16.9, 11.4], [13, 11.4], [16.9, 9.2], [9, 9], [20, 21]],
   /* os desenhos são os que já existem no avatar (js/podio.js); aqui fica só o lugar e o que cada um fala no passeio */
   pessoas: [
     { id: "prof", nome: "Prof. Welington", com: "o Prof. Welington", x: 15.5, z: 9.7, olha: "n", alto: 1.14 },
