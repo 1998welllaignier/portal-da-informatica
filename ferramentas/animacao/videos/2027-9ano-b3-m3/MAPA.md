@@ -57,3 +57,43 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 3 i
 2. A apostila diz que poucas empresas grandes controlam as redes sociais e os buscadores. A voz não cita isso, para não parecer crítica; o assunto continua na atividade de ligar do Básico.
 3. O nome **Lucas** é o reserva já aprovado no teste de voz. **Seu João** é um nome novo, bem comum: se quiser seguir a regra à risca, vale um teste de poucos segundos.
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo, Y = altura; o vento sopra da direita para a esquerda)
+Um lugar só, o campo do festival. Júlia, Rafa e Lucas = 337 de altura; seu João 375; primos e crianças 265 a 280; carretel gigante 326; morro 620 no topo, com 1600 de raio (ladeira suave, toda de grama).
+```
+Z 10800  os fios de luz e as torres, no horizonte (X −15500 a −3100)      Z 11500 e 14000  serras
+Z 4700–6600  árvores      Z 2300–5900  a gente do festival, pequena, cada um com sua pipa (LONGE)
+Z 2030, Y 1440  as quatro NUVENS das cartinhas: seu João X −1350 · Lucas −650 · Rafa 50 · Júlia 1820
+Z 2700  carretel gigante, no meio do campo (X −1000); em volta, prima (−1690), Lucas, Júlia (−715), Rafa (−470), primo (−235)
+Z 2000  a fila das pipas (7, 8 e 13): seu João −1150 · Lucas −450 · Rafa 250 (caixote em −30) · JÚLIA no alto do MORRO (1900)
+Z 1710  mesa de conserto (X −2330)      Z 1700  pedra da pipa-sol do festival (X −1500; pipa a 2250 de altura)
+Z 1600  roda de aula: Lucas (150), seu João (510); crianças em −235 e 850 (Z 1760)
+Z 1350  tabuleta CAMPO ABERTO / longe dos fios (X −2400; só até a cena 3)
+Z 1100  ponto de encontro: seu João −900 · Lucas −520 · Rafa −120, que corre até 330      Z 950  Rafa e os primos (650 a 1160; cena 5)
+```
+- **Um lugar só, sem corte, da abertura à 11.** Transições: cortina para a fábrica de linha (dentro da 12), cortina reta (13), cortina para cima (14) e diagonal (15). Voo assinatura de 8,2 a 11,9 s: da pedra da pipa-sol, pela linha, até as nuvens. Na 11, a câmera sobe, fura as nuvens (169,9 a 172,3) e chega ao planeta.
+- **Linhas da 7, medidas em pixels (1920 × 1080), do carretel até a pipa:** Júlia 397,4 e Rafa 397,4 (diferença 0). Nuvens em y = 367; a pipa dela em 229 (passa), a dele em 471 (não chega). **Cena 8:** linha dele 642,3, e as duas pipas em y = 233,9, a mesma altura. A régua tem gomos iguais; o que foi acrescentado ao Rafa é amarelo.
+- **✓ na 9:** ACESSO só quando o Lucas tem a pipa e a linha (142,8); QUALIDADE com a linha de graça e uma pipa para cada primo (143,2); HABILIDADE quando a pipa do seu João sobe (149,2).
+- **Cena 2:** a Júlia chega perto da cartinha, mas não pega: as quatro pegam juntas na 13, e o painel enche uma por uma.
+- **Cena 3:** as oito pessoas com celular no lugar da pipa (quatro no alto, quatro embaixo) são só desta cena.
+- **Cena 6:** o lugar de quem ensina aparece tracejado ao lado do seu João; o elo que falta na linha é HABILIDADE, porque pipa e linha ele tem. A linha de exemplo usa uma pipa azul, e não a dele.
+- **Cena 9:** em vez do isométrico, a câmera anda pelo mesmo campo. O Lucas recebe a pipa na mesa, corre até o carretel, pega a linha e vai dar a aula.
+- **Cena 10:** cada parada do mutirão lança o seu par em cartão (mesa, carretel, roda). O aparelho de Wi-Fi é baixo e fica só no cartão: nenhum poste no campo. Um match cut só (pipa vira celular, na 3).
+- **Cena 11:** a Terra mostra os continentes todos da mesma cor, sem nome nem destaque. 9 de 10 e 2 de 10 em fila, sem número escrito.
+- **Cena 12:** o 5G sobe primeiro no lado dos países mais ricos e só começa a subir no outro no fim. A dona da fábrica é uma pessoa simpática; ao mexer na alavanca, uma pipa ganha linha e duas ficam mais baixas.
+- **Boné:** cai em 31,8 s, o cachorro pega em 34,4, usa na cabeça nas cenas 6, 9 e 10 e devolve em 222,1; o Rafa veste em 222,8.
+- **Etiquetas neutras:** O FESTIVAL, QUEM CHEGA LÁ?, LÁ NO ALTO, A PRIMEIRA PARTE, A SEGUNDA PARTE, A TERCEIRA PARTE, A IDEIA DO RAFA, MAIS LINHA, O MUTIRÃO, NA VIDA REAL, VISTO DO ALTO, QUEM DECIDE, AGORA!, NO DIA A DIA.
+- **Definições inteiras na tela** (acendem junto do título ou no começo da explicação): DESIGUALDADE DIGITAL 7,2 s · ACESSO 3,1 · QUALIDADE 3,2 · PACOTE DE DADOS 3,9 · HABILIDADE 4 · TER O APARELHO NÃO BASTA 4 (2 s no tamanho grande) · EQUIDADE 6,5 · INCLUSÃO DIGITAL 4,8 · UIT 7 · ONU 3,1 · 5G 7 · PODER NA TECNOLOGIA 6,6.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (palavras.js e palavras.json): 6, “alguém mostrar como se faz” 97,26 a 98,50 e “Guarde” 99,38 · 7, “para cada um” 110,24 a 110,72 e “Parece justo” 111,44 · 12, “a quinta geração da internet” 191,90 a 192,90. O texto não mudou.
+- **Saíram do plano:** pullback, letra por letra e holofote das funções da casa (o recuo é da câmera do próprio mundo). Letra-janela 1 · falha digital 0 · nenhuma peça 3D nem emoji do sistema.
+- **Conferido:** 36 tempos em ordem direta e inversa, idênticos; cerca de 5 ms por quadro em média.
+
+### Peças reutilizáveis para os próximos vídeos do 9º ano
+- **Elenco:** `RAFA9` (com `BONE`), `JULIA9`, `LUCAS9`, `JOAO9` (chapéu de palha e bigode), `PRIMO`, `PRIMA`, `VOL1`, `VOL2`, `CRI1`, `CRI2`, `ELI` (oito pessoas). Agora o `ator` aceita qualquer personagem. `pes(id, cfg, X, Z, …)` põe alguém no chão ou no morro; quem foi desenhado fica em `EL[id]`.
+- **Campo:** `chao` (faixas de grama e morro de verdade, que esconde o que está atrás; `hY` = altura do chão), `ceu`, `nuvem`, `arvore`, `gentinha`, `longe`, `vento`, `tabuleta`.
+- **Pipas:** `pipa` (com remendos, sol, novinha), `rabiola`, `voando` (linha + pipa), `carretel`, `carretelG`, `caixote`, `mesa`, `envelope`, `regua`.
+- **Cachorro caramelo:** `cachorro` (parado, correndo, sentado, com o boné na boca ou na cabeça), `bone`.
+- **Espaço e fábrica:** `globo` (gira, continentes iguais), `bonequinho`, `fundoFabrica`.
+- **Informação:** `conceito` agora tem `o.td` (segundo em que a definição acende; antes, riscos), `painel`, `nuvemC`, `cartao14`.
+- **Cuidado:** para aproximar o que está longe sem mudar o tamanho de quem está perto, chegue a câmera mais perto e use lente menor (6º número), como em `C_G`.
