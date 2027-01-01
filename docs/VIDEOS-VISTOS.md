@@ -109,3 +109,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 78 | 7º 3º bim M7 · Wi-Fi público | 4:28 |
 | 79 | 7º 3º bim M8 · Debate respeitoso | 4:22 |
 | 80 | 8º 3º bim M1 · Compartilhar com responsabilidade | 4:23 |
+| 81 | 8º 3º bim M2 · Fontes confiáveis | 4:27 |
