@@ -52,3 +52,7 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Baia de 6 lugares (`ilhaMdf`), na **biblioteca** e no **laboratório**: só o tampo é de madeira; divisórias e pés são pretos. Sempre em grupos de 6.
 - Auditório: cadeiras azuis almofadadas, sem braço (`plateia`, `cadeiraAlm`).
 - Coordenação: mesas com impressora, uma branca e uma preta (`mesaImp`).
+
+## Salas montadas pelo professor (planta-salas.js)
+- Diretoria, coordenação, auditório (72 cadeiras: 8 filas de 9) e laboratório vieram da página "Monte a sala da JK", marcadas por ele como prontas.
+- Escada da frente: vidro só na frente; do lado é só parede, nos dois andares.
