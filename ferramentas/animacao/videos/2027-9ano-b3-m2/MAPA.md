@@ -76,15 +76,15 @@ Z 1950–2650  PRAÇA DO SOL                               |avenida|   PRAÇA DA
 Z 1700–1890  rua que cruza        Z 1600  ARCO da avenida, onde desce a placa “SEM CHUTE!”
 Z 900–1500   BIBLIOTECA (−1230 a −470)                  |avenida|   ÔNIBUS (470 a 1230)
 Z 720–1200   A PRIMEIRA CASA, de tijolo (−2020 a −1480), ao lado da biblioteca; mais nove casas de tijolo nas bordas, todas de cortina fechada
-Z 500–560    largo de entrada, só para pedestres: mapa da cidade (30 a 330) · bicicleta do Rafa (−122) · bicicletário com laço (690)
+Z −620 a −560  largo de entrada, só para pedestres, antes da cidade: mapa (30 a 330) · bicicleta do Rafa (−122) · bicicletário com laço (690). Fica atrás da câmera no voo da 2
 Avenida X −170 a 170; calçadas de cada lado até 440.
 ```
 - **Um lugar só, sem corte, da 1 à 13.** Transição só em 0→1, 13→14 e 14→15. **Voo assinatura (32,3 a 36,7 s):** da parede da biblioteca para trás e para cima; cada prédio público vira vidro na vez dele (33,1 · 34,0 · 34,8 · 35,6 a 36,7 s). O segundo recuo é o da 12.
-- **Cena 2:** o rodo limpa a biblioteca em três faixas, e a parede vira vidro só onde ele já passou. Entrou um prédio público a mais, o dos ÔNIBUS, para os três números terem dono. No DINHEIRO, o contador gira borrado, sem número que se leia.
+- **Cena 2:** o rodo limpa a biblioteca em três faixas, e a parede vira vidro só onde ele já passou. Entrou um prédio público a mais, o dos ÔNIBUS, para os três números terem dono. O DINHEIRO é uma pilha de moedas, sem valor escrito.
 - **Cena 4:** a placa diz DADO PESSOAL, “informação que identifica uma pessoa” (a voz diz no plural).
 - **Cenas 6, 7 e 8:** o robozinho limpa o letreiro no tempo da voz, e a câmera entra pela porta. O contador do Censo soma 1 a cada bonequinho que passa; não é número de cidade real.
 - **Cena 11:** o Rafa sobe num degrau de 30 cm para alcançar o 30 e desce junto com a mão até o 60.
-- **Cena 12:** em vez do canudo de luz, o vidro embaçado com um furo redondo: só a Praça do Sol aparece (o Rafa está lá, com a bicicleta). O rodo limpa a tela toda. Parado para ler de 219,4 a 221,2 s. Saiu o painel do mapa: quem aparece é a cidade de verdade.
+- **Cena 12:** em vez do canudo de luz, o vidro embaçado com um furo redondo grande: só a Praça do Sol aparece (o Rafa está lá, com a bicicleta). O rodo limpa a tela toda. Parado para ler de 219,4 a 220,9 s. Saiu o painel do mapa: quem aparece é a cidade de verdade.
 - **Cena 13:** os donos das outras quatro bicicletas são vizinhos inventados; a primeira vaga fica fora do quadro até “adivinhe”.
 - **Final (5,4 s):** um vidro embaça ao lado da dupla, e o robozinho escreve TCHAU! com o rodo.
 - **Saiu do plano:** match cut, peça 3D e falha digital. Letra-janela 1 · holofote 1 (no 60).
@@ -97,3 +97,20 @@ Avenida X −170 a 170; calçadas de cada lado até 440.
 - **Texto pintado em objeto do mundo:** use `tm(...)` no lugar de `txt(...)`; ele some quando o objeto passa por trás da legenda, do selo ou da etiqueta.
 - **Robozinho:** `limpinho(x, y, s, t, o)`, `rodo`, `rodoVidro`. **Bicicleta:** `bici` (`dele: 1` = a do Rafa, com cestinha e bandeirinha), `bicicletario`. **Informação:** `conceito`, `ficha3` / `fichas`, `tabelaVidro`, `placaAlto`, `folhinha`, `barbaPapel`, `dado`.
 - **Cuidado:** objeto da calçada com Z dentro da faixa de um prédio pode sair coberto por ele; deixe árvore e poste nos vãos entre os prédios, e longe do caminho da câmera.
+
+### Júri e consertos (nota 7,5)
+Aprovados: mundo de vidro, voo da cena 2, tabela e privacidade.
+1. **IBGE:** a marcação de “É ele” caía no “e” de “Geografia e”. Corrigida; as quatro palavras ficam juntas de 122,1 a 125,1 s, e o CENSO entra depois. As outras marcações foram conferidas uma a uma: só essa estava errada.
+2. **Números da cidade:** LIVROS 3.250 e ÔNIBUS 24 (`LIVROS`, `ONIBUS`), iguais no balão, no prédio e em todas as cenas. Giram só ao aparecer e param. DINHEIRO: a mesma pilha de moedas no balão e no armário.
+3. **Freada:** o Rafa para a 1,40 m da parede, com as duas mãos à vista.
+4. **Corrida:** pernas de verdade (`passada`, `passos`, `corre`): joelho dobra, braço balança, e a fase vem do caminho andado (o pé não patina).
+5. **Ninguém se teletransporta:** a dupla corre na frente da câmera até o primeiro prédio (97 a 101 s), sai pela porta e atravessa na faixa até o IBGE (114,6 a 117,6) e sai do prédio maior até o balcão (157,9 a 160). Para o prédio maior, fica 1,6 s fora do quadro e entra pela esquerda (140 s).
+6. **Voo assinatura:** o largo de entrada foi para trás da câmera; nada cortado atrás da legenda.
+7. **dados.gov.br** completo de 145,5 a 146,4 s no letreiro, e numa etiqueta junto de MILHARES DE TABELAS até 149,3.
+8. **Clímax:** a câmera mostra a linha inteira, “do Vento” com o ícone, e o Rafa de corpo inteiro.
+9. **60:** moldura vermelha em volta da linha, sem encostar em número nenhum.
+10. **Bicicletinhas** do mesmo tamanho em todas as placas; a do Vento é mais alta, com duas fileiras.
+11. **Bonequinhos** com sete tons de pele, cabelos diferentes, crianças e gente grisalha.
+12. Saiu o “?” da 13.
+13. **“Até eu?”:** corpo inteiro acima da legenda.
+- **Também:** quem vai na frente nunca tampa o outro (ordem na nota das trilhas) · o voo do robozinho tem risquinhos, não rastro · mão do Rafa longe dos bonequinhos · na tabela, a Júlia fica à direita do Rafa, inteira · “SOMA 120” não some mais · na 13, o Rafa entra andando no plano fechado, e saiu o poste · os vizinhos estacionam e vão para o lado · TCHAU! menor, com o rodo longe da mão da Júlia · furo 37% maior, sem teto nem contador dentro; os “?” ficam até o rodo passar.
