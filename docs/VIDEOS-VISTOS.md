@@ -121,4 +121,5 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 90 | 9º 3º bim M3 · Desigualdade digital | 4:22 |
 | 91 | 9º 3º bim M4 · Tecnologia e trabalho | 4:41 |
 | 92 | 9º 3º bim M5 · Inteligência artificial: impactos | 4:35 |
+| 93 | 9º 3º bim M6 · Tecnologia e meio ambiente | 4:32 |
 | 95 | 9º 3º bim M8 · Tecnologia, eleições e informação | 4:40 |
