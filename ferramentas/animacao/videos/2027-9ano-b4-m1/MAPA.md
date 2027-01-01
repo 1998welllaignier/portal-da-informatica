@@ -1,0 +1,61 @@
+# 🗺️ Mapa do vídeo · 9º ano · 4º bim. · Missão 1 · Direitos autorais e licenças
+
+**Mundo (uma frase):** no **Parque das Obras**, cada obra é um **bicho com medalha no pescoço** (a música é um passarinho, o desenho é um cachorro-salsicha de lápis de cor, o poema é um gato feito de letras), e a dupla só consegue montar o show do coreto quando aprende a ler a medalha antes de levar o bicho para casa.
+
+**Por que bichos com medalha, e não o concurso de bolos:** a receita de um bolo não é um bom exemplo de obra protegida (a lei protege criações como música, texto, foto, desenho e vídeo, e não o modo de fazer uma coisa); o aluno sairia com a ideia errada. O bicho solto no parque mostra, sem explicação, o engano mais comum da missão: “está solto, então não é de ninguém”.
+**Diferente dos monstrinhos (9º b2 M5; 8º b2 M6) e dos aplicativos de visita (8º b3 M5):** aqui o bicho é feito do material da própria obra (notas, lápis de cor, letras), anda num parque de dia, e quem importa é o **autor**, que é gente. **Diferente da galeria (9º b2 M8):** nenhum quadro, moldura ou marca escondida.
+
+Personagens fixos da série (9º): **Rafa** (cabelo curto, de **boné verde**; arco: encantado → esperto demais → envergonhado → caprichoso → orgulhoso) e **Júlia** (cabelo longo; lê as medalhas e faz a plaquinha do crédito). Coadjuvantes: a **compositora** (adulta, batuta na mão, elegante, nunca brava), o autor do cachorro (um rapaz com um estojo de lápis, só de longe).
+**Elemento que costura:** o **boné do Rafa**: começa com um passarinho que não é dele e termina com um que ele criou.
+Texto conferido com a fonte (Missão 1 inteira) e com as atividades (m1, rv, rc e as melhorias do fim do arquivo).
+
+**Regra do jogo:** uma tabuleta no coreto, com três ganchos vazios, rótulo “O SHOW DE HOJE”: MÚSICA · DESENHO · POEMA (aparecem na cena 1, na ordem da voz). O gancho acende só com a obra certa: DESENHO na 9 (e ganha a plaquinha na 10), POEMA na 11, MÚSICA na 12. Na 6, o gancho MÚSICA acende em amarelo piscando e **apaga na 7**.
+**As três medalhas** são bem diferentes de longe: © redonda e vermelha, com um cadeadinho; CC BY azul, com um lápis; DOMÍNIO PÚBLICO verde, com um portão aberto. Cada uma só aparece de perto na sua cena.
+
+**Planta do parque (vista do alto; X = direita, Z = fundo):** portão de entrada (Z 0) · gramado do passarinho, à direita (Z 600) · alameda central de terra, que segue até o fundo · ponte baixinha sobre um laguinho raso (Z 1400) · banco do gato, à esquerda, debaixo de um ipê (Z 1900) · canteiros (Z 2400) · o **coreto**, no fim da alameda, com a tabuleta dos três ganchos e as cadeiras da plateia (Z 3200). Tudo à vista desde a cena 1.
+**Voo assinatura (cena 2):** do gramado, a câmera sobe e segue a alameda até o coreto; em cada palavra passa por um bicho: **música** (o passarinho), **foto** (uma coruja-câmera que pisca o flash), **texto** (uma minhoca comprida de palavras), **desenho** (o cachorro-salsicha, ainda longe e meio escondido), **vídeo** (um coelho com uma telinha na barriga). Ao lado de cada bicho, sentado, o seu autor.
+
+| Cena | O que a voz diz | Tipo | Estilo | O que acontece (na ordem da voz) | Efeitos (5.7) |
+|---|---|---|---|---|---|
+| 0 | Título | T1 Abertura | Abertura de Oscar | Manhã no parque; bichos de papel, lápis e letras passam pela alameda; um passarinho azul pousa no título; **OBRAS** com os bichos andando dentro das letras; subtítulo amarelo “É DE QUEM ACHA?”; faixa “Prof. Welington Laignier” | parallax · track matte em OBRAS |
+| 1 | Hoje tem show… no boné | T2 Problema | Personagem atuando | Coreto enfeitado, tabuleta com três ganchos vazios; MÚSICA, DESENHO, POEMA, um por palavra; o passarinho azul, feito de notas, canta no gramado, com a medalha **virada**; Rafa olha para os lados, tira o boné e o oferece aberto; o passarinho pula para dentro, e ele põe o boné com o bichinho em cima | parallax · aproximar no boné |
+| 2 | A Júlia avisou… é o autor | T4 Lugar (**plano assinatura**) | Parque em profundidade | O voo descrito acima; placa **OBRA** = aquilo que alguém criou; cinco nomes, um por bicho; no fim, a placa **AUTOR** = quem criou a obra, com uma linha fina do bicho até a pessoa | motion blur no voo · mask reveal em OBRA e AUTOR |
+| 3 | Cada bicho usa… do autor! | T5 Conceito | Close na medalha | Rafa desvira a medalha: **©** enorme; placa COPYRIGHT = a obra tem dono; verso da medalha: “TODOS OS DIREITOS RESERVADOS”; embaixo, SÓ COM AUTORIZAÇÃO (3 s) | mask reveal em © · holofote na medalha |
+| 4 | Mas ele estava solto!… é livre | T5 Conceito-chave | Personagem → placa (respiro de 2 s) | Rafa abre os braços; atrás, o gramado vira uma tela de navegador cheia de bichinhos, todos de medalha; frase grande, sozinha: **ESTAR NA INTERNET NÃO SIGNIFICA QUE A OBRA É LIVRE** | match cut gramado → tela (1/2) |
+| 5 | Quem cria decide… Feito por Rafa! | T5 → T2 Erro | Personagem atuando | Placa **DIREITO AUTORAL** = quem cria decide como a obra é usada; um livrinho de leis abre e fecha; Rafa assobia, disfarça, guarda a medalha certa no bolso e pendura uma de papelão, torta: “FEITO POR RAFA” | mask reveal em DIREITO AUTORAL |
+| 6 | No ensaio… como colar | T2 Comédia → T5 Conceito | Personagem atuando | O passarinho canta, flores voam para o Rafa; ele abre a boca: rangido; a plateia congela com as flores no ar; close na medalha de papelão; placa **PLÁGIO** = apresentar o trabalho de outra pessoa como se fosse seu (3 s) | tremida leve no rangido · mask reveal em PLÁGIO |
+| 7 | O passarinho bateu asas… é a autora! | T2 Virada | Personagem atuando | Voo até o ombro da compositora, na primeira fila; o boné desce até o nariz do Rafa; ele tira do bolso a medalha © e a entrega; ela pensa, sorri, faz que não com a cabeça; o gancho MÚSICA apaga; os dois se despedem em paz | aproximar no rosto do Rafa |
+| 8 | E há obra… para isso | T5 Conceito | Adesivo | Na mesa dela, uma autora escreve um bilhete e o prende na própria obra: placa **LICENÇA** = autorização que o autor dá para usar a obra; placa **CREATIVE COMMONS** = organização que criou licenças gratuitas | mask reveal nas duas |
+| 9 | Olha quem vem lá… o crédito | T2 → T5 | Personagem atuando (câmera parada) | O focinho do cachorro entra pela direita, e o corpo passa, passa, passa; só depois a medalha: **CC** = Creative Commons · **BY** = por; gancho DESENHO acende | câmera acompanha o corpo comprido · split text em CC e BY |
+| 10 | Crédito é… mas abanou | T5 Conceito | Personagem + placa | Placa **CRÉDITO** = escrever quem é o autor; Júlia escreve a plaquinha em três linhas, uma por palavra: “Desenho: Davi Lima” · “Galeria do Parque” · “CC BY”; a câmera corre pelo corpo do cachorro até o rabo, lá no fundo, abanando | mask reveal em CRÉDITO · motion blur na corrida |
+| 11 | E o poema?… um convite! | T5 Conceito | Personagem atuando | O gato de letras cochila no banco, a barba feita de palavrinhas; medalha verde: **DOMÍNIO PÚBLICO** = todos podem usar livremente; uma ampulheta com “70 anos depois da morte do autor”; ele abre um olho; gancho POEMA acende | mask reveal em DOMÍNIO PÚBLICO |
+| 12 | Só faltava a música… também! | T2 Descoberta | Personagem atuando | Rafa sentado na grama; cada nota sai torta, cai, tenta de novo; as três notas se juntam e viram um passarinho amarelo de topete torto; ele escolhe uma medalha entre três e pendura (a escolhida fica **de costas**); gancho MÚSICA acende | aproximar na mão · brilho |
+| 13 | Noite de show!… Missão cumprida! | T14 Vitória (ecoa a 6) | Personagem feliz | Coreto iluminado; o gato recita, o cachorro se estica e vira o cenário, o passarinho amarelo canta; telão com três linhas de crédito; a compositora levanta a mão; o Rafa vira a medalha: **CC BY**; ela aplaude; confete | pullback (1/2) |
+| 14 | Onde eu uso isso?… a licença | T15 Onde eu uso | Adesivos do dia a dia | Trabalho da escola com uma imagem e o crédito embaixo; vídeo com a faixa “BLOQUEADO”; caderno de desenhos com uma medalhinha | wipe na entrada |
+| 15 | Agora é com vocês… cada obra! | T16 Chamada final | Cartão final animado | Botão “▶ Missão 1”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** o passarinho amarelo, no boné do Rafa, e o azul, no ombro da compositora, cantam em dueto, cada um com a sua medalha, e o rabo do cachorro entra por último e abana; “Prof. Welington Laignier” em destaque | — |
+
+**Contagem:** 16 cenas · 559 palavras. **Efeitos:** pullback 1/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** voo pela alameda (2, plano assinatura), aproximar (1, 3, 7, 12), acompanhar o cachorro (9 e 10), afastar (13).
+**Personagem em cena:** 1, 2 (no fim), 3 (as mãos), 4, 5, 6, 7, 9, 10, 11, 12, 13 e 15 (13 de 16).
+**Termos e onde são explicados:** obra, autor (2) · copyright, © (3) · direito autoral (5) · plágio (6) · licença, Creative Commons (8) · CC BY (9) · crédito (10) · domínio público (11).
+**Perguntas rápidas:** 1 → cenas 4 e 9 · 2 → cena 9 · 3 → cena 11 (a regra; ver Dúvidas) · 4 → cena 6 · 5 → cena 3.
+**Legenda:** nenhuma troca.
+
+**Testes da metáfora:**
+- Solto não é sem dono: o passarinho tem medalha desde a cena 1 (virada). A tela não pode esconder que ele tem medalha.
+- A compositora diz **não**, e ela tem esse direito. É isso que o © quer dizer; se ela dissesse sim, o aluno acharia que pedir é só formalidade.
+- Dar crédito não basta no caso do ©: a medalha certa diz “só com autorização”, e a voz repete na 7 que quem decide é a autora.
+- O gato é livre, e mesmo assim o nome da autora ou do autor aparece no telão: dar crédito nunca é errado.
+- Diferente de um bicho, uma obra pode ser usada por várias pessoas ao mesmo tempo. Nenhuma frase diz o contrário; na 13, outra criança da plateia pode estar com uma cópia pequena do cachorro no caderno.
+- Na 12, o Rafa cria do zero, e não “arruma” a música da compositora: a melodia é outra (o som tem de ser diferente do canto do azul).
+
+**Não entregar respostas (atividades da m1, rv e rc):** não aparecem na voz nem na tela: Machado de Assis, Maria Souza, Banco de Imagens Livres, João Lima, João Reis, Lia Prado, Arte Aberta; trabalho de Ciências; cantor famoso, feira de ciências, vídeo tirado do ar; trocar só algumas palavras, aspas, resumir com as próprias palavras, inspiração, texto pronto de IA; contas com ano de morte (1940, 1980) ou “autor morto há 20 anos”; “achei no buscador”; crédito faltando uma parte. A ampulheta da 11 só mostra “70 anos”, sem nenhum ano.
+As três situações, o plágio e a ordem do crédito são o conteúdo central e estão na voz, com outro caso.
+
+**Cuidados de montagem:** o passarinho azul é feito de notas de papel, e não uma ave de verdade presa: o Rafa oferece o boné aberto, e ele pula; nada de gaiola nem de mão fechada · ninguém pinta, prende ou puxa bicho nenhum · são sempre **dois** passarinhos diferentes: azul, liso, com © (da compositora), e amarelo, de topete torto (do Rafa); da 7 em diante o azul fica com ela · a medalha de papelão some na 7 e não volta · a medalha da 12 fica de costas até a 13 · o cachorro tem sempre o mesmo comprimento · a plateia da 6 e a da 13 é a mesma · o laguinho é raso, e ninguém chega perto · o símbolo de Creative Commons é só o texto “CC BY”, sem o logotipo · “Davi Lima” e “Galeria do Parque” são inventados · o rangido da 6 vem na pausa depois de “porta velha”, fora da fala.
+**Última imagem:** o dueto dos dois passarinhos, cada um com quem o criou. O boné, que escondia um bicho alheio, agora mostra o que o Rafa fez.
+
+**Dúvidas (para o professor):**
+1. A apostila e a 3ª Pergunta rápida citam **Machado de Assis**. Pela regra de não usar autor real no vídeo, a voz ensina só a regra dos setenta anos. Se quiser o nome, basta trocar, na cena 11, “todos podem usar a obra livremente” por “todos podem usar a obra livremente, como as de Machado de Assis” (são mais seis palavras: total de 565, um pouco acima do limite).
+2. O número da lei (nº 9.610/1998) está na apostila. A voz diz só “está na lei”, porque o número traz um ano. Ele aparece num jogo da memória (bônus). Se quiser, entra escrito no livrinho da cena 5.
+3. “BY, em inglês, é por” não está na explicação da apostila, mas está na correção de uma atividade (Recuperação), e é fato certo.
+4. O parque, os bichos, a compositora e os nomes da plaquinha são inventados.
