@@ -53,7 +53,7 @@ window.JK_PLANTA = { placaVerde: 1,
     { id: "quadra", nome: "Quadra coberta", x0: -20, z0: 1, x1: .07, z1: 36.4, semRodas: true },
     { id: "frente", nome: "Frente do recreio", x0: -.6, z0: 25.2, x1: 11.6, z1: 33.3, semRodas: true },
     { id: "patio", nome: "Pátio da entrada", x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2 },
-    { id: "lateral", nome: "Lateral do prédio", x0: 39.07, z0: 0, x1: 40.2, z1: 17.78 }, ...[[.07, 15.4, -3.2], [15.4, 20, -3.36], [20, 25, -3.7], [25, 30, -4.06], [30, 35, -4.43], [35, 40.2, -4.8]].map(([x0, x1, z0], i) => ({ id: "tras" + i, nome: "Corredor de trás", x0, z0, x1, z1: 0 })), { id: "estac", nome: "Estacionamento", x0: 13.2, z0: -14.6, x1: 40.2, z1: -3.3 },
+    { id: "lateral", nome: "Lateral do prédio", x0: 39.07, z0: 0, x1: 40.2, z1: 17.78 }, ...[[.07, 15.4, -3.2], [15.4, 20, -3.36], [20, 25, -3.7], [25, 30, -4.06], [30, 35, -4.43], [35, 40.2, -4.8]].map(([x0, x1, z0], i) => ({ id: "tras" + i, nome: "Corredor de trás", x0, z0, x1, z1: 0 })), { id: "estac", nome: "Estacionamento", x0: 11.6, z0: -14.6, x1: 40.2, z1: -3.3 },
     { id: "calcada", nome: "Calçada", x0: -24, z0: 46.6, x1: 45, z1: 53.6 }, { id: "pracinha", nome: "Pracinha", x0: -24, z0: 25.2, x1: 45, z1: 46.6 }
   ],
   /* salas de porta fechada por enquanto: tampa e plaquinha */
