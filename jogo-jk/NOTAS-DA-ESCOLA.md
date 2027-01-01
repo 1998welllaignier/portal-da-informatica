@@ -25,6 +25,11 @@ Para quem entra na sala: a porta abre para dentro, do lado esquerdo, com visor e
 onde também aparece a projeção, com um corredor livre ao lado dela. As ilhas de baias começam à direita e vão até o fundo,
 paralelas à parede da porta. Em frente, no fundo, a janela de cortina azul, um pouco para a direita. Luzes compridas no teto.
 
+Com a sala vazia dá para ver melhor: são dois renques de baias, um do lado da porta e outro do lado da janela, cada um partido em duas ilhas,
+com passagem no meio. Fica livre também o corredor junto da parede da porta. Quadro branco grande, no centro da parede.
+Janela larga de vidro e moldura clara, com cortina azul (a cortina é de agora). Dela se vê o pórtico verde.
+Dois ares-condicionados brancos na parede da janela. Teto branco, com três fileiras de luzes. Parede creme puxando para o amarelo.
+
 **Recreio:** pilares, mesas compridas, balcão da cozinha, bebedouro de metal, lixeiras coloridas e portão de tela para a quadra.
 
 **Entrada:** pórtico verde com o nome da escola, três degraus, rampa à esquerda, árvore com bancos à direita.
