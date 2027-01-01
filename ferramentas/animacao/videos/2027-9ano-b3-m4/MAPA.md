@@ -73,13 +73,13 @@ Uma rua só, de pedestres (nenhum carro), com as fachadas em X = −600 (lado E)
  Z  700  E1                                      D1   BALCÃO da máquina "PRÓXIMO!" na calçada (X 450, Z 880; amanhã)
  Z    0  E0                                      D0          ↑ a câmera entra por aqui
 ```
-A sala do Rafa (cenas 1 e 13) é outra caixa: rede baixinha em X −780 a −180, mesinha com o caderno em X 100, relógio de ponto na parede em X 680.
+A sala do Rafa (cenas 1 e 13) é outra caixa: rede baixinha em X −780 a −180, mesinha com o caderno em X 100, relógio de ponto na parede em X 680, Y 300.
 - **Uma tomada só da 1 à 13**, sem corte. Transição só em 0→1, 13→14 e 14→15. **Voo assinatura (21,1 a 39 s):** a câmera mergulha no mostrador, os ponteiros viram túnel e ela sai voando na rua de ontem. **Na volta (235,4 a 236,8 s)** é o contrário: a rua fica dentro do mostrador, e a câmera recua até a sala.
 - **A rua muda na frente do aluno:** em “Hoje!” (93,6) e “Tchum!” (144,9), a mudança corre pela rua, casa por casa; o mostrador aparece no céu.
 - **A janela em que o acordador batia é o endereço do hotel** em que ele trabalha no fim.
 - **Cartão O TRABALHO** fixo no alto, no meio. Ele cresce na hora do carimbo: ONTEM 91,9 · HOJE 141,3 · AMANHÃ pela metade 186,8 · completo 226,45.
 - **Definições inteiras desde o começo da explicação:** relógio de ponto, acordador, automação, tarefa repetitiva, drone, analista de dados, teletrabalho (ou home office), empatia, habilidades, impactos, alternativa.
-- **Cena 6:** a prancheta vira a tela no mesmo lugar, com a mesma casa desenhada. MUDOU só em “mudou”, NOVA só em “nova”. A persiana do ateliê desce quando a câmera vai para o quintal.
+- **Cena 6:** a prancheta vira a tela no mesmo lugar, com a mesma casa desenhada. MUDOU só em “mudou”, NOVA só em “nova”. A janela do ateliê fica aberta, com a arquiteta trabalhando.
 - **Cena 7:** a pilota só aparece em “Uma pilota”. O círculo mostra o que o acordador vê: o drone de perto, e ninguém dentro.
 - **Cena 8:** uma floreira tampa as pantufas até a câmera descer.
 - **Cena 9:** só o visor e as letras dizem PRÓXIMO!. Uma mala só, para a máquina e o rosto do viajante ficarem livres.
@@ -101,3 +101,18 @@ Conferido pela onda e pelo Whisper em janela curta (`palavras.js` e `palavras.js
 
 ### Conferência
 antes-de-gravar: regras ✅ (três avisos: sem parallax, rastro e letra por letra da biblioteca, porque a perspectiva é de verdade), palavras 0, texto encostando 0, nada parado. Quadro sozinho = quadro em sequência em 47 tempos, ordem direta e inversa. Tempo de desenho: em média 0,05 s por quadro, no máximo 0,13 s.
+
+### Júri e consertos (01/01/2027, nota 8,4)
+**Obrigatórios**
+1. **IMPACTOS (188 a 191,4) e ALTERNATIVA (204,9 a 209,5):** a câmera gira um pouco, os três ficam inteiros à esquerda e a placa abre à direita, sem tocar neles. De 209,4 a 210,25 a câmera sobe até o céu, e só então entram os três degraus; em 225,55 ela já desceu.
+2. **Profundidade:** postes, árvores e pessoas agora são desenhados numa fila só, do fundo para a frente (`povo(t, FR)`). O poste da esquerda foi para X −540, Z 985, e o da direita para X 540, Z 280. A vara caída não cruza mais nenhum poste.
+3. **Mostrador no céu:** desenhado logo depois do céu, atrás das casas e das pessoas.
+4. **Pantufas (127,2 a 128,4):** a câmera abre, e o rosto da analista e as duas pantufas aparecem inteiros, com orelha e tudo; a mesa ficou mais alta. A placa só entra em 128,4, com ela já à esquerda.
+5. **Ateliê:** saiu a persiana. A arquiteta segue trabalhando, e no plano do quintal a janela fica fora do quadro.
+6. **Instaladora:** só aparece depois de 101,9 s, andando do fundo do quintal até o painel.
+7. **“toc” do final:** os três mais baixos, longe da faixa do professor.
+8. **“Bom dia, Lucas!”:** de 233,35 a 234,6, mais alto, menor e mais à esquerda; o chapéu fica livre. “Bom dia, Ana!” de 234,6 a 235,4.
+
+**Opcionais (todos feitos)**
+- a) os três espalhados na calçada, de 36 a 39 s · b) céu de madrugada, sem sol (`NOITE`); o sol nasce a partir do “Trim!” · c) a máquina do balcão cresce junto com a casa dela · d) o viajante sai andando por trás da placa (183,2 a 184,0) · e) HABILIDADES mais à direita, com mala e viajante livres · f) braços do acordador para baixo enquanto ele anda · g) a floreira sobe por baixo do quadro, sem ficar transparente · h) plano do ateliê mais aberto, com a bota acima da legenda · i) títulos sobem sem passar do ponto (`tituloC`) · j) a Ana sem presilha, de brincos · k) o relógio de ponto desceu na parede (Y 300), e a mão da Júlia acompanha a ponta do ponteiro.
+- **Achado na revisão:** ícone e texto de HABILIDADES com mais de 12 px de folga.
