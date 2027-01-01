@@ -37,7 +37,7 @@ Como a voz sabia? Olhe para a caixa de água da vila. Ela é como um site: guard
 CPF é o Cadastro de Pessoas Físicas, o número de identificação de cada pessoa. E aquilo era um vazamento de dados: quando dados de muitas pessoas escapam e caem nas mãos de criminosos. Ao lado da poça, alguém encheu um baldinho.
 
 [voz macia na ligação; tensão no fim]
-Trim! Aqui é da central da loja de cobertores. O seu CPF, eu já tenho. Só falta o código que chegou ao seu celular! E parecia confiável! Confiável é quem merece confiança. O Seu Pelicano abriu o bico.
+Trim! Aqui é da central da loja de cobertores. O seu CPF, eu já tenho. Só falta o código que chegou ao seu celular! E a voz parecia confiável! Confiável é quem merece confiança. O Seu Pelicano abriu o bico.
 
 [suspense; depois firme, com pausa antes e depois da regra]
 Mas o bico é comprido, e deu tempo de a Bia pensar: os dados são verdadeiros. E a voz? Regra de ouro: saber os seus dados não prova que a pessoa é de confiança.
@@ -52,13 +52,13 @@ Era o golpe da falsa central: o golpista finge ser atendente de uma empresa, com
 O seu pacote está preso, pague a taxa neste link! É a falsa entrega. Pacote é uma encomenda. Taxa é um valor cobrado. No golpe, é a desculpa para pedir dinheiro. E link é um endereço: um toque abre uma página da internet.
 
 [com carinho, mais devagar; orgulhoso no fim]
-O avestruz já tinha pagado. De vergonha, escondeu a cabeça num vaso. A Bia sentou ao lado: a culpa é de quem engana. E ele fez uma coisa corajosa: contou para a vila inteira.
+O avestruz já tinha pagado. De vergonha, se escondeu atrás de um vaso. A Bia sentou ao lado: a culpa é de quem engana. E ele fez uma coisa corajosa: contou para a vila inteira.
 
 [assustado e engraçado no pavão; aliviado no fim]
-Plim! Para o pavão: atualize o cadastro, ou vai perder a conta! E as fotos da minha cauda?! É o golpe do confirme os dados: um susto, para você entregar tudo. O pavão respirou e não tocou em nada.
+Plim! Para o pavão: atualize o cadastro, ou perde a conta! E as fotos da minha cauda?! É o golpe do confirme os dados: um susto, para você entregar tudo. O pavão respirou e não tocou em nada.
 
 [prático e animado]
-E depois de um vazamento? Troque a senha daquele site e de onde ela se repetia. Ative as duas etapas: além da senha, a conta pede um código. E desconfie de quem já sabe tudo sobre você.
+E depois de um vazamento? Troque a senha daquele site e de onde ela se repetia. Ative as duas etapas: além da senha, a conta pede um código. E desconfie de contatos que já sabem tudo sobre você.
 
 [sereno na resposta; surpresa no mosquito; pausa no último trim; comemorando]
 Trim! Eu sei tudo sobre o senhor! O fone foi até o bico, sem pressa. Que bom! Eu sei a regra de ouro. Clac! Atrás da poça, de funil na boca, o dono da voz: um mosquito! Trim! Todo mundo gelou. Era a vizinha, chamando para o lanche. Missão cumprida!

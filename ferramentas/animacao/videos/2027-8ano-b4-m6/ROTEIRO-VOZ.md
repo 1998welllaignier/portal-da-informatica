@@ -28,7 +28,7 @@ Na vila dos pescadores, uma tal de Sereia Verdadeira manda mensagem para todo mu
 No cais, cinco vagas esperam cinco barcos. Farol claro, barco chega. Mas, no ensaio, o Léo pôs todas as dicas de uma vez, com letra de formiga, e falou sem respirar. Subiu uma neblina! O barquinho amarelo, o da vovó, rodou feito pião.
 
 [divertido nos trins; aliviado no fim]
-E, no exemplo, ele tinha posto o telefone verdadeiro do faroleiro. Trim! Trim! Trim! A vila inteira ligou para o coitado. Apaga, apaga! A Bia guardou tudo e disse: vamos arrumar essa luz.
+E, no exemplo, o Léo tinha posto o telefone verdadeiro do faroleiro. Trim! Trim! Trim! A vila inteira ligou para o coitado. Apaga, apaga! A Bia guardou tudo e disse: vamos arrumar essa luz.
 
 [claro, um conselho de cada vez]
 Primeiro: uma dica por slide, que é cada página da apresentação. Num cartaz, uma dica por parte. Assim, fica fácil de lembrar. Segundo: uma imagem em cada dica, porque ajuda a entender. A Bia desenhou a sereia digitando com o rabo.

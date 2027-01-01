@@ -35,7 +35,7 @@ Texto conferido com a fonte (Missão 6 inteira) e com as atividades (m6, rv, rc 
 | 13 | Onde eu uso isso?… um trabalho | T15 Onde eu uso | Adesivos do dia a dia | Guia na mesa da família; apresentação na sala de aula; um colega mostra um desenho, e o outro aponta com a mão aberta | wipe na entrada |
 | 14 | Agora é com vocês… o farol! | T16 Chamada final | Cartão final animado | Botão “▶ Missão 6”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** o barquinho amarelo vai embora reto, sem rodar, e pisca a lanterna; o farol pisca de volta | — |
 
-**Contagem:** 15 cenas · 545 palavras. **Efeitos:** pullback 1/2 · match cut 1/2 · track matte 1/1 · glitch 1/2. **Câmera:** giro com o facho (1 e 12), do alto (2), aproximar (6, 12), ao longo do cais (9 e 10), afastar (12).
+**Contagem:** 15 cenas · 546 palavras. **Efeitos:** pullback 1/2 · match cut 1/2 · track matte 1/1 · glitch 1/2. **Câmera:** giro com o facho (1 e 12), do alto (2), aproximar (6, 12), ao longo do cais (9 e 10), afastar (12).
 **Personagem em cena:** Léo ou Bia em 1, 2, 3, 4, 5, 6, 7 (pequenos, ao lado da vela), 9, 10, 11, 12 e 14 (12 de 15).
 **Termos e onde são explicados:** guia de privacidade (1) · slide (4) · rubrica, critério (8) · dado pessoal (9) · atraente (10) · feedback (11).
 **Perguntas rápidas:** 1 → cena 4 · 2 → cena 9 · 3 → cena 11 · 4 → cena 8 · 5 → cena 5.

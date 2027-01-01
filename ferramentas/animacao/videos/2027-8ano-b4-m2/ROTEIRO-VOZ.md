@@ -40,7 +40,7 @@ Ali moram seis exemplos da lei. A plantinha da saúde. A da religião. A da opin
 A da origem racial ou étnica. A do dado genético, como o DNA: a receita do corpo, guardada nas células. E a da biometria: características do corpo usadas para identificar. É a digital, ou o rosto que desbloqueia o celular.
 
 [sério e respeitoso, mais devagar]
-Por que tanto cuidado? Os gafanhotos leram a plantinha da joaninha. Quando ela chegou, todos mudaram de banco. Um dado sensível exposto pode levar à discriminação: tratar alguém de forma injusta por causa de quem ele é. O Léo parou de sorrir.
+Por que tanto cuidado? Os gafanhotos leram a plantinha da joaninha. Quando ela chegou, todos foram sentar longe dela. Um dado sensível exposto pode levar à discriminação: tratar alguém de forma injusta por causa de quem ele é. O Léo parou de sorrir.
 
 [admirado; firme na explicação; divertido no fim]
 Então chegou a jardineira, de chapelão e luvas douradas. No crachá: LGPD, Lei Geral de Proteção de Dados. É a lei que protege os dados pessoais no Brasil. Empresas e governo precisam cuidar dos dados! Os gafanhotos saíram na ponta dos pés.

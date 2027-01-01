@@ -43,10 +43,10 @@ Vamos ler? Primeira: nome completo. Segunda: endereço. Terceira: telefone. Quar
 A sexta: documentos, como o CPF e o RG. CPF é o Cadastro de Pessoas Físicas, o número de identificação de cada pessoa no Brasil. RG é o Registro Geral, a carteira de identidade. E a sétima é a localização: onde você está agora. Atrás das bolinhas! Assim, até o Léo achava.
 
 [investigando; em tom de descoberta no fim]
-Ele também soltava umas pistas por aí. Gosta de melancia. Sozinha, essa pista não diz quem é. Só que a Bia juntou outras: toca cavaquinho, ensaia às quintas, mora no rolo de veludo. Pronto: só podia ser ele! Juntas, informações soltas podem identificar.
+Ele também soltava umas pistas por aí. Gosta de melancia. Sozinha, essa pista não diz quem é. Só que a Bia juntou outras: toca cavaquinho, ensaia às quintas, mora perto do veludo. Pronto: só podia ser ele! Juntas, informações soltas podem identificar.
 
 [em voz baixa, revelando o segredo]
-E quem inventou aquele cadastro? Um ganso de bigode postiço. Era um golpista: quem engana para tirar vantagem. O chapéu nunca existiu. Mas ele ficou com uma cópia de cada etiqueta. E começou a costurar.
+E quem inventou aquele cadastro? Um ganso de bigode postiço. Era um golpista: quem engana para tirar vantagem. O chapéu nunca existiu. Mas o ganso ficou com uma cópia de cada etiqueta. E começou a costurar.
 
 [sério, um perigo de cada vez]
 Costurou uma fantasia de camaleão! Com os seus dados, um golpista pode fingir ser você. Pode descobrir onde você mora. E pode criar golpes mais convincentes: a mensagem falsa que sabe o seu nome até parece verdadeira.
