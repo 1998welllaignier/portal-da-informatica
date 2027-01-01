@@ -83,7 +83,7 @@ Z 0–2140       QUINTAL (X -1100 a 1140), com cerca e portão; o ônibus nasce 
 Z -900–0       CASA (X -800 a 1100: cozinha, porta de vidro, armário, televisão) · PONTO DE COLETA (caixa em 1690) · jardim · OFICINA (X 2760 a 3810, balcão em 3190 a 3320)
 Y 60000        o espaço (Terra, satélite e o ônibus)
 ```
-- **Um lugar só.** Sem corte da 1 à 10: a câmera sai da cozinha pela porta aberta, corre a estrada, sobe e volta ao quintal. Três nuvens cobrem a tela nas trocas de altura (114,1 · 151,0 · 169,5 s). Transições: 1 cortina, 11 cortina reta, 13 cortina, 14 para cima, 15 cortina. Na 11 e na 12, a câmera desliza de porta em porta, e a dupla vai junto.
+- **Um lugar só.** Sem corte da 1 à 10: a câmera sai da cozinha pela porta aberta, corre a estrada, sobe e volta ao quintal. Três nuvens cobrem a tela nas trocas de altura (114,0 · 151,0 · 169,4 s). Transições: 1 cortina, 11 cortina reta, 13 cortina, 14 para cima, 15 cortina. Na 11 e na 12, a câmera desliza de porta em porta, e a dupla vai junto.
 - **Voo assinatura (110,9 a 113,5 s):** um balão listrado se enche no teto, o ônibus sobe, a câmera gira e mostra casa, mina, lixo e data center, com o caminho tracejado. No espaço não há balão.
 - **Uma peça só para o celular e o ônibus** (`onibus` + `frenteFone`): cresce, ganha comprimento, porta, janelas, rodas e lança, com o mesmo rosto e a mesma trinca. Na 10, encolhe de volta (184,2 a 185,0). A trinca some em “tela nova” (212,9).
 - **Balança:** a grande fica na ponta de uma lança, ao lado do para-choque (assim não tampa o rosto nem os faróis). O placar do alto usa a mesma função (`balanca`). Pesos em `CAIF` e `CAIL`: 56,5 · 77,1 · 97,4 · 148,2 · 161,6 · 168,6 · 192,0 · 200,3 · 218,2 · 229,1 s. Na 13 o placar vem para o meio da tela e vira a grande: sobram só uma balança e uma flor.
@@ -93,12 +93,28 @@ Y 60000        o espaço (Terra, satélite e o ônibus)
 - **Cena 11:** o controle com fita vai para a coleta; por isso, na 13, a televisão é desligada **no botão do próprio aparelho**, e não por um controle.
 - **Cena 12:** a técnica recebe o celular por cima do balcão, e ele reaparece pronto, entre estrelinhas. Nada aberto.
 - **Cena 14:** o primeiro celular da gaveta não tem trinca (não é o do Rafa), e o terceiro adesivo diz “apagar a luz do quarto vazio”.
-- **Final (5,4 s):** o ônibus passa pela estrada, para, buzina e segue, com FIM DA EXCURSÃO! no teto.
+- **Final (5,4 s):** o ônibus entra pela estrada, para virado para a câmera e fica buzinando até o fim, com FIM DA EXCURSÃO! no teto; rosto, balança e flor à vista, e a dupla na grama.
 - **Definições inteiras na tela:** MINERAÇÃO 3,3 s · LIXO ELETRÔNICO 12 · DATA CENTER 7,5 · SERVIDORES 5 · SATÉLITE 4,4 · DESMATAMENTO 4,7 · DETER 11 · PRODES 6 · SENSOR 3,7 · PONTO DE COLETA 4,6 · NINGUÉM ABRE APARELHO 4.
 - **Saíram do plano:** match cut, pullback, isométrico e holofote das funções da casa. Letra-janela 1 · falha digital 0 · nenhuma peça 3D, emoji do sistema, marca ou logotipo.
-- **Etiquetas neutras:** NA COZINHA, QUE ÔNIBUS É ESSE?, PRIMEIRA/SEGUNDA/TERCEIRA PARADA, E AGORA?, LÁ EM CIMA, OLHOS DO INPE, MAIS PARADAS, OS DOIS LADOS, EM CASA, FALTAVA ELE, DE VOLTA, NO DIA A DIA.
+- **Etiquetas neutras:** NA COZINHA, QUE ÔNIBUS É ESSE?, PRIMEIRA/SEGUNDA/TERCEIRA PARADA, E AGORA?, LÁ EM CIMA, OLHOS DO INPE, MAIS PARADAS, OS DOIS LADOS, O QUE FAZER?, FALTAVA ELE, DE VOLTA, NO DIA A DIA.
 - **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (palavras.js e palavras.json), em todas as cenas menos 14 e 15. Os que mais mudaram: 4, “pilhas” 63,97 e “carregadores” 64,82 · 7, “satélite” 115,02 · 8, “Plim” 148,22 · 9, de “sozinho” (156,00) a “regar” (160,93) · 11, “funciona” 189,60 e “doar” 191,70. O texto não mudou.
 - **Conferido:** 47 tempos em ordem direta e inversa, idênticos; cerca de 4 ms por quadro.
+
+### Júri e consertos (nota 8,3 · 10 obrigatórios)
+1. **Final:** a traseira do ônibus só é desenhada quando a câmera está mesmo atrás dele. Ele para e buzina até o fim; a dupla saiu da faixa branca da pista e foi para a grama.
+2. **DETER e PRODES:** uma clareira pequena embaixo de cada alerta, com a mesma forma das três peças da conta (`FORMA`, `clareira`); vale também para a foto e para o jornal.
+3. **Montanha de lixo** com a mesma cara de longe e de perto.
+4. **Chegada (222,5 s):** a bandeirinha foi para a tela do celular, e o aparelho ficou um palmo longe da bochecha do Rafa.
+5. **“RECALCULANDO ROTA!”** com balão mais largo, nas duas vezes.
+6. **Júlia brava** (102 a 106 s): sobrancelha franzida, sem sorriso, e balão mais baixo.
+7. **Etiqueta** “EM CASA” virou “O QUE FAZER?” (serve para a casa e para o ponto de coleta).
+8. **Celulares voadores** (55,5 s): só saem depois da placa MINERAÇÃO e passam por baixo do placar.
+9. **Pés e banquinho** acima da legenda nas cenas 11 e 13.
+10. **Faróis:** duas piscadas com facho e halo a partir de 106,9 s.
+
+**Opcionais, todos feitos:** a) rótulos da balança somem antes do giro · b) a balança se recolhe no para-choque enquanto a câmera dá a volta (`DOBRA`, 101,4 s) e o ônibus fica fora do quadro na hora do sensor · c) giros mais lentos · d) atendente atrás da caixa e entrega do celular à vista · e) celular triste ou sério na hora certa · f) definições acendem por partes · g) satélite na frente da Terra em “fotografar o planeta” · h) gotas somem antes do prato · i) placar pulsa pouco · j) DOAR! até 193,2 · k) “TELA NOVA!” na parede lisa · l) atendente e técnica sem a presilha da Júlia · m) Júlia inteira na oficina · n) nomes do voo 0,3 s antes e nuvem mais azul.
+
+**Achados na revisão:** a cerca passava por cima do ônibus na saída (43 s) · o satélite sobrava atrás dos cartões · em 168,5 s o ônibus chegava escondido pela placa “menos combustível” (agora desce à esquerda).
 
 ### Peças reutilizáveis
 - **Ônibus-celular:** `BUS(t)` (estado), `onibus`, `frenteFone` (`o.cara`, `o.fala`, `o.farol`, `o.trinca`), `preparaFace` + `naFace` (qualquer figura colada numa face em pé, na perspectiva certa e sem emenda; chamar **antes** de desenhar o lugar), `celMao` (celular na mão de alguém), `naPorta` (subir e descer).
