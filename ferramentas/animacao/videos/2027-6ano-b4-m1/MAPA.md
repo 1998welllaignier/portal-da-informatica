@@ -11,22 +11,22 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-4bim.md`, Missão 1 i
 
 **Regra do jogo:** a **etiqueta** da caixa (rótulo: “ETIQUETA”) com quatro linhas vazias: DESTINO, ORIGEM, NÚMERO DE ORDEM, DADOS. Os nomes só aparecem quando a voz os diz: dois na cena 5, dois na 6. Depois, no alto da tela, uma fila de **nove quadradinhos** (rótulo: “CHEGARAM”) enche na ordem de chegada (8) e se arruma pelo número (9); o 6 fica vazio até a 12.
 
-**As nove caixas (iguais do começo ao fim):** 1 bocão · 2 cabeça (olhos) · 3 pescoço · 4 peito · 5 patas da frente · **6 barriga** · 7 patas de trás · 8 rabo · 9 ponta do rabo.
+**As nove caixas (iguais do começo ao fim):** 1 bocão · 2 cabeça (olhos) · 3 pescoço · 4 peito · 5 patas da frente · **6 barriga** · 7 patas de trás · 8 cauda · 9 ponta da cauda.
 
 **A planta (mundo em perspectiva; X = direita, Z = fundo):** à frente, o quintal da Lara (Z perto), com a mesa de desmontar e a rampa da esteira; a esteira sai dali e vai para o fundo: **primeira curva** (com a cerca onde ele entala) → **ponte** → **túnel** → **ladeira** com a barraquinha de pipoca ao lado → **casa do tio**, lá no alto, com a varanda. Tudo num lugar só, sempre nos mesmos endereços.
 **Voo assinatura (cena 7):** a câmera segue as nove caixas rente à esteira, passa pela ponte, atravessa o túnel, sobe a ladeira e termina alta, com a estrada inteira e as encomendas dos outros no mesmo quadro.
 
 | Cena | O que a voz diz | Tipo | Estilo | O que acontece (na ordem da voz) | Efeitos (5.7) |
 |---|---|---|---|---|---|
-| 0 | Título | T1 Abertura | Abertura de Oscar | A estrada sobe e desce até o horizonte; **PACOTES** com a esteira dentro das letras; uma caixa com um rabo de fora passa abanando; subtítulo “O JACARÉ QUE VIAJOU EM PEDAÇOS”; faixa “Prof. Welington Laignier” | parallax · track matte em PACOTES |
-| 1 | O Bruno foi passar… ronc! | T2 Problema | Personagem atuando | Bruno na varanda do tio, de pijama, abraça o vazio; balão com o jacaré; no quintal da Lara, a câmera corre o bicho da boca ao rabo (a cabeça da Lara dá a escala); a barriga treme: RONC! | deslizar ao longo do jacaré |
+| 0 | Título | T1 Abertura | Abertura de Oscar | A estrada sobe e desce até o horizonte; **PACOTES** com a esteira dentro das letras; uma caixa com uma cauda de fora passa abanando; subtítulo “O JACARÉ QUE VIAJOU EM PEDAÇOS”; faixa “Prof. Welington Laignier” | parallax · track matte em PACOTES |
+| 1 | O Bruno foi passar… ronc! | T2 Problema | Personagem atuando | Bruno na varanda do tio, de pijama, abraça o vazio; balão com o jacaré; no quintal da Lara, a câmera corre o bicho da boca à cauda (a cabeça da Lara dá a escala); a barriga treme: RONC! | deslizar ao longo do jacaré |
 | 2 | Entre as duas casas… um sofá | T2 Tentativa → erro | Mundo em perspectiva | A esteira anda com encomendas de tamanhos variados; Lara aperta o botão da rampa e o jacaré sobe; na curva, ele fica atravessado entre as cercas; atrás param, uma a uma: tuba, banheira, sofá | tremida leve no entalo |
-| 3 | Inteiro, não dava… abanar | T8 Processo | Personagem + mesa | O jacaré volta ao quintal; nove zíperes brilham e abrem (sem susto: ele ri de cócegas); nove caixas numeradas; a câmera mostra a 1 (bocão), a 6 (barriga) e a 9 (ponta do rabo, balançando a tampa) | som de zíper · motion blur |
+| 3 | Inteiro, não dava… abanar | T8 Processo | Personagem + mesa | O jacaré volta ao quintal; nove zíperes brilham e abrem (sem susto: ele ri de cócegas); nove caixas numeradas; a câmera mostra a 1 (bocão), a 6 (barriga) e a 9 (ponta da cauda, balançando a tampa) | som de zíper · motion blur |
 | 4 | Na internet também é assim… internet | T5 Conceito-chave | Tela viva + adesivo | Um celular com uma foto (um ipê); placa **ARQUIVO** com quatro ícones (foto, texto, música, vídeo) que entram com a voz; a foto se divide em quadradinhos; placa **PACOTE = UM PEDAÇO PEQUENO DA INFORMAÇÃO** (3 s, com respiro) | mask reveal em PACOTE |
 | 5 | A Lara soltou a caixa um… voltar | T2 Erro → T5 | Mundo + etiqueta grande | A caixa 1, lisa, roda duas vezes na pista e volta para a Lara; ela cola a etiqueta; DESTINO = PARA ONDE VAI (casa do tio) e ORIGEM = DE ONDE SAIU (casa da Lara); uma setinha de volta acende na origem | glow na linha falada |
 | 6 | Falta uma coisa… Tudo pronto! | T5 Conceito | Etiqueta grande | NÚMERO DE ORDEM = A POSIÇÃO; carimbos 1, 2, 3 e, de uma vez, até 9; a caixa 6 fica de vidro por um instante: DADOS = O PEDAÇO; nove caixas etiquetadas em fila | split text nos números |
 | 7 | Lá foram as nove… Ronc! | T4 Caminho (**voo assinatura**) | Mundo em perspectiva | As caixas entram nos vãos entre as encomendas dos outros, e a tuba passa também; ponte, túnel, ladeira; cheiro de pipoca em fitinha; a caixa 6 estremece e se inclina para a beirada; **não mostrar** ela saindo | motion blur · pullback (1/2) |
-| 8 | Na casa do tio… no nariz! | T2 Erro (comédia) | Personagem atuando | As caixas batem na varanda nesta ordem: 8, 3, 5, 1, 9, 2, 7, 4; os quadradinhos enchem nessa ordem; Bruno fecha os zíperes sem olhar; a câmera abre: rabo na testa, pata no nariz | aproximar no rosto do jacaré |
+| 8 | Na casa do tio… no nariz! | T2 Erro (comédia) | Personagem atuando | As caixas batem na varanda nesta ordem: 8, 3, 5, 1, 9, 2, 7, 4; os quadradinhos enchem nessa ordem; Bruno fecha os zíperes sem olhar; a câmera abre: cauda na testa, pata no nariz | aproximar no rosto do jacaré |
 | 9 | O bocão bufou… Cadê o seis? | T5 Conceito → T2 | Personagem + fila de números | O bocão fala; os quadradinhos se arrumam pelo número; placa **REMONTAR = JUNTAR NA ORDEM CERTA DE NOVO**; Bruno conta com o dedo e para no vão vermelho entre o 5 e o 7 | mask reveal em REMONTAR · holofote no vão |
 | 10 | Sem a barriga… Só a seis | T2 Descoberta | Personagem atuando | O jacaré sem barriga, curtinho, olha para trás, ofendido; ao lado, uma lagartixa idêntica; Bruno aproxima a lupa da ORIGEM de uma etiqueta; o aviso voa para a Lara: “FALTA A 6”; oito caixas ganham ✓ | — |
 | 11 | Mandar outra vez… precisa | T5 Conceito | Adesivo → quintal | Placa **REENVIAR = MANDAR OUTRA VEZ**; no celular, só um quadradinho da foto sai de novo, e a foto continua inteira no aparelho; corte para a Lara abrindo um armário: BARRIGA RESERVA | mask reveal em REENVIAR |
@@ -58,7 +58,7 @@ Texto conferido com a fonte (`fontes/informatica-6ano-2027-4bim.md`, Missão 1 i
 **Cuidados de montagem:**
 - Contar sempre **nove** caixas; na cena 8 chegam **oito**. Nenhum quadro da 8 mostra a 6, e ninguém comenta.
 - Na 7, a barriga só se inclina. Se ela for vista caindo, a cena 9 perde a graça.
-- Na 8, a montagem errada precisa ter o rabo na testa e uma pata no nariz ao mesmo tempo.
+- Na 8, a montagem errada precisa ter a cauda na testa e uma pata no nariz ao mesmo tempo.
 - Sem a barriga, o jacaré continua com a mesma largura e fica só mais curto.
 - A barriga nova e a perdida são parecidas, mas a perdida tem uma costurinha em estrela e a pipoca. Não trocar.
 - As encomendas dos outros mudam de dono e de tamanho, sem nome, logotipo nem endereço.

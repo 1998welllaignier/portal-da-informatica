@@ -28,7 +28,7 @@ O Bruno foi passar uns dias na casa do tio e esqueceu o mais importante: o jacar
 Entre as duas casas passa a Estrada que Anda: uma esteira comprida, cheia de encomendas de todo mundo. A Lara pôs o jacaré inteiro. Ele entalou na primeira curva! Atrás dele, parou tudo: uma tuba, uma banheira, um sofá.
 
 [tendo uma ideia; divertido]
-Inteiro, não dava. Mas o jacaré tinha zíperes! Zip, zip, zip! Virou nove pedaços, um em cada caixa. O bocão, na um. A barriga, na seis. E, na nove, a ponta do rabo, que não parava de abanar.
+Inteiro, não dava. Mas o jacaré tinha zíperes! Zip, zip, zip! Virou nove pedaços, um em cada caixa. O bocão, na um. A barriga, na seis. E, na nove, a ponta da cauda, que não parava de abanar.
 
 [explicando com calma; destaque em arquivo e em pacotes]
 Na internet também é assim. Uma foto, um texto, uma música ou um vídeo guardado no computador é um arquivo. Quando você manda uma foto, ela não vai inteira. O aparelho divide a foto em pacotes. Pacote é um pedaço pequeno da informação que viaja pela internet.
@@ -43,7 +43,7 @@ Falta uma coisa na etiqueta: o número de ordem. Ele mostra a posição de cada 
 Lá foram as nove, no meio das encomendas dos outros! Pedaços pequenos dividem a estrada com todo mundo, e ninguém entala. Passaram a ponte, o túnel, a ladeira. Aí, a caixa seis sentiu um cheirinho de pipoca. Ronc!
 
 [apressado; surpresa engraçada no fim]
-Na casa do tio, as caixas chegaram fora de ordem. Na internet, isso também acontece. O Bruno nem olhou os números: foi fechando os zíperes na ordem de chegada. Ficou um jacaré com o rabo na testa e uma pata no nariz!
+Na casa do tio, as caixas chegaram fora de ordem. Na internet, isso também acontece. O Bruno nem olhou os números: foi fechando os zíperes na ordem de chegada. Ficou um jacaré com a cauda na testa e uma pata no nariz!
 
 [bravo de brincadeira; explicando; espanto no fim]
 O bocão bufou: Bruno, olhe os números! É o número de ordem que ajuda a remontar: juntar os pedaços na ordem certa de novo. Um, dois, três, quatro, cinco, sete… Sete? Cadê o seis?
