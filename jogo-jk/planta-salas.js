@@ -58,7 +58,7 @@
   /* banheiros: um de cada montado pelo professor, igual nos dois andares; cabine acessível com porta própria */
   const BR = "#ffffff", banheiro = (pl, masc, id, x0, x1, portas) => {
     const X = d => masc ? 2.69 - d : d, L = masc ? "o" : "l", O = masc ? "l" : "o", xp = x0 + .08 + X(1.575), zp = 5.2;
-    pl.paredes.push({ de: [masc ? xp : x0, zp], ate: [masc ? x1 : xp, zp], alt: 3, cor: BR, liso: [[masc ? xp - .08 : x0 + .08, masc ? x1 - .08 : xp + .08, -1, BR], [masc ? xp + .08 : x0 + .08, masc ? x1 - .08 : xp - .08, 1, BR]] },
+    pl.paredes.push({ de: [masc ? xp : x0 + .06, zp], ate: [masc ? x1 : xp, zp], alt: 3, cor: BR, liso: [[masc ? xp - .08 : x0 + .08, masc ? x1 - .08 : xp + .08, -1, BR], [masc ? xp + .08 : x0 + .08, masc ? x1 - .08 : xp - .08, 1, BR]] },
       { de: [xp, zp], ate: [xp, 7.3], alt: 3, cor: BR, liso: [[masc ? zp + .08 : zp - .08, 7.22, 1, BR], [masc ? zp - .08 : zp + .08, 7.22, -1, BR]] });
     sala(pl, { id, nome: masc ? "Banheiro masculino" : "Banheiro feminino", x0, z0: 0, x1, z1: 7.3, k: 1.02, placa: { x: portas[0], z: 7.4, dir: "s" }, abre: [(x0 + x1) / 2, 7.3] }, [
       [FP, portas[0] - x0 - .08, 7.08, "n", { larg: .86, v: masc ? 2 : 0 }], [FP, portas[1] - x0 - .08, 7.08, "n", { larg: .9, v: masc ? 0 : 2 }],

@@ -72,3 +72,5 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - **Mural**: desenho nosso (lápis, livros e formas), sem rosto de ninguém.
 - **De propósito, sem**: nome de rua e de loja, placa de carro, caixas de energia, câmeras e cadeados. O portão da rua é um desenho simples, sempre fechado; a passagem do pátio para trás é só para o aluno passear no mapa.
 - O aluno não atravessa a guia: a rua é só para olhar.
+- **Corredor da cozinha** (planta do projeto): 1,51 m de largura, entre a cozinha e o banheiro feminino, com porta nas duas pontas; é por ele que se chega atrás do prédio.
+- **Esquina**: farmácia de três andares (térreo e sobrado vermelhos, último andar branco com varanda), loja de toldo vermelho e a rua que segue em frente.
