@@ -113,3 +113,5 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 82 | 8º 3º bim M3 · Vieses e bolhas | 4:15 |
 | 83 | 8º 3º bim M4 · Termos de uso | 4:24 |
 | 84 | 8º 3º bim M5 · Permissões dos aplicativos | 4:19 |
+| 86 | 8º 3º bim M7 · Checagem de fatos | 4:36 |
+| 87 | 8º 3º bim M8 · O algoritmo do feed | 4:06 |
