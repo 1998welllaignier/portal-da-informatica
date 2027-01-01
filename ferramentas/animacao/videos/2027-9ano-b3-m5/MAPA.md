@@ -58,3 +58,44 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 5 i
 2. O exemplo do tom de pele é o da apostila (uma IA treinada quase só com fotos de pessoas de pele clara). Juntá-lo ao reconhecimento facial, na mesma cena, foi escolha minha; a cena não traz número nem caso real.
 3. As etapas são quatro e os combinados são quatro (o de conferir está na cena 10, os outros três na 11).
 **Revisão independente (31/12/2026):** trocas de texto feitas na voz; vale o `falas.txt`. Se uma linha da tabela citar a frase antiga, siga a voz.
+
+## O que mudou na montagem (01/01/2027)
+### A planta (vista do alto; X = direita, Z = fundo, Y = altura)
+Um lugar só. Júlia e Rafa = 337 de altura; o Quá = 240; a pata de colar = 216; patos do lago = 155; portão 546 (letreiro de 408 a 546); cerca 104.
+```
+Z 6750–7450  árvores da outra margem      Z 11500 e 14000  serras
+Z 1900–6300  O LAGO (margem de areia ondulada)      patos de Z 2120 a 4500 · banana boiando (720, 2260) · pata de colar na 13 (720, 2060)
+Z 1720–1730  grama de dentro: mochila (130) · patinete (890)
+Z 1500  CERCA baixinha, de ponta a ponta ........ PORTÃO (X 790, vão de 560 a 1020)
+Z 1400  TOCO do porteiro (X 400)
+Z 1330  Júlia (−180) · Rafa (90) · lugar de cada visitante (1230)      a fila chega pela direita
+Z 1280  ÁLBUM no cavalete (X −1000, 660 de largura) · Rafa (−1480) e Júlia (−520) dos dois lados
+Z 1000–1060  AS QUATRO PEGADAS: 1 (−820) · 2 (−435) · 3 (−50) · 4 (335), no caminho de terra que sai do lugar do ovo e vai até o portão
+Z 900  lugar do ovo: o carrinho para em X −1500      Z 1150  toco com o tablet do chatbot (X 2720), do lado de fora, com a pata (2480)
+```
+- **Um lugar só, sem corte, da abertura à 6, na 8 até o portão da 9, na 10 e na 13.** Transições: cortina (7), reta (8), portão que vira filtro do e-mail (146,9), cortina (10), para cima (11), reta (12), cortina (13), para cima (14), cortina (15).
+- **Voo assinatura:** 37,3 a 39,6 s, do peito do Quá até o alto, com as quatro pegadas, o portão e o lago no mesmo quadro; volta de 44,5 a 46. De novo na 8: começa do alto (120,8) e desce até a pegada 3 (122,9).
+- **Pegadas:** 1 verde em 53,4 · 2 em 62,6 · 4 VERMELHA em 66,7, apaga em 131,0 (“Tudo”) · TESTAR ganha o nome em 127,1 e acende em 144,65 · 4 verde em 146,1. O painel do alto repete as quatro, sempre no mesmo lugar, com um risco cinza no lugar do nome até a voz dizer. Na 4, o salto por cima da 3 está à vista (64,96 a 65,83), e ninguém comenta.
+- **O Quá** é sempre desenhado de frente. As asas são braços de mola que esticam até o visitante; quando cruzam, a mão dá a volta por fora, sem passar no rosto. No toque, o carimbo deixa uma ficha no ar, acima da coisa: nada cobre o visitante.
+- **O ovo de metal** tem dobradiça: a tampa abre para o lado e vai embora com o carrinho.
+- **Cena 2:** no lugar do espelho d’água (ele ficaria do lado de dentro da cerca), um pato de verdade para na frente do Quá, e ele fica com um “?”: prova melhor que ele não sabia o que era um pato.
+- **Patos do lago:** só amarelos até a 9 (por isso o Rafa só tinha foto de pato amarelo); de todas as cores na 13, com a pata de colar na frente.
+- **Álbum:** fechado até “juntou fotos”. Primeira leva: 6 patos amarelos; pedras, malas, bola vermelha e guarda-chuva roxo. Etiquetas só em “resposta certa”. Álbum novo: 3 amarelos, 2 brancos, 2 cinzentos, 2 malhados; do outro lado, girassol, patinete, capacete, regador e guarda-chuva amarelos. **Banana e pata de colar não entram no álbum**: são as “fotos novas” da 9.
+- **Mochila:** nas costas (0 a 74,7), na mão, a asa do Quá a leva para dentro (77 a 77,6), fica lá até “Tudo de novo!”, volta às costas e vai abraçada na 13. A banana e o patinete saem correndo em “Tudo de novo!”.
+- **Cena 7:** 5 rostos do mesmo tamanho; 12 fotos do treino, só uma de pele escura; a moldura fica em “?” na moça de pele escura, calma, olhando para a câmera.
+- **Cena 9:** nenhuma frase de e-mail; carta com sininho = SPAM, e desce para a gaveta. **Cena 10:** o chatbot é um balãozinho de conversa com olhos, sem semelhança com o Quá nem com aplicativo. **Cena 11:** mural da escola com três cartões.
+- **Cena 12:** os lados são vitórias-régias só com o nome da área e um desenho geral. Falha digital própria de 0,28 s (216,65), só faixas que escorregam dentro do vídeo; a máscara sai e aparece o pato de verdade por baixo.
+- **Cena 13:** luz de fim de tarde; pausa de 229,9 a 230,6 antes do NÃO É PATO.
+- **Final (5,4 s):** as quatro pegadas acendem uma a uma com a voz; o Quá entra, carimba a tela e acena.
+- **Etiquetas neutras:** DIA DE INAUGURAR, É O QUÁ!, OLHE O CHÃO, O QUÁ ESTUDA, A FILA, DE VOLTA ÀS FOTOS, COM GENTE, O CHÃO DE NOVO, HORA DO TESTE, A PATA PERGUNTA, NA ESCOLA, UMA GOTA, NO FIM DA TARDE, NO DIA A DIA.
+- **Definições inteiras na tela:** IA 6,5 s · DADOS 3 · PADRÃO 3,4 · VIÉS 6,9 · RECONHECIMENTO FACIAL 3,8 · TESTAR 4 · SPAM 6,5 · CHATBOT 4,3 · PLÁGIO 4,8 · IMPACTO 3,6 · DEEPFAKE 7 · RECOMENDAÇÃO 3,4.
+- **Tempo das palavras** acertado em todas as cenas pela onda e pelo Whisper, pedaço por pedaço entre as pausas (palavras.js e palavras.json). Maiores diferenças: 2 (“a IA: programas”, meio segundo mais tarde), 12 (“tecnologia causa”, 0,8 s mais cedo). O texto não mudou.
+- **Saíram do plano:** pullback, letra por letra e holofote das funções da casa (o recuo é da câmera do próprio mundo). Letra-janela 1 · nenhuma peça 3D nem emoji do sistema.
+- **Conferido:** 55 tempos em ordem direta e inversa, idênticos; cerca de 25 ms por quadro.
+
+### Peças reutilizáveis
+- **Quá:** `qua` (olhar, pálpebra de certeza, luz, peito que abre, asas que esticam com `sim` / `nao`), `marcaQ` (a marca do carimbo), `BATE_` (vai, bate e volta).
+- **Patos:** `pato` (andando, nadando, de colar, malhado, bico aberto), `pataFrente` (de perto, de frente).
+- **Lugar:** `agua`, `margem`, `cerca`, `arco` (o letreiro aparece inteiro ou não aparece), `folhas` (portão que abre), `caminho`, `toco`, `pegadas` e `contPe` (pegada de pato), `painel`.
+- **Álbum e coisas:** `album`, `fotoA`, `fotoG`, `bananaI`, `patineteI`, `mochilaI`, `malaI`, `pedraI`, `girassolI`, `capaceteI`, `regadorI`, `guardaI`, `bolaI`.
+- **Informação:** `rosto` e `foneR` (rostos com o mesmo tamanho), `tablet`, `caraBot`, `carta`, `sinoI`, `vitoria`, `telaVideo`, `cadeado`, `fichaD`, `cartao11`, `cartao14`.
