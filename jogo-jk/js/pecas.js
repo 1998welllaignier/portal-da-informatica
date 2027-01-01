@@ -103,6 +103,8 @@ window.JK_PECAS = (() => {
         [["n", -.1], ["s", .5]].forEach(([dir, z]) => c.texto.forEach((t, i) => F.push({ t: "placa", x: c.x, y: 3.78 - i * .33, z: c.z + z, w: 3.4, h: .33, dir, texto: t, fundo: TUBO, cor: "#ffffff", borda: 0 }))); },
       /* três bandeiras: estado, país e município, só com as cores principais */
       mastros: c => [["#d8343b", "#ffffff"], ["#1f9d4d", "#ffd54a"], ["#ffd54a", "#1f9d4d"]].forEach(([fundo, faixa], i) => { const x = c.x + (i - 1) * 1.5; cil(x, 0, c.z, .16, .12, "#e2dbcb"); cil(x, .12, c.z, .05, 7.2, TUBO, { n: 6 }); cx(x + .55, 6.35, c.z, 1, .7, .04, fundo); cx(x + .55, i === 1 ? 6.52 : 6.6, c.z, i === 1 ? .6 : 1, i === 1 ? .36 : .2, .06, faixa, { sc: 1 }); if (i === 1) cx(x + .55, 6.6, c.z, .22, .2, .08, "#2a4f9c", { sc: 1 }); solido(x, c.z, .24, .24, .5); }),
+      /* luminária oval de parede, branca, com gradinha */
+      arandela: c => { const m = virado(c), B = "#ffffff", o = { par: 1 }, s = { sc: 1, par: 1 }; m.cx(0, 2.3, .03, .46, .22, .06, B, o); m.cx(0, 2.27, .03, .36, .28, .058, B, o); m.cx(0, 2.33, .1, .36, .16, .1, "#fff6cf", s); [-.12, .12].forEach(x => m.cx(x, 2.31, .11, .025, .2, .12, B, s)); m.cx(0, 2.4, .11, .42, .025, .12, B, s); },
       fim: c => { solido(c.x, c.z, c.larg, .1, .5); },
       /* quadro de cortiça com moldura de madeira: avisos de um lado, horários do outro (papéis só de enfeite, sem nada escrito de verdade) */
       quadroAvisos: c => { const m = virado(c), o = { sc: 1, par: 1 }; m.cx(0, 1.32, .03, 2.7, 1.3, .06, "#ecc9a0", { par: 1 }); m.cx(0, 1.39, .07, 2.56, 1.16, .03, "#c67b45", o); m.placa(-.66, 2.28, .1, .9, .2, "AVISOS", "#14213d", "#ffffff"); m.placa(.62, 2.28, .1, 1.1, .2, "HORÁRIOS", "#0f766e", "#ffffff");

@@ -14,7 +14,7 @@ window.JK_PLANTA = {
   pisos: [
     { x0: -26, z0: -4, x1: 46, z1: 54, cor: "#d9c3a2", y: -.62 },
     { x0: -24, z0: -1, x1: 42, z1: 50, cor: "#e9dcc3", y: -.62 },
-    { x0: -20, z0: 1, x1: .1, z1: 32.6, cor: "#b5e0d4" }, { x0: -20, z0: 32.6, x1: -1.7, z1: 36.4, cor: "#b5e0d4" }, { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, cor: "#f2c93f" },
+    { x0: -20, z0: 1, x1: .1, z1: 32.6, cor: "#b5e0d4" }, { x0: -20, z0: 32.6, x1: -1.7, z1: 36.4, cor: "#b5e0d4" }, { x0: -21.9, z0: -.4, x1: .07, z1: 1, cor: "#e9dcc3" }, { x0: -16.8, z0: 3.4, x1: -3.2, z1: 30.4, cor: "#f2c93f" },
     { x0: .07, z0: 0, x1: 39.07, z1: 7.3, cor: "#eef1f4" },
     { x0: 17.62, z0: 10.48, x1: 39.07, z1: 17.78, cor: "#eef1f4" },
     { x0: -.6, z0: 7.3, x1: 10.35, z1: 33.3, cor: "#f1f3f5", cor2: "#e5eaee", ladrilho: 1 },
@@ -63,6 +63,8 @@ window.JK_PLANTA = {
     ...[13.7, 16.55, 19.4, 25.97, 32.5].map(x => ({ de: [x, 0], ate: [x, 7.3], alt: 3 })), { de: [28.37, 10.48], ate: [28.37, 17.78], alt: 3 },
     { de: [.07, 23.7], ate: [.07, 32], alt: 3 }, { de: [.07, 32], ate: [3.4, 32], alt: 3, vaos: [{ em: 1.72, larg: 2.9, tipo: "vidraca" }] },
     { de: [.07, 7.3], ate: [.07, 23.7], alt: 3, grade: .45, vaos: [{ em: 10.5, larg: 2.4, tipo: "aberta" }] },
+    /* muro do fundo da quadra, atrás da grade, com as cores das paredes */
+    { de: [-21.9, -.4], ate: [-.02, -.4], alt: 3.1 },
     /* quadra: mureta baixa com tela; na ponta da frente, a arquibancada, com o portão da rampa */
     { de: [-20, 1], ate: [-20, 36.4], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" }, { de: [-20, 1], ate: [.07, 1], alt: 3.3, grade: .45, pe: -.6, corPe: "#f0e5c9" },
     { de: [-20, 36.4], ate: [-1.7, 36.4], alt: 2.9, liso: [[-20, -1.7, -1]], semListra: true }, { de: [-1.7, 32.6], ate: [-1.7, 36.4], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 34.1, larg: 1.3, tipo: "telaDupla", aberto: -1, uma: 1 }] },
@@ -83,6 +85,7 @@ window.JK_PLANTA = {
     ...[10.75, 17.5, 24.2, 28.2, 31.8].flatMap(z => [.3, 3.5, 10.35].filter(x => !(x === 10.35 && z < 17))  .map(x => ({ t: "pilar", x, z }))),
     { t: "elevador", x: 1.1, z: 25.3, olha: "l" }, { t: "escada", x: 1.72, z: 30.13, olha: "n", larg: 3, comp: 3.6, aberta: 1 }, { t: "escada", x: 37.15, z: 8.89, olha: "o", larg: 2.94, comp: 3.6 },
     /* Quadra */
+    ...[-17.6, -13.7, -9.9, -6.1, -2.3].map(x => ({ t: "arandela", x, z: -.31, olha: "s" })),
     { t: "coberta", x0: -20, x1: -.1, z0: 1, z1: 32.6, zf: 36.9, tesouras: [1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4] }, { t: "muroVizinho", x: -22, z0: -3, z1: 42 }, ...[1.2, 6.6, 12.7, 17.4, 22.6, 27.6, 32.4].flatMap(z => [-19.8, -.4].map(x => ({ t: "poste2", x, z }))),
     { t: "trave", x: -10, z: 3.3, olha: "s" }, { t: "trave", x: -10, z: 30.5, olha: "n" }, { t: "arquibancada", x0: -19.6, x1: -4.4, z0: 33.85, z1: 36.25 }, { t: "folha", x: -.1, z: 9.3 }, { t: "folha", x: -.1, z: 11.7 }, { t: "mural", x0: -19.7, x1: -2, z: 36.5 },
     /* Pátio da entrada */
