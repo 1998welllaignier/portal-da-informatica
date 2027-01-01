@@ -53,7 +53,7 @@ window.JK_PLANTA = { placaVerde: 1,
     { id: "quadra", nome: "Quadra coberta", x0: -20, z0: 1, x1: .07, z1: 36.4, semRodas: true },
     { id: "frente", nome: "Frente do recreio", x0: -.6, z0: 25.2, x1: 11.6, z1: 33.3, semRodas: true },
     { id: "patio", nome: "Pátio da entrada", x0: 10.35, z0: 17.78, x1: 40.2, z1: 25.2 },
-    { id: "lateral", nome: "Lateral do prédio", x0: 39.07, z0: 0, x1: 40.2, z1: 17.78 }, { id: "tras", nome: "Corredor de trás", x0: .07, z0: -3.3, x1: 40.2, z1: 0 }, { id: "estac", nome: "Estacionamento", x0: 13.2, z0: -14.6, x1: 40.2, z1: -3.3 },
+    { id: "lateral", nome: "Lateral do prédio", x0: 39.07, z0: 0, x1: 40.2, z1: 17.78 }, ...[[.07, 15.4, -3.2], [15.4, 20, -3.36], [20, 25, -3.7], [25, 30, -4.06], [30, 35, -4.43], [35, 40.2, -4.8]].map(([x0, x1, z0], i) => ({ id: "tras" + i, nome: "Corredor de trás", x0, z0, x1, z1: 0 })), { id: "estac", nome: "Estacionamento", x0: 13.2, z0: -14.6, x1: 40.2, z1: -3.3 },
     { id: "calcada", nome: "Calçada", x0: -24, z0: 46.6, x1: 45, z1: 53.6 }, { id: "pracinha", nome: "Pracinha", x0: -24, z0: 25.2, x1: 45, z1: 46.6 }
   ],
   /* salas de porta fechada por enquanto: tampa e plaquinha */
@@ -85,7 +85,7 @@ window.JK_PLANTA = { placaVerde: 1,
     /* grade que separa a arquibancada da quadra, com o portãozinho da quadra ao lado do da arquibancada */
     { de: [-20, 32.6], ate: [-1.7, 32.6], alt: 2.7, grade: .12, vaos: [{ em: -2.55, larg: 1.2, tipo: "telaDupla", aberto: -1, uma: 1 }] }, { de: [-1.7, 32.6], ate: [-.6, 32.6], alt: 2.7, grade: .12, pe: -.6 },
     { de: [-.6, 32], ate: [-.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 32], ate: [.07, 32], alt: 2.7, grade: .12, pe: -.6 }, { de: [-.6, 33.3], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 }, { de: [11.6, 25.2], ate: [11.6, 33.3], alt: 2.7, grade: .12, pe: -.6 },
-    { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 17.7, larg: 3.5, tipo: "portaoArco", aberto: -1 }] }, { de: [40.2, -5], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6 },
+    { de: [11.6, 25.2], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6, vaos: [{ em: 17.7, larg: 3.5, tipo: "portaoArco", aberto: -1 }] }, { de: [40.2, -5], ate: [40.2, 25.2], alt: 2.7, grade: .12, pe: -.6 }, { de: [39.07, 17.78], ate: [40.2, 17.78], alt: 2.7, grade: .12, pe: -.6 },
     /* estacionamento: muro da rua com o portão sempre fechado, e o fim do corredor de trás */
     { de: [40.2, -8.2], ate: [40.2, -5], alt: 2.5 }, { de: [40.2, -14.6], ate: [40.2, -12.4], alt: 2.5 }, { de: [.07, -3.2], ate: [.07, 0], alt: 2.6, cor: "#efe4bf" }
   ],

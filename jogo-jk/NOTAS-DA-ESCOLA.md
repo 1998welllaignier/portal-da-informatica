@@ -70,8 +70,12 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - **Atrás do prédio**: corredor de cimento com a grade verde no chão, caixa de ripas dos ares-condicionados, muro, caixa-d'água em torre e estacionamento de bloquinhos (muro antigo do vizinho, casinha de zinco no fundo). Lateral do prédio com grade verde.
 - **Pracinha**: árvore grande na entrada, pérgula com flores, floreiras em zigue-zague, canteiros de guia branca, coreto de oito lados com telha, parquinho em gramado com duas torres, palmeiras (as do coreto caiadas), dracena, postes de globo, postes altos de dois braços, lixeirinhas, bancos de ripa, piso tátil.
 - **Mural**: desenho nosso (lápis, livros e formas), sem rosto de ninguém.
-- **De propósito, sem**: nome de rua e de loja, placa de carro, caixas de energia, câmeras e cadeados. O portão da rua é um desenho simples, sempre fechado; a passagem do pátio para trás é só para o aluno passear no mapa.
+- **De propósito, sem**: nome de rua e de loja, placa de carro, caixas de energia, câmeras e cadeados. O portão da rua é um desenho simples, sempre fechado.
 - O aluno não atravessa a guia: a rua é só para olhar.
 - **Corredor da cozinha** (planta do projeto): 1,51 m de largura, entre a cozinha e o banheiro feminino, com porta nas duas pontas; é por ele que se chega atrás do prédio.
 - **Esquina**: farmácia de três andares (térreo e sobrado vermelhos, último andar branco com varanda), loja de toldo vermelho e a rua que segue em frente.
 - **Do outro lado da rua lateral**, antes da farmácia: loja de fachada preta (moda) na esquina e, ao lado, prédio amarelo de três andares com escritório e lotérica no térreo.
+- Entre o pátio e a lateral do prédio há **cerca** na esquina: não se passa por ali, só pelo corredor da cozinha.
+- **Arandelas** brancas redondas, em fila, nos muros de trás e do estacionamento.
+- **Estacionamento por dentro** (foto do professor): paredão do vizinho com reboco velho embaixo e tijolo em cima, vagas pintadas de amarelo claro, matinho no pé do muro, quadriciclo; em frente ao portão, uma casa preta de telhado em bico. Arandelas só no muro da escola.
+- O portão do estacionamento fica **entreaberto** (só no desenho: o aluno não sai por ali).
