@@ -89,3 +89,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - As **pilastras do telhado da quadra** ficam embutidas na linha da grade (não no corredor); o telhado termina nelas, com um beiral curto em cima da grelha.
 - Em volta de **toda a quadra**, o fechamento é **tela de arame verde em losangos** (alambrado), e não grade de barras.
 - **Ao redor da escola**, a cerca é de **painel de arame verde**: fios em pé bem juntos, fios deitados e dobras em V em cima, no meio e embaixo, com postes quadrados verdes.
+- A tela da quadra **vai até o telhado**, para a bola não sair por cima.
