@@ -62,3 +62,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 ## Entrada (foto do professor)
 - Placa de inauguração: inclinada, em dois pés verdes, perto da janela da Sala de Informática. No jogo, sem texto legível, nomes nem brasão.
 - Grade verde no chão, de fora a fora, rente à parede da frente: por ela escorre a água da chuva.
+- Bandeiras: à direita da placa de inauguração, sem tampar a placa. Bicicletário verde (`bicicletario`) pronto: o professor escolhe o lugar no pátio.
