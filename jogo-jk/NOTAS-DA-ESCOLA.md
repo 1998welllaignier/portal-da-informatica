@@ -64,3 +64,11 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Grade verde no chão, de fora a fora, rente à parede da frente: por ela escorre a água da chuva.
 - Bandeiras: à direita da placa de inauguração, sem tampar a placa. Bicicletário verde (`bicicletario`) pronto: o professor escolhe o lugar no pátio.
 - Montados pelo professor e já no jogo: Sala AEE, biblioteca (5 estantes cinza, 2 mesas de madeira com 6 lugares cada), pátio (3 bancos e bicicletário verde junto da grade) e banheiros (um modelo de cada, repetido nos dois andares).
+
+## Em volta da escola (feito pelas fotos da rua e pela vista de cima)
+- Dados em `planta-rua.js`, peças em `js/pecas-rua.js`. Canteiros, calçadas e ruas podem ter qualquer formato (formas `leito` e `piso`).
+- **Atrás do prédio**: corredor de cimento com a grade verde no chão, caixa de ripas dos ares-condicionados, muro, caixa-d'água em torre e estacionamento de bloquinhos (muro antigo do vizinho, casinha de zinco no fundo). Lateral do prédio com grade verde.
+- **Pracinha**: árvore grande na entrada, pérgula com flores, floreiras em zigue-zague, canteiros de guia branca, coreto de oito lados com telha, parquinho em gramado com duas torres, palmeiras (as do coreto caiadas), dracena, postes de globo, postes altos de dois braços, lixeirinhas, bancos de ripa, piso tátil.
+- **Mural**: desenho nosso (lápis, livros e formas), sem rosto de ninguém.
+- **De propósito, sem**: nome de rua e de loja, placa de carro, caixas de energia, câmeras e cadeados. O portão da rua é um desenho simples, sempre fechado; a passagem do pátio para trás é só para o aluno passear no mapa.
+- O aluno não atravessa a guia: a rua é só para olhar.
