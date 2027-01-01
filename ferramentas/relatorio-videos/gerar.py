@@ -14,7 +14,7 @@ for l in (D/'VIDEOS-VISTOS.md').read_text().split('\n'):
     if m: sec={'1':'V','2':'A','3':'S','4':'N'}[m[1]]
     m=re.match(r'\| (\d\d) \| (\d)º (\d)º bim M(\d) · ([^|]+?) \|',l)
     if not m or not sec: continue
-    n,s,b,mi,t=m.groups();p=post[n];d=re.search(r'\((\d:\d\d)',p)[1]
+    n,s,b,mi,t=m.groups();p=post[n];d=re.search(r'\(([1-9]:\d\d)',p)[1]
     S[n]='ar' if 'NO AR' in p else 'fa' if 'RECEBIDO' not in p else 'ap' if 'APROVADO' in p or 'pasta `2 - VIDEOS' in p else 'as'
     (F if S[n]=='fa' else R).append([n,s,b,mi,html.escape(t),d,sec])
 assert len(R)+len(F)==len(post),('linhas que não batem entre os dois documentos',set(post)-set(S))
