@@ -43,3 +43,6 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Pessoas: aluno 1,55 m; adultos de 1,70 a 1,77 m. Portas abertas com 1,05 m (no projeto, 0,96 m), só para o caminho automático passar com folga.
 - Móveis: mesa de escritório 1,20 × 0,60; mesa do professor 1,20 × 0,60; cadeira 0,46; arquivo 0,47 × 0,58 × 1,33; ar de 24.000 BTUs com 1,08 de largura.
 - Banheiros (projeto, iguais nos dois andares): 3 vasos com porta, 3 pias e, no masculino, 3 mictórios; ao lado, um banheiro acessível com porta própria para o corredor.
+
+## Piso de fora (dito pelo professor, com foto)
+- Pátio da entrada e toda a parte externa onde não há jardim: bloquinhos de concreto **cinza**, encaixados em zigue-zague (uns 25 × 12 cm). No código: `bloquete: 1` no piso.
