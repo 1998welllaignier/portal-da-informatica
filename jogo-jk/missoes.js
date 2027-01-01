@@ -5,7 +5,7 @@
    ============================================================ */
 window.JK_MISSOES = {
   passeio: {
-    prof: ["A missão já está cumprida! Agora pode passear pela escola à vontade. Já experimentou o patinete?"],
+    prof: ["A missão já está cumprida! Agora pode passear pela escola à vontade. Já experimentou a bicicleta e o patinete?"],
     geane: ["Que bom ver você por aqui! O pátio é todo seu: ande, explore e converse com as pessoas.", "Quem tiver uma missão para você aparece com a seta amarela em cima."],
     railena: ["Oi! Aqui na secretaria vai ter uma missão sobre dados pessoais: o que a gente guarda com cuidado e não sai mostrando por aí. Em breve!"],
     colega1: ["Sabia que a quadra também pode virar missão? Imagina programar o placar do jogo!"],

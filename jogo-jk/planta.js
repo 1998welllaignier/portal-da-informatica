@@ -52,9 +52,12 @@ window.JK_PLANTA = {
     { t: "trave", x: -15.6, z: 11, giro: 1 }, { t: "trave", x: -.4, z: 11, giro: 3 },
     { t: "bebedouro", x: 16.6, z: -2.55 }, { t: "lixeiras", x: 3.3, z: 17.9 }, { t: "mastro", x: -2, z: 2.6 }, { t: "mural", x: -14.2, z: -2.84 },
     { t: "flores", x: 12.4, z: 11.8 }, { t: "flores", x: 14.6, z: 14.2 }, { t: "flores", x: 8.2, z: 10.4 }, { t: "flores", x: 12, z: 6.2 },
-    { t: "vaso", x: -.6, z: -2.55 }, { t: "vaso", x: 1.9, z: -2.55 }, { t: "suporte", x: 16.9, z: 2.2 }
+    { t: "vaso", x: -.6, z: -2.55 }, { t: "vaso", x: 1.9, z: -2.55 }, { t: "suporte", x: 16.9, z: 2.2, texto: "Patinete" }, { t: "suporte", x: 16.9, z: 4.2, texto: "Bicicleta" }
   ],
-  patinete: { x: 15.9, z: 2.2, olha: "o" },
+  rodas: [
+    { tipo: "patinete", x: 15.9, z: 2.2, olha: "o" },
+    { tipo: "bicicleta", x: 15.8, z: 4.2, olha: "o" }
+  ],
   bancada: { x: -.55, z: -7 },
   /* os desenhos são os que já existem no avatar (js/podio.js); aqui fica só o lugar e o que cada um fala no passeio */
   pessoas: [

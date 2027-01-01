@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Missão JK (amostra)</title>
-<meta name="claude:search" content="Amostra de jogo educativo em mundo aberto numa escola: a pessoa escolhe um avatar, anda pelo pátio com a câmera atrás do personagem, usa o patinete, conversa e monta a rede da sala de informática. Tem vista 3D, vista leve e um teste de velocidade com resultado para copiar.">
+<meta name="claude:search" content="Amostra de jogo educativo em mundo aberto numa escola: a pessoa escolhe um avatar, anda pelo pátio com a câmera atrás do personagem, anda de bicicleta e de patinete, conversa e monta a rede da sala de informática. Tem vista 3D, vista leve e um teste de velocidade com resultado para copiar.">
 <link rel="stylesheet" href="jogo.css"></head><body>
 <canvas id="tela" aria-label="Mundo do jogo"></canvas>
 <div id="hud" hidden>
@@ -12,6 +12,7 @@
   <div id="manche" aria-hidden="true"><i></i></div>
   <pre id="medidor" hidden></pre>
 </div>
+<section id="oferta" class="cx" hidden aria-label="Jogo lento"><p role="status">O jogo está lento neste aparelho. Quer usar a vista leve?</p><div class="lin"><button id="oLeve" class="pri">Usar a vista leve</button><button id="oFica">Continuar no 3D</button></div></section>
 <div id="avisos" role="status" aria-live="polite"></div>
 <section id="fala" class="cx" hidden role="dialog" aria-label="Conversa"><div id="falaR"></div><div><h2 id="falaN"></h2><p id="falaT" aria-live="polite"></p><div id="falaB"></div></div></section>
 <div id="veu" hidden><section id="janela" class="cx" role="dialog" aria-modal="true" aria-labelledby="jT"></section></div>

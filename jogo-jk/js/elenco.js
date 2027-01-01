@@ -6,7 +6,10 @@ window.JK_ELENCO = {
   colega1: { tipo: "m", pele: 4, cabelo: "black", corCabelo: 0, blusa: "futebol", estilo: "gola", cor1: 7, cor2: 2, corCalcao: 7, corMeiao: 2, corChuteira: 7, numero: 6, calca: "bermuda" },
   colega2: { tipo: "f", pele: 2, cabelo: "trancas", corCabelo: 1, blusa: "uniforme", calca: "calca", corCalca: 6, oculos: "redondo" }
 };
-/* No portal, aqui entra o avatar que o aluno já montou (mesmos campos). Na amostra, ele escolhe um destes seis. */
+/* O avatar que o aluno já montou: SÓ LEITURA do que o portal deixa na sessão (js/podio.js › daSessao, campo "avatares"; dupla = dois).
+   Pega apenas o desenho: nunca nome, código, turma ou pontos. Fora do portal não existe, e a pessoa escolhe um dos seis prontos. */
+window.JK_MEUS = (() => { try { const s = JSON.parse(sessionStorage.getItem("portalJK:sessao") || "null"), L = s && Array.isArray(s.avatares) ? s.avatares : [];
+  return L.filter(a => a && typeof a === "object" && a.pele != null).slice(0, 2).map(a => Object.assign({ tipo: "m", cabelo: "curto", corCabelo: 1, blusa: "uniforme", calca: "calca", corCalca: 6 }, a, a.blusa === "time" ? { blusa: "futebol" } : {})); } catch (e) { return []; } })();
 window.JK_PRONTOS = [
   { tipo: "f", pele: 3, cabelo: "cacheado", corCabelo: 0, blusa: "uniforme", calca: "calca", corCalca: 6 },
   { tipo: "m", pele: 2, cabelo: "curto", corCabelo: 1, blusa: "uniforme", calca: "calca", corCalca: 6 },
