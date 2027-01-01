@@ -145,6 +145,7 @@ window.JK_PLANTA = { placaVerde: 1,
     { id: "prof", nome: "Prof. Welington", com: "o Prof. Welington", x: 15.5, z: 9.7, olha: "n", alto: 1.14 },
     { id: "geane", nome: "Diretora Geane", com: "a Diretora Geane", x: 20.6, z: 20.2, olha: "l", alto: 1.1 },
     { id: "railena", nome: "Secretária Railena", com: "a Secretária Railena", x: 8.2, z: 21.6, olha: "l", alto: 1.1 },
+    { id: "vigia", nome: "Vigia", com: "o vigia", x: 14.2, z: 23.5, olha: "l", alto: 1.12, nitido: 1, espera: 1.6, rota: [[21.4, 23.5], [14.2, 23.5]] },
     { id: "colega1", nome: "Colega da quadra", com: "o colega", x: -4.4, z: 13.6, olha: "l" },
     { id: "colega2", nome: "Colega do pátio", com: "a colega", x: 29, z: 22.6, olha: "o", rota: [[29, 22.6], [34, 23.2], [35, 21.6], [30, 21.4]] }
   ]

@@ -78,7 +78,7 @@ const BONECO = window.PORTAL.boneco = (() => {
     const cab = (lon, lat, r) => { const v = lon * RAD + f, k = r * cos(lat * RAD); return [k * sin(v), HY - r * sin(lat * RAD), k * cos(v), cos(v)]; };
     const memb = (P, cor, lw) => { const d = lin(P); p(d, null, NAVY, lw + 10); p(d, null, cor, lw); p(lin(P.map(q => [q[0] - lw * .2, q[1] - lw * .06])), null, "#fff", lw * .16, .2); };
     const pele = PELE[a.pele] || PELE[2], cc = CAB[a.corCabelo] || CAB[0], c1 = COR[a.cor1] || COR[5], c2 = COR[a.cor2] || COR[10], cb = COR[a.corBone] || COR[0], cr = COR[a.corRoupa] || COR[9];
-    const uni = a.blusa === "uniforme", fut = a.blusa === "futebol", cl = fut ? COR[a.corCalcao] || COR[10] : COR[a.corCalca] || COR[6], AZ = "#1e2f6b", base = uni ? "#ffffff" : c1, RP = ROUPA[a.roupa], cR = RP && (RP[0] || cr), ES = a.estilo;
+    const uni = a.blusa === "uniforme", fut = a.blusa === "futebol", cl = fut ? COR[a.corCalcao] || COR[10] : a.jeans ? "#41659a" : COR[a.corCalca] || COR[6], AZ = "#1e2f6b", base = uni ? "#ffffff" : c1, RP = ROUPA[a.roupa], cR = RP && (RP[0] || cr), ES = a.estilo;
     const calca = fut ? "bermuda" : a.calca, mangaDe = l => RP && RP[1] ? cR : uni ? AZ : fut && (ES === "gola" || ES === "metade" && l > 0) ? c2 : c1, semManga = a.blusa === "regata" && !(RP && RP[1]), comprida = RP && RP[1] === 2;
     /* o que está na cabeça: chapéu, boné ou o enfeite da data (quem escolheu chapéu ou boné fica com ele) */
     const TM = a.semEnfeite ? "" : o.tema || "", K = a.chapeu !== "nenhum" ? a.chapeu : a.bone === "frente" ? "bone" : a.bone === "tras" ? "tras" : TM && TM !== "mascara" ? TM : "nenhum", carnaval = TM === "mascara" && a.oculos === "nenhum";
@@ -98,7 +98,7 @@ const BONECO = window.PORTAL.boneco = (() => {
         if (calca === "calca") p(`M${n1(X2 - 20)} 128Q${n1(X2)} 134 ${n1(X2 + 20)} 128M${n1(X2 - 18)} 74Q${n1(X2 - 6)} 80 ${n1(X2 + 2)} 76M${n1(X2 + 18)} 84Q${n1(X2 + 8)} 90 ${n1(X2 - 1)} 87`, null, DOB, 3.5);
         else p(`M${n1(X2 - 8)} 92Q${n1(X2)} 97 ${n1(X2 + 8)} 92`, null, tom(pele, -.35), 3); } if (sobe) O.push({ fim: 1 }); });
     /* tronco: um cilindro oval, largo de frente e fino de perfil */
-    const W = hypot(80 * C, 52 * S), kx = W / 80, T = `M${n1(-W)} 20L${n1(-W * .95)} -140Q${n1(-W)} -178 ${n1(-W * .5)} -182H${n1(W * .5)}Q${n1(W)} -178 ${n1(W * .95)} -140L${n1(W)} 20Z`;
+    const W = hypot(80 * C, 52 * S) * (a.magro ? .88 : 1), kx = W / 80, T = `M${n1(-W)} 20L${n1(-W * .95)} -140Q${n1(-W)} -178 ${n1(-W * .5)} -182H${n1(W * .5)}Q${n1(W)} -178 ${n1(W * .95)} -140L${n1(W)} 20Z`;
     const cil = lon => { const v = lon * RAD + th; return [W * sin(v), cos(v)]; };
     const faixaV = (l0, l1, cor) => { const P = [], Q = []; for (let i = 0; i <= 4; i++) { const [x, z] = cil(l0 + (l1 - l0) * i / 4); if (z > -.02) P.push(x); } if (P.length > 1) p(`M${n1(P[0])} -186H${n1(P[P.length - 1])}V24H${n1(P[0])}Z`, cor); };
     const tronco = () => {
@@ -113,6 +113,9 @@ const BONECO = window.PORTAL.boneco = (() => {
         if (a.blusa === "faixa" || fut && ES === "faixa") for (const s of [0, 180]) { const A = [], B = []; for (let i = 0; i <= 10; i++) { const lon = s ? 270 - 180 * i / 10 : -90 + 180 * i / 10, [x, z] = cil(lon); if (z > -.01) { const y = -176 + 190 * i / 10; A.push([x, y - 22]); B.unshift([x, y + 22]); } } if (A.length > 1) p(poli(A.concat(B)), c2); }
         if (a.blusa === "floral") [[0, -30], [45, -120], [-45, -90], [90, -40], [-90, -150], [135, -110], [180, -50], [-135, -20], [20, -160], [160, -160], [-20, -60], [70, -160], [-70, -20]].forEach(([l, y], i) => { const [x, z] = cil(l); if (z > .15) { const c = ["#f472b6", "#facc15", "#ffffff"][i % 3]; for (let k = 0; k < 5; k++) p(el(x + 9 * z * cos(k * 1.257), y + 9 * sin(k * 1.257), 7 * z, 7), c); p(el(x, y, 5 * z, 5), "#f97316"); } });
         if (fut) for (const s of [0, 180]) { const [x, z] = cil(s); if (z > .12) O.push({ tx: String(max(0, min(99, +a.numero || 0))), x: n1(x), y: -52, sx: z, tam: 78, cor: ES === "lisa" || ES === "gola" ? c2 : "#ffffff" }); }
+        /* 🎮 jogo: camisa de serviço, com letreiro nas costas e um escudinho genérico no peito */
+        if (a.costas) { const [x, z] = cil(180); if (z > .12) a.costas.forEach((t, i) => O.push({ tx: t, x: n1(x), y: -112 + i * 26, sx: z, tam: i ? 19 : 29, cor: "#ffffff", sb: 1 })); }
+        if (a.peito) { const [x, z] = cil(32); if (z > .1) { const u = 10 * z; p(`M${n1(x - u)} -126H${n1(x + u)}V-112Q${n1(x + u)} -103 ${n1(x)} -98Q${n1(x - u)} -103 ${n1(x - u)} -112Z`, "#ffffff", "#facc15", 2); p(`M${n1(x - u * .7)} -117H${n1(x + u * .7)}V-111H${n1(x - u * .7)}Z`, "#22a05a"); p(`M${n1(x - u * .6)} -111H${n1(x + u * .6)}L${n1(x)} -102Z`, "#2f6fd0"); O.push({ tx: a.peito, x: n1(x), y: -86, sx: z, tam: 11, cor: "#ffffff", sb: 1 }); } }
         roupaDentro(); if (a.cinto) { p(`M-90 2H90V18H-90Z`, "#8a5a1c", NAVY, 3); const [x, z] = cil(0); if (z > .1) p(`M${n1(x - 13 * z)} -1H${n1(x + 13 * z)}V21H${n1(x - 13 * z)}Z`, null, "#facc15", 5); }
         p(`M${n1(W * .42)} -190H${n1(W + 8)}V30H${n1(W * .56)}Q${n1(W * .3)} -80 ${n1(W * .42)} -190Z`, "#0b1636", null, 0, .17);
         p(`M${n1(-W * .72)} -160L${n1(-W * .74)} 0`, null, "#fff", 9, .28);
@@ -308,14 +311,14 @@ const BONECO = window.PORTAL.boneco = (() => {
   function svg(a, o, vb, w, h, rot, cls) { vb = vb || [-190, -450, 380, 640]; const ch = JSON.stringify([a, o, vb]); let m = pronto.get(ch);
     if (m == null) { let s = "", n = 0;
       desenho(a, Object.assign({ t: 1 }, o)).forEach(q => { if (q.clip) { n++; s += `<clipPath id="§${n}"><path d="${q.clip}"/></clipPath><g clip-path="url(#§${n})">`; } else if (q.g) s += `<g class="${q.g}">`; else if (q.tr) s += `<g transform="translate(${n1(q.tr[0])} ${n1(q.tr[1])}) rotate(${n1(q.tr[2] * 57.3)}) scale(${q.tr[3]} ${q.tr[4]})${q.tr[0] === 0 && q.tr[1] === -205 ? " translate(0 205)" : ""}">`; else if (q.fim) s += "</g>";
-        else if (q.tx) s += `<text transform="translate(${q.x} ${q.y}) scale(${n1(q.sx * 10) / 10} 1)" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${q.tam}" fill="${q.cor || "#fff"}" stroke="${NAVY}" stroke-width="${q.cor === "#111827" || q.cor === "#1e3a8a" ? 0 : 9}" paint-order="stroke">${esc(q.tx)}</text>`;
+        else if (q.tx) s += `<text transform="translate(${q.x} ${q.y}) scale(${n1(q.sx * 10) / 10} 1)" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${q.tam}" fill="${q.cor || "#fff"}" stroke="${NAVY}" stroke-width="${q.sb || q.cor === "#111827" || q.cor === "#1e3a8a" ? 0 : 9}" paint-order="stroke">${esc(q.tx)}</text>`;
         else s += `<path d="${q.d}" fill="${q.f || "none"}"${q.s ? ` stroke="${q.s}" stroke-width="${n1(q.w)}" stroke-linecap="${q.c || "round"}" stroke-linejoin="round"` : ""}${q.a != null ? ` opacity="${q.a}"` : ""}${q.eo ? ` fill-rule="evenodd"` : ""}/>`; });
       m = s; if (pronto.size > 120) pronto.delete(pronto.keys().next().value); pronto.set(ch, m); }
     const id = "bc" + (++nid) + "-"; return `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}"${w ? ` width="${w}"` : ""}${h ? ` height="${h}"` : ""} role="img" aria-label="${esc(rot || "Avatar")}">${m.replace(/§/g, id)}</svg>`; }
   /** desenha num canvas já posicionado (g = contexto 2d) */
   function pinta(g, a, o) { g.lineCap = "round"; g.lineJoin = "round";
     for (const q of desenho(a, o)) { if (q.clip) { g.save(); g.clip(new Path2D(q.clip)); } else if (q.g) g.save(); else if (q.tr) { g.save(); g.translate(q.tr[0], q.tr[1]); g.rotate(q.tr[2]); g.scale(q.tr[3], q.tr[4]); if (q.tr[1] === -205) g.translate(0, 205); } else if (q.fim) g.restore();
-      else if (q.tx) { g.save(); g.translate(q.x, q.y); g.scale(q.sx, 1); g.font = `900 ${q.tam}px "Arial Black",Arial,sans-serif`; g.textAlign = "center"; g.lineWidth = 9; g.strokeStyle = NAVY; if (q.cor !== "#111827" && q.cor !== "#1e3a8a") g.strokeText(q.tx, 0, 0); g.fillStyle = q.cor || "#fff"; g.fillText(q.tx, 0, 0); g.restore(); }
+      else if (q.tx) { g.save(); g.translate(q.x, q.y); g.scale(q.sx, 1); g.font = `900 ${q.tam}px "Arial Black",Arial,sans-serif`; g.textAlign = "center"; g.lineWidth = 9; g.strokeStyle = NAVY; if (!q.sb && q.cor !== "#111827" && q.cor !== "#1e3a8a") g.strokeText(q.tx, 0, 0); g.fillStyle = q.cor || "#fff"; g.fillText(q.tx, 0, 0); g.restore(); }
       else { const d = new Path2D(q.d); if (q.a != null) g.globalAlpha = q.a; if (q.f) { g.fillStyle = q.f; g.fill(d, q.eo ? "evenodd" : "nonzero"); } if (q.s) { g.strokeStyle = q.s; g.lineWidth = q.w; if (q.c) g.lineCap = q.c; g.stroke(d); if (q.c) g.lineCap = "round"; } if (q.a != null) g.globalAlpha = 1; } } }
   return { desenho, svg, pinta, norm, ROUPA, OBJ, PELE, COR, CAB, BOCHECHA, LABIO, PADRAO, POSES };
 })();

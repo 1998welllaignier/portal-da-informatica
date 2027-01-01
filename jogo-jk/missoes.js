@@ -9,6 +9,7 @@ window.JK_MISSOES = {
     geane: ["Que bom ver você por aqui! O pátio é todo seu: ande, explore e converse com as pessoas.", "Quem tiver uma missão para você aparece com a seta amarela em cima."],
     railena: ["Oi! Por aqui vai ter uma missão sobre dados pessoais: o que a gente guarda com cuidado e não sai mostrando por aí. Em breve!"],
     colega1: ["Sabia que a quadra também pode virar missão? Imagina programar o placar do jogo!"],
+    vigia: ["Olá! Seja bem-vindo à Escola JK. Eu cuido da entrada para todo mundo estudar tranquilo.", "Pode entrar e conhecer tudo com calma. Bom passeio!"],
     colega2: ["Ouvi um boato no pátio hoje… Antes de repassar, eu sempre confiro se é verdade."]
   },
   rede: {
