@@ -56,7 +56,7 @@ Comentário, foto, curtida, localização, tempo em cada vídeo e histórico sã
 ```
 Z 16000  a calçada some no horizonte; morros, sol, lua e estrelas
 Z 1160+  ==== ARGILA DO FUNDO, X -700 a 700: aqui nascem as PEGADAS AZUIS ==== beirada de pedra com estrelas vazias (X +-700 a +-830)
-         paradas da cena 7 na linha X -60: localização Z 1760 · tempo Z 2760 · fila do histórico Z 3700 em diante (a Bia anda na beirada, X -765)
+         paradas da cena 7 na linha X -330: localização Z 1560 · tempo Z 2460 · fila do histórico Z 3360 em diante (a Bia e o Léo andam na beirada, X -765)
          dos dois lados: canteiros de hibisco (X +-850 a 965) · postes (X +-905, a cada 860) · árvores e casinhas de telhado redondo (X +-1060 a 1310)
 Z 1290   ÁRVORE OCA (X -1000): o oco guarda a cópia da frase          CASA DO LÉO (X 1270, Z 1660), varanda acesa · portãozinho (X 880)
 Z 1060   ---- FAIXA DE PEDRA (Z 960 a 1160, X -980 a 1500), da casa até a árvore: é nela que TODOS pisam ----
@@ -71,7 +71,7 @@ Z -270   terraço redondo (X -235), onde o caracol se despede
 - **Cena 1:** o público de papel pula para o gramado quando a argila se desenrola e se dobra em “só dele”. As estrelas vazias estão na beirada de pedra, para não disputar com as marcas.
 - **Cena 3:** o caracol vai da direita para a esquerda; o risquinho fica até anoitecer.
 - **Cena 6:** o Léo anda na faixa de pedra olhando o celular e seis pegadas nascem na argila atrás dele; o bloquinho tracejado vai se enchendo. “publicou de propósito? NÃO” responde a “não publicou nada disso”.
-- **Cena 7:** o Léo vem junto, atrás da Bia, com vergonha. As outras linhas do histórico são só riscos.
+- **Cena 7:** os dois andam juntos; o Léo vai um pouco à frente, mais para o fundo, com vergonha. As outras linhas do histórico são só riscos.
 - **Depois da 5, as pegadas azuis nunca mais somem:** de dia continuam azuis, com menos brilho. Na 11, os rótulos DE PROPÓSITO (dentro da cerca) e SEM VER (fora).
 - **Cena 9:** relógio nas 2 e, na palavra, nas 5. A tela da rádio mostra a mesma marca, desenhada pela mesma função. O match cut saiu: a própria tela vira para nós.
 - **Cena 10:** a cópia fica num papel no oco da árvore, e continua lá até o fim. As três mãos do comentário também viram remendo. Os “posts antigos” aparecem só na lista da pesquisa.
@@ -79,7 +79,7 @@ Z -270   terraço redondo (X -235), onde o caracol se despede
 - **Cena 12:** a foto só aparece em “Foto de careta”; antes, um “?”. O dedo para longe do botão.
 - **Cena 13:** aperto de mãos por cima da mesa; relógio grande nas 5 em ponto; NO AR aceso.
 - **Etiquetas neutras:** O SONHO, NO CELULAR, PASSANDO…, DE DIA, À NOITE, E ISSO?, LENDO O CHÃO, AMANHECEU, IMAGINAÇÃO, DÁ PARA CUIDAR?, MAIS UM, ANTES DE POSTAR, A PRÓXIMA MARCA, NO DIA A DIA.
-- **Definições inteiras na tela:** RASTRO 3 s · PEGADA DIGITAL 6 (título 2,2) · PEGADA ATIVA 7 · PEGADA PASSIVA 7 · HISTÓRICO 7 · FICA POR MUITO TEMPO 3,2 · CONTA PRIVADA 3,3 · a pergunta 3,2.
+- **Definições inteiras na tela:** RASTRO 3 s · PEGADA DIGITAL 6 (título 2,2) · PEGADA ATIVA 7 · PEGADA PASSIVA 7 · HISTÓRICO 7 · FICA POR MUITO TEMPO 3 · CONTA PRIVADA 3,3 · a pergunta 3,2.
 - **Tempo das palavras** acertado pela onda da voz (palavras.js e .json; o texto não mudou): “Ploft” 19,72 e 23,60 · “ploft” 31,28 e 31,80 · “Isso é um rastro” 38,54 · “pegada ativa” 50,65 · “Ele conhecia” 57,16 · “Eram dele” 77,09 · “toc, toc” 119,52 e 119,82 · “Dá!” 149,98 · “em ponto” 210,60, e mais algumas palavras vizinhas.
 - **Efeitos:** letra-janela 1 · holofote 1 (10) · rastro de movimento 1 (2) · pullback, match cut e falha digital: nenhum pelas funções da casa (o recuo da 5 e o da 13 são da câmera). Nenhuma peça 3D nem emoji do sistema.
 - **Som:** em cima da voz, só estalinhos; “festa” e “fecho” nas pausas e no fim.
@@ -90,3 +90,22 @@ Z -270   terraço redondo (X -235), onde o caracol se despede
 - **Gente e bichos:** `caracol` (`oculos`, `capa`, `ri`), `LEOAD` (Léo adulto), `MOCA`, `pato`, `boneco` (papel), `pernaSola` (levanta o pé e mostra a sola).
 - **Outras:** `nuvemTela` (imaginação que nasce da cabeça e toma a tela), `estudioR`, `compR` (computador que vira), `relogio`, `cartaz`, `bloquinho`, `ICO`.
 - **Cuidado:** `PR()` só depois de `armaCam` (o `fundoCalcada` já faz isso). `wt(5, "De", 1)`: a primeira é “de pegadas”.
+
+### Júri e consertos (01/01/2027, nota 8,0)
+**Obrigatórios**
+1. **Toc, toc:** a Bia se agacha de verdade (joelhos dobrados, `pernasAg`), levanta o punho uns 75 px antes de cada toque e bate na argila (X 236, Z 898), em 119,52 e 119,82. Câmera com a frase inteira à vista.
+2. **Quadro sozinho = sequência:** a câmera e a luz agora são armadas ANTES de qualquer conta de posição, em todas as cenas (no envoltório do fim do arquivo). Prova: 64 tempos, 28 deles nos trechos consertados, em duas ordens diferentes: 0 diferentes.
+3. **32,5:** o caracol entra rastejando pela direita; o Léo guarda o celular no bolso.
+4. **91,6 a 94,6:** a placa recolhe, o Léo vai para a beirada, a Bia entra com a lupa e os dois caminham.
+5. **113,7 a 114,8:** as placas recolhem com a dupla no quadro; a câmera sobe até o céu, amanhece e desce com os dois na faixa de pedra (`CEU8`).
+6. **178,3 a 180,5:** o caracol entra até o fim, o portão fecha e o Léo atravessa andando.
+7. **78,4:** ele abaixa o pé e só então vira (`viraV`: toda virada de corpo leva 0,24 s).
+8. **Plano do tênis:** a Bia fica toda fora do quadro; nada de rosto perto do selo.
+9. **A pegada “chapéu”:** a linha das três paradas foi para X -330; as pegadas grandes só crescem na cena 7.
+10. **Frase:** nunca mais se apaga linha por linha; toda câmera parada mostra o balão inteiro ou nada dele. Ela só passa pela borda nos movimentos de câmera (o mais longo é o do voo, 66,9 a 68,0). Nesses instantes o verificador de texto não a conta.
+11. **FICA POR MUITO TEMPO:** entra em 124,0, no alto, acima das cabeças, e fica 3 s. A Bia troca de lado andando (122 a 123,8).
+12. **Folgas:** “comentário” com 29 px (a borracha entra no lugar do ícone) e “conquistas” com 30 px.
+
+**Também**
+- **a.** O celular sai do bolso e volta para ele, sempre à vista (`CEL`, `celH`, `celN`). **b.** Voos até a árvore com 0,85 s, por um caminho que não passa rente à Bia. **c.** Pegada perto da lente some antes. **d.** Bia e Léo sem se tampar; lupa junto do rosto dela. **e.** “TOC!” à direita da Bia. **f.** Mesa da rádio mais larga: o monitor fica em cima dela. **g.** Remendo com beirada torta. **h.** A mão que aponta tem braço e manga verde. **i.** MELHOR NÃO! cobre o botão inteiro. **j.** Caracol fora do plano fechado; a câmera abre em 0,8 s. **k.** Aperto de mãos pela palma (`aperto`); o relógio nas 5 fica livre. **l.** Primeiro adesivo em 214,7, com o nome na palavra. **m.** Óculos do caracol desde 238,3.
+- **Achados por conta própria:** a nuvem da cena 9 sumia de um quadro para o outro (agora encolhe até 148,0); o telefone da 10 cortava em 166,3; árvores pontudas pareciam chapéu na Bia (7 e 12).
