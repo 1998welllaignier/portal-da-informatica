@@ -68,3 +68,41 @@ Texto conferido com a fonte (`fontes/informatica-9ano-2027-3bim.md`, Missão 8 i
 2. **“e-Título”** pode sair estranho na voz (a letra E sozinha). Está na lista de pronúncia; vale ouvir esse trecho com atenção.
 3. As regras do TSE sobre inteligência artificial podem mudar de uma eleição para outra. A voz diz só o que está na apostila; convém conferir no site do TSE antes de publicar.
 4. “Verificam” foi usado no lugar de “conferem” para não repetir a palavra na mesma frase; o sentido é o da apostila.
+
+## O que mudou na montagem (01/01/2027)
+### A planta do corredor (vista do alto; X = largura, Z = fundo, Y = altura)
+Parede das portas em X = −560, janelões com sol em X = 560, teto em Y = 860. Pessoa = 450 de altura; pelúcia = 200; porta = 530. Quem conversa pisa em X = −300.
+```
+Z −1200  entrada (por onde a bolinha entra rolando)
+Z  250   porta laranja          Z 1000  MURAL “REGRAS DA VOTAÇÃO”
+Z 1750   porta azul             Z 2050–2950  MESA dos três mascotes (Coruja 2270 · Tatu 2500 · Lontra 2730) e o cartaz em cima
+Z 3500   CAIXA de papelão “VOTOS” em cima de um caixote, com o cartaz pequeno em cima      Z 3980  porta lilás
+Z 4500   lugar do BOATO (X −250 pequeno; X 0 quando fica enorme)
+Z 5300   RÉGUA “FOME DE REPASSE”, do chão ao teto      Z 5780  porta amarela
+Z 6600   BANCO do lanche        Z 7200  fundo, com porta dupla e relógio
+```
+- **Um lugar só:** 1, 2, 3, começo da 4, 7, primeira parte da 8, 9, 10, 11, 12, 13 e 15. `AV` = câmera olhando para o fundo; `FV(u, q)` = câmera de frente para a parede; uma vira a outra sem corte.
+- **Voo assinatura:** 19,5 a 23,3 s, rente ao chão, atrás da bolinha; volta de 234,2 a 236,2 s atrás da ervilha, pelo mesmo caminho.
+- **Cena 7, o olhar do Rafa:** a câmera recua pelo corredor até a mesa ficar em primeiro plano, com as pelúcias paradas e, lá no fundo, o Boato passando o vídeo.
+- **Tamanho do Boato (`TAM`):** 52 (bolinha) → 100 em “cresceu” (34,7) → 170 em “cresceu” (36,7) → 290 em “lados” → 420 em “quadra” → 560 em “pátio” → 858, do chão ao teto, em “enorme” (56,4). Cada aumento vem de um repasse engolido. Não muda até a 11: 170 em “bola” (203,4), 82 em “laranja” (204,05), 26 em “ervilha” (205,0). A seta da régua usa a mesma conta.
+- **Brincadeira × verdade:** além dos cartazes do corredor, há uma etiqueta fixa no canto, sempre uma das duas: VOTAÇÃO DO MASCOTE / brincadeira da turma (papel claro) ou ELEIÇÃO DE VERDADE (cinza-azulado). Ela troca junto com o cenário.
+- **Cenas 4, 5 e 6:** uma faixa só, que desliza de assunto em assunto, com a Júlia ao lado (ela sai na 6). Saiu a fila com casa de votação: o povo, com o papelzinho em branco, manda o voto para três silhuetas iguais, “os representantes”.
+- **Cena 6:** o asterisco do 18 é o “* há exceções”; 70 traz “depois dos 70: uma das exceções”. Nenhum boneco na linha do tempo.
+- **Cena 8:** as camadas são dois cartões, “rosto” e “voz”. A segunda placa é INTELIGÊNCIA ARTIFICIAL. A troca para o corredor acontece em 159,2 (e não em 158,8), para o AVISO ficar mais tempo na tela.
+- **Cena 9:** a Júlia pinta uma tábua ainda com riscos cinza; o nome só aparece em “desconfie”. “PARE.” é um quadrinho de perto: a mão inteira para ao lado do botão REPASSAR.
+- **As quatro placas** ficam no alto, em quatro vagas tracejadas desde “quatro placas” (162,05), e seguem até o fim do vídeo. Cada uma nasce no peito da Júlia (o rosto fica livre) e voa para a vaga.
+- **Cena 11:** em vez de ponto de interrogação, três pontinhos de espera; a ervilha diz “Nhac?”.
+- **Cena 12:** o aviso do Rafa é na parede da régua; o voto é na caixa, com o papel dobrado, em branco, sem nenhum mascote na tela.
+- **Cena 13:** 15 papéis voam um por um, 5 para cada mascote: três pilhas iguais, sem número. A pilha do Boato é um contorno tracejado, vazio.
+- **Cena 15:** não há mascote na tela; o Boato entra com o pratinho vazio e a placa “ALGUÉM REPASSA?”, olha para os lados e sai rolando.
+- **Regra de enquadramento:** ou aparecem os três mascotes, ou nenhum (fora das passagens rápidas de câmera e do vídeo falso).
+- **Etiquetas neutras:** UM MASCOTE, QUEM É ELE?, NO CORREDOR, COMO É DE VERDADE?, QUEM VOTA?, UM VÍDEO, QUE VÍDEO É ESSE?, QUATRO PLACAS, MAIS UMA PLACA, HORA DA COMIDA, ERREI, E AGORA?, A CONTAGEM, NO DIA A DIA.
+- **Efeitos:** letra-janela 1 · holofote 1 (linha do mural) · falha digital própria, só no vídeo do Boato, 0,28 s, sem clarão · nenhum pullback, match cut, peça 3D nem emoji do sistema.
+- **Tempo das palavras** acertado pela onda e pelo Whisper em janela curta (palavras.js e palavras.json), entre outras: 1, “Tudo calmo” 18,32 · 2, “recreio” 29,62, “cresceu de novo” 36,76 · 6, “obrigatório” 111,22, “e-Título” 121,0 · 7, “A turma gritou” 129,6, “Espere aí” 134,06, “Nem fala” 136,58 · 9, “Primeira” 163,45, “Pare” 167,76 · 11, “Nada” 199,08, “Esperou” 200,03, “encolhendo” 202,6, “ervilha” 205,05 · 12, “era falso, eu errei” 210,1 a 211,15 · 13, “empate” 230,02. O texto não mudou.
+- **Conferido:** 64 tempos em ordem direta, inversa e embaralhada, idênticos.
+
+### Peças reutilizáveis
+- **Lugar:** `corredor`, `portaC`, `janela`, `mural`, `cartazV`, `regua`, `mesa`, `caixaV`, `banco`, `planta`, `relogio`; `cx3d` (caixa em perspectiva), `noMuro` / `noMuroFino` (desenho preso na parede em qualquer ângulo), `livre` (texto do cenário some ao passar atrás do selo, da etapa ou das placas).
+- **Bichos:** `boato` (humor, boca, guardanapo, prato, megafone, tela na barriga, rolando), `coruja`, `tatu`, `lontra` (sem tempo: nunca se mexem), `corujaVideo`, `mensagem`, `repasse` (voa até a boca).
+- **Gente:** `JULIA9` e `RAFA9` sem giz, emoções novas `brava` e `calma`, rosto que esquenta (`VERMELHO`), quatro colegas (`COL`), cinco adultos de roupa apagada (`ADU`), `sentadas` (pernas de quem está no banco), `naMao` (celular), `maoVoto`.
+- **Parte séria:** `fundoSerio`, `serio` (placa de conceito), `urnaE` (urna genérica, tela apagada), `boletimP`, `predioJ`, `silh`, `cartazP`, `portaS`, `etiquetaMundo`, `placasHUD`, `plaquinha`.
