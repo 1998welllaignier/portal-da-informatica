@@ -83,3 +83,6 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Entre o corredor de trás e o estacionamento há um **portãozinho verde de duas folhas**, no estilo do portão da garagem, ao lado da caixa d'água. No jogo fica aberto.
 - O corredor de trás segue por **trás da quadra** até o muro do outro lado (o professor está descrevendo essa parte; o resto ainda é provisório).
 - **Atrás da cozinha** (planta do projeto, pedido do professor): porta da salinha ao lado da cozinha para o corredor de trás (.86 m) e quartinho do gás com porta de correr, sempre fechada no jogo.
+- Ainda atrás da cozinha (desenho e descrição do professor): **pia de inox** simples apoiada em duas muretinhas de cimento, depois da porta da salinha, **telhadinho** sobre a porta e a janela dela, e uma **mureta** que sai do muro e vai estreitando o corredor.
+- No fim, atrás da quadra, um poste com uma caixa simples, desenhados de forma genérica.
+- **Corredor da quadra** (desenho do professor): entre a parede da cozinha e a tela da quadra, liga o pátio do recreio à parte de trás; portão verde de chapa, sem grade, do lado de trás. A entrada da quadra chegou 70 cm para a frente para caber.
