@@ -3,6 +3,7 @@
 # 🔴 = nome de personagem (ou "bug") que o conferidor ouviu diferente; junta esses pedaços num áudio curto para o professor escutar ANTES de desenhar.
 import sys,re,json,subprocess,unicodedata,os
 NOMES='lara bruno duda caio leo bia julia rafa ana davi marta pedro joao lucas pingo uelinton bug bugs'.split()
+NATURAL={'leo':{'leu'},'bia':{'abia','ebia'},'julia':{'ajulia','ejulia'},'rafa':{'orafa','erafa'}}  # jeito normal de falar: o professor escutou o Léo (8º b3 M3 e M4, 31/12/2026) e disse 'certinho'; os outros são só o artigo grudado
 n=lambda t: re.sub(r'[^a-z0-9 ]','',unicodedata.normalize('NFD',t.lower()).encode('ascii','ignore').decode())
 P,R=sys.argv[1].rstrip('/'),sys.argv[2]; saida=sys.argv[3] if len(sys.argv)>3 else P+'/voz/nomes-duvidosos.mp3'
 s=open(P+'/palavras.js').read(); F=json.loads(re.search(r'window\.FALAS=(\[.*?\]);\s*\n',s,re.S)[1]); T=json.loads(re.search(r'window\.TEMPOS=(\[\[.*?\]\]);',s,re.S)[1])
@@ -13,7 +14,7 @@ for l in open(R):
     if not m: continue
     a,b=m[1].split(),m[2].split()
     for x in NOMES:
-        if a.count(x)>b.count(x):
+        if a.count(x)>b.count(x)+sum(b.count(v) for v in NATURAL.get(x,())):
             for i in range(len(W)):  # acha o trecho do roteiro na voz
                 if [w[0] for w in W[i:i+len(a)]]==a:
                     for j,w in enumerate(a):

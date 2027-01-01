@@ -8,6 +8,7 @@ Motivo: estava uma bagunça. O 🎬 vídeo ficava pronto na nuvem e não chegava
 | 💻 **Claude Code** (portal) | nuvem | código e visual do portal (`js/`, `css/`, `index.html`, `sw.js`), testes, publicação | vídeo; não posta no YouTube |
 | 🎬 **Claude Code · Materiais e vídeos** | nuvem | roteiros, crivo das vozes do Chilito (baixa do Drive, pasta "Áudios do Chilito"), montagem, conferência e **entrega do MP4 no Downloads do PC de casa** | não posta no YouTube; não mexe em `js/`, `css/`, `index.html` |
 | 🏭 **Produção 2.0** (bate-papo) | nuvem, **ligada ao PC de casa** (pasta Downloads + navegador do app Claude) | **posta no YouTube** e **liga no portal** (`js/historia.js`, `docs/VIDEOS-A-POSTAR.md`); conserta bagunça e organiza as conversas; dúvidas do professor | não monta vídeo |
+| 🎮 **Claude Code · Jogo da Escola JK** (desde 31/12/2026) | nuvem | o jogo em mundo aberto na Escola JK (sem violência), na pasta `jogo-jk/` do ramo `jogo-jk`; **quem cuida dela é a 🎬** (pedido do professor) | não mexe no portal nem em `ferramentas/animacao`; nada entra no portal sem o sim do professor; fotos e planta original nunca no repositório |
 | 📤 PC de casa · Áudios e YouTube | — | 🏁 **aposentada em 18/12/2026** (o trabalho dela passou para a 🏭 Produção 2.0) | — |
 
 ## O caminho de um vídeo (sem bagunça)
