@@ -51,6 +51,11 @@ window.JK_PECAS_LAB = ({ virado, bola }) => {
     /* baia de 6 lugares (biblioteca e laboratório): tampo de madeira; divisórias e pés pretos */
     ilhaMdf: c => { const m = v(c), L = 2.85, P = "#262a32", W = "#cf9f68"; m.cx(0, .7, 0, L, .04, 1.36, W); m.cx(0, .741, 0, L, .002, .02, "#6b4a2a", sc); for (let i = 0; i < 22; i++) m.cx(((i * .37) % 1 - .5) * 2.3, .741, (i % 2 ? 1 : -1) * (.1 + (i * .23) % 1 * .54), .3 + (i % 3) * .12, .002, .008, "#b27f48", sc);
       m.cx(0, .74, 0, L - .06, .38, .03, P, mi); [-.475, .475].forEach(x => m.cx(x, .74, 0, .03, .38, 1, P, mi)); [-1.33, -.475, .475, 1.33].forEach(x => m.cx(x, 0, 0, .04, .7, 1.22, P, mi)); m.cx(0, .38, 0, L - .24, .32, .03, P, mi); m.solido(0, 0, L, 1.34, 1.1); },
+    /* prateleira de aço da biblioteca: n tábuas (3 = baixa, 6 = alta), largura livre, cor e livros (livros: 0 = vazia) */
+    prateleiraAco: c => { const m = v(c), L = c.larg || .92, D = c.prof || .3, n = c.n || 3, H = n * .33 + .02, [A, E] = JK_PECAS_LAB.ACOS[c.cor || "cinza"], LV = ["#e0524a", "#2a4f9c", "#f2c04a", "#3fa34d", "#8b5cf6", "#f4f1e8", "#e2803a", "#1d8f95"];
+      [-1, 1].forEach(a => [-1, 1].forEach(b => { m.cx(a * (L / 2 - .018), .02, b * (D / 2 - .018), .036, H - .02, .036, E, mi); m.cx(a * (L / 2 - .018), 0, b * (D / 2 - .018), .042, .02, .042, PRETO, sc); }));
+      for (let j = 0; j < n; j++) { const y = .1 + j * (H - .13) / (n - 1); m.cx(0, y, 0, L - .01, .03, D - .01, A, mi); if (c.livros === 0 || j === n - 1) continue; let q = j * 7 + 3, x = -L / 2 + .05; const fim = L / 2 - .05 - (j % 3) * .09; while (x < fim - .03) { q = (q * 37 + 11) % 101; const w = Math.min(.04 + (q % 5) * .012, fim - x), h = .17 + (q % 7) * .012; m.cx(x + w / 2, y + .03, .01, w - .004, h, D * .68, LV[q % 8], sc); x += w; } }
+      m.solido(0, 0, L, D, H); },
     /* bancada de mármore: cor (MARMORE), pias e torneiras em quantidade; torneiras se dividem entre as pias */
     bancadaMarmore: c => { const m = v(c), L = c.larg || 2.4, D = c.prof || .6, k = Math.max(0, Math.min(c.pias || 0, Math.floor(L / .5))), f = c.torneiras || 0, [A, V] = MARMORE[c.cor || "andorinha"], n = Math.max(2, Math.ceil(L / 1.4) + 1), w = Math.min(.46, L / (k || 1) - .08);
       for (let i = 0; i < n; i++) m.cx(-L / 2 + .04 + i * (L - .08) / (n - 1), 0, -.02, .06, .84, D - .1, A); m.cx(0, .84, 0, L, .06, D, A); m.cx(0, .9, -D / 2 + .015, L, .1, .03, A, mi); m.cx(0, .1, -D / 2 + .05, L - .1, .74, .03, "#f4f6f8", mi);
@@ -62,3 +67,4 @@ window.JK_PECAS_LAB = ({ virado, bola }) => {
 };
 /* onde fica cada torneira: divididas entre as pias; sem pia, espalhadas pela bancada */
 JK_PECAS_LAB.torneiras = (L, k, f) => { const r = []; if (!k) { for (let i = 0; i < f; i++) r.push((i + .5) * L / f - L / 2); return r; } for (let i = 0; i < k; i++) { const n = Math.floor(f / k) + (i < f % k ? 1 : 0); for (let j = 0; j < n; j++) r.push((i + .5) * L / k - L / 2 + (j - (n - 1) / 2) * Math.min(.2, .4 / n)); } return r; };
+JK_PECAS_LAB.ACOS = { cinza: ["#b3bcc9", "#96a1b0"], azul: ["#2f62c9", "#234c9f"], vermelho: ["#d23b36", "#a62c28"], branco: ["#f4f6f8", "#d5dbe2"], preto: ["#3a3f48", "#262a32"], verde: ["#2f9a62", "#237649"], amarelo: ["#f2c04a", "#cc9a26"] };
