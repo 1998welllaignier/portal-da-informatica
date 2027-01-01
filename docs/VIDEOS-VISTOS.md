@@ -36,6 +36,7 @@
 | 70 | 6º 3º bim M7 · Desafios de lógica | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 71 | 6º 3º bim M6 · Projeto: meu joguinho | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 72 | 6º 3º bim M8 · Minha história animada | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
+| 81 | 8º 3º bim M2 · Fontes confiáveis | 01/01/2027: "Assisti esse" e "E aprovei". |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
@@ -109,7 +110,6 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 78 | 7º 3º bim M7 · Wi-Fi público | 4:28 |
 | 79 | 7º 3º bim M8 · Debate respeitoso | 4:22 |
 | 80 | 8º 3º bim M1 · Compartilhar com responsabilidade | 4:23 |
-| 81 | 8º 3º bim M2 · Fontes confiáveis | 4:27 |
 | 82 | 8º 3º bim M3 · Vieses e bolhas | 4:15 |
 | 83 | 8º 3º bim M4 · Termos de uso | 4:24 |
 | 84 | 8º 3º bim M5 · Permissões dos aplicativos | 4:19 |
