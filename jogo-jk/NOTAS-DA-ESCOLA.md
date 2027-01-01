@@ -42,7 +42,7 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Salas: medidas de dentro batem com o projeto (Salas 01 a 06: 6,40 × 7,00 m; 11: 7,09 × 7,00; 12: 6,85 × 7,00; secretaria: 6,85 × 4,00). Andar de cima a 3,10 m do chão; paredes de 15 cm.
 - Pessoas: aluno 1,55 m; adultos de 1,70 a 1,77 m. Portas abertas com 1,05 m (no projeto, 0,96 m), só para o caminho automático passar com folga.
 - Móveis: mesa de escritório 1,20 × 0,60; mesa do professor 1,20 × 0,60; cadeira 0,46; arquivo 0,47 × 0,58 × 1,33; ar de 24.000 BTUs com 1,08 de largura.
-- Banheiros (projeto, iguais nos dois andares): 3 vasos com porta, 3 pias e, no masculino, 3 mictórios; ao lado, um banheiro acessível com porta própria para o corredor.
+- Banheiros (projeto, iguais nos dois andares): 3 vasos com porta **cinza** e 3 pias de mármore cinza, **suspensas** (presas na parede, sem nada embaixo), com espelho (**não há mictórios**: foram retirados; não desenhar); ao lado, um banheiro acessível com porta própria para o corredor.
 
 ## Piso de fora (dito pelo professor, com foto)
 - Pátio da entrada e toda a parte externa onde não há jardim: bloquinhos de concreto **cinza**, encaixados em zigue-zague (uns 25 × 12 cm). No código: `bloquete: 1` no piso.
@@ -63,3 +63,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Placa de inauguração: inclinada, em dois pés verdes, perto da janela da Sala de Informática. No jogo, sem texto legível, nomes nem brasão.
 - Grade verde no chão, de fora a fora, rente à parede da frente: por ela escorre a água da chuva.
 - Bandeiras: à direita da placa de inauguração, sem tampar a placa. Bicicletário verde (`bicicletario`) pronto: o professor escolhe o lugar no pátio.
+- Montados pelo professor e já no jogo: Sala AEE, biblioteca (5 estantes azuis, 2 mesas de madeira com 6 lugares cada), pátio (3 bancos e bicicletário verde junto da grade) e banheiros (um modelo de cada, repetido nos dois andares).
