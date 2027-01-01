@@ -33,7 +33,7 @@ Texto conferido com a fonte (Missão 8 inteira) e com as atividades (m8, rv, rc 
 | 14 | Onde eu uso isso?… Fundamental | T15 Onde eu uso | Adesivos do dia a dia | Uma porta de escola; uma mesa com duas cadeiras e uma pasta aberta; uma caixa de lembranças com um desenho, uma foto de paisagem e um bichinho | wipe na entrada |
 | 15 | Agora é com vocês… da prateleira! | T16 Chamada final | Cartão final animado | Botão “▶ Missão 8”, clique, estouro; a dupla bate as mãos; **despedida do mundo:** a lhama apaga a luz do balcão, o bichinho acena com a meia perna, e a porta dos Achados e Perdidos encosta, devagar; “Prof. Welington Laignier” em destaque | — |
 
-**Contagem:** 16 cenas · 559 palavras. **Efeitos:** pullback 1/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** voo entre as estantes e volta rente ao chão (2 e 3, plano assinatura), aproximar (1, 3, 7, 13), facho de sol em cada escolhido (5), afastar (12).
+**Contagem:** 16 cenas · 558 palavras. **Efeitos:** pullback 1/2 · match cut 1/2 · track matte 1/1 · glitch 0/2. **Câmera:** voo entre as estantes e volta rente ao chão (2 e 3, plano assinatura), aproximar (1, 3, 7, 13), facho de sol em cada escolhido (5), afastar (12).
 **Personagem em cena:** 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 15 (12 de 16).
 **Termos e onde são explicados:** portfólio (4) · portfólio digital, pasta (6) · descrição (8) · crédito, autor (9) · licença, CC BY, Creative Commons (10) · dado pessoal (11).
 **Perguntas rápidas:** 1 → cena 4 · 2 → cena 11 · 3 → cena 7 · 4 → cenas 9 e 10 · 5 → cena 9.
@@ -44,7 +44,7 @@ Texto conferido com a fonte (Missão 8 inteira) e com as atividades (m8, rv, rc 
 - O bichinho **não entra** no portfólio, e a voz não diz que entrou: vai no bolso, como lembrança. Assim, a regra dos 3 a 5 fica intacta, e o uso “guardar lembranças” também aparece.
 - O portfólio é digital: o que entra na pasta é o arquivo (a foto da maquete, o jogo, o vídeo, o gibi digitalizado). Os objetos continuam no balcão.
 - Crédito e licença são coisas diferentes: na 9, o crédito é de **outra** autora; na 10, a licença é do trabalho do **Rafa**. A CC BY vale para o que ele criou; as imagens dos planetas continuam com o crédito da ilustradora.
-- “E se o portfólio se perder?” é o raciocínio dos Achados e Perdidos; a lhama corrige na hora.
+- “Vai que o portfólio se perde!” é o raciocínio dos Achados e Perdidos; a lhama corrige na hora: nem assim.
 
 **Não entregar respostas (atividades da m8, rv e rc):** não aparecem na voz nem na tela: guia ou projeto de senhas, frases-senha, cartaz de golpes, vídeo do meio ambiente, celular deitado, “documento1”, “arquivo1”, “aaaaa”, “sem nome”, “cartaz final 2”, “ficou muito bonito e colorido”, “nota boa”, “trabalho.”, “fiz isso aí”; capa com telefone; foto de documento; rascunho; seleção de curso com o portfólio da Júlia; “criado por Ana”. Nenhum ano escrito: no lugar, um quadradinho com a palavra ANO.
 Os cinco passos, as três perguntas da descrição e o que é dado pessoal são o conteúdo central (tabela, vocabulário e Resumo): a voz ensina com outro caso. Atenção: o nome antigo do gibi é **FINAL 2**, e não “cartaz final 2”.

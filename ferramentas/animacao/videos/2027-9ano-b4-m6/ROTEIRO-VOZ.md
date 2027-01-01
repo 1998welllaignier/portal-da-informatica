@@ -31,7 +31,7 @@ No campo dos girassóis, hoje a plateia é de flor! O Rafa vai apresentar um gui
 Apresentação é mostrar o trabalho para outras pessoas. E girassol é sincero: se entende, vira para você. Se não, vira para o outro lado. A Júlia chegou perto: ficar nervoso é normal. Fale para o botãozinho lá do fundo, ainda fechado. Se ele abrir, todo mundo entendeu.
 
 [expectativa; pausa antes de costas; aliviado no fim]
-O Rafa respirou e leu tudo… de costas, olhando para o lençol. Quando se virou, o campo inteiro estava de costas também! Fale para o público, olhando para as pessoas. Ele levantou os olhos, sorriu, e a primeira fila se virou.
+O Rafa respirou e começou a ler… de costas, olhando para o lençol. Quando se virou, o campo inteiro estava de costas também! Fale para o público, olhando para as pessoas. Ele levantou os olhos, sorriu, e a primeira fila se virou.
 
 [explicando; pomposo no texto do slide; desanimado e cômico no fim]
 Veio o primeiro slide, que é cada página de uma apresentação. Era tanto texto que não coube no lençol. Continuou na fronha, na toalha e numa meia furada: em caso de eventuais situações desagradáveis durante a navegação… Os girassóis foram murchando, murchando.
@@ -49,7 +49,7 @@ E siga a ordem. Primeiro, a equipe e o tema. Depois, o guia. Em seguida, as font
 Só o botãozinho continuava fechado. Por quê? O espantalho abriu a rubrica: a lista dos critérios que serão avaliados. Critério é o que é observado na avaliação. São cinco, como as pétalas daquele botão.
 
 [ritmado, ganhando força a cada pétala]
-Conteúdo: as informações estão certas? Uma pétala abriu! Criatividade: o guia chama a atenção? Uma abelha parou para assistir. Duas! Créditos: as fontes e as imagens têm crédito? Três! Equipe: todos participaram? A Júlia desenhou, o Rafa falou, os colegas pesquisaram. Quatro!
+Conteúdo: as informações estão certas? Uma pétala abriu! Criatividade: o guia chama a atenção? Uma abelha parou para assistir. Duas pétalas! Créditos: as fontes e as imagens têm crédito? Três! Equipe: todos participaram? A Júlia pesquisou, o Rafa falou, os colegas desenharam. Quatro!
 
 [suspense; curioso e baixinho no fim]
 Clareza: o sexto ano entenderia? A quinta pétala não abriu. Silêncio no campo. Foi quando uma vozinha veio lá do fundo: posso dizer uma coisa?

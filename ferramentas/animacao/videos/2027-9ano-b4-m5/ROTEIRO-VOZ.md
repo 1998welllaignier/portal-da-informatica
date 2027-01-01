@@ -52,7 +52,7 @@ Cada parte pequena, com um responsável, é uma tarefa. Quarto pilar: quem faz o
 Ele já tinha pendurado a faixa: inauguração hoje! Hoje? Com uma tábua só? Quinto: cronograma, o plano do que fica pronto em cada data. Primeiro, pesquisar. Depois, escrever e desenhar. No fim, apresentar. E a faixa voltou para a caixa.
 
 [encantado; susto leve na tábua; aliviado no fim]
-Faltava o sexto. O Rafa achou na internet um desenho perfeito e pôs na ponte. A tábua balançou! De onde veio? Fontes e créditos: dizer de onde saiu cada informação e quem criou cada imagem. Puseram o nome da autora, e a tábua firmou.
+Faltava o sexto. O Rafa achou na internet um desenho perfeito e pôs na ponte. A tábua balançou! De onde veio? Fontes e créditos: dizer de onde saiu cada informação e quem criou cada imagem. A autora deixava usar, com crédito. Puseram o nome dela, e a tábua firmou.
 
 [firme e simpático; divertido na última frase]
 E há regras que seguram a ponte. Imagem, só própria, ou com crédito e licença, a autorização do autor. Nada de dados pessoais, como telefone e endereço. Nem foto de colega sem autorização! O Rafa trocou a foto do amigo por um desenho do sapo. O sapo autorizou.

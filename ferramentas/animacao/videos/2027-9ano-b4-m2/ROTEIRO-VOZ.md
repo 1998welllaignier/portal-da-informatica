@@ -25,7 +25,7 @@ TEXTO
 Direito de imagem!
 
 [encantado; o reflexo fala com ar ofendido]
-No Palácio dos Espelhos, os reflexos têm opinião. O Rafa fotografou os amigos no espelho mais comprido do corredor. Ficou linda! O dedo já ia publicar, quando o reflexo dele cruzou os braços: e ninguém pergunta nada?
+No Palácio dos Espelhos, os reflexos têm opinião. O Rafa fotografou os amigos no espelho mais comprido do corredor. A foto ficou linda! O dedo já ia publicar, quando o reflexo dele cruzou os braços: e ninguém pergunta nada?
 
 [revelando a regra; claro e sem pressa na definição]
 É a regra do palácio: um reflexo só sai do espelho se a pessoa disser sim. E, fora daqui, existe o direito de imagem. É o direito de decidir se a sua foto, o seu vídeo ou a sua voz podem ser publicados.
@@ -34,7 +34,7 @@ No Palácio dos Espelhos, os reflexos têm opinião. O Rafa fotografou os amigos
 A chave do espelho se chama autorização: a permissão da pessoa. E como se pede? Sem mistério: posso postar essa foto em que você aparece?
 
 [alegre e ritmado; mais suave no fim]
-Além do Rafa, eram quatro na foto. A Júlia disse sim. O de óculos, sim. A de tranças, sim! E cada reflexo apareceu de mala e chapéu de praia, pronto para viajar. O quarto menino pensou um pouco: eu prefiro que não.
+Além do Rafa, eram quatro na foto. A Júlia disse sim. O de óculos, sim. A de tranças, sim! E cada reflexo apareceu de mala e chapéu de praia, pronto para viajar. O último menino pensou um pouco: eu prefiro que não.
 
 [lamentando de brincadeira; firme no meio; tranquilo no fim]
 Ah, mas a foto ficou tão bonita! Bonita ou não, sem autorização, não se publica. E ele nem precisa explicar o motivo. O Rafa tinha dois caminhos: escolher outra foto ou tirar o colega da imagem.

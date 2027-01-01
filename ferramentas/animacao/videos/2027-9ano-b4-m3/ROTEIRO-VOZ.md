@@ -25,7 +25,7 @@ TEXTO
 Verdade ou fake? O caso do violão engolido!
 
 [festivo; chocado na notícia; apressado no fim]
-Hoje tem show na vila das casinhas sobre a água! O artista é o Peixe-boi, o maior violeiro do mangue. Aí chegou uma mensagem: o Peixe-boi engoliu o violão! O Rafa arregalou os olhos, e o dedo correu para compartilhar.
+É dia de show na vila das casinhas sobre a água! O artista é o Peixe-boi, o maior violeiro do mangue. Aí chegou uma mensagem: o Peixe-boi engoliu o violão! O Rafa arregalou os olhos, e o dedo correu para compartilhar.
 
 [surpresa com a pinça; claro, um passo de cada vez]
 Uma pinça segurou a manga dele. Era um caranguejo de óculos: e a pausa dos três passos? Primeiro, pare: não compartilhe na hora. Segundo, pesquise. Terceiro, decida: compartilhe só se for verdade.
@@ -34,7 +34,7 @@ Uma pinça segurou a manga dele. Era um caranguejo de óculos: e a pausa dos tr�
 Pesquisar como? De lado, ué! É o meu jeito de andar! A Júlia entendeu: é a leitura lateral. Em vez de ficar só no site suspeito, abra outras abas do navegador e pesquise sobre o site e sobre a notícia.
 
 [investigando, cada vez mais desconfiado]
-Cada casinha da vila era uma aba. Na primeira, o texto da notícia. Autor? Ninguém. Data? Nenhuma. De onde veio a informação? Não dizia. Foram para o lado, e as casas vizinhas não confirmavam nada. Verdade ou fake, que é falso em inglês? Ainda não dava para saber.
+Cada casinha da vila era uma aba. Na primeira, o texto da notícia. Autor? Ninguém. Data? Nenhuma. De onde veio a informação? Não dizia. Foram para o lado, e as casas vizinhas não confirmavam nada. Verdade ou fake? Fake é falso, em inglês. Ainda não dava para saber.
 
 [triunfante na primeira frase; detetive; divertido no dentista]
 Mas tem foto! O Peixe-boi, de boca escancarada. O caranguejo fez a busca reversa de imagem: pesquisar a própria foto, para ver onde e quando ela já apareceu. Apareceu no ano passado, no dentista! Foto verdadeira, mas fora de contexto: de outro tempo ou de outro lugar.
@@ -52,7 +52,7 @@ O jornalzinho de humor da vila entrou na onda: violão elogia a barriga, quentin
 Faltava a fonte original: quem deu a informação primeiro. De casa em casa, sempre de lado, eles chegaram à entrevista completa do Peixe-boi. A frase era: comi uma melancia do tamanho de um violão! O violão na barriga foi inventado. Isso é conteúdo falso.
 
 [perguntando de verdade; cada exemplo com um tom]
-E para que inventar? Toda informação tem um propósito, um objetivo. Há quem queira informar, com fonte e data. Há quem queira fazer rir. Há quem queira convencer, mostrando um lado só. E há quem queira aplicar um golpe: pede dados, senha ou dinheiro.
+E para que inventar? Toda informação tem um propósito, um objetivo. Há quem queira informar, com fonte e data, ou fazer rir. Há quem queira convencer: mostra um lado só e mexe com raiva ou medo. E há quem queira aplicar um golpe: pede dados, senha ou dinheiro.
 
 [exagerado no título; claro na explicação]
 E aquele primeiro site? O título gritava: chocante, o som que vem de dentro! É um caça-cliques: título chocante feito para ganhar cliques. Cada visita rende dinheiro com propaganda. Estava aí o propósito!

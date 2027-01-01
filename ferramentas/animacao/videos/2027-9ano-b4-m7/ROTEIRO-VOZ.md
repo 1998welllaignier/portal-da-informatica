@@ -31,7 +31,7 @@ Dizia assim: as nuvens são de algodão-doce e acabam hoje! É mentira, claro. N
 Todos olharam para o céu. A Júlia olhou para o chão. A moeda do Rafa descia a ladeira, e de cada janela pulava mais uma. Um rio de moedas! Para onde vai tudo isso? Siga a moeda!
 
 [revelando; claro na definição]
-Lá embaixo, na praça, cinco cangurus de bolsa aberta. Cada um é um motivo, a razão de alguém fazer algo. Porque toda informação falsa tem um motivo. E quem estava enchendo a bolsa com aquela?
+Lá embaixo, na praça, cinco cangurus de bolsa na barriga. Cada um é um motivo, a razão de alguém fazer algo. Porque toda informação falsa tem um motivo. E quem estava enchendo a bolsa com aquela?
 
 [achado de detetive; seco no fim]
 O primeiro já tilintava: dinheiro! A página era cheia de propaganda. Cada clique mostra anúncios, e quem anuncia paga ao dono da página. A notícia é falsa? Para ele, tanto faz.
@@ -58,7 +58,7 @@ E o quinto? Tudo o que entrava na bolsa caía no chão. Bolsa furada! É o engan
 Acontece com muita gente. Para a próxima vez, existe a pergunta de ouro. Quem ganha se eu acreditar e compartilhar isso? Ela ajuda a desconfiar, antes de clicar e de repassar.
 
 [aliviado; sereno e sorridente até o fim]
-O Rafa avisou todo mundo: era falso, eu errei! O rio de moedas secou, e o canguru do dinheiro foi embora, sem tilintar. Veio outro título chocante. Desta vez, o Rafa guardou a moeda, deitou na grama e gastou a atenção onde quis: nas nuvens. Uma delas parecia um canguru! Missão cumprida!
+O Rafa avisou todo mundo: era falso, eu errei! O rio de moedas secou, e o canguru do dinheiro foi embora, atrás de outro. Veio mais um título chocante. Desta vez, o Rafa guardou a moeda, deitou na grama e gastou a atenção onde quis: nas nuvens. Uma delas parecia um canguru! Missão cumprida!
 
 [próximo, falando direto com a turma]
 Onde eu uso isso? Ao ver um título chocante na internet. Em época de eleição. E quando um perfil desconhecido ataca alguém.
