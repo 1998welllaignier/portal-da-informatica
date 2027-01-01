@@ -416,7 +416,7 @@ CENAS[1] = { chip: "DIA DE INAUGURAR",
 /* ================= CENA 2 · É O QUÁ! ================= */
 const MINI = [() => { g.fillStyle = "#ffe3a3"; rr(-40, -44, 80, 88, 8); g.fill(); }, 0];
 CENAS[2] = { chip: "É O QUÁ!",
-  sons() { return [[20.75, "voa"], [T2.qua, "pop"], [T2.int - .05, "som"], [T2.ia, "pop"], [T2.pro - .2, "tec"], [T2.exe - .3, "voa"], [T2.tar, "ding"], [T2.tra - .1, "pop"], [T2.con - .1, "pop"], [T2.mas, "whoosh"], [T2.pato, "misterio"]]; },
+  sons() { return [[20.75, "voa"], [T2.qua, "pop"], [T2.int - .05, "som"], [T2.ia, "pop"], [T2.pro - .2, "tec"], [T2.exe - .3, "voa"], [T2.tar, "ding"], [T2.tra - .1, "pop"], [T2.con - .1, "pop"], [T2.mas, "whoosh"], [T2.pato + .5, "pop"]]; },
   draw(t) { fundoMundo(t); tela(); const Q = EL.qua || { x: 480, y: 900, s: 2.2 }; pil("QUÁ", Q.x, Q.y - 302 * Q.s, surge(t, T2.qua - .05, 23.1), YEL, 62);
     /* muitos exemplos entram; uma resposta sai */ const px = Q.x, py = Q.y - 87 * Q.s; for (let i = 0; i < 12; i++) { const a = T2.apr + i * .2, u = seg(t, a, a + .8); if (u <= 0 || u >= 1) continue; const e = eio(u), x = lerp(i % 2 ? -60 : 980, px, e), y = lerp(210 + 90 * (i % 3), py, e) - 130 * Math.sin(Math.PI * u), s = lerp(1, .28, ein(u)); no2(x, y, s, () => { cx3(-52, -52, 104, 104, 12, "#fff", 5); [() => { txt("A", 0, 4, 62, 900, "#7048e8"); }, () => { g.fillStyle = "#1098ad"; for (const [q, h] of [[-26, 26], [-6, 46], [14, 64]]) { rr(q, 32 - h, 14, h, 4); g.fill(); } }, () => { cheio("#ff8787", 4, () => { g.beginPath(); g.arc(0, 0, 28, 0, 7); }); }, () => { g.fillStyle = "#40c057"; for (let j = 0; j < 3; j++) { rr(-32, -26 + j * 20, 64 - 16 * (j % 2), 10, 5); g.fill(); } }][i % 4](); }, (i % 2 ? 1 : -1) * .5 * (1 - u)); }
     { const u = seg(t, T2.tar - .1, T2.tar + .7); if (u > 0 && t < 31.3) { const e = eio(u); visto(lerp(px, 790, e), lerp(py, 360, e), 52 * (1 - seg(t, 31, 31.3)) + .1, cl(u * 3)); } }
@@ -429,7 +429,7 @@ CENAS[2] = { chip: "É O QUÁ!",
 
 /* ================= CENA 3 · OLHE O CHÃO ================= */
 CENAS[3] = { chip: "OLHE O CHÃO",
-  sons() { return [[37.35, "voa"], ...[0, 1, 2, 3].map(i => [T3.qua - .05 + i * .2, "toque"]), [T3.pas, "pop"], [T3.ens, "ding"], [T3.col, "pop"], [T3.dad - .05, "som"], [T3.fot - .2, "whoosh"], ...F_SIM.map(a => [a[1], "foto"]), ...F_NAO.map(a => [a[1], "foto"]), [T3.res, "pop"], [T3.res + .25, "pop"], [T3.cer + .1, "sino"]]; },
+  sons() { return [[37.35, "voa"], ...[0, 1, 2, 3].map(i => [T3.qua - .05 + i * .2, "toque"]), [T3.pas, "pop"], [T3.ens, "ding"], [T3.col, "pop"], [T3.dad - .05, "som"], [T3.fot - .2, "whoosh"], ...F_SIM.map(a => [a[1], "foto"]), ...F_NAO.map(a => [a[1], "foto"]), [T3.res, "pop"], [T3.res + .25, "pop"], [T3.cer + .6, "ding"]]; },
   draw(t) { fundoMundo(t); tela(); tit("ENSINAR UMA IA", 960, 880, surge(t, T3.ens - .1, T3.pri + .05), 84); nomePeg(t, 0, 0, 44.75, 50);
     conceito(t, 960, 480, 900, 380, surge(t, T3.dad - .2, T3.fot - .05), "DADOS", T3.dad, ["são os exemplos"], { tam: 120, tl: 66, topo: 110, vao: 66 }); painel(t); } };
 
