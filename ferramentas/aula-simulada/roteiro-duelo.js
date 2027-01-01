@@ -82,7 +82,7 @@ const P2 = process.env.DUELO_PARTE === "2";
     await prof.waitForTimeout(8500);
     const J = await jogadores(al, 3); C.zou_tresJogam = J.length === 3; C.zou_duasOpcoes = await J[0].locator(".du-op").count() === 2;
     await sh(J[0], "9-zerinho");
-    await escolher(J[0], 0); await escolher(J[1], 0); await escolher(J[2], 1); await prof.waitForTimeout(4000);
+    await escolher(J[0], 0); await escolher(J[1], 0); await escolher(J[2], 1); await prof.waitForFunction(() => /saiu/.test((document.querySelector(".du-palco") || {}).innerText || ""), null, { timeout: 9000 }).catch(() => {});   // 01/01/2027: a frase fica 3 s na tela; espera ela aparecer em vez de olhar num segundo fixo
     await sh(prof, "10-zerinho-saiu"); C.zou_saiu = /saiu/.test(await prof.locator(".du-palco").innerText());
     await prof.waitForTimeout(3500);
     await sh(J[2], "11-quem-saiu"); C.zou_quemSaiuVe = /saiu desta disputa/.test(await J[2].locator(".du-cobre").innerText().catch(() => ""));
