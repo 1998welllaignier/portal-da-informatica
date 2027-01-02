@@ -4,16 +4,18 @@
    fontes/informatica-8ano-2027-2bim.md (roteador, pacotes, provedor).
    ============================================================ */
 window.JK_MISSOES = {
+  lista: ["rede", "penalti"],
   passeio: {
     prof: ["A missão já está cumprida! Agora pode passear pela escola à vontade. Já experimentou a bicicleta e o patinete?"],
     geane: ["Que bom ver você por aqui! O pátio é todo seu: ande, explore e converse com as pessoas.", "Quem tiver uma missão para você aparece com a seta amarela em cima."],
     railena: ["Oi! Por aqui vai ter uma missão sobre dados pessoais: o que a gente guarda com cuidado e não sai mostrando por aí. Em breve!"],
-    colega1: ["Sabia que a quadra também pode virar missão? Imagina programar o placar do jogo!"],
+    colega1: ["Quer bater mais pênaltis? É só me chamar!"],
+    goleiro: ["Eu só obedeço à regra do treino: se… então… senão. Quer me desafiar? Fale com o meu colega, ali do lado da quadra."],
     vigia: ["Olá! Que bom ver você na Escola JK. Eu cuido da entrada para todo mundo estudar tranquilo.", "Pode entrar e conhecer tudo com calma. Bom passeio!"],
     colega2: ["Ouvi um boato no pátio hoje… Antes de repassar, eu sempre confiro se é verdade."]
   },
   rede: {
-    titulo: "A rede caiu!", materia: "Redes de computadores",
+    id: "rede", icone: "🌐", onde: "Sala de Informática", titulo: "A rede caiu!", materia: "Redes de computadores",
     passos: [
       { tipo: "falar", com: "prof", objetivo: "Fale com o Prof. Welington, na frente da Sala de Informática", falas: [
         "Que bom que você chegou! Os computadores da Sala de Informática ficaram sem internet.",
@@ -36,5 +38,15 @@ window.JK_MISSOES = {
         falas: ["É isso mesmo! O roteador escolhe o caminho, o cabo leva e o switch divide entre os computadores.", "Missão cumprida! Você montou a rede da sala inteira."] }
     ],
     selo: "Técnico da Rede", seloF: "Técnica da Rede"
+  },
+  penalti: {
+    id: "penalti", icone: "⚽", onde: "Quadra", titulo: "Pênalti do se… então", materia: "6º ano: seleção (se… então… senão)", mini: true,
+    passos: [{ tipo: "falar", com: "colega1", objetivo: "Fale com o colega, na quadra", falas: [
+      "Chegou na hora certa! O nosso goleiro está treinando de um jeito diferente: ele segue uma regra, igual a um programa.",
+      "A regra é assim: SE a condição for verdadeira, ENTÃO ele protege dois alvos. SENÃO, protege outros dois. Sempre sobra um alvo livre!",
+      "Leia a regra, veja o que está acontecendo agora e chute no alvo livre. Faça 5 gols em 8 chutes!"] }],
+    denovo: ["Bora bater mais pênaltis? As regras mudam toda vez!"],
+    dica: "Pergunte: a condição é verdadeira ou falsa? Se for verdadeira, vale o ENTÃO. Se for falsa, vale o SENÃO.",
+    selo: "Craque da Lógica", seloF: "Craque da Lógica"
   }
 };

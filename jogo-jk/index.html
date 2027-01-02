@@ -6,7 +6,7 @@
 <canvas id="tela" aria-label="Mundo do jogo"></canvas>
 <div id="hud" hidden>
   <section id="objetivo" aria-live="polite"><b id="objT"></b><span id="objD"></span></section>
-  <nav id="botoes"><button id="bLeve" title="O personagem anda sozinho até a seta">🧭 Me leve até lá</button><button id="bAjustes" aria-label="Ajustes">⚙️</button></nav>
+  <nav id="botoes"><button id="bMapa" aria-label="Mapa e missões">🗺️</button><button id="bLeve" title="O personagem anda sozinho até a seta">🧭 Me leve até lá</button><button id="bAjustes" aria-label="Ajustes">⚙️</button></nav>
   <canvas id="mini" width="264" height="264" aria-hidden="true"></canvas><b id="lugar"></b>
   <button id="bAcao" hidden></button>
   <div id="manche" aria-hidden="true"><i></i></div>
@@ -15,6 +15,8 @@
 <section id="oferta" class="cx" hidden aria-label="Jogo lento"><p role="status">O jogo está lento neste aparelho. Quer usar a vista leve?</p><div class="lin"><button id="oLeve" class="pri">Usar a vista leve</button><button id="oFica">Continuar no 3D</button></div></section>
 <div id="avisos" role="status" aria-live="polite"></div>
 <section id="fala" class="cx" hidden role="dialog" aria-label="Conversa"><div id="falaR"></div><div><h2 id="falaN"></h2><p id="falaT" aria-live="polite"></p><div id="falaB"></div></div></section>
+<section id="penalti" class="cx" hidden role="dialog" aria-label="Pênalti do se… então"><div id="pPlaca"></div><button id="pSai" aria-label="Sair do pênalti">✕</button><ol id="pRegra"></ol><p id="pAgora"></p><p id="pMsg" role="status" aria-live="polite"></p><div id="pBot"></div></section>
+<section id="cumprida" hidden role="dialog" aria-modal="true" aria-labelledby="cT"><div class="faixa"><h2 id="cT"></h2><p id="cN"></p><div id="cE" role="img"></div><p id="cP"></p><p id="cS"></p><div class="lin" id="cB"></div></div></section>
 <div id="veu" hidden><section id="janela" class="cx" role="dialog" aria-modal="true" aria-labelledby="jT"></section></div>
 <main id="inicio"><div class="ini">
   <h1>Missão JK</h1><p>Ande pela escola, converse e resolva missões de Informática.</p>
@@ -22,5 +24,5 @@
   <div class="lin"><button id="bJogar" class="pri" disabled>Carregando…</button><button id="bTeste" disabled>📊 Testar este computador</button></div>
   <p class="peq">Primeira parte da Escola JK: Sala de Informática, recreio, quadra, corredor, pátio da entrada e pracinha. Prof. Welington Laignier.</p>
 </div></main>
-<script src="planta-rua.js"></script><script src="planta.js"></script><script src="planta-cima.js"></script><script src="planta-salas.js"></script><script src="missoes.js"></script><script src="js/boneco.js"></script><script src="js/elenco.js"></script><script src="js/pecas-lab.js"></script><script src="js/pecas-rua.js"></script><script src="js/pecas.js"></script><script src="js/mundo.js"></script><script src="js/figuras.js"></script><script src="js/vista3d.js"></script><script src="js/vistaleve.js"></script><script src="js/jogo.js"></script>
+<script src="planta-rua.js"></script><script src="planta.js"></script><script src="planta-cima.js"></script><script src="planta-salas.js"></script><script src="missoes.js"></script><script src="js/boneco.js"></script><script src="js/elenco.js"></script><script src="js/pecas-lab.js"></script><script src="js/pecas-rua.js"></script><script src="js/pecas.js"></script><script src="js/mundo.js"></script><script src="js/figuras.js"></script><script src="js/vista3d.js"></script><script src="js/vistaleve.js"></script><script src="js/penalti.js"></script><script src="js/jogo.js"></script>
 </body></html>

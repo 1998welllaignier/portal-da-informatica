@@ -90,3 +90,9 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Em volta de **toda a quadra**, o fechamento é **tela de arame verde em losangos** (alambrado), e não grade de barras.
 - **Ao redor da escola**, a cerca é de **painel de arame verde**: fios em pé bem juntos, fios deitados e dobras em V em cima, no meio e embaixo, com postes quadrados verdes.
 - A tela da quadra **vai até o telhado**, para a bola não sair por cima.
+
+## Missões no jogo (fase 2)
+- Marca brilhante no lugar de cada missão que ainda não começou (mundo, mapinha e mapa grande: botão 🗺️, tecla M ou toque no mapinha). O aluno escolhe a ordem; pontos e estrelas ficam guardados no aparelho.
+- Tela "Missão cumprida!" (pontos, estrelas e selo) e "Quase lá!" (dica e tentar de novo, sem perder nada).
+- Quadra: "Pênalti do se… então" (`js/penalti.js`), apostila do 6º ano, 2º bimestre, missão 4. Meta: 5 gols em 8 chutes. A lógica decide o gol; a barra só dá pontos a mais.
+- Missão nova: acrescentar em `missoes.js` (campo `lista` e a ficha da missão).

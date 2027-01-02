@@ -6,6 +6,7 @@ window.JK_ELENCO = {
   railena: { tipo: "f", pele: 4, cabelo: "longo", corCabelo: 0, blusa: "lisa", cor1: 9, calca: "calca", corCalca: 11, objeto: "bolsa" },
   vigia: { tipo: "m", pele: 3, cabelo: "curto", corCabelo: 0, blusa: "polo", friso: "#ffffff", cor1: 9, calca: "calca", jeans: 1, magro: 1, costas: ["VIGIA", "PATRIMONIAL"], peito: "SEMAD" },
   colega1: { tipo: "m", pele: 4, cabelo: "black", corCabelo: 0, blusa: "futebol", estilo: "gola", cor1: 7, cor2: 2, corCalcao: 7, corMeiao: 2, corChuteira: 7, numero: 6, calca: "bermuda" },
+  goleiro: { tipo: "m", pele: 2, cabelo: "curto", corCabelo: 1, blusa: "futebol", estilo: "gola", cor1: 4, cor2: 0, corCalcao: 4, corMeiao: 0, corChuteira: 7, numero: 1, calca: "bermuda" },
   colega2: { tipo: "f", pele: 2, cabelo: "trancas", corCabelo: 1, blusa: "uniforme", calca: "calca", corCalca: 6, oculos: "redondo" }
 };
 /* O avatar que o aluno já montou: SÓ LEITURA do que o portal deixa na sessão (js/podio.js › daSessao, campo "avatares"; dupla = dois).
