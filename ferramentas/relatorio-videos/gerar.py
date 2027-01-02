@@ -15,10 +15,10 @@ for l in (D/'VIDEOS-VISTOS.md').read_text().split('\n'):
     m=re.match(r'\| (\d\d) \| (\d)º (\d)º bim M(\d) · ([^|]+?) \|',l)
     if not m or not sec: continue
     n,s,b,mi,t=m.groups();p=post[n];d=re.search(r'\(([1-9]:\d\d)',p)[1]
-    S[n]='ar' if 'NO AR' in p else 'fa' if 'RECEBIDO' not in p else 'sg' if 'SEGURADO' in p else 'ap' if 'APROVADO' in p or 'pasta `2 - VIDEOS' in p else 'as'
+    S[n]='ar' if 'NO AR' in p else 'fa' if 'RECEBIDO' not in p else 'sg' if 'SEGURADO' in p or 'vale SÓ a' in p else 'ap' if 'APROVADO' in p or 'pasta `2 - VIDEOS' in p else 'as'
     (F if S[n]=='fa' else R).append([n,s,b,mi,html.escape(t),d,sec])
 assert len(R)+len(F)==len(post),('linhas que não batem entre os dois documentos',set(post)-set(S))
-R.sort();F.sort(key=lambda r:('SEGURADO' in post[r[0]],r[0]));st=S.get
+R.sort();F.sort(key=lambda r:r[0]);st=S.get
 C={'ar':'#1f9d55','as':'#e08a00','ap':'#2563eb','fa':'#c2263d','sg':'#6b5b95'}
 mp={(r[1],r[2],r[3]):(r[0],st(r[0])) for r in R};mp.update({(r[1],r[2],r[3]):(r[0],'fa') for r in F});mp[('7','1','3')]=('sem nº','ar')
 def grade(b,ms):
@@ -35,7 +35,7 @@ def lista(k,tit,sub):
     if k=='ar': h+=f'<div class=k style="border-color:{C[k]}"><div class=semf>sem nº</div><div class=t>Registros</div><div class=i>7º ano, 1º bim., Missão 3 (4:17)</div><div class=i>Você viu</div></div>'
     return h+'</div>'
 leg=lambda k,t:f'<span class=l><i style="background:{C[k]}"></i>{t}</span>'
-fal=''.join(f'<tr><td><b>{n}</b></td><td>{t}{" (só a versão -v2)" if "SEGURADO" in post[n] else ""}</td><td>{s}º ano, {b}º bim., Missão {m}</td><td>{d}</td></tr>' for n,s,b,m,t,d,_ in F)
+fal=''.join(f'<tr><td><b>{n}</b></td><td>{t}{" (só a versão -v2)" if "vale SÓ a" in post[n] or "SEGURADO" in post[n] else ""}</td><td>{s}º ano, {b}º bim., Missão {m}</td><td>{d}</td></tr>' for n,s,b,m,t,d,_ in F)
 falta=f'<h2 style="background:{C["fa"]}">Falta me enviar <span>{len(F)} {"vídeo" if len(F)==1 else "vídeos"}</span></h2><p class=s>O Claude Code já terminou estes, mas eles ainda não chegaram aqui.</p><table class=f>{fal}</table>' if F else ''
 prox=f' O próximo é o <b>{F[0][0]}</b>.' if F else ''
 o=[f'{n} ({s}º ano, {b}º bimestre, Missão {m})' for n,s,b,m,*_ in R+F if b not in '123']

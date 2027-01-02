@@ -37,6 +37,7 @@
 | 71 | 6º 3º bim M6 · Projeto: meu joguinho | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 72 | 6º 3º bim M8 · Minha história animada | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 81 | 8º 3º bim M2 · Fontes confiáveis | 01/01/2027: "Assisti esse" e "E aprovei". |
+| 94 | 9º 3º bim M7 · Inclusão digital e acessibilidade | 01/01/2027: "Aprovado". |
 
 ## 2) 🤝 APROVOU PARA SUBIR SEM ASSISTIR (25/12: "vou confiar nas ferramentas do Claude")
 | Vídeo | Título | Duração | Onde assistir |
@@ -122,5 +123,4 @@ PC de casa: `Downloads\1 - VIDEOS PARA ASSISTIR`.
 | 91 | 9º 3º bim M4 · Tecnologia e trabalho | 4:37 |
 | 92 | 9º 3º bim M5 · Inteligência artificial: impactos | 4:35 |
 | 93 | 9º 3º bim M6 · Tecnologia e meio ambiente | 4:32 |
-| 94 | 9º 3º bim M7 · Inclusão digital e acessibilidade | 4:21 |
 | 95 | 9º 3º bim M8 · Tecnologia, eleições e informação | 4:39 |
