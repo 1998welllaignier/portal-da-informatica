@@ -96,3 +96,4 @@ tapetinho de mouse vermelho, cadeira azul de pés pretos. Quadro branco, cortina
 - Tela "Missão cumprida!" (pontos, estrelas e selo) e "Quase lá!" (dica e tentar de novo, sem perder nada).
 - Quadra: "Pênalti do se… então" (`js/penalti.js`), apostila do 6º ano, 2º bimestre, missão 4. Meta: 5 gols em 8 chutes. A lógica decide o gol; a barra só dá pontos a mais.
 - Missão nova: acrescentar em `missoes.js` (campo `lista` e a ficha da missão).
+- Luz (`js/luz.js`, ajuste "Luz"): "Dia de sol" é o padrão (o professor pediu dia alegre, nada nublado); "Fim de tarde" é opção; "Sem sombras" é a mais rápida, e o jogo troca sozinho para ela em aparelho lento. A sombra do prédio é calculada uma vez só.
