@@ -31,7 +31,7 @@
 | 65 | 6º 3º bim M2 · Repita e se: o lava-rápido do elefante | 31/12: "Eu assisti o lava rápido e aprovei." |
 | 66 | 6º 3º bim M3 · Variáveis | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 67 | 6º 3º bim M4 · Um bloco para muitos casos | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
-| 68 | 6º 3º bim M5 · Listas e tipos de dados | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". ⚠️ Em 01/01 saiu a v2 (palavra trocada e "Bruno" consertado): falta ele ver a v2. |
+| 68 | 6º 3º bim M5 · Listas e tipos de dados | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". ⚠️ Em 01/01 saiu a v2 (palavra trocada e "Bruno" consertado): viu a v2 no mesmo dia: "Aprovado". |
 | 69 | 6º 3º bim M1 · Meu primeiro programa | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 70 | 6º 3º bim M7 · Desafios de lógica | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
 | 71 | 6º 3º bim M6 · Projeto: meu joguinho | 31/12: "Assisti todos menos o do telefone." Notou erros de pronúncia (Bruno, Lara, bug) e decidiu: "não vamos mudar o que está feito". |
